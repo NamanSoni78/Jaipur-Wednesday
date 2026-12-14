@@ -17,288 +17,145 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/soil_dusty_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "name": "ring",
+      "color": "#a89886",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dusty_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#584636",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "dry_earth",
+      "name": "jaipur_street",
       "partColors": [
-        "#ffffff",
-        "#ffffff"
+        "#a89886",
+        "#584636"
       ]
     },
     {
-      "name": "damp_watered",
+      "name": "dusty_ochre",
       "partColors": [
-        "#a89680",
-        "#8a7866"
+        "#b8a288",
+        "#685644"
       ]
     },
     {
-      "name": "chuna_brick",
+      "name": "monsoon_damp",
       "partColors": [
-        "#e6dfd1",
-        "#ffffff"
+        "#8c8274",
+        "#44362a"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "chuna_bright",
       "partColors": [
-        "#d98a96",
-        "#ffffff"
+        "#ece6da",
+        "#5a4838"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.935,
-        0.935,
-        0.04
+        1.0245119999999999,
+        1.045856,
+        0.1634
       ],
       "pos": [
         0,
-        0.02,
+        0.0817,
         0
       ],
-      "seg": 10,
-      "mat": 1
+      "seg": 12
     },
     {
-      "op": "box",
+      "op": "cyl",
+      "mat": 1,
       "size": [
-        0.726,
-        0.18,
-        0.18
+        0.8110719999999999,
+        0.8110719999999999,
+        0.1748
       ],
       "pos": [
-        1.01,
-        0.09,
-        0.0
-      ],
-      "rot": [
         0,
-        90.0,
+        0.0874,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        0.817,
-        0.09,
-        0.594
-      ],
-      "rot": [
-        0,
-        54.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        0.312,
-        0.09,
-        0.961
-      ],
-      "rot": [
-        0,
-        18.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        -0.312,
-        0.09,
-        0.961
-      ],
-      "rot": [
-        0,
-        -18.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        -0.817,
-        0.09,
-        0.594
-      ],
-      "rot": [
-        0,
-        -54.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        -1.01,
-        0.09,
-        0.0
-      ],
-      "rot": [
-        0,
-        -90.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        -0.817,
-        0.09,
-        -0.594
-      ],
-      "rot": [
-        0,
-        -126.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        -0.312,
-        0.09,
-        -0.961
-      ],
-      "rot": [
-        0,
-        -162.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        0.312,
-        0.09,
-        -0.961
-      ],
-      "rot": [
-        0,
-        -198.0,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.726,
-        0.18,
-        0.18
-      ],
-      "pos": [
-        0.817,
-        0.09,
-        -0.594
-      ],
-      "rot": [
-        0,
-        -234.0,
-        0
-      ],
-      "mat": 0
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        1.1,
-        1.15,
-        0.18
+        1.0245119999999999,
+        1.045856,
+        0.1634
       ],
       "pos": [
         0,
-        0.09,
+        0.0817,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.8110719999999999,
+        0.8110719999999999,
+        0.1748
+      ],
+      "pos": [
+        0,
+        0.0874,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        1.1,
-        1.15,
-        0.18
+        1.0245119999999999,
+        1.045856,
+        0.1634
       ],
       "pos": [
         0,
-        0.09,
+        0.0817,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.8110719999999999,
+        0.8110719999999999,
+        0.1748
+      ],
+      "pos": [
+        0,
+        0.0874,
+        0
+      ],
+      "seg": 6
     }
   ],
-  "notes": "Wide mounded dirt basin retaining irrigation water around mature park trees."
+  "notes": "GTA-6 rebuild: 128px wood/stone/wire/bark textures, detailed 3D municipal tree guard / root flare geometry."
 }

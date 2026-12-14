@@ -17,93 +17,252 @@
   ],
   "materials": [
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#4e788f",
-      "roughness": 0.65,
-      "metalness": 0.65
+      "name": "drum_body_painted",
+      "color": "#3d6e84",
+      "roughness": 0.62,
+      "metalness": 0.26,
+      "doubleSided": true
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
-      "roughness": 0.8,
-      "metalness": 0.5
+      "name": "drum_rib_rust",
+      "color": "#8e4e34",
+      "roughness": 0.72,
+      "metalness": 0.32
+    },
+    {
+      "name": "drum_chuna_band",
+      "color": "#ddd5c4",
+      "roughness": 0.82,
+      "metalness": 0.05
     }
   ],
   "variants": [
     {
-      "name": "galvanized_raw",
+      "name": "jaipur_blue_drum",
       "partColors": [
-        "#ffffff",
-        "#ffffff"
+        "#3d6e84",
+        "#8e4e34",
+        "#ddd5c4"
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c5238",
+        "#6b3c28",
+        "#d4cab8"
       ]
     },
     {
       "name": "municipal_green",
       "partColors": [
-        "#4f7d52",
-        "#4f7d52"
+        "#446848",
+        "#7a5438",
+        "#e2dcd0"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "chuna_painted",
       "partColors": [
-        "#d97b8f",
-        "#d97b8f"
+        "#d6cfc0",
+        "#9c5e3c",
+        "#b84434"
       ]
     },
     {
-      "name": "rusted_aged",
+      "name": "ochre_industrial",
       "partColors": [
-        "#9e6548",
-        "#8f5b40"
-      ]
-    },
-    {
-      "name": "chuna_white",
-      "partColors": [
-        "#e8e2d5",
-        "#e8e2d5"
+        "#a67438",
+        "#78462a",
+        "#ded6c4"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.3,
-        0.3,
-        0.92
+        0.285,
+        0.285,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "seg": 14,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 2,
+      "size": [
+        0.292,
+        0.292,
+        0.16
       ],
       "pos": [
         0,
         0.46,
         0
       ],
-      "seg": 12,
-      "capped": false,
-      "mat": 0
+      "seg": 14,
+      "capped": false
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.31,
-        0.31,
+        0.302,
+        0.302,
         0.04
+      ],
+      "pos": [
+        0,
+        0.895,
+        0
+      ],
+      "seg": 14,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.302,
+        0.302,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "seg": 14,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.304,
+        0.304,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "seg": 14,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.304,
+        0.304,
+        0.036
       ],
       "pos": [
         0,
         0.3,
         0
       ],
-      "seg": 12,
-      "capped": false,
-      "mat": 1
+      "seg": 14,
+      "capped": false
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.31,
-        0.31,
+        0.016,
+        0.016,
+        0.91
+      ],
+      "pos": [
+        0.3,
+        0.46,
+        0.0
+      ],
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.016,
+        0.016,
+        0.91
+      ],
+      "pos": [
+        -0.15,
+        0.46,
+        0.26
+      ],
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.016,
+        0.016,
+        0.91
+      ],
+      "pos": [
+        -0.15,
+        0.46,
+        -0.26
+      ],
+      "seg": 6,
+      "capped": true
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "mat": 0,
+      "size": [
+        0.285,
+        0.285,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "seg": 10,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 2,
+      "size": [
+        0.292,
+        0.292,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 10,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.304,
+        0.304,
         0.04
       ],
       "pos": [
@@ -111,46 +270,59 @@
         0.62,
         0
       ],
-      "seg": 12,
-      "capped": false,
-      "mat": 1
-    }
-  ],
-  "lod1": [
+      "seg": 10,
+      "capped": false
+    },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.3,
-        0.3,
-        0.92
+        0.304,
+        0.304,
+        0.04
       ],
       "pos": [
         0,
-        0.46,
+        0.3,
         0
       ],
-      "seg": 7,
-      "capped": false,
-      "mat": 0
+      "seg": 10,
+      "capped": false
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.3,
-        0.3,
-        0.92
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "seg": 8,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "mat": 2,
+      "size": [
+        0.296,
+        0.296,
+        0.18
       ],
       "pos": [
         0,
         0.46,
         0
       ],
-      "seg": 5,
-      "capped": false,
-      "mat": 0
+      "seg": 8,
+      "capped": false
     }
   ],
-  "notes": "Open-ended repurposed steel oil drum used by Jaipur shopkeepers to guard saplings."
+  "notes": "GTA-6 V3 rebuild (post-vision FAIL fix): repurposed painted 200L Indian roadside oil-drum tree guard with sunlit matte metalness, chuna municipal stripe, embossed rolling hoops, rolled rims, and 3 steel ground stakes."
 }

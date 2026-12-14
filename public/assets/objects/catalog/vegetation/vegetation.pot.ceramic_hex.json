@@ -17,139 +17,152 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/ceramic_glazed_a",
-      "color": "#ffffff",
-      "roughness": 0.28,
-      "metalness": 0.0
+      "name": "ceramic_pot",
+      "color": "#d8e4ec",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "vegetation/ceramic_glazed_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "jaipur_blue",
+      "name": "classic_jaipur",
       "partColors": [
-        "#3a6ea5",
-        null
+        "#d8e4ec",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "turquoise_glaze",
+      "name": "sun_weathered",
       "partColors": [
-        "#3f8f96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "ivory_crackle",
+      "name": "chuna_washed",
       "partColors": [
-        "#f0e8d8",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "mustard_glaze",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a441",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "terracotta_glaze",
+      "name": "deep_rust",
       "partColors": [
-        "#c46348",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.18,
-        0.153,
-        0.34
+        0.19175999999999999,
+        0.15095999999999998,
+        0.32899999999999996
       ],
       "pos": [
         0,
-        0.17,
+        0.16449999999999998,
         0
       ],
-      "seg": 6,
-      "smooth": false,
-      "mat": 0
+      "seg": 6
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.194,
-        0.194,
-        0.048
+        0.17135999999999998,
+        0.17135999999999998,
+        0.020999999999999998
       ],
       "pos": [
         0,
-        0.316,
+        0.322,
         0
       ],
-      "seg": 6,
-      "smooth": false,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.155,
-        0.155,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.315,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.18,
-        0.153,
-        0.34
+        0.19175999999999999,
+        0.15095999999999998,
+        0.32899999999999996
       ],
       "pos": [
         0,
-        0.17,
+        0.16449999999999998,
         0
       ],
-      "seg": 6,
-      "smooth": false,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.17135999999999998,
+        0.17135999999999998,
+        0.020999999999999998
+      ],
+      "pos": [
+        0,
+        0.322,
+        0
+      ],
+      "seg": 6
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.18,
-        0.153,
-        0.34
+        0.19175999999999999,
+        0.15095999999999998,
+        0.32899999999999996
       ],
       "pos": [
         0,
-        0.17,
+        0.16449999999999998,
         0
       ],
-      "seg": 5,
-      "smooth": false,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.17135999999999998,
+        0.17135999999999998,
+        0.020999999999999998
+      ],
+      "pos": [
+        0,
+        0.322,
+        0
+      ],
+      "seg": 6
     }
   ],
-  "notes": "Six-sided glazed ceramic pot with crackle finish."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

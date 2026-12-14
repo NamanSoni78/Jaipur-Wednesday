@@ -17,120 +17,166 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/ceramic_glazed_a",
-      "color": "#ffffff",
-      "roughness": 0.28,
-      "metalness": 0.0
+      "name": "ceramic_pot",
+      "color": "#d8e4ec",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "vegetation/ceramic_glazed_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "jaipur_blue",
+      "name": "classic_jaipur",
       "partColors": [
-        "#3a6ea5",
-        null
+        "#d8e4ec",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "turquoise_glaze",
+      "name": "sun_weathered",
       "partColors": [
-        "#3f8f96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "ivory_crackle",
+      "name": "chuna_washed",
       "partColors": [
-        "#f0e8d8",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "mustard_glaze",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a441",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "terracotta_glaze",
+      "name": "deep_rust",
       "partColors": [
-        "#c46348",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.17,
-        0.163,
-        0.44
-      ],
-      "pos": [
-        0,
-        0.22,
-        0
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.108,
+          0.0043
+        ],
+        [
+          0.1112,
+          0.0346
+        ],
+        [
+          0.1512,
+          0.216
+        ],
+        [
+          0.1584,
+          0.3542
+        ],
+        [
+          0.1728,
+          0.3931
+        ],
+        [
+          0.1728,
+          0.4255
+        ],
+        [
+          0.1478,
+          0.432
+        ]
       ],
       "seg": 12,
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.146,
-        0.146,
-        0.03
+        0.1512,
+        0.1512,
+        0.027
       ],
       "pos": [
         0,
-        0.415,
+        0.41400000000000003,
         0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.17,
-        0.163,
-        0.44
+        0.1692,
+        0.11159999999999999,
+        0.432
       ],
       "pos": [
         0,
-        0.22,
+        0.216,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.1512,
+        0.1512,
+        0.027
+      ],
+      "pos": [
+        0,
+        0.41400000000000003,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.17,
-        0.163,
-        0.44
+        0.1692,
+        0.11159999999999999,
+        0.432
       ],
       "pos": [
         0,
-        0.22,
+        0.216,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Modern glazed stoneware cylinder pot for cafés and interiors."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

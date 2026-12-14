@@ -17,128 +17,166 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/growbag_fabric_a",
-      "color": "#ffffff",
-      "roughness": 0.82,
-      "metalness": 0.0
+      "name": "growbag",
+      "color": "#3d5e42",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "vegetation/growbag_fabric_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "hdpe_green",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#3d5e42",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "orange_lining",
+      "name": "sun_weathered",
       "partColors": [
-        "#c78852",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "dusty_black",
+      "name": "chuna_washed",
       "partColors": [
-        "#5c615c",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "sun_faded",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#9eb099",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.154,
-        0.163,
-        0.32
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.154,
+          0.0031
+        ],
+        [
+          0.1586,
+          0.0248
+        ],
+        [
+          0.168,
+          0.1551
+        ],
+        [
+          0.161,
+          0.2544
+        ],
+        [
+          0.1575,
+          0.2823
+        ],
+        [
+          0.1575,
+          0.3055
+        ],
+        [
+          0.1325,
+          0.3102
+        ]
       ],
+      "seg": 12,
       "pos": [
         0,
-        0.16,
+        0,
         0
       ],
-      "seg": 9,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.165,
-        0.157,
-        0.04
+        0.147,
+        0.147,
+        0.0198
       ],
       "pos": [
         0,
-        0.3,
+        0.29700000000000004,
         0
       ],
-      "seg": 9,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.138,
-        0.138,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.295,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.16,
-        0.16,
-        0.32
+        0.161,
+        0.1575,
+        0.3102
       ],
       "pos": [
         0,
-        0.16,
+        0.1551,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.147,
+        0.147,
+        0.0198
+      ],
+      "pos": [
+        0,
+        0.29700000000000004,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.16,
-        0.16,
-        0.32
+        0.161,
+        0.1575,
+        0.3102
       ],
       "pos": [
         0,
-        0.16,
+        0.1551,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Medium rooftop vegetable grow bag common on Jaipur terraces."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

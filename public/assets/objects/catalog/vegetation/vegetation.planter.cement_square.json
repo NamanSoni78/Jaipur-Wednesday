@@ -16,124 +16,202 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/cement_planter_a",
-      "color": "#ffffff",
+      "name": "cement_pot",
+      "color": "#b4afa6",
       "roughness": 0.9,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "tex": "vegetation/cement_planter_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "weathered_raw",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#b4afa6",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "sun_weathered",
       "partColors": [
-        "#d98a96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "chuna_white",
+      "name": "chuna_washed",
       "partColors": [
-        "#e8e2d5",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "terracotta_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#c77355",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.506,
-        0.458,
-        0.506
+        0.5471999999999999,
+        0.07420000000000002,
+        0.5471999999999999
       ],
       "pos": [
         0,
-        0.229,
+        0.03710000000000001,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.55,
-        0.073,
-        0.55
+        0.49019999999999997,
+        0.3392,
+        0.49019999999999997
       ],
       "pos": [
         0,
-        0.484,
+        0.24380000000000002,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
-      "op": "cyl",
+      "op": "box",
+      "mat": 0,
       "size": [
-        0.237,
-        0.237,
-        0.03
+        0.5586,
+        0.11660000000000001,
+        0.06269999999999999
       ],
       "pos": [
         0,
-        0.495,
-        0
+        0.46640000000000004,
+        0.24795
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.5586,
+        0.11660000000000001,
+        0.06269999999999999
       ],
-      "seg": 8,
-      "mat": 1
+      "pos": [
+        0,
+        0.46640000000000004,
+        -0.24795
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.06269999999999999,
+        0.11660000000000001,
+        0.43320000000000003
+      ],
+      "pos": [
+        0.24795,
+        0.46640000000000004,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.06269999999999999,
+        0.11660000000000001,
+        0.43320000000000003
+      ],
+      "pos": [
+        -0.24795,
+        0.46640000000000004,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.42179999999999995,
+        0.053000000000000005,
+        0.42179999999999995
+      ],
+      "pos": [
+        0,
+        0.42400000000000004,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.55,
-        0.52,
-        0.55
+        0.5244,
+        0.46640000000000004,
+        0.5244
       ],
       "pos": [
         0,
-        0.26,
+        0.23320000000000002,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.45599999999999996,
+        0.0424,
+        0.45599999999999996
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.4717,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.55,
-        0.52,
-        0.55
+        0.5244,
+        0.46640000000000004,
+        0.5244
       ],
       "pos": [
         0,
-        0.26,
+        0.23320000000000002,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
-  "notes": "Weathered square concrete planter for commercial entrances."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

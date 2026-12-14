@@ -16,52 +16,54 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/terracotta_aged_a",
-      "color": "#ffffff",
+      "name": "terracotta_aged",
+      "color": "#b26a4a",
       "roughness": 0.88,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "tex": "vegetation/terracotta_aged_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "aged_clay",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#b26a4a",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "kiln_fresh",
+      "name": "sun_weathered",
       "partColors": [
-        "#e89c78",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
       "name": "chuna_washed",
       "partColors": [
-        "#e8dfd0",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "jaipur_pink_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d97b8f",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "dusty_ochre",
+      "name": "deep_rust",
       "partColors": [
-        "#d4a872",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
@@ -74,83 +76,106 @@
           0.0
         ],
         [
-          0.129,
-          0.002
+          0.1248,
+          0.0036
         ],
         [
-          0.175,
-          0.302
+          0.1285,
+          0.0284
         ],
         [
-          0.198,
-          0.317
+          0.1747,
+          0.1776
         ],
         [
-          0.198,
-          0.358
+          0.183,
+          0.2913
         ],
         [
-          0.167,
-          0.36
+          0.1997,
+          0.3232
+        ],
+        [
+          0.1997,
+          0.3499
+        ],
+        [
+          0.1747,
+          0.3552
         ]
       ],
+      "seg": 12,
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.163,
-        0.163,
-        0.03
+        0.17472,
+        0.17472,
+        0.022199999999999998
       ],
       "pos": [
         0,
-        0.335,
+        0.34040000000000004,
         0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.19,
-        0.129,
-        0.36
+        0.19551999999999997,
+        0.12896,
+        0.35519999999999996
       ],
       "pos": [
         0,
-        0.18,
+        0.17759999999999998,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.17472,
+        0.17472,
+        0.022199999999999998
+      ],
+      "pos": [
+        0,
+        0.34040000000000004,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.19,
-        0.129,
-        0.36
+        0.19551999999999997,
+        0.12896,
+        0.35519999999999996
       ],
       "pos": [
         0,
-        0.18,
+        0.17759999999999998,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Old weathered clay gamla with dark monsoon damp streaks."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

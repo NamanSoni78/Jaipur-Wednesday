@@ -17,135 +17,165 @@
   ],
   "materials": [
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#ffffff",
-      "roughness": 0.45,
+      "name": "plastic_pot",
+      "color": "#a84432",
+      "roughness": 0.52,
       "metalness": 0.0
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "terracotta_red",
+      "name": "classic_jaipur",
       "partColors": [
-        "#c45b43",
-        null
+        "#a84432",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "garden_green",
+      "name": "sun_weathered",
       "partColors": [
-        "#4c7a4c",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "bazaar_blue",
+      "name": "chuna_washed",
       "partColors": [
-        "#3a6b99",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "marigold_yellow",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a326",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "faded_pink",
+      "name": "deep_rust",
       "partColors": [
-        "#d97b8f",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.16,
-        0.109,
-        0.3
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.108,
+          0.003
+        ],
+        [
+          0.1112,
+          0.0238
+        ],
+        [
+          0.1512,
+          0.1488
+        ],
+        [
+          0.1584,
+          0.244
+        ],
+        [
+          0.1728,
+          0.2708
+        ],
+        [
+          0.1728,
+          0.2931
+        ],
+        [
+          0.1478,
+          0.2976
+        ]
       ],
+      "seg": 12,
       "pos": [
         0,
-        0.15,
+        0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.17,
-        0.17,
-        0.03
+        0.1512,
+        0.1512,
+        0.0186
       ],
       "pos": [
         0,
-        0.285,
+        0.2852,
         0
       ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.138,
-        0.138,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.275,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.16,
-        0.109,
-        0.3
+        0.1692,
+        0.11159999999999999,
+        0.2976
       ],
       "pos": [
         0,
-        0.15,
+        0.1488,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.1512,
+        0.1512,
+        0.0186
+      ],
+      "pos": [
+        0,
+        0.2852,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.16,
-        0.109,
-        0.3
+        0.1692,
+        0.11159999999999999,
+        0.2976
       ],
       "pos": [
         0,
-        0.15,
+        0.1488,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Molded plastic terrace flower pot in Jaipur bazaar colors."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

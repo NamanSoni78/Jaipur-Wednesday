@@ -17,128 +17,166 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/growbag_fabric_a",
-      "color": "#ffffff",
-      "roughness": 0.82,
-      "metalness": 0.0
+      "name": "growbag",
+      "color": "#3d5e42",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "vegetation/growbag_fabric_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "hdpe_green",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#3d5e42",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "orange_lining",
+      "name": "sun_weathered",
       "partColors": [
-        "#c78852",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "dusty_black",
+      "name": "chuna_washed",
       "partColors": [
-        "#5c615c",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "sun_faded",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#9eb099",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.221,
-        0.235,
-        0.44
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2174,
+          0.0042
+        ],
+        [
+          0.2239,
+          0.0338
+        ],
+        [
+          0.2371,
+          0.2115
+        ],
+        [
+          0.2272,
+          0.3469
+        ],
+        [
+          0.2223,
+          0.3849
+        ],
+        [
+          0.2223,
+          0.4167
+        ],
+        [
+          0.1973,
+          0.423
+        ]
       ],
+      "seg": 12,
       "pos": [
         0,
-        0.22,
+        0,
         0
       ],
-      "seg": 9,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.237,
-        0.225,
-        0.04
+        0.20748,
+        0.20748,
+        0.027
       ],
       "pos": [
         0,
-        0.42,
+        0.405,
         0
       ],
-      "seg": 9,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.198,
-        0.198,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.415,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.23,
-        0.23,
-        0.44
+        0.22724,
+        0.2223,
+        0.423
       ],
       "pos": [
         0,
-        0.22,
+        0.2115,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.20748,
+        0.20748,
+        0.027
+      ],
+      "pos": [
+        0,
+        0.405,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.23,
-        0.23,
-        0.44
+        0.22724,
+        0.2223,
+        0.423
       ],
       "pos": [
         0,
-        0.22,
+        0.2115,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Large deep terrace grow bag for tomatoes, brinjal, or dwarf citrus."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

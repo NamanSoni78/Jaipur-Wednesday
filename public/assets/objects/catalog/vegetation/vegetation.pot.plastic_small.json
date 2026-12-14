@@ -17,135 +17,165 @@
   ],
   "materials": [
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#ffffff",
-      "roughness": 0.45,
+      "name": "plastic_pot",
+      "color": "#a84432",
+      "roughness": 0.52,
       "metalness": 0.0
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "terracotta_red",
+      "name": "classic_jaipur",
       "partColors": [
-        "#c45b43",
-        null
+        "#a84432",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "garden_green",
+      "name": "sun_weathered",
       "partColors": [
-        "#4c7a4c",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "bazaar_blue",
+      "name": "chuna_washed",
       "partColors": [
-        "#3a6b99",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "marigold_yellow",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a326",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "faded_pink",
+      "name": "deep_rust",
       "partColors": [
-        "#d97b8f",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.1,
-        0.068,
-        0.18
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0696,
+          0.0018
+        ],
+        [
+          0.0717,
+          0.0146
+        ],
+        [
+          0.0974,
+          0.0912
+        ],
+        [
+          0.1021,
+          0.1496
+        ],
+        [
+          0.1114,
+          0.166
+        ],
+        [
+          0.1114,
+          0.1797
+        ],
+        [
+          0.0864,
+          0.1824
+        ]
       ],
+      "seg": 12,
       "pos": [
         0,
-        0.09,
+        0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.106,
-        0.106,
-        0.018
+        0.09744,
+        0.09744,
+        0.0114
       ],
       "pos": [
         0,
-        0.171,
+        0.1748,
         0
       ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.086,
-        0.086,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.155,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.1,
-        0.068,
-        0.18
+        0.10904,
+        0.07192,
+        0.1824
       ],
       "pos": [
         0,
-        0.09,
+        0.0912,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.09744,
+        0.09744,
+        0.0114
+      ],
+      "pos": [
+        0,
+        0.1748,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.1,
-        0.068,
-        0.18
+        0.10904,
+        0.07192,
+        0.1824
       ],
       "pos": [
         0,
-        0.09,
+        0.0912,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Lightweight colorful plastic balcony nursery pot."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }
