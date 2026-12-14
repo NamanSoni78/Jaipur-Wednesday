@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "plumbing",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.244,
@@ -26,7 +25,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "samples/rust_metal_a",
@@ -44,7 +43,7 @@
       "tex": "rooftop/drain_grate_cutout",
       "color": "#ffffff",
       "roughness": 0.7,
-      "metalness": 0.65,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -82,13 +81,14 @@
         0.12,
         0.08
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 0,
       "rot": [
         96.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -118,13 +118,14 @@
         0.12,
         0.08
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         96.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -160,8 +161,55 @@
         96.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
-  "notes": "Indian rooftop drainage & water-supply plumbing module (khurra_pvc)."
+  "notes": "Indian rooftop drainage & water-supply plumbing module (khurra_pvc).",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

@@ -51,7 +51,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/terracotta_pot_a",
@@ -150,8 +150,9 @@
         0.21,
         -0.105
       ],
-      "seg": 5,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -165,8 +166,9 @@
         0.21,
         -0.105
       ],
-      "seg": 5,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -180,8 +182,9 @@
         0.21,
         0.695
       ],
-      "seg": 5,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -195,8 +198,9 @@
         0.21,
         0.695
       ],
-      "seg": 5,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "box",
@@ -314,8 +318,9 @@
         0.95,
         -1.005
       ],
-      "seg": 5,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -329,8 +334,9 @@
         0.95,
         -1.005
       ],
-      "seg": 5,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "tube",
@@ -367,8 +373,9 @@
         0.14,
         0.395
       ],
-      "seg": 6,
-      "mat": 6
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
     },
     {
       "op": "plane",
@@ -395,8 +402,9 @@
         0.14,
         0.865
       ],
-      "seg": 6,
-      "mat": 6
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
     },
     {
       "op": "plane",
@@ -410,6 +418,20 @@
         0.865
       ],
       "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.04,
+        0.76
+      ],
+      "pos": [
+        1.2225,
+        0.02,
+        -0.505
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -464,5 +486,63 @@
       "mat": 0
     }
   ],
-  "notes": "Complete Jaipur summer terrace social setup: desert cooler + woven charpai cot + plastic chair + clothesline poles + terracotta marigold pots."
+  "notes": "Complete Jaipur summer terrace social setup: desert cooler + woven charpai cot + plastic chair + clothesline poles + terracotta marigold pots. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e69ca8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#cfa872",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#aeb4ba",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

@@ -8,8 +8,7 @@
     "structure",
     "pigeon",
     "kabootar",
-    "jaipur",
-    "class:default"
+    "jaipur"
   ],
   "bbox": [
     1.054,
@@ -27,13 +26,13 @@
       "tex": "rooftop/corrugated_sheet_a",
       "color": "#c4cacf",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/wire_mesh_cutout",
       "color": "#ffffff",
       "roughness": 0.55,
-      "metalness": 0.7,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -83,13 +82,14 @@
         0.17,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -103,13 +103,14 @@
         0.17,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -123,13 +124,14 @@
         0.17,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -159,13 +161,14 @@
         0.17,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -179,13 +182,14 @@
         0.17,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -199,13 +203,14 @@
         0.17,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -241,7 +246,8 @@
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -261,7 +267,8 @@
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -281,8 +288,55 @@
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
-  "notes": "Jaipur old-city pigeon-keeping structure (matka3). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur."
+  "notes": "Jaipur old-city pigeon-keeping structure (matka3). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e8a0ac",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e6dfd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_buff",
+      "partColors": [
+        "#d6b078",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_mint",
+      "partColors": [
+        "#a8bdb0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

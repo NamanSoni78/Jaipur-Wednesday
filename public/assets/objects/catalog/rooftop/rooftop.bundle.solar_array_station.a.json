@@ -26,7 +26,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/concrete_rcc_a",
@@ -248,13 +248,14 @@
         1.38,
         -0.65
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 3,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -402,13 +403,14 @@
         1.38,
         -0.65
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 3,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -468,7 +470,8 @@
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -490,5 +493,51 @@
       ]
     }
   ],
-  "notes": "Modern Jaipur rooftop solar kit: elevated walkable 2x2 PV pergola array + inverter combiner box + 200 LPD ETC solar water heater."
+  "notes": "Modern Jaipur rooftop solar kit: elevated walkable 2x2 PV pergola array + inverter combiner box + 200 LPD ETC solar water heater. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e69ca8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#cfa872",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#aeb4ba",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

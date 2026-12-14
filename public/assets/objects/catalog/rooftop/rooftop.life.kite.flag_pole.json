@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "jaipur",
-    "terrace",
-    "class:default"
+    "terrace"
   ],
   "bbox": [
     0.495,
@@ -25,8 +24,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     },
     {
       "tex": "samples/teak_panel_a",
@@ -72,8 +71,9 @@
         1.4,
         0.0
       ],
-      "seg": 6,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "plane",
@@ -108,8 +108,9 @@
         1.4,
         0.0
       ],
-      "seg": 4,
-      "mat": 4
+      "seg": 8,
+      "mat": 4,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -126,8 +127,59 @@
         0.0
       ],
       "seg": 4,
-      "mat": 4
+      "mat": 4,
+      "smooth": true
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (kite_pole)."
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (kite_pole). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

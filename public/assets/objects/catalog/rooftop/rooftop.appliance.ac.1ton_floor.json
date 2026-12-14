@@ -35,22 +35,37 @@
       "metalness": 0.35
     },
     {
-      "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
-      "roughness": 0.45,
-      "metalness": 0.72
+      "tex": "rooftop/ac_rust_streak_a",
+      "color": "#e8e4da",
+      "roughness": 0.65,
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/corrugated_sheet_a",
       "color": "#c4cacf",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.42
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#26282a",
       "roughness": 0.52,
       "metalness": 0.0
+    },
+    {
+      "color": "#24272b",
+      "roughness": 0.5,
+      "metalness": 0.36
+    },
+    {
+      "color": "#a85c3a",
+      "roughness": 0.44,
+      "metalness": 0.45
+    },
+    {
+      "color": "#cfd4d9",
+      "roughness": 0.44,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -58,6 +73,9 @@
       "name": "off_white",
       "partColors": [
         "#dedbd0",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -73,6 +91,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -84,6 +105,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -91,6 +115,9 @@
       "name": "warm_beige",
       "partColors": [
         "#c9bea8",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -199,6 +226,185 @@
         0.145
       ],
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1872,
+        0.1872,
+        0.018
+      ],
+      "seg": 20,
+      "smooth": true,
+      "pos": [
+        -0.0864,
+        0.26,
+        0.144
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0412,
+        0.0412,
+        0.024
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        -0.0864,
+        0.26,
+        0.148
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.738,
+        0.018,
+        0.298
+      ],
+      "pos": [
+        0.0,
+        0.524,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1348,
+        0.0412,
+        0.008
+      ],
+      "pos": [
+        -0.0105,
+        0.2803,
+        0.151
+      ],
+      "rot": [
+        18,
+        0,
+        15
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1348,
+        0.0412,
+        0.008
+      ],
+      "pos": [
+        -0.142,
+        0.3156,
+        0.151
+      ],
+      "rot": [
+        18,
+        0,
+        135
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1348,
+        0.0412,
+        0.008
+      ],
+      "pos": [
+        -0.1067,
+        0.1841,
+        0.151
+      ],
+      "rot": [
+        18,
+        0,
+        255
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.0864,
+        0.26,
+        0.161
+      ],
+      "size": [
+        0.3594,
+        0.007,
+        0.007
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.0864,
+        0.26,
+        0.161
+      ],
+      "size": [
+        0.007,
+        0.3594,
+        0.007
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.0864,
+        0.26,
+        0.161
+      ],
+      "rot": [
+        0,
+        0,
+        45
+      ],
+      "size": [
+        0.3594,
+        0.006,
+        0.006
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.0864,
+        0.26,
+        0.161
+      ],
+      "rot": [
+        0,
+        0,
+        -45
+      ],
+      "size": [
+        0.3594,
+        0.006,
+        0.006
+      ]
     }
   ],
   "lod1": [
@@ -233,5 +439,5 @@
       "mat": 0
     }
   ],
-  "notes": "Indian split/commercial AC outdoor condenser unit (floor). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+  "notes": "Indian split/commercial AC outdoor condenser unit (floor). Reference: Voltas/Daikin/LG rooftop installations across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

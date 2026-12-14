@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "rooftop/mesh_dish_cutout",
-      "color": "#5c646c",
+      "color": "#cfd5dc",
       "roughness": 0.6,
-      "metalness": 0.65,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -35,7 +35,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/concrete_rcc_a",
@@ -52,8 +52,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     }
   ],
   "parts": [
@@ -83,8 +83,9 @@
         0.78,
         -0.53
       ],
-      "seg": 6,
-      "mat": 2
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -111,7 +112,7 @@
         1.2,
         -0.48
       ],
-      "seg": 10,
+      "seg": 20,
       "mat": 0,
       "rot": [
         52.0,
@@ -131,13 +132,14 @@
         1.6,
         0.02
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         52.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -193,8 +195,9 @@
         0.46,
         -0.73
       ],
-      "seg": 5,
-      "mat": 2
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -221,7 +224,7 @@
         0.92,
         -0.71
       ],
-      "seg": 8,
+      "seg": 20,
       "mat": 1,
       "rot": [
         55.0,
@@ -260,13 +263,14 @@
         0.94,
         -0.37
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         65.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -280,8 +284,9 @@
         0.46,
         -0.73
       ],
-      "seg": 5,
-      "mat": 2
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -308,7 +313,7 @@
         0.92,
         -0.71
       ],
-      "seg": 8,
+      "seg": 20,
       "mat": 1,
       "rot": [
         55.0,
@@ -347,13 +352,14 @@
         0.94,
         -0.37
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         65.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -367,8 +373,9 @@
         0.46,
         -0.73
       ],
-      "seg": 5,
-      "mat": 2
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -395,7 +402,7 @@
         0.92,
         -0.71
       ],
-      "seg": 8,
+      "seg": 20,
       "mat": 1,
       "rot": [
         55.0,
@@ -434,13 +441,14 @@
         0.94,
         -0.37
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         65.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -454,8 +462,9 @@
         1.4,
         0.37
       ],
-      "seg": 5,
-      "mat": 2
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -469,13 +478,14 @@
         2.7,
         0.37
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 5,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -489,13 +499,14 @@
         2.7,
         0.07
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -509,13 +520,14 @@
         2.7,
         0.57
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -572,7 +584,7 @@
         1.2,
         -0.48
       ],
-      "seg": 5,
+      "seg": 10,
       "mat": 0,
       "rot": [
         52.0,
@@ -621,7 +633,7 @@
         1.2,
         -0.48
       ],
-      "seg": 4,
+      "seg": 5,
       "mat": 0,
       "rot": [
         52.0,
@@ -630,5 +642,51 @@
       ]
     }
   ],
-  "notes": "HERO justification: dense urban Jaipur rooftop telecom/TV corner (1.8m C-band dish + 3 offset DTH dishes + Yagi TV mast + coax junction box)."
+  "notes": "HERO justification: dense urban Jaipur rooftop telecom/TV corner (1.8m C-band dish + 3 offset DTH dishes + Yagi TV mast + coax junction box). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e69ca8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#cfa872",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#aeb4ba",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

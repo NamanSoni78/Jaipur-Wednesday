@@ -7,8 +7,7 @@
     "exterior",
     "solar",
     "electrical",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     2.404,
@@ -20,7 +19,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/concrete_rcc_a",
@@ -91,13 +90,14 @@
         0.16,
         -0.03
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 2,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -111,13 +111,14 @@
         0.16,
         0.03
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 2,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -176,13 +177,14 @@
         0.16,
         -0.03
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 2,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -196,13 +198,14 @@
         0.16,
         0.03
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 2,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -221,5 +224,39 @@
       "mat": 0
     }
   ],
-  "notes": "Rooftop solar electrical/lighting component (conduit). Reference: Jaipur domestic solar rooftop installations."
+  "notes": "Rooftop solar electrical/lighting component (conduit). Reference: Jaipur domestic solar rooftop installations.",
+  "variants": [
+    {
+      "name": "galv_silver",
+      "partColors": [
+        "#b8bec4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal_frame",
+      "partColors": [
+        "#464d56",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cream",
+      "partColors": [
+        "#ddd5c4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#966044",
+        null,
+        null
+      ]
+    }
+  ]
 }

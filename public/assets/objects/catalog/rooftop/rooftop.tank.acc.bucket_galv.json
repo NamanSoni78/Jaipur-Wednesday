@@ -7,8 +7,7 @@
     "exterior",
     "tank",
     "utility",
-    "plumbing",
-    "class:default"
+    "plumbing"
   ],
   "bbox": [
     0.344,
@@ -18,97 +17,199 @@
   "materials": [
     {
       "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
+      "color": "#b8bec4",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.45
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#d44a38",
       "roughness": 0.52,
       "metalness": 0.0
+    },
+    {
+      "color": "#1a1e24",
+      "roughness": 0.9,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.16,
-        0.12,
-        0.3
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.12,
+          0.002
+        ],
+        [
+          0.16,
+          0.27
+        ],
+        [
+          0.168,
+          0.282
+        ],
+        [
+          0.168,
+          0.2988
+        ],
+        [
+          0.0,
+          0.3
+        ]
       ],
       "pos": [
         0.0,
-        0.15,
+        0.0,
         0.0
       ],
-      "seg": 8,
+      "seg": 20,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.17,
-        0.17,
-        0.025
+        0.145,
+        0.145,
+        0.008
       ],
       "pos": [
         0.0,
-        0.3,
+        0.302,
         0.0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.012,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.15
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
-      "op": "cyl",
-      "size": [
-        0.16,
-        0.12,
-        0.3
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.12,
+          0.002
+        ],
+        [
+          0.16,
+          0.27
+        ],
+        [
+          0.168,
+          0.282
+        ],
+        [
+          0.168,
+          0.2988
+        ],
+        [
+          0.0,
+          0.3
+        ]
       ],
       "pos": [
         0.0,
-        0.15,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.17,
-        0.17,
-        0.025
-      ],
-      "pos": [
         0.0,
-        0.3,
         0.0
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 0
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.16,
-        0.12,
-        0.3
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.12,
+          0.002
+        ],
+        [
+          0.16,
+          0.27
+        ],
+        [
+          0.168,
+          0.282
+        ],
+        [
+          0.168,
+          0.2988
+        ],
+        [
+          0.0,
+          0.3
+        ]
       ],
       "pos": [
         0.0,
-        0.15,
+        0.0,
         0.0
       ],
-      "seg": 4,
+      "seg": 5,
       "mat": 0
     }
   ],
-  "notes": "Jaipur rooftop water-storage accessory (bucket_galv). Reference: domestic terrace plumbing and utility setups."
+  "notes": "Jaipur rooftop water-storage accessory (bucket_galv). Reference: domestic terrace plumbing and utility setups.",
+  "variants": [
+    {
+      "name": "plastic_red",
+      "partColors": [
+        "#c94238",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "royal_blue",
+      "partColors": [
+        "#2f6cb0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_green",
+      "partColors": [
+        "#348a7e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#d99224",
+        null,
+        null
+      ]
+    }
+  ]
 }

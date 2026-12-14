@@ -7,8 +7,7 @@
     "exterior",
     "parapet",
     "wall",
-    "residential",
-    "class:default"
+    "residential"
   ],
   "bbox": [
     3.024,
@@ -17,8 +16,8 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f2e2e5",
       "roughness": 0.92,
       "metalness": 0.0
     },
@@ -27,6 +26,10 @@
       "color": "#bdb6aa",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
     }
   ],
   "variants": [
@@ -34,6 +37,7 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
+        null,
         null
       ]
     },
@@ -41,6 +45,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ebe5d8",
+        null,
         null
       ]
     },
@@ -48,6 +53,7 @@
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
+        null,
         null
       ]
     },
@@ -55,6 +61,7 @@
       "name": "terracotta_pink",
       "partColors": [
         "#d67c8a",
+        null,
         null
       ]
     },
@@ -62,6 +69,7 @@
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
+        null,
         null
       ]
     }
@@ -150,6 +158,62 @@
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.516,
+        0.075,
+        0.176
+      ],
+      "pos": [
+        -0.75,
+        0.038,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.514,
+        0.045,
+        0.174
+      ],
+      "pos": [
+        -0.75,
+        0.89,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.516,
+        0.075,
+        0.176
+      ],
+      "pos": [
+        0.75,
+        0.038,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.514,
+        0.045,
+        0.174
+      ],
+      "pos": [
+        0.75,
+        1.19,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -240,5 +304,5 @@
       "mat": 0
     }
   ],
-  "notes": "Jaipur terrace parapet step module. Reference: Pink City & C-Scheme residential roofs."
+  "notes": "Jaipur terrace parapet step module. Reference: Pink City & C-Scheme residential roofs. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

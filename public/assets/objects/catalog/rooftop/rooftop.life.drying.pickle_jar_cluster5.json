@@ -8,7 +8,7 @@
     "life",
     "drying",
     "jaipur",
-    "class:detail"
+    "class:hero"
   ],
   "bbox": [
     1.077,
@@ -19,8 +19,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     },
     {
       "tex": "samples/teak_panel_a",
@@ -97,7 +97,7 @@
         0.0,
         -0.1992
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 4
     },
     {
@@ -112,8 +112,9 @@
         0.36,
         -0.1992
       ],
-      "seg": 6,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -152,7 +153,7 @@
         0.0,
         0.0808
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 4
     },
     {
@@ -167,8 +168,9 @@
         0.3192,
         0.0808
       ],
-      "seg": 6,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -207,7 +209,7 @@
         0.0,
         -0.1792
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 4
     },
     {
@@ -222,8 +224,9 @@
         0.3872,
         -0.1792
       ],
-      "seg": 6,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -262,7 +265,7 @@
         0.0,
         0.0408
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 4
     },
     {
@@ -277,8 +280,9 @@
         0.3396,
         0.0408
       ],
-      "seg": 6,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -317,7 +321,7 @@
         0.0,
         0.2208
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 4
     },
     {
@@ -332,8 +336,9 @@
         0.2988,
         0.2208
       ],
-      "seg": 6,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -374,7 +379,7 @@
         0.0,
         -0.1992
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 4
     },
     {
@@ -414,7 +419,7 @@
         0.0,
         0.0808
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 4
     },
     {
@@ -454,7 +459,7 @@
         0.0,
         -0.1792
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 4
     },
     {
@@ -494,7 +499,7 @@
         0.0,
         0.0408
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 4
     },
     {
@@ -534,7 +539,7 @@
         0.0,
         0.2208
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 4
     }
   ],
@@ -576,7 +581,47 @@
         0.0,
         -0.1992
       ],
-      "seg": 4,
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.076,
+          0.002
+        ],
+        [
+          0.1056,
+          0.1346
+        ],
+        [
+          0.1003,
+          0.2244
+        ],
+        [
+          0.0655,
+          0.2633
+        ],
+        [
+          0.0718,
+          0.2992
+        ],
+        [
+          0.0,
+          0.3012
+        ]
+      ],
+      "pos": [
+        -0.1364,
+        0.0,
+        0.0808
+      ],
+      "seg": 5,
       "mat": 4
     },
     {
@@ -616,7 +661,7 @@
         0.0,
         -0.1792
       ],
-      "seg": 4,
+      "seg": 5,
       "mat": 4
     },
     {
@@ -656,9 +701,99 @@
         0.0,
         0.0408
       ],
-      "seg": 4,
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0708,
+          0.002
+        ],
+        [
+          0.0984,
+          0.1255
+        ],
+        [
+          0.0935,
+          0.2091
+        ],
+        [
+          0.061,
+          0.2453
+        ],
+        [
+          0.0669,
+          0.2788
+        ],
+        [
+          0.0,
+          0.2808
+        ]
+      ],
+      "pos": [
+        0.0036,
+        0.0,
+        0.2208
+      ],
+      "seg": 5,
       "mat": 4
     }
   ],
-  "notes": "Authentic Indian rooftop domestic drying/sun-curing prop (jar5). Reference: Jaipur summer terrace papad/achaar/charpai culture."
+  "notes": "Authentic Indian rooftop domestic drying/sun-curing prop (jar5). Reference: Jaipur summer terrace papad/achaar/charpai culture. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

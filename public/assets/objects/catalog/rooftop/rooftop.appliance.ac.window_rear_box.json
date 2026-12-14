@@ -8,7 +8,7 @@
     "appliance",
     "ac",
     "hvac",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.674,
@@ -35,22 +35,37 @@
       "metalness": 0.35
     },
     {
-      "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
-      "roughness": 0.45,
-      "metalness": 0.72
+      "tex": "rooftop/ac_rust_streak_a",
+      "color": "#e8e4da",
+      "roughness": 0.65,
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/corrugated_sheet_a",
       "color": "#c4cacf",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.42
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#26282a",
       "roughness": 0.52,
       "metalness": 0.0
+    },
+    {
+      "color": "#24272b",
+      "roughness": 0.5,
+      "metalness": 0.36
+    },
+    {
+      "color": "#a85c3a",
+      "roughness": 0.44,
+      "metalness": 0.45
+    },
+    {
+      "color": "#cfd4d9",
+      "roughness": 0.44,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -58,6 +73,9 @@
       "name": "off_white",
       "partColors": [
         "#dedbd0",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -73,6 +91,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -84,6 +105,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -91,6 +115,9 @@
       "name": "warm_beige",
       "partColors": [
         "#c9bea8",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -145,6 +172,62 @@
         0.0
       ],
       "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1634,
+        0.1634,
+        0.018
+      ],
+      "seg": 20,
+      "smooth": true,
+      "pos": [
+        -0.0792,
+        0.215,
+        0.214
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0359,
+        0.0359,
+        0.024
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        -0.0792,
+        0.215,
+        0.218
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.678,
+        0.018,
+        0.438
+      ],
+      "pos": [
+        0.0,
+        0.434,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -179,5 +262,5 @@
       "mat": 0
     }
   ],
-  "notes": "Indian split/commercial AC outdoor condenser unit (window_ac). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+  "notes": "Indian split/commercial AC outdoor condenser unit (window_ac). Reference: Voltas/Daikin/LG rooftop installations across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

@@ -25,8 +25,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     },
     {
       "tex": "samples/teak_panel_a",
@@ -35,9 +35,9 @@
       "metalness": 0.0
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#b83c32",
-      "roughness": 0.52,
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e0dcd2",
+      "roughness": 0.45,
       "metalness": 0.0
     },
     {
@@ -61,48 +61,60 @@
   ],
   "variants": [
     {
-      "name": "maroon_red",
+      "name": "nilkamal_white",
       "partColors": [
         null,
         null,
         null,
-        "#9e3430",
+        "#e0dcd2",
         null,
         null,
         null
       ]
     },
     {
-      "name": "plastic_white",
+      "name": "plastic_blue",
       "partColors": [
         null,
         null,
         null,
-        "#e2dfd8",
+        "#326eb5",
         null,
         null,
         null
       ]
     },
     {
-      "name": "brown",
+      "name": "terracotta_brown",
       "partColors": [
         null,
         null,
         null,
-        "#6b4c35",
+        "#9e5038",
         null,
         null,
         null
       ]
     },
     {
-      "name": "royal_blue",
+      "name": "sage_green",
       "partColors": [
         null,
         null,
         null,
-        "#2e5484",
+        "#5a8c6a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "plastic_red",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#c43e36",
         null,
         null,
         null
@@ -113,47 +125,33 @@
     {
       "op": "box",
       "size": [
-        0.46,
-        0.04,
-        0.44
+        0.45,
+        0.036,
+        0.43
       ],
       "pos": [
         0.0,
         0.44,
-        0.0152
+        0.015
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.46,
-        0.44,
-        0.04
+        0.045,
+        0.43,
+        0.035
       ],
       "pos": [
-        0.0,
-        0.66,
-        -0.1848
+        -0.2,
+        0.655,
+        -0.185
       ],
-      "mat": 3,
       "rot": [
         -8.0,
         0.0,
         0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        0.44,
-        0.04
-      ],
-      "pos": [
-        -0.2,
-        0.22,
-        -0.1748
       ],
       "mat": 3,
       "mirror": "x"
@@ -161,14 +159,38 @@
     {
       "op": "box",
       "size": [
-        0.04,
         0.44,
-        0.04
+        0.08,
+        0.035
       ],
       "pos": [
-        -0.2,
-        0.22,
-        0.2052
+        0.0,
+        0.835,
+        -0.205
+      ],
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.34,
+        0.025
+      ],
+      "pos": [
+        -0.09,
+        0.65,
+        -0.185
+      ],
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
       ],
       "mat": 3,
       "mirror": "x"
@@ -176,14 +198,78 @@
     {
       "op": "box",
       "size": [
-        0.04,
-        0.03,
-        0.42
+        0.055,
+        0.34,
+        0.025
       ],
       "pos": [
-        -0.22,
+        0.0,
+        0.65,
+        -0.185
+      ],
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.44,
+        0.038
+      ],
+      "pos": [
+        -0.195,
+        0.22,
+        -0.17
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.44,
+        0.038
+      ],
+      "pos": [
+        -0.195,
+        0.22,
+        0.2
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.4
+      ],
+      "pos": [
+        -0.215,
         0.62,
-        0.0152
+        0.015
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.18,
+        0.034
+      ],
+      "pos": [
+        -0.21,
+        0.53,
+        0.18
       ],
       "mat": 3,
       "mirror": "x"
@@ -193,47 +279,33 @@
     {
       "op": "box",
       "size": [
-        0.46,
-        0.04,
-        0.44
+        0.45,
+        0.036,
+        0.43
       ],
       "pos": [
         0.0,
         0.44,
-        0.0152
+        0.015
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.46,
-        0.44,
-        0.04
+        0.045,
+        0.43,
+        0.035
       ],
       "pos": [
-        0.0,
-        0.66,
-        -0.1848
+        -0.2,
+        0.655,
+        -0.185
       ],
-      "mat": 3,
       "rot": [
         -8.0,
         0.0,
         0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        0.44,
-        0.04
-      ],
-      "pos": [
-        -0.2,
-        0.22,
-        -0.1748
       ],
       "mat": 3,
       "mirror": "x"
@@ -241,14 +313,48 @@
     {
       "op": "box",
       "size": [
-        0.04,
         0.44,
-        0.04
+        0.08,
+        0.035
       ],
       "pos": [
-        -0.2,
+        0.0,
+        0.835,
+        -0.205
+      ],
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.44,
+        0.038
+      ],
+      "pos": [
+        -0.195,
         0.22,
-        0.2052
+        -0.17
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.44,
+        0.038
+      ],
+      "pos": [
+        -0.195,
+        0.22,
+        0.2
       ],
       "mat": 3,
       "mirror": "x"
@@ -258,36 +364,17 @@
     {
       "op": "box",
       "size": [
-        0.46,
-        0.04,
-        0.44
+        0.45,
+        0.036,
+        0.43
       ],
       "pos": [
         0.0,
         0.44,
-        0.0152
+        0.015
       ],
       "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.44,
-        0.04
-      ],
-      "pos": [
-        0.0,
-        0.66,
-        -0.1848
-      ],
-      "mat": 3,
-      "rot": [
-        -8.0,
-        0.0,
-        0.0
-      ]
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (chair1)."
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (chair1). Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

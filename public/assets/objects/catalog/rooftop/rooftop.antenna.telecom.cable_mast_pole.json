@@ -8,7 +8,7 @@
     "antenna",
     "telecom",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.454,
@@ -18,158 +18,407 @@
   "materials": [
     {
       "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
+      "color": "#9ca4ac",
+      "roughness": 0.42,
+      "metalness": 0.8
+    },
+    {
+      "color": "#e4e7ea",
+      "roughness": 0.36,
+      "metalness": 0.12
+    },
+    {
+      "color": "#202326",
+      "roughness": 0.62,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#7b4e38",
+      "roughness": 0.78,
+      "metalness": 0.55
+    },
+    {
+      "color": "#ff2424",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ff1e1e",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#26e870",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#1de060",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#d63b2f",
       "roughness": 0.45,
-      "metalness": 0.72
-    },
-    {
-      "tex": "samples/paint_worn_a",
-      "color": "#e4e2dc",
-      "roughness": 0.55,
-      "metalness": 0.25
-    },
-    {
-      "tex": "samples/plastic_worn_a",
-      "color": "#26282a",
-      "roughness": 0.52,
-      "metalness": 0.0
-    },
-    {
-      "tex": "rooftop/elec_panel_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
       "metalness": 0.3
-    },
-    {
-      "color": "#ff2a20",
-      "emissive": "#ff2a20",
-      "emissiveIntensity": 3.5,
-      "roughness": 0.3,
-      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.24,
-        0.05,
-        0.24
-      ],
       "pos": [
-        0.0,
+        0,
         0.025,
-        0.0
+        0
       ],
-      "mat": 0
+      "size": [
+        0.3859,
+        0.05,
+        0.2074
+      ],
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.028,
-        0.032,
-        2.6
-      ],
       "pos": [
-        0.0,
-        1.32,
-        0.0
+        -0.1466,
+        0.06,
+        -0.0788
       ],
-      "seg": 6,
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        0.45,
-        0.03,
+        0.014,
+        0.014,
         0.03
       ],
-      "pos": [
-        0.0,
-        2.48,
-        0.0
-      ],
-      "mat": 0
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
+      "pos": [
+        -0.1466,
+        0.06,
+        0.0788
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.1466,
+        0.06,
+        -0.0788
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.1466,
+        0.06,
+        0.0788
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.241,
+        0
+      ],
+      "size": [
+        0.018,
+        0.026,
+        2.402
+      ],
+      "seg": 12,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.8736,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.3843
+      ],
+      "seg": 12,
+      "mat": 6,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.4412,
+        0
+      ],
       "size": [
         0.025,
         0.025,
-        0.07
+        0.3363
       ],
+      "seg": 12,
+      "mat": 1,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
       "pos": [
-        -0.18,
-        2.53,
-        0.0
+        0.03,
+        1.1049,
+        0
+      ],
+      "size": [
+        0.008,
+        0.008,
+        2.1138
       ],
       "seg": 6,
-      "mat": 1,
-      "mirror": "x"
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        0.3,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        0.7804,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        1.2608,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        1.7412,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        2.452,
+        0
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.06
+      ],
+      "seg": 10,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        2.502,
+        0
+      ],
+      "size": [
+        0.046
+      ],
+      "seg": 10,
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.24,
-        0.05,
-        0.24
-      ],
       "pos": [
-        0.0,
+        0,
         0.025,
-        0.0
+        0
       ],
-      "mat": 0
+      "size": [
+        0.3859,
+        0.05,
+        0.2074
+      ],
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.028,
-        0.032,
-        2.6
-      ],
       "pos": [
-        0.0,
-        1.32,
-        0.0
+        0,
+        1.241,
+        0
+      ],
+      "size": [
+        0.018,
+        0.026,
+        2.402
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.8736,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.3843
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.4412,
+        0
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.3363
+      ],
+      "seg": 6,
+      "mat": 1,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.03,
+        1.1049,
+        0
+      ],
+      "size": [
+        0.008,
+        0.008,
+        2.1138
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        2.502,
+        0
+      ],
+      "size": [
+        0.046
+      ],
+      "seg": 5,
+      "mat": 4
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.24,
-        0.05,
-        0.24
-      ],
       "pos": [
-        0.0,
+        0,
         0.025,
-        0.0
+        0
       ],
-      "mat": 0
+      "size": [
+        0.3859,
+        0.05,
+        0.2074
+      ],
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.028,
-        0.032,
-        2.6
-      ],
       "pos": [
-        0.0,
-        1.32,
-        0.0
+        0,
+        1.241,
+        0
+      ],
+      "size": [
+        0.018,
+        0.026,
+        2.402
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
-  "notes": "Jaipur rooftop telecom/signal/safety mast (drop_pole). Reference: urban residential & commercial rooftops."
+  "notes": "Jaipur rooftop telecom/signal/safety mast (drop_pole). Reference: urban residential & commercial rooftops. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "jaipur",
-    "terrace",
-    "class:default"
+    "terrace"
   ],
   "bbox": [
     0.384,
@@ -25,8 +24,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     },
     {
       "tex": "samples/teak_panel_a",
@@ -63,13 +62,13 @@
     {
       "op": "box",
       "size": [
-        0.38,
-        0.42,
-        0.38
+        0.37,
+        0.038,
+        0.37
       ],
       "pos": [
         0.0,
-        0.21,
+        0.4,
         0.0
       ],
       "mat": 3
@@ -77,13 +76,73 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        0.52,
-        0.28
+        0.04,
+        0.39,
+        0.04
+      ],
+      "pos": [
+        -0.15,
+        0.195,
+        -0.15
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.39,
+        0.04
+      ],
+      "pos": [
+        -0.15,
+        0.195,
+        0.15
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.028,
+        0.028
       ],
       "pos": [
         0.0,
-        0.68,
+        0.14,
+        -0.15
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.028,
+        0.3
+      ],
+      "pos": [
+        -0.15,
+        0.14,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.5,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.67,
         0.0
       ],
       "mat": 6
@@ -91,35 +150,86 @@
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.11,
-        0.02
+        0.105,
+        0.085,
+        0.022
       ],
       "pos": [
         0.0,
-        0.62,
-        0.145
+        0.59,
+        0.135
       ],
-      "seg": 8,
-      "mat": 0,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        0.142
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.075,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        0.136
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        -0.165,
+        0.69,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.38,
-        0.42,
-        0.38
+        0.37,
+        0.038,
+        0.37
       ],
       "pos": [
         0.0,
-        0.21,
+        0.4,
         0.0
       ],
       "mat": 3
@@ -128,12 +238,12 @@
       "op": "box",
       "size": [
         0.32,
-        0.52,
-        0.28
+        0.5,
+        0.27
       ],
       "pos": [
         0.0,
-        0.68,
+        0.67,
         0.0
       ],
       "mat": 6
@@ -143,13 +253,13 @@
     {
       "op": "box",
       "size": [
-        0.38,
-        0.42,
-        0.38
+        0.37,
+        0.038,
+        0.37
       ],
       "pos": [
         0.0,
-        0.21,
+        0.4,
         0.0
       ],
       "mat": 3
@@ -158,16 +268,66 @@
       "op": "box",
       "size": [
         0.32,
-        0.52,
-        0.28
+        0.5,
+        0.27
       ],
       "pos": [
         0.0,
-        0.68,
+        0.67,
         0.0
       ],
       "mat": 6
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (speaker)."
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (speaker). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

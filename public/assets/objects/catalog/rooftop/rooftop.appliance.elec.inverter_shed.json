@@ -7,7 +7,7 @@
     "exterior",
     "appliance",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.024,
@@ -16,137 +16,302 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#e2e5e8",
+      "roughness": 0.42,
+      "metalness": 0.58
     },
     {
-      "tex": "rooftop/corrugated_sheet_a",
-      "color": "#c4cacf",
-      "roughness": 0.58,
-      "metalness": 0.65
-    },
-    {
-      "tex": "rooftop/ac_louvers_a",
-      "color": "#ffffff",
+      "color": "#26292e",
       "roughness": 0.55,
-      "metalness": 0.35
+      "metalness": 0.72
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
-      "roughness": 0.75,
-      "metalness": 0.45
+      "color": "#b8bfc6",
+      "roughness": 0.35,
+      "metalness": 0.8
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#26282a",
-      "roughness": 0.52,
-      "metalness": 0.0
+      "color": "#22e878",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#1de06c",
+      "emissiveIntensity": 2.4
     },
     {
-      "tex": "rooftop/elec_panel_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.3
+      "color": "#ff3030",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#f02222",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#e8b923",
+      "roughness": 0.4,
+      "metalness": 0.15
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.92,
-        0.85,
-        0.56
-      ],
       "pos": [
-        0.0,
-        0.425,
-        0.0
+        0,
+        0.5309,
+        0
       ],
-      "mat": 3
+      "size": [
+        0.9011,
+        0.7015,
+        0.4641
+      ],
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        1.02,
-        0.04,
-        0.66
-      ],
       "pos": [
-        0.0,
-        0.88,
-        0.0
+        0,
+        0.8966,
+        0.01
       ],
-      "mat": 1,
+      "size": [
+        0.9311,
+        0.026,
+        0.5041
+      ],
+      "mat": 0,
       "rot": [
-        8.0,
-        0.0,
-        0.0
+        6,
+        0,
+        0
       ]
     },
     {
       "op": "box",
-      "size": [
-        0.34,
-        0.38,
-        0.24
-      ],
       "pos": [
-        -0.22,
-        0.22,
-        0.05
+        0,
+        0.5309,
+        0.2421
       ],
-      "mat": 4,
-      "mirror": "x"
+      "size": [
+        0.793,
+        0.6033,
+        0.018
+      ],
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.36,
-        0.18,
-        0.28
+      "pos": [
+        0,
+        0.6572,
+        0.254
       ],
+      "size": [
+        0.18,
+        0.1,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.6572,
+        0.2601
+      ],
+      "size": [
+        0.14,
+        0.068,
+        0.006
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.1442,
+        0.5028,
+        0.256
+      ],
+      "size": [
+        0.012
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        0.5028,
+        0.256
+      ],
+      "size": [
+        0.012
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.1982,
+        0.3765,
+        0.254
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.008
+      ],
+      "mat": 5,
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.3244,
+        0.5309,
+        0.2601
+      ],
+      "size": [
+        0.022,
+        0.09,
+        0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.2163,
+        0.1401,
+        0
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
       "pos": [
         0.0,
-        0.56,
-        0.04
+        0.1401,
+        0
       ],
-      "mat": 0
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.2163,
+        0.1401,
+        0
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.92,
-        0.85,
-        0.56
-      ],
       "pos": [
-        0.0,
-        0.425,
-        0.0
+        0,
+        0.5309,
+        0
       ],
-      "mat": 3
+      "size": [
+        0.9011,
+        0.7015,
+        0.4641
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.92,
-        0.85,
-        0.56
-      ],
       "pos": [
-        0.0,
-        0.425,
-        0.0
+        0,
+        0.5309,
+        0
       ],
-      "mat": 3
+      "size": [
+        0.9011,
+        0.7015,
+        0.4641
+      ],
+      "mat": 0
     }
   ],
-  "notes": "Indian rooftop utility appliance (inv_shed). Reference: Jaipur residential & commercial terraces."
+  "notes": "Indian rooftop utility appliance (inv_shed). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#e6e1d5",
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8bdc2",
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
+      ]
+    },
+    {
+      "name": "jaipur_sand",
+      "partColors": [
+        "#d4c3a3",
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
+      ]
+    },
+    {
+      "name": "weathered_teal",
+      "partColors": [
+        "#6c8c8e",
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
+      ]
+    }
+  ]
 }

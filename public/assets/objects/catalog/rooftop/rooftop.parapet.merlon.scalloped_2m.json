@@ -8,7 +8,7 @@
     "parapet",
     "heritage",
     "merlon",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.024,
@@ -17,8 +17,8 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f2e2e5",
       "roughness": 0.92,
       "metalness": 0.0
     },
@@ -27,6 +27,10 @@
       "color": "#ebe3d6",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
     }
   ],
   "variants": [
@@ -34,6 +38,7 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
+        null,
         null
       ]
     },
@@ -41,6 +46,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ebe5d8",
+        null,
         null
       ]
     },
@@ -48,6 +54,7 @@
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
+        null,
         null
       ]
     },
@@ -55,6 +62,7 @@
       "name": "terracotta_pink",
       "partColors": [
         "#d67c8a",
+        null,
         null
       ]
     },
@@ -62,6 +70,7 @@
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
+        null,
         null
       ]
     }
@@ -121,13 +130,14 @@
         1.06,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -155,13 +165,14 @@
         1.06,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -189,13 +200,14 @@
         1.06,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -223,13 +235,42 @@
         1.06,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
+    },
+    {
+      "op": "box",
+      "size": [
+        2.016,
+        0.075,
+        0.216
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.014,
+        0.045,
+        0.214
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -260,6 +301,20 @@
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.016,
+        0.075,
+        0.216
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
@@ -278,5 +333,5 @@
       "mat": 0
     }
   ],
-  "notes": "Rajasthani kangura merlon parapet matching Pink City & Nahargarh fort crenellation scale (scalloped). Reference: Johari Bazaar & Old City havelis."
+  "notes": "Rajasthani kangura merlon parapet matching Pink City & Nahargarh fort crenellation scale (scalloped). Reference: Johari Bazaar & Old City havelis. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "rooftop/mesh_dish_cutout",
-      "color": "#7a5e4a",
-      "roughness": 0.6,
-      "metalness": 0.65,
+      "color": "#cfd5dc",
+      "roughness": 0.52,
+      "metalness": 0.35,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -86,8 +86,9 @@
         0.7115,
         -0.1907
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -101,13 +102,14 @@
         0.4415,
         -0.1907
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 1,
       "rot": [
         0.0,
         0.0,
         -25.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -121,13 +123,14 @@
         0.4415,
         0.1384
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 1,
       "rot": [
         21.6506,
         0.0,
         12.5
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -141,13 +144,14 @@
         0.4415,
         -0.5198
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 1,
       "rot": [
         -21.6506,
         0.0,
         12.5
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -178,7 +182,7 @@
         1.3115,
         -0.1407
       ],
-      "seg": 12,
+      "seg": 20,
       "mat": 0,
       "rot": [
         52.0,
@@ -198,13 +202,14 @@
         1.7415,
         0.3893
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 3,
       "rot": [
         52.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "tube",
@@ -274,8 +279,9 @@
         0.7115,
         -0.1907
       ],
-      "seg": 4,
-      "mat": 1
+      "seg": 8,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -306,7 +312,7 @@
         1.3115,
         -0.1407
       ],
-      "seg": 6,
+      "seg": 10,
       "mat": 0,
       "rot": [
         52.0,
@@ -330,6 +336,7 @@
       ],
       "seg": 4,
       "mat": 1,
+      "smooth": true,
       "capped": false
     },
     {
@@ -361,7 +368,7 @@
         1.3115,
         -0.1407
       ],
-      "seg": 4,
+      "seg": 5,
       "mat": 0,
       "rot": [
         52.0,
@@ -370,5 +377,5 @@
       ]
     }
   ],
-  "notes": "Large C-band satellite dish (2.0m dia) used by local Jaipur cable-TV operators & hotels. Reference: MI Road & Old City rooftops."
+  "notes": "Large C-band satellite dish (2.0m dia) used by local Jaipur cable-TV operators & hotels. Reference: MI Road & Old City rooftops. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

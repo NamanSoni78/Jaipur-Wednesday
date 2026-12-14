@@ -7,7 +7,7 @@
     "exterior",
     "structure",
     "shelter",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.404,
@@ -16,8 +16,8 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f0dce0",
       "roughness": 0.92,
       "metalness": 0.0
     },
@@ -31,7 +31,7 @@
       "tex": "rooftop/corrugated_sheet_a",
       "color": "#c4cacf",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.42
     },
     {
       "tex": "samples/rust_metal_a",
@@ -101,9 +101,10 @@
         0.66,
         -0.965
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 3,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -117,9 +118,10 @@
         0.66,
         0.985
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 3,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -133,13 +135,14 @@
         1.08,
         -0.965
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 3,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -153,14 +156,15 @@
         1.08,
         0.035
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 3,
       "rot": [
         90.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -174,13 +178,14 @@
         0.65,
         -0.965
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 3,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -245,5 +250,55 @@
       "mirror": "x"
     }
   ],
-  "notes": "Indian rooftop terrace structure/shelter (pipe_stair). Reference: Jaipur summer sun-shade canopies & barsati roofs."
+  "notes": "Indian rooftop terrace structure/shelter (pipe_stair). Reference: Jaipur summer sun-shade canopies & barsati roofs. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e8a0ac",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e6dfd0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_buff",
+      "partColors": [
+        "#d6b078",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_mint",
+      "partColors": [
+        "#a8bdb0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

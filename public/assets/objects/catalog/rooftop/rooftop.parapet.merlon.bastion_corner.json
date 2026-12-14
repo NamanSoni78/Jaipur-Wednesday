@@ -7,8 +7,7 @@
     "exterior",
     "parapet",
     "heritage",
-    "merlon",
-    "class:default"
+    "merlon"
   ],
   "bbox": [
     1.244,
@@ -17,8 +16,8 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f2e2e5",
       "roughness": 0.92,
       "metalness": 0.0
     },
@@ -27,6 +26,10 @@
       "color": "#ebe3d6",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
     }
   ],
   "variants": [
@@ -34,6 +37,7 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
+        null,
         null
       ]
     },
@@ -41,6 +45,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ebe5d8",
+        null,
         null
       ]
     },
@@ -48,6 +53,7 @@
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
+        null,
         null
       ]
     },
@@ -55,6 +61,7 @@
       "name": "terracotta_pink",
       "partColors": [
         "#d67c8a",
+        null,
         null
       ]
     },
@@ -62,6 +69,7 @@
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
+        null,
         null
       ]
     }
@@ -79,8 +87,9 @@
         0.45,
         0.0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -94,8 +103,9 @@
         0.935,
         0.0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "box",
@@ -128,34 +138,152 @@
       "mirror": "x"
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
-        0.12,
-        0.16
+        0.204,
+        0.0832,
+        0.132
       ],
       "pos": [
         0.0,
-        1.33,
+        1.2916,
         0.46
       ],
-      "seg": 4,
-      "mat": 1,
-      "mirror": "z"
+      "mat": 1
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.12,
-        0.16
+        0.0768,
+        0.108
+      ],
+      "pos": [
+        0.0,
+        1.3716,
+        0.46
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.204,
+        0.0832,
+        0.132
       ],
       "pos": [
         0.46,
-        1.33,
+        1.2916,
         0.0
       ],
-      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.0768,
+        0.108
+      ],
+      "pos": [
+        0.46,
+        1.3716,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.6,
+        0.57,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.87,
+        0.0
+      ],
+      "seg": 16,
       "mat": 1,
-      "mirror": "x"
+      "smooth": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.26,
+        0.14
+      ],
+      "pos": [
+        -0.33,
+        1.1,
+        -0.33
+      ],
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.26,
+        0.14
+      ],
+      "pos": [
+        -0.33,
+        1.1,
+        0.33
+      ],
+      "rot": [
+        0.0,
+        -45.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.26,
+        0.14
+      ],
+      "pos": [
+        0.33,
+        1.1,
+        -0.33
+      ],
+      "rot": [
+        0.0,
+        -45.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.26,
+        0.14
+      ],
+      "pos": [
+        0.33,
+        1.1,
+        0.33
+      ],
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
@@ -171,8 +299,9 @@
         0.45,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -186,8 +315,9 @@
         0.935,
         0.0
       ],
-      "seg": 4,
-      "mat": 1
+      "seg": 8,
+      "mat": 1,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -204,8 +334,9 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
-  "notes": "Rajasthani kangura merlon parapet matching Pink City & Nahargarh fort crenellation scale (bastion). Reference: Johari Bazaar & Old City havelis."
+  "notes": "Rajasthani kangura merlon parapet matching Pink City & Nahargarh fort crenellation scale (bastion). Reference: Johari Bazaar & Old City havelis. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

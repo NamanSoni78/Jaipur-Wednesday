@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "drying",
-    "jaipur",
-    "class:default"
+    "jaipur"
   ],
   "bbox": [
     1.864,
@@ -19,8 +18,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     },
     {
       "tex": "samples/teak_panel_a",
@@ -115,14 +114,15 @@
         0.1518,
         -0.0008
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
       "rot": [
         74.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -136,14 +136,15 @@
         0.7118,
         -0.1608
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
       "rot": [
         74.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     }
   ],
   "lod1": [
@@ -188,5 +189,55 @@
       ]
     }
   ],
-  "notes": "Authentic Indian rooftop domestic drying/sun-curing prop (charpai_lean). Reference: Jaipur summer terrace papad/achaar/charpai culture."
+  "notes": "Authentic Indian rooftop domestic drying/sun-curing prop (charpai_lean). Reference: Jaipur summer terrace papad/achaar/charpai culture. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

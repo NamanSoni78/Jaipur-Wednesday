@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "appliance",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.404,
@@ -17,9 +16,9 @@
   "materials": [
     {
       "tex": "samples/steel_brush_a",
-      "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "color": "#cfd5db",
+      "roughness": 0.36,
+      "metalness": 0.42
     },
     {
       "tex": "samples/paint_worn_a",
@@ -79,8 +78,9 @@
         1.22,
         0.0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cone",
@@ -93,7 +93,7 @@
         2.28,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 0
     }
   ],
@@ -124,8 +124,9 @@
         1.22,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -156,8 +157,55 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
-  "notes": "Indian rooftop utility appliance (flue). Reference: Jaipur residential & commercial terraces."
+  "notes": "Indian rooftop utility appliance (flue). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#e6e1d5",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8bdc2",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_sand",
+      "partColors": [
+        "#d4c3a3",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_teal",
+      "partColors": [
+        "#6c8c8e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

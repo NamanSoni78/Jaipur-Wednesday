@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "hardware",
-    "clutter",
-    "class:default"
+    "clutter"
   ],
   "bbox": [
     0.144,
@@ -20,7 +19,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "samples/rust_metal_a",
@@ -80,13 +79,14 @@
         0.09,
         -0.1262
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 0,
       "rot": [
         72.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "tube",
@@ -134,13 +134,14 @@
         0.09,
         -0.1262
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         72.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -159,5 +160,51 @@
       "mat": 1
     }
   ],
-  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (anchor)."
+  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (anchor). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

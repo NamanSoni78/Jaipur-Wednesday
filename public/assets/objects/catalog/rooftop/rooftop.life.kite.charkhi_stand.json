@@ -8,7 +8,7 @@
     "life",
     "jaipur",
     "terrace",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.304,
@@ -17,282 +17,537 @@
   ],
   "materials": [
     {
-      "tex": "samples/paint_worn_a",
-      "color": "#3d5478",
-      "roughness": 0.55,
-      "metalness": 0.25
-    },
-    {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
-    },
-    {
-      "tex": "samples/teak_panel_a",
-      "color": "#c49a6c",
-      "roughness": 0.8,
-      "metalness": 0.0
-    },
-    {
-      "tex": "samples/plastic_worn_a",
-      "color": "#b83c32",
-      "roughness": 0.52,
-      "metalness": 0.0
+      "tex": "rooftop/wood_slats_a",
+      "color": "#b47c48",
+      "roughness": 0.68
     },
     {
       "tex": "rooftop/bamboo_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.76,
-      "metalness": 0.0
+      "color": "#d4b47c",
+      "roughness": 0.72
     },
     {
-      "tex": "rooftop/charpai_weave_a",
-      "color": "#ffffff",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "color": "#d92b4b",
+      "roughness": 0.78
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#242628",
-      "roughness": 0.52,
-      "metalness": 0.0
+      "color": "#6e4628",
+      "roughness": 0.74
     }
   ],
   "variants": [
     {
-      "name": "red_manjha",
+      "name": "magenta_manjha",
       "partColors": [
         null,
         null,
-        null,
-        "#c83228",
-        null,
-        null,
+        "#d92b4b",
         null
       ]
     },
     {
-      "name": "yellow_manjha",
+      "name": "marigold_manjha",
       "partColors": [
         null,
         null,
-        null,
-        "#e0b024",
-        null,
-        null,
+        "#e69222",
         null
       ]
     },
     {
-      "name": "green_manjha",
+      "name": "emerald_manjha",
       "partColors": [
         null,
         null,
-        null,
-        "#2e8444",
-        null,
-        null,
+        "#2a8c52",
         null
       ]
     },
     {
-      "name": "pink_manjha",
+      "name": "indigo_manjha",
       "partColors": [
         null,
         null,
+        "#2e54a8",
+        null
+      ]
+    },
+    {
+      "name": "saffron_red",
+      "partColors": [
         null,
-        "#d95a84",
         null,
-        null,
+        "#c93824",
         null
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.015,
-        0.015,
-        0.62
+        0.18,
+        0.032,
+        0.18
       ],
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.016,
+        0
       ],
-      "seg": 6,
-      "mat": 2
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.13,
-        0.13,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.31,
-        0.0
-      ],
-      "seg": 10,
       "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.15,
-        0.15,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.17,
-        0.0
-      ],
-      "seg": 8,
-      "mat": 2
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.15,
-        0.15,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.45,
-        0.0
-      ],
-      "seg": 8,
-      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.22,
-        0.03,
-        0.22
+        0.13,
+        0.022,
+        0.13
       ],
       "pos": [
-        0.0,
-        0.015,
-        0.0
+        0,
+        0.043,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.572
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        0,
+        0.326,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.017,
+        0.013,
+        0.09
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        0,
+        0.567,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        0.604,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.014
+      ],
+      "seg": 20,
+      "smooth": true,
+      "pos": [
+        0,
+        0.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.014
+      ],
+      "seg": 20,
+      "smooth": true,
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0903,
+        0.0903,
+        0.24
+      ],
+      "seg": 20,
+      "smooth": true,
+      "pos": [
+        0,
+        0.315,
+        0
       ],
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        0.097,
+        0.315,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        0.0686,
+        0.315,
+        0.0686
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        0.0,
+        0.315,
+        0.097
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        -0.0686,
+        0.315,
+        0.0686
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        -0.097,
+        0.315,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        -0.0686,
+        0.315,
+        -0.0686
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        -0.0,
+        0.315,
+        -0.097
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0055,
+        0.0055,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": true,
+      "pos": [
+        0.0686,
+        0.315,
+        -0.0686
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.175,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.175,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.175,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.175,
+        0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2058,
+        0.018,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.015,
-        0.015,
-        0.62
+        0.18,
+        0.032,
+        0.18
       ],
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.016,
+        0
       ],
-      "seg": 4,
-      "mat": 2
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.13,
-        0.13,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.31,
-        0.0
-      ],
-      "seg": 5,
       "mat": 3
     },
     {
       "op": "cyl",
       "size": [
-        0.15,
-        0.15,
-        0.02
+        0.0903,
+        0.0903,
+        0.24
       ],
+      "seg": 10,
+      "smooth": true,
       "pos": [
-        0.0,
-        0.17,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 2
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.15,
-        0.15,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.45,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.22,
-        0.03,
-        0.22
-      ],
-      "pos": [
-        0.0,
-        0.015,
-        0.0
+        0,
+        0.315,
+        0
       ],
       "mat": 2
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.015,
-        0.015,
-        0.62
+        0.18,
+        0.032,
+        0.18
       ],
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.016,
+        0
       ],
-      "seg": 4,
-      "mat": 2,
-      "capped": false
+      "mat": 3
     },
     {
       "op": "cyl",
       "size": [
-        0.13,
-        0.13,
-        0.26
+        0.0903,
+        0.0903,
+        0.24
       ],
+      "seg": 5,
+      "smooth": true,
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.315,
+        0
       ],
-      "seg": 4,
-      "mat": 3
+      "mat": 2
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (charkhi)."
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (charkhi). Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "hardware",
-    "clutter",
-    "class:default"
+    "clutter"
   ],
   "bbox": [
     0.484,
@@ -20,11 +19,11 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
+      "color": "#c99b3b",
       "roughness": 0.75,
       "metalness": 0.45
     },
@@ -42,8 +41,8 @@
     },
     {
       "tex": "samples/plastic_worn_a",
-      "color": "#2e7844",
-      "roughness": 0.52,
+      "color": "#2f8048",
+      "roughness": 0.5,
       "metalness": 0.0
     },
     {
@@ -51,30 +50,155 @@
       "color": "#ffffff",
       "roughness": 0.76,
       "metalness": 0.0
+    },
+    {
+      "color": "#1d2420",
+      "roughness": 0.9,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "cyl",
       "size": [
-        0.24,
-        0.24,
-        0.09
+        0.235,
+        0.235,
+        0.032
       ],
       "pos": [
         0.0,
-        0.045,
+        0.016,
         0.0
       ],
-      "seg": 10,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "cyl",
       "size": [
+        0.222,
+        0.222,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.01,
+        0.12
+      ],
+      "pos": [
         0.16,
-        0.16,
-        0.1
+        0.092,
+        0.06
+      ],
+      "rot": [
+        0.0,
+        -30.0,
+        82.0
+      ],
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.235,
+        0.235,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.222,
+        0.222,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.098
       ],
       "pos": [
         0.0,
@@ -82,63 +206,49 @@
         0.0
       ],
       "seg": 8,
-      "mat": 1
-    }
-  ],
-  "lod1": [
-    {
-      "op": "cyl",
-      "size": [
-        0.24,
-        0.24,
-        0.09
-      ],
-      "pos": [
-        0.0,
-        0.045,
-        0.0
-      ],
-      "seg": 5,
-      "mat": 4
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.16,
-        0.16,
-        0.1
-      ],
-      "pos": [
-        0.0,
-        0.05,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 1
+      "mat": 6,
+      "smooth": true
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.24,
-        0.24,
-        0.09
+        0.235,
+        0.235,
+        0.032
       ],
       "pos": [
         0.0,
-        0.045,
+        0.016,
         0.0
       ],
       "seg": 4,
-      "mat": 4
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.1
+        0.222,
+        0.222,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.098
       ],
       "pos": [
         0.0,
@@ -146,9 +256,59 @@
         0.0
       ],
       "seg": 4,
-      "mat": 1,
-      "capped": false
+      "mat": 6,
+      "smooth": true
     }
   ],
-  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (hose)."
+  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (hose). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
+  "variants": [
+    {
+      "name": "garden_green",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#2f8048",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hose_blue",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#2d68a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hose_yellow",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#d4a428",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hose_orange",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#cf6e28",
+        null,
+        null
+      ]
+    }
+  ]
 }

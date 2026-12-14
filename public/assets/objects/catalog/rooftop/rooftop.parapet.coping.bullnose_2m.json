@@ -7,8 +7,7 @@
     "exterior",
     "parapet",
     "coping",
-    "residential",
-    "class:default"
+    "residential"
   ],
   "bbox": [
     2.024,
@@ -17,14 +16,30 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f2e2e5",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
       "tex": "rooftop/concrete_rcc_a",
       "color": "#c4beb4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
+    },
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#cfc6b6",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/damp_algae_stain_a",
+      "color": "#8e867c",
       "roughness": 0.9,
       "metalness": 0.0
     }
@@ -34,39 +49,217 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
         "#ebe5d8",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "terracotta_pink",
       "partColors": [
         "#d67c8a",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     }
   ],
   "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.97,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.485,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.19
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0992,
+        0.0992,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "smooth": true
+    },
+    {
+      "op": "box",
+      "size": [
+        2.016,
+        0.075,
+        0.176
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.014,
+        0.045,
+        0.174
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "size": [
+        1.943,
+        0.12,
+        0.1775
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.8938,
+        0.5333,
+        0
+      ],
+      "size": [
+        0.11,
+        0.9777,
+        0.1815
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.8938,
+        0.5333,
+        0
+      ],
+      "size": [
+        0.11,
+        0.9777,
+        0.1815
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.8666,
+        0
+      ],
+      "size": [
+        1.943,
+        0.055,
+        0.1735
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.2666,
+        0
+      ],
+      "size": [
+        1.943,
+        0.045,
+        0.1715
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "size": [
+        0.16,
+        0.09,
+        0.1855
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
     {
       "op": "box",
       "size": [
@@ -113,57 +306,36 @@
         0.0,
         0.0,
         90.0
-      ]
-    }
-  ],
-  "lod1": [
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.97,
-        0.16
       ],
-      "pos": [
-        0.0,
-        0.485,
-        0.0
-      ],
-      "mat": 0
+      "smooth": true
     },
     {
       "op": "box",
       "size": [
-        2.0,
-        0.08,
-        0.19
+        2.016,
+        0.075,
+        0.176
       ],
       "pos": [
         0.0,
-        0.04,
+        0.038,
         0.0
       ],
-      "mat": 1
+      "mat": 2
     },
     {
-      "op": "cyl",
-      "size": [
-        0.0992,
-        0.0992,
-        2.02
-      ],
+      "op": "box",
       "pos": [
-        0.0,
-        1.01,
-        0.0
+        0,
+        0.06,
+        0
       ],
-      "seg": 4,
-      "mat": 1,
-      "rot": [
-        0.0,
-        0.0,
-        90.0
-      ]
+      "size": [
+        1.943,
+        0.12,
+        0.1775
+      ],
+      "mat": 4
     }
   ],
   "lod2": [
@@ -182,5 +354,5 @@
       "mat": 0
     }
   ],
-  "notes": "Jaipur rooftop parapet with bullnose coping detail (2.0m). Reference: residential security & heritage roofs across Jaipur."
+  "notes": "Jaipur rooftop parapet with bullnose coping detail (2.0m). Reference: residential security & heritage roofs across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

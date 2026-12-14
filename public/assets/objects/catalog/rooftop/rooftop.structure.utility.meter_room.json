@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "structure",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     1.744,
@@ -16,8 +15,8 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f0dce0",
       "roughness": 0.92,
       "metalness": 0.0
     },
@@ -37,7 +36,7 @@
       "tex": "rooftop/corrugated_sheet_a",
       "color": "#c4cacf",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/concrete_rcc_a",
@@ -162,6 +161,92 @@
         0.67
       ],
       "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        1.8900000000000001,
+        0.06
+      ],
+      "pos": [
+        -0.43,
+        0.945,
+        0.705
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        1.8900000000000001,
+        0.06
+      ],
+      "pos": [
+        0.43,
+        0.945,
+        0.705
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.075,
+        0.163
+      ],
+      "pos": [
+        0.0,
+        1.905,
+        0.685
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.055,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.925,
+        0.702
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.14,
+        0.035
+      ],
+      "pos": [
+        0.279,
+        0.905,
+        0.715
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        1.8
+      ],
+      "pos": [
+        0.65,
+        0.95,
+        0.65
+      ],
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -210,5 +295,5 @@
       "mat": 0
     }
   ],
-  "notes": "Jaipur rooftop utility/pet structure (meter_rm). Reference: residential terraces across Jaipur."
+  "notes": "Jaipur rooftop utility/pet structure (meter_rm). Reference: residential terraces across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

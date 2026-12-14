@@ -7,8 +7,7 @@
     "exterior",
     "antenna",
     "tv",
-    "vintage",
-    "class:default"
+    "vintage"
   ],
   "bbox": [
     0.989,
@@ -25,8 +24,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d4dade",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -48,8 +47,9 @@
         1.4,
         0.0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "tube",
@@ -119,8 +119,9 @@
         1.4,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -137,7 +138,8 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
   "notes": "Indian rooftop bamboo TV antenna mast (2.8m H). Classic 1990s-2000s Doordarshan/cable silhouette still seen across Old Jaipur."

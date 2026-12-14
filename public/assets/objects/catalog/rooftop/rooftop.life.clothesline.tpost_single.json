@@ -8,7 +8,7 @@
     "life",
     "clothesline",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.224,
@@ -18,167 +18,297 @@
   "materials": [
     {
       "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
-      "roughness": 0.45,
-      "metalness": 0.72
-    },
-    {
-      "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
-      "roughness": 0.75,
-      "metalness": 0.45
-    },
-    {
-      "tex": "rooftop/bamboo_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.76,
-      "metalness": 0.0
+      "color": "#7b848c",
+      "roughness": 0.46,
+      "metalness": 0.78
     },
     {
       "tex": "rooftop/concrete_rcc_a",
-      "color": "#bcb8ae",
+      "color": "#8c8982",
       "roughness": 0.9,
       "metalness": 0.0
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#363a3e",
-      "roughness": 0.52,
+      "color": "#2a2d30",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#e58c1f",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#284c8e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#e6e2d8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#c93450",
+      "roughness": 0.88,
       "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.22,
-        0.08,
-        0.22
-      ],
       "pos": [
-        0.0,
-        0.04,
-        0.0
+        0,
+        0.06,
+        0
       ],
-      "mat": 3
+      "size": [
+        0.2,
+        0.12,
+        0.2
+      ],
+      "mat": 1
     },
     {
       "op": "cyl",
+      "pos": [
+        0,
+        0.9702,
+        0
+      ],
+      "size": [
+        0.026,
+        0.026,
+        1.8612
+      ],
+      "seg": 10,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.8612,
+        0
+      ],
       "size": [
         0.022,
-        0.024,
-        1.95
+        0.022,
+        0.8317
       ],
-      "pos": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "seg": 6,
-      "mat": 0
+      "seg": 10,
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.018,
-        0.018,
-        0.9
-      ],
       "pos": [
-        0.0,
-        1.96,
-        0.0
+        0,
+        1.6236,
+        -0.1989
       ],
-      "seg": 6,
+      "size": [
+        0.014,
+        0.014,
+        0.3797
+      ],
+      "seg": 8,
       "mat": 0,
+      "smooth": true,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        -42,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.6236,
+        0.1989
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.3797
+      ],
+      "seg": 8,
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        42,
+        0,
+        0
       ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.22,
-        0.08,
-        0.22
-      ],
       "pos": [
-        0.0,
-        0.04,
-        0.0
+        0,
+        0.06,
+        0
       ],
-      "mat": 3
+      "size": [
+        0.2,
+        0.12,
+        0.2
+      ],
+      "mat": 1
     },
     {
       "op": "cyl",
+      "pos": [
+        0,
+        0.9702,
+        0
+      ],
+      "size": [
+        0.026,
+        0.026,
+        1.8612
+      ],
+      "seg": 5,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.8612,
+        0
+      ],
       "size": [
         0.022,
-        0.024,
-        1.95
+        0.022,
+        0.8317
       ],
-      "pos": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.018,
-        0.018,
-        0.9
-      ],
-      "pos": [
-        0.0,
-        1.96,
-        0.0
-      ],
-      "seg": 4,
+      "seg": 5,
       "mat": 0,
+      "smooth": true,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
       ]
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.22,
-        0.08,
-        0.22
-      ],
       "pos": [
-        0.0,
-        0.04,
-        0.0
+        0,
+        0.06,
+        0
       ],
-      "mat": 3
+      "size": [
+        0.2,
+        0.12,
+        0.2
+      ],
+      "mat": 1
     },
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.024,
-        1.95
-      ],
       "pos": [
-        0.0,
-        1.0,
-        0.0
+        0,
+        0.9702,
+        0
+      ],
+      "size": [
+        0.026,
+        0.026,
+        1.8612
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.8612,
+        0
+      ],
+      "size": [
+        0.022,
+        0.022,
+        0.8317
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
     }
   ],
-  "notes": "Indian rooftop clothesline hardware (single, poles + taut wire only; hanging clothes live in W21). Reference: Jaipur terraces."
+  "notes": "Indian rooftop clothesline hardware (single, poles + taut wire only; hanging clothes live in W21). Reference: Jaipur terraces.",
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8b9b",
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8c9196",
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
+      ]
+    }
+  ]
 }

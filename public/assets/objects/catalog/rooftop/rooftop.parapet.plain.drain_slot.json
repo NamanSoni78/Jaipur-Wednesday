@@ -7,8 +7,7 @@
     "exterior",
     "parapet",
     "wall",
-    "residential",
-    "class:default"
+    "residential"
   ],
   "bbox": [
     2.024,
@@ -17,14 +16,30 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "tex": "rooftop/plaster_jaipur_pink_a",
+      "color": "#f2e2e5",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
       "tex": "rooftop/concrete_rcc_a",
       "color": "#bdb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
+    },
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#cfc6b6",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/damp_algae_stain_a",
+      "color": "#8e867c",
       "roughness": 0.9,
       "metalness": 0.0
     }
@@ -34,35 +49,50 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
         "#ebe5d8",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "terracotta_pink",
       "partColors": [
         "#d67c8a",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
-        null
+        null,
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     }
   ],
@@ -123,6 +153,118 @@
         -0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.896,
+        0.075,
+        0.176
+      ],
+      "pos": [
+        -0.56,
+        0.038,
+        -0.08
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.894,
+        0.045,
+        0.174
+      ],
+      "pos": [
+        -0.56,
+        0.9,
+        -0.08
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "size": [
+        1.943,
+        0.12,
+        0.224
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.8938,
+        0.505,
+        0
+      ],
+      "size": [
+        0.11,
+        0.9258,
+        0.228
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.8938,
+        0.505,
+        0
+      ],
+      "size": [
+        0.11,
+        0.9258,
+        0.228
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.8206,
+        0
+      ],
+      "size": [
+        1.943,
+        0.055,
+        0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.2525,
+        0
+      ],
+      "size": [
+        1.943,
+        0.045,
+        0.218
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "size": [
+        0.16,
+        0.09,
+        0.232
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -168,6 +310,90 @@
         -0.08
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.896,
+        0.075,
+        0.176
+      ],
+      "pos": [
+        -0.56,
+        0.038,
+        -0.08
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "size": [
+        1.943,
+        0.12,
+        0.224
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.8938,
+        0.505,
+        0
+      ],
+      "size": [
+        0.11,
+        0.9258,
+        0.228
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.8938,
+        0.505,
+        0
+      ],
+      "size": [
+        0.11,
+        0.9258,
+        0.228
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.8206,
+        0
+      ],
+      "size": [
+        1.943,
+        0.055,
+        0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.2525,
+        0
+      ],
+      "size": [
+        1.943,
+        0.045,
+        0.218
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
@@ -185,7 +411,21 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "size": [
+        1.943,
+        0.12,
+        0.224
+      ],
+      "mat": 4
     }
   ],
-  "notes": "Jaipur terrace parapet drain module. Reference: Pink City & C-Scheme residential roofs."
+  "notes": "Jaipur terrace parapet drain module. Reference: Pink City & C-Scheme residential roofs. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }
