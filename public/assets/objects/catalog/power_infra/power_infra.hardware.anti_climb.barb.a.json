@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "power_infra/barbed_wire_cutout",
-      "color": "#a69c92",
-      "roughness": 0.72,
-      "metalness": 0.55,
+      "color": "#b8b0a6",
+      "roughness": 0.58,
+      "metalness": 0.25,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -28,7 +28,7 @@
       "tex": "samples/rust_metal_a",
       "color": "#d6cec6",
       "roughness": 0.8,
-      "metalness": 0.5
+      "metalness": 0.16
     }
   ],
   "variants": [
@@ -114,6 +114,21 @@
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.581,
+        0.024
+      ],
+      "pos": [
+        0.11,
+        0.33,
+        0.11
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod1": [

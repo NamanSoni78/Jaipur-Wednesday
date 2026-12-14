@@ -25,16 +25,16 @@
     },
     {
       "tex": "samples/paint_worn_a",
-      "color": "#34383e",
-      "roughness": 0.52,
-      "metalness": 0.72
+      "color": "#58626c",
+      "roughness": 0.48,
+      "metalness": 0.26
     },
     {
       "color": "#eef5ff",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#cfe0ff",
-      "emissiveIntensity": 3.4,
+      "emissive": "#d8e8ff",
+      "emissiveIntensity": 3.2,
       "tex": "lights/flood_reflector_a"
     }
   ],
@@ -155,8 +155,8 @@
       ],
       "pos": [
         0.0,
-        0.1582,
-        0.5695
+        0.201,
+        0.663
       ],
       "mat": 2,
       "rot": [
@@ -229,8 +229,8 @@
       ],
       "pos": [
         0.0,
-        0.1582,
-        0.5695
+        0.201,
+        0.663
       ],
       "mat": 2,
       "rot": [
@@ -242,25 +242,18 @@
   ],
   "lod2": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.02,
-        0.02,
-        1.32
+        0.16,
+        0.2,
+        0.03
       ],
       "pos": [
         0.0,
-        0.1582,
-        -0.0405
+        0.1382,
+        -0.7005
       ],
-      "seg": 4,
-      "mat": 0,
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ],
-      "capped": false
+      "mat": 1
     },
     {
       "op": "box",
@@ -275,25 +268,6 @@
         0.6195
       ],
       "mat": 1,
-      "rot": [
-        -28.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.32,
-        0.2,
-        0.03
-      ],
-      "pos": [
-        0.0,
-        0.1582,
-        0.5695
-      ],
-      "mat": 2,
       "rot": [
         -28.0,
         0.0,

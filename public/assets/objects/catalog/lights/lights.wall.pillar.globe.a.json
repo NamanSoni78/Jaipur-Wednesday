@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "lights/cast_iron_heritage_a",
-      "color": "#24282c",
-      "roughness": 0.62,
-      "metalness": 0.72
+      "color": "#545e68",
+      "roughness": 0.5,
+      "metalness": 0.24
     },
     {
       "tex": "lights/brass_aged_a",
@@ -180,21 +180,6 @@
       "mat": 0
     },
     {
-      "op": "cyl",
-      "size": [
-        0.088,
-        0.082,
-        0.025
-      ],
-      "pos": [
-        0.0,
-        0.18,
-        0.0
-      ],
-      "seg": 5,
-      "mat": 1
-    },
-    {
       "op": "sphere",
       "size": [
         0.135
@@ -248,17 +233,16 @@
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "sphere",
       "size": [
-        0.27,
-        0.27,
-        0.27
+        0.135
       ],
       "pos": [
         0.0,
         0.31,
         0.0
       ],
+      "seg": 4,
       "mat": 2
     }
   ],

@@ -19,15 +19,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#2f3338",
-      "roughness": 0.52,
-      "metalness": 0.72
+      "color": "#525a64",
+      "roughness": 0.5,
+      "metalness": 0.24
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#a0a8b0",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "roughness": 0.36,
+      "metalness": 0.34
     },
     {
       "color": "#fff4dc",
@@ -160,20 +160,6 @@
       "mat": 1
     },
     {
-      "op": "box",
-      "size": [
-        0.025,
-        0.11,
-        0.03
-      ],
-      "pos": [
-        0.0,
-        0.07,
-        -0.0256
-      ],
-      "mat": 1
-    },
-    {
       "op": "cyl",
       "size": [
         0.068,
@@ -218,6 +204,22 @@
     {
       "op": "cyl",
       "size": [
+        0.055,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.0256
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
         0.068,
         0.058,
         0.15
@@ -233,29 +235,7 @@
         68.0,
         0.0,
         0.0
-      ],
-      "capped": false
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.062,
-        0.062,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.17,
-        0.0644
-      ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        68.0,
-        0.0,
-        0.0
-      ],
-      "capped": false
+      ]
     }
   ],
   "anchors": {
