@@ -8,7 +8,7 @@
     "wood",
     "heritage",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -17,62 +17,88 @@
   ],
   "materials": [
     {
+      "name": "sandstone_patia",
+      "color": "#d7bf9d",
+      "roughness": 0.8,
+      "metalness": 0.02,
       "tex": "interior_arch/sandstone_carved_a",
-      "color": "#d9c2a3",
-      "roughness": 0.86,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        2.0
+      ]
     },
     {
+      "name": "teak_kadi",
+      "color": "#4f2c17",
+      "roughness": 0.56,
+      "metalness": 0.03,
       "tex": "interior_arch/wood_beam_old_a",
-      "color": "#ffffff",
-      "roughness": 0.82,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        0.4
+      ]
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#3a3d40",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "name": "iron_strap",
+      "color": "#22252a",
+      "roughness": 0.42,
+      "metalness": 0.84
+    },
+    {
+      "name": "lime_border",
+      "color": "#efe7d6",
+      "roughness": 0.78,
+      "metalness": 0.01,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        2.0,
+        0.3
+      ]
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        null,
         "#c9966b",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        null,
         "#7a4e32",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "honey_oak",
       "partColors": [
-        null,
         "#dfb585",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "painted_teal",
       "partColors": [
-        null,
         "#528a8c",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "painted_ivory",
       "partColors": [
-        null,
         "#e8e0cf",
+        null,
+        null,
         null
       ]
     }
@@ -82,32 +108,96 @@
       "op": "box",
       "size": [
         2.0,
-        0.06,
+        0.065,
         2.0
       ],
       "pos": [
         0.0,
-        0.19,
+        0.1875,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         2.0,
-        0.14,
-        0.09
+        0.075,
+        0.08
       ],
       "pos": [
         0.0,
-        0.09,
+        0.1175,
+        0.96
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.075,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.1175,
+        -0.96
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.075,
+        1.84
+      ],
+      "pos": [
+        0.96,
+        0.1175,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.075,
+        1.84
+      ],
+      "pos": [
+        -0.96,
+        0.1175,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.155,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        0.0775,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.105,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.1025,
         -0.88
       ],
       "mat": 1
@@ -115,41 +205,111 @@
     {
       "op": "box",
       "size": [
-        2.0,
         0.14,
-        0.09
+        0.022,
+        0.085
       ],
       "pos": [
         0.0,
-        0.09,
-        -0.2933
+        0.048,
+        -0.88
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.105,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.1025,
+        -0.44
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        2.0,
         0.14,
-        0.09
+        0.022,
+        0.085
       ],
       "pos": [
         0.0,
-        0.09,
-        0.2933
+        0.048,
+        -0.44
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.105,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.1025,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        2.0,
         0.14,
-        0.09
+        0.022,
+        0.085
       ],
       "pos": [
         0.0,
-        0.09,
+        0.048,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.105,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.1025,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.022,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.44
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.105,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.1025,
         0.88
       ],
       "mat": 1
@@ -157,16 +317,16 @@
     {
       "op": "box",
       "size": [
-        0.12,
-        0.16,
-        2.0
+        0.14,
+        0.022,
+        0.085
       ],
       "pos": [
         0.0,
-        0.08,
-        0.0
+        0.048,
+        0.88
       ],
-      "mat": 1
+      "mat": 2
     }
   ],
   "lod1": [
@@ -174,88 +334,26 @@
       "op": "box",
       "size": [
         2.0,
-        0.06,
+        0.065,
         2.0
       ],
       "pos": [
         0.0,
-        0.19,
+        0.1875,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.0,
-        0.14,
-        0.09
+        0.11,
+        0.155,
+        1.96
       ],
       "pos": [
         0.0,
-        0.09,
-        -0.88
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.14,
-        0.09
-      ],
-      "pos": [
-        0.0,
-        0.09,
-        -0.2933
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.14,
-        0.09
-      ],
-      "pos": [
-        0.0,
-        0.09,
-        0.2933
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.14,
-        0.09
-      ],
-      "pos": [
-        0.0,
-        0.09,
-        0.88
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.16,
-        2.0
-      ],
-      "pos": [
-        0.0,
-        0.08,
+        0.0775,
         0.0
       ],
       "mat": 1
@@ -266,22 +364,16 @@
       "op": "box",
       "size": [
         2.0,
-        0.06,
+        0.065,
         2.0
       ],
       "pos": [
         0.0,
-        0.19,
+        0.1875,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "2m x 2m traditional Jaipur kadi-patia ceiling: hand-dressed sandstone patia slabs resting on dark timber kadi joists."
+  "notes": "v12 detail rebuild: 2m traditional Jaipur heritage kadi-patia ceiling with sandstone patia slab, 5 aged timber kadi joists, central sleeper girder, wrought-iron tie straps, and lime-plaster perimeter cornice."
 }

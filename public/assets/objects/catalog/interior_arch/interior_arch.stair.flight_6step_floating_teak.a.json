@@ -8,7 +8,7 @@
     "flight",
     "wood",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.22,
@@ -17,16 +17,33 @@
   ],
   "materials": [
     {
+      "name": "teak_tread",
+      "color": "#c9966b",
+      "roughness": 0.4,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        0.6
+      ]
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#2c2f33",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "name": "steel_spine",
+      "color": "#24272c",
+      "roughness": 0.44,
+      "metalness": 0.78
+    },
+    {
+      "name": "brass_inlay",
+      "color": "#efc65a",
+      "roughness": 0.28,
+      "metalness": 0.46
+    },
+    {
+      "name": "ss_rail",
+      "color": "#c8cfd6",
+      "roughness": 0.26,
+      "metalness": 0.86
     }
   ],
   "variants": [
@@ -34,6 +51,8 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
+        null,
         null
       ]
     },
@@ -41,6 +60,8 @@
       "name": "dark_sheesham",
       "partColors": [
         "#7a4e32",
+        null,
+        null,
         null
       ]
     },
@@ -48,6 +69,8 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
+        null,
         null
       ]
     },
@@ -55,6 +78,8 @@
       "name": "painted_teal",
       "partColors": [
         "#528a8c",
+        null,
+        null,
         null
       ]
     },
@@ -62,6 +87,8 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
+        null,
         null
       ]
     }
@@ -70,100 +97,337 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        1.15,
-        1.72
+        0.16,
+        0.1,
+        1.66
       ],
       "pos": [
-        -0.57,
-        0.58,
-        0.0
+        0.0,
+        0.53,
+        0.02
+      ],
+      "mat": 1,
+      "rot": [
+        32.7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.72
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.07,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.72
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        1.12,
-        0.065,
-        0.28
+        1.1,
+        0.008,
+        0.018
       ],
       "pos": [
-        0.02,
-        0.1375,
-        0.7
+        0.0,
+        0.178,
+        0.84
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.44
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.12,
-        0.065,
-        0.28
-      ],
-      "pos": [
-        0.02,
-        0.3075,
-        0.42
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.12,
-        0.065,
-        0.28
-      ],
-      "pos": [
-        0.02,
-        0.4775,
+        0.22,
+        0.07,
         0.14
       ],
+      "pos": [
+        0.0,
+        0.28,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.358,
+        0.56
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.16
+      ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.12,
-        0.065,
-        0.28
+        0.22,
+        0.07,
+        0.14
       ],
       "pos": [
-        0.02,
-        0.6475,
-        -0.14
+        0.0,
+        0.46,
+        0.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.538,
+        0.28
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        -0.12
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.12,
-        0.065,
-        0.28
+        0.22,
+        0.07,
+        0.14
       ],
       "pos": [
-        0.02,
-        0.8175,
-        -0.42
+        0.0,
+        0.64,
+        -0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.718,
+        -0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.87,
+        -0.4
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.12,
-        0.065,
-        0.28
+        0.22,
+        0.07,
+        0.14
       ],
       "pos": [
-        0.02,
-        0.9875,
-        -0.7
+        0.0,
+        0.82,
+        -0.4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.898,
+        -0.28
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        -0.68
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.07,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        -0.68
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.078,
+        -0.56
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.1
+      ],
+      "pos": [
+        0.56,
+        0.215,
+        0.72
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.1
+      ],
+      "pos": [
+        0.56,
+        0.575,
+        0.16
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.1
+      ],
+      "pos": [
+        0.56,
+        1.115,
+        -0.68
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.03,
+        1.66
+      ],
+      "pos": [
+        0.56,
+        0.715,
+        0.02
+      ],
+      "mat": 0,
+      "rot": [
+        32.7,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -282,5 +546,5 @@
       "mat": 1
     }
   ],
-  "notes": "6-step modern Jaipur duplex cantilevered floating Burma teak treads mounted on a steel wall stringer."
+  "notes": "v9 hero rebuild: 6-step floating Burma-teak staircase with heavy matte-black central MS spine, riser brackets, brass anti-slip nosing inlays, and side teak handrail."
 }

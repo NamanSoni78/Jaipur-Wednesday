@@ -7,7 +7,7 @@
     "wall",
     "modular",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -24,7 +24,7 @@
     {
       "tex": "interior_arch/kota_green_a",
       "color": "#ffffff",
-      "roughness": 0.62,
+      "roughness": 0.3,
       "metalness": 0.0
     },
     {
@@ -32,6 +32,28 @@
       "color": "#f0ece3",
       "roughness": 0.88,
       "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/kota_brown_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f4f0e8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4b3626",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2f2c29",
+      "roughness": 0.55,
+      "metalness": 0.1
     }
   ],
   "variants": [
@@ -40,7 +62,11 @@
       "partColors": [
         "#ece6d8",
         null,
-        null
+        null,
+        null,
+        null,
+        "#4b3626",
+        "#2f2c29"
       ]
     },
     {
@@ -48,7 +74,11 @@
       "partColors": [
         "#e5a3b0",
         null,
-        null
+        null,
+        null,
+        null,
+        "#4b3626",
+        "#2f2c29"
       ]
     },
     {
@@ -56,7 +86,11 @@
       "partColors": [
         "#e7d8b9",
         null,
-        null
+        null,
+        null,
+        null,
+        "#4b3626",
+        "#2f2c29"
       ]
     },
     {
@@ -64,7 +98,11 @@
       "partColors": [
         "#dfba72",
         null,
-        null
+        null,
+        null,
+        null,
+        "#4b3626",
+        "#2f2c29"
       ]
     },
     {
@@ -72,7 +110,11 @@
       "partColors": [
         "#bfd0be",
         null,
-        null
+        null,
+        null,
+        null,
+        "#4b3626",
+        "#2f2c29"
       ]
     },
     {
@@ -80,7 +122,11 @@
       "partColors": [
         "#8ea6bf",
         null,
-        null
+        null,
+        null,
+        null,
+        "#4b3626",
+        "#2f2c29"
       ]
     }
   ],
@@ -89,49 +135,239 @@
       "op": "box",
       "size": [
         2.0,
-        2.54,
-        0.14
+        2.48,
+        0.124
       ],
       "pos": [
-        0.0,
+        0,
         1.35,
-        0.0
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         2.0,
-        0.08,
+        0.14,
         0.16
       ],
       "pos": [
-        0.0,
-        0.04,
-        0.0
+        0,
+        0.07,
+        0
       ],
-      "mat": 1
+      "mat": 6
     },
     {
       "op": "box",
       "size": [
         2.0,
-        0.08,
-        0.16
+        0.024,
+        0.15
       ],
       "pos": [
-        0.0,
-        2.66,
-        0.0
+        0,
+        0.152,
+        0
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.052,
+        0.15
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.018,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.055,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.62,
+        0.026
+      ],
+      "pos": [
+        -0.48,
+        1.56,
+        0.067
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.5,
+        0.016
+      ],
+      "pos": [
+        -0.48,
+        1.56,
+        0.072
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.032,
+        0.04
+      ],
+      "pos": [
+        -0.48,
+        1.24,
+        0.07
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.042,
+        0.034
+      ],
+      "pos": [
+        -0.48,
+        1.88,
+        0.068
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.045,
+        0.034
+      ],
+      "pos": [
+        -0.48,
+        1.92,
+        0.068
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.62,
+        0.026
+      ],
+      "pos": [
+        0.48,
+        1.56,
+        0.067
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.5,
+        0.016
+      ],
+      "pos": [
+        0.48,
+        1.56,
+        0.072
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.032,
+        0.04
+      ],
+      "pos": [
+        0.48,
+        1.24,
+        0.07
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.042,
+        0.034
+      ],
+      "pos": [
+        0.48,
+        1.88,
+        0.068
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.045,
+        0.034
+      ],
+      "pos": [
+        0.48,
+        1.92,
+        0.068
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.146
+      ],
+      "pos": [
+        0,
+        2.6,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.065,
+        0.16
+      ],
+      "pos": [
+        0,
+        2.6675,
+        0
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -139,21 +375,15 @@
       "op": "box",
       "size": [
         2.0,
-        2.54,
-        0.14
+        2.48,
+        0.124
       ],
       "pos": [
-        0.0,
+        0,
         1.35,
-        0.0
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
   "lod2": [
@@ -161,22 +391,16 @@
       "op": "box",
       "size": [
         2.0,
-        2.54,
-        0.14
+        2.48,
+        0.124
       ],
       "pos": [
-        0.0,
+        0,
         1.35,
-        0.0
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Lower 2.7m ceiling height wall module typical of older Johari Bazaar / Bapu Bazaar upper-storey rooms."
+  "notes": "Lower 2.7m ceiling height wall module typical of older Johari Bazaar / Bapu Bazaar upper-storey rooms. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

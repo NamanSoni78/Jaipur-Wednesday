@@ -8,7 +8,7 @@
     "glass",
     "commercial",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -17,24 +17,48 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#b8bec4",
-      "roughness": 0.35,
-      "metalness": 0.82
+      "name": "anodized_alu",
+      "color": "#2f353d",
+      "roughness": 0.3,
+      "metalness": 0.84
     },
     {
-      "color": "#c8dce6",
+      "name": "clear_glass",
+      "color": "#b8d6df",
       "roughness": 0.08,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.32,
-      "side": "double"
+      "metalness": 0.12,
+      "opacity": 0.38,
+      "transparent": true
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dce0",
-      "roughness": 0.24,
-      "metalness": 0.92
+      "name": "frosted_glass",
+      "color": "#d6e4e8",
+      "roughness": 0.42,
+      "metalness": 0.06,
+      "tex": "interior_arch/glass_frosted_a",
+      "uvScale": [
+        1.0,
+        2.0
+      ],
+      "opacity": 0.78,
+      "transparent": true
+    },
+    {
+      "name": "ss_hardware",
+      "color": "#d8e0e8",
+      "roughness": 0.2,
+      "metalness": 0.9
+    },
+    {
+      "name": "office_dado",
+      "color": "#d4c4a8",
+      "roughness": 0.48,
+      "metalness": 0.04,
+      "tex": "interior_arch/wardrobe_laminate_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
@@ -42,6 +66,8 @@
       "name": "silver_anodized",
       "partColors": [
         "#c4c9ce",
+        null,
+        null,
         null,
         null
       ]
@@ -51,6 +77,8 @@
       "partColors": [
         "#34373b",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -59,6 +87,8 @@
       "partColors": [
         "#6e553e",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -66,6 +96,8 @@
       "name": "champagne",
       "partColors": [
         "#cbb998",
+        null,
+        null,
         null,
         null
       ]
@@ -76,12 +108,12 @@
       "op": "box",
       "size": [
         1.0,
-        0.07,
+        0.1,
         0.09
       ],
       "pos": [
         0.0,
-        0.035,
+        0.05,
         0.0
       ],
       "mat": 0
@@ -90,12 +122,12 @@
       "op": "box",
       "size": [
         1.0,
-        0.07,
+        0.08,
         0.09
       ],
       "pos": [
         0.0,
-        2.965,
+        2.96,
         0.0
       ],
       "mat": 0
@@ -103,50 +135,51 @@
     {
       "op": "box",
       "size": [
-        0.06,
+        0.055,
         2.86,
-        0.09
+        0.08
       ],
       "pos": [
-        -0.47,
+        -0.4725,
         1.5,
         0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.88,
-        0.045,
-        0.07
+        0.055,
+        2.86,
+        0.08
       ],
       "pos": [
-        0.0,
-        2.2,
+        0.4725,
+        1.5,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.88,
-        2.1
+        0.92,
+        0.048,
+        0.075
       ],
       "pos": [
         0.0,
-        1.12,
+        2.22,
         0.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.88,
-        0.7
+        0.9,
+        0.68,
+        0.016
       ],
       "pos": [
         0.0,
@@ -154,6 +187,90 @@
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.1,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.045,
+        0.0648
+      ],
+      "pos": [
+        -0.425,
+        0.13,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.045,
+        0.0648
+      ],
+      "pos": [
+        -0.425,
+        2.18,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.045,
+        0.0648
+      ],
+      "pos": [
+        0.425,
+        0.13,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.045,
+        0.0648
+      ],
+      "pos": [
+        0.425,
+        2.18,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -273,5 +390,5 @@
       "mirror": "x"
     }
   ],
-  "notes": "1m x 3m anodized aluminum glass office/shop partition with upper transom bar and W16 glass PBR (opacity 0.32, rough 0.08)."
+  "notes": "v11 detail rebuild: 1m clear anodized-aluminum glass partition with transom rail, frosted privacy band, and SS patch hardware."
 }

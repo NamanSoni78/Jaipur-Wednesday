@@ -7,7 +7,7 @@
     "column",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.46,
@@ -16,22 +16,48 @@
   ],
   "materials": [
     {
+      "name": "plaster_round",
+      "color": "#efe6d4",
+      "roughness": 0.76,
+      "metalness": 0.01,
       "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "uvScale": [
+        0.8,
+        2.6
+      ]
     },
     {
-      "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.28,
-      "metalness": 0.0
+      "name": "granite_base",
+      "color": "#1e2228",
+      "roughness": 0.25,
+      "metalness": 0.08,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        0.5,
+        0.4
+      ]
     },
     {
+      "name": "pop_molding",
+      "color": "#f6f2e8",
+      "roughness": 0.66,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        0.6,
+        0.4
+      ]
+    },
+    {
+      "name": "brass_astragal",
+      "color": "#e5ba56",
+      "roughness": 0.24,
+      "metalness": 0.8,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
@@ -39,6 +65,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null,
         null
       ]
@@ -48,6 +75,7 @@
       "partColors": [
         "#e5a3b0",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +83,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null,
         null
       ]
@@ -64,6 +93,7 @@
       "partColors": [
         "#dfba72",
         null,
+        null,
         null
       ]
     },
@@ -71,6 +101,7 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
         null,
         null
       ]
@@ -80,36 +111,22 @@
       "partColors": [
         "#8ea6bf",
         null,
+        null,
         null
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.17,
-        0.18,
-        2.66
-      ],
-      "pos": [
-        0.0,
-        1.51,
-        0.0
-      ],
-      "mat": 0,
-      "seg": 14
-    },
-    {
       "op": "box",
       "size": [
-        0.42,
-        0.12,
-        0.42
+        0.46,
+        0.16,
+        0.46
       ],
       "pos": [
         0.0,
-        0.06,
+        0.08,
         0.0
       ],
       "mat": 1
@@ -117,43 +134,147 @@
     {
       "op": "cyl",
       "size": [
-        0.21,
-        0.22,
-        0.08
+        0.205,
+        0.215,
+        0.065
       ],
       "pos": [
         0.0,
-        0.16,
+        0.1925,
         0.0
       ],
-      "mat": 2,
-      "seg": 14
+      "seg": 16,
+      "mat": 2
     },
     {
       "op": "cyl",
       "size": [
-        0.23,
         0.18,
-        0.1
+        0.195,
+        0.055
       ],
       "pos": [
         0.0,
-        2.87,
+        0.2525,
         0.0
       ],
-      "mat": 2,
-      "seg": 14
+      "seg": 16,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.192,
+        0.188,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.3025,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.178,
+        0.178,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.335,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.172,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.168,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        2.085,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.168,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.686,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.215,
+        0.162,
+        0.115
+      ],
+      "pos": [
+        0.0,
+        2.755,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.44,
-        0.08,
-        0.44
+        0.42,
+        0.065,
+        0.42
       ],
       "pos": [
         0.0,
-        2.96,
+        2.845,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.122,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        2.939,
         0.0
       ],
       "mat": 2
@@ -161,51 +282,153 @@
   ],
   "lod1": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.17,
-        0.18,
-        2.66
+        0.46,
+        0.16,
+        0.46
       ],
       "pos": [
         0.0,
-        1.51,
+        0.08,
         0.0
       ],
-      "mat": 0,
-      "seg": 7
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.205,
+        0.215,
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.1925,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.172,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.168,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        2.085,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.215,
+        0.162,
+        0.115
+      ],
+      "pos": [
+        0.0,
+        2.755,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
         0.42,
-        0.12,
+        0.065,
         0.42
       ],
       "pos": [
         0.0,
-        0.06,
+        2.845,
         0.0
       ],
-      "mat": 1
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.122,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        2.939,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.17,
-        0.18,
-        2.66
+        0.46,
+        0.16,
+        0.46
       ],
       "pos": [
         0.0,
-        1.51,
+        0.08,
         0.0
       ],
-      "mat": 0,
-      "seg": 4
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.172,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.168,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        2.085,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
     }
   ],
-  "notes": "3m smooth round plastered column with Tuscan torus base and square abacus capital."
+  "notes": "v12 detail rebuild: 3m classical Jaipur bungalow round plastered column with granite plinth, Attic torus-scotia-torus base, subtle entasis shaft, brass necking ring, and Tuscan capital."
 }

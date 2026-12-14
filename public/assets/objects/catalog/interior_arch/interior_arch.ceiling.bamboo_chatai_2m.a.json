@@ -8,7 +8,7 @@
     "rustic",
     "cafe",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -27,135 +27,292 @@
       "color": "#8a6840",
       "roughness": 0.82,
       "metalness": 0.0
+    },
+    {
+      "color": "#3d291a",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        2.0,
-        0.025,
-        2.0
+        1.98,
+        0.032,
+        1.98
       ],
       "pos": [
-        0.0,
-        0.095,
-        0.0
+        0,
+        0.104,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          4,
-          4
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.032,
-        0.032,
-        2.0
+        0.026,
+        0.026,
+        1.96
       ],
+      "seg": 8,
       "pos": [
-        0.0,
-        0.05,
-        0.85
+        0,
+        0.066,
+        -0.86
       ],
       "mat": 1,
-      "seg": 6,
       "rot": [
-        0.0,
-        0.0,
-        90.0
-      ],
-      "mirror": "z"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.032,
-        0.032,
-        2.0
-      ],
-      "pos": [
-        0.0,
-        0.05,
-        0.0
-      ],
-      "mat": 1,
-      "seg": 6,
-      "rot": [
-        0.0,
-        0.0,
-        90.0
+        0,
+        0,
+        90
       ]
     },
     {
       "op": "cyl",
       "size": [
-        0.035,
-        0.035,
-        2.0
+        0.026,
+        0.026,
+        1.96
       ],
+      "seg": 8,
       "pos": [
-        0.85,
-        0.04,
+        0,
+        0.066,
+        -0.43
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        1.96
+      ],
+      "seg": 8,
+      "pos": [
+        0,
+        0.066,
         0.0
       ],
       "mat": 1,
-      "seg": 6,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        1.96
       ],
-      "mirror": "x"
+      "seg": 8,
+      "pos": [
+        0,
+        0.066,
+        0.43
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        1.96
+      ],
+      "seg": 8,
+      "pos": [
+        0,
+        0.066,
+        0.86
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.034,
+        1.94
+      ],
+      "pos": [
+        -0.72,
+        0.022,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.034,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.034,
+        1.94
+      ],
+      "pos": [
+        0.72,
+        0.022,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.9825
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.08,
+        0.9825
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.08,
+        1.93
+      ],
+      "pos": [
+        -0.9825,
+        0.08,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.08,
+        1.93
+      ],
+      "pos": [
+        0.9825,
+        0.08,
+        0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        2.0,
-        0.025,
-        2.0
+        1.98,
+        0.032,
+        1.98
       ],
       "pos": [
-        0.0,
-        0.095,
-        0.0
+        0,
+        0.104,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          4,
-          4
-        ]
-      }
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        2.0,
-        0.025,
-        2.0
+        1.98,
+        0.032,
+        1.98
       ],
       "pos": [
-        0.0,
-        0.095,
-        0.0
+        0,
+        0.104,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          4,
-          4
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "2m x 2m woven bamboo chatai reed-mat ceiling with round bamboo rafters — iconic in Jaipur dhabas, rooftop cafes, and rustic verandahs."
+  "notes": "2m x 2m woven bamboo chatai reed-mat ceiling with round bamboo rafters — iconic in Jaipur dhabas, rooftop cafes, and rustic verandahs. 128px textures used for crisp architectural relief, stone veining, and tile grout readability.",
+  "variants": [
+    {
+      "name": "natural_cane",
+      "partColors": [
+        "#d8be8f",
+        "#8a6840",
+        "#3d291a"
+      ]
+    },
+    {
+      "name": "honey_bamboo",
+      "partColors": [
+        "#c49a5c",
+        "#8a6840",
+        "#3d291a"
+      ]
+    },
+    {
+      "name": "smoked_cane",
+      "partColors": [
+        "#9e7b4f",
+        "#8a6840",
+        "#3d291a"
+      ]
+    },
+    {
+      "name": "bleached_reed",
+      "partColors": [
+        "#e5d5b3",
+        "#8a6840",
+        "#3d291a"
+      ]
+    }
+  ]
 }

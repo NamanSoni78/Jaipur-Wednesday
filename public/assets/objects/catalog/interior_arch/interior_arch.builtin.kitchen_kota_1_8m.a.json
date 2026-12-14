@@ -17,28 +17,78 @@
   ],
   "materials": [
     {
+      "name": "kota_green",
+      "color": "#8a9b8e",
+      "roughness": 0.36,
+      "metalness": 0.03,
       "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.34,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/tile_kitchen_cream_a",
+      "name": "subway_tile",
       "color": "#ffffff",
-      "roughness": 0.38,
-      "metalness": 0.0
+      "roughness": 0.28,
+      "metalness": 0.02,
+      "tex": "interior_arch/backsplash_mosaic_a",
+      "uvScale": [
+        1.4,
+        1.0
+      ]
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dce0",
-      "roughness": 0.24,
+      "name": "stainless_steel",
+      "color": "#c4cad0",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    {
+      "name": "brushed_chrome",
+      "color": "#d8dde2",
+      "roughness": 0.18,
       "metalness": 0.92
     },
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
+      "name": "teak_polished",
+      "color": "#b8845c",
+      "roughness": 0.4,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "color": "#cfa045",
+      "roughness": 0.26,
+      "metalness": 0.88,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "terracotta_clay",
+      "color": "#b85a3a",
+      "roughness": 0.76,
       "metalness": 0.0
+    },
+    {
+      "name": "jaipur_indigo",
+      "color": "#2c4c78",
+      "roughness": 0.64,
+      "metalness": 0.04
+    },
+    {
+      "name": "matte_iron",
+      "color": "#23262b",
+      "roughness": 0.52,
+      "metalness": 0.45
     }
   ],
   "variants": [
@@ -48,7 +98,12 @@
         null,
         null,
         null,
-        "#ece6d8"
+        "#ece6d8",
+        null,
+        "#cfa045",
+        "#b85a3a",
+        "#2c4c78",
+        "#23262b"
       ]
     },
     {
@@ -57,7 +112,12 @@
         null,
         null,
         null,
-        "#e5a3b0"
+        "#e5a3b0",
+        null,
+        "#cfa045",
+        "#b85a3a",
+        "#2c4c78",
+        "#23262b"
       ]
     },
     {
@@ -66,7 +126,12 @@
         null,
         null,
         null,
-        "#e7d8b9"
+        "#e7d8b9",
+        null,
+        "#cfa045",
+        "#b85a3a",
+        "#2c4c78",
+        "#23262b"
       ]
     },
     {
@@ -75,7 +140,12 @@
         null,
         null,
         null,
-        "#dfba72"
+        "#dfba72",
+        null,
+        "#cfa045",
+        "#b85a3a",
+        "#2c4c78",
+        "#23262b"
       ]
     },
     {
@@ -84,7 +154,12 @@
         null,
         null,
         null,
-        "#bfd0be"
+        "#bfd0be",
+        null,
+        "#cfa045",
+        "#b85a3a",
+        "#2c4c78",
+        "#23262b"
       ]
     },
     {
@@ -93,7 +168,12 @@
         null,
         null,
         null,
-        "#8ea6bf"
+        "#8ea6bf",
+        null,
+        "#cfa045",
+        "#b85a3a",
+        "#2c4c78",
+        "#23262b"
       ]
     }
   ],
@@ -101,45 +181,30 @@
     {
       "op": "box",
       "size": [
-        0.08,
-        0.82,
-        0.58
-      ],
-      "pos": [
-        -0.86,
-        0.41,
-        0.0
-      ],
-      "mat": 3,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.06,
-        0.82,
-        0.56
+        1.8,
+        0.84,
+        0.04
       ],
       "pos": [
         0.0,
-        0.41,
-        -0.01
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        1.72,
-        0.04,
-        0.54
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        -0.01
+        0.42,
+        -0.31
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.6,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        -0.315
+      ],
+      "mat": 1
     },
     {
       "op": "box",
@@ -150,72 +215,506 @@
       ],
       "pos": [
         0.0,
-        0.8425,
-        0.01
+        0.84,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.52,
-        0.018,
-        0.42
+        1.8,
+        0.025,
+        0.02
       ],
       "pos": [
-        0.48,
-        0.87,
-        0.01
+        0.0,
+        0.835,
+        0.325
       ],
-      "mat": 2
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          0.48,
-          0.87,
-          -0.2
-        ],
-        [
-          0.48,
-          1.09,
-          -0.2
-        ],
-        [
-          0.48,
-          1.11,
-          -0.11
-        ],
-        [
-          0.48,
-          1.05,
-          -0.07
-        ]
-      ],
-      "r": 0.011,
-      "mat": 2,
-      "seg": 5
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.8,
-        0.58,
-        0.025
+        0.045,
+        0.82,
+        0.6
+      ],
+      "pos": [
+        -0.87,
+        0.41,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.82,
+        0.6
+      ],
+      "pos": [
+        -0.02,
+        0.41,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.82,
+        0.6
+      ],
+      "pos": [
+        0.87,
+        0.41,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.035,
+        0.56
       ],
       "pos": [
         0.0,
-        1.155,
-        -0.295
+        0.42,
+        -0.02
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.024,
+        0.46
+      ],
+      "pos": [
+        0.42,
+        0.866,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.54,
+        0.858,
+        0.02
+      ],
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.01
+      ],
+      "pos": [
+        0.54,
+        0.875,
+        0.02
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.01,
+        0.36
+      ],
+      "pos": [
+        0.1,
+        0.88,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.01,
+        0.36
+      ],
+      "pos": [
+        0.16,
+        0.88,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.01,
+        0.36
+      ],
+      "pos": [
+        0.22,
+        0.88,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.01,
+        0.36
+      ],
+      "pos": [
+        0.28,
+        0.88,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.024,
+        0.24
+      ],
+      "pos": [
+        0.54,
+        0.98,
+        -0.22
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.022,
+        0.16
+      ],
+      "pos": [
+        0.54,
+        1.09,
+        -0.15
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.045
+      ],
+      "pos": [
+        0.54,
+        1.06,
+        -0.075
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.09,
+        0.14
+      ],
+      "pos": [
+        -0.58,
+        0.94,
+        -0.02
+      ],
+      "seg": 10,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.11,
+        0.09
+      ],
+      "pos": [
+        -0.58,
+        1.05,
+        -0.02
+      ],
+      "seg": 10,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.072,
+        0.022
+      ],
+      "pos": [
+        -0.58,
+        1.105,
+        -0.02
+      ],
+      "seg": 10,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.026,
+        0.095
+      ],
+      "pos": [
+        -0.36,
+        0.91,
+        0.06
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.028,
+        0.14
+      ],
+      "pos": [
+        -0.44,
+        1.24,
+        -0.23
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        0.105
+      ],
+      "pos": [
+        -0.7,
+        1.305,
+        -0.23
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        0.105
+      ],
+      "pos": [
+        -0.54,
+        1.305,
+        -0.23
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        0.105
+      ],
+      "pos": [
+        -0.38,
+        1.305,
+        -0.23
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        0.105
+      ],
+      "pos": [
+        -0.22,
+        1.305,
+        -0.23
+      ],
+      "seg": 8,
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.24
+      ],
+      "pos": [
+        -0.66,
+        0.17,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.19
+      ],
+      "pos": [
+        -0.42,
+        0.145,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        -0.2,
+        0.18,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.22
+      ],
+      "pos": [
+        0.24,
+        0.16,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.18
+      ],
+      "pos": [
+        0.52,
+        0.14,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.18
+      ],
+      "pos": [
+        -0.62,
+        0.53,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.22
+      ],
+      "pos": [
+        -0.36,
+        0.55,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.2
+      ],
+      "pos": [
+        0.26,
+        0.54,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.16
+      ],
+      "pos": [
+        0.58,
+        0.52,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 7
     }
   ],
   "lod1": [
@@ -376,5 +875,5 @@
       }
     }
   ],
-  "notes": "1.8m traditional middle-class Jaipur kitchen platform with green Kota stone counter, open under-counter Kota shelf, SS sink, and cream ceramic backsplash."
+  "notes": "v8 GTA-6 rebuild: traditional Jaipur Kota-stone kitchen platform with handmade tile backsplash, recessed stainless steel sink & drainboard, terracotta water matka, teak spice shelf, and under-counter stacked steel/brass dabbas."
 }

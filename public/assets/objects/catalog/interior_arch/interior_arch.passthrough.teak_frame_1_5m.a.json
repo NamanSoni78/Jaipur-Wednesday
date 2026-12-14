@@ -7,7 +7,7 @@
     "passthrough",
     "wood",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.5,
@@ -16,21 +16,54 @@
   ],
   "materials": [
     {
+      "name": "teak_main",
+      "color": "#c9966b",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        1.4,
+        1.4
+      ]
     },
     {
+      "name": "teak_dark",
+      "color": "#8a5634",
+      "roughness": 0.38,
+      "metalness": 0.05,
+      "tex": "interior_arch/wood_beam_old_a",
+      "uvScale": [
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "marble_sill",
+      "color": "#f2ede4",
+      "roughness": 0.2,
+      "metalness": 0.03,
       "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.28,
-      "metalness": 0.0
+      "uvScale": [
+        1.4,
+        0.6
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "brass_hardware",
+      "color": "#efc65a",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.46
+    },
+    {
+      "name": "louver_slats",
+      "color": "#a87046",
+      "roughness": 0.46,
+      "metalness": 0.04,
+      "tex": "interior_arch/louver_slats_a",
+      "uvScale": [
+        1.0,
+        1.2
+      ]
     }
   ],
   "variants": [
@@ -38,6 +71,8 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
+        null,
         null,
         null
       ]
@@ -47,6 +82,8 @@
       "partColors": [
         "#7a4e32",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -54,6 +91,8 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
+        null,
         null,
         null
       ]
@@ -63,6 +102,8 @@
       "partColors": [
         "#528a8c",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -70,6 +111,8 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
+        null,
         null,
         null
       ]
@@ -79,13 +122,55 @@
     {
       "op": "box",
       "size": [
+        0.09,
+        1.22,
+        0.26
+      ],
+      "pos": [
+        -0.705,
+        0.63,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.22,
+        0.26
+      ],
+      "pos": [
+        0.705,
+        0.63,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         1.5,
-        0.05,
-        0.32
+        0.09,
+        0.26
       ],
       "pos": [
         0.0,
-        0.025,
+        1.205,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.045,
+        0.31
+      ],
+      "pos": [
+        0.0,
+        1.275,
         0.0
       ],
       "mat": 1
@@ -93,88 +178,152 @@
     {
       "op": "box",
       "size": [
-        0.07,
-        1.22,
-        0.2
+        1.48,
+        0.055,
+        0.025
       ],
       "pos": [
-        -0.715,
-        0.66,
-        0.0
+        0.0,
+        1.22,
+        0.135
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.055,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.22,
+        -0.135
+      ],
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         1.5,
-        0.07,
-        0.2
+        0.048,
+        0.32
       ],
       "pos": [
         0.0,
-        1.265,
+        0.024,
         0.0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        1.36,
-        0.03,
-        0.14
+        0.28,
+        1.1,
+        0.035
       ],
       "pos": [
-        0.0,
-        0.98,
-        0.0
+        -0.52,
+        0.6,
+        0.04
       ],
-      "mat": 0
+      "mat": 4,
+      "rot": [
+        0,
+        28,
+        0
+      ]
     },
     {
       "op": "box",
       "size": [
-        0.03,
-        0.24,
-        0.06
+        0.28,
+        1.1,
+        0.035
       ],
       "pos": [
-        -0.35,
-        1.11,
-        0.0
+        0.52,
+        0.6,
+        0.04
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 4,
+      "rot": [
+        0,
+        -28,
+        0
+      ]
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.03,
-        0.24,
-        0.06
-      ],
-      "pos": [
-        0.0,
-        1.11,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.36,
         0.015,
+        0.015,
+        0.05
+      ],
+      "pos": [
+        -0.65,
+        0.3,
+        0.13
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.05
+      ],
+      "pos": [
+        0.65,
+        0.3,
+        0.13
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
         0.02
       ],
       "pos": [
-        0.0,
-        0.06,
-        0.12
+        -0.41,
+        0.58,
+        0.1
       ],
-      "mat": 2
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.41,
+        0.58,
+        0.1
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -281,5 +430,5 @@
       "mat": 0
     }
   ],
-  "notes": "1.5m x 1.3m teak pass-through frame with Makrana marble counter ledge and upper transom mullions."
+  "notes": "v9 hero rebuild: 1.5m teak passthrough frame with Makrana marble serving sill, molded architrave casing, ajar louvered shutters, and brass latches."
 }

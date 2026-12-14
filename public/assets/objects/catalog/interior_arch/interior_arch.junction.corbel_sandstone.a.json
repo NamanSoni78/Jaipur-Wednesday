@@ -7,7 +7,7 @@
     "junction",
     "structural",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.86,
@@ -16,16 +16,27 @@
   ],
   "materials": [
     {
+      "name": "sandstone_carved",
+      "color": "#d68c74",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/sandstone_carved_a",
-      "color": "#e5c5a8",
-      "roughness": 0.86,
-      "metalness": 0.0
+      "uvScale": [
+        1.4,
+        1.0
+      ]
     },
     {
-      "tex": "interior_arch/sandstone_carved_a",
-      "color": "#c49674",
-      "roughness": 0.86,
-      "metalness": 0.0
+      "name": "sandstone_dark",
+      "color": "#b46a54",
+      "roughness": 0.78,
+      "metalness": 0.02
+    },
+    {
+      "name": "brass_rosette",
+      "color": "#e5ba56",
+      "roughness": 0.3,
+      "metalness": 0.58
     }
   ],
   "variants": [
@@ -33,6 +44,7 @@
       "name": "buff_sandstone",
       "partColors": [
         "#e5c5a8",
+        null,
         null
       ]
     },
@@ -40,6 +52,7 @@
       "name": "jaipur_pink",
       "partColors": [
         "#d9929e",
+        null,
         null
       ]
     },
@@ -47,6 +60,7 @@
       "name": "red_sandstone",
       "partColors": [
         "#bd7a5b",
+        null,
         null
       ]
     },
@@ -54,6 +68,7 @@
       "name": "chuna_white",
       "partColors": [
         "#eae3d4",
+        null,
         null
       ]
     }
@@ -62,13 +77,13 @@
     {
       "op": "box",
       "size": [
-        0.42,
-        0.38,
-        0.42
+        0.86,
+        0.06,
+        0.44
       ],
       "pos": [
         0.0,
-        0.19,
+        0.37,
         0.0
       ],
       "mat": 0
@@ -76,13 +91,137 @@
     {
       "op": "box",
       "size": [
-        0.84,
+        0.82,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.3,
+        0.18
+      ],
+      "pos": [
+        -0.3,
+        0.15,
+        -0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.14,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        -0.3,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.08,
         0.28
       ],
       "pos": [
-        0.0,
-        0.31,
+        -0.3,
+        0.18,
+        -0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        -0.3,
+        0.1,
+        -0.08
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.13
+      ],
+      "pos": [
+        -0.3,
+        0.2,
+        0.09
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.136
+      ],
+      "pos": [
+        -0.3,
+        0.2,
+        0.09
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.3,
+        0.18
+      ],
+      "pos": [
+        0.3,
+        0.15,
+        -0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.3,
+        0.26,
         0.0
       ],
       "mat": 0
@@ -90,30 +229,70 @@
     {
       "op": "box",
       "size": [
-        0.66,
-        0.1,
-        0.24
+        0.12,
+        0.08,
+        0.28
       ],
       "pos": [
-        0.0,
-        0.19,
-        0.0
+        0.3,
+        0.18,
+        -0.04
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.5,
+        0.1,
         0.08,
-        0.22
+        0.2
       ],
       "pos": [
-        0.0,
+        0.3,
         0.1,
-        0.0
+        -0.08
       ],
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.13
+      ],
+      "pos": [
+        0.3,
+        0.2,
+        0.09
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.136
+      ],
+      "pos": [
+        0.3,
+        0.2,
+        0.09
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod1": [
@@ -204,5 +383,5 @@
       "mat": 0
     }
   ],
-  "notes": "Stepped corbelled Jaipur sandstone beam-to-column junction bracket cover."
+  "notes": "v10 detail rebuild: twin stepped Rajasthani sandstone corbel brackets with carved volute rolls, dentil neck, and brass bosses."
 }

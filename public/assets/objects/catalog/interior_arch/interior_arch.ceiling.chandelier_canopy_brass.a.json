@@ -8,7 +8,7 @@
     "rose",
     "hook",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.38,
@@ -17,97 +17,254 @@
   ],
   "materials": [
     {
-      "color": "#cfa43a",
+      "name": "brass_canopy",
+      "color": "#e5ba56",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.65,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "brass_dark",
+      "color": "#9b7530",
+      "roughness": 0.38,
+      "metalness": 0.6
+    },
+    {
+      "name": "pop_rosette",
+      "color": "#f2ede2",
+      "roughness": 0.72,
+      "metalness": 0.02,
+      "tex": "interior_arch/ceiling_rose_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "steel_hook",
+      "color": "#3a3e44",
+      "roughness": 0.36,
+      "metalness": 0.85
     }
   ],
   "parts": [
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.18,
+        0.19,
+        0.175,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.149,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.132,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.105,
         0.02
       ],
       "pos": [
         0.0,
-        0.15,
+        0.115,
         0.0
       ],
-      "mat": 1,
-      "seg": 12
+      "seg": 14,
+      "mat": 1
     },
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.09,
-          0.0
-        ],
-        [
-          0.08,
-          0.02
-        ],
-        [
-          0.04,
-          0.05
-        ],
-        [
-          0.018,
-          0.07
-        ],
-        [
-          0.0,
-          0.075
-        ]
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.055,
+        0.028
       ],
       "pos": [
         0.0,
-        0.075,
+        0.092,
         0.0
       ],
-      "mat": 0,
-      "seg": 10,
-      "rot": [
-        180.0,
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.024,
+        0.028
+      ],
+      "pos": [
         0.0,
+        0.066,
         0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        90,
+        0,
+        0
       ]
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          0.0,
-          0.075,
-          0.0
-        ],
-        [
-          0.0,
-          0.03,
-          0.0
-        ],
-        [
-          0.022,
-          0.015,
-          0.0
-        ],
-        [
-          0.035,
-          0.035,
-          0.0
-        ]
+      "op": "sphere",
+      "size": [
+        0.011
       ],
-      "r": 0.007,
-      "mat": 0,
-      "seg": 5
+      "pos": [
+        0.138,
+        0.128,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        0.0976,
+        0.128,
+        0.0976
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        0.0,
+        0.128,
+        0.138
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        -0.0976,
+        0.128,
+        0.0976
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        -0.138,
+        0.128,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        -0.0976,
+        0.128,
+        -0.0976
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        -0.0,
+        0.128,
+        -0.138
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        0.0976,
+        0.128,
+        -0.0976
+      ],
+      "seg": 6,
+      "mat": 0
     }
   ],
   "lod1": [
@@ -225,5 +382,43 @@
       0.0
     ]
   },
-  "notes": "Turned brass chandelier ceiling canopy with plaster collar and heavy brass chain hook."
+  "notes": "v10 detail rebuild: spun brass chandelier canopy with POP collar, stepped antique rings, bead rivets, and forged suspension loop.",
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#cfa54c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "burnished_bronze",
+      "partColors": [
+        "#9e7942",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brushed_steel",
+      "partColors": [
+        "#b2b8be",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#b8734d",
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

@@ -7,7 +7,7 @@
     "wall",
     "modular",
     "corner",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -24,7 +24,7 @@
     {
       "tex": "interior_arch/kota_green_a",
       "color": "#ffffff",
-      "roughness": 0.34,
+      "roughness": 0.3,
       "metalness": 0.0
     },
     {
@@ -32,6 +32,28 @@
       "color": "#f0ece3",
       "roughness": 0.88,
       "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/kota_brown_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f4f0e8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "color": "#282a2e",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    {
+      "color": "#cfa43a",
+      "roughness": 0.3,
+      "metalness": 0.88
     }
   ],
   "variants": [
@@ -40,7 +62,11 @@
       "partColors": [
         "#ece6d8",
         null,
-        null
+        null,
+        null,
+        null,
+        "#282a2e",
+        "#cfa43a"
       ]
     },
     {
@@ -48,7 +74,11 @@
       "partColors": [
         "#e5a3b0",
         null,
-        null
+        null,
+        null,
+        null,
+        "#282a2e",
+        "#cfa43a"
       ]
     },
     {
@@ -56,7 +86,11 @@
       "partColors": [
         "#e7d8b9",
         null,
-        null
+        null,
+        null,
+        null,
+        "#282a2e",
+        "#cfa43a"
       ]
     },
     {
@@ -64,7 +98,11 @@
       "partColors": [
         "#dfba72",
         null,
-        null
+        null,
+        null,
+        null,
+        "#282a2e",
+        "#cfa43a"
       ]
     },
     {
@@ -72,7 +110,11 @@
       "partColors": [
         "#bfd0be",
         null,
-        null
+        null,
+        null,
+        null,
+        "#282a2e",
+        "#cfa43a"
       ]
     },
     {
@@ -80,7 +122,11 @@
       "partColors": [
         "#8ea6bf",
         null,
-        null
+        null,
+        null,
+        null,
+        "#282a2e",
+        "#cfa43a"
       ]
     }
   ],
@@ -89,85 +135,197 @@
       "op": "box",
       "size": [
         1.0,
-        2.86,
+        2.78,
         0.14
       ],
       "pos": [
-        0.0,
-        1.51,
-        -0.43
+        0,
+        1.5,
+        -0.42
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.13,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.065,
+        -0.42
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.042,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.05,
+        -0.42
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.014,
+        0.164
+      ],
+      "pos": [
+        0,
+        1.078,
+        -0.42
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.09,
+        0.16
+      ],
+      "pos": [
+        0,
+        2.955,
+        -0.42
+      ],
+      "mat": 4
     },
     {
       "op": "box",
       "size": [
         0.14,
-        2.86,
-        0.86
+        2.78,
+        1.0
       ],
       "pos": [
-        -0.43,
-        1.51,
-        0.07
+        -0.42,
+        1.5,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.09,
-        0.16
+        0.16,
+        0.13,
+        1.0
       ],
       "pos": [
-        0.0,
-        0.045,
-        -0.42
+        -0.42,
+        0.065,
+        0
       ],
-      "mat": 1
+      "mat": 5
     },
     {
       "op": "box",
       "size": [
         0.16,
-        0.09,
-        0.84
+        0.042,
+        1.0
       ],
       "pos": [
         -0.42,
-        0.045,
-        0.08
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.07,
-        0.16
-      ],
-      "pos": [
-        0.0,
-        2.965,
-        -0.42
+        1.05,
+        0
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.16,
-        0.07,
-        0.84
+        0.164,
+        0.014,
+        1.0
       ],
       "pos": [
         -0.42,
-        2.965,
-        0.08
+        1.078,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.09,
+        1.0
+      ],
+      "pos": [
+        -0.42,
+        2.955,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        3.0,
+        0.19
+      ],
+      "pos": [
+        -0.41,
+        1.5,
+        -0.41
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.76,
+        0.02
+      ],
+      "pos": [
+        -0.325,
+        1.5,
+        -0.325
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.18,
+        1.32,
+        -0.336
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        0.18,
+        1.32,
+        -0.329
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -175,13 +333,13 @@
       "op": "box",
       "size": [
         1.0,
-        2.86,
+        2.78,
         0.14
       ],
       "pos": [
-        0.0,
-        1.51,
-        -0.43
+        0,
+        1.5,
+        -0.42
       ],
       "mat": 0
     },
@@ -189,15 +347,29 @@
       "op": "box",
       "size": [
         0.14,
-        2.86,
-        0.86
+        2.78,
+        1.0
       ],
       "pos": [
-        -0.43,
-        1.51,
-        0.07
+        -0.42,
+        1.5,
+        0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        3.0,
+        0.19
+      ],
+      "pos": [
+        -0.41,
+        1.5,
+        -0.41
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
@@ -205,13 +377,13 @@
       "op": "box",
       "size": [
         1.0,
-        2.86,
+        2.78,
         0.14
       ],
       "pos": [
-        0.0,
-        1.51,
-        -0.43
+        0,
+        1.5,
+        -0.42
       ],
       "mat": 0
     },
@@ -219,16 +391,30 @@
       "op": "box",
       "size": [
         0.14,
-        2.86,
-        0.86
+        2.78,
+        1.0
       ],
       "pos": [
-        -0.43,
-        1.51,
-        0.07
+        -0.42,
+        1.5,
+        0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        3.0,
+        0.19
+      ],
+      "pos": [
+        -0.41,
+        1.5,
+        -0.41
+      ],
+      "mat": 2
     }
   ],
-  "notes": "90-degree interior L-corner wall module (1m x 1m footprint, 3.0m height) with continuous Kota skirting and POP cornice band. Matches straight wall modules."
+  "notes": "90-degree interior L-corner wall module (1m x 1m footprint, 3.0m height) with continuous Kota skirting and POP cornice band. Matches straight wall modules. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

@@ -8,7 +8,7 @@
     "pop",
     "lighting",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -17,23 +17,35 @@
   ],
   "materials": [
     {
+      "name": "gypsum_white",
+      "color": "#f2eee4",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        2.0
+      ]
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#33363a",
-      "roughness": 0.35,
+      "name": "shadow_reveal",
+      "color": "#34373d",
+      "roughness": 0.85,
+      "metalness": 0.05
+    },
+    {
+      "name": "alu_bezel",
+      "color": "#cfd5dc",
+      "roughness": 0.28,
       "metalness": 0.82
     },
     {
-      "color": "#ffdf9e",
-      "roughness": 0.3,
+      "name": "led_warm",
+      "color": "#fff2cc",
+      "roughness": 0.15,
       "metalness": 0.0,
-      "emissive": "#ffdf9e",
-      "emissiveIntensity": 3.0
+      "emissive": "#ffcf75",
+      "emissiveIntensity": 2.4
     }
   ],
   "variants": [
@@ -41,6 +53,7 @@
       "name": "classic_white",
       "partColors": [
         "#f2eee6",
+        null,
         null,
         null
       ]
@@ -50,6 +63,7 @@
       "partColors": [
         "#e8dfc9",
         null,
+        null,
         null
       ]
     },
@@ -58,6 +72,7 @@
       "partColors": [
         "#ebd2d7",
         null,
+        null,
         null
       ]
     },
@@ -65,6 +80,7 @@
       "name": "aged_offwhite",
       "partColors": [
         "#dcd6c8",
+        null,
         null,
         null
       ]
@@ -75,12 +91,12 @@
       "op": "box",
       "size": [
         2.0,
-        0.06,
+        0.038,
         2.0
       ],
       "pos": [
         0.0,
-        0.05,
+        0.061,
         0.0
       ],
       "mat": 0
@@ -88,64 +104,210 @@
     {
       "op": "box",
       "size": [
-        0.14,
-        0.02,
-        0.14
+        1.96,
+        0.016,
+        1.96
       ],
       "pos": [
-        -0.55,
-        0.01,
-        -0.55
+        0.0,
+        0.036,
+        0.0
       ],
-      "mat": 1,
-      "mirror": "x"
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.14,
-        0.02,
-        0.14
+        1.88,
+        0.024,
+        1.88
       ],
       "pos": [
-        -0.55,
+        0.0,
+        0.028,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.095,
+        0.016
+      ],
+      "pos": [
+        -0.58,
+        0.014,
+        -0.58
+      ],
+      "seg": 14,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.012
+      ],
+      "pos": [
+        -0.58,
+        0.012,
+        -0.58
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.008
+      ],
+      "pos": [
+        -0.58,
         0.01,
-        0.55
+        -0.58
       ],
-      "mat": 1,
-      "mirror": "x"
+      "seg": 12,
+      "mat": 3
     },
     {
       "op": "cyl",
       "size": [
-        0.042,
-        0.042,
-        0.015
+        0.088,
+        0.095,
+        0.016
       ],
       "pos": [
-        -0.55,
-        0.008,
-        -0.55
+        -0.58,
+        0.014,
+        0.58
       ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
+      "seg": 14,
+      "mat": 2
     },
     {
       "op": "cyl",
       "size": [
-        0.042,
-        0.042,
-        0.015
+        0.066,
+        0.066,
+        0.012
       ],
       "pos": [
-        -0.55,
-        0.008,
-        0.55
+        -0.58,
+        0.012,
+        0.58
       ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.008
+      ],
+      "pos": [
+        -0.58,
+        0.01,
+        0.58
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.095,
+        0.016
+      ],
+      "pos": [
+        0.58,
+        0.014,
+        -0.58
+      ],
+      "seg": 14,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.012
+      ],
+      "pos": [
+        0.58,
+        0.012,
+        -0.58
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.008
+      ],
+      "pos": [
+        0.58,
+        0.01,
+        -0.58
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.095,
+        0.016
+      ],
+      "pos": [
+        0.58,
+        0.014,
+        0.58
+      ],
+      "seg": 14,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.012
+      ],
+      "pos": [
+        0.58,
+        0.012,
+        0.58
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.008
+      ],
+      "pos": [
+        0.58,
+        0.01,
+        0.58
+      ],
+      "seg": 12,
+      "mat": 3
     }
   ],
   "lod1": [
@@ -180,5 +342,5 @@
       "mat": 0
     }
   ],
-  "notes": "2m x 2m flat gypsum false ceiling module with 4 black-bezel recessed warm LED downlights."
+  "notes": "v10 detail rebuild: 2m gypsum false ceiling with perimeter shadow-gap reveal and 4 recessed aluminum-bezel warm LED downlights."
 }

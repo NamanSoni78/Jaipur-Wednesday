@@ -7,7 +7,7 @@
     "beam",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -26,6 +26,12 @@
       "color": "#f0ece3",
       "roughness": 0.88,
       "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/brass_aged_a",
+      "color": "#e5be5c",
+      "roughness": 0.34,
+      "metalness": 0.84
     }
   ],
   "variants": [
@@ -33,6 +39,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null
       ]
     },
@@ -40,6 +47,7 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e5a3b0",
+        null,
         null
       ]
     },
@@ -47,6 +55,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null
       ]
     },
@@ -54,6 +63,7 @@
       "name": "marigold_ochre",
       "partColors": [
         "#dfba72",
+        null,
         null
       ]
     },
@@ -61,6 +71,7 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
         null
       ]
     },
@@ -68,6 +79,7 @@
       "name": "indigo_wash",
       "partColors": [
         "#8ea6bf",
+        null,
         null
       ]
     }
@@ -77,32 +89,26 @@
       "op": "box",
       "size": [
         1.0,
-        0.32,
-        0.26
+        0.2312,
+        0.256
       ],
       "pos": [
         0.0,
-        0.16,
+        0.1768,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         1.0,
-        0.04,
-        0.3
+        0.0544,
+        0.3136
       ],
       "pos": [
         0.0,
-        0.3,
+        0.3128,
         0.0
       ],
       "mat": 1
@@ -111,15 +117,154 @@
       "op": "box",
       "size": [
         1.0,
-        0.025,
-        0.28
+        0.034,
+        0.2112
       ],
       "pos": [
         0.0,
-        0.0125,
+        0.0476,
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.0272,
+        0.1536
+      ],
+      "pos": [
+        0.0,
+        0.0136,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1224,
+        0.2816
+      ],
+      "pos": [
+        -0.125,
+        0.1768,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.3008
+      ],
+      "pos": [
+        -0.125,
+        0.1768,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1224,
+        0.2816
+      ],
+      "pos": [
+        0.125,
+        0.1768,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.3008
+      ],
+      "pos": [
+        0.125,
+        0.1768,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.2856,
+        0.3008
+      ],
+      "pos": [
+        -0.32,
+        0.17,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.3168
+      ],
+      "pos": [
+        -0.32,
+        0.2312,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.3168
+      ],
+      "pos": [
+        -0.32,
+        0.1088,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -127,32 +272,26 @@
       "op": "box",
       "size": [
         1.0,
-        0.32,
-        0.26
+        0.2312,
+        0.256
       ],
       "pos": [
         0.0,
-        0.16,
+        0.1768,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         1.0,
-        0.04,
-        0.3
+        0.0544,
+        0.3136
       ],
       "pos": [
         0.0,
-        0.3,
+        0.3128,
         0.0
       ],
       "mat": 1
@@ -161,15 +300,58 @@
       "op": "box",
       "size": [
         1.0,
-        0.025,
-        0.28
+        0.034,
+        0.2112
       ],
       "pos": [
         0.0,
-        0.0125,
+        0.0476,
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1224,
+        0.2816
+      ],
+      "pos": [
+        -0.125,
+        0.1768,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1224,
+        0.2816
+      ],
+      "pos": [
+        0.125,
+        0.1768,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.2856,
+        0.3008
+      ],
+      "pos": [
+        -0.32,
+        0.17,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod2": [
@@ -177,22 +359,30 @@
       "op": "box",
       "size": [
         1.0,
-        0.32,
-        0.26
+        0.2312,
+        0.256
       ],
       "pos": [
         0.0,
-        0.16,
+        0.1768,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.0544,
+        0.3136
+      ],
+      "pos": [
+        0.0,
+        0.3128,
+        0.0
+      ],
+      "mat": 1
     }
   ],
-  "notes": "1m x 32cm drop x 26cm wide plastered interior RCC structural beam with POP ceiling shadow molding."
+  "notes": "1m x 32cm drop x 26cm wide plastered interior RCC structural beam with POP ceiling shadow molding. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

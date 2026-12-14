@@ -7,7 +7,7 @@
     "builtin",
     "wardrobe",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.82,
@@ -24,18 +24,25 @@
     {
       "tex": "interior_arch/teak_polished_a",
       "color": "#ffffff",
-      "roughness": 0.48,
+      "roughness": 0.44,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#dce4ea",
-      "roughness": 0.24,
-      "metalness": 0.92
+      "color": "#d4e6f2",
+      "roughness": 0.14,
+      "metalness": 0.12,
+      "emissive": "#354c5e",
+      "emissiveIntensity": 0.4
     },
     {
       "color": "#cfa43a",
       "roughness": 0.28,
+      "metalness": 0.9
+    },
+    {
+      "color": "#cfd4da",
+      "roughness": 0.24,
       "metalness": 0.9
     }
   ],
@@ -44,6 +51,7 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
         null,
         null,
         null
@@ -55,6 +63,7 @@
         "#7a4e32",
         null,
         null,
+        null,
         null
       ]
     },
@@ -62,6 +71,7 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
         null,
         null,
         null
@@ -73,6 +83,7 @@
         "#528a8c",
         null,
         null,
+        null,
         null
       ]
     },
@@ -80,6 +91,7 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
         null,
         null,
         null
@@ -216,6 +228,300 @@
       ],
       "mat": 3,
       "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        2.01,
+        0.01
+      ],
+      "pos": [
+        -0.856,
+        1.11,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        2.01,
+        0.01
+      ],
+      "pos": [
+        -0.324,
+        1.11,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        -0.59,
+        2.101,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        -0.59,
+        0.119,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.16
+      ],
+      "pos": [
+        -0.37,
+        1.11,
+        0.307
+      ],
+      "mat": 4,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        2.01,
+        0.01
+      ],
+      "pos": [
+        -0.266,
+        1.11,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        2.01,
+        0.01
+      ],
+      "pos": [
+        0.266,
+        1.11,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.101,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.119,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.16
+      ],
+      "pos": [
+        0.22,
+        1.11,
+        0.307
+      ],
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.63,
+        0.01
+      ],
+      "pos": [
+        -0.856,
+        2.48,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.63,
+        0.01
+      ],
+      "pos": [
+        -0.324,
+        2.48,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        -0.59,
+        2.781,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        -0.59,
+        2.179,
+        0.295
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.16
+      ],
+      "pos": [
+        -0.37,
+        2.5952,
+        0.307
+      ],
+      "mat": 4,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.63,
+        0.01
+      ],
+      "pos": [
+        -0.266,
+        2.48,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.63,
+        0.01
+      ],
+      "pos": [
+        0.266,
+        2.48,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.781,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.494,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.179,
+        0.295
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.16
+      ],
+      "pos": [
+        0.22,
+        2.5952,
+        0.307
+      ],
+      "mat": 4,
+      "seg": 8
     }
   ],
   "lod1": [
@@ -250,5 +556,5 @@
       "mat": 1
     }
   ],
-  "notes": "1.8m x 2.85m Indian bedroom 3-door built-in wardrobe featuring central dressing mirror and overhead storage loft."
+  "notes": "1.8m x 2.85m Indian bedroom 3-door built-in wardrobe featuring central dressing mirror and overhead storage loft. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

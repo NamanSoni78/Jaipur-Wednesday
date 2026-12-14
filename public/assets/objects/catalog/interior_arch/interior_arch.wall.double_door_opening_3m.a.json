@@ -7,7 +7,7 @@
     "wall",
     "modular",
     "opening",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     3.0,
@@ -16,28 +16,59 @@
   ],
   "materials": [
     {
+      "name": "wall_plaster",
+      "color": "#ece2cf",
+      "roughness": 0.8,
+      "metalness": 0.01,
       "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "uvScale": [
+        3.0,
+        3.0
+      ]
     },
     {
-      "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.34,
-      "metalness": 0.0
-    },
-    {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
-    },
-    {
+      "name": "teak_chaukhat",
+      "color": "#5c3319",
+      "roughness": 0.4,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        1.0,
+        2.2
+      ]
+    },
+    {
+      "name": "granite_trim",
+      "color": "#1c2026",
+      "roughness": 0.25,
+      "metalness": 0.08,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        3.0,
+        0.2
+      ]
+    },
+    {
+      "name": "pop_cornice",
+      "color": "#f6f2e8",
+      "roughness": 0.7,
+      "metalness": 0.02,
+      "tex": "interior_arch/cornice_dentil_a",
+      "uvScale": [
+        3.0,
+        0.2
+      ]
+    },
+    {
+      "name": "brass_plate",
+      "color": "#e5ba56",
+      "roughness": 0.26,
+      "metalness": 0.78,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
@@ -45,6 +76,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null,
         null,
         null
@@ -56,6 +88,7 @@
         "#e5a3b0",
         null,
         null,
+        null,
         null
       ]
     },
@@ -63,6 +96,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null,
         null,
         null
@@ -74,6 +108,7 @@
         "#dfba72",
         null,
         null,
+        null,
         null
       ]
     },
@@ -81,6 +116,7 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
         null,
         null,
         null
@@ -92,6 +128,7 @@
         "#8ea6bf",
         null,
         null,
+        null,
         null
       ]
     }
@@ -100,28 +137,13 @@
     {
       "op": "box",
       "size": [
-        0.7,
-        2.86,
+        0.75,
+        3.0,
         0.14
       ],
       "pos": [
-        -1.15,
-        1.51,
-        0.0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        1.6,
-        0.73,
-        0.14
-      ],
-      "pos": [
-        0.0,
-        2.565,
+        -1.125,
+        1.5,
         0.0
       ],
       "mat": 0
@@ -129,28 +151,55 @@
     {
       "op": "box",
       "size": [
-        0.7,
-        0.09,
-        0.16
+        0.75,
+        3.0,
+        0.14
       ],
       "pos": [
-        -1.15,
-        0.045,
+        1.125,
+        1.5,
         0.0
       ],
-      "mat": 1,
-      "mirror": "x"
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.82,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.59,
+        0.0
+      ],
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         3.0,
-        0.07,
-        0.16
+        0.1,
+        0.178
       ],
       "pos": [
         0.0,
-        2.965,
+        2.95,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.11,
+        0.164
+      ],
+      "pos": [
+        -1.125,
+        0.055,
         0.0
       ],
       "mat": 2
@@ -158,59 +207,239 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        2.2,
-        0.18
+        0.75,
+        0.11,
+        0.164
       ],
       "pos": [
-        -0.77,
-        1.1,
+        1.125,
+        0.055,
         0.0
       ],
-      "mat": 3,
-      "mirror": "x"
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        1.6,
-        0.07,
-        0.18
+        1.54,
+        0.024,
+        0.176
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.71,
+        0.042,
+        0.162
+      ],
+      "pos": [
+        -1.125,
+        1.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.71,
+        0.042,
+        0.162
+      ],
+      "pos": [
+        1.125,
+        1.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.18,
+        0.176
+      ],
+      "pos": [
+        -0.7125,
+        1.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.18,
+        0.176
+      ],
+      "pos": [
+        0.7125,
+        1.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.085,
+        0.178
       ],
       "pos": [
         0.0,
         2.2,
         0.0
       ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.042,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        2.262,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.016,
+        0.178
+      ],
+      "pos": [
+        0.0,
+        2.152,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        -0.7125,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        0.7125,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.018
+      ],
+      "pos": [
+        0.97,
+        1.32,
+        0.076
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.075,
+        0.012
+      ],
+      "pos": [
+        0.97,
+        1.32,
+        0.084
+      ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.018
+      ],
+      "pos": [
+        0.97,
+        1.32,
+        -0.076
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.7,
-        2.86,
+        0.75,
+        3.0,
         0.14
       ],
       "pos": [
-        -1.15,
-        1.51,
+        -1.125,
+        1.5,
         0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.6,
-        0.73,
+        0.75,
+        3.0,
+        0.14
+      ],
+      "pos": [
+        1.125,
+        1.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.82,
         0.14
       ],
       "pos": [
         0.0,
-        2.565,
+        2.59,
         0.0
       ],
       "mat": 0
@@ -219,58 +448,84 @@
       "op": "box",
       "size": [
         3.0,
-        0.07,
-        0.16
+        0.1,
+        0.178
       ],
       "pos": [
         0.0,
-        2.965,
+        2.95,
         0.0
       ],
-      "mat": 2
+      "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.06,
-        2.2,
-        0.18
+        0.075,
+        2.18,
+        0.176
       ],
       "pos": [
-        -0.77,
-        1.1,
+        -0.7125,
+        1.09,
         0.0
       ],
-      "mat": 3,
-      "mirror": "x"
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.18,
+        0.176
+      ],
+      "pos": [
+        0.7125,
+        1.09,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.7,
-        2.86,
+        0.75,
+        3.0,
         0.14
       ],
       "pos": [
-        -1.15,
-        1.51,
+        -1.125,
+        1.5,
         0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.6,
-        0.73,
+        0.75,
+        3.0,
+        0.14
+      ],
+      "pos": [
+        1.125,
+        1.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.82,
         0.14
       ],
       "pos": [
         0.0,
-        2.565,
+        2.59,
         0.0
       ],
       "mat": 0
@@ -283,5 +538,5 @@
       0.0
     ]
   },
-  "notes": "3m x 3m interior wall with 1.5m wide double-door hall opening and teak casing."
+  "notes": "v12 detail rebuild: 3m plaster wall with 1.5m door opening, Burma teak chaukhat & stepped cornice header, black granite threshold/skirting, dado rail, POP crown, and brass switchboard."
 }

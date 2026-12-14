@@ -8,7 +8,7 @@
     "pop",
     "lighting",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -17,23 +17,40 @@
   ],
   "materials": [
     {
+      "name": "pop_white",
+      "color": "#f3efe6",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        0.6
+      ]
     },
     {
-      "color": "#ffd38c",
-      "roughness": 0.3,
+      "name": "pop_cove_shadow",
+      "color": "#ddd5c5",
+      "roughness": 0.8,
+      "metalness": 0.02
+    },
+    {
+      "name": "led_cove",
+      "color": "#ffe8b0",
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#ffd38c",
-      "emissiveIntensity": 2.6
+      "emissive": "#ffc86a",
+      "emissiveIntensity": 2.3
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#dcd5c7",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "teak_fillet",
+      "color": "#b47b4e",
+      "roughness": 0.42,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.0,
+        0.4
+      ]
     }
   ],
   "variants": [
@@ -41,6 +58,7 @@
       "name": "classic_white",
       "partColors": [
         "#f2eee6",
+        null,
         null,
         null
       ]
@@ -50,6 +68,7 @@
       "partColors": [
         "#e8dfc9",
         null,
+        null,
         null
       ]
     },
@@ -58,6 +77,7 @@
       "partColors": [
         "#ebd2d7",
         null,
+        null,
         null
       ]
     },
@@ -65,6 +85,7 @@
       "name": "aged_offwhite",
       "partColors": [
         "#dcd6c8",
+        null,
         null,
         null
       ]
@@ -75,12 +96,12 @@
       "op": "box",
       "size": [
         1.0,
-        0.06,
-        0.48
+        0.036,
+        0.5
       ],
       "pos": [
         0.0,
-        0.15,
+        0.162,
         0.0
       ],
       "mat": 0
@@ -89,13 +110,13 @@
       "op": "box",
       "size": [
         1.0,
-        0.12,
-        0.34
+        0.14,
+        0.22
       ],
       "pos": [
         0.0,
-        0.06,
-        -0.07
+        0.09,
+        -0.14
       ],
       "mat": 0
     },
@@ -103,27 +124,69 @@
       "op": "box",
       "size": [
         1.0,
-        0.035,
-        0.08
+        0.036,
+        0.28
       ],
       "pos": [
         0.0,
-        0.0175,
-        0.12
+        0.018,
+        -0.02
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.052,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.102
+      ],
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         0.98,
         0.02,
-        0.03
+        0.024
       ],
       "pos": [
         0.0,
-        0.045,
+        0.048,
+        0.068
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.112
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.018,
         0.12
+      ],
+      "pos": [
+        0.0,
+        0.095,
+        0.02
       ],
       "mat": 1
     }
@@ -188,5 +251,5 @@
       "mat": 0
     }
   ],
-  "notes": "1m perimeter POP cove-lighting soffit with recessed warm 3000K LED strip (emissive glow at night)."
+  "notes": "v10 detail rebuild: 1m POP cove lighting strip with upturned plaster lip, warm LED diffuser, and Burma teak lower fillet."
 }

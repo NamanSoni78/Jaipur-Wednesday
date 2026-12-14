@@ -7,7 +7,7 @@
     "junction",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.72,
@@ -16,16 +16,38 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
+      "name": "plaster_chuna",
       "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "roughness": 0.76,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.2,
+        1.0
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "teak_haunch",
+      "color": "#a86f44",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.0,
+        0.8
+      ]
+    },
+    {
+      "name": "steel_gusset",
+      "color": "#34383e",
+      "roughness": 0.38,
+      "metalness": 0.84
+    },
+    {
+      "name": "brass_bolt",
+      "color": "#e5ba56",
+      "roughness": 0.3,
+      "metalness": 0.6
     }
   ],
   "variants": [
@@ -33,6 +55,8 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
+        null,
         null
       ]
     },
@@ -40,6 +64,8 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e5a3b0",
+        null,
+        null,
         null
       ]
     },
@@ -47,6 +73,8 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
+        null,
         null
       ]
     },
@@ -54,6 +82,8 @@
       "name": "marigold_ochre",
       "partColors": [
         "#dfba72",
+        null,
+        null,
         null
       ]
     },
@@ -61,6 +91,8 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
+        null,
         null
       ]
     },
@@ -68,6 +100,8 @@
       "name": "indigo_wash",
       "partColors": [
         "#8ea6bf",
+        null,
+        null,
         null
       ]
     }
@@ -76,72 +110,145 @@
     {
       "op": "box",
       "size": [
+        0.72,
+        0.05,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.355,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.24,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        -0.21
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.24,
+        0.7
+      ],
+      "pos": [
+        -0.21,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.36,
-        0.38,
+        0.26,
         0.36
       ],
       "pos": [
-        -0.18,
+        -0.14,
         0.19,
-        -0.18
+        -0.14
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.26,
-        0.28
-      ],
-      "pos": [
-        0.18,
-        0.25,
-        -0.18
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.28,
-        0.26,
-        0.36
-      ],
-      "pos": [
-        -0.18,
-        0.25,
-        0.18
-      ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.72,
-        0.04,
-        0.32
+        0.022,
+        0.28
       ],
       "pos": [
         0.0,
-        0.36,
-        -0.18
+        0.08,
+        -0.21
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.32,
-        0.04,
+        0.28,
+        0.022,
         0.72
       ],
       "pos": [
-        -0.18,
-        0.36,
+        -0.21,
+        0.08,
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.018,
+        0.26
+      ],
+      "pos": [
+        -0.16,
+        0.055,
+        -0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.016
+      ],
+      "pos": [
+        -0.22,
+        0.044,
+        -0.22
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.016
+      ],
+      "pos": [
+        -0.1,
+        0.044,
+        -0.22
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.016
+      ],
+      "pos": [
+        -0.22,
+        0.044,
+        -0.1
+      ],
+      "seg": 6,
+      "mat": 3
     }
   ],
   "lod1": [
@@ -260,5 +367,5 @@
       "mat": 0
     }
   ],
-  "notes": "Corner L-junction haunch cover joining two perpendicular RCC drop beams over a corner column."
+  "notes": "v10 detail rebuild: L-corner beam haunch cover with Burma teak soffit trim, corner haunch block, and bolted steel gusset."
 }

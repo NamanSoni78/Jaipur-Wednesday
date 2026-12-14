@@ -7,7 +7,7 @@
     "builtin",
     "loft",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -16,16 +16,72 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
+      "name": "plaster_chuna",
       "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "roughness": 0.78,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.8,
+        0.8
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "plaster_soffit_shadow",
+      "color": "#d5cebe",
+      "roughness": 0.84,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_damp_a",
+      "uvScale": [
+        1.6,
+        0.8
+      ]
+    },
+    {
+      "name": "teak_lip",
+      "color": "#b47b4e",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.6,
+        0.4
+      ]
+    },
+    {
+      "name": "tin_trunk_blue",
+      "color": "#2f5d80",
+      "roughness": 0.42,
+      "metalness": 0.45
+    },
+    {
+      "name": "brass_latch",
+      "color": "#e8bf58",
+      "roughness": 0.3,
+      "metalness": 0.48
+    },
+    {
+      "name": "steel_dabba",
+      "color": "#c8cfd6",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "name": "durrie_terracotta",
+      "color": "#b8553b",
+      "roughness": 0.86,
+      "metalness": 0.01,
+      "tex": "interior_arch/fabric_blockprint_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "cardboard_box",
+      "color": "#b99364",
+      "roughness": 0.82,
+      "metalness": 0.01
     }
   ],
   "variants": [
@@ -33,6 +89,12 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -40,6 +102,12 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e5a3b0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -47,6 +115,12 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -54,6 +128,12 @@
       "name": "marigold_ochre",
       "partColors": [
         "#dfba72",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -61,6 +141,12 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -68,6 +154,12 @@
       "name": "indigo_wash",
       "partColors": [
         "#8ea6bf",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     }
@@ -77,12 +169,12 @@
       "op": "box",
       "size": [
         2.0,
-        0.09,
+        0.055,
         0.76
       ],
       "pos": [
         0.0,
-        0.045,
+        0.038,
         0.0
       ],
       "mat": 0
@@ -90,31 +182,221 @@
     {
       "op": "box",
       "size": [
-        2.0,
-        0.08,
-        0.06
+        1.96,
+        0.012,
+        0.72
       ],
       "pos": [
         0.0,
-        0.13,
-        0.35
+        0.006,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.12,
-        0.14,
-        0.72
+        2.0,
+        0.068,
+        0.026
       ],
       "pos": [
-        -0.94,
-        0.07,
-        0.0
+        0.0,
+        0.036,
+        0.377
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.045,
+        0.22
+      ],
+      "pos": [
+        -0.82,
+        0.023,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.045,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.023,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.045,
+        0.22
+      ],
+      "pos": [
+        0.82,
+        0.023,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.105,
+        0.38
+      ],
+      "pos": [
+        -0.66,
+        0.118,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.53,
+        0.016,
+        0.39
+      ],
+      "pos": [
+        -0.66,
+        0.171,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.03,
+        0.015
+      ],
+      "pos": [
+        -0.76,
+        0.14,
+        0.215
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.03,
+        0.015
+      ],
+      "pos": [
+        -0.56,
+        0.14,
+        0.215
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.105
+      ],
+      "pos": [
+        -0.18,
+        0.118,
+        0.04
+      ],
+      "seg": 14,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.016
+      ],
+      "pos": [
+        -0.18,
+        0.171,
+        0.04
+      ],
+      "seg": 14,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.095
+      ],
+      "pos": [
+        0.02,
+        0.113,
+        -0.02
+      ],
+      "seg": 12,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.56
+      ],
+      "pos": [
+        0.36,
+        0.117,
+        0.06
+      ],
+      "seg": 12,
+      "mat": 6,
+      "rot": [
+        0,
+        12,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.105,
+        0.32
+      ],
+      "pos": [
+        0.76,
+        0.118,
+        -0.02
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.345,
+        0.014,
+        0.05
+      ],
+      "pos": [
+        0.76,
+        0.172,
+        -0.02
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -164,5 +446,5 @@
       "mat": 0
     }
   ],
-  "notes": "2m open cantilevered RCC storage loft slab (mount above doorway lintel at 2.15m)."
+  "notes": "v9 hero rebuild: RCC duchhatti loft with soffit corbels, teak fascia lip, painted tin peti trunk, steel drums, rolled durrie, and storage box."
 }

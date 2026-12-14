@@ -7,7 +7,7 @@
     "junction",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.84,
@@ -16,21 +16,32 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
+      "name": "plaster_chuna",
       "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "roughness": 0.76,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.4,
+        1.4
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "teak_mould",
+      "color": "#a86f44",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.2,
+        0.8
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "brass_boss",
+      "color": "#e5ba56",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.62
     }
   ],
   "variants": [
@@ -88,12 +99,82 @@
       "op": "box",
       "size": [
         0.84,
-        0.3,
-        0.28
+        0.055,
+        0.84
       ],
       "pos": [
         0.0,
-        0.23,
+        0.3525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.18,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.235,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.18,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.235,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.024,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.024,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.06,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.095,
         0.0
       ],
       "mat": 0
@@ -102,42 +183,34 @@
       "op": "box",
       "size": [
         0.28,
-        0.3,
-        0.84
+        0.028,
+        0.28
       ],
       "pos": [
         0.0,
-        0.23,
+        0.056,
         0.0
       ],
-      "mat": 0
+      "mat": 1,
+      "rot": [
+        0,
+        45,
+        0
+      ]
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.44,
-        0.36,
-        0.44
+        0.075,
+        0.045,
+        0.036
       ],
       "pos": [
         0.0,
-        0.19,
+        0.022,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.48,
-        0.04,
-        0.48
-      ],
-      "pos": [
-        0.0,
-        0.02,
-        0.0
-      ],
+      "seg": 12,
       "mat": 2
     }
   ],
@@ -243,5 +316,5 @@
       "mat": 1
     }
   ],
-  "notes": "Central 4-way interior column-to-beam intersection boss."
+  "notes": "v10 detail rebuild: 4-way cross-beam capital boss with Burma teak soffit trims, 45-deg diamond boss, and turned brass pendant."
 }

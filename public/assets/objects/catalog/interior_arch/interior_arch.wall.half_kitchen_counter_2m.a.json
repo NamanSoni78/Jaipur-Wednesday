@@ -8,7 +8,7 @@
     "half_wall",
     "kitchen",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -17,28 +17,54 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
+      "name": "plaster_wall",
       "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "roughness": 0.78,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.8,
+        1.0
+      ]
     },
     {
+      "name": "granite_top",
+      "color": "#26292d",
+      "roughness": 0.18,
+      "metalness": 0.06,
       "tex": "interior_arch/granite_black_a",
-      "color": "#ffffff",
-      "roughness": 0.22,
-      "metalness": 0.0
+      "uvScale": [
+        1.8,
+        0.6
+      ]
     },
     {
-      "tex": "interior_arch/backsplash_mosaic_a",
+      "name": "tile_dado",
       "color": "#ffffff",
-      "roughness": 0.38,
-      "metalness": 0.0
+      "roughness": 0.26,
+      "metalness": 0.02,
+      "tex": "interior_arch/tile_jaipur_floral_a",
+      "uvScale": [
+        2.0,
+        0.8
+      ]
     },
     {
-      "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.34,
-      "metalness": 0.0
+      "name": "teak_corbel",
+      "color": "#9b643b",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.0,
+        0.8
+      ]
+    },
+    {
+      "name": "brass_rail",
+      "color": "#efc65a",
+      "roughness": 0.28,
+      "metalness": 0.46
     }
   ],
   "variants": [
@@ -46,6 +72,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null,
         null,
         null
@@ -57,6 +84,7 @@
         "#e5a3b0",
         null,
         null,
+        null,
         null
       ]
     },
@@ -64,6 +92,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null,
         null,
         null
@@ -75,6 +104,7 @@
         "#dfba72",
         null,
         null,
+        null,
         null
       ]
     },
@@ -82,6 +112,7 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
         null,
         null,
         null
@@ -93,6 +124,7 @@
         "#8ea6bf",
         null,
         null,
+        null,
         null
       ]
     }
@@ -102,8 +134,22 @@
       "op": "box",
       "size": [
         2.0,
+        0.08,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
         0.98,
-        0.18
+        0.24
       ],
       "pos": [
         0.0,
@@ -115,13 +161,27 @@
     {
       "op": "box",
       "size": [
-        2.0,
-        0.08,
-        0.2
+        1.96,
+        0.52,
+        0.018
       ],
       "pos": [
         0.0,
-        0.04,
+        0.68,
+        0.125
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.032,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.96,
         0.0
       ],
       "mat": 3
@@ -129,33 +189,13 @@
     {
       "op": "box",
       "size": [
-        1.94,
-        0.72,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.62,
-        0.095
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
         2.0,
         0.05,
-        0.42
+        0.44
       ],
       "pos": [
         0.0,
-        1.085,
+        1.115,
         0.0
       ],
       "mat": 1
@@ -165,15 +205,104 @@
       "size": [
         0.06,
         0.14,
-        0.36
+        0.16
       ],
       "pos": [
-        -0.78,
-        0.99,
-        0.0
+        -0.76,
+        1.02,
+        0.12
       ],
-      "mat": 3,
-      "mirror": "x"
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.12
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        0.16
+      ],
+      "pos": [
+        0.76,
+        1.02,
+        0.12
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.88
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.19
+      ],
+      "seg": 10,
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.08
+      ],
+      "pos": [
+        -0.76,
+        0.16,
+        0.15
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.15
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.08
+      ],
+      "pos": [
+        0.76,
+        0.16,
+        0.15
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -236,5 +365,5 @@
       "mat": 0
     }
   ],
-  "notes": "2m open-kitchen serving half-wall with 42cm deep black granite breakfast counter and ceramic mosaic front."
+  "notes": "v9 hero rebuild: 2m half-wall kitchen breakfast counter with Jaipur floral tile dado, black granite overhang top, teak corbel brackets, and brass footrest rail."
 }

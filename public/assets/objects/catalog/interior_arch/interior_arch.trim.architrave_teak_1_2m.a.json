@@ -8,7 +8,7 @@
     "architrave",
     "wood",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.2,
@@ -17,16 +17,32 @@
   ],
   "materials": [
     {
+      "name": "teak_mould",
+      "color": "#65381c",
+      "roughness": 0.42,
+      "metalness": 0.05,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        2.2
+      ]
     },
     {
-      "tex": "interior_arch/teak_weathered_a",
-      "color": "#ffffff",
-      "roughness": 0.78,
-      "metalness": 0.0
+      "name": "brass_bead",
+      "color": "#d8aa4a",
+      "roughness": 0.3,
+      "metalness": 0.68
+    },
+    {
+      "name": "plinth_stone",
+      "color": "#2b2f35",
+      "roughness": 0.34,
+      "metalness": 0.08,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        0.3,
+        0.3
+      ]
     }
   ],
   "variants": [
@@ -34,6 +50,7 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
         null
       ]
     },
@@ -41,6 +58,7 @@
       "name": "dark_sheesham",
       "partColors": [
         "#7a4e32",
+        null,
         null
       ]
     },
@@ -48,6 +66,7 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
         null
       ]
     },
@@ -55,6 +74,7 @@
       "name": "painted_teal",
       "partColors": [
         "#528a8c",
+        null,
         null
       ]
     },
@@ -62,6 +82,7 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
         null
       ]
     }
@@ -70,28 +91,167 @@
     {
       "op": "box",
       "size": [
-        0.09,
-        2.15,
-        0.035
+        0.117,
+        0.18,
+        0.05
       ],
       "pos": [
-        -0.545,
-        1.075,
+        -0.5475,
+        0.09,
         0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.117,
+        0.18,
+        0.05
+      ],
+      "pos": [
+        0.5475,
+        0.09,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.105,
+        1.98,
+        0.036
+      ],
+      "pos": [
+        -0.5475,
+        1.17,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.105,
+        1.98,
+        0.036
+      ],
+      "pos": [
+        0.5475,
+        1.17,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.96,
+        0.048
+      ],
+      "pos": [
+        -0.582,
+        1.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.96,
+        0.048
+      ],
+      "pos": [
+        0.582,
+        1.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.96,
+        0.044
+      ],
+      "pos": [
+        -0.507,
+        1.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.96,
+        0.044
+      ],
+      "pos": [
+        0.507,
+        1.16,
+        0.0
+      ],
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         1.18,
-        0.1,
-        0.04
+        0.105,
+        0.039
       ],
       "pos": [
         0.0,
-        2.2,
+        2.17,
+        -0.003
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.042,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.239,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.024,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        2.113,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.115,
+        0.048
+      ],
+      "pos": [
+        -0.5475,
+        2.17,
         0.0
       ],
       "mat": 0
@@ -99,17 +259,56 @@
     {
       "op": "box",
       "size": [
-        0.11,
-        0.14,
-        0.045
+        0.115,
+        0.115,
+        0.048
       ],
       "pos": [
-        -0.545,
-        0.07,
+        0.5475,
+        2.17,
         0.0
       ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.034,
+        0.05
+      ],
+      "pos": [
+        -0.5475,
+        2.17,
+        0.0
+      ],
+      "seg": 10,
       "mat": 1,
-      "mirror": "x"
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.034,
+        0.05
+      ],
+      "pos": [
+        0.5475,
+        2.17,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -189,5 +388,5 @@
       "mat": 0
     }
   ],
-  "notes": "Standard 1.2m x 2.25m Burma teak doorway architrave surround with base plinth blocks."
+  "notes": "v11 detail rebuild: 1.2m Burma teak doorway architrave with granite plinth blocks, stepped moulded jambs, corner rosettes, and projecting entablature cap."
 }

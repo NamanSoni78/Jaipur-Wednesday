@@ -7,7 +7,7 @@
     "ceiling",
     "wood",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -16,61 +16,77 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#ece4d4",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "lime_coffer",
+      "color": "#f1eadc",
+      "roughness": 0.78,
+      "metalness": 0.01,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        2.0,
+        2.0
+      ]
     },
     {
+      "name": "teak_rafter",
+      "color": "#5d341a",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        0.4
+      ]
     },
     {
-      "color": "#cfa43a",
-      "roughness": 0.28,
-      "metalness": 0.9
+      "name": "brass_plate",
+      "color": "#e5ba56",
+      "roughness": 0.25,
+      "metalness": 0.8,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        null,
         "#c9966b",
+        null,
         null
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        null,
         "#7a4e32",
+        null,
         null
       ]
     },
     {
       "name": "honey_oak",
       "partColors": [
-        null,
         "#dfb585",
+        null,
         null
       ]
     },
     {
       "name": "painted_teal",
       "partColors": [
-        null,
         "#528a8c",
+        null,
         null
       ]
     },
     {
       "name": "painted_ivory",
       "partColors": [
-        null,
         "#e8e0cf",
+        null,
         null
       ]
     }
@@ -80,12 +96,12 @@
       "op": "box",
       "size": [
         2.0,
-        0.05,
+        0.055,
         2.0
       ],
       "pos": [
         0.0,
-        0.155,
+        0.1525,
         0.0
       ],
       "mat": 0
@@ -93,56 +109,14 @@
     {
       "op": "box",
       "size": [
-        0.1,
-        0.12,
-        2.0
+        2.0,
+        0.085,
+        0.085
       ],
       "pos": [
-        -0.86,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        -0.2867,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        0.2867,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        0.86,
-        0.07,
-        0.0
+        0.0,
+        0.0825,
+        0.9575
       ],
       "mat": 1
     },
@@ -150,16 +124,211 @@
       "op": "box",
       "size": [
         2.0,
-        0.08,
-        0.08
+        0.085,
+        0.085
       ],
       "pos": [
         0.0,
-        0.09,
-        0.96
+        0.0825,
+        -0.9575
       ],
-      "mat": 1,
-      "mirror": "z"
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.085,
+        1.83
+      ],
+      "pos": [
+        0.9575,
+        0.0825,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.085,
+        1.83
+      ],
+      "pos": [
+        -0.9575,
+        0.0825,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.115,
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.0675,
+        -0.86
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.016,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        -0.86
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.115,
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.0675,
+        -0.2867
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.016,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        -0.2867
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.115,
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.0675,
+        0.2867
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.016,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.2867
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.115,
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.0675,
+        0.86
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.016,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.86
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.08,
+        1.84
+      ],
+      "pos": [
+        -0.48,
+        0.085,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.014,
+        0.085
+      ],
+      "pos": [
+        -0.48,
+        0.044,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.08,
+        1.84
+      ],
+      "pos": [
+        0.48,
+        0.085,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.014,
+        0.085
+      ],
+      "pos": [
+        0.48,
+        0.044,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -167,71 +336,15 @@
       "op": "box",
       "size": [
         2.0,
-        0.05,
+        0.055,
         2.0
       ],
       "pos": [
         0.0,
-        0.155,
+        0.1525,
         0.0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        -0.86,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        -0.2867,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        0.2867,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.12,
-        2.0
-      ],
-      "pos": [
-        0.86,
-        0.07,
-        0.0
-      ],
-      "mat": 1
     }
   ],
   "lod2": [
@@ -239,16 +352,16 @@
       "op": "box",
       "size": [
         2.0,
-        0.05,
+        0.055,
         2.0
       ],
       "pos": [
         0.0,
-        0.155,
+        0.1525,
         0.0
       ],
       "mat": 0
     }
   ],
-  "notes": "2m x 2m warm lime-plaster ceiling crossed by polished Burma teak rafters."
+  "notes": "v12 detail rebuild: 2m warm lime-plaster coffered ceiling with 4 molded Burma teak rafters, transverse cross-battens, perimeter teak cornice, and brass tie medallions."
 }

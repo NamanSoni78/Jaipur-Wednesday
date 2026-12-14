@@ -7,7 +7,7 @@
     "niche",
     "lighting",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.92,
@@ -16,23 +16,52 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
+      "name": "plaster_niche",
       "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "roughness": 0.76,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.2,
+        1.0
+      ]
     },
     {
+      "name": "teak_frame",
+      "color": "#9b643b",
+      "roughness": 0.4,
+      "metalness": 0.05,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        0.8
+      ]
     },
     {
-      "color": "#ffd896",
-      "roughness": 0.3,
+      "name": "warm_led",
+      "color": "#ffe8ba",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ffd896",
-      "emissiveIntensity": 2.4
+      "emissive": "#ffbe5e",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "name": "brass_idol",
+      "color": "#efc65a",
+      "roughness": 0.26,
+      "metalness": 0.48
+    },
+    {
+      "name": "book_red",
+      "color": "#a83832",
+      "roughness": 0.72,
+      "metalness": 0.02
+    },
+    {
+      "name": "book_indigo",
+      "color": "#2f4e7c",
+      "roughness": 0.72,
+      "metalness": 0.02
     }
   ],
   "variants": [
@@ -40,6 +69,9 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -49,6 +81,9 @@
       "partColors": [
         "#e5a3b0",
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -56,6 +91,9 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -65,6 +103,9 @@
       "partColors": [
         "#dfba72",
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -72,6 +113,9 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -81,6 +125,9 @@
       "partColors": [
         "#8ea6bf",
         null,
+        null,
+        null,
+        null,
         null
       ]
     }
@@ -89,56 +136,139 @@
     {
       "op": "box",
       "size": [
-        0.9,
-        0.65,
-        0.04
+        0.88,
+        0.62,
+        0.03
       ],
       "pos": [
         0.0,
-        0.325,
-        -0.12
+        0.33,
+        -0.125
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.06,
-        0.65,
+        0.04,
+        0.64,
         0.26
       ],
       "pos": [
-        -0.42,
-        0.325,
-        -0.01
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.9,
-        0.05,
-        0.28
-      ],
-      "pos": [
-        0.0,
-        0.025,
+        -0.44,
+        0.33,
         0.0
       ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.64,
+        0.26
+      ],
+      "pos": [
+        0.44,
+        0.33,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.045,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.635,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.045,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.023,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.035,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.125
+      ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.9,
-        0.05,
-        0.26
+        0.92,
+        0.035,
+        0.03
       ],
       "pos": [
         0.0,
-        0.625,
+        0.02,
+        0.125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.62,
+        0.03
+      ],
+      "pos": [
+        -0.44,
+        0.33,
+        0.125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.62,
+        0.03
+      ],
+      "pos": [
+        0.44,
+        0.33,
+        0.125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.028,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.28,
         -0.01
       ],
       "mat": 1
@@ -146,16 +276,72 @@
     {
       "op": "box",
       "size": [
-        0.76,
-        0.018,
-        0.025
+        0.8,
+        0.016,
+        0.024
       ],
       "pos": [
         0.0,
-        0.59,
+        0.6,
         -0.04
       ],
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        -0.14,
+        0.365,
+        -0.01
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.14,
+        0.455,
+        -0.01
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.036,
+        0.18
+      ],
+      "pos": [
+        0.18,
+        0.064,
+        -0.01
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.032,
+        0.17
+      ],
+      "pos": [
+        0.18,
+        0.098,
+        -0.01
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -276,5 +462,5 @@
       "mat": 1
     }
   ],
-  "notes": "90cm x 65cm teak-lined wall display niche with hidden warm top LED strip."
+  "notes": "v9 hero rebuild: recessed lit 1-shelf display niche with teak architrave, warm LED cove bar, brass sculpture, and stacked hardcover books."
 }

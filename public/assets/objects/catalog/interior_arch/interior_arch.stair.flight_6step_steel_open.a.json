@@ -8,7 +8,7 @@
     "flight",
     "industrial",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.02,
@@ -17,16 +17,33 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "name": "steel_frame",
+      "color": "#2b3038",
+      "roughness": 0.36,
+      "metalness": 0.86
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#32363b",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "name": "tread_chequered",
+      "color": "#58606a",
+      "roughness": 0.42,
+      "metalness": 0.78,
+      "tex": "interior_arch/sheet_gi_corrugated_a",
+      "uvScale": [
+        1.0,
+        0.6
+      ]
+    },
+    {
+      "name": "ss_handrail",
+      "color": "#cfd6de",
+      "roughness": 0.24,
+      "metalness": 0.88
+    },
+    {
+      "name": "yellow_safety",
+      "color": "#e5b638",
+      "roughness": 0.48,
+      "metalness": 0.1
     }
   ],
   "variants": [
@@ -34,6 +51,8 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
+        null,
         null
       ]
     },
@@ -41,6 +60,8 @@
       "name": "dark_sheesham",
       "partColors": [
         "#7a4e32",
+        null,
+        null,
         null
       ]
     },
@@ -48,6 +69,8 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
+        null,
         null
       ]
     },
@@ -55,6 +78,8 @@
       "name": "painted_teal",
       "partColors": [
         "#528a8c",
+        null,
+        null,
         null
       ]
     },
@@ -62,6 +87,8 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
+        null,
         null
       ]
     }
@@ -70,104 +97,322 @@
     {
       "op": "box",
       "size": [
-        0.05,
-        0.12,
-        1.6355
+        0.055,
+        0.14,
+        1.72
       ],
       "pos": [
-        -0.45,
+        -0.46,
         0.54,
         0.0
       ],
-      "mat": 1,
+      "mat": 0,
       "rot": [
-        33.6901,
-        0.0,
+        32.7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.14,
+        1.72
+      ],
+      "pos": [
+        0.46,
+        0.54,
         0.0
       ],
-      "mirror": "x"
+      "mat": 0,
+      "rot": [
+        32.7,
+        0,
+        0
+      ]
     },
     {
       "op": "box",
       "size": [
-        0.96,
-        0.045,
-        0.27
+        0.86,
+        0.036,
+        0.28
       ],
       "pos": [
         0.0,
-        0.1575,
-        0.675
+        0.175,
+        0.68
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.191,
+        0.812
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.036,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.41
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.366,
+        0.542
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.036,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.541,
+        0.272
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.036,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.13
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.716,
+        0.002
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.036,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.875,
+        -0.4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.891,
+        -0.268
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.036,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        -0.67
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.066,
+        -0.538
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.68
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        0.14
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        -0.4
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -0.46,
+        0.01,
+        0.72
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.96,
-        0.045,
-        0.27
+        0.1,
+        0.02,
+        0.14
       ],
       "pos": [
-        0.0,
-        0.3375,
-        0.405
+        0.46,
+        0.01,
+        0.72
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.96,
-        0.045,
-        0.27
+        0.1,
+        0.16,
+        0.02
       ],
       "pos": [
-        0.0,
-        0.5175,
-        0.135
+        -0.46,
+        1.02,
+        -0.78
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.96,
-        0.045,
-        0.27
+        0.1,
+        0.16,
+        0.02
       ],
       "pos": [
-        0.0,
-        0.6975,
-        -0.135
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.96,
-        0.045,
-        0.27
-      ],
-      "pos": [
-        0.0,
-        0.8775,
-        -0.405
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.96,
-        0.045,
-        0.27
-      ],
-      "pos": [
-        0.0,
-        1.0575,
-        -0.675
+        0.46,
+        1.02,
+        -0.78
       ],
       "mat": 0
     }
@@ -350,5 +595,5 @@
       "mat": 0
     }
   ],
-  "notes": "6-step twin-stringer steel and teak open-riser flight for shop mezzanines and cafes."
+  "notes": "v10 detail rebuild: 6-step open industrial steel staircase with dual angled C-channel stringers, safety-nosed treads, and SS handrail."
 }

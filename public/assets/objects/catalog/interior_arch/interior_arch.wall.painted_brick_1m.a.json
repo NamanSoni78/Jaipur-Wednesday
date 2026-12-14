@@ -7,7 +7,7 @@
     "wall",
     "cafe",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -32,6 +32,18 @@
       "color": "#3a3d40",
       "roughness": 0.68,
       "metalness": 0.65
+    },
+    {
+      "tex": "interior_arch/kota_brown_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f4f0e8",
+      "roughness": 0.86,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -39,6 +51,8 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
+        null,
         null,
         null
       ]
@@ -48,6 +62,8 @@
       "partColors": [
         "#e5a3b0",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -55,6 +71,8 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
+        null,
         null,
         null
       ]
@@ -64,6 +82,8 @@
       "partColors": [
         "#dfba72",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -72,6 +92,8 @@
       "partColors": [
         "#bfd0be",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -79,6 +101,8 @@
       "name": "indigo_wash",
       "partColors": [
         "#8ea6bf",
+        null,
+        null,
         null,
         null
       ]
@@ -89,33 +113,55 @@
       "op": "box",
       "size": [
         1.0,
-        2.92,
-        0.14
+        2.76,
+        0.13
       ],
       "pos": [
-        0.0,
-        1.54,
-        0.0
+        0,
+        1.5,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          4
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         1.0,
-        0.08,
+        0.13,
         0.16
       ],
       "pos": [
-        0.0,
-        0.04,
-        0.0
+        0,
+        0.065,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.018,
+        0.148
+      ],
+      "pos": [
+        0,
+        0.139,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.065,
+        0.152
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
       ],
       "mat": 1
     },
@@ -123,13 +169,111 @@
       "op": "box",
       "size": [
         1.0,
-        0.05,
+        0.022,
         0.16
       ],
       "pos": [
-        0.0,
-        2.975,
-        0.0
+        0,
+        1.09,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.09,
+        0.148
+      ],
+      "pos": [
+        0,
+        2.89,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.16
+      ],
+      "pos": [
+        0,
+        2.965,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.74,
+        0.146
+      ],
+      "pos": [
+        -0.4575,
+        1.5,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.74,
+        0.146
+      ],
+      "pos": [
+        0.4575,
+        1.5,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        1.25,
+        0.014
+      ],
+      "pos": [
+        0.26,
+        0.72,
+        0.072
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.26,
+        1.32,
+        0.071
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        0.26,
+        1.32,
+        0.078
       ],
       "mat": 2
     }
@@ -139,21 +283,43 @@
       "op": "box",
       "size": [
         1.0,
-        2.92,
-        0.14
+        2.76,
+        0.13
       ],
       "pos": [
-        0.0,
-        1.54,
-        0.0
+        0,
+        1.5,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          4
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.74,
+        0.146
+      ],
+      "pos": [
+        -0.4575,
+        1.5,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.74,
+        0.146
+      ],
+      "pos": [
+        0.4575,
+        1.5,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
@@ -161,22 +327,16 @@
       "op": "box",
       "size": [
         1.0,
-        2.92,
-        0.14
+        2.76,
+        0.13
       ],
       "pos": [
-        0.0,
-        1.54,
-        0.0
+        0,
+        1.5,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          4
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "1m painted exposed-brick interior wall popular in C-Scheme cafes and modern Jaipur studios."
+  "notes": "1m painted exposed-brick interior wall popular in C-Scheme cafes and modern Jaipur studios. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

@@ -7,7 +7,7 @@
     "ceiling",
     "rose",
     "hook",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.5,
@@ -16,22 +16,27 @@
   ],
   "materials": [
     {
+      "name": "pop_white",
+      "color": "#f3efe6",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#d6cfc2",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "pop_shadow",
+      "color": "#dad2c2",
+      "roughness": 0.8,
+      "metalness": 0.02
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#3a3d40",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "name": "brass_accent",
+      "color": "#e5ba56",
+      "roughness": 0.3,
+      "metalness": 0.55
     }
   ],
   "variants": [
@@ -72,13 +77,13 @@
     {
       "op": "box",
       "size": [
-        0.48,
-        0.03,
-        0.48
+        0.5,
+        0.026,
+        0.5
       ],
       "pos": [
         0.0,
-        0.125,
+        0.127,
         0.0
       ],
       "mat": 0
@@ -86,13 +91,13 @@
     {
       "op": "box",
       "size": [
-        0.36,
-        0.025,
-        0.36
+        0.42,
+        0.02,
+        0.42
       ],
       "pos": [
         0.0,
-        0.098,
+        0.108,
         0.0
       ],
       "mat": 1
@@ -100,44 +105,121 @@
     {
       "op": "box",
       "size": [
-        0.22,
-        0.02,
-        0.22
+        0.34,
+        0.022,
+        0.34
       ],
       "pos": [
         0.0,
-        0.076,
+        0.09,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          0.0,
-          0.08,
-          0.0
-        ],
-        [
-          0.0,
-          0.03,
-          0.0
-        ],
-        [
-          0.022,
-          0.015,
-          0.0
-        ],
-        [
-          0.035,
-          0.035,
-          0.0
-        ]
+      "op": "box",
+      "size": [
+        0.22,
+        0.022,
+        0.22
       ],
-      "r": 0.007,
-      "mat": 2,
-      "seg": 5
+      "pos": [
+        0.0,
+        0.078,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.045,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.056,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.012,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.016,
+        0.06
+      ],
+      "pos": [
+        -0.19,
+        0.098,
+        -0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.016,
+        0.06
+      ],
+      "pos": [
+        0.19,
+        0.098,
+        -0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.016,
+        0.06
+      ],
+      "pos": [
+        -0.19,
+        0.098,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.016,
+        0.06
+      ],
+      "pos": [
+        0.19,
+        0.098,
+        0.19
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -221,5 +303,5 @@
       0.0
     ]
   },
-  "notes": "48cm stepped square Art-Deco / mid-century Jaipur POP ceiling fan boss with iron hook."
+  "notes": "v10 detail rebuild: stepped square POP ceiling boss with 45-deg Mughal diamond center, corner brackets, and brass drop rosette."
 }

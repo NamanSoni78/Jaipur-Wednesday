@@ -7,7 +7,7 @@
     "partition",
     "commercial",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -16,22 +16,51 @@
   ],
   "materials": [
     {
+      "name": "ply_laminate",
+      "color": "#b98e5c",
+      "roughness": 0.56,
+      "metalness": 0.03,
       "tex": "interior_arch/plywood_raw_a",
-      "color": "#ffffff",
-      "roughness": 0.72,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        2.2
+      ]
     },
     {
-      "tex": "interior_arch/teak_weathered_a",
-      "color": "#ffffff",
-      "roughness": 0.78,
-      "metalness": 0.0
+      "name": "alu_channel",
+      "color": "#383d45",
+      "roughness": 0.3,
+      "metalness": 0.85
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#b8bec4",
-      "roughness": 0.35,
-      "metalness": 0.82
+      "name": "teak_rail",
+      "color": "#5c341a",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        2.0,
+        0.5
+      ]
+    },
+    {
+      "name": "frosted_transom",
+      "color": "#d8e5e8",
+      "roughness": 0.28,
+      "metalness": 0.08,
+      "opacity": 0.58,
+      "transparent": true,
+      "tex": "interior_arch/glass_frosted_a",
+      "uvScale": [
+        2.0,
+        0.6
+      ]
+    },
+    {
+      "name": "kick_steel",
+      "color": "#26292e",
+      "roughness": 0.38,
+      "metalness": 0.78
     }
   ],
   "variants": [
@@ -39,6 +68,8 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
+        null,
         null,
         null
       ]
@@ -48,6 +79,8 @@
       "partColors": [
         "#7a4e32",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -55,6 +88,8 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
+        null,
         null,
         null
       ]
@@ -64,6 +99,8 @@
       "partColors": [
         "#528a8c",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -71,6 +108,8 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
+        null,
         null,
         null
       ]
@@ -81,75 +120,12 @@
       "op": "box",
       "size": [
         2.0,
-        2.84,
-        0.06
-      ],
-      "pos": [
-        0.0,
-        1.5,
-        0.0
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.08,
-        0.1
-      ],
-      "pos": [
-        0.0,
-        0.04,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.08,
-        0.1
-      ],
-      "pos": [
-        0.0,
-        2.96,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
         0.05,
-        2.84,
-        0.09
-      ],
-      "pos": [
-        -0.975,
-        1.5,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        1.92,
-        0.04,
-        0.085
+        0.098
       ],
       "pos": [
         0.0,
-        1.15,
+        2.975,
         0.0
       ],
       "mat": 1
@@ -157,13 +133,69 @@
     {
       "op": "box",
       "size": [
-        1.92,
-        0.04,
-        0.085
+        2.0,
+        0.09,
+        0.098
       ],
       "pos": [
         0.0,
-        2.25,
+        0.045,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.055,
+        0.096
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.05,
+        0.096
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.9,
+        0.098
+      ],
+      "pos": [
+        -0.9775,
+        1.52,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.9,
+        0.098
+      ],
+      "pos": [
+        0.9775,
+        1.52,
         0.0
       ],
       "mat": 1
@@ -172,15 +204,155 @@
       "op": "box",
       "size": [
         0.04,
-        2.84,
-        0.085
+        2.86,
+        0.096
       ],
       "pos": [
         0.0,
-        1.5,
+        1.52,
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.93,
+        0.058
+      ],
+      "pos": [
+        -0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.8,
+        0.072
+      ],
+      "pos": [
+        -0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.28,
+        0.062
+      ],
+      "pos": [
+        -0.48,
+        1.715,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.545,
+        0.022
+      ],
+      "pos": [
+        -0.48,
+        2.678,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.022,
+        0.076
+      ],
+      "pos": [
+        -0.48,
+        1.72,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.93,
+        0.058
+      ],
+      "pos": [
+        0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.8,
+        0.072
+      ],
+      "pos": [
+        0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.28,
+        0.062
+      ],
+      "pos": [
+        0.48,
+        1.715,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.545,
+        0.022
+      ],
+      "pos": [
+        0.48,
+        2.678,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.022,
+        0.076
+      ],
+      "pos": [
+        0.48,
+        1.72,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -188,21 +360,211 @@
       "op": "box",
       "size": [
         2.0,
-        2.84,
-        0.06
+        0.05,
+        0.098
       ],
       "pos": [
         0.0,
-        1.5,
+        2.975,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.055,
+        0.096
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.05,
+        0.096
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.9,
+        0.098
+      ],
+      "pos": [
+        -0.9775,
+        1.52,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.9,
+        0.098
+      ],
+      "pos": [
+        0.9775,
+        1.52,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        2.86,
+        0.096
+      ],
+      "pos": [
+        0.0,
+        1.52,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.93,
+        0.058
+      ],
+      "pos": [
+        -0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.8,
+        0.072
+      ],
+      "pos": [
+        -0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.28,
+        0.062
+      ],
+      "pos": [
+        -0.48,
+        1.715,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.545,
+        0.022
+      ],
+      "pos": [
+        -0.48,
+        2.678,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.93,
+        0.058
+      ],
+      "pos": [
+        0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.8,
+        0.072
+      ],
+      "pos": [
+        0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.28,
+        0.062
+      ],
+      "pos": [
+        0.48,
+        1.715,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.545,
+        0.022
+      ],
+      "pos": [
+        0.48,
+        2.678,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
@@ -210,22 +572,100 @@
       "op": "box",
       "size": [
         2.0,
-        2.84,
-        0.06
+        0.05,
+        0.098
       ],
       "pos": [
         0.0,
-        1.5,
+        2.975,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.93,
+        0.058
+      ],
+      "pos": [
+        -0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.8,
+        0.072
+      ],
+      "pos": [
+        -0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.28,
+        0.062
+      ],
+      "pos": [
+        -0.48,
+        1.715,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.93,
+        0.058
+      ],
+      "pos": [
+        0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.8,
+        0.072
+      ],
+      "pos": [
+        0.48,
+        0.555,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.28,
+        0.062
+      ],
+      "pos": [
+        0.48,
+        1.715,
+        0.0
+      ],
+      "mat": 0
     }
   ],
-  "notes": "2m commercial Indian Gurjan plywood partition with teak battens and skirting — common in Jaipur shops, clinics, and offices."
+  "notes": "v12 detail rebuild: 2m Indian office Gurjan plywood partition with anodized H-channels, frosted glass clerestory transom, teak dado rail, and steel kick-plate."
 }

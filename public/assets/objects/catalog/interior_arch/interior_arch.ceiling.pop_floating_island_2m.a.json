@@ -8,7 +8,7 @@
     "pop",
     "lighting",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -17,23 +17,40 @@
   ],
   "materials": [
     {
+      "name": "pop_white",
+      "color": "#f3efe6",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        2.0
+      ]
     },
     {
-      "color": "#ffe0a3",
-      "roughness": 0.3,
-      "metalness": 0.0,
-      "emissive": "#ffe0a3",
-      "emissiveIntensity": 2.8
-    },
-    {
+      "name": "teak_inlay",
+      "color": "#b47b4e",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.0
+      "uvScale": [
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "name": "led_cove",
+      "color": "#ffe8b3",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffc86b",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "name": "alu_spot",
+      "color": "#cfd5dc",
+      "roughness": 0.28,
+      "metalness": 0.82
     }
   ],
   "variants": [
@@ -41,6 +58,7 @@
       "name": "classic_white",
       "partColors": [
         "#f2eee6",
+        null,
         null,
         null
       ]
@@ -50,6 +68,7 @@
       "partColors": [
         "#e8dfc9",
         null,
+        null,
         null
       ]
     },
@@ -58,6 +77,7 @@
       "partColors": [
         "#ebd2d7",
         null,
+        null,
         null
       ]
     },
@@ -65,6 +85,7 @@
       "name": "aged_offwhite",
       "partColors": [
         "#dcd6c8",
+        null,
         null,
         null
       ]
@@ -75,12 +96,12 @@
       "op": "box",
       "size": [
         2.0,
-        0.05,
+        0.045,
         2.0
       ],
       "pos": [
         0.0,
-        0.155,
+        0.1575,
         0.0
       ],
       "mat": 0
@@ -88,13 +109,27 @@
     {
       "op": "box",
       "size": [
-        1.36,
-        0.08,
-        1.36
+        1.48,
+        0.055,
+        1.48
       ],
       "pos": [
         0.0,
-        0.04,
+        0.115,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.068,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        0.052,
         0.0
       ],
       "mat": 0
@@ -102,13 +137,13 @@
     {
       "op": "box",
       "size": [
-        1.24,
-        0.03,
-        1.24
+        1.56,
+        0.016,
+        1.56
       ],
       "pos": [
         0.0,
-        0.105,
+        0.014,
         0.0
       ],
       "mat": 1
@@ -116,32 +151,136 @@
     {
       "op": "box",
       "size": [
-        1.4,
-        0.025,
-        0.04
+        1.36,
+        0.018,
+        1.36
       ],
       "pos": [
         0.0,
-        0.015,
-        0.68
-      ],
-      "mat": 2,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        0.025,
-        1.32
-      ],
-      "pos": [
-        0.68,
-        0.015,
+        0.012,
         0.0
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.07,
+        0.012
+      ],
+      "pos": [
+        -0.54,
+        0.006,
+        -0.54
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.008
+      ],
+      "pos": [
+        -0.54,
+        0.004,
+        -0.54
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.07,
+        0.012
+      ],
+      "pos": [
+        -0.54,
+        0.006,
+        0.54
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.008
+      ],
+      "pos": [
+        -0.54,
+        0.004,
+        0.54
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.07,
+        0.012
+      ],
+      "pos": [
+        0.54,
+        0.006,
+        -0.54
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.008
+      ],
+      "pos": [
+        0.54,
+        0.004,
+        -0.54
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.07,
+        0.012
+      ],
+      "pos": [
+        0.54,
+        0.006,
+        0.54
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.008
+      ],
+      "pos": [
+        0.54,
+        0.004,
+        0.54
+      ],
+      "seg": 10,
+      "mat": 2
     }
   ],
   "lod1": [
@@ -218,5 +357,5 @@
       "mat": 0
     }
   ],
-  "notes": "2m x 2m modern floating POP island ceiling with 360-degree warm LED backlit halo and teak edge trim."
+  "notes": "v10 detail rebuild: 2m floating POP island ceiling with 360-deg warm LED cove halo, Burma teak inlay trim, and 4 corner spots."
 }

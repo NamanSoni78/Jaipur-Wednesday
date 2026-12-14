@@ -8,7 +8,7 @@
     "landing",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.22,
@@ -17,21 +17,43 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.34,
-      "metalness": 0.0
+      "name": "makrana_marble",
+      "color": "#ece7de",
+      "roughness": 0.26,
+      "metalness": 0.04,
+      "tex": "interior_arch/marble_makrana_a",
+      "uvScale": [
+        1.2,
+        0.65
+      ]
     },
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "name": "rcc_soffit",
+      "color": "#d8d2c6",
+      "roughness": 0.82,
+      "metalness": 0.02,
+      "tex": "interior_arch/ips_concrete_a",
+      "uvScale": [
+        1.22,
+        0.64
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "brass_nosing",
+      "color": "#e5ba56",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.68
+    },
+    {
+      "name": "skirting_trim",
+      "color": "#343940",
+      "roughness": 0.42,
+      "metalness": 0.1,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        1.22,
+        0.2
+      ]
     }
   ],
   "variants": [
@@ -39,6 +61,7 @@
       "name": "natural",
       "partColors": [
         "#ffffff",
+        null,
         null,
         null
       ]
@@ -48,6 +71,7 @@
       "partColors": [
         "#e6dcc8",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +79,7 @@
       "name": "dusty_worn",
       "partColors": [
         "#cfc9be",
+        null,
         null,
         null
       ]
@@ -65,12 +90,12 @@
       "op": "box",
       "size": [
         1.2,
-        0.14,
-        0.6
+        0.135,
+        0.62
       ],
       "pos": [
         0.0,
-        0.07,
+        0.0675,
         0.0
       ],
       "mat": 1
@@ -78,50 +103,114 @@
     {
       "op": "box",
       "size": [
-        1.2,
-        0.03,
+        0.598,
+        0.036,
         0.62
       ],
       "pos": [
-        0.0,
-        0.155,
-        0.01
+        -0.305,
+        0.153,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.016,
-        0.016,
-        1.2
+        0.598,
+        0.036,
+        0.62
+      ],
+      "pos": [
+        0.305,
+        0.153,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.038,
+        0.622
       ],
       "pos": [
         0.0,
-        0.155,
-        0.31
+        0.154,
+        0.0
       ],
-      "mat": 0,
-      "seg": 8,
-      "rot": [
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.026,
+        0.026
+      ],
+      "pos": [
         0.0,
+        0.165,
+        0.307
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.026,
+        0.62
+      ],
+      "pos": [
+        0.597,
+        0.165,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.048,
+        0.022
+      ],
+      "pos": [
         0.0,
-        90.0
-      ]
+        0.156,
+        -0.309
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.048,
+        0.62
+      ],
+      "pos": [
+        -0.599,
+        0.156,
+        0.0
+      ],
+      "mat": 3
     },
     {
       "op": "box",
       "size": [
         1.18,
-        0.006,
-        0.014
+        0.012,
+        0.024
       ],
       "pos": [
         0.0,
-        0.172,
-        0.28
+        0.006,
+        0.29
       ],
-      "mat": 2
+      "mat": 3
     }
   ],
   "lod1": [
@@ -170,5 +259,5 @@
       "mat": 1
     }
   ],
-  "notes": "1.2m x 60cm top-floor stairwell arrival apron with bullnose stone lip and brass edge strip."
+  "notes": "v11 detail rebuild: 1.2m top-floor stairwell arrival apron with brass expansion divider, bullnose nosing strips, granite skirting, and RCC soffit."
 }

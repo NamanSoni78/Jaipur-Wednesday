@@ -25,7 +25,7 @@
     {
       "tex": "interior_arch/teak_polished_a",
       "color": "#ffffff",
-      "roughness": 0.48,
+      "roughness": 0.44,
       "metalness": 0.0
     },
     {
@@ -175,7 +175,17 @@
         -0.1
       ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          0.5,
+          0.4583
+        ],
+        "offset": [
+          0.5,
+          0.375
+        ]
+      }
     },
     {
       "op": "box",
@@ -190,6 +200,111 @@
         0.0
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.14,
+        0.22
+      ],
+      "pos": [
+        -0.52,
+        0.07,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.045,
+        0.216
+      ],
+      "pos": [
+        0,
+        2.195,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.0,
+          0.15
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.17,
+        0.035,
+        0.2024
+      ],
+      "pos": [
+        0,
+        2.155,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.0,
+          0.12
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.025,
+        0.2112
+      ],
+      "pos": [
+        0,
+        2.125,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.0,
+          0.1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.175,
+        0.045,
+        0.2112
+      ],
+      "pos": [
+        -0.5115,
+        0.12,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.025,
+        0.198
+      ],
+      "pos": [
+        -0.519,
+        0.155,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -283,7 +398,92 @@
         -0.1
       ],
       "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          0.5,
+          0.4583
+        ],
+        "offset": [
+          0.5,
+          0.375
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.14,
+        0.22
+      ],
+      "pos": [
+        -0.52,
+        0.07,
+        0.0
+      ],
+      "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.045,
+        0.216
+      ],
+      "pos": [
+        0,
+        2.195,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.0,
+          0.15
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.17,
+        0.035,
+        0.2024
+      ],
+      "pos": [
+        0,
+        2.155,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.0,
+          0.12
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.025,
+        0.2112
+      ],
+      "pos": [
+        0,
+        2.125,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.0,
+          0.1
+        ]
+      }
     }
   ],
   "lod2": [
@@ -377,8 +577,38 @@
         -0.1
       ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          0.5,
+          0.4583
+        ],
+        "offset": [
+          0.5,
+          0.375
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.045,
+        0.216
+      ],
+      "pos": [
+        0,
+        2.195,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.0,
+          0.15
+        ]
+      }
     }
   ],
-  "notes": "1.2m x 2.2m door-height pointed sandstone arch surround that drops into standard interior doorway openings."
+  "notes": "1.2m x 2.2m door-height pointed sandstone arch surround that drops into standard interior doorway openings. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

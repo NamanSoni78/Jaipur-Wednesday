@@ -8,7 +8,7 @@
     "landing",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.42,
@@ -17,21 +17,38 @@
   ],
   "materials": [
     {
+      "name": "kota_green",
+      "color": "#4f6458",
+      "roughness": 0.36,
+      "metalness": 0.05,
       "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.34,
-      "metalness": 0.0
+      "uvScale": [
+        2.4,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "name": "rcc_soffit",
+      "color": "#d8d2c6",
+      "roughness": 0.82,
+      "metalness": 0.02,
+      "tex": "interior_arch/ips_concrete_a",
+      "uvScale": [
+        2.4,
+        1.2
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "brass_nosing",
+      "color": "#e5ba56",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.62
+    },
+    {
+      "name": "skirting_trim",
+      "color": "#3d4248",
+      "roughness": 0.45,
+      "metalness": 0.1
     }
   ],
   "variants": [
@@ -39,6 +56,7 @@
       "name": "natural",
       "partColors": [
         "#ffffff",
+        null,
         null,
         null
       ]
@@ -48,6 +66,7 @@
       "partColors": [
         "#e6dcc8",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +74,7 @@
       "name": "dusty_worn",
       "partColors": [
         "#cfc9be",
+        null,
         null,
         null
       ]
@@ -65,12 +85,12 @@
       "op": "box",
       "size": [
         2.4,
-        0.14,
+        0.11,
         1.2
       ],
       "pos": [
         0.0,
-        0.07,
+        0.055,
         0.0
       ],
       "mat": 1
@@ -78,34 +98,98 @@
     {
       "op": "box",
       "size": [
-        2.4,
-        0.03,
-        1.2
+        2.42,
+        0.045,
+        1.22
       ],
       "pos": [
         0.0,
-        0.155,
+        0.1325,
         0.0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          1
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.38,
-        0.008,
-        0.016
+        2.42,
+        0.022,
+        0.032
       ],
       "pos": [
         0.0,
-        0.172,
-        0.58
+        0.146,
+        0.6
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.42,
+        0.022,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.146,
+        -0.6
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.42,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.168,
+        -0.598
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.026,
+        1.2
+      ],
+      "pos": [
+        -1.198,
+        0.168,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.026,
+        1.2
+      ],
+      "pos": [
+        1.198,
+        0.168,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.045,
+        1.22
+      ],
+      "pos": [
+        0.0,
+        0.157,
+        0.0
       ],
       "mat": 2
     }
@@ -162,5 +246,5 @@
       "mat": 1
     }
   ],
-  "notes": "2.4m x 1.2m dog-leg U-turn stairwell mid-landing slab finished in kota. Connects twin 1.2m flights."
+  "notes": "v10 detail rebuild: 2.4m U-turn stair landing with RCC structural slab, polished green Kota stone finish, brass nosing/expansion strip, and perimeter skirting."
 }
