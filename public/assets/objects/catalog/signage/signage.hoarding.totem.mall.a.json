@@ -23,20 +23,27 @@
       "color": "#ffffff",
       "roughness": 0.32,
       "metalness": 0.0,
-      "emissive": "#ffdf9e",
-      "emissiveIntensity": 2.0
+      "emissive": "#ffebd0",
+      "emissiveIntensity": 0.18
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#262b33",
+      "color": "#3d4652",
       "roughness": 0.35,
-      "metalness": 0.75
+      "metalness": 0.72
     },
     {
       "tex": "signage/mat_concrete_base_a",
       "color": "#a6a198",
       "roughness": 0.92,
       "metalness": 0.0
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffd28a",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
@@ -45,6 +52,7 @@
       "partColors": [
         null,
         "#2e5e3a",
+        null,
         null
       ]
     },
@@ -53,6 +61,7 @@
       "partColors": [
         null,
         "#33527a",
+        null,
         null
       ]
     },
@@ -61,6 +70,7 @@
       "partColors": [
         null,
         "#c98a2a",
+        null,
         null
       ]
     },
@@ -69,6 +79,7 @@
       "partColors": [
         null,
         "#c96f82",
+        null,
         null
       ]
     }
@@ -174,6 +185,48 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        3.4,
+        0.03
+      ],
+      "pos": [
+        -0.52,
+        2.04,
+        0.175
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        3.4,
+        0.03
+      ],
+      "pos": [
+        0.52,
+        2.04,
+        0.175
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        3.6,
+        0.38
+      ],
+      "pos": [
+        0.54,
+        2.04,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -204,35 +257,23 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.96,
-        1.5
-      ],
-      "pos": [
-        0,
-        2.95,
-        0.175
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.96,
-        1.5
-      ],
-      "pos": [
-        0,
-        1.25,
-        0.175
-      ],
-      "mat": 0
     }
   ],
   "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.24,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 2
+    },
     {
       "op": "box",
       "size": [
@@ -246,19 +287,6 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.96,
-        1.5
-      ],
-      "pos": [
-        0,
-        2.95,
-        0.175
-      ],
-      "mat": 0
     }
   ],
   "anchors": {

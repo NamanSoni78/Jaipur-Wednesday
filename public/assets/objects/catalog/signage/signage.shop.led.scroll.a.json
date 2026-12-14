@@ -23,20 +23,20 @@
       "roughness": 0.28,
       "metalness": 0.0,
       "emissive": "#ff2a3c",
-      "emissiveIntensity": 0.14
+      "emissiveIntensity": 0.22
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#1c1e22",
-      "roughness": 0.38,
-      "metalness": 0.72
+      "color": "#474d56",
+      "roughness": 0.42,
+      "metalness": 0.65
     },
     {
-      "color": "#ff2a3c",
+      "color": "#ffffff",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ff2a3c",
-      "emissiveIntensity": 2.5
+      "emissive": "#ff6b35",
+      "emissiveIntensity": 2.8
     }
   ],
   "variants": [
@@ -186,6 +186,62 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.26,
+        0.026
+      ],
+      "pos": [
+        -0.865,
+        0.17,
+        0.07800000000000001
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.26,
+        0.026
+      ],
+      "pos": [
+        0.865,
+        0.17,
+        0.07800000000000001
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.34,
+        0.165
+      ],
+      "pos": [
+        0.9,
+        0.17,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.83,
+        0.024,
+        0.19
+      ],
+      "pos": [
+        0,
+        0.328,
+        0.025
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -204,31 +260,46 @@
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.73,
-        0.27
+        1.83,
+        0.04,
+        0.165
       ],
       "pos": [
         0,
-        0.17,
-        0.075
+        0.02,
+        0.005
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        1.72,
-        0.024,
-        0.025
+        1.83,
+        0.04,
+        0.165
       ],
       "pos": [
         0,
-        0.298,
-        0.076
+        0.32,
+        0.005
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.83,
+        0.024,
+        0.19
+      ],
+      "pos": [
+        0,
+        0.328,
+        0.025
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
@@ -245,19 +316,6 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.73,
-        0.27
-      ],
-      "pos": [
-        0,
-        0.17,
-        0.075
-      ],
-      "mat": 0
     }
   ],
   "anchors": {

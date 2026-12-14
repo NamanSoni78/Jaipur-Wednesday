@@ -16,14 +16,14 @@
   ],
   "materials": [
     {
-      "tex": "signage/biz_emitra_a",
+      "tex": "signage/biz_csc_a",
       "color": "#ffffff",
       "roughness": 0.55,
       "metalness": 0.0
     },
     {
       "tex": "samples/paint_worn_a",
-      "color": "#1565c0",
+      "color": "#264e82",
       "roughness": 0.52,
       "metalness": 0.45
     },
@@ -56,6 +56,14 @@
       "partColors": [
         "#e2d9c8",
         "#5a544c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
         null
       ]
     }
@@ -148,17 +156,32 @@
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.7,
-        0.59
+        1.79,
+        0.035,
+        0.058
       ],
       "pos": [
         0,
-        0.32,
-        0.044
+        0.6225,
+        0.02
       ],
-      "mat": 0
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.79,
+        0.035,
+        0.058
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0.02
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
@@ -175,19 +198,6 @@
         0.02
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.7,
-        0.59
-      ],
-      "pos": [
-        0,
-        0.32,
-        0.044
-      ],
-      "mat": 0
     }
   ],
   "notes": "Reference: Common Service Centre (CSC) digital kiosk signboard (1.75x0.64m)."

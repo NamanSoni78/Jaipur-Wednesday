@@ -22,19 +22,26 @@
       "color": "#ffffff",
       "roughness": 0.35,
       "metalness": 0.0,
-      "emissive": "#4dff88",
-      "emissiveIntensity": 2.2
+      "emissive": "#a8ffbe",
+      "emissiveIntensity": 0.18
     },
     {
       "tex": "signage/mat_wood_frame_a",
-      "color": "#1c2028",
-      "roughness": 0.72,
-      "metalness": 0.0
+      "color": "#2d3b32",
+      "roughness": 0.42,
+      "metalness": 0.55
     },
     {
       "color": "#c9b58c",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#6effa8",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
@@ -43,6 +50,7 @@
       "partColors": [
         "#ffffff",
         "#1c2028",
+        null,
         null
       ]
     },
@@ -51,6 +59,7 @@
       "partColors": [
         "#fff2d6",
         "#7a4a24",
+        null,
         null
       ]
     },
@@ -59,6 +68,16 @@
       "partColors": [
         "#e0e0e0",
         "#22262e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null,
         null
       ]
     }
@@ -144,6 +163,34 @@
       ],
       "seg": 6,
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.02,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.19,
+        0.01
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.02,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.010000000000000004,
+        0.01
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -162,35 +209,32 @@
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.3,
-        0.16
+        0.02,
+        0.022
       ],
       "pos": [
         0,
-        0.1,
+        0.19,
         0.01
       ],
-      "mat": 0
+      "mat": 3
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.3,
-        0.16
+        0.02,
+        0.022
       ],
       "pos": [
         0,
-        0.1,
-        -0.01
+        0.010000000000000004,
+        0.01
       ],
-      "rot": [
-        0,
-        180,
-        0
-      ],
-      "mat": 0
+      "mat": 3
     }
   ],
   "lod2": [
@@ -207,19 +251,6 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.3,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.1,
-        0.01
-      ],
-      "mat": 0
     }
   ],
   "notes": "Reference: Double-sided hanging shop door flap (Glowing Neon-Style OPEN Window Sign, 34x34cm) with cord & hook."

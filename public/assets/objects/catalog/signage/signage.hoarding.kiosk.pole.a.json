@@ -22,14 +22,21 @@
       "color": "#ffffff",
       "roughness": 0.35,
       "metalness": 0.0,
-      "emissive": "#ffffee",
-      "emissiveIntensity": 1.8
+      "emissive": "#ffefd6",
+      "emissiveIntensity": 0.18
     },
     {
       "tex": "signage/mat_rust_truss_a",
       "color": "#3a4048",
       "roughness": 0.68,
       "metalness": 0.58
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffd28a",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
@@ -37,28 +44,32 @@
       "name": "deep_green",
       "partColors": [
         null,
-        "#2e5e3a"
+        "#2e5e3a",
+        null
       ]
     },
     {
       "name": "indigo",
       "partColors": [
         null,
-        "#33527a"
+        "#33527a",
+        null
       ]
     },
     {
       "name": "marigold",
       "partColors": [
         null,
-        "#c98a2a"
+        "#c98a2a",
+        null
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
         null,
-        "#c96f82"
+        "#c96f82",
+        null
       ]
     }
   ],
@@ -150,9 +161,52 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.1,
+        1.0299999999999998,
+        0.049
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.1,
+        0.11999999999999995,
+        0.049
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.15
+      ],
+      "pos": [
+        -0.36,
+        0.575,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
     {
       "op": "box",
       "size": [
@@ -162,51 +216,6 @@
       ],
       "pos": [
         0.1,
-        0.575,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.56,
-        0.88
-      ],
-      "pos": [
-        0.1,
-        0.575,
-        0.049
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.56,
-        0.88
-      ],
-      "pos": [
-        0.1,
-        0.575,
-        -0.049
-      ],
-      "rot": [
-        0,
-        180,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.08,
-        1.1,
-        0.08
-      ],
-      "pos": [
-        -0.36,
         0.575,
         0
       ],
@@ -215,6 +224,22 @@
   ],
   "lod2": [
     {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.15
+      ],
+      "pos": [
+        -0.36,
+        0.575,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
       "op": "box",
       "size": [
         0.62,
@@ -227,19 +252,6 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.56,
-        0.88
-      ],
-      "pos": [
-        0.1,
-        0.575,
-        0.049
-      ],
-      "mat": 0
     }
   ],
   "notes": "Reference: Jaipur streetlight-pole-clamped double-sided backlit mini kiosk ad box (0.62x0.96m). Artwork: signage/hoard_realestate_b at 128px."
