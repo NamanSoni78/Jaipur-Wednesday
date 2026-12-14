@@ -31,9 +31,9 @@
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#3a3e45",
+      "color": "#d8dfe6",
       "roughness": 0.28,
-      "metalness": 0.88
+      "metalness": 0.48
     },
     {
       "tex": "samples/paint_worn_a",
@@ -84,7 +84,7 @@
     {
       "op": "box",
       "size": [
-        0.32,
+        0.3175,
         0.24,
         0.004
       ],
@@ -111,7 +111,7 @@
     {
       "op": "box",
       "size": [
-        0.32,
+        0.3175,
         0.24,
         0.006
       ],
@@ -268,13 +268,13 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        0.5,
-        0.006
+        0.3175,
+        0.24,
+        0.004
       ],
       "pos": [
         0.0,
-        0.26,
+        0.39,
         0.0
       ],
       "mat": 3
@@ -288,9 +288,23 @@
       "pos": [
         0.0,
         0.39,
-        0.004
+        0.003
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3175,
+        0.24,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 3
     },
     {
       "op": "plane",
@@ -310,16 +324,30 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        0.5,
-        0.008
+        0.3175,
+        0.24,
+        0.004
       ],
       "pos": [
         0.0,
-        0.26,
+        0.39,
         0.0
       ],
-      "mat": 1
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3175,
+        0.24,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "notes": "Fold-out spiral-bound retro wall calendar (32x54cm) with center wire-O binding rings and top hanging hook."

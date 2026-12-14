@@ -21,11 +21,11 @@
     {
       "color": "#d6a838",
       "roughness": 0.32,
-      "metalness": 0.85
+      "metalness": 0.45
     },
     {
       "tex": "decor/fabric_velvet_a",
-      "color": "#8c1d24",
+      "color": "#a82e3f",
       "roughness": 0.94,
       "metalness": 0.0
     },
@@ -49,9 +49,9 @@
     },
     {
       "tex": "decor/brass_hammered_a",
-      "color": "#ffffff",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86
+      "metalness": 0.45
     }
   ],
   "variants": [
@@ -394,29 +394,42 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.356,
-        0.536
+      "op": "extrude",
+      "shape": [
+        [
+          -0.22,
+          0.0
+        ],
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.16,
+          0.055
+        ],
+        [
+          0.07,
+          0.088
+        ],
+        [
+          0.0,
+          0.11
+        ],
+        [
+          -0.07,
+          0.088
+        ],
+        [
+          -0.16,
+          0.055
+        ]
       ],
+      "depth": 0.026,
       "pos": [
         0.0,
-        0.36,
-        -0.0004
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.08,
-        0.026
-      ],
-      "pos": [
-        0.0,
-        0.76,
-        0.0
+        0.72,
+        -0.013
       ],
       "mat": 5
     }
@@ -425,43 +438,16 @@
     {
       "op": "box",
       "size": [
-        0.54,
-        0.72,
-        0.0408
+        0.5176,
+        0.6976,
+        0.0216
       ],
       "pos": [
         0.0,
         0.36,
-        0.0
+        -0.0132
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.356,
-        0.536
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        0.0206
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.32,
-        0.07,
-        0.026
-      ],
-      "pos": [
-        0.0,
-        0.76,
-        0.0
-      ],
-      "mat": 5
+      "mat": 2
     }
   ],
   "notes": "Devotional framed Ganesha print hung near Jaipur home entrances and shops (54x86cm): gilded molding, kumkum velvet mat, temple-arch brass crown, and lower ledge."

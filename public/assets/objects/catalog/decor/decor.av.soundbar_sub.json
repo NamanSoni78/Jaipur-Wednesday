@@ -16,23 +16,40 @@
   ],
   "materials": [
     {
-      "color": "#1e2024",
-      "roughness": 0.4,
-      "metalness": 0.2,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
     },
     {
-      "color": "#4a5058",
-      "roughness": 0.35,
-      "metalness": 0.7,
-      "tex": "samples/steel_brush_a"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#44ccff",
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
+    },
+    {
+      "color": "#e5c9a8",
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#4ce08a",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#44ccff",
-      "emissiveIntensity": 1.8
+      "emissive": "#38d97c",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#ffcf70",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -41,7 +58,10 @@
       "partColors": [
         "#1e2024",
         "#4a5058",
-        "#44ccff"
+        "#545d68",
+        "#8c5a34",
+        "#545d68",
+        "#ffcf70"
       ]
     },
     {
@@ -49,7 +69,10 @@
       "partColors": [
         "#444850",
         "#8c929a",
-        "#ffffff"
+        "#ffffff",
+        "#8c5a34",
+        "#545d68",
+        "#ffcf70"
       ]
     },
     {
@@ -57,7 +80,10 @@
       "partColors": [
         "#3a2d24",
         "#9c7c48",
-        "#ffbb44"
+        "#ffbb44",
+        "#8c5a34",
+        "#545d68",
+        "#ffcf70"
       ]
     }
   ],
@@ -65,106 +91,106 @@
     {
       "op": "box",
       "size": [
-        0.88,
-        0.07,
-        0.085
+        0.6072,
+        0.0936,
+        0.0952
       ],
       "pos": [
-        0,
-        0.035,
-        0.08
+        -0.1288,
+        0.0468,
+        0.0728
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.84,
-        0.05,
-        0.01
+        0.5704,
+        0.0648,
+        0.014
       ],
       "pos": [
-        0,
-        0.035,
-        0.123
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.025,
-        0.01,
-        0.01
-      ],
-      "pos": [
-        0,
-        0.035,
-        0.126
+        -0.1288,
+        0.0468,
+        0.1218
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.2,
-        0.34,
-        0.24
+        0.2208,
+        0.3456,
+        0.2352
       ],
       "pos": [
-        0.34,
-        0.17,
-        -0.02
+        0.3312,
+        0.1728,
+        -0.0112
       ],
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.065,
-        0.065,
-        0.012
+        0.0828,
+        0.0828,
+        0.016
       ],
       "pos": [
-        0.34,
-        0.15,
-        0.1
+        0.3312,
+        0.1584,
+        0.1078
       ],
+      "seg": 14,
+      "mat": 2,
       "rot": [
         90,
         0,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.01,
+        0.01
       ],
-      "seg": 10,
-      "mat": 1
+      "pos": [
+        -0.1288,
+        0.0792,
+        0.1232
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.88,
-        0.07,
-        0.085
+        0.6072,
+        0.0936,
+        0.0952
       ],
       "pos": [
-        0,
-        0.035,
-        0.08
+        -0.1288,
+        0.0468,
+        0.0728
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.2,
-        0.34,
-        0.24
+        0.2208,
+        0.3456,
+        0.2352
       ],
       "pos": [
-        0.34,
-        0.17,
-        -0.02
+        0.3312,
+        0.1728,
+        -0.0112
       ],
       "mat": 0
     }
@@ -173,31 +199,31 @@
     {
       "op": "box",
       "size": [
-        0.88,
-        0.07,
-        0.085
+        0.6072,
+        0.0936,
+        0.0952
       ],
       "pos": [
-        0,
-        0.035,
-        0.08
+        -0.1288,
+        0.0468,
+        0.0728
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.2,
-        0.34,
-        0.24
+        0.2208,
+        0.3456,
+        0.2352
       ],
       "pos": [
-        0.34,
-        0.17,
-        -0.02
+        0.3312,
+        0.1728,
+        -0.0112
       ],
       "mat": 0
     }
   ],
-  "notes": "Living room soundbar paired with upright wireless subwoofer box."
+  "notes": "Living room soundbar paired with upright wireless subwoofer box. | Rebuilt AV soundbar with readable slate/walnut body and sculpted speaker drivers"
 }

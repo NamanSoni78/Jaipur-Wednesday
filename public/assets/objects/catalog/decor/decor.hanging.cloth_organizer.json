@@ -16,22 +16,28 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.92,
+      "color": "#f2ebe0",
+      "roughness": 0.84,
       "metalness": 0.0,
-      "tex": "decor/fabric_sanganeri_a",
-      "side": "double"
+      "tex": "decor/fabric_sanganeri_a"
     },
     {
-      "color": "#684226",
-      "roughness": 0.6,
+      "color": "#c94236",
+      "roughness": 0.84,
+      "metalness": 0.0,
+      "tex": "decor/fabric_bandhani_a"
+    },
+    {
+      "color": "#e5c9a8",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#d9a521",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
@@ -40,7 +46,8 @@
       "partColors": [
         "#ffffff",
         "#684226",
-        "#d9a521"
+        "#d9a521",
+        "#dfb552"
       ]
     },
     {
@@ -48,7 +55,8 @@
       "partColors": [
         "#f5e2c6",
         "#5a3820",
-        "#d9a521"
+        "#d9a521",
+        "#dfb552"
       ]
     },
     {
@@ -56,7 +64,8 @@
       "partColors": [
         "#c6d4e8",
         "#3a281c",
-        "#c8ccd0"
+        "#c8ccd0",
+        "#dfb552"
       ]
     }
   ],
@@ -66,92 +75,290 @@
       "size": [
         0.012,
         0.012,
-        0.44
+        0.48
       ],
       "pos": [
         0,
-        0.72,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 8,
-      "mat": 1
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.02
-      ],
-      "pos": [
-        -0.22,
-        0.72,
+        0.7296,
         0
       ],
       "seg": 6,
       "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0.245,
+        0.7296,
+        0
+      ],
+      "seg": 6,
+      "mat": 3,
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.36,
-        0.66
+        0.44,
+        0.684,
+        0.012
       ],
       "pos": [
         0,
-        0.38,
-        0.008
+        0.3648,
+        -0.012
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.025,
-        0.012
+        0.38,
+        0.1368,
+        0.0336
       ],
       "pos": [
         0,
-        0.04,
-        0.008
+        0.1368,
+        0.0072
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.3344,
+        0.0072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.532,
+        0.0072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.39,
+        0.016,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.2052,
+        0.0078
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.39,
+        0.016,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.4028,
+        0.0078
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.39,
+        0.016,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.6004,
+        0.0078
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.36,
-        0.68
+        0.012,
+        0.012,
+        0.48
       ],
       "pos": [
         0,
-        0.37,
-        0.008
+        0.7296,
+        0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.684,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.3648,
+        -0.012
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.1368,
+        0.0072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.3344,
+        0.0072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.532,
+        0.0072
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.36,
-        0.68
+        0.012,
+        0.012,
+        0.48
       ],
       "pos": [
         0,
-        0.37,
-        0.008
+        0.7296,
+        0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.684,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.3648,
+        -0.012
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.1368,
+        0.0072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.3344,
+        0.0072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.1368,
+        0.0336
+      ],
+      "pos": [
+        0,
+        0.532,
+        0.0072
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Hanging Sanganeri cotton wall pocket organizer for bills, keys, and spectacles."
+  "notes": "Hanging Sanganeri cotton wall pocket organizer for bills, keys, and spectacles. | Rebuilt cloth wall organizer with 3 tiered 3D pockets and wood dowel | Rebuilt cloth wall organizer with 3 tiered 3D pockets and wood dowel"
 }

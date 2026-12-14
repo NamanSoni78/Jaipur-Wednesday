@@ -19,32 +19,24 @@
   ],
   "materials": [
     {
-      "color": "#f5f1e8",
-      "roughness": 0.3,
-      "metalness": 0.0,
+      "color": "#ebe8e1",
+      "roughness": 0.28,
+      "metalness": 0.05,
       "tex": "decor/marble_makrana_a"
     },
     {
-      "color": "#cfa340",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#f6f0e4",
-      "roughness": 0.92,
+      "color": "#fff2d6",
+      "roughness": 0.72,
       "metalness": 0.0,
       "tex": "decor/lampshade_linen_a",
-      "emissive": "#ffcf82",
-      "emissiveIntensity": 0.55,
-      "side": "double"
-    },
-    {
-      "color": "#fff4d6",
-      "roughness": 0.15,
-      "metalness": 0.0,
-      "emissive": "#ffcf70",
-      "emissiveIntensity": 3.2
+      "emissive": "#ffcf85",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
@@ -53,8 +45,7 @@
       "partColors": [
         "#f5f1e8",
         "#cfa340",
-        "#f6f0e4",
-        null
+        "#f6f0e4"
       ]
     },
     {
@@ -62,8 +53,7 @@
       "partColors": [
         "#ebd4d2",
         "#cfa340",
-        "#f8f1eb",
-        null
+        "#f8f1eb"
       ]
     },
     {
@@ -71,8 +61,7 @@
       "partColors": [
         "#5f7a68",
         "#d4aa48",
-        "#f3ead8",
-        null
+        "#f3ead8"
       ]
     },
     {
@@ -80,163 +69,166 @@
       "partColors": [
         "#383a3d",
         "#d4aa48",
-        "#f2eadb",
-        null
+        "#f2eadb"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.13,
-        0.022,
-        0.13
+        0.0734,
+        0.0813,
+        0.0417
       ],
       "pos": [
         0,
-        0.011,
+        0.0208,
         0
       ],
+      "seg": 16,
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.048,
-        0.052,
-        0.26
+        0.0551,
+        0.0603,
+        0.2501
       ],
       "pos": [
         0,
-        0.152,
+        0.1667,
         0
       ],
-      "mat": 0,
-      "seg": 12
+      "seg": 16,
+      "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.105,
-        0.016,
-        0.105
+        0.0603,
+        0.0603,
+        0.0208
       ],
       "pos": [
         0,
-        0.29,
+        0.3022,
         0
       ],
+      "seg": 16,
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.125,
-        0.145,
-        0.21
+        0.1101,
+        0.1259,
+        0.198
       ],
       "pos": [
         0,
-        0.41,
+        0.4168,
         0
       ],
-      "mat": 2,
-      "seg": 12,
-      "capped": false
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.026
-      ],
-      "pos": [
-        0,
-        0.39,
-        0
-      ],
-      "mat": 3,
-      "seg": 6
+      "seg": 18,
+      "mat": 2
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.13,
-        0.022,
-        0.13
+        0.0734,
+        0.0813,
+        0.0417
       ],
       "pos": [
         0,
-        0.011,
+        0.0208,
         0
       ],
+      "seg": 8,
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.05,
-        0.052,
-        0.26
+        0.0551,
+        0.0603,
+        0.2501
       ],
       "pos": [
         0,
-        0.152,
+        0.1667,
         0
       ],
-      "mat": 0,
-      "seg": 8
+      "seg": 8,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.125,
-        0.145,
-        0.21
+        0.1101,
+        0.1259,
+        0.198
       ],
       "pos": [
         0,
-        0.41,
+        0.4168,
         0
       ],
-      "mat": 2,
-      "seg": 8,
-      "capped": false
+      "seg": 9,
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.05,
-        0.055,
-        0.29
+        0.0734,
+        0.0813,
+        0.0417
       ],
       "pos": [
         0,
-        0.145,
+        0.0208,
         0
       ],
-      "mat": 0,
-      "seg": 6
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     },
     {
       "op": "cyl",
       "size": [
-        0.125,
-        0.145,
-        0.21
+        0.0551,
+        0.0603,
+        0.2501
       ],
       "pos": [
         0,
-        0.41,
+        0.1667,
         0
       ],
-      "mat": 2,
-      "seg": 6,
+      "seg": 4,
+      "mat": 0,
       "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1101,
+        0.1259,
+        0.198
+      ],
+      "pos": [
+        0,
+        0.4168,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
     }
   ],
   "anchors": {
@@ -246,5 +238,5 @@
       0.0
     ]
   },
-  "notes": "Turned Makrana marble column table lamp (~52 cm tall) with solid brass plinth and capital rings, paired with a tailored linen drum shade."
+  "notes": "Turned Makrana marble column table lamp (~52 cm tall) with solid brass plinth and capital rings, paired with a tailored linen drum shade. | Rebuilt clean non-overlapping geometry eliminating z-fighting dots"
 }

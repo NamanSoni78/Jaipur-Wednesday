@@ -18,28 +18,22 @@
   ],
   "materials": [
     {
-      "tex": "decor/wood_sheesham_a",
+      "color": "#e5c9a8",
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
       "color": "#ffffff",
-      "roughness": 0.68,
-      "metalness": 0.0
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/welcome_plaque_a"
     },
     {
-      "tex": "decor/brass_hammered_a",
-      "color": "#d4a83c",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86
-    },
-    {
-      "tex": "samples/paint_worn_a",
-      "color": "#8c2028",
-      "roughness": 0.72,
-      "metalness": 0.04
-    },
-    {
-      "tex": "samples/fabric_weave_a",
-      "color": "#c9ad82",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
@@ -48,8 +42,7 @@
       "partColors": [
         null,
         "#d4a83c",
-        "#8c2028",
-        "#c9ad82"
+        "#8c2028"
       ]
     },
     {
@@ -57,8 +50,7 @@
       "partColors": [
         null,
         "#d4a83c",
-        "#d17286",
-        "#d6be96"
+        "#d17286"
       ]
     },
     {
@@ -66,8 +58,7 @@
       "partColors": [
         null,
         "#cfa235",
-        "#2c6e73",
-        "#c9ad82"
+        "#2c6e73"
       ]
     },
     {
@@ -75,229 +66,106 @@
       "partColors": [
         "#54321c",
         "#f2e6cc",
-        "#d98c24",
-        "#c9ad82"
+        "#d98c24"
       ]
     }
   ],
   "parts": [
     {
-      "op": "extrude",
-      "shape": [
-        [
-          -0.2,
-          -0.075
-        ],
-        [
-          0.2,
-          -0.075
-        ],
-        [
-          0.23,
-          -0.04
-        ],
-        [
-          0.23,
-          0.04
-        ],
-        [
-          0.2,
-          0.075
-        ],
-        [
-          -0.2,
-          0.075
-        ],
-        [
-          -0.23,
-          0.04
-        ],
-        [
-          -0.23,
-          -0.04
-        ]
+      "op": "box",
+      "size": [
+        0.4547,
+        0.2425,
+        0.0358
       ],
-      "depth": 0.022,
       "pos": [
-        0.0,
-        0.09,
-        -0.011
+        0,
+        0.129,
+        -0.0056
       ],
-      "mat": 0,
-      "bevel": true
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.1,
-        0.008
+        0.4176,
+        0.2167,
+        0.0101
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.014
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.31,
-        0.028,
-        0.006
-      ],
-      "pos": [
-        0.0,
-        0.098,
-        0.02
+        0,
+        0.129,
+        0.0146
       ],
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.18,
         0.012,
-        0.006
+        0.012,
+        0.0134
       ],
       "pos": [
-        0.0,
-        0.068,
-        0.02
+        -0.1949,
+        0.2219,
+        0.0157
       ],
-      "mat": 1
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.01
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
       ],
-      "pos": [
-        -0.19,
-        0.09,
-        0.016
-      ],
-      "seg": 5,
-      "mat": 1,
       "mirror": "x"
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          -0.14,
-          0.165,
-          0.0
-        ],
-        [
-          0.0,
-          0.25,
-          0.0
-        ],
-        [
-          0.14,
-          0.165,
-          0.0
-        ]
-      ],
-      "r": 0.004,
-      "seg": 3,
-      "pos": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.45,
-        0.15,
-        0.022
+        0.4547,
+        0.2425,
+        0.0358
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.129,
+        -0.0056
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.1,
-        0.008
+        0.4176,
+        0.2167,
+        0.0101
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.014
+        0,
+        0.129,
+        0.0146
       ],
-      "mat": 2
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          -0.14,
-          0.165,
-          0.0
-        ],
-        [
-          0.0,
-          0.25,
-          0.0
-        ],
-        [
-          0.14,
-          0.165,
-          0.0
-        ]
-      ],
-      "r": 0.004,
-      "seg": 3,
-      "pos": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "mat": 3
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.45,
-        0.15,
-        0.022
+        0.4547,
+        0.2425,
+        0.0358
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.129,
+        -0.0056
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.1,
-        0.008
-      ],
-      "pos": [
-        0.0,
-        0.09,
-        0.014
-      ],
-      "mat": 2
     }
   ],
-  "notes": "Jaipur front-door carved sheesham 'Shubh Labh' / 'Welcome' hanging plaque (46x25cm) with recessed painted tablet, raised brass lettering bar, rosettes, and jute cord."
+  "notes": "Jaipur front-door carved sheesham 'Shubh Labh' / 'Welcome' hanging plaque (46x25cm) with recessed painted tablet, raised brass lettering bar, rosettes, and jute cord. | Rebuilt Welcome / Padharo Mhare Desh carved teak plaque"
 }

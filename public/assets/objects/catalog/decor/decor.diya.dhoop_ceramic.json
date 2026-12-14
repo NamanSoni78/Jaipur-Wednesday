@@ -18,22 +18,22 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.28,
+      "color": "#d97a52",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "tex": "decor/ceramic_blue_jaipur"
+      "tex": "decor/terracotta_a"
     },
     {
-      "color": "#543a28",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#ff6a22",
+      "color": "#ffcf70",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ff3b10",
-      "emissiveIntensity": 3.2
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -64,136 +64,143 @@
   ],
   "parts": [
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.038,
-          0.0
-        ],
-        [
-          0.055,
-          0.008
-        ],
-        [
-          0.06,
-          0.02
-        ],
-        [
-          0.052,
-          0.024
-        ]
+      "op": "cyl",
+      "size": [
+        0.031,
+        0.0406,
+        0.0156
       ],
       "pos": [
         0,
-        0.0,
+        0.0078,
         0
       ],
-      "mat": 0,
-      "seg": 12
+      "seg": 14,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.018,
-        0.022,
-        0.012
+        0.0541,
+        0.0327,
+        0.0273
       ],
       "pos": [
         0,
-        0.018,
+        0.0286,
         0
       ],
-      "mat": 0,
-      "seg": 10
+      "seg": 14,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0428,
+        0.0428,
+        0.0052
+      ],
+      "pos": [
+        0,
+        0.0416,
+        0
+      ],
+      "seg": 14,
+      "mat": 1
     },
     {
       "op": "cone",
       "size": [
-        0.01,
-        0.032
+        0.0135,
+        0.0195
       ],
       "pos": [
         0,
-        0.04,
+        0.0533,
         0
       ],
-      "mat": 1,
-      "seg": 8
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.004
-      ],
-      "pos": [
-        0,
-        0.055,
-        0
-      ],
-      "mat": 2,
-      "seg": 5
+      "seg": 10,
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.06,
-        0.042,
-        0.022
+        0.031,
+        0.0406,
+        0.0156
       ],
       "pos": [
         0,
-        0.011,
+        0.0078,
         0
       ],
-      "mat": 0,
-      "seg": 8
+      "seg": 7,
+      "mat": 0
     },
     {
-      "op": "cone",
+      "op": "cyl",
       "size": [
-        0.01,
-        0.032
+        0.0541,
+        0.0327,
+        0.0273
       ],
       "pos": [
         0,
-        0.038,
+        0.0286,
         0
       ],
-      "mat": 1,
-      "seg": 6
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0428,
+        0.0428,
+        0.0052
+      ],
+      "pos": [
+        0,
+        0.0416,
+        0
+      ],
+      "seg": 7,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.06,
-        0.042,
-        0.022
+        0.031,
+        0.0406,
+        0.0156
       ],
       "pos": [
         0,
-        0.011,
+        0.0078,
         0
       ],
+      "seg": 4,
       "mat": 0,
-      "seg": 6
+      "capped": false
     },
     {
-      "op": "cone",
+      "op": "cyl",
       "size": [
-        0.012,
-        0.032
+        0.0541,
+        0.0327,
+        0.0273
       ],
       "pos": [
         0,
-        0.038,
+        0.0286,
         0
       ],
-      "mat": 1,
-      "seg": 4
+      "seg": 4,
+      "mat": 0
     }
   ],
   "anchors": {
@@ -203,5 +210,5 @@
       0.0
     ]
   },
-  "notes": "Glazed Jaipur blue-pottery dhoop cone saucer (~12 cm diameter) holding a smoldering Guggal/Loban dhoop cone."
+  "notes": "Glazed Jaipur blue-pottery dhoop cone saucer (~12 cm diameter) holding a smoldering Guggal/Loban dhoop cone. | Rebuilt solid footed ceramic dhoop cup with glowing ember cone"
 }

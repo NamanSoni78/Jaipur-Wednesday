@@ -19,26 +19,18 @@
   ],
   "materials": [
     {
-      "color": "#d6b177",
-      "roughness": 0.85,
-      "metalness": 0.0,
-      "tex": "decor/bamboo_chick_a",
-      "emissive": "#ffbd5c",
-      "emissiveIntensity": 0.75,
-      "side": "double"
-    },
-    {
-      "color": "#5c3a21",
-      "roughness": 0.65,
+      "color": "#e5c9a8",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#fff4d6",
-      "roughness": 0.15,
+      "color": "#e6bc7a",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "emissive": "#ffcf70",
-      "emissiveIntensity": 3.2
+      "tex": "decor/bamboo_chick_a",
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.2
     }
   ],
   "variants": [
@@ -46,24 +38,21 @@
       "name": "natural_bamboo",
       "partColors": [
         "#d6b177",
-        "#5c3a21",
-        null
+        "#5c3a21"
       ]
     },
     {
       "name": "honey_cane",
       "partColors": [
         "#c89652",
-        "#4a2c18",
-        null
+        "#4a2c18"
       ]
     },
     {
       "name": "smoked_bamboo",
       "partColors": [
         "#8c6844",
-        "#362014",
-        null
+        "#362014"
       ]
     }
   ],
@@ -71,152 +60,112 @@
     {
       "op": "cyl",
       "size": [
-        0.01,
-        0.01,
-        0.07
+        0.0852,
+        0.091,
+        0.0204
       ],
       "pos": [
-        -0.07,
-        0.0373,
-        0.04
-      ],
-      "mat": 1,
-      "seg": 6,
-      "rot": [
-        8,
         0,
-        -10
+        0.0102,
+        0
       ],
-      "mirror": "x"
+      "seg": 16,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.01,
-        0.01,
-        0.07
+        0.0832,
+        0.0832,
+        0.2918
       ],
       "pos": [
         0,
-        0.0373,
-        -0.075
-      ],
-      "mat": 1,
-      "seg": 6,
-      "rot": [
-        -12,
-        0,
+        0.1663,
         0
-      ]
+      ],
+      "seg": 16,
+      "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.095,
-        0.095,
-        0.012
+        0.0871,
+        0.0871,
+        0.017
       ],
       "pos": [
         0,
-        0.0723,
+        0.3223,
         0
       ],
-      "mat": 1,
-      "seg": 12
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.105,
-        0.105,
-        0.25
-      ],
-      "pos": [
-        0,
-        0.2023,
-        0
-      ],
-      "mat": 0,
-      "seg": 14,
-      "capped": false
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.106,
-        0.106,
-        0.012
-      ],
-      "pos": [
-        0,
-        0.3273,
-        0
-      ],
-      "mat": 1,
-      "seg": 12
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.028
-      ],
-      "pos": [
-        0,
-        0.1923,
-        0
-      ],
-      "mat": 2,
-      "seg": 6
+      "seg": 16,
+      "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.09,
-        0.09,
-        0.06
+        0.0852,
+        0.091,
+        0.0204
       ],
       "pos": [
         0,
-        0.0323,
+        0.0102,
         0
       ],
-      "mat": 1,
-      "seg": 8
+      "seg": 8,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.105,
-        0.105,
-        0.25
+        0.0832,
+        0.0832,
+        0.2918
       ],
       "pos": [
         0,
-        0.2023,
+        0.1663,
         0
       ],
-      "mat": 0,
-      "seg": 10,
-      "capped": false
+      "seg": 8,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.105,
-        0.105,
-        0.28
+        0.0852,
+        0.091,
+        0.0204
       ],
       "pos": [
         0,
-        0.1823,
+        0.0102,
         0
       ],
+      "seg": 4,
       "mat": 0,
-      "seg": 8
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0832,
+        0.0832,
+        0.2918
+      ],
+      "pos": [
+        0,
+        0.1663,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "anchors": {
@@ -226,5 +175,5 @@
       0.0
     ]
   },
-  "notes": "Handwoven bamboo-strip drum lantern table lamp (~34 cm tall) on low wooden tripod base with warm ambient diffuser glow."
+  "notes": "Handwoven bamboo-strip drum lantern table lamp (~34 cm tall) on low wooden tripod base with warm ambient diffuser glow. | Rebuilt clean non-overlapping geometry eliminating z-fighting dots"
 }

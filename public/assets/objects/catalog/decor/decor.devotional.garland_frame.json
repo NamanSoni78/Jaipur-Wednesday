@@ -7,7 +7,7 @@
     "interior",
     "devotional",
     "art",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.4,
@@ -16,24 +16,37 @@
   ],
   "materials": [
     {
-      "color": "#684226",
-      "roughness": 0.55,
-      "metalness": 0.0,
+      "color": "#e5c9a8",
+      "roughness": 0.56,
+      "metalness": 0.06,
       "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.45,
-      "metalness": 0.0,
-      "tex": "decor/photo_family_sepia"
+      "color": "#f5df96",
+      "roughness": 0.28,
+      "metalness": 0.52,
+      "tex": "decor/brass_hammered_a"
     },
     {
       "color": "#ffffff",
-      "roughness": 0.85,
-      "metalness": 0.0,
-      "tex": "decor/toran_marigold_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "roughness": 0.32,
+      "metalness": 0.04,
+      "tex": "decor/art_deity_ganesh"
+    },
+    {
+      "color": "#ff9d1c",
+      "roughness": 0.78,
+      "metalness": 0.02
+    },
+    {
+      "color": "#e0352b",
+      "roughness": 0.76,
+      "metalness": 0.02
+    },
+    {
+      "color": "#3d8c38",
+      "roughness": 0.8,
+      "metalness": 0.02
     }
   ],
   "variants": [
@@ -42,7 +55,10 @@
       "partColors": [
         "#684226",
         null,
-        null
+        null,
+        "#d62828",
+        "#e0352b",
+        "#3d8c38"
       ]
     },
     {
@@ -50,7 +66,10 @@
       "partColors": [
         "#c9a227",
         null,
-        null
+        null,
+        "#d62828",
+        "#e0352b",
+        "#3d8c38"
       ]
     },
     {
@@ -58,7 +77,10 @@
       "partColors": [
         "#4a2e1a",
         null,
-        null
+        null,
+        "#d62828",
+        "#e0352b",
+        "#3d8c38"
       ]
     }
   ],
@@ -67,41 +89,293 @@
       "op": "box",
       "size": [
         0.36,
-        0.46,
-        0.028
+        0.44,
+        0.022
       ],
       "pos": [
         0,
-        0.23,
-        0
+        0.24,
+        -0.01
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.28,
-        0.38
+        0.31,
+        0.39,
+        0.01
       ],
       "pos": [
         0,
-        0.23,
-        0.016
+        0.24,
+        0.004
       ],
       "mat": 1
     },
     {
       "op": "plane",
       "size": [
-        0.38,
-        0.26
+        0.28,
+        0.36
       ],
       "pos": [
         0,
-        0.34,
-        0.026
+        0.24,
+        0.011
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.036,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.452,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.036,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.028,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.44,
+        0.034
+      ],
+      "pos": [
+        -0.172,
+        0.24,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.44,
+        0.034
+      ],
+      "pos": [
+        0.172,
+        0.24,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.155,
+        0.14,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.162,
+        0.2,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.165,
+        0.26,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.162,
+        0.32,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.15,
+        0.38,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.115,
+        0.43,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.06,
+        0.452,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.456,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.06,
+        0.452,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.115,
+        0.43,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.15,
+        0.38,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.162,
+        0.32,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.165,
+        0.26,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.162,
+        0.2,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.155,
+        0.14,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
     }
   ],
   "lod1": [
@@ -109,41 +383,85 @@
       "op": "box",
       "size": [
         0.36,
-        0.46,
-        0.028
+        0.44,
+        0.022
       ],
       "pos": [
         0,
-        0.23,
-        0
+        0.24,
+        -0.01
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.28,
-        0.38
+        0.31,
+        0.39,
+        0.01
       ],
       "pos": [
         0,
-        0.23,
-        0.016
+        0.24,
+        0.004
       ],
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.38,
-        0.26
+        0.036,
+        0.034
       ],
       "pos": [
         0,
-        0.34,
-        0.026
+        0.452,
+        0.002
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.036,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.028,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.44,
+        0.034
+      ],
+      "pos": [
+        -0.172,
+        0.24,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.44,
+        0.034
+      ],
+      "pos": [
+        0.172,
+        0.24,
+        0.002
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
@@ -151,16 +469,30 @@
       "op": "box",
       "size": [
         0.36,
-        0.46,
-        0.03
+        0.44,
+        0.022
       ],
       "pos": [
         0,
-        0.23,
-        0
+        0.24,
+        -0.01
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.31,
+        0.39,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.24,
+        0.004
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Deeply authentic Indian home wall fixture: framed elder/deity portrait draped with a marigold mala garland."
+  "notes": "Deeply authentic Indian home wall fixture: framed elder/deity portrait draped with a marigold mala garland. | Rebuilt deity frame draped with 3D marigold and rose mala beads"
 }

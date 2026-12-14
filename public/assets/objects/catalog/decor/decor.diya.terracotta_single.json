@@ -19,22 +19,22 @@
   ],
   "materials": [
     {
-      "color": "#c66943",
-      "roughness": 0.88,
+      "color": "#d97a52",
+      "roughness": 0.72,
       "metalness": 0.0,
       "tex": "decor/terracotta_a"
     },
     {
-      "color": "#5e3c16",
-      "roughness": 0.25,
+      "color": "#e6b84c",
+      "roughness": 0.35,
       "metalness": 0.0
     },
     {
-      "color": "#ffdd77",
+      "color": "#ffcf70",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ff9422",
-      "emissiveIntensity": 3.8
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -65,48 +65,35 @@
   ],
   "parts": [
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.022,
-          0.0
-        ],
-        [
-          0.038,
-          0.01
-        ],
-        [
-          0.044,
-          0.022
-        ],
-        [
-          0.036,
-          0.026
-        ]
+      "op": "cyl",
+      "size": [
+        0.0406,
+        0.0228,
+        0.0238
       ],
       "pos": [
         0,
-        0.0,
-        0
+        0.0119,
+        -0.0047
       ],
-      "mat": 0,
-      "seg": 12
+      "seg": 16,
+      "mat": 0
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.024,
-        0.014,
-        0.03
+        0.0152,
+        0.0419
       ],
       "pos": [
         0,
-        0.016,
-        0.038
+        0.0151,
+        0.0326
       ],
+      "seg": 10,
       "mat": 0,
       "rot": [
-        -12,
+        84,
         0,
         0
       ]
@@ -114,106 +101,99 @@
     {
       "op": "cyl",
       "size": [
-        0.032,
-        0.032,
-        0.006
+        0.0313,
+        0.0313,
+        0.0032
       ],
       "pos": [
         0,
-        0.014,
-        0
+        0.0227,
+        -0.0047
       ],
-      "mat": 1,
-      "seg": 10
+      "seg": 14,
+      "mat": 1
     },
     {
       "op": "cone",
       "size": [
-        0.008,
-        0.028
+        0.0076,
+        0.0238
       ],
       "pos": [
         0,
-        0.034,
-        0.04
+        0.0389,
+        0.0302
       ],
-      "mat": 2,
-      "seg": 7
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.008
-      ],
-      "pos": [
-        0,
-        0.022,
-        0.04
-      ],
-      "mat": 2,
-      "seg": 5
+      "seg": 8,
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.044,
-        0.024,
-        0.024
+        0.0406,
+        0.0228,
+        0.0238
       ],
       "pos": [
         0,
-        0.012,
-        0
+        0.0119,
+        -0.0047
       ],
-      "mat": 0,
-      "seg": 8
+      "seg": 8,
+      "mat": 0
     },
     {
       "op": "cone",
       "size": [
-        0.008,
-        0.028
+        0.0152,
+        0.0419
       ],
       "pos": [
         0,
-        0.034,
-        0.036
+        0.0151,
+        0.0326
       ],
-      "mat": 2,
-      "seg": 6
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        84,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0313,
+        0.0313,
+        0.0032
+      ],
+      "pos": [
+        0,
+        0.0227,
+        -0.0047
+      ],
+      "seg": 7,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.044,
-        0.025,
-        0.024
+        0.0406,
+        0.0228,
+        0.0238
       ],
       "pos": [
         0,
-        0.012,
-        0
+        0.0119,
+        -0.0047
       ],
-      "mat": 0,
-      "seg": 6
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.009,
-        0.026
-      ],
-      "pos": [
-        0,
-        0.032,
-        0.03
-      ],
-      "mat": 2,
-      "seg": 4
+      "seg": 4,
+      "mat": 0
     }
   ],
   "anchors": {
@@ -223,5 +203,5 @@
       0.04
     ]
   },
-  "notes": "Traditional hand-molded Jaipur mitti (terracotta) Diwali oil diya (~9 cm long) filled with mustard oil and a lit cotton batti flame."
+  "notes": "Traditional hand-molded Jaipur mitti (terracotta) Diwali oil diya (~9 cm long) filled with mustard oil and a lit cotton batti flame. | Rebuilt smooth pinched terracotta diya with warm clay and calibrated flame"
 }

@@ -17,37 +17,35 @@
   ],
   "materials": [
     {
-      "color": "#5c381e",
-      "roughness": 0.55,
+      "color": "#e5c9a8",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#c9a227",
-      "roughness": 0.3,
-      "metalness": 0.88,
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
       "color": "#ffffff",
-      "roughness": 0.7,
-      "metalness": 0.0,
-      "tex": "decor/mandir_arch_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "roughness": 0.55,
+      "metalness": 0.05,
+      "tex": "decor/mandir_back_a"
     },
     {
-      "color": "#ffbb44",
-      "roughness": 0.2,
-      "metalness": 0.0,
-      "emissive": "#ff9922",
-      "emissiveIntensity": 2.6
-    },
-    {
-      "color": "#8f2424",
-      "roughness": 0.85,
+      "color": "#b82d24",
+      "roughness": 0.78,
       "metalness": 0.0,
       "tex": "decor/fabric_brocade_a"
+    },
+    {
+      "color": "#ffcf70",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -97,12 +95,12 @@
       "op": "box",
       "size": [
         0.96,
-        0.42,
-        0.54
+        0.544,
+        0.5336
       ],
       "pos": [
         0,
-        0.21,
+        0.272,
         0
       ],
       "mat": 0
@@ -110,100 +108,116 @@
     {
       "op": "box",
       "size": [
-        0.7872,
+        0.84,
         0.012,
-        0.4212
+        0.4524
       ],
       "pos": [
         0,
-        0.426,
+        0.55,
         0
       ],
-      "mat": 4
+      "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.9024,
-        0.86,
-        0.025
+        0.9,
+        0.704,
+        0.028
       ],
       "pos": [
         0,
-        0.85,
-        -0.255
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.022,
-        0.026,
-        0.86
-      ],
-      "pos": [
-        -0.4128,
-        0.85,
-        0.216
-      ],
-      "seg": 8,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.022,
-        0.026,
-        0.86
-      ],
-      "pos": [
-        -0.4128,
-        0.85,
-        -0.216
-      ],
-      "seg": 8,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.8256,
-        0.731
-      ],
-      "pos": [
-        0,
-        0.9016,
-        0.2268
+        0.896,
+        -0.2436
       ],
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        0.704
+      ],
+      "pos": [
+        -0.41,
+        0.896,
+        0.2088
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        0.704
+      ],
+      "pos": [
+        -0.41,
+        0.896,
+        -0.2088
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
         0.98,
-        0.04,
-        0.56
+        0.096,
+        0.5452
       ],
       "pos": [
         0,
-        1.3,
+        1.296,
         0
       ],
       "mat": 0
     },
     {
-      "op": "cone",
+      "op": "cyl",
       "size": [
-        0.022,
-        0.036
+        0.18,
+        0.2784,
+        0.176
       ],
       "pos": [
         0,
-        1.23,
-        0.135
+        1.424,
+        0
+      ],
+      "seg": 14,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        1.552,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.04,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.168,
+        0.1508
       ],
       "seg": 8,
       "mat": 1
@@ -211,14 +225,56 @@
     {
       "op": "cyl",
       "size": [
-        0.025,
-        0.018,
-        0.022
+        0.055,
+        0.032,
+        0.048
       ],
       "pos": [
         0,
-        0.443,
-        0.1188
+        0.584,
+        0.1624
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.072
+      ],
+      "pos": [
+        0,
+        0.64,
+        0.1624
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1436,
+        0.1723,
+        0.067
+      ],
+      "pos": [
+        0,
+        0.5895,
+        -0.0464
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.1053
+      ],
+      "pos": [
+        0,
+        0.6996,
+        -0.0464
       ],
       "seg": 8,
       "mat": 1
@@ -226,214 +282,84 @@
     {
       "op": "sphere",
       "size": [
-        0.014
+        0.0766
       ],
       "pos": [
         0,
-        0.465,
-        0.1188
-      ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "lathe",
-      "profile": [
-        [
-          0.045,
-          0.0
-        ],
-        [
-          0.04,
-          0.03
-        ],
-        [
-          0.028,
-          0.09
-        ],
-        [
-          0.035,
-          0.13
-        ],
-        [
-          0.018,
-          0.17
-        ],
-        [
-          0.0,
-          0.19
-        ]
-      ],
-      "pos": [
-        0,
-        0.432,
-        -0.0648
-      ],
-      "seg": 10,
-      "mat": 1
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.015
-      ],
-      "pos": [
-        -0.1728,
-        0.273,
-        0.282
-      ],
-      "seg": 6,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4032,
-        0.2856,
-        0.015
-      ],
-      "pos": [
-        -0.2112,
-        0.2016,
-        0.272
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.6912,
-        0.06,
-        0.3888
-      ],
-      "pos": [
-        0,
-        1.35,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "lathe",
-      "profile": [
-        [
-          0.2688,
-          0.0
-        ],
-        [
-          0.2304,
-          0.06
-        ],
-        [
-          0.1152,
-          0.14
-        ],
-        [
-          0.02,
-          0.19
-        ],
-        [
-          0.0,
-          0.21
-        ]
-      ],
-      "pos": [
-        0,
-        1.37,
-        0
-      ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.024,
-        0.06
-      ],
-      "pos": [
-        0,
-        1.55,
-        0
+        0.8337,
+        -0.0464
       ],
       "seg": 8,
       "mat": 1
     },
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.09,
-          0.0
-        ],
-        [
-          0.08,
-          0.05
-        ],
-        [
-          0.03,
-          0.11
-        ],
-        [
-          0.0,
-          0.14
-        ]
-      ],
-      "pos": [
-        -0.3456,
-        1.33,
-        0.162
-      ],
-      "seg": 10,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.016,
-        0.04
-      ],
-      "pos": [
-        -0.3456,
-        1.47,
-        0.162
-      ],
-      "seg": 6,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
       "op": "box",
       "size": [
-        0.025,
-        0.14,
-        0.459
+        0.067,
+        0.0862,
+        0.0191
       ],
       "pos": [
-        -0.4416,
-        0.49,
-        0
+        -0.0862,
+        0.8337,
+        -0.056
       ],
       "mat": 1,
       "mirror": "x"
     },
     {
-      "op": "cone",
+      "op": "cyl",
       "size": [
-        0.018,
-        0.032
+        0.0191,
+        0.0287,
+        0.0862
       ],
       "pos": [
-        -0.2496,
-        1.24,
-        0.135
+        0,
+        0.7858,
+        0.0206
       ],
-      "seg": 6,
+      "seg": 8,
       "mat": 1,
-      "mirror": "x"
+      "rot": [
+        24,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0574,
+        0.1053
+      ],
+      "pos": [
+        0,
+        0.9581,
+        -0.0464
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1628,
+        0.1628,
+        0.0144
+      ],
+      "pos": [
+        0,
+        0.8145,
+        -0.1134
+      ],
+      "seg": 14,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -441,85 +367,43 @@
       "op": "box",
       "size": [
         0.96,
-        0.42,
-        0.54
+        0.544,
+        0.5336
       ],
       "pos": [
         0,
-        0.21,
+        0.272,
         0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.9024,
-        0.86,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.85,
-        -0.255
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        0.86,
-        0.04
-      ],
-      "pos": [
-        -0.4128,
-        0.85,
-        0.216
-      ],
-      "mat": 0,
-      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
         0.98,
-        0.05,
-        0.56
+        0.096,
+        0.5452
       ],
       "pos": [
         0,
-        1.305,
+        1.296,
         0
       ],
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.06,
-        0.14,
-        0.06
+        0.18,
+        0.2784,
+        0.176
       ],
       "pos": [
         0,
-        0.49,
+        1.424,
         0
       ],
-      "mat": 1
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.3072,
-        0.24
-      ],
-      "pos": [
-        0,
-        1.44,
-        0
-      ],
-      "seg": 6,
+      "seg": 7,
       "mat": 0
     }
   ],
@@ -528,29 +412,15 @@
       "op": "box",
       "size": [
         0.96,
-        1.28,
-        0.54
+        0.544,
+        0.5336
       ],
       "pos": [
         0,
-        0.64,
+        0.272,
         0
       ],
       "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.24
-      ],
-      "pos": [
-        0,
-        1.42,
-        0
-      ],
-      "seg": 4,
-      "mat": 1
     }
   ],
   "anchors": {
@@ -560,5 +430,5 @@
       0.1188
     ]
   },
-  "notes": "CLASS:HERO justified \u2014 centerpiece multi-tier carved Rajasthani haveli floor mandir (96x156x54cm) with cabinet drawers, flanking chhatri domes, brass bells, brocade sanctum, brass murti, and emissive diya."
+  "notes": "CLASS:HERO justified — centerpiece multi-tier carved Rajasthani haveli floor mandir (96x156x54cm) with cabinet drawers, flanking chhatri domes, brass bells, brocade sanctum, brass murti, and emissive diya. | Rebuilt mandir with solid mandir_back_a back wall, sculpted brass idol, and lit diya"
 }

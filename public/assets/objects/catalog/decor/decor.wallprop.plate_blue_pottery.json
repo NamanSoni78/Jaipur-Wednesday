@@ -19,22 +19,15 @@
   ],
   "materials": [
     {
-      "tex": "decor/blue_pottery_plate",
-      "color": "#ffffff",
-      "roughness": 0.18,
-      "metalness": 0.0
+      "color": "#16428c",
+      "roughness": 0.25,
+      "metalness": 0.05
     },
     {
-      "tex": "decor/wood_sheesham_a",
       "color": "#ffffff",
-      "roughness": 0.68,
-      "metalness": 0.0
-    },
-    {
-      "tex": "decor/brass_hammered_a",
-      "color": "#ffffff",
-      "roughness": 0.34,
-      "metalness": 0.86
+      "roughness": 0.25,
+      "metalness": 0.05,
+      "tex": "decor/blue_pottery_plate"
     }
   ],
   "variants": [
@@ -42,201 +35,157 @@
       "name": "cobalt_classic",
       "partColors": [
         null,
-        null,
-        "#cfa235"
+        null
       ]
     },
     {
       "name": "turquoise_glaze",
       "partColors": [
         "#8ce0e6",
-        null,
-        "#cfa235"
+        null
       ]
     },
     {
       "name": "jaipur_rose",
       "partColors": [
         "#f0c2cc",
-        null,
-        "#cfa235"
+        null
       ]
     },
     {
       "name": "mustard_floral",
       "partColors": [
         "#f0da96",
-        null,
-        "#cfa235"
+        null
       ]
     }
   ],
   "parts": [
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.088,
-          0.002
-        ],
-        [
-          0.115,
-          0.01
-        ],
-        [
-          0.138,
-          0.022
-        ],
-        [
-          0.14,
-          0.027
-        ],
-        [
-          0.124,
-          0.029
-        ]
+      "op": "cyl",
+      "size": [
+        0.1363,
+        0.1172,
+        0.0235
       ],
-      "seg": 16,
       "pos": [
-        0.0,
-        0.145,
-        -0.01
+        0,
+        0.1475,
+        0
       ],
+      "seg": 22,
       "mat": 0,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
       ]
     },
     {
       "op": "cyl",
       "size": [
-        0.115,
-        0.115,
-        0.002
+        0.1254,
+        0.1254,
+        0.0067
       ],
       "pos": [
-        0.0,
-        0.145,
-        0.003
+        0,
+        0.1475,
+        0.0109
       ],
-      "seg": 14,
-      "mat": 0,
+      "seg": 22,
+      "mat": 1,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
       ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.012,
-        0.022,
-        0.024
-      ],
-      "pos": [
-        0.0,
-        0.28,
-        0.004
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.012,
-        0.022,
-        0.024
-      ],
-      "pos": [
-        -0.118,
-        0.077,
-        0.004
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        0.0,
-        -60.0
-      ],
-      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.14,
-        0.11,
-        0.024
+        0.1363,
+        0.1172,
+        0.0235
       ],
       "pos": [
-        0.0,
-        0.145,
-        0.0
+        0,
+        0.1475,
+        0
       ],
-      "seg": 12,
+      "seg": 11,
       "mat": 0,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
       ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.22,
-        0.22
+        0.1254,
+        0.1254,
+        0.0067
       ],
       "pos": [
-        0.0,
-        0.145,
-        0.014
+        0,
+        0.1475,
+        0.0109
       ],
-      "mat": 0
+      "seg": 11,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.14,
-        0.11,
-        0.022
+        0.1363,
+        0.1172,
+        0.0235
       ],
       "pos": [
-        0.0,
-        0.145,
-        0.0
+        0,
+        0.1475,
+        0
       ],
-      "seg": 8,
+      "seg": 5,
       "mat": 0,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
       ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.22,
-        0.22
+        0.1254,
+        0.1254,
+        0.0067
       ],
       "pos": [
-        0.0,
-        0.145,
-        0.013
+        0,
+        0.1475,
+        0.0109
       ],
-      "mat": 0
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
     }
   ],
-  "notes": "Hand-painted 28cm Jaipur Blue Pottery glazed decorative wall plate with raised rim and 3 brass wire hanger clips."
+  "notes": "Hand-painted 28cm Jaipur Blue Pottery glazed decorative wall plate with raised rim and 3 brass wire hanger clips. | Rebuilt solid concave decorative wall plate without hollow gap ring"
 }

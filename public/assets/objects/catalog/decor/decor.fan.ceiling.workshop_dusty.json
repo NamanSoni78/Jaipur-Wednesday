@@ -19,15 +19,15 @@
   ],
   "materials": [
     {
-      "color": "#6e685e",
-      "roughness": 0.85,
-      "metalness": 0.42,
+      "color": "#7d848a",
+      "roughness": 0.42,
+      "metalness": 0.22,
       "tex": "decor/metal_dusty_fan"
     },
     {
-      "color": "#7a462e",
-      "roughness": 0.85,
-      "metalness": 0.55,
+      "color": "#b8bfc4",
+      "roughness": 0.42,
+      "metalness": 0.22,
       "tex": "samples/rust_metal_a"
     }
   ],
@@ -35,8 +35,8 @@
     {
       "name": "oil_stained_grey",
       "partColors": [
-        "#6e685e",
-        "#7a462e"
+        "#7d848a",
+        "#b8bfc4"
       ]
     },
     {
@@ -249,37 +249,37 @@
     {
       "op": "cyl",
       "size": [
-        0.06,
+        0.062,
         0.032,
-        0.05
+        0.055
       ],
       "pos": [
         0,
-        0.475,
+        0.4725,
         0
       ],
       "mat": 0,
-      "seg": 6
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.011,
-        0.011,
-        0.404
-      ],
-      "pos": [
-        0,
-        0.278,
-        0
-      ],
-      "mat": 1,
       "seg": 5
     },
     {
       "op": "cyl",
       "size": [
-        0.105,
+        0.026,
+        0.058,
+        0.048
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1008,
         0.105,
         0.062
       ],
@@ -289,7 +289,22 @@
         0
       ],
       "mat": 0,
-      "seg": 8
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.108,
+        0.108,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 1,
+      "seg": 5
     },
     {
       "op": "box",
@@ -351,89 +366,35 @@
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.022,
-        0.455,
-        0.022
-      ],
-      "pos": [
-        0,
-        0.2725,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1943,
         0.062,
-        0.1943
+        0.032,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.4725,
+        0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1008,
+        0.105,
+        0.062
       ],
       "pos": [
         0,
         0.045,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.125,
-        0.006,
-        0.52
-      ],
-      "pos": [
-        0.0,
-        0.045,
-        0.34
-      ],
       "mat": 0,
-      "rot": [
-        0,
-        0.0,
-        8.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.125,
-        0.006,
-        0.52
-      ],
-      "pos": [
-        0.2944,
-        0.045,
-        -0.17
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        120.0,
-        8.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.125,
-        0.006,
-        0.52
-      ],
-      "pos": [
-        -0.2944,
-        0.045,
-        -0.17
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        240.0,
-        8.0
-      ]
+      "seg": 4
     }
   ],
   "notes": "Oil-stained, dust-caked 1200 mm metal ceiling fan common in Jaipur auto workshops, print presses, and godowns."

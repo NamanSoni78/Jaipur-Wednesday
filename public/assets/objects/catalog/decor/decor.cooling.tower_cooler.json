@@ -16,30 +16,33 @@
   ],
   "materials": [
     {
-      "color": "#ebe8e0",
-      "roughness": 0.4,
-      "metalness": 0.05,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.85,
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
+    },
+    {
+      "color": "#c9a468",
+      "roughness": 0.88,
       "metalness": 0.0,
       "tex": "decor/cooler_pad_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.4,
-      "metalness": 0.5,
-      "tex": "decor/fan_grille_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#26292e",
-      "roughness": 0.55,
-      "metalness": 0.3,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.4,
+      "side": "double"
     }
   ],
   "variants": [
@@ -49,7 +52,8 @@
         "#9aa2a8",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -58,7 +62,8 @@
         "#dfd8c4",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -67,7 +72,8 @@
         "#4c7c82",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -76,7 +82,8 @@
         "#8c6852",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     }
   ],
@@ -84,253 +91,232 @@
     {
       "op": "box",
       "size": [
-        0.3456,
-        1.08,
-        0.3384
+        0.3312,
+        0.0896,
+        0.3312
       ],
       "pos": [
         0,
-        0.58,
+        0.0448,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3024,
+        0.9856,
+        0.2952
+      ],
+      "pos": [
+        0,
+        0.5824,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.2808,
-        0.6912
-      ],
-      "pos": [
-        -0.1746,
-        0.6664,
-        0
-      ],
-      "rot": [
-        0,
-        -90,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.2808,
-        0.6912
-      ],
-      "pos": [
-        0.1746,
-        0.6664,
-        0
-      ],
-      "rot": [
-        0,
-        90,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.288,
-        0.6912
-      ],
-      "pos": [
-        0,
-        0.6664,
-        -0.171
-      ],
-      "rot": [
-        0,
-        180,
-        0
-      ],
-      "mat": 1
-    },
-    {
       "op": "box",
-      "size": [
-        0.2376,
-        0.5616,
-        0.02
-      ],
-      "pos": [
-        0,
-        0.7312,
-        0.1674
-      ],
-      "mat": 3
-    },
-    {
-      "op": "plane",
       "size": [
         0.2232,
-        0.5184
+        0.6944,
+        0.024
       ],
       "pos": [
         0,
-        0.7312,
-        0.1721
+        0.6048,
+        0.1476
       ],
-      "mat": 2
+      "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.0864,
-        0.04,
-        0.015
-      ],
-      "pos": [
-        -0.1008,
-        0.2128,
-        0.1699
-      ],
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
+        0.2088,
+        0.0246,
         0.02
       ],
       "pos": [
-        0.0792,
-        0.2128,
-        0.171
-      ],
-      "rot": [
-        90,
         0,
+        0.3136,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2088,
+        0.0246,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.4032,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2088,
+        0.0246,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.4928,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2088,
+        0.0246,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.5824,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2088,
+        0.0246,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.672,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2088,
+        0.0246,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.7616,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2088,
+        0.0246,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.8512,
+        0.1548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.6272,
+        0.2016
+      ],
+      "pos": [
+        0.1548,
+        0.56,
         0
       ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
-        0.02
-      ],
-      "pos": [
-        0.1224,
-        0.2128,
-        0.171
-      ],
-      "rot": [
-        90,
-        0,
-        0
-      ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.02,
-        0.02,
-        0.02
-      ],
-      "pos": [
-        -0.1368,
-        0.02,
-        0.1296
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 6,
-      "mat": 3,
+      "mat": 2,
       "mirror": "x"
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.02,
-        0.02,
-        0.02
+        0.216,
+        0.022,
+        0.0864
       ],
       "pos": [
-        -0.1368,
-        0.02,
-        -0.1296
-      ],
-      "rot": [
         0,
-        0,
-        90
+        1.0752,
+        0.072
       ],
-      "seg": 6,
-      "mat": 3,
-      "mirror": "x"
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.3456,
-        1.08,
-        0.3384
+        0.3312,
+        0.0896,
+        0.3312
       ],
       "pos": [
         0,
-        0.58,
+        0.0448,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.2232,
-        0.5184
-      ],
-      "pos": [
-        0,
-        0.7312,
-        0.1721
-      ],
-      "mat": 2
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.324,
-        0.04,
-        0.3096
+        0.3024,
+        0.9856,
+        0.2952
       ],
       "pos": [
         0,
-        0.02,
+        0.5824,
         0
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.3456,
-        1.12,
-        0.3384
+        0.3312,
+        0.0896,
+        0.3312
       ],
       "pos": [
         0,
-        0.56,
+        0.0448,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3024,
+        0.9856,
+        0.2952
+      ],
+      "pos": [
+        0,
+        0.5824,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Slim vertical tower evaporative air cooler for bedrooms and small offices."
+  "notes": "Slim vertical tower evaporative air cooler for bedrooms and small offices. | Rebuilt tower Jaipur air cooler with circular blower grille, louvers, khas pads"
 }

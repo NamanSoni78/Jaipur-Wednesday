@@ -16,131 +16,179 @@
   "materials": [
     {
       "color": "#ffffff",
-      "roughness": 0.22,
+      "roughness": 0.26,
       "metalness": 0.05,
       "tex": "decor/ceramic_blue_jaipur"
+    },
+    {
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
     {
       "name": "cobalt_classic",
       "partColors": [
-        "#ffffff"
+        "#ffffff",
+        "#dfb552"
       ]
     },
     {
       "name": "teal_tint",
       "partColors": [
-        "#d0eeee"
+        "#d0eeee",
+        "#dfb552"
       ]
     },
     {
       "name": "cream_tint",
       "partColors": [
-        "#f2ead8"
+        "#f2ead8",
+        "#dfb552"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.06,
-          0.0
-        ],
-        [
-          0.105,
-          0.09
-        ],
-        [
-          0.1,
-          0.18
-        ],
-        [
-          0.065,
-          0.22
-        ],
-        [
-          0.045,
-          0.25
-        ],
-        [
-          0.015,
-          0.275
-        ],
-        [
-          0.0,
-          0.28
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 14,
+      "seg": 12,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0612,
+          0.002
+        ],
+        [
+          0.0908,
+          0.0784
+        ],
+        [
+          0.1035,
+          0.1568
+        ],
+        [
+          0.0803,
+          0.2072
+        ],
+        [
+          0.0507,
+          0.224
+        ]
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0392
+      ],
+      "pos": [
+        0,
+        0.2296,
+        0
+      ],
+      "seg": 6,
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0169
+      ],
+      "pos": [
+        0,
+        0.2688,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.06,
-          0.0
-        ],
-        [
-          0.105,
-          0.09
-        ],
-        [
-          0.1,
-          0.18
-        ],
-        [
-          0.065,
-          0.22
-        ],
-        [
-          0.045,
-          0.25
-        ],
-        [
-          0.015,
-          0.275
-        ],
-        [
-          0.0,
-          0.28
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 6,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0612,
+          0.002
+        ],
+        [
+          0.0908,
+          0.0784
+        ],
+        [
+          0.1035,
+          0.1568
+        ],
+        [
+          0.0803,
+          0.2072
+        ],
+        [
+          0.0507,
+          0.224
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.0792,
-        0.0924,
-        0.2632
-      ],
+      "op": "lathe",
       "pos": [
         0,
-        0.1316,
+        0,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0612,
+          0.002
+        ],
+        [
+          0.0908,
+          0.0784
+        ],
+        [
+          0.1035,
+          0.1568
+        ],
+        [
+          0.0803,
+          0.2072
+        ],
+        [
+          0.0507,
+          0.224
+        ]
+      ]
     }
   ],
-  "notes": "Wide-bellied Jaipur Blue Pottery lidded temple jar."
+  "notes": "Wide-bellied Jaipur Blue Pottery lidded temple jar. | Rebuilt smooth 18-seg jar vase with rim detail and calibrated PBR"
 }

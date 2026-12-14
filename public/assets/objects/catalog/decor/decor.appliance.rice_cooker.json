@@ -16,23 +16,34 @@
   ],
   "materials": [
     {
-      "color": "#ece8dc",
-      "roughness": 0.42,
-      "metalness": 0.15,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#c8ccd0",
-      "roughness": 0.3,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#22cc55",
-      "roughness": 0.25,
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
+    },
+    {
+      "color": "#ffcf70",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22cc55",
-      "emissiveIntensity": 1.5
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "color": "#ff4d3d",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3b2f",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
@@ -41,7 +52,9 @@
       "partColors": [
         "#ece8dc",
         "#c8ccd0",
-        null
+        null,
+        "#ffcf70",
+        "#ff4d3d"
       ]
     },
     {
@@ -49,7 +62,9 @@
       "partColors": [
         "#ece8dc",
         "#7a8088",
-        null
+        null,
+        "#ffcf70",
+        "#ff4d3d"
       ]
     },
     {
@@ -57,129 +72,258 @@
       "partColors": [
         "#2a2d32",
         "#9aa0a8",
-        null
+        null,
+        "#ffcf70",
+        "#ff4d3d"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.2688,
-        0.23,
-        0.2632
+        0.016,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.0739,
+        0.007,
+        0.0616
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.0739,
+        0.007,
+        -0.0616
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1183,
+        0.1133,
+        0.16
       ],
       "pos": [
         0,
-        0.12,
+        0.09,
         0
       ],
+      "seg": 12,
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0336,
-        0.015,
-        0.0392
-      ],
-      "pos": [
-        -0.1064,
-        0.0075,
-        0.0952
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0336,
-        0.015,
-        0.0392
-      ],
-      "pos": [
-        -0.1064,
-        0.0075,
-        -0.0952
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.2128,
-        0.14,
-        0.015
+        0.1195,
+        0.1195,
+        0.025
       ],
       "pos": [
         0,
-        0.13,
-        0.1316
+        0.165,
+        0
       ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0936,
+        0.1183,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "seg": 12,
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0336,
-        0.03,
-        0.014
-      ],
-      "pos": [
-        0.0952,
-        0.17,
-        0.133
-      ],
-      "mat": 2
-    }
-  ],
-  "lod1": [
-    {
-      "op": "box",
-      "size": [
-        0.2688,
-        0.235,
-        0.2632
+        0.0801,
+        0.02,
+        0.022
       ],
       "pos": [
         0,
-        0.12,
+        0.225,
         0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.2072,
-        0.135,
-        0.015
+        0.028,
+        0.032,
+        0.064
+      ],
+      "pos": [
+        0.1257,
+        0.14,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.048,
+        0.018
       ],
       "pos": [
         0,
-        0.13,
-        0.1316
+        0.075,
+        0.117
       ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.014,
+        0.012
+      ],
+      "pos": [
+        -0.016,
+        0.085,
+        0.1232
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.014,
+        0.012
+      ],
+      "pos": [
+        0.016,
+        0.085,
+        0.1232
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.0739,
+        0.007,
+        0.0616
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1183,
+        0.1133,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1195,
+        0.1195,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.165,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0936,
+        0.1183,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "seg": 6,
       "mat": 1
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.28,
-        0.25,
-        0.28
+        0.016,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.0739,
+        0.007,
+        0.0616
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1183,
+        0.1133,
+        0.16
       ],
       "pos": [
         0,
-        0.125,
+        0.09,
         0
       ],
+      "seg": 4,
       "mat": 0
     }
   ],
-  "notes": "1.8L electric rice cooker with keep-warm indicator."
+  "notes": "1.8L electric rice cooker with keep-warm indicator. | Rebuilt cylindrical electric rice cooker with steel lid, handles, cook/warm LEDs"
 }

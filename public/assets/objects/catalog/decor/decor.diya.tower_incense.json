@@ -19,15 +19,15 @@
   ],
   "materials": [
     {
-      "color": "#cfa340",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
       "color": "#cfa340",
-      "roughness": 0.42,
-      "metalness": 0.78,
+      "roughness": 0.4,
+      "metalness": 0.45,
       "tex": "samples/jaali_lattice_cutout",
       "alphaTest": 0.5,
       "side": "double"
@@ -37,7 +37,7 @@
       "roughness": 0.2,
       "metalness": 0.0,
       "emissive": "#ff3c12",
-      "emissiveIntensity": 2.5
+      "emissiveIntensity": 2.8
     }
   ],
   "variants": [
@@ -181,7 +181,7 @@
     {
       "op": "cyl",
       "size": [
-        0.05,
+        0.048,
         0.052,
         0.016
       ],
@@ -191,21 +191,74 @@
         0
       ],
       "mat": 0,
-      "seg": 8
+      "seg": 5
     },
     {
-      "op": "box",
+      "op": "plane",
       "size": [
         0.068,
-        0.16,
-        0.068
+        0.16
       ],
       "pos": [
         0,
         0.096,
-        0
+        0.034
       ],
       "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.096,
+        -0.034
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        0.034,
+        0.096,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        -0.034,
+        0.096,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -90,
+        0
+      ]
     },
     {
       "op": "cone",
@@ -219,37 +272,38 @@
         0
       ],
       "mat": 0,
-      "seg": 6
+      "seg": 4
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.07,
-        0.18,
-        0.07
+        0.048,
+        0.052,
+        0.016
       ],
       "pos": [
         0,
-        0.09,
+        0.008,
         0
       ],
-      "mat": 1
+      "mat": 0,
+      "seg": 4
     },
     {
       "op": "cone",
       "size": [
         0.048,
-        0.05
+        0.055
       ],
       "pos": [
         0,
-        0.205,
+        0.204,
         0
       ],
       "mat": 0,
-      "seg": 5
+      "seg": 4
     }
   ],
   "anchors": {

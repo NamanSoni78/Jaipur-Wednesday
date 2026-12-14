@@ -30,13 +30,13 @@
       "metalness": 0.0,
       "tex": "decor/lampshade_linen_a",
       "emissive": "#ffcf82",
-      "emissiveIntensity": 0.55,
+      "emissiveIntensity": 1.9,
       "side": "double"
     },
     {
-      "color": "#d4a843",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
@@ -44,7 +44,7 @@
       "roughness": 0.15,
       "metalness": 0.0,
       "emissive": "#ffcf70",
-      "emissiveIntensity": 3.2
+      "emissiveIntensity": 1.9
     }
   ],
   "variants": [
@@ -191,9 +191,9 @@
     {
       "op": "cyl",
       "size": [
-        0.015,
+        0.016,
         0.012,
-        1.22
+        1.24
       ],
       "pos": [
         -0.15,
@@ -201,7 +201,7 @@
         0.09
       ],
       "mat": 0,
-      "seg": 5,
+      "seg": 4,
       "rot": [
         -7,
         0,
@@ -212,26 +212,6 @@
     {
       "op": "cyl",
       "size": [
-        0.015,
-        0.012,
-        1.22
-      ],
-      "pos": [
-        0,
-        0.6055,
-        -0.17
-      ],
-      "mat": 0,
-      "seg": 5,
-      "rot": [
-        14,
-        0,
-        0
-      ]
-    },
-    {
-      "op": "cyl",
-      "size": [
         0.21,
         0.24,
         0.3
@@ -242,7 +222,7 @@
         0
       ],
       "mat": 1,
-      "seg": 10,
+      "seg": 7,
       "capped": false
     }
   ],
@@ -250,17 +230,23 @@
     {
       "op": "cyl",
       "size": [
-        0.03,
-        0.2,
-        1.22
+        0.016,
+        0.012,
+        1.24
       ],
       "pos": [
-        0,
-        0.6155,
-        0
+        -0.15,
+        0.6055,
+        0.09
       ],
       "mat": 0,
-      "seg": 6,
+      "seg": 4,
+      "rot": [
+        -7,
+        0,
+        -13
+      ],
+      "mirror": "x",
       "capped": false
     },
     {
@@ -276,7 +262,7 @@
         0
       ],
       "mat": 1,
-      "seg": 6,
+      "seg": 4,
       "capped": false
     }
   ],

@@ -15,15 +15,19 @@
   ],
   "materials": [
     {
-      "color": "#c93828",
-      "roughness": 0.6,
-      "metalness": 0.0,
-      "tex": "decor/fabric_brocade_a"
+      "color": "#d94e1f",
+      "roughness": 0.62,
+      "metalness": 0.0
     },
     {
-      "color": "#e8c848",
-      "roughness": 0.5,
-      "metalness": 0.2
+      "color": "#f2c14e",
+      "roughness": 0.42,
+      "metalness": 0.25
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     }
   ],
   "variants": [
@@ -31,21 +35,24 @@
       "name": "sandal_red",
       "partColors": [
         "#c93828",
-        "#e8c848"
+        "#e8c848",
+        "#2f343b"
       ]
     },
     {
       "name": "mogra_blue",
       "partColors": [
         "#2b5896",
-        "#e8e4d8"
+        "#e8e4d8",
+        "#2f343b"
       ]
     },
     {
       "name": "rose_pink",
       "partColors": [
         "#c9587a",
-        "#e8c848"
+        "#e8c848",
+        "#2f343b"
       ]
     }
   ],
@@ -53,13 +60,13 @@
     {
       "op": "box",
       "size": [
-        0.23,
-        0.032,
-        0.055
+        0.1968,
+        0.036,
+        0.0688
       ],
       "pos": [
-        0,
-        0.016,
+        -0.0144,
+        0.019,
         0
       ],
       "mat": 0
@@ -67,49 +74,137 @@
     {
       "op": "box",
       "size": [
-        0.234,
-        0.012,
-        0.058
+        0.1296,
+        0.037,
+        0.0704
       ],
       "pos": [
-        0,
-        0.016,
+        -0.0144,
+        0.019,
         0
       ],
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.003,
+        0.0768
+      ],
+      "pos": [
+        0.0864,
+        0.015,
+        -0.0128
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.003,
+        0.0768
+      ],
+      "pos": [
+        0.0864,
+        0.021,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.003,
+        0.0768
+      ],
+      "pos": [
+        0.0864,
+        0.027,
+        0.0128
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.23,
-        0.034,
-        0.056
+        0.1968,
+        0.036,
+        0.0688
       ],
       "pos": [
-        0,
-        0.017,
+        -0.0144,
+        0.019,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1296,
+        0.037,
+        0.0704
+      ],
+      "pos": [
+        -0.0144,
+        0.019,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.23,
-        0.034,
-        0.056
+        0.1968,
+        0.036,
+        0.0688
       ],
       "pos": [
-        0,
-        0.017,
+        -0.0144,
+        0.019,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1296,
+        0.037,
+        0.0704
+      ],
+      "pos": [
+        -0.0144,
+        0.019,
+        0
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Cycle/Mangaldeep-style rectangular cardboard agarbatti incense pack."
+  "notes": "Cycle/Mangaldeep-style rectangular cardboard agarbatti incense pack. | Rebuilt saffron-gold agarbatti incense box with protruding sticks"
 }

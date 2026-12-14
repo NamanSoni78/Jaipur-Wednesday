@@ -19,18 +19,22 @@
   ],
   "materials": [
     {
-      "color": "#d46a3a",
-      "roughness": 0.32,
-      "metalness": 0.2,
-      "tex": "samples/paint_worn_a"
+      "color": "#fff1d2",
+      "roughness": 0.22,
+      "metalness": 0.04,
+      "emissive": "#ffcb78",
+      "emissiveIntensity": 2.2
     },
     {
-      "color": "#fff3dc",
-      "roughness": 0.3,
-      "metalness": 0.0,
-      "emissive": "#ffcb78",
-      "emissiveIntensity": 2.0,
-      "side": "double"
+      "color": "#f0ece4",
+      "roughness": 0.26,
+      "metalness": 0.08
+    },
+    {
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
@@ -38,197 +42,218 @@
       "name": "terracotta_orange",
       "partColors": [
         "#d46a3a",
-        "#fff3dc"
+        "#fff3dc",
+        "#ffcf70"
       ]
     },
     {
       "name": "mustard_retro",
       "partColors": [
         "#d8a22e",
-        "#fff5df"
+        "#fff5df",
+        "#ffcf70"
       ]
     },
     {
       "name": "cream_ivory",
       "partColors": [
         "#ebe3d2",
-        "#fff8ea"
+        "#fff8ea",
+        "#ffcf70"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
         "#d97b8f",
-        "#fff2f5"
+        "#fff2f5",
+        "#ffcf70"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
+      "mat": 1,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 14,
       "profile": [
         [
-          0.075,
+          0.0801024,
           0.0
         ],
         [
-          0.055,
-          0.03
+          0.07724160000000001,
+          0.01911
         ],
         [
-          0.036,
-          0.09
+          0.048633600000000006,
+          0.10829000000000001
         ],
         [
-          0.044,
-          0.17
-        ],
-        [
-          0.035,
-          0.21
+          0.0400512,
+          0.17836000000000002
         ]
-      ],
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 2,
       "pos": [
         0,
-        0.0,
+        0.172,
         0
       ],
-      "mat": 0,
+      "size": [
+        0.0458,
+        0.0458,
+        0.012
+      ],
       "seg": 12
     },
     {
       "op": "lathe",
+      "mat": 0,
+      "pos": [
+        0,
+        0.1656,
+        0
+      ],
+      "seg": 18,
       "profile": [
         [
-          0.145,
+          0.042912,
           0.0
         ],
         [
-          0.14,
-          0.04
+          0.1401792,
+          0.012740000000000001
         ],
         [
-          0.115,
-          0.085
+          0.14304,
+          0.050960000000000005
         ],
         [
-          0.068,
-          0.115
+          0.1258752,
+          0.10192000000000001
         ],
         [
-          0.01,
-          0.125
+          0.07724160000000001,
+          0.14014000000000001
+        ],
+        [
+          0.002,
+          0.15288
         ]
-      ],
-      "pos": [
-        0,
-        0.185,
-        0
-      ],
-      "mat": 0,
-      "seg": 14
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.13,
-        0.13,
-        0.015
-      ],
-      "pos": [
-        0,
-        0.185,
-        0
-      ],
-      "mat": 1,
-      "seg": 12
+      ]
     }
   ],
   "lod1": [
     {
-      "op": "cyl",
-      "size": [
-        0.038,
-        0.072,
-        0.2
-      ],
+      "op": "lathe",
+      "mat": 1,
       "pos": [
         0,
-        0.1,
+        0,
         0
       ],
-      "mat": 0,
-      "seg": 8
-    },
-    {
-      "op": "lathe",
+      "seg": 7,
       "profile": [
         [
-          0.145,
+          0.0801024,
           0.0
         ],
         [
-          0.11,
-          0.08
+          0.07724160000000001,
+          0.01911
         ],
         [
-          0.01,
-          0.125
+          0.048633600000000006,
+          0.10829000000000001
+        ],
+        [
+          0.0400512,
+          0.17836000000000002
         ]
-      ],
-      "pos": [
-        0,
-        0.185,
-        0
-      ],
-      "mat": 0,
-      "seg": 10
+      ]
     },
     {
-      "op": "cyl",
-      "size": [
-        0.12,
-        0.12,
-        0.012
-      ],
+      "op": "lathe",
+      "mat": 0,
       "pos": [
         0,
-        0.185,
+        0.1656,
         0
       ],
-      "mat": 1,
-      "seg": 8
+      "seg": 9,
+      "profile": [
+        [
+          0.042912,
+          0.0
+        ],
+        [
+          0.1401792,
+          0.012740000000000001
+        ],
+        [
+          0.14304,
+          0.050960000000000005
+        ],
+        [
+          0.1258752,
+          0.10192000000000001
+        ],
+        [
+          0.07724160000000001,
+          0.14014000000000001
+        ],
+        [
+          0.002,
+          0.15288
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.04,
-        0.07,
-        0.19
-      ],
+      "op": "lathe",
+      "mat": 0,
       "pos": [
         0,
-        0.095,
+        0.1656,
         0
       ],
-      "mat": 0,
-      "seg": 6
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.145,
-        0.125
-      ],
-      "pos": [
-        0,
-        0.25,
-        0
-      ],
-      "mat": 0,
-      "seg": 8
+      "seg": 4,
+      "profile": [
+        [
+          0.042912,
+          0.0
+        ],
+        [
+          0.1401792,
+          0.012740000000000001
+        ],
+        [
+          0.14304,
+          0.050960000000000005
+        ],
+        [
+          0.1258752,
+          0.10192000000000001
+        ],
+        [
+          0.07724160000000001,
+          0.14014000000000001
+        ],
+        [
+          0.002,
+          0.15288
+        ]
+      ]
     }
   ],
   "anchors": {
@@ -238,5 +263,5 @@
       0.0
     ]
   },
-  "notes": "Mid-century mushroom-dome table lamp (~32 cm tall, 29 cm dome) with flared enameled stem and warm glowing underside diffuser."
+  "notes": "Mid-century mushroom-dome table lamp (~32 cm tall, 29 cm dome) with flared enameled stem and warm glowing underside diffuser. | Rebuilt retro mid-century mushroom lamp with warm glowing dome"
 }

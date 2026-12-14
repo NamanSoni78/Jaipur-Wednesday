@@ -6,7 +6,7 @@
     "decor",
     "interior",
     "vase",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.12,
@@ -15,117 +15,262 @@
   ],
   "materials": [
     {
-      "color": "#4ca8a8",
-      "roughness": 0.08,
-      "metalness": 0.0,
-      "transparent": true,
-      "opacity": 0.62
+      "color": "#72c4cc",
+      "roughness": 0.12,
+      "metalness": 0.1,
+      "opacity": 0.76
+    },
+    {
+      "color": "#e8f2f6",
+      "roughness": 0.1,
+      "metalness": 0.14
+    },
+    {
+      "color": "#387c38",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8542a",
+      "roughness": 0.58,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "turquoise_glass",
+      "name": "aqua_marigold",
       "partColors": [
-        "#4ca8a8"
+        "#72c4cc",
+        "#e8f2f6",
+        "#387c38",
+        "#e87c24"
       ]
     },
     {
-      "name": "amber_glass",
+      "name": "crystal_rose",
       "partColors": [
-        "#d89432"
+        "#c8e0ea",
+        "#e8f2f6",
+        "#387c38",
+        "#d6325c"
       ]
     },
     {
-      "name": "ruby_glass",
+      "name": "amber_bloom",
       "partColors": [
-        "#b83242"
+        "#d49a4c",
+        "#f2dfc0",
+        "#387c38",
+        "#e8b42c"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.038,
-          0.0
-        ],
-        [
-          0.056,
-          0.07
-        ],
-        [
-          0.048,
-          0.13
-        ],
-        [
-          0.02,
-          0.19
-        ],
-        [
-          0.028,
-          0.235
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 14,
-      "mat": 0
+      "seg": 12,
+      "mat": 0,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0428,
+          0.001
+        ],
+        [
+          0.0504,
+          0.0685
+        ],
+        [
+          0.0464,
+          0.1061
+        ],
+        [
+          0.0212,
+          0.1404
+        ],
+        [
+          0.0262,
+          0.1632
+        ],
+        [
+          0.0212,
+          0.1642
+        ]
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0433,
+        0.0433,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.006,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.1392
+      ],
+      "pos": [
+        0.008,
+        0.1338,
+        0.004
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        8,
+        0,
+        -10
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.1248
+      ],
+      "pos": [
+        -0.01,
+        0.1273,
+        -0.005
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        -10,
+        0,
+        12
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.022,
+        0.212,
+        0.014
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.024,
+        0.196,
+        -0.016
+      ],
+      "seg": 8,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.038,
-          0.0
-        ],
-        [
-          0.056,
-          0.07
-        ],
-        [
-          0.048,
-          0.13
-        ],
-        [
-          0.02,
-          0.19
-        ],
-        [
-          0.028,
-          0.235
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 6,
+      "mat": 0,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0428,
+          0.001
+        ],
+        [
+          0.0504,
+          0.0685
+        ],
+        [
+          0.0464,
+          0.1061
+        ],
+        [
+          0.0212,
+          0.1404
+        ],
+        [
+          0.0262,
+          0.1632
+        ],
+        [
+          0.0212,
+          0.1642
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.0432,
-        0.0504,
-        0.2256
-      ],
+      "op": "lathe",
       "pos": [
         0,
-        0.1128,
+        0,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0428,
+          0.001
+        ],
+        [
+          0.0504,
+          0.0685
+        ],
+        [
+          0.0464,
+          0.1061
+        ],
+        [
+          0.0212,
+          0.1404
+        ],
+        [
+          0.0262,
+          0.1632
+        ],
+        [
+          0.0212,
+          0.1642
+        ]
+      ]
     }
   ],
-  "notes": "Colored hand-blown translucent glass bud vase."
+  "notes": "Colored hand-blown translucent glass bud vase. | Rebuilt smooth 18-seg bud vase with rim detail and calibrated PBR"
 }

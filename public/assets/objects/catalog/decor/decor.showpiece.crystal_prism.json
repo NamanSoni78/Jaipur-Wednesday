@@ -6,7 +6,7 @@
     "decor",
     "interior",
     "showpiece",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.18,
@@ -15,17 +15,31 @@
   ],
   "materials": [
     {
-      "color": "#d8eef8",
-      "roughness": 0.05,
-      "metalness": 0.0,
-      "transparent": true,
-      "opacity": 0.58
-    },
-    {
-      "color": "#5a3820",
-      "roughness": 0.5,
+      "color": "#e5c9a8",
+      "roughness": 0.48,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#f5df96",
+      "roughness": 0.24,
+      "metalness": 0.52,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#d8f2ff",
+      "roughness": 0.08,
+      "metalness": 0.15,
+      "emissive": "#80d4ff",
+      "emissiveIntensity": 0.45,
+      "opacity": 0.82
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "emissive": "#b8ecff",
+      "emissiveIntensity": 1.6
     }
   ],
   "variants": [
@@ -33,95 +47,226 @@
       "name": "clear_crystal",
       "partColors": [
         "#d8eef8",
-        "#5a3820"
+        "#5a3820",
+        "#d8f2ff",
+        "#ffffff"
       ]
     },
     {
       "name": "amber_crystal",
       "partColors": [
         "#f0c878",
-        "#5a3820"
+        "#5a3820",
+        "#d8f2ff",
+        "#ffffff"
       ]
     },
     {
       "name": "emerald_crystal",
       "partColors": [
         "#78c8a0",
-        "#5a3820"
+        "#5a3820",
+        "#d8f2ff",
+        "#ffffff"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.16,
-        0.018,
-        0.08
-      ],
       "pos": [
         0,
-        0.009,
+        0.0096,
         0
       ],
+      "size": [
+        0.1656,
+        0.0192,
+        0.086
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.0216,
+        0
+      ],
+      "size": [
+        0.0317,
+        0.0343,
+        0.006
+      ],
+      "seg": 12,
       "mat": 1
     },
     {
-      "op": "sphere",
-      "size": [
-        0.038
-      ],
+      "op": "cyl",
       "pos": [
-        -0.04,
-        0.054,
+        0,
+        0.0252,
         0
       ],
-      "seg": 10,
-      "mat": 0
+      "size": [
+        0.0255,
+        0.0255,
+        0.0024
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.0648,
+        0
+      ],
+      "size": [
+        0.0114,
+        0.0141,
+        0.0672
+      ],
+      "seg": 6,
+      "mat": 2
     },
     {
       "op": "cone",
-      "size": [
-        0.036,
-        0.085
-      ],
       "pos": [
-        0.042,
-        0.06,
+        0,
+        0.1092,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "size": [
+        0.0114,
+        0.0216
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.0158,
+        0.0528,
+        0.0053
+      ],
+      "size": [
+        0.007,
+        0.0088,
+        0.0456
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        8,
+        0,
+        18
+      ]
+    },
+    {
+      "op": "cone",
+      "pos": [
+        -0.0189,
+        0.0804,
+        0.0066
+      ],
+      "size": [
+        0.007,
+        0.0156
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        8,
+        0,
+        18
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0158,
+        0.048,
+        -0.0053
+      ],
+      "size": [
+        0.0066,
+        0.0084,
+        0.0384
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        -8,
+        0,
+        -20
+      ]
+    },
+    {
+      "op": "cone",
+      "pos": [
+        0.0185,
+        0.072,
+        -0.0062
+      ],
+      "size": [
+        0.0066,
+        0.0144
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        -8,
+        0,
+        -20
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.16,
-        0.09,
-        0.08
-      ],
       "pos": [
         0,
-        0.045,
+        0.0096,
         0
       ],
+      "size": [
+        0.1656,
+        0.0192,
+        0.086
+      ],
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.0648,
+        0
+      ],
+      "size": [
+        0.0114,
+        0.0141,
+        0.0672
+      ],
+      "seg": 4,
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.16,
-        0.09,
-        0.08
-      ],
       "pos": [
         0,
-        0.045,
+        0.0096,
         0
+      ],
+      "size": [
+        0.1656,
+        0.0192,
+        0.086
       ],
       "mat": 0
     }

@@ -6,7 +6,7 @@
     "decor",
     "interior",
     "tableware",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.38,
@@ -15,38 +15,54 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.22,
-      "metalness": 0.05,
+      "color": "#8a5430",
+      "roughness": 0.54,
+      "metalness": 0.04,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#f4f6f8",
+      "roughness": 0.2,
+      "metalness": 0.04,
       "tex": "decor/ceramic_blue_jaipur"
     },
     {
-      "color": "#684226",
-      "roughness": 0.55,
-      "metalness": 0.0,
-      "tex": "decor/wood_sheesham_a"
+      "color": "#e5ba4c",
+      "roughness": 0.26,
+      "metalness": 0.48
+    },
+    {
+      "color": "#c96e3c",
+      "roughness": 0.8,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "blue_pottery",
+      "name": "jaipur_ceramic",
       "partColors": [
-        "#ffffff",
-        "#684226"
+        null,
+        "#f4f6f8",
+        "#e5ba4c",
+        "#c96e3c"
       ]
     },
     {
-      "name": "bone_china",
+      "name": "royal_brass",
       "partColors": [
-        "#f4f0e6",
-        "#5a3820"
+        null,
+        "#e5ba4c",
+        "#f4d26e",
+        "#a84a28"
       ]
     },
     {
-      "name": "terracotta_kulhad",
+      "name": "ivory_porcelain",
       "partColors": [
-        "#c26440",
-        "#684226"
+        null,
+        "#f5efe2",
+        "#d8aa42",
+        "#9c522c"
       ]
     }
   ],
@@ -54,106 +70,336 @@
     {
       "op": "box",
       "size": [
-        0.36,
-        0.018,
+        0.356,
+        0.012,
         0.24
       ],
       "pos": [
         0,
-        0.009,
+        0.006,
         0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.362,
+        0.022,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.016,
+        0.118
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.022,
+        0.24
+      ],
+      "pos": [
+        0.175,
+        0.016,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.012,
+        0.084
+      ],
+      "pos": [
+        0.182,
+        0.03,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "pos": [
+        -0.055,
+        0.012,
+        -0.01
+      ],
+      "seg": 12,
+      "mat": 1,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.001
+        ],
+        [
+          0.064,
+          0.045
+        ],
+        [
+          0.06,
+          0.095
+        ],
+        [
+          0.038,
+          0.122
+        ],
+        [
+          0.044,
+          0.13
+        ],
+        [
+          0.014,
+          0.145
+        ]
+      ]
     },
     {
       "op": "sphere",
       "size": [
+        0.01
+      ],
+      "pos": [
+        -0.055,
+        0.164,
+        -0.01
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.013,
         0.062
       ],
       "pos": [
-        -0.07,
-        0.078,
-        0
+        0.008,
+        0.088,
+        -0.01
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        -48
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.056,
+        0.01
+      ],
+      "pos": [
+        -0.124,
+        0.082,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.028,
+        0.007
+      ],
+      "pos": [
+        0.085,
+        0.016,
+        0.048
       ],
       "seg": 10,
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.032,
-        0.024,
-        0.068
+        0.026,
+        0.02,
+        0.046
       ],
       "pos": [
-        0.08,
-        0.052,
-        0.045
+        0.085,
+        0.042,
+        0.048
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 10,
+      "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.032,
-        0.024,
-        0.068
+        0.036,
+        0.028,
+        0.007
       ],
       "pos": [
-        0.08,
-        0.052,
-        -0.045
+        0.098,
+        0.016,
+        -0.042
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.02,
+        0.046
+      ],
+      "pos": [
+        0.098,
+        0.042,
+        -0.042
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.02,
+        0.048
+      ],
+      "pos": [
+        0.018,
+        0.036,
+        0.062
+      ],
+      "seg": 10,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.36,
-        0.02,
+        0.356,
+        0.012,
         0.24
       ],
       "pos": [
         0,
-        0.01,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.12,
-        0.12
-      ],
-      "pos": [
-        -0.07,
-        0.08,
+        0.006,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "lathe",
+      "pos": [
+        -0.055,
+        0.012,
+        -0.01
+      ],
+      "seg": 6,
+      "mat": 1,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.001
+        ],
+        [
+          0.064,
+          0.045
+        ],
+        [
+          0.06,
+          0.095
+        ],
+        [
+          0.038,
+          0.122
+        ],
+        [
+          0.044,
+          0.13
+        ],
+        [
+          0.014,
+          0.145
+        ]
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.36,
-        0.14,
+        0.356,
+        0.012,
         0.24
       ],
       "pos": [
         0,
-        0.07,
+        0.006,
         0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "pos": [
+        -0.055,
+        0.012,
+        -0.01
+      ],
+      "seg": 4,
+      "mat": 1,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.001
+        ],
+        [
+          0.064,
+          0.045
+        ],
+        [
+          0.06,
+          0.095
+        ],
+        [
+          0.038,
+          0.122
+        ],
+        [
+          0.044,
+          0.13
+        ],
+        [
+          0.014,
+          0.145
+        ]
+      ]
     }
   ],
-  "notes": "Drawing-room wooden serving tray with ceramic teapot and two chai cups."
+  "notes": "Drawing-room wooden serving tray with ceramic teapot and two chai cups. | Rebuilt Jaipur blue-pottery tea set with spouted teapot, handle, and 2 cups"
 }

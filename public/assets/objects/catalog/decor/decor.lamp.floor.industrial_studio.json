@@ -19,15 +19,15 @@
   ],
   "materials": [
     {
-      "color": "#333538",
-      "roughness": 0.65,
-      "metalness": 0.72,
+      "color": "#d8dfe6",
+      "roughness": 0.34,
+      "metalness": 0.48,
       "tex": "samples/rust_metal_a"
     },
     {
       "color": "#b8c0c6",
-      "roughness": 0.35,
-      "metalness": 0.85,
+      "roughness": 0.34,
+      "metalness": 0.48,
       "tex": "samples/steel_brush_a"
     },
     {
@@ -35,7 +35,7 @@
       "roughness": 0.15,
       "metalness": 0.0,
       "emissive": "#ffcf75",
-      "emissiveIntensity": 3.5
+      "emissiveIntensity": 2.9
     }
   ],
   "variants": [
@@ -270,7 +270,7 @@
       "size": [
         0.014,
         0.011,
-        1.16
+        1.18
       ],
       "pos": [
         -0.18,
@@ -278,7 +278,7 @@
         0.11
       ],
       "mat": 0,
-      "seg": 5,
+      "seg": 4,
       "rot": [
         -9,
         0,
@@ -291,7 +291,7 @@
       "size": [
         0.014,
         0.011,
-        1.16
+        1.18
       ],
       "pos": [
         0,
@@ -299,7 +299,7 @@
         -0.21
       ],
       "mat": 0,
-      "seg": 5,
+      "seg": 4,
       "rot": [
         18,
         0,
@@ -319,27 +319,7 @@
         0.01
       ],
       "mat": 0,
-      "seg": 10,
-      "rot": [
-        82,
-        0,
-        0
-      ]
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.082,
-        0.082,
-        0.015
-      ],
-      "pos": [
-        0,
-        1.4705,
-        0.12
-      ],
-      "mat": 2,
-      "seg": 8,
+      "seg": 7,
       "rot": [
         82,
         0,
@@ -351,17 +331,23 @@
     {
       "op": "cyl",
       "size": [
-        0.04,
-        0.22,
-        1.25
+        0.014,
+        0.011,
+        1.18
       ],
       "pos": [
-        0,
-        0.6305,
-        0
+        -0.18,
+        0.5655,
+        0.11
       ],
       "mat": 0,
-      "seg": 6,
+      "seg": 4,
+      "rot": [
+        -9,
+        0,
+        -16
+      ],
+      "mirror": "x",
       "capped": false
     },
     {
@@ -377,7 +363,7 @@
         0.01
       ],
       "mat": 0,
-      "seg": 8,
+      "seg": 4,
       "rot": [
         82,
         0,

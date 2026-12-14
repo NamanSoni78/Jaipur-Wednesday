@@ -16,23 +16,29 @@
   ],
   "materials": [
     {
-      "color": "#24272c",
-      "roughness": 0.42,
-      "metalness": 0.15,
-      "tex": "samples/plastic_worn_a"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#c8ccd0",
-      "roughness": 0.3,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#22cc55",
-      "roughness": 0.25,
+      "color": "#ff4d3d",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22cc55",
-      "emissiveIntensity": 1.5
+      "emissive": "#ff3b2f",
+      "emissiveIntensity": 2.3
+    },
+    {
+      "color": "#4ce08a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#38d97c",
+      "emissiveIntensity": 2.2
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#24272c",
         "#c8ccd0",
-        null
+        null,
+        "#4ce08a"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#ece8dc",
         "#7a8088",
-        null
+        null,
+        "#4ce08a"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#2a2d32",
         "#9aa0a8",
-        null
+        null,
+        "#4ce08a"
       ]
     }
   ],
@@ -65,14 +74,76 @@
     {
       "op": "box",
       "size": [
-        0.2304,
-        0.092,
-        0.2256
+        0.2208,
+        0.038,
+        0.2016
       ],
       "pos": [
         0,
-        0.048,
-        0
+        0.024,
+        -0.0096
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.216,
+        0.036,
+        0.1968
+      ],
+      "pos": [
+        0,
+        0.064,
+        -0.0096
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1824,
+        0.006,
+        0.1488
+      ],
+      "pos": [
+        0,
+        0.084,
+        -0.0144
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.168
+      ],
+      "pos": [
+        0,
+        0.046,
+        -0.108
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1248,
+        0.014,
+        0.0384
+      ],
+      "pos": [
+        0,
+        0.046,
+        0.096
       ],
       "mat": 0
     },
@@ -80,87 +151,87 @@
       "op": "box",
       "size": [
         0.0288,
-        0.006,
-        0.0336
-      ],
-      "pos": [
-        -0.0912,
-        0.003,
-        0.0816
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0288,
-        0.006,
-        0.0336
-      ],
-      "pos": [
-        -0.0912,
-        0.003,
-        -0.0816
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1824,
-        0.056,
-        0.015
+        0.022,
+        0.0144
       ],
       "pos": [
         0,
-        0.052,
-        0.1128
+        0.046,
+        0.1104
       ],
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0288,
-        0.012,
-        0.014
+        0.008,
+        0.008,
+        0.012
       ],
       "pos": [
-        0.0816,
-        0.068,
-        0.114
+        -0.0336,
+        0.086,
+        0.0576
       ],
+      "seg": 8,
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "pos": [
+        0.0336,
+        0.086,
+        0.0576
+      ],
+      "seg": 8,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.2304,
-        0.094,
-        0.2256
+        0.2208,
+        0.038,
+        0.2016
       ],
       "pos": [
         0,
-        0.048,
-        0
+        0.024,
+        -0.0096
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.1776,
-        0.054,
-        0.015
+        0.216,
+        0.036,
+        0.1968
       ],
       "pos": [
         0,
-        0.052,
-        0.1128
+        0.064,
+        -0.0096
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1824,
+        0.006,
+        0.1488
+      ],
+      "pos": [
+        0,
+        0.084,
+        -0.0144
       ],
       "mat": 1
     }
@@ -169,17 +240,31 @@
     {
       "op": "box",
       "size": [
-        0.24,
-        0.1,
-        0.24
+        0.2208,
+        0.038,
+        0.2016
       ],
       "pos": [
         0,
-        0.05,
-        0
+        0.024,
+        -0.0096
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.216,
+        0.036,
+        0.1968
+      ],
+      "pos": [
+        0,
+        0.064,
+        -0.0096
       ],
       "mat": 0
     }
   ],
-  "notes": "Indian kitchen clamshell electric sandwich maker/griller (24x10x24cm)."
+  "notes": "Indian kitchen clamshell electric sandwich maker/griller (24x10x24cm). | Rebuilt clamshell countertop sandwich toaster with steel top inlay and indicator LEDs"
 }

@@ -25,22 +25,22 @@
       "color": "#ffffff",
       "roughness": 0.1,
       "metalness": 0.05,
-      "tex": "decor/tv_screen_on",
-      "emissive": "#77aadd",
-      "emissiveIntensity": 1.1
+      "tex": "decor/cctv_quad_feed",
+      "emissive": "#162e20",
+      "emissiveIntensity": 0.35
     },
     {
-      "color": "#4a5058",
-      "roughness": 0.35,
-      "metalness": 0.75,
+      "color": "#d8dfe6",
+      "roughness": 0.34,
+      "metalness": 0.48,
       "tex": "samples/steel_brush_a"
     },
     {
       "color": "#22dd55",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22dd55",
-      "emissiveIntensity": 1.5
+      "emissive": "#162e20",
+      "emissiveIntensity": 0.35
     }
   ],
   "variants": [
@@ -76,7 +76,7 @@
     {
       "op": "box",
       "size": [
-        0.45,
+        0.441,
         0.27,
         0.036
       ],
@@ -117,7 +117,7 @@
     {
       "op": "box",
       "size": [
-        0.45,
+        0.441,
         0.014,
         0.038
       ],
@@ -175,9 +175,9 @@
     {
       "op": "box",
       "size": [
-        0.45,
+        0.441,
         0.27,
-        0.045
+        0.036
       ],
       "pos": [
         0,
@@ -187,40 +187,41 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.41,
-        0.225
+        0.333,
+        0.1674,
+        0.024
       ],
       "pos": [
         0,
-        0.225,
-        0.024
+        0.2088,
+        -0.028
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.2025,
-        0.09,
-        0.136
+        0.189,
+        0.018,
+        0.144
       ],
       "pos": [
         0,
-        0.045,
+        0.009,
         0
       ],
-      "mat": 2
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.45,
+        0.441,
         0.27,
-        0.05
+        0.036
       ],
       "pos": [
         0,
@@ -230,17 +231,18 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.41,
-        0.22
+        0.333,
+        0.1674,
+        0.024
       ],
       "pos": [
         0,
-        0.225,
-        0.027
+        0.2088,
+        -0.028
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "notes": "Compact 19-inch shop-counter security monitor connected to CCTV DVR."

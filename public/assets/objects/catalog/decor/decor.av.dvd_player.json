@@ -16,28 +16,30 @@
   ],
   "materials": [
     {
-      "color": "#22252a",
-      "roughness": 0.45,
+      "color": "#26282e",
+      "roughness": 0.42,
       "metalness": 0.15,
       "tex": "decor/plastic_dark_elec"
     },
     {
-      "color": "#3a4048",
-      "roughness": 0.4,
-      "metalness": 0.2
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#b8bec6",
-      "roughness": 0.3,
-      "metalness": 0.85,
-      "tex": "samples/steel_brush_a"
-    },
-    {
-      "color": "#33aaff",
+      "color": "#38e8ff",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#33aaff",
+      "emissive": "#38e8ff",
       "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#ff4422",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff4422",
+      "emissiveIntensity": 1.8
     }
   ],
   "variants": [
@@ -71,121 +73,218 @@
   ],
   "parts": [
     {
-      "op": "box",
-      "size": [
-        0.38,
-        0.045,
-        0.24
-      ],
+      "op": "cyl",
+      "mat": 0,
       "pos": [
-        0,
-        0.0325,
-        0
+        -0.152,
+        0.0033,
+        0.0864
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0456,
-        0.01,
-        0.0336
-      ],
-      "pos": [
-        -0.1444,
-        0.005,
-        0.0816
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0456,
-        0.01,
-        0.0336
-      ],
-      "pos": [
-        -0.1444,
-        0.005,
-        -0.0816
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.3496,
-        0.0378
-      ],
-      "pos": [
-        0,
-        0.0325,
-        0.121
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
       "size": [
         0.014,
-        0.01,
+        0.014,
+        0.0066
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        0.152,
+        0.0033,
+        0.0864
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.0066
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        -0.152,
+        0.0033,
+        -0.0864
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.0066
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        0.152,
+        0.0033,
+        -0.0864
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.0066
+      ],
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.0297,
+        0
+      ],
+      "size": [
+        0.3724,
+        0.0462,
+        0.2256
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.0297,
+        0.114
+      ],
+      "size": [
+        0.3572,
+        0.0319,
+        0.01
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.0684,
+        0.0319,
+        0.1162
+      ],
+      "size": [
+        0.1596,
+        0.0132,
+        0.008
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.0684,
+        0.0319,
+        0.1162
+      ],
+      "size": [
+        0.0684,
+        0.0121,
+        0.008
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.1596,
+        0.0308,
+        0.1166
+      ],
+      "size": [
+        0.008,
+        0.008,
+        0.006
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "pos": [
+        0.1444,
+        0.0308,
+        0.1162
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "size": [
+        0.0077,
+        0.0077,
         0.008
       ],
-      "pos": [
-        0.1368,
-        0.0275,
-        0.123
-      ],
-      "mat": 3
+      "seg": 8
     }
   ],
   "lod1": [
     {
-      "op": "box",
-      "size": [
-        0.38,
-        0.055,
-        0.24
-      ],
+      "op": "cyl",
+      "mat": 0,
       "pos": [
-        0,
-        0.0275,
-        0
+        -0.152,
+        0.0033,
+        0.0864
       ],
-      "mat": 0
+      "size": [
+        0.014,
+        0.014,
+        0.0066
+      ],
+      "seg": 4
     },
     {
-      "op": "plane",
-      "size": [
-        0.342,
-        0.044
-      ],
+      "op": "box",
+      "mat": 0,
       "pos": [
         0,
-        0.0275,
-        0.122
+        0.0297,
+        0
       ],
-      "mat": 1
+      "size": [
+        0.3724,
+        0.0462,
+        0.2256
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "box",
-      "size": [
-        0.38,
-        0.055,
-        0.24
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        -0.152,
+        0.0033,
+        0.0864
       ],
+      "size": [
+        0.014,
+        0.014,
+        0.0066
+      ],
+      "seg": 4,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "mat": 0,
       "pos": [
         0,
-        0.0275,
+        0.0297,
         0
       ],
-      "mat": 0
+      "size": [
+        0.3724,
+        0.0462,
+        0.2256
+      ]
     }
   ],
-  "notes": "Classic Indian home VCD/DVD player (Philips/Moser Baer style, 38x5.5x24cm)."
+  "notes": "Classic Indian home VCD/DVD player (Philips/Moser Baer style, 38x5.5x24cm). | Rebuilt AV dvd with readable slate/walnut body and sculpted speaker drivers"
 }

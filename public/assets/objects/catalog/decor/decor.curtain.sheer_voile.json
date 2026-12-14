@@ -7,7 +7,7 @@
     "interior",
     "textiles",
     "curtain",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.5,
@@ -16,23 +16,22 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#f7f4ec",
+      "roughness": 0.78,
       "metalness": 0.0,
       "tex": "decor/curtain_sheer_a",
-      "side": "double",
       "transparent": true,
-      "opacity": 0.72
+      "opacity": 0.62
     },
     {
-      "color": "#c9a227",
-      "roughness": 0.32,
-      "metalness": 0.85,
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#684226",
-      "roughness": 0.65,
+      "color": "#e5c9a8",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     }
@@ -83,32 +82,32 @@
     {
       "op": "cyl",
       "size": [
-        0.012,
-        0.012,
-        1.42
+        0.013,
+        0.013,
+        1.44
       ],
       "pos": [
         0,
-        2.06,
-        0.01
+        2.035,
+        0
       ],
+      "seg": 8,
+      "mat": 2,
       "rot": [
         0,
         0,
         90
-      ],
-      "seg": 8,
-      "mat": 1
+      ]
     },
     {
       "op": "sphere",
       "size": [
-        0.026
+        0.024
       ],
       "pos": [
-        -0.72,
-        2.06,
-        0.01
+        0.7275,
+        2.035,
+        0
       ],
       "seg": 8,
       "mat": 1,
@@ -117,90 +116,172 @@
     {
       "op": "box",
       "size": [
-        0.02,
-        0.035,
-        0.08
+        0.016,
+        0.042,
+        0.045
       ],
       "pos": [
-        -0.63,
-        2.06,
-        -0.025
+        0.63,
+        2.035,
+        -0.022
       ],
       "mat": 1,
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.1635,
-        2.04
+        0.0558,
+        0.062,
+        2.005
       ],
       "pos": [
-        -0.6007,
-        1.03,
+        0.162,
+        1.0175,
+        0.014
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.019,
+        0.019,
+        0.008
+      ],
+      "pos": [
+        0.162,
+        2.035,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0612,
+        0.068,
+        2.005
+      ],
+      "pos": [
+        0.276,
+        1.0175,
+        -0.008
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0558,
+        0.062,
+        2.005
+      ],
+      "pos": [
+        0.39,
+        1.0175,
+        0.014
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.019,
+        0.019,
+        0.008
+      ],
+      "pos": [
+        0.39,
+        2.035,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0612,
+        0.068,
+        2.005
+      ],
+      "pos": [
+        0.504,
+        1.0175,
+        -0.008
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0558,
+        0.062,
+        2.005
+      ],
+      "pos": [
+        0.618,
+        1.0175,
+        0.014
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.019,
+        0.019,
+        0.008
+      ],
+      "pos": [
+        0.618,
+        2.035,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.551,
+        1.985,
         0.028
       ],
-      "rot": [
-        0,
-        15,
-        0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1635,
-        2.04
-      ],
       "pos": [
-        -0.4621,
-        1.03,
-        -0.002
-      ],
-      "rot": [
-        0,
-        -15,
-        0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1635,
-        2.04
-      ],
-      "pos": [
-        -0.3235,
-        1.03,
-        0.028
-      ],
-      "rot": [
-        0,
-        15,
-        0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1635,
-        2.04
-      ],
-      "pos": [
-        -0.1849,
-        1.03,
-        -0.002
-      ],
-      "rot": [
-        0,
-        -15,
-        0
+        0.39,
+        1.018,
+        0.0
       ],
       "mat": 0,
       "mirror": "x"
@@ -208,29 +289,116 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.46,
-        0.025,
-        0.025
+        0.013,
+        0.013,
+        1.44
       ],
       "pos": [
         0,
-        2.06,
-        0.01
+        2.035,
+        0
       ],
-      "mat": 1
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.5544,
-        2.04
+        0.0558,
+        0.062,
+        2.005
       ],
       "pos": [
-        -0.3928,
-        1.03,
-        0.01
+        0.162,
+        1.0175,
+        0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0612,
+        0.068,
+        2.005
+      ],
+      "pos": [
+        0.276,
+        1.0175,
+        -0.008
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0558,
+        0.062,
+        2.005
+      ],
+      "pos": [
+        0.39,
+        1.0175,
+        0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0612,
+        0.068,
+        2.005
+      ],
+      "pos": [
+        0.504,
+        1.0175,
+        -0.008
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0558,
+        0.062,
+        2.005
+      ],
+      "pos": [
+        0.618,
+        1.0175,
+        0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.551,
+        1.985,
+        0.028
+      ],
+      "pos": [
+        0.39,
+        1.018,
+        0.0
       ],
       "mat": 0,
       "mirror": "x"
@@ -238,32 +406,84 @@
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.5,
-        0.03,
-        0.03
+        0.0612,
+        0.068,
+        2.005
       ],
       "pos": [
-        0,
-        2.06,
-        0.01
+        0.276,
+        1.0175,
+        -0.008
       ],
-      "mat": 1
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        1.32,
-        2.04
+        0.0558,
+        0.062,
+        2.005
       ],
       "pos": [
-        0,
-        1.03,
-        0.01
+        0.39,
+        1.0175,
+        0.014
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0612,
+        0.068,
+        2.005
+      ],
+      "pos": [
+        0.504,
+        1.0175,
+        -0.008
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0558,
+        0.062,
+        2.005
+      ],
+      "pos": [
+        0.618,
+        1.0175,
+        0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.551,
+        1.985,
+        0.028
+      ],
+      "pos": [
+        0.39,
+        1.018,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
-  "notes": "Translucent white cotton-voile sheer curtain filtering harsh Jaipur sunlight."
+  "notes": "Translucent white cotton-voile sheer curtain filtering harsh Jaipur sunlight. | Rebuilt soft rounded drape folds eliminating golden-hour black striping | Rebuilt soft rounded drape folds eliminating golden-hour black striping"
 }

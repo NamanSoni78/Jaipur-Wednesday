@@ -6,8 +6,7 @@
     "decor",
     "interior",
     "textiles",
-    "cushion",
-    "class:default"
+    "cushion"
   ],
   "bbox": [
     0.44,
@@ -16,44 +15,44 @@
   ],
   "materials": [
     {
-      "color": "#3f7f86",
-      "roughness": 0.94,
+      "color": "#f4dce0",
+      "roughness": 0.82,
       "metalness": 0.0,
       "tex": "decor/fabric_velvet_a"
     },
     {
-      "color": "#d9a521",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "color": "#e5b848",
+      "roughness": 0.42,
+      "metalness": 0.28
     }
   ],
   "variants": [
     {
-      "name": "default",
+      "name": "royal_crimson",
       "partColors": [
-        "#3f7f86",
+        "#f4dce0",
+        "#e5b848"
+      ]
+    },
+    {
+      "name": "deep_ruby",
+      "partColors": [
+        "#d6a4ae",
+        "#f0cc68"
+      ]
+    },
+    {
+      "name": "wine_velvet",
+      "partColors": [
+        "#b4828e",
         "#d9a521"
       ]
     },
     {
-      "name": "marigold",
+      "name": "rose_velvet",
       "partColors": [
-        "#e09228",
-        "#8f2c2c"
-      ]
-    },
-    {
-      "name": "indigo",
-      "partColors": [
-        "#44628c",
-        "#ebe2cc"
-      ]
-    },
-    {
-      "name": "jaipur_pink",
-      "partColors": [
-        "#df869a",
-        "#d9a521"
+        "#ffd2dc",
+        "#e5b848"
       ]
     }
   ],
@@ -61,97 +60,321 @@
     {
       "op": "box",
       "size": [
-        0.4048,
-        0.4048,
-        0.0975
+        0.358,
+        0.348,
+        0.068
       ],
       "pos": [
         0,
-        0.22,
-        0
+        0.195,
+        0.0
       ],
+      "mat": 0,
       "rot": [
-        -12,
+        -14,
         0,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
       "size": [
-        0.3432,
-        0.3432,
-        0.1275
+        0.332,
+        0.322,
+        0.098
       ],
       "pos": [
         0,
-        0.22,
-        0
+        0.195,
+        0.0
       ],
+      "mat": 0,
       "rot": [
-        -12,
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.288,
+        0.278,
+        0.122
+      ],
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.21,
+        0.138
+      ],
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.366,
+        0.015,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.362,
+        -0.041
+      ],
+      "mat": 1,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.366,
+        0.015,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.041
+      ],
+      "mat": 1,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.015,
+        0.352,
+        0.018
+      ],
+      "pos": [
+        0.18,
+        0.195,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -14,
         0,
         0
       ],
-      "mat": 0
+      "mirror": "x"
     },
     {
       "op": "sphere",
       "size": [
-        0.02
+        0.018
       ],
       "pos": [
-        -0.1936,
-        0.3872,
-        -0.02
+        0.186,
+        0.364,
+        -0.043
       ],
-      "seg": 6,
       "mat": 1,
-      "mirror": "x"
+      "mirror": "x",
+      "seg": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0.186,
+        0.028,
+        0.043
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "seg": 5
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.4048,
-        0.4048,
-        0.117
+        0.358,
+        0.348,
+        0.068
       ],
       "pos": [
         0,
-        0.22,
-        0
+        0.195,
+        0.0
       ],
+      "mat": 0,
       "rot": [
-        -12,
+        -14,
         0,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.332,
+        0.322,
+        0.098
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.288,
+        0.278,
+        0.122
+      ],
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.21,
+        0.138
+      ],
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.4048,
-        0.4048,
-        0.117
+        0.358,
+        0.348,
+        0.068
       ],
       "pos": [
         0,
-        0.22,
-        0
+        0.195,
+        0.0
       ],
+      "mat": 0,
       "rot": [
-        -12,
+        -14,
         0,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.332,
+        0.322,
+        0.098
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.288,
+        0.278,
+        0.122
+      ],
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.21,
+        0.138
+      ],
+      "pos": [
+        0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
     }
   ],
-  "notes": "Plush velvet cushion with gold corner tassels."
+  "notes": "Plush velvet cushion with gold corner tassels. | Rebuilt plump stuffed pillow cushion with rounded silhouette and gold corner tassels | Rebuilt plump stuffed pillow cushion with rounded silhouette and gold corner tassels"
 }

@@ -19,17 +19,17 @@
   ],
   "materials": [
     {
-      "color": "#f0eee8",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "tex": "samples/paint_worn_a"
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#fff8eb",
-      "roughness": 0.15,
+      "color": "#fff8e8",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ffe4b2",
-      "emissiveIntensity": 3.2
+      "emissive": "#ffe4b0",
+      "emissiveIntensity": 2.4
     }
   ],
   "variants": [
@@ -57,98 +57,149 @@
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.082,
-        0.082,
-        0.008
-      ],
+      "op": "lathe",
+      "mat": 0,
       "pos": [
         0,
-        0.014,
+        0,
         0
       ],
-      "mat": 0,
-      "seg": 14
+      "seg": 16,
+      "profile": [
+        [
+          0.08256,
+          0.0
+        ],
+        [
+          0.08256,
+          0.01008
+        ],
+        [
+          0.06935039999999999,
+          0.016800000000000002
+        ],
+        [
+          0.066048,
+          0.04032
+        ],
+        [
+          0.002,
+          0.042
+        ]
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.064,
-        0.068,
-        0.022
-      ],
-      "pos": [
-        0,
-        0.025,
-        0
-      ],
-      "mat": 0,
-      "seg": 12
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.066,
-        0.066,
-        0.006
-      ],
-      "pos": [
-        0,
-        0.008,
-        0
-      ],
       "mat": 1,
+      "pos": [
+        0,
+        0.0218,
+        0
+      ],
+      "size": [
+        0.0594,
+        0.0594,
+        0.0403
+      ],
       "seg": 14
     }
   ],
   "lod1": [
     {
-      "op": "cyl",
-      "size": [
-        0.082,
-        0.082,
-        0.014
-      ],
+      "op": "lathe",
+      "mat": 0,
       "pos": [
         0,
-        0.015,
+        0,
         0
       ],
-      "mat": 0,
-      "seg": 10
+      "seg": 8,
+      "profile": [
+        [
+          0.08256,
+          0.0
+        ],
+        [
+          0.08256,
+          0.01008
+        ],
+        [
+          0.06935039999999999,
+          0.016800000000000002
+        ],
+        [
+          0.066048,
+          0.04032
+        ],
+        [
+          0.002,
+          0.042
+        ]
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.066,
-        0.066,
-        0.006
-      ],
+      "mat": 1,
       "pos": [
         0,
-        0.008,
+        0.0218,
         0
       ],
-      "mat": 1,
-      "seg": 10
+      "size": [
+        0.0594,
+        0.0594,
+        0.0403
+      ],
+      "seg": 7
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.082,
-        0.082,
-        0.016
-      ],
+      "op": "lathe",
+      "mat": 0,
       "pos": [
         0,
-        0.012,
+        0,
         0
       ],
+      "seg": 4,
+      "profile": [
+        [
+          0.08256,
+          0.0
+        ],
+        [
+          0.08256,
+          0.01008
+        ],
+        [
+          0.06935039999999999,
+          0.016800000000000002
+        ],
+        [
+          0.066048,
+          0.04032
+        ],
+        [
+          0.002,
+          0.042
+        ]
+      ]
+    },
+    {
+      "op": "cyl",
       "mat": 1,
-      "seg": 8
+      "pos": [
+        0,
+        0.0218,
+        0
+      ],
+      "size": [
+        0.0594,
+        0.0594,
+        0.0403
+      ],
+      "seg": 4
     }
   ],
   "anchors": {
@@ -158,5 +209,5 @@
       0.0
     ]
   },
-  "notes": "Flush-mounted 12W round LED ceiling downlight panel (~16.4 cm diameter) used in modern Jaipur gypsum false ceilings."
+  "notes": "Flush-mounted 12W round LED ceiling downlight panel (~16.4 cm diameter) used in modern Jaipur gypsum false ceilings. | Rebuilt flush LED downlight puck with downward glowing diffuser lens"
 }

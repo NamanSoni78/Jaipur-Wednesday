@@ -7,7 +7,7 @@
     "interior",
     "electronics",
     "appliance",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.46,
@@ -16,23 +16,33 @@
   ],
   "materials": [
     {
-      "color": "#e8e6e0",
-      "roughness": 0.42,
-      "metalness": 0.15,
-      "tex": "samples/plastic_worn_a"
+      "color": "#d4dae0",
+      "roughness": 0.32,
+      "metalness": 0.52,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#22252a",
+      "color": "#262b32",
+      "roughness": 0.22,
+      "metalness": 0.25
+    },
+    {
+      "color": "#ffffff",
       "roughness": 0.3,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
+      "metalness": 0.1,
+      "tex": "decor/microwave_front_a"
     },
     {
-      "color": "#22cc55",
-      "roughness": 0.25,
+      "color": "#e4e9ee",
+      "roughness": 0.24,
+      "metalness": 0.52
+    },
+    {
+      "color": "#44f088",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22cc55",
-      "emissiveIntensity": 1.5
+      "emissive": "#28e06c",
+      "emissiveIntensity": 2.0
     }
   ],
   "variants": [
@@ -41,7 +51,9 @@
       "partColors": [
         "#e8e6e0",
         "#22252a",
-        null
+        null,
+        "#2f343b",
+        "#4ce08a"
       ]
     },
     {
@@ -49,7 +61,9 @@
       "partColors": [
         "#ece8dc",
         "#7a8088",
-        null
+        null,
+        "#2f343b",
+        "#4ce08a"
       ]
     },
     {
@@ -57,129 +71,262 @@
       "partColors": [
         "#2a2d32",
         "#9aa0a8",
-        null
+        null,
+        "#2f343b",
+        "#4ce08a"
       ]
     }
   ],
   "parts": [
     {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.18,
+        0.007,
+        0.13
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.18,
+        0.007,
+        0.13
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.18,
+        0.007,
+        -0.13
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.18,
+        0.007,
+        -0.13
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
       "op": "box",
       "size": [
-        0.4416,
-        0.2576,
-        0.3384
+        0.45,
+        0.26,
+        0.33
       ],
       "pos": [
         0,
-        0.1344,
-        0
+        0.144,
+        -0.005
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.0552,
-        0.0168,
-        0.0504
+        0.31,
+        0.23,
+        0.022
       ],
       "pos": [
-        -0.1748,
-        0.0084,
-        0.1224
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0552,
-        0.0168,
-        0.0504
-      ],
-      "pos": [
-        -0.1748,
-        0.0084,
-        -0.1224
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.3496,
-        0.1568,
-        0.015
-      ],
-      "pos": [
-        0,
-        0.1456,
-        0.1692
+        -0.06,
+        0.144,
+        0.162
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0552,
-        0.0336,
+        0.25,
+        0.16,
+        0.01
+      ],
+      "pos": [
+        -0.07,
+        0.146,
+        0.172
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.23,
+        0.14,
+        0.012
+      ],
+      "pos": [
+        -0.07,
+        0.146,
+        0.174
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0.076,
+        0.215,
+        0.18
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0.076,
+        0.075,
+        0.18
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.175,
         0.014
       ],
       "pos": [
-        0.1564,
-        0.1904,
-        0.171
+        0.076,
+        0.145,
+        0.19
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.23,
+        0.018
+      ],
+      "pos": [
+        0.162,
+        0.144,
+        0.16
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.024,
+        0.008
+      ],
+      "pos": [
+        0.162,
+        0.222,
+        0.17
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.4416,
-        0.2632,
-        0.3384
+        0.018,
+        0.018,
+        0.014
       ],
       "pos": [
-        0,
-        0.1344,
-        0
+        -0.18,
+        0.007,
+        0.13
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.3404,
-        0.1512,
-        0.015
+        0.45,
+        0.26,
+        0.33
       ],
       "pos": [
         0,
-        0.1456,
-        0.1692
-      ],
-      "mat": 1
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.28,
-        0.36
-      ],
-      "pos": [
-        0,
-        0.14,
-        0
+        0.144,
+        -0.005
       ],
       "mat": 0
     }
   ],
-  "notes": "20L countertop microwave oven with dark glass door and rotary timer dials."
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        -0.18,
+        0.007,
+        0.13
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.26,
+        0.33
+      ],
+      "pos": [
+        0,
+        0.144,
+        -0.005
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "20L countertop microwave oven with dark glass door and rotary timer dials. | Rebuilt microwave with crisp front door/keypad texture, 3D handle, and LED display"
 }

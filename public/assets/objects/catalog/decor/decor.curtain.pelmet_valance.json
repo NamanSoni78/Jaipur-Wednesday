@@ -23,13 +23,13 @@
       "side": "double"
     },
     {
-      "color": "#c9a227",
+      "color": "#f5df96",
       "roughness": 0.32,
-      "metalness": 0.85,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#684226",
+      "color": "#e5c9a8",
       "roughness": 0.65,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
@@ -130,7 +130,7 @@
     {
       "op": "box",
       "size": [
-        1.68,
+        1.666,
         0.14,
         0.14
       ],
@@ -220,61 +220,75 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.66,
-        0.025,
-        0.025
+        0.012,
+        0.012,
+        1.62
       ],
       "pos": [
         0,
         2.16,
         0.01
       ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.6424,
-        2.14
+        1.666,
+        0.14,
+        0.14
       ],
       "pos": [
-        -0.4488,
-        1.08,
+        0,
+        2.13,
         0.01
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 2
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.7,
-        0.03,
-        0.03
+        0.012,
+        0.012,
+        1.62
       ],
       "pos": [
         0,
         2.16,
         0.01
       ],
-      "mat": 1
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.496,
-        2.14
+        1.666,
+        0.14,
+        0.14
       ],
       "pos": [
         0,
-        1.08,
+        2.13,
         0.01
       ],
-      "mat": 0
+      "mat": 2
     }
   ],
   "notes": "Traditional Indian wooden pelmet box concealing curtain track over pleated drapes."

@@ -7,7 +7,7 @@
     "interior",
     "showpiece",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.22,
@@ -16,38 +16,54 @@
   ],
   "materials": [
     {
-      "color": "#c9a227",
-      "roughness": 0.32,
-      "metalness": 0.88,
+      "color": "#e5ba4c",
+      "roughness": 0.26,
+      "metalness": 0.48,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#a82c2c",
-      "roughness": 0.85,
-      "metalness": 0.0,
-      "tex": "decor/fabric_brocade_a"
+      "color": "#b82832",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f4d268",
+      "roughness": 0.24,
+      "metalness": 0.5
+    },
+    {
+      "color": "#7c4c2a",
+      "roughness": 0.56,
+      "metalness": 0.05,
+      "tex": "decor/wood_sheesham_a"
     }
   ],
   "variants": [
     {
-      "name": "brass_red",
+      "name": "jaipur_brass",
       "partColors": [
-        "#c9a227",
-        "#a82c2c"
+        "#e5ba4c",
+        "#b82832",
+        "#f4d268",
+        null
       ]
     },
     {
-      "name": "antique_bronze",
+      "name": "antique_gold",
       "partColors": [
-        "#82683a",
-        "#2e6858"
+        "#d4a23e",
+        "#284c7c",
+        "#e8c458",
+        null
       ]
     },
     {
-      "name": "painted_wood",
+      "name": "silver_oxidized",
       "partColors": [
-        "#8a5430",
-        "#d97b8f"
+        "#cfd6de",
+        "#9c2838",
+        "#e2e8ee",
+        null
       ]
     }
   ],
@@ -55,13 +71,59 @@
     {
       "op": "box",
       "size": [
-        0.11,
-        0.06,
-        0.055
+        0.195,
+        0.018,
+        0.082
       ],
       "pos": [
         0,
-        0.11,
+        0.009,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.009,
+        0.088
+      ],
+      "pos": [
+        -0.046,
+        0.06,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.009,
+        0.088
+      ],
+      "pos": [
+        0.044,
+        0.06,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.112,
+        0.05,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.114,
         0
       ],
       "mat": 0
@@ -72,111 +134,298 @@
         0.032
       ],
       "pos": [
-        -0.005,
-        0.148,
+        -0.008,
+        0.146,
         0
       ],
       "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        -0.006,
+        0.132,
+        0
+      ],
       "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.009,
-        0.01,
-        0.09
+        0.076,
+        0.008,
+        0.058
       ],
       "pos": [
-        -0.04,
-        0.045,
-        0.018
+        -0.006,
+        0.11,
+        0
       ],
-      "seg": 5,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.009,
-        0.01,
-        0.09
-      ],
-      "pos": [
-        -0.04,
-        0.045,
-        -0.018
-      ],
-      "seg": 5,
-      "mat": 0,
-      "mirror": "x"
+      "mat": 2
     },
     {
       "op": "cyl",
       "size": [
         0.012,
         0.016,
-        0.08
+        0.052
       ],
       "pos": [
-        0.068,
-        0.155,
+        0.058,
+        0.128,
         0
       ],
+      "seg": 7,
+      "mat": 0,
       "rot": [
         0,
         0,
-        -25
+        -48
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.058
       ],
-      "seg": 6,
+      "pos": [
+        0.076,
+        0.168,
+        0
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        12
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        0.084,
+        0.198,
+        0
+      ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.042,
-        0.025,
-        0.025
+        0.012,
+        0.012,
+        0.006
       ],
       "pos": [
-        0.09,
-        0.195,
+        0.072,
+        0.212,
+        0.009
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.005,
+        0.042
+      ],
+      "pos": [
+        -0.062,
+        0.104,
         0
       ],
-      "mat": 0
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        26
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.18,
-        0.18,
-        0.06
+        0.195,
+        0.018,
+        0.082
       ],
       "pos": [
-        0.02,
-        0.09,
+        0,
+        0.009,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.112,
+        0.05,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.114,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        -0.008,
+        0.146,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        -0.006,
+        0.132,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.076,
+        0.008,
+        0.058
+      ],
+      "pos": [
+        -0.006,
+        0.11,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        0.052
+      ],
+      "pos": [
+        0.058,
+        0.128,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -48
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.058
+      ],
+      "pos": [
+        0.076,
+        0.168,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        12
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.18,
-        0.18,
-        0.06
+        0.195,
+        0.018,
+        0.082
       ],
       "pos": [
-        0.02,
-        0.09,
+        0,
+        0.009,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.112,
+        0.05,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.114,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        -0.008,
+        0.146,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        -0.006,
+        0.132,
+        0
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Handcrafted Rajasthani brass camel showpiece with embroidered saddle blanket."
+  "notes": "Handcrafted Rajasthani brass camel showpiece with embroidered saddle blanket. | Rebuilt warm polished brass Rajasthani camel with sculpted hump, saddle, and curved neck"
 }

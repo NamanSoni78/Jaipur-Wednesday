@@ -17,16 +17,28 @@
   ],
   "materials": [
     {
-      "color": "#1c1f24",
-      "roughness": 0.38,
-      "metalness": 0.1,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#ffffff",
+      "color": "#1a1f24",
       "roughness": 0.12,
-      "metalness": 0.05,
+      "metalness": 0.25,
       "tex": "decor/induction_top"
+    },
+    {
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
+    },
+    {
+      "color": "#ff4d3d",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3b2f",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
@@ -34,21 +46,27 @@
       "name": "black",
       "partColors": [
         "#1c1f24",
-        null
+        null,
+        "#d8dfe6",
+        "#ff4d3d"
       ]
     },
     {
       "name": "charcoal_red",
       "partColors": [
         "#4a2024",
-        null
+        null,
+        "#d8dfe6",
+        "#ff4d3d"
       ]
     },
     {
       "name": "silver_trim",
       "partColors": [
         "#7a8088",
-        null
+        null,
+        "#d8dfe6",
+        "#ff4d3d"
       ]
     }
   ],
@@ -56,65 +74,118 @@
     {
       "op": "box",
       "size": [
-        0.29,
-        0.055,
-        0.36
+        0.276,
+        0.0442,
+        0.3404
       ],
       "pos": [
         0,
-        0.032,
+        0.0247,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.27,
-        0.34
+        0.288,
+        0.0143,
+        0.3552
       ],
       "pos": [
         0,
-        0.061,
-        0
-      ],
-      "rot": [
-        -90,
-        0,
+        0.0533,
         0
       ],
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.096,
+        0.096,
+        0.004
+      ],
+      "pos": [
+        0,
+        0.0611,
+        -0.0222
+      ],
+      "seg": 18,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.066,
+        0.006,
+        0.0296
+      ],
+      "pos": [
+        0,
+        0.0611,
+        0.1406
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.0078
+      ],
+      "pos": [
+        -0.114,
+        0.0039,
+        0.1406
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.0078
+      ],
+      "pos": [
+        -0.114,
+        0.0039,
+        -0.1406
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.29,
-        0.055,
-        0.36
+        0.276,
+        0.0442,
+        0.3404
       ],
       "pos": [
         0,
-        0.032,
+        0.0247,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.27,
-        0.34
+        0.288,
+        0.0143,
+        0.3552
       ],
       "pos": [
         0,
-        0.061,
-        0
-      ],
-      "rot": [
-        -90,
-        0,
+        0.0533,
         0
       ],
       "mat": 1
@@ -124,17 +195,31 @@
     {
       "op": "box",
       "size": [
-        0.29,
-        0.06,
-        0.36
+        0.276,
+        0.0442,
+        0.3404
       ],
       "pos": [
         0,
-        0.03,
+        0.0247,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.288,
+        0.0143,
+        0.3552
+      ],
+      "pos": [
+        0,
+        0.0533,
+        0
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Prestige/Philips-style 1800W single-burner induction cooktop plate (30x6.5x37cm)."
+  "notes": "Prestige/Philips-style 1800W single-burner induction cooktop plate (30x6.5x37cm). | Rebuilt induction cooktop with glossy ceramic top, coil ring, and LED readout"
 }

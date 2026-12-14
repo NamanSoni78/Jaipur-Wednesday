@@ -16,23 +16,27 @@
   ],
   "materials": [
     {
-      "color": "#ece8dc",
-      "roughness": 0.42,
-      "metalness": 0.15,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#2a588c",
-      "roughness": 0.3,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
-    },
-    {
-      "color": "#22cc55",
-      "roughness": 0.25,
+      "color": "#ffffff",
+      "roughness": 0.45,
       "metalness": 0.0,
-      "emissive": "#22cc55",
-      "emissiveIntensity": 1.5
+      "tex": "decor/extension_sockets"
+    },
+    {
+      "color": "#ff4d3d",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3b2f",
+      "emissiveIntensity": 2.3
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     }
   ],
   "variants": [
@@ -41,7 +45,8 @@
       "partColors": [
         "#ece8dc",
         "#2a588c",
-        null
+        null,
+        "#2f343b"
       ]
     },
     {
@@ -49,7 +54,8 @@
       "partColors": [
         "#ece8dc",
         "#7a8088",
-        null
+        null,
+        "#2f343b"
       ]
     },
     {
@@ -57,7 +63,8 @@
       "partColors": [
         "#2a2d32",
         "#9aa0a8",
-        null
+        null,
+        "#2f343b"
       ]
     }
   ],
@@ -65,13 +72,13 @@
     {
       "op": "box",
       "size": [
-        0.096,
-        0.092,
-        0.094
+        0.088,
+        0.088,
+        0.088
       ],
       "pos": [
         0,
-        0.048,
+        0.046,
         0
       ],
       "mat": 0
@@ -79,107 +86,97 @@
     {
       "op": "box",
       "size": [
-        0.012,
-        0.006,
-        0.014
-      ],
-      "pos": [
-        -0.038,
-        0.003,
-        0.034
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.012,
-        0.006,
-        0.014
-      ],
-      "pos": [
-        -0.038,
-        0.003,
-        -0.034
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.076,
-        0.056,
-        0.015
+        0.072,
+        0.072,
+        0.01
       ],
       "pos": [
         0,
-        0.052,
-        0.047
+        0.046,
+        0.0445
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.012,
-        0.012,
+        0.072,
+        0.01,
+        0.072
+      ],
+      "pos": [
+        0,
+        0.0905,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.014,
         0.014
       ],
       "pos": [
-        0.034,
-        0.068,
-        0.0475
+        0.022,
+        0.0912,
+        0.022
       ],
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.022,
+        -0.046
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.096,
-        0.094,
-        0.094
+        0.088,
+        0.088,
+        0.088
       ],
       "pos": [
         0,
-        0.048,
+        0.046,
         0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.074,
-        0.054,
-        0.015
-      ],
-      "pos": [
-        0,
-        0.052,
-        0.047
-      ],
-      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.1,
-        0.1,
-        0.1
+        0.088,
+        0.088,
+        0.088
       ],
       "pos": [
         0,
-        0.05,
+        0.046,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Compact 4-side desktop power extension cube."
+  "notes": "Compact 4-side desktop power extension cube. | Rebuilt ivory multi-socket power cube with crisp socket faces and zero z-fighting"
 }

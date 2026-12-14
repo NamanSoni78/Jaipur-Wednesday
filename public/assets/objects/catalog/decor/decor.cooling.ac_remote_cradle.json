@@ -16,20 +16,24 @@
   ],
   "materials": [
     {
-      "color": "#f0eee8",
-      "roughness": 0.35,
-      "metalness": 0.05,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#8aa498",
-      "roughness": 0.2,
-      "metalness": 0.0
+      "color": "#e4dccb",
+      "roughness": 0.42,
+      "metalness": 0.05
     },
     {
-      "color": "#3a424a",
-      "roughness": 0.4,
+      "color": "#a8c2b0",
+      "roughness": 0.25,
       "metalness": 0.1
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     }
   ],
   "variants": [
@@ -38,7 +42,8 @@
       "partColors": [
         "#f0eee8",
         null,
-        null
+        null,
+        "#2f343b"
       ]
     },
     {
@@ -46,7 +51,8 @@
       "partColors": [
         "#e2dac6",
         null,
-        null
+        null,
+        "#2f343b"
       ]
     },
     {
@@ -54,7 +60,8 @@
       "partColors": [
         "#c4c8ce",
         null,
-        null
+        null,
+        "#2f343b"
       ]
     }
   ],
@@ -62,13 +69,13 @@
     {
       "op": "box",
       "size": [
-        0.068,
-        0.095,
-        0.036
+        0.0752,
+        0.0884,
+        0.043
       ],
       "pos": [
         0,
-        0.048,
+        0.0476,
         0
       ],
       "mat": 0
@@ -76,76 +83,105 @@
     {
       "op": "box",
       "size": [
-        0.052,
-        0.145,
-        0.02
+        0.0592,
+        0.153,
+        0.022
       ],
       "pos": [
         0,
-        0.088,
-        0.004
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.04,
-        0.045
-      ],
-      "pos": [
-        0,
-        0.125,
-        0.015
+        0.0901,
+        0.002
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.036,
-        0.042,
-        0.006
+        0.0448,
+        0.0408,
+        0.008
       ],
       "pos": [
         0,
-        0.072,
-        0.015
+        0.1292,
+        0.0135
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0416,
+        0.0374,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.0816,
+        0.0135
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.068,
-        0.16,
-        0.036
+        0.0752,
+        0.0884,
+        0.043
       ],
       "pos": [
         0,
-        0.08,
+        0.0476,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0592,
+        0.153,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.0901,
+        0.002
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.068,
-        0.16,
-        0.036
+        0.0752,
+        0.0884,
+        0.043
       ],
       "pos": [
         0,
-        0.08,
+        0.0476,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0592,
+        0.153,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.0901,
+        0.002
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Wall-mounted plastic cradle holding split-AC LCD remote control."
+  "notes": "Wall-mounted plastic cradle holding split-AC LCD remote control. | Rebuilt AC wall remote cradle with sculpted remote, LCD screen, and buttons"
 }

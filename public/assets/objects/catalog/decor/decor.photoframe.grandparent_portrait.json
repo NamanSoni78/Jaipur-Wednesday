@@ -20,13 +20,13 @@
   "materials": [
     {
       "tex": "decor/wood_sheesham_a",
-      "color": "#4e301c",
+      "color": "#e5c9a8",
       "roughness": 0.8,
       "metalness": 0.0
     },
     {
       "tex": "decor/fabric_velvet_a",
-      "color": "#5e1c20",
+      "color": "#a82e3f",
       "roughness": 0.94,
       "metalness": 0.0
     },
@@ -50,9 +50,9 @@
     },
     {
       "tex": "decor/brass_hammered_a",
-      "color": "#ffffff",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86
+      "metalness": 0.45
     }
   ],
   "variants": [
@@ -348,48 +348,37 @@
         0.0
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.238,
-        0.378
-      ],
-      "pos": [
-        0.0,
-        0.26,
-        -0.0001
-      ],
-      "mat": 3
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.38,
-        0.52,
-        0.0357
+        0.362,
+        0.502,
+        0.0189
       ],
       "pos": [
         0.0,
+        0.26,
+        -0.0116
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.52,
+        0.042
+      ],
+      "pos": [
+        -0.1675,
         0.26,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.238,
-        0.378
-      ],
-      "pos": [
-        0.0,
-        0.26,
-        0.0181
-      ],
-      "mat": 3
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "notes": "Traditional Indian household ancestor/grandparent portrait (38x52cm) in heavy aged sheesham frame with dark velvet mat, slightly dusty glass, and brass top hanging hook."

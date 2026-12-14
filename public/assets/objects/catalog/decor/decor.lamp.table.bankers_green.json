@@ -19,25 +19,24 @@
   ],
   "materials": [
     {
-      "color": "#caa03a",
-      "roughness": 0.3,
-      "metalness": 0.88,
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#1d7a46",
+      "color": "#1c7c48",
       "roughness": 0.18,
-      "metalness": 0.05,
-      "emissive": "#25a85b",
-      "emissiveIntensity": 1.2,
-      "side": "double"
+      "metalness": 0.1,
+      "emissive": "#1ca858",
+      "emissiveIntensity": 1.8
     },
     {
-      "color": "#fff5dc",
-      "roughness": 0.15,
+      "color": "#ffcf70",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ffd57a",
-      "emissiveIntensity": 3.4
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -76,120 +75,49 @@
   ],
   "parts": [
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.095,
-          0.0
-        ],
-        [
-          0.09,
-          0.022
-        ],
-        [
-          0.055,
-          0.042
-        ],
-        [
-          0.026,
-          0.055
-        ]
+      "op": "cyl",
+      "size": [
+        0.0756,
+        0.0907,
+        0.0327
       ],
       "pos": [
         0,
-        0.0,
+        0.0164,
         0
       ],
-      "mat": 0,
-      "seg": 14
+      "seg": 16,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.012,
-        0.015,
-        0.24
+        0.016,
+        0.02,
+        0.2781
       ],
       "pos": [
         0,
-        0.175,
-        -0.02
+        0.1718,
+        -0.0198
       ],
-      "mat": 0,
-      "seg": 10
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          0.0,
-          0.29,
-          -0.02
-        ],
-        [
-          -0.075,
-          0.33,
-          0.0
-        ],
-        [
-          -0.115,
-          0.34,
-          0.01
-        ]
-      ],
-      "r": 0.007,
-      "mat": 0,
-      "seg": 5,
-      "mirror": "x"
+      "seg": 10,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.058,
-        0.058,
-        0.22
+        0.0554,
+        0.0554,
+        0.2117
       ],
       "pos": [
         0,
-        0.345,
-        0.01
+        0.3272,
+        0.0079
       ],
-      "mat": 1,
       "seg": 14,
-      "rot": [
-        0,
-        0,
-        90
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.224,
-        0.016,
-        0.12
-      ],
-      "pos": [
-        0,
-        0.305,
-        0.01
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
-        0.14
-      ],
-      "pos": [
-        0,
-        0.315,
-        0.01
-      ],
-      "mat": 2,
-      "seg": 8,
+      "mat": 1,
       "rot": [
         0,
         0,
@@ -199,97 +127,83 @@
     {
       "op": "cyl",
       "size": [
-        0.003,
-        0.003,
-        0.1
+        0.0574,
+        0.0574,
+        0.014
       ],
       "pos": [
-        0.04,
-        0.25,
-        0.01
+        0.1058,
+        0.3272,
+        0.0079
       ],
+      "seg": 14,
       "mat": 0,
-      "seg": 6
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mirror": "x"
     },
     {
       "op": "sphere",
       "size": [
-        0.008
+        0.028
       ],
       "pos": [
-        0.04,
-        0.195,
-        0.01
+        0,
+        0.2863,
+        0.0079
       ],
-      "mat": 0,
-      "seg": 6
+      "seg": 8,
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.05,
-        0.095,
-        0.05
+        0.0756,
+        0.0907,
+        0.0327
       ],
       "pos": [
         0,
-        0.025,
+        0.0164,
         0
       ],
-      "mat": 0,
-      "seg": 10
+      "seg": 8,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.013,
-        0.015,
-        0.26
+        0.016,
+        0.02,
+        0.2781
       ],
       "pos": [
         0,
-        0.18,
-        -0.02
+        0.1718,
+        -0.0198
       ],
-      "mat": 0,
-      "seg": 8
+      "seg": 5,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.058,
-        0.058,
-        0.22
+        0.0554,
+        0.0554,
+        0.2117
       ],
       "pos": [
         0,
-        0.345,
-        0.01
+        0.3272,
+        0.0079
       ],
+      "seg": 7,
       "mat": 1,
-      "seg": 10,
-      "rot": [
-        0,
-        0,
-        90
-      ]
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
-        0.14
-      ],
-      "pos": [
-        0,
-        0.315,
-        0.01
-      ],
-      "mat": 2,
-      "seg": 6,
       "rot": [
         0,
         0,
@@ -301,45 +215,38 @@
     {
       "op": "cyl",
       "size": [
-        0.07,
-        0.09,
-        0.04
+        0.0756,
+        0.0907,
+        0.0327
       ],
       "pos": [
         0,
-        0.02,
+        0.0164,
         0
       ],
+      "seg": 4,
       "mat": 0,
-      "seg": 8
+      "capped": false
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.03,
-        0.26,
-        0.03
+        0.0554,
+        0.0554,
+        0.2117
       ],
       "pos": [
         0,
-        0.17,
-        -0.01
+        0.3272,
+        0.0079
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.22,
-        0.09,
-        0.12
-      ],
-      "pos": [
+      "seg": 4,
+      "mat": 1,
+      "rot": [
         0,
-        0.34,
-        0.01
-      ],
-      "mat": 1
+        0,
+        90
+      ]
     }
   ],
   "anchors": {
@@ -349,5 +256,5 @@
       0.01
     ]
   },
-  "notes": "Colonial-era Indian advocate/banker's desk lamp (~40 cm tall) with emerald cased-glass shade, stepped brass base, and brass pull-chain switch."
+  "notes": "Colonial-era Indian advocate/banker's desk lamp (~40 cm tall) with emerald cased-glass shade, stepped brass base, and brass pull-chain switch. | Rebuilt classic emerald-glass bankers lamp with warm brass stem and under-bulb"
 }

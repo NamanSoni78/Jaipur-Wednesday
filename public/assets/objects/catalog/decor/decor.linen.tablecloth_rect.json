@@ -16,30 +16,37 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#f5f0e6",
+      "roughness": 0.86,
       "metalness": 0.0,
-      "tex": "decor/fabric_sanganeri_a",
-      "side": "double"
+      "tex": "decor/fabric_sanganeri_a"
+    },
+    {
+      "color": "#b83227",
+      "roughness": 0.85,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "sanganeri_floral",
       "partColors": [
-        "#ffffff"
+        "#ffffff",
+        "#b83227"
       ]
     },
     {
       "name": "ivory_cotton",
       "partColors": [
-        "#f0e8d4"
+        "#f0e8d4",
+        "#b83227"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#e6a2b0"
+        "#e6a2b0",
+        "#b83227"
       ]
     }
   ],
@@ -48,52 +55,74 @@
       "op": "box",
       "size": [
         1.44,
-        0.015,
-        0.9
+        0.018,
+        0.9216
       ],
       "pos": [
         0,
-        0.26,
+        0.2688,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.44,
-        0.26
+        0.2576,
+        0.016
       ],
       "pos": [
         0,
-        0.13,
-        0.455
-      ],
-      "rot": [
-        -4,
-        0,
-        0
+        0.1344,
+        0.4608
       ],
       "mat": 0,
       "mirror": "z"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.9,
-        0.26
+        0.016,
+        0.2576,
+        0.9216
       ],
       "pos": [
-        -0.725,
-        0.13,
-        0
-      ],
-      "rot": [
-        0,
-        90,
+        0.72,
+        0.1344,
         0
       ],
       "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.455,
+        0.022,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.0084,
+        0.4608
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.022,
+        0.9312
+      ],
+      "pos": [
+        0.72,
+        0.0084,
+        0
+      ],
+      "mat": 1,
       "mirror": "x"
     }
   ],
@@ -101,33 +130,63 @@
     {
       "op": "box",
       "size": [
-        1.46,
-        0.27,
-        0.92
+        1.44,
+        0.018,
+        0.9216
       ],
       "pos": [
         0,
-        0.135,
+        0.2688,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.2576,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.1344,
+        0.4608
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.2576,
+        0.9216
+      ],
+      "pos": [
+        0.72,
+        0.1344,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.46,
-        0.27,
-        0.92
+        1.44,
+        0.018,
+        0.9216
       ],
       "pos": [
         0,
-        0.135,
+        0.2688,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Block-printed cotton dining tablecloth with 26cm hanging skirt."
+  "notes": "Block-printed cotton dining tablecloth with 26cm hanging skirt. | Rebuilt hollow overhanging draped rectangular tablecloth with contrast hem | Rebuilt hollow overhanging draped rectangular tablecloth with contrast hem"
 }

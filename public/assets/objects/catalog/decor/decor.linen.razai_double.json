@@ -16,16 +16,16 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#f5ede0",
+      "roughness": 0.88,
       "metalness": 0.0,
       "tex": "decor/fabric_razai_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#c9362b",
+      "roughness": 0.85,
       "metalness": 0.0,
-      "tex": "decor/fabric_sanganeri_a"
+      "tex": "decor/fabric_bandhani_a"
     }
   ],
   "variants": [
@@ -53,75 +53,160 @@
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.52,
-        0.13,
-        0.42
+        0.1903,
+        0.2162,
+        0.1613
       ],
       "pos": [
-        -0.006,
-        0.065,
-        0
-      ],
-      "rot": [
         0,
-        -4,
+        0.084,
         0
       ],
+      "seg": 10,
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.512,
-        0.13,
-        0.412
+        0.1903,
+        0.2162,
+        0.1512
       ],
       "pos": [
-        0.006,
-        0.195,
+        0,
+        0.196,
         0
       ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0616,
+        0.0616,
+        0.4592
+      ],
+      "pos": [
+        0,
+        0.14,
+        -0.1564
+      ],
+      "seg": 12,
+      "mat": 1,
       "rot": [
         0,
         0,
-        0
-      ],
-      "mat": 1
+        90
+      ]
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.52,
-        0.26,
-        0.42
+        0.1903,
+        0.2162,
+        0.1613
       ],
       "pos": [
         0,
-        0.13,
+        0.084,
         0
       ],
+      "seg": 5,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1903,
+        0.2162,
+        0.1512
+      ],
+      "pos": [
+        0,
+        0.196,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0616,
+        0.0616,
+        0.4592
+      ],
+      "pos": [
+        0,
+        0.14,
+        -0.1564
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.52,
-        0.26,
-        0.42
+        0.1903,
+        0.2162,
+        0.1613
       ],
       "pos": [
         0,
-        0.13,
+        0.084,
         0
       ],
+      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1903,
+        0.2162,
+        0.1512
+      ],
+      "pos": [
+        0,
+        0.196,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0616,
+        0.0616,
+        0.4592
+      ],
+      "pos": [
+        0,
+        0.14,
+        -0.1564
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "capped": false
     }
   ],
-  "notes": "Winter stack of two folded Jaipur cotton razais."
+  "notes": "Winter stack of two folded Jaipur cotton razais. | Rebuilt soft puffy folded Jaipuri razai quilt with rounded fold spine | Rebuilt soft puffy folded Jaipuri razai quilt with rounded fold spine"
 }

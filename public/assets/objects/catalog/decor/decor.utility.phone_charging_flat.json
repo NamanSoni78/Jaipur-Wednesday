@@ -15,28 +15,27 @@
   ],
   "materials": [
     {
-      "color": "#1a1c20",
-      "roughness": 0.25,
-      "metalness": 0.3,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#2a4a78",
-      "roughness": 0.1,
-      "metalness": 0.05,
-      "emissive": "#4488cc",
-      "emissiveIntensity": 1.2
+      "color": "#1e3a5f",
+      "roughness": 0.14,
+      "metalness": 0.15,
+      "emissive": "#2a5d9c",
+      "emissiveIntensity": 1.6
     },
     {
-      "color": "#e8e4dc",
-      "roughness": 0.6,
-      "metalness": 0.0
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#6b4428",
-      "roughness": 0.55,
-      "metalness": 0.0,
-      "tex": "decor/wood_sheesham_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     }
   ],
   "variants": [
@@ -72,95 +71,125 @@
     {
       "op": "box",
       "size": [
-        0.076,
-        0.01,
-        0.155
+        0.1216,
+        0.0132,
+        0.1804
       ],
       "pos": [
-        -0.01,
-        0.005,
+        0,
+        0.0072,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.068,
-        0.142
+        0.1088,
+        0.0048,
+        0.1628
       ],
       "pos": [
-        -0.01,
-        0.011,
-        0
-      ],
-      "rot": [
-        -90,
         0,
+        0.0144,
         0
       ],
       "mat": 1
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          -0.01,
-          0.005,
-          0.078
-        ],
-        [
-          0.01,
-          0.005,
-          0.1
-        ],
-        [
-          0.05,
-          0.005,
-          0.07
-        ],
-        [
-          0.06,
-          0.005,
-          -0.04
-        ]
+      "op": "box",
+      "size": [
+        0.0192,
+        0.0066,
+        0.018
       ],
-      "r": 0.003,
-      "seg": 4,
-      "mat": 2
+      "pos": [
+        0,
+        0.0072,
+        0.099
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.0672
+      ],
+      "pos": [
+        0.0352,
+        0.006,
+        0.1012
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.076,
-        0.012,
-        0.155
+        0.1216,
+        0.0132,
+        0.1804
       ],
       "pos": [
-        -0.01,
-        0.006,
+        0,
+        0.0072,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1088,
+        0.0048,
+        0.1628
+      ],
+      "pos": [
+        0,
+        0.0144,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.076,
-        0.012,
-        0.155
+        0.1216,
+        0.0132,
+        0.1804
       ],
       "pos": [
-        -0.01,
-        0.006,
+        0,
+        0.0072,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1088,
+        0.0048,
+        0.1628
+      ],
+      "pos": [
+        0,
+        0.0144,
+        0
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Smartphone lying flat on table connected to USB charging cable."
+  "notes": "Smartphone lying flat on table connected to USB charging cable. | Rebuilt realistic smartphone with bezel, subtle lockscreen, and USB cable"
 }

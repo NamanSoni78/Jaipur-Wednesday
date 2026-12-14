@@ -16,84 +16,176 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#f5ede0",
+      "roughness": 0.88,
       "metalness": 0.0,
       "tex": "decor/fabric_razai_a"
+    },
+    {
+      "color": "#c9362b",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/fabric_bandhani_a"
     }
   ],
   "variants": [
     {
       "name": "pastel_jaipur",
       "partColors": [
-        "#ffffff"
+        "#ffffff",
+        "#c9362b"
       ]
     },
     {
       "name": "indigo_ivory",
       "partColors": [
-        "#3f5e88"
+        "#3f5e88",
+        "#c9362b"
       ]
     },
     {
       "name": "festive_warm",
       "partColors": [
-        "#d97b8f"
+        "#d97b8f",
+        "#c9362b"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.52,
-        0.14,
-        0.42
+        0.1903,
+        0.2162,
+        0.0922
       ],
       "pos": [
-        -0.006,
-        0.07,
+        0,
+        0.048,
         0
       ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1903,
+        0.2162,
+        0.0864
+      ],
+      "pos": [
+        0,
+        0.112,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0352,
+        0.0352,
+        0.4592
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.1564
+      ],
+      "seg": 12,
+      "mat": 1,
       "rot": [
         0,
-        -4,
-        0
-      ],
-      "mat": 0
+        0,
+        90
+      ]
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.52,
-        0.14,
-        0.42
+        0.1903,
+        0.2162,
+        0.0922
       ],
       "pos": [
         0,
-        0.07,
+        0.048,
         0
       ],
+      "seg": 5,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1903,
+        0.2162,
+        0.0864
+      ],
+      "pos": [
+        0,
+        0.112,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0352,
+        0.0352,
+        0.4592
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.1564
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.52,
-        0.14,
-        0.42
+        0.1903,
+        0.2162,
+        0.0922
       ],
       "pos": [
         0,
-        0.07,
+        0.048,
         0
       ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1903,
+        0.2162,
+        0.0864
+      ],
+      "pos": [
+        0,
+        0.112,
+        0
+      ],
+      "seg": 4,
       "mat": 0
     }
   ],
-  "notes": "Famous feather-light Jaipur hand-quilted cotton razai (winter quilt) folded on bed."
+  "notes": "Famous feather-light Jaipur hand-quilted cotton razai (winter quilt) folded on bed. | Rebuilt soft puffy folded Jaipuri razai quilt with rounded fold spine | Rebuilt soft puffy folded Jaipuri razai quilt with rounded fold spine"
 }

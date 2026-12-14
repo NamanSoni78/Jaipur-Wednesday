@@ -23,8 +23,8 @@
     },
     {
       "color": "#d4d8de",
-      "roughness": 0.2,
-      "metalness": 0.92,
+      "roughness": 0.24,
+      "metalness": 0.48,
       "tex": "samples/steel_brush_a"
     },
     {
@@ -110,34 +110,65 @@
     {
       "op": "cyl",
       "size": [
-        0.05,
         0.052,
-        0.31
+        0.052,
+        0.24
       ],
       "pos": [
         0,
-        0.155,
+        0.12,
         0
       ],
-      "seg": 8,
+      "seg": 6,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.052,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.05,
         0.052,
-        0.31
+        0.052,
+        0.24
       ],
       "pos": [
         0,
-        0.155,
+        0.12,
         0
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.052,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
     }
   ],
   "notes": "Classic Eagle-style insulated glass-lined chai thermos with side handle and cup lid."

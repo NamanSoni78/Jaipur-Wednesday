@@ -16,22 +16,21 @@
   ],
   "materials": [
     {
-      "color": "#efe8d6",
-      "roughness": 0.92,
+      "color": "#ede2cc",
+      "roughness": 0.9,
       "metalness": 0.0,
-      "tex": "samples/fabric_weave_a",
-      "side": "double"
+      "tex": "decor/lampshade_linen_a"
     },
     {
-      "color": "#684226",
-      "roughness": 0.6,
+      "color": "#e5c9a8",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#d9a521",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "color": "#d6c4a3",
+      "roughness": 0.92,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -64,94 +63,272 @@
     {
       "op": "cyl",
       "size": [
-        0.012,
-        0.012,
-        0.53
+        0.014,
+        0.014,
+        0.5664
       ],
       "pos": [
         0,
         0.76,
         0
       ],
+      "seg": 10,
+      "mat": 1,
       "rot": [
         0,
         0,
         90
-      ],
-      "seg": 8,
-      "mat": 1
+      ]
     },
     {
-      "op": "sphere",
+      "op": "box",
       "size": [
-        0.02
-      ],
-      "pos": [
-        -0.265,
-        0.76,
-        0
-      ],
-      "seg": 6,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.45,
-        0.7
+        0.4602,
+        0.384,
+        0.018
       ],
       "pos": [
         0,
-        0.4,
-        0.008
+        0.544,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.45,
-        0.025,
-        0.012
+        0.2124,
+        0.2124,
+        0.028
       ],
       "pos": [
         0,
-        0.04,
-        0.008
+        0.544,
+        0.01
       ],
-      "mat": 2
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.192
+      ],
+      "pos": [
+        -0.2006,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.2347
+      ],
+      "pos": [
+        -0.1337,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.2773
+      ],
+      "pos": [
+        -0.0669,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.2773
+      ],
+      "pos": [
+        0.0669,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.2347
+      ],
+      "pos": [
+        0.1337,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.008,
+        0.192
+      ],
+      "pos": [
+        0.2006,
+        0.208,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
     }
   ],
   "lod1": [
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.45,
-        0.72
+        0.014,
+        0.014,
+        0.5664
       ],
       "pos": [
         0,
-        0.39,
-        0.008
+        0.76,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4602,
+        0.384,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.544,
+        0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2124,
+        0.2124,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.544,
+        0.01
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        45
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.45,
-        0.72
+        0.014,
+        0.014,
+        0.5664
       ],
       "pos": [
         0,
-        0.39,
-        0.008
+        0.76,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4602,
+        0.384,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.544,
+        0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2124,
+        0.2124,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.544,
+        0.01
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        45
+      ]
     }
   ],
-  "notes": "Hand-knotted ivory cotton macrame wall hanging on natural wooden branch."
+  "notes": "Hand-knotted ivory cotton macrame wall hanging on natural wooden branch. | Rebuilt macrame wall hanging with 3D diamond knot relief and chevron fringe | Rebuilt macrame wall hanging with 3D diamond knot relief and chevron fringe"
 }

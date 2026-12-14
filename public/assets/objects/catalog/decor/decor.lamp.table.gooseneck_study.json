@@ -21,13 +21,13 @@
     {
       "color": "#2b5d6b",
       "roughness": 0.5,
-      "metalness": 0.55,
+      "metalness": 0.52,
       "tex": "samples/paint_worn_a"
     },
     {
       "color": "#cfd6dc",
       "roughness": 0.28,
-      "metalness": 0.88,
+      "metalness": 0.48,
       "tex": "samples/steel_brush_a"
     },
     {
@@ -35,13 +35,20 @@
       "roughness": 0.15,
       "metalness": 0.0,
       "emissive": "#ffe2a0",
-      "emissiveIntensity": 3.5
+      "emissiveIntensity": 2.9
     },
     {
       "color": "#2a2b2e",
       "roughness": 0.45,
       "metalness": 0.05,
       "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffcf70",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -51,7 +58,8 @@
         "#2b5d6b",
         "#cfd6dc",
         null,
-        "#222428"
+        "#222428",
+        "#ffcf70"
       ]
     },
     {
@@ -60,7 +68,8 @@
         "#cc9428",
         "#cfd6dc",
         null,
-        "#222428"
+        "#222428",
+        "#ffcf70"
       ]
     },
     {
@@ -69,7 +78,8 @@
         "#2b2d30",
         "#b8c0c8",
         null,
-        "#1a1c1e"
+        "#1a1c1e",
+        "#ffcf70"
       ]
     },
     {
@@ -78,7 +88,8 @@
         "#a33636",
         "#d4d8dc",
         null,
-        "#222428"
+        "#222428",
+        "#ffcf70"
       ]
     }
   ],
@@ -156,7 +167,12 @@
       ],
       "r": 0.008,
       "mat": 1,
-      "seg": 6
+      "seg": 6,
+      "pos": [
+        0,
+        0,
+        0
+      ]
     },
     {
       "op": "cyl",
@@ -215,46 +231,133 @@
   ],
   "lod1": [
     {
-      "op": "cyl",
-      "size": [
-        0.05,
-        0.088,
-        0.04
+      "op": "lathe",
+      "profile": [
+        [
+          0.088,
+          0.0
+        ],
+        [
+          0.082,
+          0.025
+        ],
+        [
+          0.045,
+          0.04
+        ],
+        [
+          0.018,
+          0.048
+        ]
       ],
       "pos": [
         0,
-        0.02,
+        0.0,
         0
       ],
       "mat": 0,
-      "seg": 10
+      "seg": 7
     },
     {
       "op": "tube",
       "path": [
         [
           0.0,
-          0.04,
+          0.045,
           -0.02
         ],
         [
           0.0,
-          0.28,
-          -0.04
+          0.18,
+          -0.045
         ],
         [
           0.0,
-          0.39,
-          0.04
+          0.32,
+          -0.025
         ],
         [
           0.0,
-          0.36,
+          0.4,
+          0.035
+        ],
+        [
+          0.0,
+          0.37,
           0.095
         ]
       ],
       "r": 0.008,
       "mat": 1,
+      "seg": 4,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.068,
+        0.115
+      ],
+      "pos": [
+        0,
+        0.335,
+        0.115
+      ],
+      "mat": 0,
+      "seg": 7,
+      "rot": [
+        25,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0,
+        0.315,
+        0.125
+      ],
+      "mat": 2,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.088,
+          0.0
+        ],
+        [
+          0.082,
+          0.025
+        ],
+        [
+          0.045,
+          0.04
+        ],
+        [
+          0.018,
+          0.048
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
       "seg": 4
     },
     {
@@ -270,77 +373,13 @@
         0.115
       ],
       "mat": 0,
-      "seg": 10,
+      "seg": 4,
       "rot": [
         25,
         0,
         0
       ],
       "capped": false
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.024
-      ],
-      "pos": [
-        0,
-        0.315,
-        0.125
-      ],
-      "mat": 2,
-      "seg": 5
-    }
-  ],
-  "lod2": [
-    {
-      "op": "cyl",
-      "size": [
-        0.06,
-        0.085,
-        0.04
-      ],
-      "pos": [
-        0,
-        0.02,
-        0
-      ],
-      "mat": 0,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.008,
-        0.008,
-        0.35
-      ],
-      "pos": [
-        0,
-        0.21,
-        -0.02
-      ],
-      "mat": 1,
-      "seg": 5
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.068,
-        0.11
-      ],
-      "pos": [
-        0,
-        0.335,
-        0.11
-      ],
-      "mat": 0,
-      "seg": 8,
-      "rot": [
-        25,
-        0,
-        0
-      ]
     }
   ],
   "anchors": {
@@ -350,5 +389,5 @@
       0.13
     ]
   },
-  "notes": "Classic Indian student/office gooseneck study lamp (~42 cm tall) with weighted painted-steel base, chrome flex-neck, and angled enamel hood."
+  "notes": "Classic Indian student/office gooseneck study lamp (~42 cm tall) with weighted painted-steel base, chrome flex-neck, and angled enamel hood. | Added warm glowing night bulb/uplight diffuser"
 }

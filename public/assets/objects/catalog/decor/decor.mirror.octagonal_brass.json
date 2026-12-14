@@ -19,15 +19,15 @@
   "materials": [
     {
       "tex": "decor/brass_hammered_a",
-      "color": "#cfa235",
+      "color": "#f5df96",
       "roughness": 0.34,
-      "metalness": 0.86
+      "metalness": 0.45
     },
     {
       "tex": "decor/mirror_antique_a",
-      "color": "#ffffff",
+      "color": "#cfd9e2",
       "roughness": 0.14,
-      "metalness": 0.88
+      "metalness": 0.4
     },
     {
       "color": "#4a3a2c",
@@ -245,13 +245,14 @@
           -0.0995
         ]
       ],
-      "depth": 0.03,
+      "depth": 0.032,
       "pos": [
         0.0,
         0.27,
-        -0.015
+        -0.016
       ],
-      "mat": 0
+      "mat": 0,
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -289,41 +290,13 @@
           -0.0861
         ]
       ],
-      "depth": 0.004,
+      "depth": 0.005,
       "pos": [
         0.0,
         0.27,
-        0.014
+        0.015
       ],
       "mat": 1
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          -0.1,
-          0.51,
-          0.0
-        ],
-        [
-          0.0,
-          0.62,
-          0.0
-        ],
-        [
-          0.1,
-          0.51,
-          0.0
-        ]
-      ],
-      "r": 0.0035,
-      "seg": 3,
-      "pos": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "mat": 0
     }
   ],
   "lod2": [
@@ -363,26 +336,14 @@
           -0.0995
         ]
       ],
-      "depth": 0.028,
+      "depth": 0.032,
       "pos": [
         0.0,
         0.27,
-        -0.014
+        -0.016
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.38,
-        0.38
-      ],
-      "pos": [
-        0.0,
-        0.27,
-        0.016
-      ],
-      "mat": 1
+      "mat": 0,
+      "bevel": true
     }
   ],
   "notes": "Geometric 52x63cm octagonal hammered-brass entryway mirror suspended from a brass hanging chain."

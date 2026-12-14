@@ -19,16 +19,20 @@
   ],
   "materials": [
     {
-      "color": "#efede6",
-      "roughness": 0.48,
-      "metalness": 0.02,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#e6e4dc",
-      "roughness": 0.55,
-      "metalness": 0.0,
-      "tex": "decor/ac_louver_front"
+      "color": "#ffffff",
+      "roughness": 0.42,
+      "metalness": 0.05,
+      "tex": "decor/exhaust_louver_a"
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     }
   ],
   "variants": [
@@ -36,21 +40,24 @@
       "name": "bathroom_white",
       "partColors": [
         "#efede6",
-        "#e6e4dc"
+        "#e6e4dc",
+        "#2f343b"
       ]
     },
     {
       "name": "aged_ivory",
       "partColors": [
         "#dfd6c2",
-        "#d6ccb8"
+        "#d6ccb8",
+        "#2f343b"
       ]
     },
     {
       "name": "matte_grey",
       "partColors": [
         "#b8bcc0",
-        "#aeb2b6"
+        "#aeb2b6",
+        "#2f343b"
       ]
     }
   ],
@@ -58,44 +65,45 @@
     {
       "op": "box",
       "size": [
-        0.25,
-        0.25,
-        0.032
+        0.2528,
+        0.2509,
+        0.1066
       ],
       "pos": [
         0,
-        0.125,
-        0.052
+        0.128,
+        -0.0148
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.2,
-        0.2
+        0.2219,
+        0.2202,
+        0.022
       ],
       "pos": [
         0,
-        0.125,
-        0.07
+        0.128,
+        0.0444
       ],
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.082,
-        0.082,
-        0.048
+        0.0922,
+        0.0922,
+        0.0444
       ],
       "pos": [
         0,
-        0.125,
-        0.024
+        0.128,
+        -0.0533
       ],
-      "mat": 0,
-      "seg": 12,
+      "seg": 16,
+      "mat": 2,
       "rot": [
         90,
         0,
@@ -107,44 +115,45 @@
     {
       "op": "box",
       "size": [
-        0.25,
-        0.25,
-        0.032
+        0.2528,
+        0.2509,
+        0.1066
       ],
       "pos": [
         0,
-        0.125,
-        0.052
+        0.128,
+        -0.0148
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.2,
-        0.2
+        0.2219,
+        0.2202,
+        0.022
       ],
       "pos": [
         0,
-        0.125,
-        0.07
+        0.128,
+        0.0444
       ],
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.08,
-        0.08,
-        0.045
+        0.0922,
+        0.0922,
+        0.0444
       ],
       "pos": [
         0,
-        0.125,
-        0.024
+        0.128,
+        -0.0533
       ],
-      "mat": 0,
       "seg": 8,
+      "mat": 2,
       "rot": [
         90,
         0,
@@ -156,17 +165,17 @@
     {
       "op": "box",
       "size": [
-        0.25,
-        0.25,
-        0.068
+        0.2528,
+        0.2509,
+        0.1066
       ],
       "pos": [
         0,
-        0.125,
-        0.034
+        0.128,
+        -0.0148
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
-  "notes": "Standard 250 mm (10 in) Indian square white-plastic bathroom ventilation exhaust fan with shutter louver face and rear duct collar."
+  "notes": "Standard 250 mm (10 in) Indian square white-plastic bathroom ventilation exhaust fan with shutter louver face and rear duct collar. | Rebuilt bathroom exhaust fan with dedicated exhaust_louver_a texture"
 }

@@ -15,116 +15,174 @@
   ],
   "materials": [
     {
-      "color": "#6b4428",
-      "roughness": 0.5,
+      "color": "#e5c9a8",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
     {
       "name": "sheesham",
       "partColors": [
-        "#6b4428"
+        "#6b4428",
+        "#dfb552"
       ]
     },
     {
       "name": "teak",
       "partColors": [
-        "#8c5a32"
+        "#8c5a32",
+        "#dfb552"
       ]
     },
     {
       "name": "ebony",
       "partColors": [
-        "#2e2620"
+        "#2e2620",
+        "#dfb552"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.048,
-          0.0
-        ],
-        [
-          0.075,
-          0.1
-        ],
-        [
-          0.07,
-          0.2
-        ],
-        [
-          0.036,
-          0.26
-        ],
-        [
-          0.046,
-          0.295
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 14,
-      "mat": 0
+      "seg": 18,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0415,
+          0.002
+        ],
+        [
+          0.0722,
+          0.114
+        ],
+        [
+          0.066,
+          0.198
+        ],
+        [
+          0.0323,
+          0.252
+        ],
+        [
+          0.0445,
+          0.294
+        ]
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0365,
+        0.0365,
+        0.0059
+      ],
+      "pos": [
+        0,
+        0.246,
+        0
+      ],
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.048,
-          0.0
-        ],
-        [
-          0.075,
-          0.1
-        ],
-        [
-          0.07,
-          0.2
-        ],
-        [
-          0.036,
-          0.26
-        ],
-        [
-          0.046,
-          0.295
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 9,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0415,
+          0.002
+        ],
+        [
+          0.0722,
+          0.114
+        ],
+        [
+          0.066,
+          0.198
+        ],
+        [
+          0.0323,
+          0.252
+        ],
+        [
+          0.0445,
+          0.294
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.0576,
-        0.0672,
-        0.282
-      ],
+      "op": "lathe",
       "pos": [
         0,
-        0.141,
+        0,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0415,
+          0.002
+        ],
+        [
+          0.0722,
+          0.114
+        ],
+        [
+          0.066,
+          0.198
+        ],
+        [
+          0.0323,
+          0.252
+        ],
+        [
+          0.0445,
+          0.294
+        ]
+      ]
     }
   ],
-  "notes": "Hand-turned Saharanpur/Jaipur sheesham wood decorative vase."
+  "notes": "Hand-turned Saharanpur/Jaipur sheesham wood decorative vase. | Rebuilt smooth 18-seg baluster vase with rim detail and calibrated PBR"
 }

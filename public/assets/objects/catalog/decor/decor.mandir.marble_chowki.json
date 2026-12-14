@@ -16,15 +16,35 @@
   ],
   "materials": [
     {
-      "color": "#f4f1ea",
-      "roughness": 0.3,
-      "metalness": 0.0,
+      "color": "#f2efe9",
+      "roughness": 0.28,
+      "metalness": 0.04,
       "tex": "decor/marble_makrana_a"
     },
     {
-      "color": "#c9a227",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "color": "#f5df96",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.05,
+      "tex": "decor/mandir_back_a"
+    },
+    {
+      "color": "#b82d24",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    },
+    {
+      "color": "#ffcf70",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -32,21 +52,30 @@
       "name": "makrana_gold",
       "partColors": [
         "#f4f1ea",
-        "#c9a227"
+        "#c9a227",
+        "#ffffff",
+        "#b82d24",
+        "#ffcf70"
       ]
     },
     {
       "name": "teak_brass",
       "partColors": [
         "#7a4c28",
-        "#c9a227"
+        "#c9a227",
+        "#ffffff",
+        "#b82d24",
+        "#ffcf70"
       ]
     },
     {
       "name": "red_lacquer",
       "partColors": [
         "#9e2828",
-        "#e0b030"
+        "#e0b030",
+        "#ffffff",
+        "#b82d24",
+        "#ffcf70"
       ]
     }
   ],
@@ -54,95 +83,213 @@
     {
       "op": "box",
       "size": [
-        0.34,
-        0.028,
-        0.34
+        0.3384,
+        0.0143,
+        0.324
       ],
       "pos": [
         0,
-        0.095,
+        0.0335,
         0
       ],
       "mat": 0
     },
     {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.018,
+        0.0286
+      ],
+      "pos": [
+        -0.1368,
+        0.0143,
+        0.1296
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.018,
+        0.0286
+      ],
+      "pos": [
+        -0.1368,
+        0.0143,
+        -0.1296
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
       "op": "box",
       "size": [
-        0.35,
+        0.3024,
         0.012,
-        0.35
+        0.288
       ],
       "pos": [
         0,
-        0.08,
+        0.0468,
         0
       ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0209,
+        0.0251,
+        0.0097
+      ],
+      "pos": [
+        0,
+        0.0577,
+        -0.0144
+      ],
+      "seg": 6,
       "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "sphere",
       "size": [
-        0.02,
-        0.025,
-        0.08
+        0.0153
       ],
       "pos": [
-        -0.13,
-        0.04,
-        0.13
+        0,
+        0.0737,
+        -0.0144
       ],
       "seg": 6,
-      "mat": 0,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0111
+      ],
+      "pos": [
+        0,
+        0.0932,
+        -0.0144
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0097,
+        0.0125,
+        0.0028
+      ],
+      "pos": [
+        -0.0125,
+        0.0932,
+        -0.0158
+      ],
+      "mat": 1,
       "mirror": "x"
     },
     {
       "op": "cyl",
       "size": [
-        0.02,
-        0.025,
-        0.08
+        0.0028,
+        0.0042,
+        0.0125
       ],
       "pos": [
-        -0.13,
-        0.04,
-        -0.13
+        0,
+        0.0862,
+        -0.0047
       ],
       "seg": 6,
-      "mat": 0,
-      "mirror": "x"
+      "mat": 1,
+      "rot": [
+        24,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0084,
+        0.0153
+      ],
+      "pos": [
+        0,
+        0.1113,
+        -0.0144
+      ],
+      "seg": 6,
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.34,
-        0.11,
-        0.34
+        0.3384,
+        0.0143,
+        0.324
       ],
       "pos": [
         0,
-        0.055,
+        0.0335,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3024,
+        0.012,
+        0.288
+      ],
+      "pos": [
+        0,
+        0.0468,
+        0
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.34,
-        0.11,
-        0.34
+        0.3384,
+        0.0143,
+        0.324
       ],
       "pos": [
         0,
-        0.055,
+        0.0335,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3024,
+        0.012,
+        0.288
+      ],
+      "pos": [
+        0,
+        0.0468,
+        0
+      ],
+      "mat": 3
     }
   ],
-  "notes": "Low 36x36cm Makrana marble pooja bajot/chowki pedestal for idols and kalash."
+  "notes": "Low 36x36cm Makrana marble pooja bajot/chowki pedestal for idols and kalash. | Rebuilt mandir with solid mandir_back_a back wall, sculpted brass idol, and lit diya"
 }

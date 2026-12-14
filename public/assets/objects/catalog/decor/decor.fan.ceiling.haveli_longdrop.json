@@ -18,15 +18,15 @@
   ],
   "materials": [
     {
-      "color": "#6a3d24",
-      "roughness": 0.55,
-      "metalness": 0.45,
+      "color": "#a66d3f",
+      "roughness": 0.42,
+      "metalness": 0.22,
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#c69838",
+      "color": "#f0d284",
       "roughness": 0.34,
-      "metalness": 0.86,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     }
   ],
@@ -34,8 +34,8 @@
     {
       "name": "haveli_brown",
       "partColors": [
-        "#6a3d24",
-        "#c69838"
+        "#a66d3f",
+        "#f0d284"
       ]
     },
     {
@@ -270,17 +270,32 @@
     {
       "op": "cyl",
       "size": [
-        0.06,
+        0.062,
         0.032,
-        0.05
+        0.055
       ],
       "pos": [
         0,
-        1.095,
+        1.0925,
         0
       ],
       "mat": 0,
-      "seg": 6
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.058,
+        0.048
+      ],
+      "pos": [
+        0,
+        0.1015,
+        0
+      ],
+      "mat": 0,
+      "seg": 5
     },
     {
       "op": "cyl",
@@ -295,12 +310,12 @@
         0
       ],
       "mat": 1,
-      "seg": 5
+      "seg": 4
     },
     {
       "op": "cyl",
       "size": [
-        0.11,
+        0.1056,
         0.11,
         0.065
       ],
@@ -310,7 +325,22 @@
         0
       ],
       "mat": 0,
-      "seg": 8
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.113,
+        0.113,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 1,
+      "seg": 5
     },
     {
       "op": "box",
@@ -372,89 +402,35 @@
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.022,
-        1.075,
-        0.022
+        0.062,
+        0.032,
+        0.055
       ],
       "pos": [
         0,
-        0.5825,
+        1.0925,
         0
       ],
-      "mat": 1
+      "mat": 0,
+      "seg": 4,
+      "capped": false
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.2035,
-        0.065,
-        0.2035
+        0.1056,
+        0.11,
+        0.065
       ],
       "pos": [
         0,
         0.045,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.13,
-        0.006,
-        0.525
-      ],
-      "pos": [
-        0.0,
-        0.045,
-        0.3475
-      ],
       "mat": 0,
-      "rot": [
-        0,
-        0.0,
-        8.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.13,
-        0.006,
-        0.525
-      ],
-      "pos": [
-        0.3009,
-        0.045,
-        -0.1737
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        120.0,
-        8.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.13,
-        0.006,
-        0.525
-      ],
-      "pos": [
-        -0.3009,
-        0.045,
-        -0.1738
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        240.0,
-        8.0
-      ]
+      "seg": 4
     }
   ],
   "notes": "High-ceiling Jaipur haveli 1220 mm ceiling fan with extended 1.1 m coupled downrod so blades circulate air at living height."

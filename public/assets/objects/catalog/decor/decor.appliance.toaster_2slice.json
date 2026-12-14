@@ -17,16 +17,28 @@
   ],
   "materials": [
     {
-      "color": "#cfd4da",
-      "roughness": 0.22,
-      "metalness": 0.88,
-      "tex": "samples/steel_brush_a"
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#1e2024",
-      "roughness": 0.45,
-      "metalness": 0.1,
+      "color": "#26282e",
+      "roughness": 0.42,
+      "metalness": 0.15,
       "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#eef2f6",
+      "roughness": 0.18,
+      "metalness": 0.52
+    },
+    {
+      "color": "#ff6a22",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ff6a22",
+      "emissiveIntensity": 2.0
     }
   ],
   "variants": [
@@ -34,127 +46,221 @@
       "name": "chrome",
       "partColors": [
         "#cfd4da",
-        null
+        null,
+        "#eef2f6",
+        "#ff6a22"
       ]
     },
     {
       "name": "cream",
       "partColors": [
         "#ece4d0",
-        null
+        null,
+        "#eef2f6",
+        "#ff6a22"
       ]
     },
     {
       "name": "red",
       "partColors": [
         "#a82a2a",
-        null
+        null,
+        "#eef2f6",
+        "#ff6a22"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.24,
-        0.16,
-        0.14
-      ],
-      "pos": [
-        0,
-        0.09,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.26,
-        0.02,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.01,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.169,
-        0.015,
-        0.022
-      ],
-      "pos": [
-        0,
-        0.172,
-        -0.0288
-      ],
       "mat": 1,
-      "mirror": "z"
+      "pos": [
+        0,
+        0.0152,
+        0
+      ],
+      "size": [
+        0.2496,
+        0.0304,
+        0.1504
+      ]
     },
     {
       "op": "box",
-      "size": [
-        0.022,
-        0.018,
-        0.028
-      ],
+      "mat": 0,
       "pos": [
-        0.125,
-        0.13,
+        0,
+        0.1026,
         0
       ],
-      "mat": 1
+      "size": [
+        0.2392,
+        0.1482,
+        0.1408
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0,
+        0.1786,
+        0
+      ],
+      "size": [
+        0.234,
+        0.0152,
+        0.1344
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.1248,
+        0.1254,
+        0
+      ],
+      "size": [
+        0.018,
+        0.016,
+        0.0352
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "pos": [
+        0.1222,
+        0.0646,
+        0.0256
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "size": [
+        0.0228,
+        0.0228,
+        0.014
+      ],
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "mat": 3,
+      "pos": [
+        0.1222,
+        0.0646,
+        -0.0256
+      ],
+      "size": [
+        0.008
+      ],
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.1872,
+        -0.0248
+      ],
+      "size": [
+        0.1872,
+        0.01,
+        0.0224
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.1872,
+        0.0248
+      ],
+      "size": [
+        0.1872,
+        0.01,
+        0.0224
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.24,
-        0.17,
-        0.14
-      ],
+      "mat": 1,
       "pos": [
         0,
-        0.09,
+        0.0152,
         0
       ],
-      "mat": 0
+      "size": [
+        0.2496,
+        0.0304,
+        0.1504
+      ]
     },
     {
       "op": "box",
-      "size": [
-        0.26,
-        0.02,
-        0.16
-      ],
+      "mat": 0,
       "pos": [
         0,
-        0.01,
+        0.1026,
         0
       ],
-      "mat": 1
+      "size": [
+        0.2392,
+        0.1482,
+        0.1408
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0,
+        0.1786,
+        0
+      ],
+      "size": [
+        0.234,
+        0.0152,
+        0.1344
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.26,
-        0.18,
-        0.16
-      ],
+      "mat": 1,
       "pos": [
         0,
-        0.09,
+        0.0152,
         0
       ],
-      "mat": 0
+      "size": [
+        0.2496,
+        0.0304,
+        0.1504
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.1026,
+        0
+      ],
+      "size": [
+        0.2392,
+        0.1482,
+        0.1408
+      ]
     }
   ],
   "notes": "2-slice pop-up stainless toaster common in Indian kitchens."

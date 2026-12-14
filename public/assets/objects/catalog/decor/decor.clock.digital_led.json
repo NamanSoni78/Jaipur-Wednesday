@@ -19,31 +19,30 @@
   ],
   "materials": [
     {
-      "tex": "decor/plastic_dark_elec",
-      "color": "#222428",
-      "roughness": 0.35,
-      "metalness": 0.05
+      "color": "#2b3036",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "tex": "decor/clock_face_digital",
       "color": "#ffffff",
-      "roughness": 0.15,
-      "metalness": 0.0,
-      "emissive": "#ff3322",
-      "emissiveIntensity": 1.8
+      "roughness": 0.18,
+      "metalness": 0.05,
+      "tex": "decor/clock_face_digital",
+      "emissive": "#3a0e06",
+      "emissiveIntensity": 0.55
     },
     {
-      "color": "#e8f2f5",
-      "roughness": 0.08,
-      "metalness": 0.0,
-      "transparent": true,
-      "opacity": 0.22
-    },
-    {
-      "tex": "samples/steel_brush_a",
-      "color": "#9aa0a8",
+      "color": "#d8dfe6",
       "roughness": 0.28,
-      "metalness": 0.88
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
+    },
+    {
+      "color": "#ff2211",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 1.8
     }
   ],
   "variants": [
@@ -53,7 +52,7 @@
         "#222428",
         null,
         null,
-        "#9aa0a8"
+        "#ff2211"
       ]
     },
     {
@@ -62,7 +61,7 @@
         "#4c525a",
         null,
         null,
-        "#c8ccd2"
+        "#ff2211"
       ]
     },
     {
@@ -71,7 +70,7 @@
         "#5c2228",
         null,
         null,
-        "#b8bcc2"
+        "#ff2211"
       ]
     },
     {
@@ -80,7 +79,7 @@
         "#243652",
         null,
         null,
-        "#b8bcc2"
+        "#ff2211"
       ]
     }
   ],
@@ -88,125 +87,86 @@
     {
       "op": "box",
       "size": [
-        0.38,
-        0.18,
-        0.038
+        0.3881,
+        0.1766,
+        0.039
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.092,
+        -0.004
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.35,
-        0.145,
-        0.006
+        0.3564,
+        0.1546,
+        0.007
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.017
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.33,
-        0.125
-      ],
-      "pos": [
-        0.0,
-        0.09,
-        0.021
+        0,
+        0.092,
+        0.018
       ],
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.35,
-        0.145
+        0.3722,
+        0.01,
+        0.01
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.023
+        0,
+        0.1766,
+        0.014
       ],
       "mat": 2
     },
     {
       "op": "box",
+      "mat": 3,
+      "pos": [
+        0.1663,
+        0.0294,
+        0.024
+      ],
       "size": [
         0.008,
-        0.014,
-        0.012
-      ],
-      "pos": [
-        0.192,
-        0.055,
-        0.0
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
         0.008,
-        0.014,
-        0.012
-      ],
-      "pos": [
-        0.192,
-        0.09,
-        0.0
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.008,
-        0.014,
-        0.012
-      ],
-      "pos": [
-        0.192,
-        0.125,
-        0.0
-      ],
-      "mat": 3
+        0.004
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.38,
-        0.18,
-        0.038
+        0.3881,
+        0.1766,
+        0.039
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.092,
+        -0.004
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.33,
-        0.125
+        0.3564,
+        0.1546,
+        0.007
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.021
+        0,
+        0.092,
+        0.018
       ],
       "mat": 1
     }
@@ -215,30 +175,17 @@
     {
       "op": "box",
       "size": [
-        0.38,
-        0.18,
-        0.038
+        0.3881,
+        0.1766,
+        0.039
       ],
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.092,
+        -0.004
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.33,
-        0.125
-      ],
-      "pos": [
-        0.0,
-        0.09,
-        0.021
-      ],
-      "mat": 1
     }
   ],
-  "notes": "Standard Indian bank/clinic/living-room 38x18cm digital red-LED wall clock showing time, date, and temperature behind a dark glossy acrylic face."
+  "notes": "Standard Indian bank/clinic/living-room 38x18cm digital red-LED wall clock showing time, date, and temperature behind a dark glossy acrylic face. | Rebuilt digital LED clock with crisp glowing 10:45 display on dark charcoal bezel Dim/weathered indoor LED clock face tuned for crisp night digit contrast without washout."
 }
