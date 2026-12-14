@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "furniture/almirah_steel_a",
-      "color": "#5f6e78",
-      "roughness": 0.46,
-      "metalness": 0.7
+      "color": "#5e7284",
+      "roughness": 0.42,
+      "metalness": 0.56
     },
     {
       "tex": "furniture/mattress_ticking_a",
@@ -31,42 +31,42 @@
     },
     {
       "tex": "furniture/dhurrie_stripe_a",
-      "color": "#3f4c74",
+      "color": "#4a668c",
       "roughness": 0.95,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "grey_indigo",
+      "name": "hostel_slate_navy",
       "partColors": [
-        "#5f6e78",
-        null,
-        "#3f4c74"
+        "#5e7284",
+        "#e6dec8",
+        "#4a668c"
       ]
     },
     {
-      "name": "green_rust",
+      "name": "steel_grey_maroon",
       "partColors": [
-        "#4c5f52",
-        null,
-        "#9c4a32"
+        "#727c84",
+        "#e0d6be",
+        "#9c4444"
       ]
     },
     {
-      "name": "brown_mustard",
+      "name": "powder_blue_ochre",
       "partColors": [
-        "#5d4c42",
-        null,
-        "#c9973a"
+        "#5a7a8e",
+        "#eae0cc",
+        "#c89642"
       ]
     },
     {
-      "name": "slate_brick",
+      "name": "sage_steel_rust",
       "partColors": [
-        "#535b66",
-        null,
-        "#8a3a34"
+        "#647a70",
+        "#e2d8c4",
+        "#b45a42"
       ]
     }
   ],
@@ -326,21 +326,6 @@
     {
       "op": "box",
       "size": [
-        0.04,
-        0.26,
-        0.04
-      ],
-      "pos": [
-        -0.85,
-        0.13,
-        -0.345
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
         1.82,
         0.07,
         0.81
@@ -350,7 +335,13 @@
         0.295,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
     },
     {
       "op": "box",
@@ -364,50 +355,33 @@
         0.385,
         0.02
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.78,
-        0.41,
-        0.04
-      ],
-      "pos": [
-        0.0,
-        0.535,
-        -0.38
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        0.2665,
-        0.71
-      ],
-      "pos": [
-        -0.885,
-        0.4633,
-        0.0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.171,
-        0.162,
+        0.09,
+        0.09,
         0.61
       ],
       "pos": [
         -0.73,
-        0.521,
+        0.5228,
         0.04
       ],
+      "seg": 4,
       "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
       "mirror": "x"
     }
   ],
@@ -415,6 +389,21 @@
     {
       "op": "box",
       "size": [
+        0.04,
+        0.26,
+        0.04
+      ],
+      "pos": [
+        -0.85,
+        0.13,
+        0.345
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
         1.82,
         0.07,
         0.81
@@ -424,7 +413,13 @@
         0.295,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
     },
     {
       "op": "box",
@@ -438,21 +433,13 @@
         0.385,
         0.02
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        1.78,
-        0.41,
-        0.04
-      ],
-      "pos": [
-        0.0,
-        0.535,
-        -0.38
-      ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
     }
   ],
   "notes": "Ubiquitous Jaipur student-hostel and PG accommodation painted tubular-steel diwan (1.86m W x 0.76m H x 0.85m D) with steel crossbars, striped cotton mattress ticking, and dhurrie-covered end bolsters."

@@ -18,45 +18,45 @@
   ],
   "materials": [
     {
-      "tex": "furniture/almirah_steel_worn_a",
-      "color": "#56606a",
-      "roughness": 0.5,
-      "metalness": 0.72
+      "tex": "furniture/almirah_steel_a",
+      "color": "#5e7282",
+      "roughness": 0.42,
+      "metalness": 0.55
     },
     {
       "tex": "furniture/charpai_niwar_a",
-      "color": "#3a6e54",
-      "roughness": 0.9,
+      "color": "#648c62",
+      "roughness": 0.84,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "green_niwar_grey",
+      "name": "hostel_slate_green",
       "partColors": [
-        "#56606a",
-        "#3a6e54"
+        "#5e7282",
+        "#648c62"
       ]
     },
     {
-      "name": "blue_niwar_grey",
+      "name": "steel_grey_blue",
       "partColors": [
-        "#56606a",
-        "#386088"
+        "#6e7880",
+        "#4e789c"
       ]
     },
     {
-      "name": "red_niwar_black",
+      "name": "maroon_niwar_grey",
       "partColors": [
-        "#32363a",
-        "#a63c3a"
+        "#767c82",
+        "#9e4848"
       ]
     },
     {
-      "name": "orange_niwar_blue",
+      "name": "mustard_niwar_blue",
       "partColors": [
-        "#3a5068",
-        "#c86e30"
+        "#566a7c",
+        "#c29848"
       ]
     }
   ],
@@ -217,94 +217,79 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.04,
-        0.42,
-        0.04
+        0.016,
+        0.016,
+        0.42
       ],
       "pos": [
         -0.42,
         0.21,
         -0.92
       ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        0.42,
-        0.04
-      ],
-      "pos": [
-        -0.42,
-        0.21,
-        0.92
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.86,
-        0.05,
-        1.86
+        0.82,
+        0.03,
+        1.8
       ],
       "pos": [
         0.0,
-        0.38,
+        0.385,
         0.0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          6.0
+        ]
+      }
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.04,
-        0.42,
-        0.04
+        0.016,
+        0.016,
+        0.42
       ],
       "pos": [
         -0.42,
         0.21,
         -0.92
       ],
+      "seg": 4,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "capped": false
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        0.42,
-        0.04
-      ],
-      "pos": [
-        -0.42,
-        0.21,
-        0.92
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.86,
-        0.05,
-        1.86
+        0.82,
+        0.03,
+        1.8
       ],
       "pos": [
         0.0,
-        0.38,
+        0.385,
         0.0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          6.0
+        ]
+      }
     }
   ],
   "notes": "Non-folding welded steel-pipe niwar cot common in Jaipur student PGs, guard rooms, and verandah guest quarters."

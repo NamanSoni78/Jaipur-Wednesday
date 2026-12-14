@@ -20,23 +20,23 @@
   "materials": [
     {
       "tex": "furniture/mango_wood_a",
-      "color": "#7d5b3b",
+      "color": "#c89664",
       "roughness": 0.68,
       "metalness": 0.0
     },
     {
       "tex": "samples/rust_metal_a",
-      "color": "#474c52",
+      "color": "#7c8e9e",
       "roughness": 0.74,
-      "metalness": 0.55
+      "metalness": 0.45
     }
   ],
   "variants": [
     {
       "name": "grease_iron",
       "partColors": [
-        "#7d5b3b",
-        "#474c52"
+        "#c89664",
+        "#7c8e9e"
       ]
     },
     {
@@ -154,6 +154,11 @@
         0.14
       ],
       "mat": 1,
+      "rot": [
+        3.0,
+        0.0,
+        -3.0
+      ],
       "mirror": "x"
     },
     {
@@ -169,13 +174,18 @@
         -0.14
       ],
       "mat": 1,
+      "rot": [
+        -3.0,
+        0.0,
+        -3.0
+      ],
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
         0.33,
-        0.038,
+        0.036,
         0.33
       ],
       "pos": [
@@ -190,8 +200,28 @@
     {
       "op": "box",
       "size": [
+        0.026,
+        0.5,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.25,
+        0.14
+      ],
+      "mat": 1,
+      "rot": [
+        3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
         0.33,
-        0.04,
+        0.036,
         0.33
       ],
       "pos": [
@@ -200,20 +230,6 @@
         0.0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.3,
-        0.5,
-        0.3
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        0.0
-      ],
-      "mat": 1
     }
   ],
   "notes": "Heavy welded angle-iron/tubular workshop stool with worn timber top (~34cm W x 34cm D x 53cm H). Used in Jaipur mechanic garages, tailor shops, and gem-polishing workshops."

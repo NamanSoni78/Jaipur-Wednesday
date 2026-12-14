@@ -20,23 +20,23 @@
   "materials": [
     {
       "tex": "furniture/plastic_molded_a",
-      "color": "#385e8c",
+      "color": "#748fa6",
       "roughness": 0.45,
       "metalness": 0.0
     },
     {
       "tex": "furniture/almirah_steel_a",
-      "color": "#52575c",
+      "color": "#8092a2",
       "roughness": 0.42,
-      "metalness": 0.72
+      "metalness": 0.45
     }
   ],
   "variants": [
     {
       "name": "blue_steel",
       "partColors": [
-        "#385e8c",
-        "#52575c"
+        "#748fa6",
+        "#8092a2"
       ]
     },
     {
@@ -136,40 +136,21 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.022,
-        0.46,
-        0.022
+        0.011,
+        0.011,
+        0.48
       ],
       "pos": [
         -0.145,
         0.22,
         0.0
       ],
+      "seg": 4,
       "mat": 1,
       "rot": [
         26.0,
-        0.0,
-        0.0
-      ],
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.022,
-        0.46,
-        0.022
-      ],
-      "pos": [
-        -0.145,
-        0.22,
-        0.0
-      ],
-      "mat": 1,
-      "rot": [
-        -26.0,
         0.0,
         0.0
       ],
@@ -192,10 +173,32 @@
   ],
   "lod2": [
     {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.48
+      ],
+      "pos": [
+        -0.145,
+        0.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
       "op": "box",
       "size": [
         0.32,
-        0.035,
+        0.032,
         0.28
       ],
       "pos": [
@@ -204,20 +207,6 @@
         0.0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.31,
-        0.43,
-        0.25
-      ],
-      "pos": [
-        0.0,
-        0.215,
-        0.0
-      ],
-      "mat": 1
     }
   ],
   "notes": "Compact X-frame folding utility stool (~32cm W x 28cm D x 46cm H) used by Jaipur street vendors, cobblers, and shopkeepers."

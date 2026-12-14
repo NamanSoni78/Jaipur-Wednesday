@@ -20,117 +20,190 @@
   ],
   "materials": [
     {
-      "tex": "furniture/painted_wood_worn_a",
-      "color": "#8c7258",
-      "roughness": 0.78,
+      "tex": "furniture/rubberwood_worn_a",
+      "color": "#c89c68",
+      "roughness": 0.68,
       "metalness": 0.0
     },
     {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#614b38",
-      "roughness": 0.82,
+      "tex": "furniture/painted_wood_worn_a",
+      "color": "#b48a5c",
+      "roughness": 0.72,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "weathered_oak",
+      "name": "courtyard_sunbleached",
       "partColors": [
-        "#8c7258",
-        "#614b38"
+        "#c89c68",
+        "#b48a5c"
       ]
     },
     {
-      "name": "bleached_teak",
+      "name": "weathered_mango",
       "partColors": [
-        "#9c876e",
-        "#705d49"
+        "#bc8c58",
+        "#a47648"
       ]
     },
     {
-      "name": "faded_blue",
+      "name": "chuna_dusted",
       "partColors": [
-        "#63757d",
-        "#49565c"
+        "#d4bc98",
+        "#baa27e"
+      ]
+    },
+    {
+      "name": "aged_sheesham",
+      "partColors": [
+        "#a67448",
+        "#8e603a"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.052,
-        0.22
-      ],
+      "name": "plank_a",
       "pos": [
-        -0.15,
-        0.026,
-        0.0
+        0,
+        0.066,
+        0.065
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.42,
+        0.026,
+        0.124
+      ],
+      "mat": 0
     },
     {
       "op": "box",
+      "name": "plank_b",
+      "pos": [
+        0,
+        0.066,
+        -0.065
+      ],
       "size": [
         0.42,
-        0.028,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.066,
-        0.0
+        0.026,
+        0.124
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "runners",
+      "pos": [
+        0.155,
+        0.026,
+        0
+      ],
+      "size": [
+        0.048,
+        0.052,
+        0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.052,
-        0.22
-      ],
+      "name": "plank_a",
       "pos": [
-        -0.15,
-        0.026,
-        0.0
+        0,
+        0.066,
+        0.065
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.42,
+        0.026,
+        0.124
+      ],
+      "mat": 0
     },
     {
       "op": "box",
+      "name": "plank_b",
+      "pos": [
+        0,
+        0.066,
+        -0.065
+      ],
       "size": [
         0.42,
-        0.028,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.066,
-        0.0
+        0.026,
+        0.124
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "runners",
+      "pos": [
+        0.155,
+        0.026,
+        0
+      ],
+      "size": [
+        0.048,
+        0.052,
+        0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "plank_a",
+      "pos": [
+        0,
+        0.066,
+        0.065
+      ],
       "size": [
         0.42,
-        0.08,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.04,
-        0.0
+        0.026,
+        0.124
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "plank_b",
+      "pos": [
+        0,
+        0.066,
+        -0.065
+      ],
+      "size": [
+        0.42,
+        0.026,
+        0.124
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "runners",
+      "pos": [
+        0.155,
+        0.026,
+        0
+      ],
+      "size": [
+        0.048,
+        0.052,
+        0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "notes": "Weathered everyday kitchen/courtyard wooden seating pata used while chopping vegetables, washing, or tending a chulha."

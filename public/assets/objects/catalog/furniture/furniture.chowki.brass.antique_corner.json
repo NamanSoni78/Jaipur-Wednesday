@@ -21,229 +21,232 @@
   "materials": [
     {
       "tex": "furniture/sheesham_wood_a",
-      "color": "#6e4120",
-      "roughness": 0.56,
+      "color": "#b87a44",
+      "roughness": 0.5,
       "metalness": 0.0
     },
     {
       "tex": "furniture/brass_aged_a",
-      "color": "#c99f42",
-      "roughness": 0.36,
-      "metalness": 0.84
+      "color": "#ecc868",
+      "roughness": 0.28,
+      "metalness": 0.82
     },
     {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#522e14",
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#a66c3c",
       "roughness": 0.58,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "antique_sheesham",
+      "name": "sheesham_brass",
       "partColors": [
-        "#6e4120",
-        null,
-        "#522e14"
+        "#b87a44",
+        "#ecc868",
+        "#a66c3c"
       ]
     },
     {
-      "name": "dark_teak",
+      "name": "teak_antique_gold",
       "partColors": [
-        "#54321a",
-        null,
-        "#3b2210"
+        "#c48a4e",
+        "#e0b858",
+        "#a66c3c"
       ]
     },
     {
-      "name": "distressed_maroon",
+      "name": "rosewood_copper",
       "partColors": [
-        "#6e2e2a",
-        null,
-        "#4d1e1b"
+        "#94543c",
+        "#dc9460",
+        "#a66c3c"
+      ]
+    },
+    {
+      "name": "mango_bright_brass",
+      "partColors": [
+        "#cc965a",
+        "#f0d076",
+        "#a66c3c"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.042,
-        0.15,
-        0.042
-      ],
+      "name": "top_slab",
       "pos": [
-        -0.16,
-        0.075,
-        0.16
+        0,
+        0.158,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
-        0.042,
-        0.15,
-        0.042
-      ],
-      "pos": [
-        -0.16,
-        0.075,
-        -0.16
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.38,
-        0.055,
-        0.022
-      ],
-      "pos": [
-        0.0,
-        0.122,
-        0.18
-      ],
-      "mat": 2,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.022,
-        0.055,
-        0.36
-      ],
-      "pos": [
-        -0.18,
-        0.122,
-        0.0
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.44,
-        0.03,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.165,
-        0.0
+        0.43,
+        0.036,
+        0.43
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.38,
-        0.008,
-        0.38
-      ],
+      "name": "apron",
       "pos": [
-        0.0,
-        0.178,
-        0.0
+        0,
+        0.12,
+        0
+      ],
+      "size": [
+        0.37,
+        0.044,
+        0.37
       ],
       "mat": 2
     },
     {
       "op": "box",
-      "size": [
-        0.07,
-        0.036,
-        0.07
-      ],
+      "name": "brass_corner_plates_f",
       "pos": [
-        -0.185,
+        0.188,
         0.164,
-        0.185
+        0.188
+      ],
+      "size": [
+        0.068,
+        0.042,
+        0.068
       ],
       "mat": 1,
       "mirror": "x"
     },
     {
       "op": "box",
-      "size": [
-        0.07,
-        0.036,
-        0.07
-      ],
+      "name": "brass_corner_plates_b",
       "pos": [
-        -0.185,
+        0.188,
         0.164,
-        -0.185
+        -0.188
+      ],
+      "size": [
+        0.068,
+        0.042,
+        0.068
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "brass_center_medallion",
+      "pos": [
+        0,
+        0.178,
+        0
+      ],
+      "size": [
+        0.12,
+        0.006,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "legs_f",
+      "pos": [
+        0.165,
+        0.062,
+        0.165
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.022,
+        0.124
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "legs_b",
+      "pos": [
+        0.165,
+        0.062,
+        -0.165
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.022,
+        0.124
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.15,
-        0.045
-      ],
+      "name": "top_slab",
       "pos": [
-        -0.16,
-        0.075,
-        0.16
+        0,
+        0.158,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
-        0.045,
-        0.15,
-        0.045
-      ],
-      "pos": [
-        -0.16,
-        0.075,
-        -0.16
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.44,
-        0.06,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.15,
-        0.0
+        0.43,
+        0.036,
+        0.43
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "size": [
+        0.37,
+        0.044,
+        0.37
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.44,
-        0.18,
-        0.44
-      ],
+      "name": "top_slab",
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.158,
+        0
+      ],
+      "size": [
+        0.43,
+        0.036,
+        0.43
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "size": [
+        0.37,
+        0.044,
+        0.37
+      ],
+      "mat": 2
     }
   ],
   "notes": "Heirloom Rajasthani wooden chowki reinforced with embossed brass corner caps and stout square feet."

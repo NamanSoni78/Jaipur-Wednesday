@@ -19,167 +19,182 @@
   ],
   "materials": [
     {
-      "tex": "furniture/sheesham_wood_a",
-      "color": "#784b2a",
-      "roughness": 0.54,
+      "tex": "furniture/teak_polished_a",
+      "color": "#c48a50",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#59351b",
-      "roughness": 0.58,
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#ae7440",
+      "roughness": 0.56,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "sheesham",
+      "name": "honey_teak_round",
       "partColors": [
-        "#784b2a",
-        "#59351b"
+        "#c48a50",
+        "#ae7440"
       ]
     },
     {
-      "name": "mango",
+      "name": "sheesham_round",
       "partColors": [
-        "#9c6f40",
-        "#785028"
+        "#a66c3e",
+        "#8e5832"
       ]
     },
     {
-      "name": "walnut",
+      "name": "mango_natural",
       "partColors": [
-        "#523522",
-        "#3b2415"
+        "#d29e64",
+        "#ba864e"
+      ]
+    },
+    {
+      "name": "red_lacquer_rim",
+      "partColors": [
+        "#c2864c",
+        "#a84438"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
+      "name": "round_top",
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0,
       "size": [
+        0.215,
         0.22,
-        0.22,
-        0.032
+        0.036
       ],
-      "pos": [
-        0.0,
-        0.164,
-        0.0
-      ],
-      "seg": 14,
-      "mat": 0
+      "seg": 8
     },
     {
       "op": "cyl",
-      "size": [
-        0.18,
-        0.18,
-        0.026
-      ],
+      "name": "under_ring",
       "pos": [
-        0.0,
-        0.138,
-        0.0
+        0,
+        0.13,
+        0
       ],
-      "seg": 12,
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.022,
-        0.016,
-        0.145
-      ],
-      "pos": [
-        -0.11,
-        0.072,
-        0.11
-      ],
-      "seg": 7,
       "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.175,
+        0.175,
+        0.028
+      ],
+      "seg": 8
     },
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.016,
-        0.145
-      ],
+      "name": "turned_legs_f",
       "pos": [
-        -0.11,
-        0.072,
-        -0.11
+        0.115,
+        0.062,
+        0.115
       ],
-      "seg": 7,
-      "mat": 1,
-      "mirror": "x"
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.024,
+        0.018,
+        0.124
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "turned_legs_b",
+      "pos": [
+        0.115,
+        0.062,
+        -0.115
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.024,
+        0.018,
+        0.124
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "cyl",
-      "size": [
-        0.22,
-        0.22,
-        0.04
-      ],
+      "name": "round_top",
       "pos": [
-        0.0,
+        0,
         0.16,
-        0.0
+        0
       ],
-      "seg": 10,
-      "mat": 0
+      "mat": 0,
+      "size": [
+        0.215,
+        0.22,
+        0.036
+      ],
+      "seg": 4
     },
     {
-      "op": "box",
-      "size": [
-        0.04,
-        0.14,
-        0.04
-      ],
+      "op": "cyl",
+      "name": "under_ring",
       "pos": [
-        -0.11,
-        0.07,
-        0.11
+        0,
+        0.13,
+        0
       ],
       "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
-        0.04,
-        0.14,
-        0.04
+        0.175,
+        0.175,
+        0.028
       ],
-      "pos": [
-        -0.11,
-        0.07,
-        -0.11
-      ],
-      "mat": 1,
-      "mirror": "x"
+      "seg": 4
     }
   ],
   "lod2": [
     {
       "op": "cyl",
-      "size": [
-        0.22,
-        0.2,
-        0.18
-      ],
+      "name": "round_top",
       "pos": [
-        0.0,
-        0.09,
-        0.0
+        0,
+        0.16,
+        0
       ],
-      "seg": 8,
-      "mat": 0
+      "mat": 0,
+      "size": [
+        0.215,
+        0.22,
+        0.036
+      ],
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "name": "under_ring",
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 1,
+      "size": [
+        0.175,
+        0.175,
+        0.028
+      ],
+      "seg": 4
     }
   ],
   "notes": "Circular solid sheesham low wooden chowki stool/stand on 4 turned legs for puja, plants, or floor seating."

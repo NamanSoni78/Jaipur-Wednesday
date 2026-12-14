@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "furniture/almirah_steel_worn_a",
-      "color": "#4e5862",
-      "roughness": 0.5,
-      "metalness": 0.74
+      "color": "#7e91a2",
+      "roughness": 0.4,
+      "metalness": 0.38
     },
     {
       "tex": "furniture/cotton_blockprint_a",
@@ -51,7 +51,7 @@
     {
       "name": "hostel_mixed_a",
       "partColors": [
-        "#4e5862",
+        "#7e91a2",
         "#d6ccb8",
         "#cad4dc",
         "#9e3f3b",
@@ -61,7 +61,7 @@
     {
       "name": "hostel_mixed_b",
       "partColors": [
-        "#3a4c62",
+        "#7e91a2",
         "#d8ded4",
         "#dfd4c4",
         "#325274",
@@ -71,7 +71,7 @@
     {
       "name": "hostel_mixed_c",
       "partColors": [
-        "#4e5644",
+        "#7e91a2",
         "#e0d4c6",
         "#d2d8e0",
         "#b88232",
@@ -501,136 +501,189 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.04,
-        1.76,
-        0.04
+        0.02,
+        0.02,
+        1.76
       ],
       "pos": [
         -0.46,
         0.88,
         -0.96
       ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        1.76,
-        0.04
+        0.92,
+        0.05,
+        1.92
       ],
       "pos": [
-        -0.46,
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        1.31,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.88,
-        0.96
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.9,
-        0.16,
-        1.9
+        0.13,
+        1.88
       ],
       "pos": [
         0.0,
-        0.43,
+        0.44,
         0.0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.9,
-        0.16,
-        1.9
+        0.88,
+        0.13,
+        1.88
       ],
       "pos": [
         0.0,
-        1.39,
-        0.0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
         1.4,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1,
         0.4
       ],
       "pos": [
-        0.48,
-        0.7,
-        0.67
+        0.0,
+        0.555,
+        0.62
       ],
-      "mat": 0
+      "mat": 3
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.045,
-        1.76,
-        0.045
+        0.02,
+        0.02,
+        1.76
       ],
       "pos": [
         -0.46,
         0.88,
         -0.96
       ],
+      "seg": 4,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "capped": false
     },
     {
       "op": "box",
       "size": [
-        0.045,
-        1.76,
-        0.045
+        0.92,
+        0.05,
+        1.92
       ],
       "pos": [
-        -0.46,
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        1.31,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.88,
-        0.96
+        0.13,
+        1.88
       ],
-      "mat": 0,
-      "mirror": "x"
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.9,
-        0.18,
-        1.9
+        0.88,
+        0.13,
+        1.88
       ],
       "pos": [
         0.0,
-        0.43,
+        1.4,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.9,
-        0.18,
-        1.9
-      ],
-      "pos": [
-        0.0,
-        1.39,
-        0.0
-      ],
-      "mat": 2
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     }
   ],
   "notes": "Dressed 2-tier Jaipur hostel/coaching-center steel bunk bed with mismatched student bedsheets on upper and lower mattresses, twin pillows, and folded razai."

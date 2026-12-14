@@ -18,55 +18,55 @@
   ],
   "materials": [
     {
-      "tex": "furniture/sheesham_wood_a",
-      "color": "#845634",
+      "color": "#d4a472",
+      "metalness": 0.0,
+      "roughness": 0.46,
+      "tex": "furniture/teak_polished_a"
+    },
+    {
+      "color": "#b47c4c",
+      "metalness": 0.0,
       "roughness": 0.5,
-      "metalness": 0.0
+      "tex": "furniture/teak_polished_a"
     },
     {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#684226",
-      "roughness": 0.54,
-      "metalness": 0.0
+      "color": "#e2b85c",
+      "metalness": 0.65,
+      "roughness": 0.3
     },
     {
-      "tex": "furniture/brass_aged_a",
-      "color": "#c29c4a",
-      "roughness": 0.36,
-      "metalness": 0.82
+      "color": "#f2eadc",
+      "metalness": 0.0,
+      "roughness": 0.9,
+      "tex": "furniture/cushion_quilted_a"
     }
   ],
   "variants": [
     {
-      "name": "honey_sheesham",
+      "name": "Honey Teak",
       "partColors": [
-        "#9c6a3d",
-        "#7e532e",
-        null
+        "#d4a472",
+        "#b47c4c",
+        "#e2b85c",
+        "#f2eadc"
       ]
     },
     {
-      "name": "walnut_brown",
+      "name": "Sheesham",
       "partColors": [
-        "#5c3b24",
-        "#472c1a",
-        null
+        "#b87c4e",
+        "#945e36",
+        "#dfb452",
+        "#ede3d2"
       ]
     },
     {
-      "name": "teak_warm",
+      "name": "Natural Pine",
       "partColors": [
-        "#845634",
-        "#684226",
-        null
-      ]
-    },
-    {
-      "name": "mahogany",
-      "partColors": [
-        "#663026",
-        "#4e231c",
-        null
+        "#e0bc8a",
+        "#c49a68",
+        "#d8b058",
+        "#f6f0e4"
       ]
     }
   ],
@@ -181,66 +181,170 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        1.88
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.14
+      ],
+      "pos": [
+        0.5,
+        0.2,
+        0.42
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.14
+      ],
+      "pos": [
+        0.5,
+        0.2,
+        -0.42
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
+        0.96,
+        0.05,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
         1.0,
-        0.37,
+        0.32,
         1.96
       ],
       "pos": [
         0.0,
-        0.185,
+        0.21,
         0.02
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         1.02,
         0.9,
-        0.07
+        0.065
       ],
       "pos": [
         0.0,
         0.45,
         -0.985
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        1.88
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.04
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.0,
-        0.37,
-        1.96
+        0.96,
+        0.05,
+        1.92
       ],
       "pos": [
         0.0,
-        0.185,
+        0.025,
         0.02
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        1.02,
-        0.9,
-        0.07
+        1.0,
+        0.32,
+        1.96
       ],
       "pos": [
         0.0,
-        0.45,
-        -0.985
+        0.21,
+        0.02
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        1.88
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.04
+      ],
+      "mat": 3
     }
   ],
   "notes": "Indian single box-storage bed (3x6.5 ft) with recessed plinth, lift-top storage cavity, and paneled solid wood headboard."

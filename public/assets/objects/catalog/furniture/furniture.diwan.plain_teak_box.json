@@ -18,249 +18,302 @@
   ],
   "materials": [
     {
-      "tex": "samples/teak_panel_a",
-      "color": "#7a4e28",
-      "roughness": 0.5,
+      "tex": "furniture/teak_polished_a",
+      "color": "#c0864c",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
-      "tex": "samples/teak_panel_b",
-      "color": "#643e20",
-      "roughness": 0.54,
+      "tex": "furniture/cushion_quilted_a",
+      "color": "#e6d8be",
+      "roughness": 0.85,
       "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#e4be62",
+      "roughness": 0.3,
+      "metalness": 0.8
     }
   ],
   "variants": [
     {
-      "name": "honey_teak",
+      "name": "honey_teak_cream",
       "partColors": [
-        "#855830",
-        "#6e4624"
+        "#c0864c",
+        "#e6d8be",
+        "#e4be62"
       ]
     },
     {
-      "name": "dark_sheesham",
+      "name": "sheesham_ochre",
       "partColors": [
-        "#5c3920",
-        "#4a2d18"
+        "#9e663c",
+        "#dcc088",
+        "#e4be62"
       ]
     },
     {
-      "name": "warm_walnut",
+      "name": "walnut_terracotta",
       "partColors": [
-        "#6e4a30",
-        "#583a24"
+        "#8c5c3a",
+        "#cc7858",
+        "#e4be62"
+      ]
+    },
+    {
+      "name": "mango_sage",
+      "partColors": [
+        "#cc9a62",
+        "#9eb496",
+        "#e4be62"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        1.82,
-        0.06,
-        0.8
-      ],
+      "name": "box_base",
       "pos": [
-        0.0,
-        0.03,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.88,
-        0.28,
-        0.86
-      ],
-      "pos": [
-        0.0,
+        0,
         0.2,
-        0.0
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3.0,
-          1.0
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.9,
-        0.032,
-        0.88
-      ],
-      "pos": [
-        0.0,
-        0.356,
-        0.0
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3.0,
-          1.0
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.8064,
-        0.2,
-        0.02
-      ],
-      "pos": [
-        -0.4416,
-        0.2,
-        0.435
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        1.88,
-        0.36,
-        0.05
-      ],
-      "pos": [
-        0.0,
-        0.52,
-        -0.405
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3.0,
-          1.0
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.05,
-        0.234,
-        0.84
-      ],
-      "pos": [
-        -0.915,
-        0.457,
-        0.0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    }
-  ],
-  "lod1": [
-    {
-      "op": "box",
-      "size": [
-        1.82,
-        0.06,
-        0.8
-      ],
-      "pos": [
-        0.0,
-        0.03,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.88,
-        0.28,
-        0.86
-      ],
-      "pos": [
-        0.0,
-        0.2,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.88,
-        0.36,
-        0.05
-      ],
-      "pos": [
-        0.0,
-        0.52,
-        -0.405
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.05,
-        0.234,
-        0.84
-      ],
-      "pos": [
-        -0.915,
-        0.457,
-        0.0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
       "size": [
         1.88,
         0.32,
         0.86
       ],
-      "pos": [
-        0.0,
-        0.2,
-        0.0
-      ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        1.88,
-        0.36,
-        0.06
-      ],
+      "name": "plinth_feet_f",
       "pos": [
-        0.0,
-        0.52,
-        -0.405
+        0.84,
+        0.025,
+        0.36
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
+        0.12,
         0.05,
-        0.234,
-        0.84
-      ],
-      "pos": [
-        -0.915,
-        0.457,
-        0.0
+        0.12
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "plinth_feet_b",
+      "pos": [
+        0.84,
+        0.025,
+        -0.36
+      ],
+      "size": [
+        0.12,
+        0.05,
+        0.12
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "drawer_fronts",
+      "pos": [
+        0.45,
+        0.2,
+        0.435
+      ],
+      "size": [
+        0.84,
+        0.24,
+        0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "name": "drawer_knobs",
+      "pos": [
+        0.45,
+        0.21,
+        0.452
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.018,
+        0.014,
+        0.022
+      ],
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "name": "back_panel",
+      "pos": [
+        0,
+        0.52,
+        -0.41
+      ],
+      "size": [
+        1.9,
+        0.36,
+        0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "back_crest",
+      "pos": [
+        0,
+        0.705,
+        -0.41
+      ],
+      "size": [
+        1.92,
+        0.03,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "side_arms",
+      "pos": [
+        0.92,
+        0.47,
+        0
+      ],
+      "size": [
+        0.06,
+        0.26,
+        0.88
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "arm_caps",
+      "pos": [
+        0.92,
+        0.605,
+        0
+      ],
+      "size": [
+        0.08,
+        0.03,
+        0.9
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "gadda_pad",
+      "pos": [
+        0,
+        0.41,
+        0.02
+      ],
+      "size": [
+        1.78,
+        0.1,
+        0.8
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "name": "box_base",
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "size": [
+        1.88,
+        0.32,
+        0.86
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "gadda_pad",
+      "pos": [
+        0,
+        0.41,
+        0.02
+      ],
+      "size": [
+        1.78,
+        0.1,
+        0.8
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "name": "box_base",
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "size": [
+        1.88,
+        0.32,
+        0.86
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "gadda_pad",
+      "pos": [
+        0,
+        0.41,
+        0.02
+      ],
+      "size": [
+        1.78,
+        0.1,
+        0.8
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
     }
   ],
   "notes": "Unadorned solid teak box-diwan frame (1.92m W x 0.72m H x 0.90m D) ready for bedding or bare summer lounging, with recessed plinth base, molded top deck, and low wooden back and side rails."

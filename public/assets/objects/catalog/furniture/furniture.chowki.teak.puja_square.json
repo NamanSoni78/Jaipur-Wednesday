@@ -19,202 +19,230 @@
   ],
   "materials": [
     {
-      "tex": "samples/teak_panel_a",
-      "color": "#754724",
-      "roughness": 0.52,
+      "tex": "furniture/teak_polished_a",
+      "color": "#c68a4e",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "furniture/carved_wood_relief_a",
-      "color": "#573116",
-      "roughness": 0.58,
+      "color": "#b47840",
+      "roughness": 0.56,
       "metalness": 0.0
     },
     {
-      "tex": "samples/teak_panel_b",
-      "color": "#573116",
-      "roughness": 0.56,
-      "metalness": 0.0
+      "tex": "furniture/brass_aged_a",
+      "color": "#e8c464",
+      "roughness": 0.28,
+      "metalness": 0.8
     }
   ],
   "variants": [
     {
-      "name": "warm_teak",
+      "name": "puja_honey_teak",
       "partColors": [
-        "#754724",
-        "#573116",
-        "#573116"
+        "#c68a4e",
+        "#b47840",
+        "#e8c464"
       ]
     },
     {
-      "name": "dark_walnut",
+      "name": "sheesham_temple",
       "partColors": [
-        "#52331e",
-        "#3b2313",
-        "#3b2313"
+        "#a66c3e",
+        "#945a32",
+        "#e8c464"
       ]
     },
     {
-      "name": "honey_sheesham",
+      "name": "saffron_stained",
       "partColors": [
-        "#966638",
-        "#754d27",
-        "#754d27"
+        "#d29648",
+        "#be8038",
+        "#e8c464"
+      ]
+    },
+    {
+      "name": "red_sandalwood",
+      "partColors": [
+        "#a8543c",
+        "#944632",
+        "#e8c464"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.026,
-        0.02,
-        0.13
-      ],
-      "pos": [
-        -0.15,
-        0.065,
-        0.15
-      ],
-      "seg": 8,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.026,
-        0.02,
-        0.13
-      ],
-      "pos": [
-        -0.15,
-        0.065,
-        -0.15
-      ],
-      "seg": 8,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
       "op": "box",
-      "size": [
-        0.36,
-        0.055,
-        0.022
-      ],
+      "name": "top_deck",
       "pos": [
-        0.0,
-        0.102,
-        0.17
+        0,
+        0.142,
+        0
       ],
-      "mat": 1,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.022,
-        0.055,
-        0.34
-      ],
-      "pos": [
-        -0.17,
-        0.102,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.42,
-        0.03,
+        0.032,
         0.42
-      ],
-      "pos": [
-        0.0,
-        0.145,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
       "size": [
         0.36,
-        0.008,
+        0.042,
         0.36
       ],
-      "pos": [
-        0.0,
-        0.158,
-        0.0
-      ],
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "turned_feet_f",
+      "pos": [
+        0.155,
+        0.052,
+        0.155
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.025,
+        0.019,
+        0.104
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "turned_feet_b",
+      "pos": [
+        0.155,
+        0.052,
+        -0.155
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.025,
+        0.019,
+        0.104
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "brass_studs_f",
+      "pos": [
+        0.12,
+        0.106,
+        0.184
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "brass_studs_b",
+      "pos": [
+        0.12,
+        0.106,
+        -0.184
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.13,
-        0.045
-      ],
+      "name": "top_deck",
       "pos": [
-        -0.15,
-        0.065,
-        0.15
+        0,
+        0.142,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.13,
-        0.045
-      ],
-      "pos": [
-        -0.15,
-        0.065,
-        -0.15
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.42,
-        0.06,
+        0.032,
         0.42
       ],
-      "pos": [
-        0.0,
-        0.13,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
+      "size": [
+        0.36,
+        0.042,
+        0.36
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "top_deck",
+      "pos": [
+        0,
+        0.142,
+        0
+      ],
       "size": [
         0.42,
-        0.16,
+        0.032,
         0.42
       ],
-      "pos": [
-        0.0,
-        0.08,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
+      "size": [
+        0.36,
+        0.042,
+        0.36
+      ],
+      "mat": 1
     }
   ],
   "notes": "Low 16cm square carved teakwood puja/idol chowki with short turned corner legs and carved border."
