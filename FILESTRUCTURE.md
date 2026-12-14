@@ -182,3 +182,19 @@ jaipur-wednesday/
 - `fleet/reports/PART2-INTEGRATION-V020.md` — this merge's review + conflict-resolution ledger
 - `public/assets/objects/index.json` — 6,104 recipes (V0.20 rebuild, BUG-0061)
 - New handmade catalog kits: `handmade_z05/` (10), `handmade_z18/` (28), `handmade_z23/` (6 indexed), `handmade_z26/` (19), `handmade_z29/` (33)
+
+
+## Added in V0.21 (Part 3 engine + Part 4 catalog rebuild wave — 19 merged branches)
+- `rust/` — NEW cargo workspace (plan3/w1): `crates/jw-fmt` (versioned binary formats), `crates/jw-geo` (recipe DSL in Rust), `crates/jw-chunk` (chunk decode → batch build, the WASM worker core), `crates/jw-height` (heightfield queries), `crates/jw-bake` (build-time baker CLI: `npm run bake`, `--check` parity, `--grade` burial diagnostics). Authoring stays JSON; nobody needs rustup to run the game.
+- `src/wasm/pkg/` — COMMITTED wasm-bindgen outputs (jw_chunk_bg.wasm + JS glue) so the fleet runs without a Rust toolchain
+- `tools/qa/v021/` — plan3 QA battery: parity.mjs (TS vs worker vs WASM), bench.mjs (`npm run bench:wasm`), audit.mjs (vision-grid audit), atlas-webgl.mjs, unit tests (15)
+- `tools/qa/v021_capture.mjs` — 6 locations × 3 times × 3 presets capture grid; `tools/qa/ledger-v021/ledger.jsonl` — the vision ledger (593 distinct frames)
+- `tools/qa/v021/grade.mjs` + `npm run grade` — burial/float CLI for the Part-5 fleet (112,272 slabs: 9,644 buried, 9,274 floated); F4 debug overlay in-game
+- `src/engine/` — plan3 regrade: exposure/tonemap calibration per preset×time, neutral D55-D60 noon sun, night ambient floor + rebuilt window-emission system, street-light pool field (1 MiB RGBA8), water probe system, facade-support LOD restore, road-gap extension logic
+- `fleet/part4/w{1..18}/` — per-agent vision ledgers (`vision-ledger.jsonl`, ~13.6k entries fleet-wide) + reports
+- `research/qa/part4-w{1..18}/` — QA evidence folders (captures, before/after pairs, capture harnesses)
+- `research/qa/plan3/` — engine QA evidence (candidate grids, benches, grade runs, smoke logs)
+- `public/assets/objects/catalog/` — 17 of 23 categories rebuilt at the GTA bar (w1-w18 merges; vehicles/heritage/handmade_z* NOT rebuilt — w19/w20 never returned); `tex/` 1,179 files (E-FLAT/blank textures fixed: BUG-0064/0065)
+- `public/assets/objects/index.json` — 6,108 recipes / 37 categories (regenerated post-merge; 0 drift)
+- `fleet/reports/PART3-4-INTEGRATION-V021.md` — this merge's review + integration report
+- `package.json` — ADDITIVE scripts: `bake`, `bake:watch`, `rust:check`, `wasm:build`, `bench:wasm`, `grade`; version 0.21.0

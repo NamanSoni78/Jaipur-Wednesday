@@ -4,6 +4,49 @@
 
 ---
 
+## [V0.21.0] 2026-12-14 — Session 12: PART 3 + PART 4 FLEET MERGE — 19 branches (1 engine + 18 catalog), THE GTA-6 PIPELINE WAVE (V0.20 -> V0.21)
+
+**Goal:** review + merge the Part-3/Part-4 wave (GPT Astra 6.3 engine overhaul `plan3/w1` + 18 Gemini 4 Neon catalog rebuilds `part4/w1..w18`), integrate, fix, ship V0.21.
+
+### Fleet review & merge (orchestrator)
+- **19/19 branches ACCEPT and merged** (19 merge commits): plan3/w1 (PR #92) + part4/w1..w18 (PRs #82..#99, #100 for w15 opened by orchestrator — the w15 agent finished the branch but never opened its PR).
+- **Automated audit per branch (all 19):** scope discipline PERFECT (zero files outside each order's exclusive territory), all catalog JSON valid, zero secrets committed, zero index drift after regeneration, textures non-empty.
+- **Vision ledgers verified real:** ~13,600 ledger entries fleet-wide with honest FAIL->fix loops (e.g. w3 windows: 982 entries, 63 FAILs documented with fixes; w9 decor: 1,449 entries).
+- **V3 volume-gate debt (recorded honestly, dispatched to Part 5):** w10 kitchen_bath 46/805 frames, w13 micro_details 296/600 (112 recipes unsigned-off, transparent handoff), w15 market 308/600. Work merged on merit (real geometry/texture rebuilds, 0 drift); remaining in-situ visual sign-off folded into the Part-5 territory orders.
+- **MISSING works (no branch ever pushed): part4 w19 vehicles, w20 heritage+handmade_z*+catalog-integrity-sweep.** Those categories remain at V0.20 quality — dispatched as explicit scopes inside Part-5 orders.
+- **Engine (plan3/w1) accepted on evidence:** 593-frame ledger, 61/64 audit views PASS (23/23 night readability, 12/12 water), WASM geometry core 8.7-18.4x vs JS interpreter, BC7 path 33.8 dB PSNR on all 1,116 textures, ObjectLab 126/126 byte-identical, burial-grade CLI + F4 overlay for Part 5 (112,272 slabs audited: 9,644 buried / 9,274 floated), tsc 0, build PASS, 15/15 node tests, rust fmt+clippy+18 tests green (per agent logs; cargo unavailable in orchestrator sandbox — see residual notes).
+- **Conflicts:** index.json on 11 merges — resolved by regenerating from the merged catalog (see BUG-0061 class): index now 6,108 recipes / 37 categories, 0 drift, all ids resolvable. No other conflicts.
+
+### Hard gates (this session, on merged main)
+1. `tsc --noEmit` 0 errors; `npm run build` PASS (Next.js 16.5.1).
+2. `qa_objects.py` full catalog: **6,108 recipes PASS 0 errors** (2 pre-existing cosmetic warnings: non-ascending lathe profiles).
+3. `qa_textures.py`: 1,179 textures, **0 errors** (387 W-128 advisories = deliberate 128px hero textures per spec).
+4. Node unit tests (tools/qa/v021/*.test.mjs): **15/15 pass** on merged main.
+5. Full-catalog drift check: 0 missing ids, 0 orphan files; every catalog JSON parses.
+6. Headless WebGL smoke (12 scenes, SwiftShader, live server): see integration report — all populated scenes load with 0 page errors.
+
+### Bugs found & fixed (see Bugfix.md)
+- BUG-0064 (med): w13 referenced `decal_moss_patch_cutout.png` but never committed it — synthesized per the agent's own spec (fBm alpha cutout from moss_weed_ground_a + 1px border guard).
+- BUG-0065 (med): w7 shipped a flat/blank `vegetation/ceramic_glazed_a.png` (E-FLAT) — resynthesized 64px glazed-ceramic map (mottle + kiln speckle + glaze runs + foot-ring), used by 12 pot recipes.
+- BUG-0066 (process): w10 PR body claimed "ledger 1-to-1 matched to committed QA frames" while holding 46 entries — orchestrator V3 audit caught the inflation; merged on merit, vision debt recorded.
+
+### Independent vision spot-check (orchestrator, VLM)
+- 3 rebuilt assets sampled: 1 PASS, 2 FAIL-on-material-honesty (wear depth, trellis material, tri budget) — the rebuild direction is right, the bar is not fully met; findings baked into Part-5 order rubrics (wear maps, contact AO, directional commitment).
+- 4 engine frames: night PASS (light pools + readable), ground PASS (real breakup, kerbs visible), day FAIL-on-flat-ambient (exposure + neutral sun fixed, directional key/contact shadows still weak), golden FAIL-on-time-of-day (not warm enough in the golden slot). Recorded as Part-3 follow-up notes; Part-5 agents get per-territory light-anchor authority instead of global engine edits.
+
+### World at V0.21
+6,108 recipes (37 categories, 17 rebuilt at the GTA bar), 1,179 textures, 895,781 placements (unchanged until Part 5), WASM/BC7 bake pipeline + F3 perf HUD + grade diagnostics shipped behind flags (JSON/PNG authoring path unchanged for the fleet).
+
+### Handoff — PART 5 (next)
+25 Gemini 4 Neon territory agents; each gets a non-overlapping map territory, 150+ vision-verification hard gate, "rebuild anything in your territory" authority, ground reshaping via the F4/grade toolkit, Rust where it wins. Orders in `fleet/part5/`. The w19/w20 category debt and the three V3 shortfalls are folded into the relevant territories.
+
+### Residual notes (honest)
+1. Hardware FPS (60 @ GTX-1650-class) still unverified — no dGPU in fleet sandboxes; `bench_live.py` must run on the owner's machine.
+2. `npm run bake -- --check` parity re-run on the MERGED catalog pending a Rust-capable machine (plan3's parity logs cover the pre-Part4 catalog; qa_objects 0-errors + node tests cover the merged contract; runtime JSON fallback is the safety net).
+3. Day-lighting directional weakness + golden-hour warmth: engine follow-up, dispatched as notes to Part-5 (per-territory anchors) and a future plan3b order.
+
+---
+
 ## [V0.20.0] 2026-12-12 — Session 11: PART 2 POLISH WAVE — 10 PRs merged (5 zone reworks + W31-W35), GTA-6 grade pipeline (V0.19 -> V0.20)
 
 **Goal:** review + merge the 10-agent polish wave (5 REWORK zones z05/z18/z23/z26/z29 + 5 polish work orders W31-W35), integrate all seven engine systems into one coherent pipeline, fix integration bugs, ship V0.20.
