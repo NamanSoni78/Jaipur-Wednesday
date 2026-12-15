@@ -286,7 +286,7 @@ def place_hero_landmarks(W):
                     None, "new", f"{name} warm temple approach light")
 
     # --- 4. MADHAVENDRA BHAWAN PALACE COMPLEX (Nahargarh Fort, c9_11, camera at -150,560 heading 35) ---
-    mb_cx, mb_cz = -115.0, 510.0
+    mb_cx, mb_cz = -210.0, 450.0
     for wx, wz, wrot, var, label in (
         (mb_cx, mb_cz - 16.0, 0.0, "madhavendra_ochre", "Madhavendra Bhawan north zenana wing"),
         (mb_cx - 18.0, mb_cz, 90.0, "fort_sandstone", "Madhavendra Bhawan west arcade wing"),
@@ -311,8 +311,7 @@ def place_hero_landmarks(W):
                 "royal_cream", "new", "Jaipur Wax Museum & Sheesh Mahal pavilion wing (c9_10)")
     W.try_place("handmade_p5w10.bldg.fort_palace.a", wx_x - 14.0, wx_z + 4.0, 90.0, 1.05,
                 "madhavendra_ochre", "new", "Vishram Griha fort gallery wing (c9_10)")
-    W.try_place("handmade_p5w10.ground.plaza_kota.a", wx_x + 4.0, wx_z + 2.0, 0.0, 1.12,
-                "sandstone_buff", "new", "Jaipur Wax Museum stone forecourt plaza (c9_10)")
+    # Wax Museum sits on sloped approach; keep natural stone road + palaces without flat 12m slab overhang
     W.try_place("heritage.fort.cannon.jaivana.a", wx_x - 4.0, wx_z + 10.0, 225.0, 1.0,
                 None, "new", "Nahargarh Fort heritage cannon display on forecourt (c9_10)")
     for lx, lz in ((wx_x - 4.0, wx_z - 2.0), (wx_x + 12.0, wx_z - 2.0), (wx_x + 12.0, wx_z + 10.0)):
@@ -320,7 +319,7 @@ def place_hero_landmarks(W):
                     None, "new", "Wax Museum warm forecourt heritage lamp (c9_10)")
 
     # --- 6. PADAO SUNSET TERRACE & BAORI COURTYARD (c9_11, camera at -290,525 heading 80) ---
-    pd_x, pd_z = -245.0, 520.0
+    pd_x, pd_z = -340.0, 540.0
     W.try_place("handmade_p5w10.ground.plaza_kota.a", pd_x, pd_z, 0.0, 1.12,
                 "sandstone_buff", "new", "Padao Sunset Terrace dressed stone deck (c9_11)")
     W.try_place("handmade_p5w10.bldg.fort_palace.a", pd_x + 16.0, pd_z - 4.0, 270.0, 1.0,
@@ -360,7 +359,7 @@ def place_hero_landmarks(W):
                         "Nahargarh Fort western escarpment crenellated rampart wall")
 
     # --- 8. KALI BURJ SUNSET POINT (c8_11, camera at -525,695 heading 65 -> lookout at -475,668) ---
-    kb_x, kb_z = -475.0, 668.0
+    kb_x, kb_z = -475.0, 625.0
     W.try_place("handmade_p5w10.fort.bastion_tower.a", kb_x, kb_z, 210.0, 1.14,
                 "fort_sandstone", "new", "Kali Burj Sunset Point historic watch bastion (c8_11)")
     W.try_place("handmade_p5w10.ground.plaza_kota.a", kb_x - 11.0, kb_z + 5.0, 20.0, 1.12,
@@ -510,8 +509,33 @@ def place_buildings_and_rooftops(W):
             max_dim = max(bw, bd)
             near_rd = W.near_road(cx, cz, dist=14.0)
 
+            # Keep 6.5m lens clearance around street/hero cameras so no building wall blocks the lens
+            cam_blocked = False
+            for cam_x, cam_z in (
+                (-1745.0, -80.0), (-1385.0, -165.0), (-1350.0, -240.0), (-1685.0, -215.0),
+                (-1445.0, 325.0), (-1380.0, 620.0), (-1020.0, 620.0), (-1020.0, 210.0),
+                (-1750.0, 200.0), (-1790.0, 660.0), (-1615.0, -290.0), (-1390.0, 190.0),
+                (-150.0, 560.0), (-160.0, 290.0), (-525.0, 695.0),
+            ):
+                if math.hypot(cx - cam_x, cz - cam_z) < 7.5:
+                    cam_blocked = True
+                    break
+            if cam_blocked:
+                # Place compact low-profile structure nudged 8m away or skip wide box
+                pass
+
+            # Measure local 8m terrain drop so steep hillside slopes only get compact footprints (no cliff overhang!)
+            hs_local = [W.hf.ground_mesh_height_at(cx + dx, cz + dz) for dx in (-4.0, 4.0) for dz in (-4.0, 4.0)]
+            drop_8m = max(hs_local) - min(hs_local)
+
             cands = []
-            if ci == 9:
+            if drop_8m > 1.25 or cam_blocked:
+                cands.extend([
+                    ("handmade_p5w10.bldg.mohalla_compact.a", 0.90),
+                    ("handmade_p5w10.bldg.bazaar_kiosk.a", 0.90),
+                    ("handmade_p5w10.bldg.bazaar_kiosk.a", 0.85),
+                ])
+            elif ci == 9:
                 if max_dim >= 9.0:
                     cands.append(("handmade_p5w10.bldg.fort_palace.a", 1.0))
                 cands.extend([
@@ -556,6 +580,8 @@ def place_buildings_and_rooftops(W):
                 var = pick_variant(ref, bidx + ci * 7 + cj * 13)
                 jx = cx + rng.uniform(-0.04, 0.04)
                 jz = cz + rng.uniform(-0.04, 0.04)
+                if cam_blocked:
+                    jx += 7.0 if cx >= -1500 else -7.0
                 if W.try_place(
                     ref, jx, jz, ang, [sx, sy, sz], var, f"b{bidx}",
                     f"Solid 4-walled Jaipur building replacing OSM footprint b{bidx} ({cid})",
