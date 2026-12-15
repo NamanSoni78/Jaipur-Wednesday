@@ -519,3 +519,28 @@ Explicit border-stitch segments were locked first at every chunk boundary crossi
 | **G3d** Chunk bounds ($+25\text{ m}$ margin) | **PASS** (0 errors) | All coordinates inside $c16\_19$ envelope |
 | **G4** Road polyline coverage ($\le 8\text{ m}$) | **PASS** (0 errors, 0 warnings) | **426 / 426 (100.00%)**, 0 gaps |
 | **G6** Handmade heuristics (G6a/b/c) | **PASS** (0 warnings) | 0 repetition, variant-run, or grid-snap warnings |
+
+
+---
+
+## Part 5 W25 Rebuild — Look Bible, Ground War & Architectural Decisions
+
+### Custom Look Bible ("The Civic Garden & Tonk Road Spine")
+- **Statue Circle (`c10_19`):** Formal Makrana marble hero monument (`handmade_z30.statue.jai_singh_marble.a`) encircled by a new 12-segment honed Kota-stone promenade (`handmade_p5w25.plaza.kota_promenade.a`) and a warm amber-gold uplight ring (`handmade_p5w25.lighting.statue_circle_uplight_ring.a`) plus heritage double-lanterns. Surrounding C-Scheme bungalows along Bhagwandas Rd and Prithviraj Rd are enclosed by continuous 6 m cream/sandstone compound walls (`handmade_p5w25.wall.cscheme_compound_6m.a` + `walls_gates.wall.*`) with wrought-iron double gates, ending the "no walls" defect.
+- **Central Park (`c11_19`, `c12_19`):** Replaced bare default dirt under the park interior with 100+ lush emerald turf lawn pads (`handmade_p5w25.park.emerald_lawn_pad.a`), an elliptical terracotta-brick jogging track loop (`handmade_p5w25.park.jogging_track_seg.a`), monumental sandstone civic park gate arches (`handmade_p5w25.park.gate_arch_civic.a`) along Prithviraj Rd and Tonk Rd, and warm heritage chhatri/globe path lamps for readable night walks.
+- **Tonk Road South / Sawai Mansingh Rd (`c12_19`, `c13_19`):** High-contrast commercial spine framed by illuminated vertical neon showroom totems (`handmade_p5w25.commercial.tonk_neon_totem.a`), cobra smart streetlamps, and clean kerb-aligned asphalt slabs.
+- **Surya Hospitals, Bapu Nagar & Adarsh Nagar (`c13_19`–`c16_19`):** Transition from Civil Lines cream/sage into Jaipur terracotta-pink and ochre residential lanes with continuous perimeter compound walls, residential gates, and Part-4 in-situ street/courtyard props (`market`, `micro_details`, `kitchen_bath`).
+
+### What We Kept vs. Rebuilt
+- **Kept:** 100% of real Overture/OSM building footprints, street names, and all 19 `handmade_z30` hero monuments and architectural archetypes.
+- **Rebuilt:**
+  - Repaired all **1,076** G1 invalid variant references deterministically.
+  - Resolved all **728** G3a rotated-AABB overlaps across all 7 chunks (including cross-chunk seams) while preserving 100% G4 road coverage.
+  - Snapped all **2,613** road slabs and **3,476** non-road roots to exact `jw-height` 51×51 rendered ground triangles (`Bmid`: 65 -> **0**, `Ball`: 4 -> **0**, `Fmid`: 85 -> **2** [0.08%], `rootB`: 81 -> **0**, `rootF`: 8 -> **1**).
+  - Authored **7** new `handmade_p5w25` bespoke recipes (all LOD-built and QA-passed with 0 errors, 0 warnings) and added **718** collision-free showcase placements (`+444` walls/gates, `+226` `handmade_p5w25`, `+32` lights, `+16` Part-4 debt props).
+
+### Territory Seam Documentation (for Orchestrator Merge)
+- **West seam (`x = 0.0`, `c10_19` <-> `c09_19`):** Bhagwandas Rd and Prithviraj Rd exit cleanly at `x = 0` snapped to `jw-height` (`+0.025 m` above rendered mesh).
+- **North seam (`z = 3600.0`, `c10_19..c16_19` <-> `c10_18..c16_18`):** Tonk Rd (`c12_19`), Bhagwandas Rd (`c10_19`), Moti Doongri Rd (`c14_19`), and Adarsh Nagar Marg (`c16_19`) terminate cleanly inside `[3600, 4000]` with zero cross-chunk overhang.
+- **South seam (`z = 4000.0`, world edge / south neighbors):** All placements clamped strictly inside `z <= 3999.0`.
+- **East seam (`x = 2800.0`, `c16_19` <-> `c17_19`):** Adarsh Nagar lanes terminate cleanly inside `x <= 2799.0`.
