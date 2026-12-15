@@ -6,6 +6,7 @@ Computes world-space alt = elev(x, z) + dy from public/world/heightmap.bin
 and hides HUD chrome cleanly.
 """
 import argparse
+import base64
 import json
 import math
 import os
@@ -128,9 +129,9 @@ def wait_settled(page, timeout_s=65):
             else:
                 stable = 1
                 last_key = key
-            if stable >= 3:
+            if stable >= 2:
                 return info
-        time.sleep(1.0)
+        time.sleep(0.5)
     last_info["timeout"] = True
     return last_info
 
@@ -138,67 +139,108 @@ def wait_settled(page, timeout_s=65):
 def capture_batch(cameras, tods, out_dir, tier="low", rd=400, width=640, height=360, f4=False, skip_existing=True):
     os.makedirs(out_dir, exist_ok=True)
     results = []
-    with sync_playwright() as p:
-        for cam in cameras:
-            alt = round(elev(cam["pos"][0], cam["pos"][1]) + cam["dy"], 2)
-            cam_rd = rd if cam.get("cat") in ("skyline", "rooftop", "landmark", "intersection") else min(rd, 320)
-            for tod_name, tod_val in tods:
-                fname = f"{cam['id']}_{tod_name}{'_f4' if f4 else ''}.png"
-                out_path = os.path.join(out_dir, fname)
-                if skip_existing and os.path.exists(out_path) and os.path.getsize(out_path) > 5000:
-                    print(f"[SKIP] {fname}", flush=True)
-                    results.append({"file": out_path, "skipped": True})
-                    continue
+    def launch_browser(p):
+        return p.chromium.launch(
+            headless=True,
+            args=[
+                "--enable-webgl",
+                "--disable-background-timer-throttling",
+                "--use-gl=angle",
+                "--use-angle=swiftshader",
+                "--enable-unsafe-swiftshader",
+                "--ignore-gpu-blocklist",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+            ],
+        )
 
-                url = (
-                    f"{BASE_URL}/?pos={cam['pos'][0]},{cam['pos'][1]}"
-                    f"&alt={alt}&heading={cam['hdg']}&pitch={cam['pitch']}"
-                    f"&t={tod_val}&tier={tier}&rd={cam_rd}&auto=1&pr=1&doy=80&lunar=0.5"
-                )
-                for attempt in (1, 2):
-                    browser = p.chromium.launch(
-                        executable_path=CHROMIUM,
-                        headless=True,
-                        args=[
-                            "--enable-webgl",
-                            "--disable-background-timer-throttling",
-                            "--use-gl=angle",
-                            "--use-angle=swiftshader",
-                            "--enable-unsafe-swiftshader",
-                            "--ignore-gpu-blocklist",
-                            "--no-sandbox",
-                            "--disable-dev-shm-usage",
-                        ],
+    with sync_playwright() as p:
+        browser = None
+        ctx = None
+        shots_in_browser = 0
+        try:
+            for cam in cameras:
+                alt = round(elev(cam["pos"][0], cam["pos"][1]) + cam["dy"], 2)
+                cam_rd = min(rd, 280) if cam.get("cat") in ("skyline", "rooftop", "landmark", "intersection", "skyline_in", "skyline_out") else min(rd, 240)
+                for tod_name, tod_val in tods:
+                    fname = f"{cam['id']}_{tod_name}{'_f4' if f4 else ''}.png"
+                    out_path = os.path.join(out_dir, fname)
+                    if skip_existing and os.path.exists(out_path) and os.path.getsize(out_path) > 15000:
+                        print(f"[SKIP] {fname}", flush=True)
+                        results.append({"file": out_path, "skipped": True})
+                        continue
+
+                    url = (
+                        f"{BASE_URL}/?pos={cam['pos'][0]},{cam['pos'][1]}"
+                        f"&alt={alt}&heading={cam['hdg']}&pitch={cam['pitch']}"
+                        f"&t={tod_val}&tier={tier}&rd={cam_rd}&auto=1&pr=1&doy=80&lunar=0.5"
                     )
-                    t0 = time.time()
-                    try:
-                        ctx = browser.new_context(viewport={"width": width, "height": height})
-                        page = ctx.new_page()
-                        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                        page.add_style_tag(content=HIDE_HUD_CSS)
-                        info = wait_settled(page, timeout_s=70 if attempt == 1 else 95)
-                        tris = info.get("triangles") or 0
-                        if attempt == 1 and (info.get("timeout") or tris < 40000):
-                            print(f"[RETRY] {fname} tris={tris} timeout={info.get('timeout')}", flush=True)
-                            continue
-                        if f4:
-                            page.keyboard.press("F4")
-                            time.sleep(2.5)
-                        page.screenshot(path=out_path, timeout=90000)
-                        dt = time.time() - t0
-                        sz = os.path.getsize(out_path)
-                        print(f"[OK] {fname} ({dt:.1f}s, {sz//1024}KB) alt={alt} tris={tris} chunks={info.get('count')} timeout={info.get('timeout', False)}", flush=True)
-                        results.append({"file": out_path, "dt": round(dt, 1), "size": sz, "alt": alt, "info": info})
-                        break
-                    except Exception as e:
-                        print(f"[ERR] {fname} (try {attempt}): {e}", flush=True)
-                        if attempt == 2:
-                            results.append({"file": out_path, "error": str(e)})
-                    finally:
+                    for attempt in (1, 2):
+                        t0 = time.time()
+                        page = None
                         try:
-                            browser.close()
-                        except Exception:
-                            pass
+                            if browser is None or shots_in_browser >= 8:
+                                if browser is not None:
+                                    try:
+                                        browser.close()
+                                    except Exception:
+                                        pass
+                                browser = launch_browser(p)
+                                ctx = browser.new_context(viewport={"width": width, "height": height})
+                                shots_in_browser = 0
+                            page = ctx.new_page()
+                            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                            page.add_style_tag(content=HIDE_HUD_CSS)
+                            info = wait_settled(page, timeout_s=55 if attempt == 1 else 75)
+                            tris = info.get("triangles") or 0
+                            if attempt == 1 and (info.get("timeout") or tris < 35000):
+                                print(f"[RETRY] {fname} tris={tris} timeout={info.get('timeout')}", flush=True)
+                                shots_in_browser = 99  # force fresh browser on retry
+                                continue
+                            if f4:
+                                page.keyboard.press("F4")
+                                time.sleep(2.5)
+                                page.screenshot(path=out_path, timeout=45000, animations="disabled")
+                            else:
+                                data_url = page.evaluate("""() => new Promise(res => {
+                                    requestAnimationFrame(() => {
+                                        const c = document.querySelector('canvas');
+                                        res(c ? c.toDataURL('image/png') : null);
+                                    });
+                                })""")
+                                if not data_url or "," not in data_url:
+                                    raise RuntimeError("canvas.toDataURL returned empty")
+                                with open(out_path, "wb") as imgf:
+                                    imgf.write(base64.b64decode(data_url.split(",", 1)[1]))
+                            dt = time.time() - t0
+                            sz = os.path.getsize(out_path)
+                            shots_in_browser += 1
+                            if tris < 15000 or sz < 15000:
+                                print(f"[WARN-EMPTY] {fname} ({dt:.1f}s, {sz//1024}KB) tris={tris} — removing", flush=True)
+                                if os.path.exists(out_path):
+                                    os.remove(out_path)
+                                shots_in_browser = 99
+                                continue
+                            print(f"[OK] {fname} ({dt:.1f}s, {sz//1024}KB) alt={alt} tris={tris} chunks={info.get('count')} timeout={info.get('timeout', False)}", flush=True)
+                            results.append({"file": out_path, "dt": round(dt, 1), "size": sz, "alt": alt, "info": info})
+                            break
+                        except Exception as e:
+                            print(f"[ERR] {fname} (try {attempt}): {e}", flush=True)
+                            shots_in_browser = 99
+                            if attempt == 2:
+                                results.append({"file": out_path, "error": str(e)})
+                        finally:
+                            if page is not None:
+                                try:
+                                    page.close()
+                                except Exception:
+                                    pass
+        finally:
+            if browser is not None:
+                try:
+                    browser.close()
+                except Exception:
+                    pass
     return results
 
 
