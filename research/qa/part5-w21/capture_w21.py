@@ -2,8 +2,8 @@
 """Lean, fast persistent-page fixed-camera capture harness for Part 5 W21 (z26).
 
 Uses ONE loaded WebGL/WASM page and live `window.__jwSky.setCameraPos()` +
-`window.__jwSky.setTime()` calls. Uses time.sleep() instead of requestAnimationFrame()
-(which stalls in headless SwiftShader) so each camera (3 ToDs) captures in ~15-25s.
+`window.__jwSky.setTime()` calls. Strictly waits for STREAM 0 UP / 0 Q and UPLOAD 0 Q
+so Day frames never snap before chunks finish uploading.
 """
 import argparse
 import base64
@@ -54,7 +54,7 @@ def hide_controls_card(page):
         pass
 
 
-def wait_settled(page, min_steps=2, max_steps=14, sleep_s=1.5):
+def wait_settled(page, min_steps=3, max_steps=18, sleep_s=1.5):
     settled = False
     last_g = -1
     stable = 0
@@ -72,7 +72,7 @@ def wait_settled(page, min_steps=2, max_steps=14, sleep_s=1.5):
         else:
             stable = 0
         last_g = g_cnt
-        geom_ok = (tris >= 48000.0 and g_cnt >= 10) or (stable >= 2 and step >= 4) or (step >= 10)
+        geom_ok = (tris >= 50000.0 and g_cnt >= 12) or (stable >= 2 and step >= 5) or (step >= 14)
         if stream_ok and upload_ok and geom_ok and step >= min_steps:
             settled = True
             break
@@ -121,7 +121,7 @@ def worker_run(worker_cam_jobs):
                     break
                 time.sleep(0.8)
             hide_controls_card(page)
-            wait_settled(page, min_steps=3, max_steps=16, sleep_s=1.5)
+            wait_settled(page, min_steps=4, max_steps=18, sleep_s=1.5)
             hide_controls_card(page)
             cdp = page.context.new_cdp_session(page)
 
@@ -132,7 +132,7 @@ def worker_run(worker_cam_jobs):
                         "([x, y, z, h, p]) => { window.__jwSky.setCameraPos(x, y, z, h, p); }",
                         [cam["pos"][0], cam["alt"], cam["pos"][1], cam["heading"], cam["pitch"]],
                     )
-                    settled = wait_settled(page, min_steps=2, max_steps=12, sleep_s=1.5)
+                    settled = wait_settled(page, min_steps=3, max_steps=16, sleep_s=1.5)
                 else:
                     settled = True
 
@@ -142,7 +142,7 @@ def worker_run(worker_cam_jobs):
                     out_path.parent.mkdir(parents=True, exist_ok=True)
                     try:
                         page.evaluate("(h) => { window.__jwSky.setTime(h); }", t_val)
-                        time.sleep(1.8)
+                        time.sleep(1.5)
                         res = cdp.send("Page.captureScreenshot", {"format": "png"})
                         out_path.write_bytes(base64.b64decode(res["data"]))
                         dt = round(time.time() - t0, 1)
