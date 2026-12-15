@@ -1,0 +1,130 @@
+{
+  "id": "handmade_p5w10.ground.retaining_wall.a",
+  "label": "Aravalli Battered Stone Retaining Wall",
+  "category": "handmade_p5w10",
+  "tags": [
+    "ground",
+    "retaining_wall",
+    "slope",
+    "p5w10",
+    "class:hero"
+  ],
+  "bbox": [
+    10.0,
+    3.6,
+    1.8
+  ],
+  "materials": [
+    {
+      "color": "#8f7e68",
+      "roughness": 0.94,
+      "metalness": 0.02,
+      "tex": "heritage/fort_rubble_a"
+    },
+    {
+      "color": "#baa58a",
+      "roughness": 0.88,
+      "metalness": 0.02,
+      "tex": "heritage/sandstone_buff_a"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        1.7,
+        1.78
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        1.5,
+        1.42
+      ],
+      "pos": [
+        0,
+        2.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        0.38,
+        1.56
+      ],
+      "pos": [
+        0,
+        3.38,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        3.4,
+        1.6
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        3.4,
+        1.6
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_stone",
+      "partColors": [
+        "#8f7e68",
+        "#baa58a"
+      ]
+    },
+    {
+      "name": "dressed_sandstone",
+      "partColors": [
+        "#a38c6e",
+        "#c9b292"
+      ]
+    },
+    {
+      "name": "rubble_aged",
+      "partColors": [
+        "#7d6f5d",
+        "#a6947c"
+      ]
+    }
+  ]
+}

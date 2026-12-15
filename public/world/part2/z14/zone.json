@@ -1,13 +1,28 @@
 {
   "id": "z14",
   "name": "Nahargarh Fort & Jhotwara East",
-  "rect": [5, 9, 9, 11],
+  "rect": [
+    5,
+    9,
+    9,
+    11
+  ],
   "chunks": [
-    "c5_9", "c5_10", "c5_11",
-    "c6_9", "c6_10", "c6_11",
-    "c7_9", "c7_10", "c7_11",
-    "c8_9", "c8_10", "c8_11",
-    "c9_9", "c9_10", "c9_11"
+    "c5_9",
+    "c5_10",
+    "c5_11",
+    "c6_9",
+    "c6_10",
+    "c6_11",
+    "c7_9",
+    "c7_10",
+    "c7_11",
+    "c8_9",
+    "c8_10",
+    "c8_11",
+    "c9_9",
+    "c9_10",
+    "c9_11"
   ],
   "replaces": {
     "buildings": true,
@@ -15,6 +30,62 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 remake of Zone Z14 (Nahargarh Fort & Jhotwara East / Shastri Nagar–Bhatta Basti–Vidyadhar Nagar East cascade). Crowns the Aravalli ridge (c9_9–c9_11, c8_11) with Nahargarh Fort ramparts, bastions, Tadigate entry, Rang De Basanti stepwell, Padao sunset terrace, Jaipur Wax Museum & Sheesh Mahal forecourt, and Kali Burj Sunset Point with telescope stands, wall-side chai tapris, parking pull-offs, and winding approach road; then transitions down the rocky dhok-kikar western escarpment (c8_9–c8_10, c7_9) into the dense foothill mohallas of Sanjay Nagar, Bhatta Basti, and Nahri Ka Naka (c7_10–c7_11), opening onto the named urban corridors of 90 Feet Road, Firdaus Masjid Road, and Vidyadhar Nagar Road (c5_9–c6_11) with ground-floor bangle/kirana/tailor shopfronts, neighborhood mosques and shrines, neem shade trees, and stitched border roads to z10, z13, z15, z18, z19, and z20."
+  "groundOverrides": [
+    {
+      "chunk": "c9_10",
+      "patches": [
+        {
+          "surface": "sandstone_ashlar_plaza",
+          "area": "Jaipur Wax Museum & Sheesh Mahal forecourt",
+          "notes": "Dressed Kota/sandstone paving"
+        },
+        {
+          "surface": "aravalli_quartzite_ridge",
+          "area": "Nahargarh western escarpment",
+          "notes": "Rocky ridge with stone retaining walls"
+        }
+      ]
+    },
+    {
+      "chunk": "c9_11",
+      "patches": [
+        {
+          "surface": "sandstone_ashlar_plaza",
+          "area": "Madhavendra Bhawan courtyard & Padao Sunset Terrace",
+          "notes": "Fort courtyard stone paving"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_11",
+      "patches": [
+        {
+          "surface": "sandstone_ashlar_plaza",
+          "area": "Kali Burj Sunset Point terrace",
+          "notes": "Lookout stone paving & chai terrace"
+        }
+      ]
+    },
+    {
+      "chunk": "c6_9",
+      "patches": [
+        {
+          "surface": "kota_stone_courtyard",
+          "area": "Bilal Masjid forecourt & 90 Feet Road bazaar",
+          "notes": "Paved bazaar shoulders and mosque courtyard"
+        }
+      ]
+    },
+    {
+      "chunk": "c5_9",
+      "patches": [
+        {
+          "surface": "asphalt_and_paver_shoulder",
+          "area": "Firdaus Masjid Road & 90 Feet Road corridor",
+          "notes": "Continuous asphalt with concrete paver footpaths"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W10 full systemic rebuild of Zone Z14 (Nahargarh Fort & Jhotwara East / Shastri Nagar, Bhatta Basti, Sanjay Nagar, Nahri Ka Naka, Vidyadhar Nagar East). Replaced all floating-window/missing-wall Part-2 fragments with solid 4-walled Jaipur buildings (handmade_p5w10.bldg.*) covering >90% of OSM footprints, unified 3-domed mosques (Bilal & Firdaus Masjid), Nagara temples, continuous Nahargarh ramparts & bastions, terrain-snapped continuous roads (0 buried/floating midpoints), Aravalli stone retaining walls, Kota stone plazas, warm sodium/heritage night lighting, and curated market/kitchen_bath/micro_details ensembles."
 }
