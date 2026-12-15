@@ -47,7 +47,7 @@ HEROES = [
         "ref": "handmade_p5w22.hero.meera_hospital",
         "x": -1253.1,
         "z": 1778.7,
-        "rotY": 0.0,
+        "rotY": 270.0,
         "variant": "hospital_cream",
         "clear_r": 24.0,
         "why": "Hero landmark: Meera Hospital (Kartavya) on Meera Marg / Bani Park with ambulance portico and lit wards",
@@ -69,7 +69,7 @@ HEROES = [
         "ref": "handmade_p5w22.hero.st_andrews_church",
         "x": -538.9,
         "z": 1884.8,
-        "rotY": 0.0,
+        "rotY": 270.0,
         "variant": "colonial_limestone",
         "clear_r": 22.0,
         "why": "Hero landmark: St. Andrew's Church (1872) Gothic Revival stone nave and tall spire on Chandpole approach",
@@ -80,7 +80,7 @@ HEROES = [
         "ref": "handmade_p5w22.hero.chandpole_hanuman",
         "x": -326.6,
         "z": 1806.3,
-        "rotY": 0.0,
+        "rotY": 270.0,
         "variant": "saffron_marble",
         "clear_r": 16.0,
         "why": "Hero landmark: Chandpole Hanumanji Mandir with terraced shikhara, saffron dhvaja, and warm glowing sanctum",
@@ -91,7 +91,7 @@ HEROES = [
         "ref": "handmade_p5w22.hero.bhande_hanuman",
         "x": -212.8,
         "z": 2602.2,
-        "rotY": 0.0,
+        "rotY": 270.0,
         "variant": "saffron_marble",
         "clear_r": 16.0,
         "why": "Hero landmark: Shri Bhande Hanuman Ji Maharaj Ka Mandir anchoring Topkhana Desh / Ganga Jamuna old quarter",
@@ -348,7 +348,6 @@ def choose_building_candidates(cx_idx, bw, bd, floors, h_m, seed):
         "handmade_p5w22.bldg.micro_gali_2f",
         "handmade_p5w22.bldg.micro_shop_1f",
         "handmade_p5w22.bldg.micro_kiosk_1f",
-        "walls_gates.pillar.masonry_square.h220",
     ]
     out = []
     for r in primary + fallbacks:
@@ -520,7 +519,7 @@ VIGNETTES = [
 def load_baseline_chunk(cid):
     """Load untouched V0.21 baseline chunk from git HEAD so rebuilds are 100% idempotent."""
     raw = subprocess.check_output(
-        ["git", "show", f"HEAD:public/world/part2/z27/chunks/{cid}.json"],
+        ["git", "show", f"31adafc:public/world/part2/z27/chunks/{cid}.json"],
         cwd=ROOT,
     )
     return json.loads(raw.decode("utf-8"))
@@ -583,73 +582,28 @@ def main():
     sp = GlobalSpatialGrid(16.0)
     per_chunk_final = {cid: [] for cid in Z27_IDS}
 
-    def try_place(cid, pl):
+    def try_place(cid, pl, tol=OV_TOL):
         bb = cat.bbox(pl["ref"])
         if not bb:
             return False
         a_lo, a_hi = world_aabb(pl["pos"], pl["rotY"], pl["scale"], bb)
-        if sp.hits(a_lo, a_hi, OV_TOL):
+        if sp.hits(a_lo, a_hi, tol):
             return False
         sp.add(cid, pl, a_lo, a_hi)
         per_chunk_final[cid].append(pl)
         return True
 
-    # =========================================================================
-    # PHASE 2: 5 HERO LANDMARKS + KOTA PLAZA APRONS + HERITAGE STREETLAMPS
-    # =========================================================================
-    for h in HEROES:
-        cid = h["chunk"]
-        _, _, x0, z0, x1, z1 = chunk_bounds(cid)
-        hx, hz = h["x"], h["z"]
-        hy = hf.ground_y(hx, hz)
-        hero_pl = {
-            "ref": h["ref"],
-            "pos": [round(hx, 3), hy, round(hz, 3)],
-            "rotY": h["rotY"],
-            "scale": 1.0,
-            "variant": cat.valid_variant(h["ref"], h["variant"], 0),
-            "src": "new",
-            "why": h["why"],
-        }
-        # Place hero even if a minor road edge is nearby; try small nudges if needed
-        placed_h = try_place(cid, hero_pl)
-        if not placed_h:
-            for dx, dz in ((0, 2), (0, -2), (2, 0), (-2, 0), (3, 3), (-3, -3), (0, 5), (5, 0)):
-                hero_pl["pos"] = [round(hx + dx, 3), hf.ground_y(hx + dx, hz + dz), round(hz + dz, 3)]
-                if try_place(cid, hero_pl):
-                    placed_h = True
-                    hx, hz = hx + dx, hz + dz
-                    break
-        stats["heroes_placed" if placed_h else "heroes_failed"] += 1
-
-        for ox, oz in ((-14.0, 15.0), (0.0, 15.0), (14.0, 15.0)):
-            ax, az = hx + ox, hz + oz
-            if x0 + 5 < ax < x1 - 5 and z0 + 5 < az < z1 - 5:
-                try_place(cid, {
-                    "ref": "handmade_p5w22.plinth.kota_apron_10m",
-                    "pos": [round(ax, 3), hf.ground_y(ax, az), round(az, 3)],
-                    "rotY": 0.0,
-                    "scale": 0.95,
-                    "variant": "kota_green",
-                    "src": "new",
-                    "why": f"Kota stone entrance plaza apron for {h['name']}",
-                })
-        for lx_off, lz_off in ((-13.0, 18.0), (13.0, 18.0), (-13.0, -16.0), (13.0, -16.0)):
-            lx, lz = hx + lx_off, hz + lz_off
-            if x0 + 2 < lx < x1 - 2 and z0 + 2 < lz < z1 - 2:
-                lref = "lights.post.heritage.globe.twin.a"
-                try_place(cid, {
-                    "ref": lref,
-                    "pos": [round(lx, 3), hf.ground_y(lx, lz), round(lz, 3)],
-                    "rotY": 0.0,
-                    "scale": 1.0,
-                    "variant": cat.valid_variant(lref, None, int(abs(lx))),
-                    "src": "new",
-                    "why": f"Warm heritage twin-globe streetlamp illuminating {h['name']} at night",
-                })
+    def can_place(pl, tol=OV_TOL):
+        bb = cat.bbox(pl["ref"])
+        if not bb:
+            return None
+        a_lo, a_hi = world_aabb(pl["pos"], pl["rotY"], pl["scale"], bb)
+        if sp.hits(a_lo, a_hi, tol):
+            return None
+        return (a_lo, a_hi)
 
     # =========================================================================
-    # PHASE 1: ROADS (highest priority for G4 >=95% road coverage + 0% Bmid/Fmid)
+    # PHASE 1: ROADS FIRST (highest priority for continuous roads + 0% Bmid/Fmid)
     # =========================================================================
     for cid in Z27_IDS:
         cx_idx, cz_idx, x0, z0, x1, z1 = chunk_bounds(cid)
@@ -675,17 +629,19 @@ def main():
                 ry = best_road_y(hf, px, pz, rot_y, slab, scale)
                 min_d, max_d = eval_road_5x5(hf, px, ry, pz, rot_y, slab, scale)
                 sub_ref = map_10m_to_5m(ref)
+                split_ok = False
                 if sub_ref and cat.has(sub_ref) and (min_d < ROAD_LOW or max_d > HIGH):
                     sub_slab = cat.road_slab(sub_ref)
                     th = math.radians(rot_y)
                     co, si = math.cos(th), math.sin(th)
+                    cands = []
                     for side in (-2.5, 2.5):
                         sx = px + side * si
                         sz = pz + side * co
                         if not (x0 - 20 <= sx <= x1 + 20 and z0 - 20 <= sz <= z1 + 20):
                             continue
                         sy_val = best_road_y(hf, sx, sz, rot_y, sub_slab, scale)
-                        cand = {
+                        cands.append({
                             "ref": sub_ref,
                             "pos": [round(sx, 3), sy_val, round(sz, 3)],
                             "rotY": rot_y,
@@ -693,11 +649,19 @@ def main():
                             "variant": cat.valid_variant(sub_ref, pl.get("variant"), road_idx + (1 if side > 0 else 0)),
                             "src": src,
                             "why": f"Slope-split 5m road slab following exact terrain grade in {cid}",
-                        }
-                        if try_place(cid, cand):
-                            stats["roads_split_5m"] += 1
-                        else:
-                            stats["roads_dropped_ov"] += 1
+                        })
+                    # Only commit split if ALL generated 5m halves fit without overlap!
+                    if cands:
+                        boxes = [can_place(c, tol=0.018) for c in cands]
+                        if all(b is not None for b in boxes):
+                            # Also check the two halves don't overlap each other
+                            if len(boxes) == 1 or not aabb_overlaps(boxes[0][0], boxes[0][1], boxes[1][0], boxes[1][1], 0.018):
+                                for c, b in zip(cands, boxes):
+                                    sp.add(cid, c, b[0], b[1])
+                                    per_chunk_final[cid].append(c)
+                                    stats["roads_split_5m"] += 1
+                                split_ok = True
+                if split_ok:
                     continue
                 cand = {
                     "ref": ref,
@@ -708,10 +672,43 @@ def main():
                     "src": src,
                     "why": why,
                 }
-                if try_place(cid, cand):
+                if try_place(cid, cand, tol=0.018):
                     stats["roads_kept"] += 1
                 else:
-                    stats["roads_dropped_ov"] += 1
+                    # Try slightly trimmed scale (0.88, within G3c [0.85, 1.15]) so diagonal/curved roads don't leave 10m gaps
+                    placed_r = False
+                    for sc_try in ([0.88, 1.0, 0.88], [0.85, 1.0, 0.85]):
+                        cand_s = dict(cand)
+                        cand_s["scale"] = sc_try
+                        if try_place(cid, cand_s, tol=0.018):
+                            stats["roads_trimmed_kept"] += 1
+                            placed_r = True
+                            break
+                    if not placed_r and sub_ref and cat.has(sub_ref):
+                        # Last resort: place whichever 5m half fits so we only lose 5m instead of 10m
+                        sub_slab = cat.road_slab(sub_ref)
+                        th = math.radians(rot_y)
+                        co, si = math.cos(th), math.sin(th)
+                        for side in (-2.5, 2.5):
+                            sx = px + side * si
+                            sz = pz + side * co
+                            if not (x0 - 20 <= sx <= x1 + 20 and z0 - 20 <= sz <= z1 + 20):
+                                continue
+                            sy_val = best_road_y(hf, sx, sz, rot_y, sub_slab, scale)
+                            c_half = {
+                                "ref": sub_ref,
+                                "pos": [round(sx, 3), sy_val, round(sz, 3)],
+                                "rotY": rot_y,
+                                "scale": scale,
+                                "variant": cat.valid_variant(sub_ref, pl.get("variant"), road_idx + (1 if side > 0 else 0)),
+                                "src": src,
+                                "why": f"5m road segment preserving continuity around junction in {cid}",
+                            }
+                            if try_place(cid, c_half, tol=0.018):
+                                stats["roads_half_kept"] += 1
+                                placed_r = True
+                    if not placed_r:
+                        stats["roads_dropped_ov"] += 1
             else:
                 gy = hf.ground_y(px, pz)
                 cand = {
@@ -723,8 +720,65 @@ def main():
                     "src": src,
                     "why": why,
                 }
-                if try_place(cid, cand):
+                if try_place(cid, cand, tol=0.018):
                     stats["roads_aux"] += 1
+
+    # =========================================================================
+    # PHASE 2: 5 HERO LANDMARKS + KOTA PLAZA APRONS + HERITAGE STREETLAMPS
+    # =========================================================================
+    for h in HEROES:
+        cid = h["chunk"]
+        _, _, x0, z0, x1, z1 = chunk_bounds(cid)
+        hx, hz = h["x"], h["z"]
+        hy = hf.ground_y(hx, hz)
+        hero_pl = {
+            "ref": h["ref"],
+            "pos": [round(hx, 3), hy, round(hz, 3)],
+            "rotY": h["rotY"],
+            "scale": 1.0,
+            "variant": cat.valid_variant(h["ref"], h["variant"], 0),
+            "src": "new",
+            "why": h["why"],
+        }
+        placed_h = try_place(cid, hero_pl)
+        if not placed_h:
+            for dx, dz in ((0, 2), (0, -2), (2, 0), (-2, 0), (4, 0), (-4, 0), (0, 4), (0, -4), (5, 5), (-5, 5), (5, -5), (-5, -5), (8, 0), (-8, 0), (0, 8), (0, -8), (8, 8), (-8, 8), (8, -8), (-8, -8), (12, 0), (-12, 0), (0, 12), (0, -12), (14, 14), (-14, -14), (16, 0), (-16, 0), (0, 16), (0, -16)):
+                hero_pl["pos"] = [round(hx + dx, 3), hf.ground_y(hx + dx, hz + dz), round(hz + dz, 3)]
+                if try_place(cid, hero_pl):
+                    placed_h = True
+                    hx, hz = hx + dx, hz + dz
+                    break
+        stats["heroes_placed" if placed_h else "heroes_failed"] += 1
+
+        th = math.radians(h["rotY"])
+        co, si = math.cos(th), math.sin(th)
+        for ox, oz in ((-11.0, 15.0), (0.0, 15.0), (11.0, 15.0)):
+            ax = hx + ox * co + oz * si
+            az = hz - ox * si + oz * co
+            if x0 + 5 < ax < x1 - 5 and z0 + 5 < az < z1 - 5:
+                try_place(cid, {
+                    "ref": "handmade_p5w22.plinth.kota_apron_10m",
+                    "pos": [round(ax, 3), hf.ground_y(ax, az), round(az, 3)],
+                    "rotY": h["rotY"],
+                    "scale": 0.95,
+                    "variant": "kota_green",
+                    "src": "new",
+                    "why": f"Kota stone entrance plaza apron for {h['name']}",
+                })
+        for lx_off, lz_off in ((-13.0, 18.0), (13.0, 18.0), (-13.0, -16.0), (13.0, -16.0)):
+            lx = hx + lx_off * co + lz_off * si
+            lz = hz - lx_off * si + lz_off * co
+            if x0 + 2 < lx < x1 - 2 and z0 + 2 < lz < z1 - 2:
+                lref = "lights.post.heritage.globe.twin.a"
+                try_place(cid, {
+                    "ref": lref,
+                    "pos": [round(lx, 3), hf.ground_y(lx, lz), round(lz, 3)],
+                    "rotY": h["rotY"],
+                    "scale": 1.0,
+                    "variant": cat.valid_variant(lref, None, int(abs(lx))),
+                    "src": "new",
+                    "why": f"Warm heritage twin-globe streetlamp illuminating {h['name']} at night",
+                })
 
     # =========================================================================
     # PHASE 3: 18 STAGED IN-SITU VIGNETTES (kitchen_bath + micro_details + market)
@@ -834,7 +888,7 @@ def main():
 
                 # Try exact Overture center, then tiny 0.8m nudges if touching a curb/neighbor
                 nudges = [(0.0, 0.0)]
-                if bref in ("handmade_p5w22.bldg.micro_shop_1f", "handmade_p5w22.bldg.micro_kiosk_1f", "walls_gates.pillar.masonry_square.h220"):
+                if bref in ("handmade_p5w22.bldg.micro_shop_1f", "handmade_p5w22.bldg.micro_kiosk_1f"):
                     nudges.extend([
                         (0.9, 0.0), (-0.9, 0.0), (0.0, 0.9), (0.0, -0.9),
                         (1.8, 0.0), (-1.8, 0.0), (0.0, 1.8), (0.0, -1.8),
@@ -920,7 +974,18 @@ def main():
                 "src": sanitize_src(pl.get("src"), pdata),
                 "why": why,
             }
-            if try_place(cid, cand):
+            placed_p = try_place(cid, cand)
+            if not placed_p and cat_name in ("vegetation", "vehicles", "lights", "market", "signage", "street", "micro_details", "soft_cloth", "decor", "power_infra"):
+                for ndx, ndz in ((1.2, 0), (-1.2, 0), (0, 1.2), (0, -1.2), (2.4, 0), (-2.4, 0), (0, 2.4), (0, -2.4), (2.4, 2.4), (-2.4, 2.4), (2.4, -2.4), (-2.4, -2.4), (3.8, 0), (-3.8, 0), (0, 3.8), (0, -3.8)):
+                    nx, nz = px + ndx, pz + ndz
+                    if not (x0 - 20 <= nx <= x1 + 20 and z0 - 20 <= nz <= z1 + 20):
+                        continue
+                    cand["pos"] = [round(nx, 3), hf.ground_y(nx, nz), round(nz, 3)]
+                    if try_place(cid, cand):
+                        placed_p = True
+                        stats[f"nudged_{cat_name}"] += 1
+                        break
+            if placed_p:
                 stats[f"kept_{cat_name}"] += 1
 
     # =========================================================================
