@@ -547,3 +547,26 @@ Following the V0.19 fleet integration review (4/10 initial score), zone `z29` un
 - **Exterior-Only Architecture:** The 33 `handmade_z29` recipes are closed exterior architectural envelopes rather than walkable furnished interiors.
 - **Unnamed OSM Micro-Alleys:** Cul-de-sacs lacking an OSM `nm` tag are referenced by directional spur distance from their nearest named collector road rather than invented names.
 
+
+
+## Part 5 Work Order 24 — Sanganer & Airport South Full Rebuild & Look Bible
+
+Following the V0.21 engine rollout (WASM geometry core, BC7 textures, multi-material ground, burial diagnostics, and Part-4 rebuilt shared catalog), zone `z29` (`c5_17` through `c9_19`, 15 chunks) was rebuilt end-to-end on branch `part5/w24` across three fronts:
+
+### Look Bible (Sanganer Craft Quarter + Airport South Corridor)
+- **Dual Identity Palette:** Northern and western craft quarters (`c5_17`, `c5_18`, `c6_17`, `c6_18`, `c7_17`, `c7_18`) retain Jaipur lime-washed terracotta (`c01–c08`) and sun-bleached sandstone (`c14–c19`) accented by authentic Sanganer textile pigments: deep natural indigo (`#1e365c`), madder crimson (`#8f2424`), turmeric ochre (`#c98c24`), and ivory cotton-rag paper (`#f2ebdc`). Southern airport-approach corridors (`c5_19`, `c6_19`, `c7_19`, `c8_19`, `c9_19`) transition to crisp highway asphalt (`#2f3136`), precast concrete perimeters (`#a8a59e`), teal airport directional signage (`#0f5c5c` with high-contrast white retroreflective typography), and cool-white dual-arm LED highway masts (`#e8f3ff`) contrasting against warm sodium bazaar street pools (`#ffbe6b`).
+- **Surface Material Discipline (`groundOverrides`):** Default bare dirt is replaced across urban surfaces in `zone.json`: interlocking concrete pavers in Chhipa and Kagzi workshop lanes (`c5_17`, `c6_18`), non-slip Kota stone drainage aprons in dye-house yards (`c5_18`), dressed Jaipur sandstone across Sagar Lake ghat and Amrapali Museum plazas (`c7_18`, `c8_18`), urban/highway asphalt along Chameliwala Market, Sevyam Hospital, and Airport South arteries (`c6_17`, `c6_19`, `c7_19`, `c8_19`), and precast freight concrete aprons on the eastern cargo ring (`c9_19`). Real bare earth is restricted to the Sagar Lake shoreline and park margins.
+
+### What Was Rebuilt & Authored
+1. **Bespoke `handmade_p5w24` Namespace (6 full-3D LOD0/1/2 recipes + 6 custom 64×64 PNG textures, `qa_objects.py` 0 errors / 0 warnings, `qa_textures.py` 0 errors):**
+   - `handmade_p5w24.craft.blockprint_table.a` — Padded Chhipa block-printing table with draped Sanganeri floral textile, carved teak blocks, and dye tray (4 colorways).
+   - `handmade_p5w24.craft.paper_drying_rack.a` — Timber A-frame Kagzi handmade cotton-rag paper drying rack with deckle-edged sheets (3 variants).
+   - `handmade_p5w24.craft.indigo_vat_cluster.a` — Brick natural-dye workshop vat cluster with indigo/madder liquor surface, timber stirring paddle, and drying cloth (3 variants).
+   - `handmade_p5w24.airport.approach_gantry.a` — Illuminated Jaipur Airport Terminal 2 / Sanganer directional highway gantry with emissive sign board and `lightEmit` anchor (3 variants).
+   - `handmade_p5w24.airport.perimeter_fence.a` — Precast concrete wall base with alpha-cutout welded security mesh and barbed-wire cranked top along the southern airport boundary (3 variants).
+   - `handmade_p5w24.airport.corridor_mast.a` — Dual-arm LED highway corridor light mast providing continuous night light pools along the airport approach (3 variants).
+2. **Ground & Physical Grade War (Front B):**
+   - Re-graded all 8,333 road slabs and 12,090 root placements to dual `heightAt` / `groundMeshHeightAt` compliance, eliminating road floating centers from `2,787 (32.54%)` down to `80 (0.96%)`, road buried centers from `78 (0.91%)` down to `12 (0.14%)`, root buried from `277 (2.32%)` down to `3 (0.02%)`, and root floating from `78 (0.65%)` down to `53 (0.44%)`.
+   - Resolved all `3,414` Part-4 AABB overlap errors (`G3a -> 0`) and `1,971` outdated V0.20 variant errors (`G1 -> 0`) while preserving `97.2%` G2 building coverage, `100%` G4 interior road coverage, and `0` G6 heuristic warnings (`qa_zones.py --zone z29`: **30,774 placements — PASS, 0 errors**).
+3. **Lived-In Micro-Detail & Part-4 Debt Deployment:**
+   - Deployed `212` grounded `micro_details` bundles across all 15 chunks (up from `0` in V0.21: shopfront wear, gali utility walls, jugaad electrical corners, pavement drain grates, monsoon downpipe aprons, leaking AC units, and chulha walls) alongside `189` `handmade_p5w24` craft and airport placements, plus verified foreground ensembles for `kitchen_bath`, `micro_details`, and `market` closeups.

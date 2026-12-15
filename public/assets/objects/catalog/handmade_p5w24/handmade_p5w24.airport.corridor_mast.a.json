@@ -1,0 +1,245 @@
+{
+  "id": "handmade_p5w24.airport.corridor_mast.a",
+  "label": "Airport Approach Dual-Arm LED Mast",
+  "category": "handmade_p5w24",
+  "tags": [
+    "handmade_p5w24",
+    "airport",
+    "lights",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.6,
+    8.5,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "handmade_p5w24/weathered_precast",
+      "color": "#9ca6ae",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "handmade_p5w24/weathered_precast",
+      "color": "#d6927c",
+      "roughness": 0.75,
+      "metalness": 0.1
+    },
+    {
+      "color": "#fff0cc",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffda94",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_steel",
+      "partColors": [
+        "#9ca6ae",
+        "#d6927c",
+        "#fff0cc"
+      ]
+    },
+    {
+      "name": "airport_grey",
+      "partColors": [
+        "#7e8892",
+        "#c8c2b8",
+        "#f0f6ff"
+      ]
+    },
+    {
+      "name": "heritage_collar",
+      "partColors": [
+        "#8a949c",
+        "#cf7f6c",
+        "#ffd88a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.55,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.135,
+        7.85
+      ],
+      "pos": [
+        0.0,
+        4.45,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.135,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        -0.58,
+        8.28,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        -10
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        -1.06,
+        8.38,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        -1.06,
+        8.32,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.55,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.135,
+        7.85
+      ],
+      "pos": [
+        0.0,
+        4.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.135,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.55,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.135,
+        7.85
+      ],
+      "pos": [
+        0.0,
+        4.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      8.2,
+      0.0
+    ]
+  },
+  "notes": "Dual-arm LED highway corridor light mast for Sanganer & Jaipur Airport South night approach."
+}
