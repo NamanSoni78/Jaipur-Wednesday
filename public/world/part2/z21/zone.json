@@ -1,7 +1,12 @@
 {
   "id": "z21",
   "name": "City Palace & Jantar Mantar Core",
-  "rect": [12, 12, 13, 14],
+  "rect": [
+    12,
+    12,
+    13,
+    14
+  ],
   "chunks": [
     "c12_12",
     "c12_13",
@@ -16,6 +21,62 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 architectural remake of Jaipur's royal and bazaar core (z21: City Palace, Jantar Mantar, Hawa Mahal, Badi Chaupar, Tripolia Gate, Govind Dev Ji Temple, Gemstone Ganesh Museum, and the surrounding Johari, Tripolia, Sireh Deori, and Chaura Rasta quarters). Built catalog-first across all 6 chunks (2,873 procedural footprints, 100% replaced with multi-piece architectural compositions: ground floor + stacked upper storeys + jharokhas/windows + rooftops + interiors + street life) following the GTA-6 theme bible's Old City Pink Core and Palace Quarter rules. All road polylines are stitched across z16, z20, z22, z23, and z24 borders."
+  "groundOverrides": [
+    {
+      "id": "city_palace_courtyards",
+      "material": "red_sandstone_courtyard",
+      "bounds": [
+        870,
+        1220,
+        1058,
+        1445
+      ],
+      "why": "City Palace Sarvatobhadra, Pitam Niwas & Mubarak Mahal sandstone/Kota stone courtyards \u2014 no bare dirt"
+    },
+    {
+      "id": "jantar_mantar_terrace",
+      "material": "kota_stone_paving",
+      "bounds": [
+        1058,
+        1434,
+        1158,
+        1514
+      ],
+      "why": "Jantar Mantar astronomical observatory stone paving and lime-plaster paths"
+    },
+    {
+      "id": "jai_niwas_garden",
+      "material": "manicured_garden_lawn",
+      "bounds": [
+        870,
+        960,
+        1020,
+        1140
+      ],
+      "why": "Jai Niwas Mughal charbagh garden lawn and parikrama paths around Govind Dev Ji Temple"
+    },
+    {
+      "id": "badi_chaupar_asphalt",
+      "material": "asphalt_urban_arterial",
+      "bounds": [
+        1365,
+        1440,
+        1455,
+        1615
+      ],
+      "why": "Badi Chaupar junction and Sireh Deori Bazaar asphalt carriageway fronting Hawa Mahal"
+    },
+    {
+      "id": "johari_tripolia_bazaars",
+      "material": "asphalt_bazaar_carriageway",
+      "bounds": [
+        860,
+        1605,
+        1560,
+        1980
+      ],
+      "why": "Tripolia Bazaar, Chaura Rasta & Johari Bazaar paved heritage commercial streets"
+    }
+  ],
+  "authorNotes": "Part 5 W16 full GTA-6 rebuild of z21 (City Palace, Jantar Mantar & Palace Quarter): replaced all 2D cardboard wall flats with solid 3D handmade_p5w16 buildings across OSM footprints, authored 9 museum-grade landmarks + Gemstone Ganesh Museum, continuous compound walls & gates, re-graded all road segments to exact heightmap.bin (0% buried/floating), added physical sandstone/asphalt ground plates + groundOverrides, warm heritage night lighting, and in-situ Part-4 vision-debt props."
 }
