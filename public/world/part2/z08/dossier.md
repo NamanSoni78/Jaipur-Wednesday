@@ -302,3 +302,31 @@ Every quadrant of `c16_4` is now clothed in layered foothills vegetation (**NW: 
 ## 5. Road Preservation & QA Integrity
 All 45 road sample points across `rd0` and `rd1` remain 100% intact (54 total `roads.*` placements including culvert/drainage edges). Every Pass 3 placement was snapped to the exact `Heightfield` elevation, verified for zero 3-axis AABB overlaps (`G3a`), zero floating items (`G3b`), valid `[0.85, 1.15]` scale (`G3c`), and varied yaw/variants (`G6a/b/c`).
 
+
+
+---
+
+## Part 5 W5 Rebuild Record & Look Bible (Jal Mahal & Man Sagar Lake)
+
+### What Was Kept
+- All real-world OSM/Overture footprints, road corridors (Amer Road, Jal Mahal service spur, Kiari Bagh garden walks, Man Sagar Dam crest track), water elevation (`y = 26.44 m`), and the core Part-2 architectural ensembles (`handmade_z08.*` palace bays, corner chhatris, bangaldar roofs, dam sluice bays, Char-Bagh walkways).
+- 100% procedural building coverage across all 6 chunks (`c14_3`: 29/29, `c14_4`: 28/28, `c15_4`: 6/6, `c16_4`: 5/5).
+
+### What Was Rebuilt (Front A & Front B)
+1. **Custom `handmade_p5w5` Architectural & Surface Kit (7 recipes, 5 custom textures):**
+   - `handmade_p5w5.jalmahal.plinth_skirt.a` — red/buff sandstone battered plinth skirt with waterline lichen bands sealing exposed DEM dirt bulges.
+   - `handmade_p5w5.dam.curtain_wall.a` — 1610 Man Sagar Dam lime-plastered ashlar curtain wall with crenellated merlons bridging the central sluice gap (`x=2464..2482`) and flanking abutments.
+   - `handmade_p5w5.wall.lakefront_retaining.a` — stepped Amer Road lakefront retaining wall with pink-sandstone coping.
+   - `handmade_p5w5.paving.kota_apron_12m.a` — 12 m × 12 m blue-grey Kota stone apron with red sandstone inlay strips for viewing bays, Kiari Bagh forecourts, and dam spillways.
+   - `handmade_p5w5.lights.ghat_lantern_cluster.a` — warm 2700K heritage brass-and-sandstone ghat lantern clusters with emissive cores (`lightEmit`) for night readability across Jal Mahal, Amer Road promenade, Kiari Bagh, and Man Sagar Dam.
+   - `handmade_p5w5.footpath.kota_promenade_5m.a` & `2m.a` — flush 12 cm Kota stone promenade footpaths with pink sandstone edging replacing all 240 floating 24 cm `roads.footpath.*` slabs (`fpF: 233 -> 0`).
+2. **Ground & Slope-Follow War:**
+   - Subdivided 83 sloped 10 m road slabs into 5 m segments and seated all 242 road slabs against `ground_mesh_height_at` (`Bmid: 1 -> 0`, `Ball: 0 -> 0`, `Fmid: 3 -> 1 [0.41%]`).
+   - Tightened `handmade_z08.charbagh.lawn.panel.a` height from `0.24 m` to `0.14 m` so Kiari Bagh garden beds seat cleanly without floating.
+   - Seated 338 roots, resolved 5,088 AABB overlaps, fixed 1,359 stale/empty catalog variants, and curated `z_vibes` inside `z08` (removing 52 floating open-water reeds/pebbles).
+   - `qa_zones.py --zone z08`: **1,623 errors → 0 errors** (PASS across G0–G6).
+
+### Look Bible (`z08` — Aravalli Water Palace & Lakefront)
+- **Primary Architecture:** Red & buff Dholpur sandstone (`c08`, `c11`, `c14`), Jaipur terracotta pink lime plaster (`c01`–`c04`) along Amer Road and garden chhatris, and weathered lime-ashlar masonry (`c18`, `c21`) on the 1610 Man Sagar Dam.
+- **Ground & Promenade Surfaces:** Blue-grey Kota stone slabs (`c28`, `c30`) bordered by pink sandstone kerbs (`c03`) along Amer Road promenade and Kiari Bagh; weathered asphalt (`c32`) on carriageways; bare Aravalli earth restricted strictly to natural foothill slopes (`c16_3`).
+- **Night & Golden-Hour Lighting:** Warm 2700K amber-gold emissive lanterns along the Amer Road overlook, Kiari Bagh nahar axis, and Man Sagar Dam crest so every landmark, shoreline, and path reads crisply after dark against Man Sagar Lake reflections.
