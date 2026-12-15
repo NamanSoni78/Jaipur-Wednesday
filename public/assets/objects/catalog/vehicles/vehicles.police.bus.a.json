@@ -8,7 +8,8 @@
     "bus",
     "jaipur",
     "class:detail",
-    "police"
+    "police",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     2.77,
@@ -19,8 +20,8 @@
     {
       "tex": "vehicles/car_paint_gloss_a",
       "color": "#223c6e",
-      "roughness": 0.36,
-      "metalness": 0.32
+      "roughness": 0.28,
+      "metalness": 0.44
     },
     {
       "tex": "vehicles/stripe_police_a",
@@ -31,14 +32,14 @@
     {
       "tex": "vehicles/chrome_worn_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.88
+      "roughness": 0.2,
+      "metalness": 0.9
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
       "color": "#8ea8b8",
@@ -51,18 +52,18 @@
     {
       "tex": "vehicles/headlight_lens_a",
       "color": "#fff4d6",
-      "roughness": 0.18,
+      "roughness": 0.14,
       "metalness": 0.0,
-      "emissive": "#ffe4a0",
+      "emissive": "#ffe6a8",
       "emissiveIntensity": 3.0
     },
     {
       "tex": "vehicles/taillight_lens_a",
       "color": "#ffdfdf",
-      "roughness": 0.22,
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#c81e1e",
-      "emissiveIntensity": 1.5
+      "emissive": "#d82020",
+      "emissiveIntensity": 1.9
     },
     {
       "tex": "vehicles/engine_grime_a",
@@ -625,6 +626,53 @@
       ],
       "mat": 10,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "pos": [
+        1.33,
+        1.956,
+        2.35
+      ],
+      "size": [
+        0.09,
+        0.11,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -1.33,
+        1.956,
+        2.35
+      ],
+      "size": [
+        0.09,
+        0.11,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.776,
+        0.22,
+        -4.699
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.24
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -1064,5 +1112,5 @@
       3.795
     ]
   },
-  "notes": "Reference: Indian public bus (police — JCTSL Jaipur / RSRTC / School Bus), real dims 10.40m L x 2.48m W x 3.08m H. Panoramic glazing, LED route board, livery stripe."
+  "notes": "Reference: Indian public bus (police \u2014 JCTSL Jaipur / RSRTC / School Bus), real dims 10.40m L x 2.48m W x 3.08m H. Panoramic glazing, LED route board, livery stripe."
 }

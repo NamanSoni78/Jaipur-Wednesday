@@ -8,7 +8,8 @@
     "auto",
     "jaipur",
     "street",
-    "class:detail"
+    "class:detail",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     1.35,
@@ -19,8 +20,8 @@
     {
       "tex": "vehicles/car_paint_dusty_a",
       "color": "#222428",
-      "roughness": 0.58,
-      "metalness": 0.18
+      "roughness": 0.48,
+      "metalness": 0.26
     },
     {
       "tex": "vehicles/auto_canopy_a",
@@ -32,38 +33,38 @@
     {
       "tex": "vehicles/chrome_worn_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.88
+      "roughness": 0.2,
+      "metalness": 0.9
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
-      "color": "#9ab2c0",
-      "roughness": 0.08,
-      "metalness": 0.05,
+      "color": "#223442",
+      "roughness": 0.06,
+      "metalness": 0.42,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.78,
       "side": "double"
     },
     {
       "tex": "vehicles/headlight_lens_a",
       "color": "#fff4d6",
-      "roughness": 0.18,
+      "roughness": 0.14,
       "metalness": 0.0,
-      "emissive": "#ffe4a0",
-      "emissiveIntensity": 2.6
+      "emissive": "#ffe6a8",
+      "emissiveIntensity": 2.8
     },
     {
       "tex": "vehicles/taillight_lens_a",
       "color": "#ffdfdf",
-      "roughness": 0.22,
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#c81e1e",
-      "emissiveIntensity": 1.2
+      "emissive": "#d82020",
+      "emissiveIntensity": 1.9
     },
     {
       "tex": "vehicles/seat_rexine_a",
@@ -822,6 +823,53 @@
       ],
       "mat": 11,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.648,
+        1.131,
+        0.592
+      ],
+      "size": [
+        0.09,
+        0.11,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.648,
+        1.131,
+        0.592
+      ],
+      "size": [
+        0.09,
+        0.11,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.378,
+        0.22,
+        -1.184
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.24
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [

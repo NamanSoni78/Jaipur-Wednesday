@@ -9,7 +9,8 @@
     "bullock",
     "rural",
     "jaipur",
-    "class:detail"
+    "class:detail",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     1.585,
@@ -37,9 +38,9 @@
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
       "tex": "vehicles/spoke_wheel_cutout",
@@ -55,6 +56,13 @@
       "roughness": 0.92,
       "metalness": 0.0,
       "side": "double"
+    },
+    {
+      "color": "#d82626",
+      "roughness": 0.22,
+      "metalness": 0.1,
+      "emissive": "#b81c1c",
+      "emissiveIntensity": 0.9
     }
   ],
   "variants": [
@@ -63,6 +71,7 @@
       "partColors": [
         "#dfd6c8",
         "#7a5434",
+        null,
         null,
         null,
         null,
@@ -77,6 +86,7 @@
         null,
         null,
         null,
+        null,
         null
       ]
     },
@@ -85,6 +95,7 @@
       "partColors": [
         "#8ab0ac",
         "#583c28",
+        null,
         null,
         null,
         null,
@@ -303,6 +314,20 @@
       ],
       "mat": 5,
       "bevel": true
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.72,
+        -1.788
+      ],
+      "size": [
+        0.18,
+        0.045,
+        0.025
+      ],
+      "mat": 6
     }
   ],
   "lod1": [

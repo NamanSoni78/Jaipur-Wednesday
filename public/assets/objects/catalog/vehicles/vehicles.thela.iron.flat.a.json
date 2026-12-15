@@ -9,7 +9,8 @@
     "thela",
     "bazaar",
     "jaipur",
-    "class:default"
+    "class:default",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     1.2,
@@ -37,9 +38,9 @@
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
       "tex": "vehicles/spoke_wheel_cutout",
@@ -54,6 +55,13 @@
       "color": "#c49a62",
       "roughness": 0.58,
       "metalness": 0.18
+    },
+    {
+      "color": "#d82626",
+      "roughness": 0.22,
+      "metalness": 0.1,
+      "emissive": "#b81c1c",
+      "emissiveIntensity": 0.9
     }
   ],
   "variants": [
@@ -65,7 +73,8 @@
         null,
         null,
         null,
-        "#3f7f86"
+        "#3f7f86",
+        null
       ]
     },
     {
@@ -76,7 +85,8 @@
         null,
         null,
         null,
-        "#c99532"
+        "#c99532",
+        null
       ]
     },
     {
@@ -87,7 +97,8 @@
         null,
         null,
         null,
-        "#7a2e2e"
+        "#7a2e2e",
+        null
       ]
     },
     {
@@ -98,7 +109,8 @@
         null,
         null,
         null,
-        "#b49a68"
+        "#b49a68",
+        null
       ]
     }
   ],
@@ -343,6 +355,20 @@
         1.24
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.4,
+        -1.168
+      ],
+      "size": [
+        0.18,
+        0.045,
+        0.025
+      ],
+      "mat": 6
     }
   ],
   "lod1": [
