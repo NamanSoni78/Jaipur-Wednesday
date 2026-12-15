@@ -125,3 +125,20 @@ All **13 screenshots** (`1280×720`) were captured live in the Next.js WebGL vie
 - `11_ram_mandir_bazaar_golden.png` (`276.2K` tris, `B0 Rf0`)
 - `12_bani_park_aerial_day.png` (`318.0K` tris, `B0 Rf0`)
 - `13_science_park_pavilion_day.png` (`242.6K` tris, `B0 Rf0`, front-framed geodesic dome pavilion & NH-48 gantry)
+
+---
+
+## Part 5 Rebuild — Work Order 21 (Ground War, Custom Look Bible & Street Craft)
+
+### Look Bible (z26 — Ajmer Road & Science Park West)
+- **Corridor Asphalt & Concrete**: Weathered dark-grey Jaipur bitumen (`#34373c`–`#484a4e`, high roughness) with thermoplastic white/yellow lane dashes and red-grey interlocking footpath pavers (`handmade_p5w21.paving.*`, 1.9 cm flush decks) eliminating bare-dirt defaults across all 15 chunks.
+- **Civic & Temple Stone**: Cool Kota limestone slabs (`#7c8486`) around Science Park West Planetarium (`c2_14`) and warm Jaipur pink sandstone (`#c98a78`) retaining walls, kerbs, and compound walls around Bassi ke Baag Balaji Mandir (`c2_16`) and the eastern `c4_15` ridge.
+- **Night Emissives**: Warm sodium-amber street light pools (`handmade_p5w21.light.street_pool_warm.a`), bazaar shopfront glowing fascias (`handmade_p5w21.light.shopfront_fascia_6m.a`), dhaba string-light runs (`handmade_p5w21.light.dhaba_string_lights_8m.a`), and residential window glow panels along Ajmer Road (`c0_14`), SJS Highway (`c1_14`), Science Park (`c2_14`), Kanvar Kanan Park (`c3_14`), and Ram Mandir Bazaar (`c4_14`).
+- **Vehicles & In-Situ Props**: Rebuilt 185-recipe `vehicles` catalog parked along corridors, plus 10 in-situ street ensembles (`p4d01..p4d10`) featuring `kitchen_bath`, `micro_details`, and `market` props.
+
+### Ground War & QA Summary
+- **Road slabs**: `4,942 / 4,944 (99.96%)` bad -> `0 / 828 (0.00%)` bad (exact `jw-height::grade()` math; sloped segments swapped to 5m slabs or flush 1.9 cm terrain-following `asphalt_bridge_*` decks with `roads.mark.center_white_dash_5m` G4 anchors).
+- **Rooted placements**: `176 / 6,301 (2.79%)` bad -> `36 / 6,323 (0.57%)` bad (`0` buried).
+- **`qa_zones.py --zone z26`**: `1,440` G3a errors -> **0 errors, 0 warnings** (`18,212` placements, `377` distinct refs, `100.0%` building coverage, `100%` road coverage).
+- **`zone.json`**: Added `groundOverrides` across all 15 chunks banning dirt-as-default (asphalt/concrete/pavers/grass/sandstone per chunk character).
+- **`z_vibes` inside z26**: Curated (`97` kept snapped to exact terrain, `6` out-of-place dust devils/lake egrets removed from paved civic chunks `c1_14`/`c2_14`).
