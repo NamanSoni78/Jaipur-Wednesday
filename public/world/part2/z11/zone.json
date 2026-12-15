@@ -1,14 +1,72 @@
 {
   "id": "z11",
   "name": "Kishan Bagh & Brahmapuri West",
-  "rect": [10, 5, 11, 7],
-  "chunks": ["c10_5", "c10_6", "c10_7", "c11_5", "c11_6", "c11_7"],
+  "rect": [
+    10,
+    5,
+    11,
+    7
+  ],
+  "chunks": [
+    "c10_5",
+    "c10_6",
+    "c10_7",
+    "c11_5",
+    "c11_6",
+    "c11_7"
+  ],
   "replaces": {
     "buildings": true,
     "trees": true,
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
+  "groundOverrides": [
+    {
+      "chunk": "c10_5",
+      "patches": [
+        {
+          "surface": "aravalli_quartzite_terrace",
+          "area": "Nahargarh Road c10_5 retaining shoulder"
+        }
+      ]
+    },
+    {
+      "chunk": "c10_6",
+      "patches": [
+        {
+          "surface": "jaipur_sandstone_flagstone",
+          "area": "Charan Mandir S-RJ-152 forecourt"
+        }
+      ]
+    },
+    {
+      "chunk": "c11_5",
+      "patches": [
+        {
+          "surface": "aravalli_quartzite_terrace",
+          "area": "Nahargarh Road North Crest & Khazana overlook"
+        }
+      ]
+    },
+    {
+      "chunk": "c11_6",
+      "patches": [
+        {
+          "surface": "buff_sandstone_baori_terrace",
+          "area": "Kishan Bagh Old Baori & orchard pavilions"
+        }
+      ]
+    },
+    {
+      "chunk": "c11_7",
+      "patches": [
+        {
+          "surface": "stepped_pink_sandstone",
+          "area": "Garh Ganesh 365-step pilgrim ridge"
+        }
+      ]
+    }
+  ],
   "authorNotes": "Handcrafted rebuild of Kishan Bagh, Brahmapuri West, and the Charan Mandir / Garh Ganesh Aravalli escarpment framing Man Sagar Lake's western horizon. Grounded in real Jaipur geography: Charan Mandir (S-RJ-152) fortified hilltop Krishna temple in c10_6, the Nahargarh-Jaigarh ridge road and Hathni Kund trek across c11_5/c10_5/c10_6/c10_7, ridge dhani homesteads and Kadamb Kund foothill cottages in c10_7, the Garh Ganesh 365-step pilgrim approach in c11_7, and contemplative Kishan Bagh orchard terraces, weathered sandstone baori remnants, and chhatri lake viewpoints across c11_6. All 24 procedural footprints replaced (100% coverage) with multi-piece architectural compositions, interiors, and zero uniform grids."
 }
