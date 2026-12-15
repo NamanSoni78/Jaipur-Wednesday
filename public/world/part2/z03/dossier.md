@@ -166,3 +166,16 @@ Where `Amer Road` intersects `Lake Road` and the twin service lanes of `Lake Roa
 - **South to `z07` / `z08` (`z = -2800.0`)**: Sealed all five residential exits—`rd20` (`x = 1200.56`, 1.35 m), `rd23` (`x = 1242.78`, 1.35 m), `rd15` (`x = 1318.56`, 1.35 m), `rd5` (`x = 1399.36`, 1.35 m), and `rd7` (`x = 1439.65`, 1.36 m)—alongside both `Amer Road` southern exits `rd25` (`x = 1582.28`, 1.35 m) and `rd47` (`x = 1595.74`, 1.35 m).
 - **North (`c13_1`) & West (`c12_2`)**: Aligned `rd37` and `rd40` seamlessly with `c13_1` across `z = -3200.0` and tied hillside lane `rd0` (`z = -2884.35`) cleanly into `c12_2`.
 
+
+---
+
+## Part 5 W3 Rebuild Record (Jaigarh Fort Crown — Ground War, Heritage Rebuild & Look Bible)
+
+- **Look Bible:** Replaced bubblegum-pink fort bastion variants (`#d97b8f`) with authentic Aravalli sun-baked buff/ochre sandstone (`buff_sandstone` / `aged_ochre`) and Jaipur Palette Bible terracotta-geru (`#b86b58`). Upgraded all 30 shared `heritage` textures from `64x64` to crisp `128x128` tileable masonry/cutout textures and upgraded 170/171 shared heritage recipes (preserving all IDs and variant names).
+- **Jaigarh Hero Ensembles Rebuilt:**
+  - **Jaivana Cannon Bastion (`c11_0`, `(535.7, -3937.4)`):** Cleared orphaned floating stairs, barriers, and mismatched lamp posts; enclosed Dungar Burj in a continuous crenellated sandstone rampart perimeter with corner round bastions outside the `15.0 m` GLB buffer, ringed with warm heritage bollards and ceremonial brass lamp stands.
+  - **Dungar Darwaza (`c11_0`, `(456, -3926)`):** Sealed gaps between gatehouse and flanking bastions with continuous `heritage.fort.wall.section.a` curtain walls; removed floating wooden ramp/stairs.
+  - **Topkhana Cannon Foundry (`c11_0`, `(584, -3654)`):** Built complete enclosed sandstone foundry courtyard with cusped arched casting gallery, central baradari pavilion, cast bronze & verdigris cannons, `micro_details` workshop fixtures, and warm night lamps.
+  - **Subhat Niwas & Aram Mandir (`c11_1`, `(640, -3560..-3524)`):** Built pillared darbar hall, side arcades, rear enclosure wall, charbagh lotus fountain, octagonal garden pavilion, `kitchen_bath` courtyard vessels, and warm night bollards.
+  - **Amer Road Ghati Toll Naka (`c13_0`, `(1498.5, -3721.2)`):** Added flanking sandstone guard bastions, street lamps, and roadside `market` chai/chaat carts.
+- **Ground & QA Gates:** Eliminated all `1,974` baseline `qa_zones.py` errors (`7,705 placements — PASS (0 errors)`). Ground-snapped road slabs and roots to exact DEM surface (`centerBuried`: `16 -> 0`, `allBuried`: `3 -> 0`, `centerFloat`: `29 -> 20`, `rootBuried`: `160 -> 12`). Populated `groundOverrides` in `z03/zone.json` and curated `z_vibes/chunks/c12_0.json`.

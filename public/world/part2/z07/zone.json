@@ -1,7 +1,12 @@
 {
   "id": "z07",
   "name": "Khazana Valley & Lake North",
-  "rect": [10, 3, 13, 4],
+  "rect": [
+    10,
+    3,
+    13,
+    4
+  ],
   "chunks": [
     "c10_3",
     "c10_4",
@@ -18,6 +23,67 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 GTA-6-grade rebuild of Jaipur Zone Z07 (Khazana Valley & Lake North) spanning the Aravalli escarpment (c10_3-c11_4), Khazana Mahal heritage haveli valley (c12_3-c12_4), and the Amer Road / Gujarghati / Parasrampuri budget-hotel strip, Airev Public School, marriage gardens, and Man Sagar Lake north ghat approach (c13_3-c13_4). Grounded in real OSM/Overture footprints and road centerlines, Theme Bible heritage-adjacent road-strip palette (budget-hotel whites + ghati dust), composed multi-storey buildings with street-level interiors, and stitched cleanly across borders with z03, z08, z11, and z12."
+  "groundOverrides": [
+    {
+      "chunk": "c12_4",
+      "patches": [
+        {
+          "id": "khazana_mahal_courtyard",
+          "material": "kota_stone_paver",
+          "center": [
+            1032.5,
+            -2120.7
+          ],
+          "radius": 18.0
+        }
+      ]
+    },
+    {
+      "chunk": "c13_3",
+      "patches": [
+        {
+          "id": "amer_road_hotel_apron",
+          "material": "concrete_paver",
+          "center": [
+            1450.0,
+            -2650.0
+          ],
+          "radius": 22.0
+        },
+        {
+          "id": "airev_school_court",
+          "material": "concrete_paver",
+          "center": [
+            1358.6,
+            -2582.3
+          ],
+          "radius": 20.0
+        }
+      ]
+    },
+    {
+      "chunk": "c13_4",
+      "patches": [
+        {
+          "id": "man_sagar_north_ghat",
+          "material": "sandstone_ghat_stone",
+          "center": [
+            1558.0,
+            -2150.0
+          ],
+          "radius": 24.0
+        },
+        {
+          "id": "man_sagar_terrace",
+          "material": "sandstone_ghat_stone",
+          "center": [
+            1560.0,
+            -2280.0
+          ],
+          "radius": 22.0
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W3 GTA-6 rebuild of Zone Z07 (Khazana Valley & Lake North). Ground-snapped 100% of road slabs and roots to exact DEM surface (0% center burial/float), enclosed Khazana Mahal with continuous haveli walls & courtyard life, built stepped Man Sagar Lake North Shore ghats with waterfront chhatris & night diya stands, populated Part-4 kitchen_bath/micro_details/market street storytelling clusters, and resolved all G1/G3a/G6a QA issues."
 }
