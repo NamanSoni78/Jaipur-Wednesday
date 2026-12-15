@@ -1,0 +1,128 @@
+{
+  "id": "handmade_p5w22.plinth.kota_apron_5m",
+  "label": "Kota Stone & Sandstone Plaza Apron (10x10m)",
+  "category": "handmade_p5w22",
+  "tags": [
+    "class:ground",
+    "paving",
+    "plaza"
+  ],
+  "bbox": [
+    10.22,
+    0.12,
+    10.22
+  ],
+  "materials": [
+    {
+      "tex": "theme/stone_kota_green_worn",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/stone_sandstone_pink_weathered",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "kota_green",
+      "partColors": [
+        "#8d998c",
+        "#c99684"
+      ]
+    },
+    {
+      "name": "sandstone_warm",
+      "partColors": [
+        "#c7a687",
+        "#b07664"
+      ]
+    },
+    {
+      "name": "paver_grey",
+      "partColors": [
+        "#a39f96",
+        "#c4b6a3"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        0.08,
+        10.0
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        10.2,
+        0.1,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.05,
+        5.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        10.2,
+        0.1,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.05,
+        -5.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        0.08,
+        10.0
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        10.0,
+        0.08,
+        10.0
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ]
+}

@@ -267,3 +267,18 @@ Street-level clutter reflects round-the-clock transit energy: `34` commercial si
 - `c9_16` `b196` (sandstone_ashlar / `weathered_stone` @ -228,2592): sandstone courtyard compound wall and priest's quarters flanking Shri Bhande Hanuman Ji Mandir.
 - `c9_16` `b342` (precast_rcc / `ochre_painted` @ -118,2688): three-storey 1980s cooperative flats marking the transition toward Sanganer Road south.
 - `c9_16` `b461` (lime_white / `chuna_aged` @ -36,2754): corner provisions shop and milk booth anchoring the southeastern z27/z23/z29 tri-point.
+
+---
+
+## Part 5 W22 Rebuild Record & Look Bible (Ganga Jamuna & C-Scheme South)
+
+### What Changed from V0.21 Baseline
+- **4-Walled Jaipur Architecture (`handmade_p5w22`, 26 QA-clean recipes):** Replaced V0.21's single-wall facades, floating slabs, and ungrounded procedural stubs with **6,031** solid 4-walled Jaipur buildings anchored 1-to-1 to Overture footprints (`99.2%–100.0%` G2 coverage across all 15 chunks) with raised plinth skirts, deep recessed window reveals, chhajjas, roof parapets, rooftop Sintex tanks, and warm night-emissive interior glow.
+- **5 Custom Hero Landmarks (5/5 Placed):** Rebuilt **Meera Hospital ("Kartavya")** (`c6_14`), **SSG Pareek PG College** (`c7_14`), **St. Andrew's Church (1872)** (`c8_14`), **Chandpole Hanumanji** (`c9_14`), and **Shri Bhande Hanuman Ji Maharaj Ka Mandir, Ugariy** (`c9_16`) as full 4-walled multi-volume hero ensembles on green Kota stone entrance plazas framed by heritage twin-globe streetlamps.
+- **Three Urban Registers & Look Bible (Jaipur c01–c40):**
+  1. **Register 1 — Bani Park & C-Scheme South Bungalows (`c5_14..c6_16`):** Chuna-white (`c06`/`c07`), warm sandstone (`c12`), and pale ochre (`c15`) 2–3 storey garden bungalows with front compound walls (`handmade_p5w22.wall.compound_8m`), shaded verandahs, and neem/ashoka avenue trees.
+  2. **Register 2 — Station Road & Commercial Spine (`c7_14..c8_16`):** Multi-storey commercial blocks, arcaded shopfronts with warm emissive signage, sandstone civic facades, and active kerbside retail.
+  3. **Register 3 — Chandpole & Ganga Jamuna Galis (`c9_14..c9_16`):** Dense 1–3 storey Jaipur terracotta pink (`c01`/`c02`), geru ochre (`c14`), and lime-washed havelis and micro-galis with overhanging chhajjas and brass/bangle/spice ground-floor shops.
+- **Ground War & Surface Overrides:** Terrain-graded **7,119** road slabs (splitting **3,096** slope-spanning 10 m slabs into 5 m segments), cutting buried centers `Bmid` from **210 (2.83%)** down to **4 (0.06%)** and wholly buried `Ball` from **18** down to **2**, while eliminating **80 -> 1** buried roots. Replaced dirt-as-default with `groundOverrides` in `zone.json` (asphalt, concrete pavers, Kota stone, sandstone, and irrigated lawn/earth only in parks and compounds).
+- **18 Staged In-Situ Vignettes (Part-4 Vision Debt):** Authored 18 grounded Kota-apron street & courtyard vignettes across all 15 chunks showcasing `kitchen_bath`, `micro_details`, and `market` props in real Jaipur context (dhaba kitchens, chai stalls, courtyard handpumps, temple matka corners, bangle & spice carts).
+- **Automated Gate Status:** `qa_zones.py --zone z27` = **PASS (0 errors, 46 warnings, 19,433 placements)**; `qa_objects.py --category handmade_p5w22` = **PASS (26 recipes, 0 errors, 0 warnings)**.
