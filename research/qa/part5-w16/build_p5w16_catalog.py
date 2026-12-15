@@ -744,8 +744,8 @@ def build_walls_and_ground():
         "handmade_p5w16.ground.courtyard_sandstone.a",
         "Dressed Jaipur Sandstone Courtyard Slab 10x10m",
         ["ground", "paving", "courtyard", "royal_core"],
-        [MAT_KOTA, MAT_BUFF],
-        [{"name": "jaipur_sandstone", "partColors": []}, {"name": "kota_plaza", "partColors": ["#aeb5ad"]}],
+        [MAT_BUFF, MAT_TERRACOTTA],
+        [{"name": "jaipur_sandstone", "partColors": []}, {"name": "red_sandstone", "partColors": ["#c67a5c"]}],
         [
             {"op": "box", "size": [10.0, 0.14, 10.0], "pos": [0.0, 0.02, 0.0], "mat": 0, "uv": {"scale": [4, 4]}},
         ],

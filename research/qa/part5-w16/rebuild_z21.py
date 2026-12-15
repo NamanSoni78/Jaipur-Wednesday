@@ -283,7 +283,7 @@ class SpatialWorld:
 
         # Tiny deterministic organic jitter to avoid G6c grid/axis alignment warnings
         if jitter_g6c:
-            amp = 0.14 if (ref.startswith("handmade_p5w16.wall.") or ref.startswith("handmade_p5w16.ground.")) else 0.08
+            amp = 0.045 if ref.startswith("handmade_p5w16.wall.") else (0.03 if ref.startswith("handmade_p5w16.ground.") else 0.08)
             jx = det_float(f"jx:{cid}:{ref}:{x:.2f}:{z:.2f}:{len(self.by_chunk[cid])}", -amp, amp)
             jz = det_float(f"jz:{cid}:{ref}:{x:.2f}:{z:.2f}:{len(self.by_chunk[cid])}", -amp, amp)
             x += jx
@@ -427,7 +427,7 @@ def place_wall_line(
     # Wall recipe bbox is 10.26 x 5.0 x 0.86 (long axis along X)
     # rotY=0 aligns X along +X; to align X along (dx, dz), rotY = -atan2(dz, dx)
     ang = (-math.degrees(math.atan2(dz, dx))) % 360.0
-    step = 10.35
+    step = 10.28
     n = max(1, int(dist // step))
     placed = 0
     for k in range(n):
@@ -447,7 +447,7 @@ def place_wall_line(
             px,
             pz,
             rot,
-            scale=(0.98, 1.0, 1.0),
+            scale=(1.0, 1.0, 1.0),
             src="new",
             why=why,
             jitter_g6c=True,
@@ -469,7 +469,7 @@ def place_ground_grid(
     why: str,
 ) -> int:
     """Places non-overlapping 10m ground plates (sandstone courtyard or asphalt plaza)."""
-    step = 10.35
+    step = 10.08
     placed = 0
     ix = 0
     x = x0 + 5.0
@@ -487,7 +487,7 @@ def place_ground_grid(
                     x,
                     z,
                     rot,
-                    scale=(0.98, 1.0, 0.98),
+                    scale=(1.0, 1.0, 1.0),
                     src="new",
                     why=why,
                     jitter_g6c=True,
