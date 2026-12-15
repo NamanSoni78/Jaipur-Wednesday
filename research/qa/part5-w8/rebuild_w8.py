@@ -221,7 +221,7 @@ def main():
                         if ref.startswith("roads.footpath.kota_"):
                             gaitor_stripped += 1
                             continue
-                        if ref.startswith("walls_gates.") or ref.startswith("windows.") or ref.startswith("stairs_balconies.jharokhas."):
+                        if ref.startswith("walls_gates.") or ref.startswith("windows.") or ref.startswith("doors.") or ref.startswith("stairs_balconies.jharokhas."):
                             gaitor_stripped += 1
                             continue
 
@@ -328,10 +328,10 @@ def main():
     #   +17m ahead = (399.5, -478.6) -> kund_basin (15.2 x 13.2m)
     #   +27m ahead = (401.5, -488.4) -> marble_chhatri_pavilion behind kund!
     # That puts ghat steps + turquoise water basin + marble chhatri dead-center in gaitor_06!!
-    gx_step, gz_step = 398.0, -470.0
+    gx_step, gz_step = 398.0, -471.5
     add_item(chunks_data, "handmade_p5w8.gaitor.ghat_steps", gx_step, hm.height(gx_step, gz_step), gz_step,
-             rotY=180.0, variant="gaitor_sandstone", note="p5w8:gaitor_ghat")
-    gx_kund, gz_kund = 399.5, -480.5
+             rotY=0.0, variant="gaitor_sandstone", note="p5w8:gaitor_ghat")
+    gx_kund, gz_kund = 398.5, -481.0
     add_item(chunks_data, "handmade_p5w8.gaitor.kund_basin", gx_kund, hm.height(gx_kund, gz_kund), gz_kund,
              rotY=0.0, variant="gaitor_teal", note="p5w8:gaitor_kund")
     gx_pav, gz_pav = 402.0, -491.5
@@ -349,7 +349,7 @@ def main():
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", 440.0, hm.height(440.0, wz), float(wz),
                  rotY=90.0, variant="jaipur_pink", note="p5w8:gaitor_wall_e")
     # South wall (z=-394, x=374..422, rotY=0) — leaves Gaitor Pol opening at x=426..438
-    for wx in range(374, 422, 9):
+    for wx in [374, 383, 411, 420]:
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", float(wx), hm.height(wx, -394.0), -394.0,
                  rotY=0.0, variant="jaipur_pink", note="p5w8:gaitor_wall_s")
     # North wall (z=-466, x=374..390 and x=412..436 — open at x=392..406 for ghat_steps!)
@@ -641,7 +641,7 @@ def main():
                     if 364.0 <= px <= 446.0 and -474.0 <= pz <= -390.0:
                         # Place slightly raised paver stone (y = dem + 0.085, sits right on top of 0.08m flagstone -> 0 overlap!)
                         var = best_variant("red_sandstone", variants.get("roads.footpath.paver_2x2m", []), gaitor_pavers_added)
-                        add_item(chunks_data, "roads.footpath.paver_2x2m", px, hm.height(px, pz) + 0.085, pz,
+                        add_item(chunks_data, "roads.footpath.paver_2x2m", px, hm.height(px, pz) + 0.065, pz,
                                  rotY=hdg, variant=var, note="p5w8:gaitor_walkway")
                         gaitor_pavers_added += 1
     print(f"Pass 7a (Gaitor ceremonial walkways): added={gaitor_pavers_added}")
