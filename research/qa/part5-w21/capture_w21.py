@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""Fast persistent-page fixed-camera capture harness for Part 5 W21 (z26).
+"""Lean, fast persistent-page fixed-camera capture harness for Part 5 W21 (z26).
 
-Uses ONE loaded WebGL/WASM page per worker and live `window.__jwSky.setCameraPos()` +
-`window.__jwSky.setTime()` calls so 165 frames (55 cameras x 3 ToDs) capture in minutes
-instead of hours under SwiftShader.
-
-Usage:
-  python3 research/qa/part5-w21/capture_w21.py --phase after --workers 2 --skip-existing
-  python3 research/qa/part5-w21/capture_w21.py --phase after --ids s01_c0_14_metro_viaduct,s05_c1_14_ajmer_jhotwara --workers 1
+Uses ONE loaded WebGL/WASM page and live `window.__jwSky.setCameraPos()` +
+`window.__jwSky.setTime()` calls. Uses time.sleep() instead of requestAnimationFrame()
+(which stalls in headless SwiftShader) so each camera (3 ToDs) captures in ~15-25s.
 """
 import argparse
 import base64
-import concurrent.futures
 import json
 import re
 import sys
@@ -20,27 +15,71 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 CAM_FILE = Path(__file__).resolve().parent / "cameras.json"
-BLDG_RE = re.compile(r"\bB\s+[1-9]\d*")
+TRIS_RE = re.compile(r"([\d.]+)\s*([KM])?\s*TRIS")
+MEM_G_RE = re.compile(r"(\d+)G\s*/\s*(\d+)T")
 
 
-def wait_settled(page, min_steps=3, max_steps=35, sleep_s=0.45):
+def parse_tris(hud: str) -> float:
+    m = TRIS_RE.search(hud)
+    if not m:
+        return 0.0
+    val = float(m.group(1))
+    unit = m.group(2)
+    if unit == "M":
+        return val * 1_000_000.0
+    if unit == "K":
+        return val * 1_000.0
+    return val
+
+
+def parse_geom_count(hud: str) -> int:
+    m = MEM_G_RE.search(hud)
+    return int(m.group(1)) if m else 0
+
+
+def hide_controls_card(page):
+    try:
+        page.evaluate(
+            """() => {
+                for (const el of document.querySelectorAll('div')) {
+                    if (el.innerText && el.innerText.includes('LOCK MOUSE') && el.innerText.includes('TOGGLE THIS CARD')) {
+                        if (el.children.length <= 15 && el.offsetWidth < 450) {
+                            el.style.display = 'none';
+                        }
+                    }
+                }
+            }"""
+        )
+    except Exception:
+        pass
+
+
+def wait_settled(page, min_steps=2, max_steps=14, sleep_s=1.5):
     settled = False
+    last_g = -1
+    stable = 0
     for step in range(max_steps):
+        time.sleep(sleep_s)
         hud = page.evaluate(
             "() => document.body ? document.body.innerText.replace(/\\s+/g, ' ') : ''"
         )
         stream_ok = ("STREAM 0 UP / 0 Q" in hud) and ("CLICK TO ENTER" not in hud)
         upload_ok = ("UPLOAD" not in hud) or ("UPLOAD 0 Q" in hud)
-        bldg_ok = bool(BLDG_RE.search(hud)) or (step >= 16)
-        if stream_ok and upload_ok and bldg_ok and step >= min_steps:
+        tris = parse_tris(hud)
+        g_cnt = parse_geom_count(hud)
+        if g_cnt == last_g and g_cnt > 0:
+            stable += 1
+        else:
+            stable = 0
+        last_g = g_cnt
+        geom_ok = (tris >= 48000.0 and g_cnt >= 10) or (stable >= 2 and step >= 4) or (step >= 10)
+        if stream_ok and upload_ok and geom_ok and step >= min_steps:
             settled = True
             break
-        time.sleep(sleep_s)
     return settled
 
 
 def worker_run(worker_cam_jobs):
-    """worker_cam_jobs: list of (cam, [(tod, t_val, out_path), ...], port, rd, tier, vp)"""
     results = []
     if not worker_cam_jobs:
         return results
@@ -63,21 +102,27 @@ def worker_run(worker_cam_jobs):
                 "--ignore-gpu-blocklist",
                 "--no-sandbox",
                 "--disable-dev-shm-usage",
+                "--disable-extensions",
+                "--disable-background-networking",
+                "--disable-default-apps",
+                "--renderer-process-limit=1",
+                "--js-flags=--max-old-space-size=512",
             ],
         )
         page = browser.new_page(viewport=vp)
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("pageerror", lambda e: (errors.append(str(e)), print(f"[PAGEERR] {e}", flush=True)))
         try:
             page.goto(init_url, wait_until="domcontentloaded", timeout=90000)
-            page.wait_for_selector("canvas", timeout=45000)
-            # Wait for engine + window.__jwSky to boot and initial chunks to settle
-            for _ in range(80):
+            page.wait_for_selector("canvas", timeout=90000)
+            for _ in range(45):
                 has_sky = page.evaluate("() => Boolean(window.__jwSky && window.__jwSky.setCameraPos)")
                 if has_sky:
                     break
-                time.sleep(0.5)
-            wait_settled(page, min_steps=6, max_steps=50, sleep_s=0.6)
+                time.sleep(0.8)
+            hide_controls_card(page)
+            wait_settled(page, min_steps=3, max_steps=16, sleep_s=1.5)
+            hide_controls_card(page)
             cdp = page.context.new_cdp_session(page)
 
             for cam_idx, (cam, tod_list, _port, _rd, _tier, _vp) in enumerate(worker_cam_jobs):
@@ -87,9 +132,7 @@ def worker_run(worker_cam_jobs):
                         "([x, y, z, h, p]) => { window.__jwSky.setCameraPos(x, y, z, h, p); }",
                         [cam["pos"][0], cam["alt"], cam["pos"][1], cam["heading"], cam["pitch"]],
                     )
-                    # Let chunk streamer queue & finish new nearby chunks
-                    time.sleep(1.0)
-                    settled = wait_settled(page, min_steps=3, max_steps=36, sleep_s=0.5)
+                    settled = wait_settled(page, min_steps=2, max_steps=12, sleep_s=1.5)
                 else:
                     settled = True
 
@@ -99,11 +142,7 @@ def worker_run(worker_cam_jobs):
                     out_path.parent.mkdir(parents=True, exist_ok=True)
                     try:
                         page.evaluate("(h) => { window.__jwSky.setTime(h); }", t_val)
-                        # Wait 2 animation frames so SwiftShader renders the new time-of-day lighting cleanly
-                        page.evaluate(
-                            "() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))"
-                        )
-                        time.sleep(0.35)
+                        time.sleep(1.8)
                         res = cdp.send("Page.captureScreenshot", {"format": "png"})
                         out_path.write_bytes(base64.b64decode(res["data"]))
                         dt = round(time.time() - t0, 1)
@@ -130,7 +169,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", choices=["before", "after", "r2", "r3"], default="after")
     ap.add_argument("--port", type=int, default=3021)
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--ids", default="")
     ap.add_argument("--tods", default="")
     ap.add_argument("--groups", default="")
@@ -138,13 +177,17 @@ def main():
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip-existing", action="store_true")
+    ap.add_argument("--width", type=int, default=640)
+    ap.add_argument("--height", type=int, default=360)
+    ap.add_argument("--rd", type=int, default=260)
+    ap.add_argument("--tier", default="low")
     args = ap.parse_args()
 
     cfg = json.loads(CAM_FILE.read_text())
     times = cfg["times"]
-    vp = cfg["viewport"]
-    rd = cfg["default_rd"]
-    tier = cfg["default_tier"]
+    vp = {"width": args.width, "height": args.height} if args.width > 0 else cfg["viewport"]
+    rd = args.rd if args.rd > 0 else cfg["default_rd"]
+    tier = args.tier or cfg["default_tier"]
 
     id_filter = set(x.strip() for x in args.ids.split(",") if x.strip())
     tod_filter = set(x.strip() for x in args.tods.split(",") if x.strip())
@@ -178,18 +221,11 @@ def main():
         cam_jobs = cam_jobs[:args.limit]
 
     total_frames = sum(len(cj[1]) for cj in cam_jobs)
-    print(f"Phase={args.phase} | Cameras={len(cam_jobs)} | Frames={total_frames} | Workers={args.workers}", flush=True)
+    print(f"Phase={args.phase} | Cameras={len(cam_jobs)} | Frames={total_frames} | VP={vp['width']}x{vp['height']} rd={rd} tier={tier}", flush=True)
     if not cam_jobs:
         return
 
-    n_workers = max(1, min(args.workers, len(cam_jobs)))
-    buckets = [cam_jobs[i::n_workers] for i in range(n_workers)]
-    all_res = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as ex:
-        futs = [ex.submit(worker_run, b) for b in buckets]
-        for fut in concurrent.futures.as_completed(futs):
-            all_res.extend(fut.result())
-
+    all_res = worker_run(cam_jobs)
     ok = sum(1 for r in all_res if r[2])
     settled = sum(1 for r in all_res if r[4])
     print(f"DONE: {ok}/{len(all_res)} captured (settled={settled})", flush=True)

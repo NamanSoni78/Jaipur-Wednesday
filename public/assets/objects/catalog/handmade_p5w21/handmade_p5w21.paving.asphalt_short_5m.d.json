@@ -1,0 +1,143 @@
+{
+  "v": 1,
+  "id": "handmade_p5w21.paving.asphalt_short_5m.d",
+  "category": "handmade_p5w21",
+  "label": "Short Slope-Following Asphalt Deck (1-lane service D)",
+  "bbox": [
+    5.0,
+    0.019,
+    5.6
+  ],
+  "origin": "ground_center",
+  "tags": [
+    "class:default",
+    "p5w21"
+  ],
+  "materials": [
+    {
+      "name": "asphalt",
+      "color": "#383b40",
+      "roughness": 0.88,
+      "metalness": 0.04,
+      "tex": "handmade_p5w21/asphalt_jaipur_a",
+      "uvScale": [
+        2.0,
+        1.2
+      ]
+    },
+    {
+      "name": "stripe_white",
+      "color": "#e4e0d4",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "name": "stripe_yellow",
+      "color": "#dfb038",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "size": [
+        5.0,
+        0.016,
+        5.6
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "size": [
+        0.12,
+        0.003,
+        2.2
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "size": [
+        5.0,
+        0.016,
+        5.6
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "size": [
+        0.12,
+        0.003,
+        2.2
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "size": [
+        5.0,
+        0.016,
+        5.6
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh",
+      "partColors": [
+        "#34373c",
+        "#e8e4d8",
+        "#e6b43a"
+      ]
+    },
+    {
+      "name": "worn",
+      "partColors": [
+        "#44464a",
+        "#c8c2b4",
+        "#c49c42"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#524e48",
+        "#c0b8a8",
+        "#b8964a"
+      ]
+    }
+  ]
+}
