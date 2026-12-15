@@ -508,7 +508,16 @@ def main():
         if y_override is not None:
             y = y_override
         elif bb[1] * sc[1] <= TOL_OVERLAP:
-            y = max(dem - 0.015, min(dem + 0.26, surf + 0.008))
+            rad_p = math.radians(rotY)
+            cp, sp = math.cos(rad_p), math.sin(rad_p)
+            hw_p, hd_p = bb[0] * sc[0] * 0.45, bb[2] * sc[2] * 0.45
+            g_max = surf
+            for u in (-hw_p, 0.0, hw_p):
+                for v in (-hd_p, 0.0, hd_p):
+                    gp = hf.ground(x + cp * u + sp * v, z - sp * u + cp * v)
+                    if gp > g_max:
+                        g_max = gp
+            y = max(dem - 0.015, min(dem + 0.26, g_max + 0.025))
         else:
             y = max(dem - 0.018, min(dem + 0.28, surf))
 
@@ -825,15 +834,36 @@ def main():
                 continue
             is_paving = ".paving." in ref
             if is_paving:
-                if ref == "handmade_p5w21.paving.asphalt_bridge_5m.a":
-                    for k, idx in enumerate(idxs):
-                        pl_item = plist[idx]
-                        pl_item["rotY"] = round((float(pl_item["rotY"]) + (k * 137.508)) % 360.0, 2)
-                else:
-                    offsets = [base + d for d in (0.0, 2.3, -2.3, 4.6, -4.6, 6.9, -6.9, 9.2, -9.2) for base in (0.0, 90.0, 180.0, 270.0)]
-                    for k, idx in enumerate(idxs):
-                        pl_item = plist[idx]
-                        pl_item["rotY"] = round((float(pl_item["rotY"]) + offsets[k % len(offsets)]) % 360.0, 2)
+                # Cycle visually identical aliases + 0/180 deg ONLY (strictly road-aligned; NEVER diagonal or 90 deg!)
+                alias_map = {
+                    "handmade_p5w21.paving.asphalt_bridge_5m.a": [f"handmade_p5w21.paving.asphalt_bridge_5m.{s}" for s in ("a", "b", "c", "d", "e", "f", "g", "h")],
+                    "handmade_p5w21.paving.asphalt_bridge_7m.a": [f"handmade_p5w21.paving.asphalt_bridge_7m.{s}" for s in ("a", "b", "c", "d")],
+                    "handmade_p5w21.paving.asphalt_bridge_14m.a": [f"handmade_p5w21.paving.asphalt_bridge_14m.{s}" for s in ("a", "b", "c", "d")],
+                    "handmade_p5w21.paving.kota_plaza_12m.a": [f"handmade_p5w21.paving.kota_plaza_12m.{s}" for s in ("a", "b", "c", "d")],
+                    "handmade_p5w21.paving.sidewalk_paver_10m.a": [f"handmade_p5w21.paving.sidewalk_paver_10m.{s}" for s in ("a", "b", "c")],
+                }
+                aliases = alias_map.get(ref, [ref])
+                for k, idx in enumerate(idxs):
+                    pl_item = plist[idx]
+                    pl_item["ref"] = aliases[k % len(aliases)]
+                    # Only flip 180 deg (symmetric along Z) and tiny +/-2.2 deg only if > 2*len(aliases)
+                    flip = 180.0 if ((k // len(aliases)) % 2 == 1) else 0.0
+                    pl_item["rotY"] = round((float(pl_item["rotY"]) + flip) % 360.0, 2)
+                    # Corner-lift paving tile so terrain never pokes through center
+                    px, _, pz = float(pl_item["pos"][0]), float(pl_item["pos"][1]), float(pl_item["pos"][2])
+                    bb = obj_index[pl_item["ref"]]["bbox"]
+                    sc = parse_scale(pl_item.get("scale", 1.0))
+                    rad_p = math.radians(pl_item["rotY"])
+                    cp, sp = math.cos(rad_p), math.sin(rad_p)
+                    hw_p, hd_p = bb[0] * sc[0] * 0.45, bb[2] * sc[2] * 0.45
+                    dem_p = hf.height(px, pz)
+                    g_max = hf.ground(px, pz)
+                    for u in (-hw_p, 0.0, hw_p):
+                        for v in (-hd_p, 0.0, hd_p):
+                            gp = hf.ground(px + cp * u + sp * v, pz - sp * u + cp * v)
+                            if gp > g_max:
+                                g_max = gp
+                    pl_item["pos"][1] = round(max(dem_p - 0.015, min(dem_p + 0.26, g_max + 0.025)), 3)
             else:
                 # For solid walls/kerbs, test small yaw offsets against existing AABBs in chunk so no G3a overlap is introduced
                 offsets = [0.0, 180.0, 2.3, 182.3, -2.3, 177.7, 4.6, 184.6, -4.6, 175.4]

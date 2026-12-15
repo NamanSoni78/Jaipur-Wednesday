@@ -174,22 +174,25 @@ def gen_recipes():
         if width >= 14.0:
             parts.append({"op": "box", "mat": 1, "pos": [-3.5, 0.0175, 0], "size": [0.14, 0.003, 3.6]})
             parts.append({"op": "box", "mat": 1, "pos": [3.5, 0.0175, 0], "size": [0.14, 0.003, 3.6]})
-        make_recipe(
-            f"handmade_p5w21.paving.asphalt_bridge_{tag_w}.a",
-            f"Flush Asphalt Connector ({label})",
-            [width, 0.019, 10.0],
-            mats,
-            parts,
-            variants=[
-                {"name": "fresh", "partColors": ["#34373c", "#e8e4d8", "#e6b43a"]},
-                {"name": "worn", "partColors": ["#44464a", "#c8c2b4", "#c49c42"]},
-                {"name": "dusty", "partColors": ["#524e48", "#c0b8a8", "#b8964a"]},
-            ],
-        )
+        suffixes = ("a", "b", "c", "d", "e", "f", "g", "h") if tag_w == "5m" else ("a", "b", "c", "d")
+        for sfx in suffixes:
+            make_recipe(
+                f"handmade_p5w21.paving.asphalt_bridge_{tag_w}.{sfx}",
+                f"Flush Asphalt Connector ({label} {sfx.upper()})",
+                [width, 0.019, 10.0],
+                mats,
+                parts,
+                variants=[
+                    {"name": "fresh", "partColors": ["#34373c", "#e8e4d8", "#e6b43a"]},
+                    {"name": "worn", "partColors": ["#44464a", "#c8c2b4", "#c49c42"]},
+                    {"name": "dusty", "partColors": ["#524e48", "#c0b8a8", "#b8964a"]},
+                ],
+            )
 
-    # 4. Sidewalk paver apron
-    make_recipe(
-        "handmade_p5w21.paving.sidewalk_paver_10m.a",
+    # 4. Sidewalk paver apron (.a, .b, .c)
+    for sfx in ("a", "b", "c"):
+      make_recipe(
+        f"handmade_p5w21.paving.sidewalk_paver_10m.{sfx}",
         "Jaipur Interlocking Paver Footpath Apron 10m",
         [2.6, 0.019, 10.0],
         [
@@ -206,9 +209,10 @@ def gen_recipes():
         ],
     )
 
-    # 5. Kota stone plaza tile
-    make_recipe(
-        "handmade_p5w21.paving.kota_plaza_12m.a",
+    # 5. Kota stone plaza tile (.a, .b, .c, .d)
+    for sfx in ("a", "b", "c", "d"):
+      make_recipe(
+        f"handmade_p5w21.paving.kota_plaza_12m.{sfx}",
         "Rajasthan Kota Stone Plaza Apron 12x12m",
         [12.0, 0.019, 12.0],
         [
