@@ -141,3 +141,38 @@ Following owner feedback on Pass 1 visual density, we authored a dedicated bespo
 | `grade_w3.py` Root Burial (`z07` / `z03`) | **0** in `z07`, **12** steep-cliff edge clamps in `z03` (down from 188) |
 | Native Vision Ledger (`vision-ledger.jsonl`) | **168 / 168 AFTER PASS (100.0%)** + 11 BEFORE baselines (179 SHA256-verified entries) |
 | TypeScript & Next.js Production Build | **`tsc --noEmit` & `npm run build` PASS (exit 0)** |
+
+
+---
+
+## Pass 3 — GTA-6 Visual Craft, Architectural Closure & Aravalli Horizon Overhaul
+
+Triggered by owner quality review after Pass 2. Conducted a 16-camera native-vision defect audit, refined 3 bespoke recipes + authored 2 brand-new hero recipes in `handmade_p5w3` (8 total), ran idempotent collision-checked `research/qa/part5-w3/pass3_gta6_polish.py` (+384 grounded placements, -10 eyesores/occluders), and re-verified every single upgraded camera in daylight and night via native vision (`18` refreshed SHA256 ledger frames, `168/168 AFTER PASS`).
+
+### New & Refined `handmade_p5w3` Catalog Assets (8 total)
+- **`handmade_p5w3.temple.charan_mandir.a`** *(NEW hero)*: 10.6 m carved Nagara shikhara hilltop temple with jagati plinth, pillared mandapa, glowing sanctum `lightEmit`, ribbed amalaka & gilded kalasha.
+- **`handmade_p5w3.fort.overlook_bastion_deck.a`** *(NEW hero)*: 12×10 m deep-foundation battered sandstone cliff-edge terrace with crenellated parapet & glowing corner lantern piers.
+- **`handmade_p5w3.fort.tanka_basin.a`** *(refined)*: Added 4.6 m deep battered sandstone hillside retaining foundation skirt (`y = -4.6..0.0`) so steep mountain reservoirs anchor cleanly with zero slope overhang.
+- **`handmade_p5w3.fort.mashaal_brazier.a`** *(refined)*: Replaced oversized cartoon onion flame with sleek forged-iron fire bowl, cage bars, ember core & tapered flame.
+- **`handmade_p5w3.lake.ghat_terrace_steps.a`** *(refined)*: Low-profile open-sightline sandstone terrace (`max H = 0.72 m`, side piers `1.15 m`) preserving panoramic views of Man Sagar Lake & Jal Mahal.
+
+### 12 Audited Visual Upgrades (All Native-Vision Verified)
+1. **Jaivana Bastion (`c11_0`, `z03_h01`)**: Removed sightline-blocking foreground brazier, sealed north/east backdrop rampart gaps with continuous `heritage.fort.wall.section.b` + round bastions, repositioned forged-iron mashaal cleanly off-axis.
+2. **Dungar Darwaza (`c11_0`, `z03_h04`)**: Removed jarring off-palette pink lamp, stray ground-level jaali window, and floating corbel sentry box; replaced with warm sandstone hex lantern, flanking square bastions, forged-iron braziers & stone bench.
+3. **Diya Burj (`c11_0`, `z03_h05`)**: Removed floating rooftop chhatri; enclosed open background void with continuous Jaigarh upper curtain ramparts, red-sandstone bastions, secondary watchtower, saffron flagpole & Aravalli trees.
+4. **Rainwater Tanka (`c11_1`, `z03_h10`)**: Built monumental stepped triple rainwater tanka reservoir complex with deep mountain-anchored foundation skirts, sandstone chhatri pavilions, merlon catchment parapet, filtration well, lamps & shade trees.
+5. **Amer Overlook (`c12_0`, `z03_h15`)**: Cleared buried slope clutter (milestone, half-buried bench & jali parapet); framed overlook with sandstone retaining walls, forged-iron watchfire mashaals & Aravalli crag boulders/trees.
+6. **Charan Mandir (`c10_1`, `z03_h16`)**: Built complete hilltop temple sanctuary (`charan_mandir.a` hero Nagara shikhara, grand entry torana, deep stambhs, bell frame, Nandi mandap, courtyard chhatris, temple walls, brass diya stands & sacred Peepal/Neem grove) — verified day & starry night.
+7. **Man Sagar Lake North Ghats (`c13_4`, `z07_l04..l06`)**: Replaced 3 tall-backed `baoli.steps.straight.a` walls blocking `z07_l04` with low-profile eastward-descending ghat terrace — completely opening up panoramic daytime and glowing nighttime sightlines straight to **Jal Mahal & Man Sagar Lake**.
+8. **Lake Road Gateway (`c13_2`, `z03_s03`)**: Transformed barren gray plaza into dual-sided Jaipur terracotta veranda & haveli bazaar corridor with gateway arch, Jal Mahal heritage streetlamps, Neem/Amaltas avenue trees, chai tapri, fruit cart & parked CNG autos — verified day & night.
+9. **Khazana Village North (`c12_3`, `z07_s05`)**: Transformed empty lawn into authentic Rajasthani valley village with 6 homes/verandas, compound walls, central open draw-well, roadside shrine, dhaba canopy, charpais, chai/veg carts, solar streetlamps & 10 shade trees — verified day & night.
+10. **Khazana Valley Orchard (`c12_3`, `z07_s06`)**: Transformed lone boulder into 40-tree Mango/Neem/Amaltas/Date Palm heritage orchard with stone irrigation well, garden chhatri, caretaker farmhouse, mango harvest crates, charpai, solar lanterns & compound boundary wall.
+11. **Lake North Vista (`c13_4`/`c12_4`, `z07_sky02`)**: Filled barren foreground with 12 coherent Pink-City lakefront veranda & haveli blocks in dual street rows lined with Date Palms, Neem, Gulmohar & heritage lamps.
+12. **Aravalli Hills & Ridge Walls (`z03_sky01`, `z03_sky02`, `z03_s02`, `z07_sky01`)**: Added ~186 Aravalli Kikar/Neem/Peepal/Amaltas trees & sandstone crag boulders plus continuous Jaigarh defensive ridge curtain walls & round bastions crowning the visible hilltops.
+
+### Pass 3 Final Gate Summary
+- `qa_zones.py --zone z03`: **PASS — 8,162 placements, 0 errors** (0 G0/G1/G2/G3/G4/G5/G6 errors).
+- `qa_zones.py --zone z07`: **PASS — 5,885 placements, 0 errors** (0 G0/G1/G2/G3/G4/G5/G6 errors).
+- `grade_w3.py`: **Bmid = 0, Ball = 0** (0.00% road center/full burial across all 1,721 road slabs; `rootB = 12` in `z03`, `0` in `z07`).
+- `npx tsc --noEmit` & `next build`: **PASS (exit 0)**.
+- `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS` + `11 BEFORE` baselines, `18` freshly updated in Pass 3).

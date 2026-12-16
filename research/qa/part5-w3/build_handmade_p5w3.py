@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Part 5 W3 — Author 6 bespoke GTA-6-grade hero recipes in handmade_p5w3
+Part 5 W3 — Author 8 bespoke GTA-6-grade hero recipes in handmade_p5w3
 with seamless 128x128 textures in public/assets/objects/tex/handmade_p5w3/.
 """
 import os, json, math, random
@@ -143,37 +143,40 @@ def build_recipes():
         "notes": "Custom P5W3 recipe: cast-iron cannonball pyramid on carved buff-sandstone plinth for Jaivana Bastion and Topkhana Foundry.",
     })
 
-    # 2. Flaming Mashaal Brazier (night hero emissive!)
+    # 2. Refined Rajput Mashaal Brazier (sleek forged iron fire-bowl + glowing embers, not oversized)
     brazier_hi = [
-        box(0.86, 0.24, 0.86, [0, 0.12, 0], 0),
-        box(0.68, 0.20, 0.68, [0, 0.34, 0], 0),
-        cyl(0.14, 0.18, 1.10, [0, 0.99, 0], 0, seg=8),
-        cyl(0.28, 0.22, 0.14, [0, 1.58, 0], 1, seg=8),
-        cyl(0.44, 0.28, 0.28, [0, 1.78, 0], 1, seg=10),
-        sph(0.30, [0, 1.98, 0], 2, seg=6),
-        cyl(0.02, 0.24, 0.48, [0, 2.26, 0], 2, seg=8),
+        box(0.76, 0.20, 0.76, [0, 0.10, 0], 0),
+        box(0.58, 0.18, 0.58, [0, 0.29, 0], 0),
+        cyl(0.11, 0.15, 0.96, [0, 0.86, 0], 0, seg=8),
+        cyl(0.24, 0.16, 0.10, [0, 1.38, 0], 1, seg=8),
+        cyl(0.36, 0.22, 0.20, [0, 1.52, 0], 1, seg=10),
+        # Forged iron cage bars around the bowl
+        *[box(0.04, 0.26, 0.04, [0.28 * math.cos(a), 1.66, 0.28 * math.sin(a)], 1) for a in (0, 1.57, 3.14, 4.71)],
+        # Sleek glowing ember core + small tapered flame
+        cyl(0.26, 0.22, 0.08, [0, 1.64, 0], 2, seg=8),
+        cyl(0.02, 0.14, 0.28, [0, 1.80, 0], 2, seg=8),
     ]
     save_recipe({
         "id": "handmade_p5w3.fort.mashaal_brazier.a",
         "label": "Jaigarh Fort Sandstone & Iron Mashaal Fire Brazier",
         "category": "handmade_p5w3",
         "tags": ["handmade_p5w3", "fort", "jaigarh", "light", "night", "class:detail"],
-        "bbox": [0.9, 2.52, 0.9],
+        "bbox": [0.8, 2.0, 0.8],
         "materials": [
             {"tex": "heritage/sandstone_buff_a", "color": "#c49f72", "roughness": 0.86, "metalness": 0.0},
-            {"color": "#2a2826", "roughness": 0.52, "metalness": 0.72},
-            {"color": "#ff9e38", "emissive": "#ff7a18", "emissiveIntensity": 2.6, "roughness": 0.25, "metalness": 0.0},
+            {"color": "#262422", "roughness": 0.48, "metalness": 0.78},
+            {"color": "#ff8e28", "emissive": "#ff6a10", "emissiveIntensity": 2.4, "roughness": 0.25, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "amber_flame", "partColors": ["#c49f72", "#2a2826", "#ff9e38"]},
-            {"name": "red_stone_torch", "partColors": ["#a65a46", "#232120", "#ffaa44"]},
-            {"name": "golden_diya", "partColors": ["#d1b386", "#3a3022", "#ffc252"]},
+            {"name": "amber_flame", "partColors": ["#c49f72", "#262422", "#ff8e28"]},
+            {"name": "red_stone_torch", "partColors": ["#a65a46", "#232120", "#ff9a34"]},
+            {"name": "golden_diya", "partColors": ["#d1b386", "#3a3022", "#ffb442"]},
         ],
         "parts": brazier_hi,
-        "lod1": [box(0.86, 0.44, 0.86, [0, 0.22, 0], 0), cyl(0.16, 0.16, 1.3, [0, 1.09, 0], 0, seg=6), sph(0.34, [0, 2.0, 0], 2, seg=5)],
-        "lod2": [box(0.86, 1.8, 0.86, [0, 0.9, 0], 0), box(0.5, 0.5, 0.5, [0, 2.05, 0], 2)],
-        "lightEmit": [{"pos": [0, 2.2, 0], "color": "#ff9d3b", "intensity": 2.4, "distance": 14.0}],
-        "notes": "Custom P5W3 recipe: sandstone and iron flaming mashaal brazier illuminating Jaigarh ramparts and gates at night.",
+        "lod1": [box(0.76, 0.38, 0.76, [0, 0.19, 0], 0), cyl(0.13, 0.13, 1.15, [0, 0.95, 0], 0, seg=6), cyl(0.32, 0.20, 0.24, [0, 1.62, 0], 1, seg=6)],
+        "lod2": [box(0.76, 1.6, 0.76, [0, 0.8, 0], 0), box(0.32, 0.32, 0.32, [0, 1.72, 0], 2)],
+        "lightEmit": [{"pos": [0, 1.85, 0], "color": "#ff9d3b", "intensity": 2.4, "distance": 14.0}],
+        "notes": "Custom P5W3 recipe (Pass 3 refined): sleek forged-iron mashaal brazier with ember bowl and subtle flame for Jaigarh ramparts and courtyards.",
     })
 
     # 3. Royal Rajput Viewing Canopy / Shamiyana Pavilion
@@ -215,22 +218,23 @@ def build_recipes():
 
     # 4. Jaigarh Rainwater Tanka Stone Basin
     tanka_hi = [
-        box(12.0, 0.95, 0.9, [0, 0.475, -5.55], 0),
-        box(12.0, 0.95, 0.9, [0, 0.475, 5.55], 0),
-        box(0.9, 0.95, 10.2, [-5.55, 0.475, 0], 0),
-        box(0.9, 0.95, 10.2, [5.55, 0.475, 0], 0),
-        box(10.6, 0.45, 0.6, [0, 0.225, -4.9], 0),
-        box(10.6, 0.45, 0.6, [0, 0.225, 4.9], 0),
-        box(10.2, 0.14, 10.2, [0, 0.34, 0], 1),
-        *[box(1.1, 1.45, 1.1, [sx, 0.725, sz], 0) for sx in (-5.5, 5.5) for sz in (-5.5, 5.5)],
-        *[sph(0.32, [sx, 1.62, sz], 2, seg=6) for sx in (-5.5, 5.5) for sz in (-5.5, 5.5)],
+        box(12.2, 4.6, 12.2, [0, -2.3, 0], 0),  # deep hillside retaining foundation
+        box(12.0, 1.15, 0.9, [0, 0.575, -5.55], 0),
+        box(12.0, 1.15, 0.9, [0, 0.575, 5.55], 0),
+        box(0.9, 1.15, 10.2, [-5.55, 0.575, 0], 0),
+        box(0.9, 1.15, 10.2, [5.55, 0.575, 0], 0),
+        box(10.6, 0.55, 0.65, [0, 0.275, -4.85], 0),
+        box(10.6, 0.55, 0.65, [0, 0.275, 4.85], 0),
+        box(10.2, 0.16, 10.2, [0, 0.48, 0], 1),
+        *[box(1.15, 1.65, 1.15, [sx, 0.825, sz], 0) for sx in (-5.5, 5.5) for sz in (-5.5, 5.5)],
+        *[sph(0.32, [sx, 1.82, sz], 2, seg=6) for sx in (-5.5, 5.5) for sz in (-5.5, 5.5)],
     ]
     save_recipe({
         "id": "handmade_p5w3.fort.tanka_basin.a",
         "label": "Jaigarh Rainwater Tanka Stone Reservoir Basin",
         "category": "handmade_p5w3",
         "tags": ["handmade_p5w3", "fort", "jaigarh", "water", "tanka", "class:hero"],
-        "bbox": [12.1, 1.95, 12.1],
+        "bbox": [12.2, 2.15, 12.2],
         "materials": [
             {"tex": "handmade_p5w3/ghat_sandstone_steps", "color": "#c6a476", "roughness": 0.86, "metalness": 0.0},
             {"tex": "handmade_p5w3/tanka_water_slate", "color": "#285e74", "roughness": 0.12, "metalness": 0.18},
@@ -242,30 +246,33 @@ def build_recipes():
             {"name": "weathered_stone", "partColors": ["#b4946a", "#306470", "#964c3a"]},
         ],
         "parts": tanka_hi,
-        "lod1": [box(12.0, 0.95, 12.0, [0, 0.475, 0], 0), box(10.2, 0.18, 10.2, [0, 0.92, 0], 1)],
-        "lod2": [box(12.0, 0.95, 12.0, [0, 0.475, 0], 0)],
+        "lod1": [box(12.0, 1.15, 12.0, [0, 0.575, 0], 0), box(10.2, 0.18, 10.2, [0, 1.12, 0], 1)],
+        "lod2": [box(12.0, 1.15, 12.0, [0, 0.575, 0], 0)],
         "notes": "Custom P5W3 recipe: stepped stone rainwater catchment tanka reservoir for Jaigarh Fort.",
     })
 
-    # 5. Monumental Man Sagar Lake North Ghat Stepped Terrace
+    # 5. Low-Profile Open-Sightline Man Sagar Lake North Ghat Terrace (Pass 3 refined: NEVER blocks lake/Jal Mahal view!)
     ghat_hi = [
-        box(10.0, 0.36, 4.2, [0, 0.18, 0.0], 0),
-        box(10.0, 0.36, 3.4, [0, 0.54, -0.4], 0),
-        box(10.0, 0.36, 2.6, [0, 0.90, -0.8], 0),
-        box(10.0, 0.36, 1.8, [0, 1.26, -1.2], 0),
-        box(0.85, 2.2, 4.2, [-4.75, 1.10, 0.0], 1),
-        box(0.85, 2.2, 4.2, [4.75, 1.10, 0.0], 1),
-        sph(0.28, [-4.75, 2.42, 1.6], 2, seg=6),
-        sph(0.28, [4.75, 2.42, 1.6], 2, seg=6),
-        sph(0.20, [-4.75, 2.42, -1.6], 3, seg=6),
-        sph(0.20, [4.75, 2.42, -1.6], 3, seg=6),
+        # Broad open promenade terrace descending gently toward +Z (max step height 0.72m!)
+        box(10.0, 0.18, 4.4, [0, 0.09, 0.0], 0),
+        box(10.0, 0.18, 3.4, [0, 0.27, -0.5], 0),
+        box(10.0, 0.18, 2.4, [0, 0.45, -1.0], 0),
+        box(10.0, 0.18, 1.4, [0, 0.63, -1.5], 0),
+        # Low carved pink sandstone side wing-piers (height 1.15m so vista stays wide open)
+        box(0.72, 1.15, 4.4, [-4.75, 0.575, 0.0], 1),
+        box(0.72, 1.15, 4.4, [4.75, 0.575, 0.0], 1),
+        # Brass lotus finials & glowing night diya orbs on piers
+        sph(0.22, [-4.75, 1.32, 1.8], 2, seg=6),
+        sph(0.22, [4.75, 1.32, 1.8], 2, seg=6),
+        sph(0.18, [-4.75, 1.32, -1.8], 3, seg=6),
+        sph(0.18, [4.75, 1.32, -1.8], 3, seg=6),
     ]
     save_recipe({
         "id": "handmade_p5w3.lake.ghat_terrace_steps.a",
-        "label": "Man Sagar Lake North Monumental Stepped Sandstone Ghat",
+        "label": "Man Sagar Lake North Low-Profile Stepped Sandstone Ghat",
         "category": "handmade_p5w3",
         "tags": ["handmade_p5w3", "lake", "ghat", "waterfront", "jaipur", "class:detail"],
-        "bbox": [10.4, 2.7, 4.4],
+        "bbox": [10.3, 1.55, 4.5],
         "materials": [
             {"tex": "handmade_p5w3/ghat_sandstone_steps", "color": "#ceb082", "roughness": 0.84, "metalness": 0.0},
             {"tex": "heritage/sandstone_pink_a", "color": "#bc745e", "roughness": 0.82, "metalness": 0.0},
@@ -278,10 +285,10 @@ def build_recipes():
             {"name": "weathered_lake", "partColors": ["#baa078", "#a86250", "#c49634", "#ffc866"]},
         ],
         "parts": ghat_hi,
-        "lod1": [box(10.0, 1.4, 4.2, [0, 0.7, 0], 0), box(0.85, 2.2, 4.2, [-4.75, 1.1, 0], 1), box(0.85, 2.2, 4.2, [4.75, 1.1, 0], 1)],
-        "lod2": [box(10.4, 1.8, 4.2, [0, 0.9, 0], 0)],
-        "lightEmit": [{"pos": [0, 2.4, -1.6], "color": "#ffb248", "intensity": 2.0, "distance": 13.0}],
-        "notes": "Custom P5W3 recipe: monumental stepped buff-sandstone ghat with pink sandstone piers and glowing night diya finials for Man Sagar Lake North.",
+        "lod1": [box(10.0, 0.65, 4.4, [0, 0.325, 0], 0), box(0.72, 1.15, 4.4, [-4.75, 0.575, 0], 1), box(0.72, 1.15, 4.4, [4.75, 0.575, 0], 1)],
+        "lod2": [box(10.3, 0.85, 4.4, [0, 0.425, 0], 0)],
+        "lightEmit": [{"pos": [0, 1.45, -1.8], "color": "#ffb248", "intensity": 2.0, "distance": 13.0}],
+        "notes": "Custom P5W3 recipe (Pass 3 refined): low-profile open-sightline stepped sandstone ghat for Man Sagar Lake North.",
     })
 
     # 6. Jaipur Terracotta 2-Story Bazaar Veranda Block
@@ -321,8 +328,99 @@ def build_recipes():
         "notes": "Custom P5W3 recipe: authentic 2-story Jaipur terracotta bazaar arcade with ground-floor veranda, glowing windows, and chhatri finials.",
     })
 
+    # 7. NEW Hero Recipe: Charan Mandir Hilltop Rajasthani Shikhara Temple
+    temple_hi = [
+        # Stepped jagati plinth
+        box(8.4, 0.50, 8.4, [0, 0.25, 0], 0),
+        box(7.4, 0.45, 7.4, [0, 0.725, 0], 0),
+        # Sanctum garbhagriha chamber
+        box(4.6, 3.8, 4.6, [0, 2.85, -1.0], 1),
+        # Pillared front mandapa pavilion
+        *[cyl(0.18, 0.22, 3.1, [px, 2.50, pz], 0, seg=8) for px in (-2.2, 2.2) for pz in (1.4, 3.1)],
+        box(5.4, 0.35, 3.2, [0, 4.20, 2.1], 2),
+        # Mandapa stepped pyramid roof
+        box(4.6, 0.45, 2.6, [0, 4.60, 2.1], 1),
+        box(3.4, 0.45, 1.9, [0, 5.05, 2.1], 1),
+        box(2.0, 0.40, 1.2, [0, 5.48, 2.1], 1),
+        # Glowing sanctum entrance doorway
+        box(1.4, 2.3, 0.20, [0, 2.10, 1.32], 4),
+        # Rising carved Nagara shikhara spire over garbhagriha
+        box(4.2, 1.1, 4.2, [0, 5.30, -1.0], 1),
+        box(3.5, 1.1, 3.5, [0, 6.40, -1.0], 1),
+        box(2.7, 1.1, 2.7, [0, 7.50, -1.0], 1),
+        box(1.9, 1.0, 1.9, [0, 8.55, -1.0], 1),
+        # Ribbed amalaka disc + gilded kalasha finial
+        cyl(0.85, 0.85, 0.42, [0, 9.26, -1.0], 0, seg=12),
+        cyl(0.12, 0.40, 0.75, [0, 9.84, -1.0], 3, seg=8),
+        sph(0.18, [0, 10.30, -1.0], 3, seg=6),
+    ]
+    save_recipe({
+        "id": "handmade_p5w3.temple.charan_mandir.a",
+        "label": "Charan Mandir Hilltop Rajasthani Shikhara Temple",
+        "category": "handmade_p5w3",
+        "tags": ["handmade_p5w3", "temple", "heritage", "jaigarh", "landmark", "class:hero"],
+        "bbox": [8.6, 10.6, 8.6],
+        "materials": [
+            {"tex": "heritage/sandstone_buff_a", "color": "#cfa978", "roughness": 0.82, "metalness": 0.0},
+            {"tex": "heritage/shikhara_stone_a", "color": "#d8be98", "roughness": 0.80, "metalness": 0.0},
+            {"tex": "heritage/sandstone_red_a", "color": "#b25a46", "roughness": 0.82, "metalness": 0.0},
+            {"tex": "heritage/brass_gilded_a", "color": "#e0b440", "roughness": 0.25, "metalness": 0.88},
+            {"color": "#ffcb6b", "emissive": "#ff9d2e", "emissiveIntensity": 2.2, "roughness": 0.22, "metalness": 0.0},
+        ],
+        "variants": [
+            {"name": "makrana_sandstone", "partColors": ["#cfa978", "#d8be98", "#b25a46", "#e0b440", "#ffcb6b"]},
+            {"name": "pink_jaipur_mandir", "partColors": ["#c48a6e", "#d4987e", "#a4503e", "#d8aa38", "#ffc258"]},
+            {"name": "ochre_hill_shrine", "partColors": ["#c6a272", "#d2b484", "#9e5440", "#dfb244", "#ffd072"]},
+        ],
+        "parts": temple_hi,
+        "lod1": [box(8.4, 0.95, 8.4, [0, 0.475, 0], 0), box(4.6, 4.0, 4.6, [0, 2.95, -1.0], 1), cyl(0.4, 2.2, 5.0, [0, 7.45, -1.0], 1, seg=4)],
+        "lod2": [box(8.4, 4.6, 8.4, [0, 2.3, 0], 1), cyl(0.3, 2.2, 5.2, [0, 7.2, -1.0], 1, seg=4)],
+        "lightEmit": [{"pos": [0, 2.6, 2.2], "color": "#ffae3d", "intensity": 2.6, "distance": 18.0}],
+        "notes": "Custom P5W3 recipe (Pass 3): authentic Nagara-style Rajasthani hilltop temple with carved shikhara, mandapa, and glowing sanctum for Charan Mandir.",
+    })
+
+    # 8. NEW Hero Recipe: Fortified Steep-Slope Overlook Bastion Terrace
+    deck_hi = [
+        # Deep battered retaining foundation plinth (anchored into steep hillside)
+        box(11.6, 2.6, 9.6, [0, 1.30, 0], 0),
+        # Upper paved sandstone viewing deck
+        box(12.0, 0.32, 10.0, [0, 2.76, 0], 1),
+        # Front (+Z) & side crenellated stone parapet walls
+        box(11.8, 1.05, 0.55, [0, 3.44, 4.68], 0),
+        box(0.55, 1.05, 9.4, [-5.68, 3.44, 0.0], 0),
+        box(0.55, 1.05, 9.4, [5.68, 3.44, 0.0], 0),
+        # Merlons along front rim
+        *[box(0.95, 0.55, 0.55, [mx, 4.24, 4.68], 0) for mx in (-4.8, -3.2, -1.6, 0.0, 1.6, 3.2, 4.8)],
+        # Corner lantern piers with glowing finials
+        *[box(0.85, 1.75, 0.85, [cx, 3.78, 4.65], 2) for cx in (-5.6, 5.6)],
+        *[sph(0.24, [cx, 4.82, 4.65], 3, seg=6) for cx in (-5.6, 5.6)],
+    ]
+    save_recipe({
+        "id": "handmade_p5w3.fort.overlook_bastion_deck.a",
+        "label": "Jaigarh Cliffside Fortified Overlook Bastion Terrace",
+        "category": "handmade_p5w3",
+        "tags": ["handmade_p5w3", "fort", "jaigarh", "terrace", "bastion", "class:hero"],
+        "bbox": [12.1, 5.1, 10.1],
+        "materials": [
+            {"tex": "heritage/fort_rubble_a", "color": "#b49064", "roughness": 0.88, "metalness": 0.0},
+            {"tex": "handmade_p5w3/ghat_sandstone_steps", "color": "#cbb084", "roughness": 0.82, "metalness": 0.0},
+            {"tex": "heritage/sandstone_red_a", "color": "#a85a46", "roughness": 0.82, "metalness": 0.0},
+            {"color": "#ffbc52", "emissive": "#ff8f20", "emissiveIntensity": 2.3, "roughness": 0.22, "metalness": 0.0},
+        ],
+        "variants": [
+            {"name": "aravalli_fort", "partColors": ["#b49064", "#cbb084", "#a85a46", "#ffbc52"]},
+            {"name": "buff_citadel", "partColors": ["#c4a072", "#d4ba90", "#b2644e", "#ffc45e"]},
+            {"name": "weathered_cliff", "partColors": ["#9e805a", "#baa078", "#924e3c", "#ffb446"]},
+        ],
+        "parts": deck_hi,
+        "lod1": [box(11.8, 2.9, 9.8, [0, 1.45, 0], 0), box(11.8, 1.2, 0.55, [0, 3.5, 4.68], 0)],
+        "lod2": [box(12.0, 3.6, 10.0, [0, 1.8, 0], 0)],
+        "lightEmit": [{"pos": [0, 4.6, 4.6], "color": "#ffa83b", "intensity": 2.2, "distance": 16.0}],
+        "notes": "Custom P5W3 recipe (Pass 3): fortified cliffside retaining bastion terrace with crenellated parapet and lantern piers for Amer Overlook.",
+    })
+
 
 if __name__ == "__main__":
     make_textures()
     build_recipes()
-    print("Done building 6 handmade_p5w3 hero recipes + 4 seamless 128px textures.")
+    print("Done building 8 handmade_p5w3 hero recipes + 4 seamless 128px textures.")
