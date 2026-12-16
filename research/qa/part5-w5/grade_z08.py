@@ -2,7 +2,7 @@
 """Exact mirror of rust/crates/jw-bake --grade for z08 (plus per-chunk breakdown)."""
 import json, math, os, struct, sys
 
-ROOT = "/tmp/Jaipur-Wednesday"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 CHUNKS = ["c14_3", "c14_4", "c15_3", "c15_4", "c16_3", "c16_4"]
 ROAD_LOW = -0.01
 ROOT_LOW = -0.12

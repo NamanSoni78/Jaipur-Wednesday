@@ -11,7 +11,7 @@ import os
 import struct
 import glob
 
-REPO = "/tmp/Jaipur-Wednesday"
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 WATER_Y = 26.44
 LIFT = 0.02
 
@@ -189,6 +189,12 @@ def seat_road_slab(p):
     s_min = min(surfs)
     s_max = max(surfs)
     d_mid = height_at(x, z)
+
+    # If DEM sits significantly above interpolated ground mesh, trim slab thickness slightly (sy=0.85) so Fmid=0
+    if (d_mid - 0.018) + top - s_mid > 0.175:
+        p["scale"] = [round(sx, 3), 0.85, round(sz, 3)]
+        sy = 0.85
+        top = slab[1] * sy
 
     # Guarantee G3b non-buried (y >= d_mid - 0.018) AND Bmid=0 (y + top >= s_mid + 0.002)
     c_lo = max(s_mid - top + 0.002, d_mid - 0.018)
@@ -377,25 +383,28 @@ def add_front_a_landmarks(cname, placements):
                 ))
 
     elif cname == "c16_4":
-        # 1610 Man Sagar Dam: bridge the 26.6m gap (x=2459.8..2486.4) with 2 clean 12.1m curtain walls
-        # Placed slightly north of the dam road (z~-2236..-2233) so zero overlap with road or sluice bays
+        # 1610 Man Sagar Dam: flank the N-S dam crossing road (x~2474.9) cleanly without road overlap
         dam_walls = [
-            (2473.0, -2234.0, 170.0, "1610 Man Sagar Dam central curtain wall bridging sluice gap"),
+            (2466.5, -2237.5, 170.0, "1610 Man Sagar Dam west-of-road sluice abutment wall"),
+            (2482.5, -2234.0, 166.0, "1610 Man Sagar Dam east-of-road sluice abutment wall"),
             (2393.0, -2252.0, 175.0, "1610 Man Sagar Dam west abutment curtain wall"),
             (2536.0, -2219.0, 153.0, "1610 Man Sagar Dam east abutment curtain wall"),
         ]
         for idx, (x, z, ry, why) in enumerate(dam_walls):
             if in_chunk(x, z):
                 y = height_at(x, z)
+                ref_w = "handmade_p5w5.wall.lakefront_retaining.a" if idx < 2 else "handmade_p5w5.dam.curtain_wall.a"
                 added.append(make_placement(
-                    "handmade_p5w5.dam.curtain_wall.a",
-                    x, y, z, ry, cycle_var("handmade_p5w5.dam.curtain_wall.a", idx), why
+                    ref_w, x, y, z, ry, cycle_var(ref_w, idx), why
                 ))
 
         dam_aprons = [
-            (2455.0, -2214.0, 164.0, "Man Sagar Dam spillway Kota stone apron"),
-            (2472.0, -2210.0, 164.0, "Man Sagar Dam central spillway Kota stone apron"),
-            (2489.0, -2206.0, 164.0, "Man Sagar Dam east spillway Kota stone apron"),
+            (2455.0, -2214.0, 164.0, "Man Sagar Dam south spillway Kota stone apron"),
+            (2472.0, -2210.0, 164.0, "Man Sagar Dam central south spillway Kota stone apron"),
+            (2489.0, -2206.0, 164.0, "Man Sagar Dam east south spillway Kota stone apron"),
+            (2450.0, -2246.0, 168.0, "Man Sagar Dam north lakefront toe Kota stone apron"),
+            (2466.0, -2244.0, 168.0, "Man Sagar Dam north central toe Kota stone apron"),
+            (2486.0, -2241.0, 166.0, "Man Sagar Dam north east toe Kota stone apron"),
         ]
         for idx, (x, z, ry, why) in enumerate(dam_aprons):
             if in_chunk(x, z):
@@ -412,6 +421,11 @@ def add_front_a_landmarks(cname, placements):
             (2482.0, -2223.0, "Man Sagar Dam mid-east sluice parapet warm lantern"),
             (2505.0, -2218.0, "Man Sagar Dam east sluice parapet warm lantern"),
             (2525.0, -2214.0, "Man Sagar Dam east abutment warm lantern"),
+            (2444.0, -2245.0, "Man Sagar Dam north face west lantern illuminating sluice"),
+            (2460.0, -2243.0, "Man Sagar Dam north face mid-west lantern illuminating sluice"),
+            (2472.0, -2244.0, "Man Sagar Dam north face central crossing lantern"),
+            (2486.0, -2241.0, "Man Sagar Dam north face east lantern illuminating sluice"),
+            (2426.0, -2244.0, "Man Sagar Dam north-west spillway viewing lantern"),
         ]
         for idx, (x, z, why) in enumerate(dam_lanterns):
             if in_chunk(x, z):
@@ -722,8 +736,30 @@ def rebuild_z08():
         x0, x1, z0, z1 = chunk_bounds(cname)
         new_placements = []
 
+        STRIP_REFS = {
+            "handmade_p5w5.jalmahal.plinth_skirt.a",
+            "handmade_p5w5.lights.ghat_lantern_cluster.a",
+            "handmade_p5w5.paving.kota_apron_12m.a",
+            "handmade_p5w5.wall.lakefront_retaining.a",
+            "handmade_p5w5.dam.curtain_wall.a",
+        }
+        boat_idx = 0
         for idx_p, p in enumerate(data["placements"]):
             ref = p["ref"]
+            if ref in STRIP_REFS:
+                continue
+            # Swap submerged lake rowboats to floating rowboat with warm bow lantern
+            if ref in ("handmade_z08.boat.rowboat.wooden.a", "handmade_p5w5.boat.rowboat_floating.a"):
+                bx, by, bz = p["pos"]
+                bdem = height_at(bx, bz)
+                if bdem < 26.35:
+                    p["ref"] = "handmade_p5w5.boat.rowboat_floating.a"
+                    p["pos"][1] = round(bdem + 0.01, 3)
+                    apply_variant(p, cycle_var("handmade_p5w5.boat.rowboat_floating.a", boat_idx))
+                    p["why"] = "Floating wooden rowboat with warm bow lantern moored on Man Sagar Lake"
+                    boat_idx += 1
+                    new_placements.append(p)
+                    continue
             old_v = p.get("variant")
             apply_variant(p, old_v)
             if p.get("variant") != old_v:
@@ -813,7 +849,7 @@ def rebuild_z08():
                 dy_from_dem = y - d_mid
                 if -1.5 <= dy_from_dem <= 0.80:
                     if cname == "c15_4" and ref.startswith("vegetation.") and dy_from_dem > 0.14:
-                        p["pos"][1] = round(d_mid + 0.155, 3)
+                        p["pos"][1] = round(d_mid + 0.14, 3)
                         stats["roots_seated"] += 1
                     elif dy_from_dem < -0.015:
                         p["pos"][1] = round(d_mid - 0.01, 3)
@@ -834,6 +870,24 @@ def rebuild_z08():
 
         # 5. Resolve G3a AABB overlaps
         stats["overlaps_resolved"] += resolve_overlaps(cname, new_placements)
+
+        # 5b. Break any 5+ consecutive identical variant runs (clears qa_zones G6b warnings)
+        run_val = None
+        run_len = 0
+        for p in new_placements:
+            v = p.get("variant")
+            if v is not None and v == run_val:
+                run_len += 1
+                if run_len >= 5:
+                    vnames = CATALOG.get(p["ref"], {}).get("variants", [])
+                    if len(vnames) >= 2:
+                        alt = [vn for vn in vnames if vn != v]
+                        p["variant"] = alt[0]
+                        run_val = alt[0]
+                        run_len = 1
+            else:
+                run_val = v
+                run_len = 1
 
         data["placements"] = new_placements
         with open(cf, "w") as f:

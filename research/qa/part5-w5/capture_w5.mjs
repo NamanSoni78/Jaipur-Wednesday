@@ -10,9 +10,10 @@ import { mkdirSync, existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("/tmp/pw/node_modules/playwright-core");
+const { chromium } = require("/working_dir/c_a7f5fcd94c71fa7f/pw/node_modules/playwright-core");
 
-const ROOT = "/tmp/Jaipur-Wednesday";
+import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const hBuf = readFileSync(path.join(ROOT, "public/world/heightmap.bin"));
 function elev(x, z) {
   const fx = Math.max(0, Math.min(1022.999, ((x + 4000) * 1023) / 8000));
@@ -40,12 +41,12 @@ export const CAMERAS = [
   // --- 10 STREET-LEVEL & BAZAAR CAMERAS (30 frames) ---
   ["street01_amer_north_bazaar", "street", 1622, -2680, 2.6, 178, -2, 550],
   ["street02_amer_north_mid", "street", 1620, -2540, 2.6, 182, -2, 550],
-  ["street03_amer_north_south", "street", 1618, -2440, 2.6, 358, -2, 550],
+  ["street03_amer_north_south", "street", 1613.2, -2440, 2.6, 358, -2, 550],
   ["street04_amer_south_havelis", "street", 1618, -2320, 2.6, 175, -2, 550],
   ["street05_amer_south_bazaar", "street", 1616, -2180, 2.6, 355, -2, 550],
   ["street06_west_promenade_walk", "street", 1685, -2310, 2.4, 175, -2, 600],
   ["street07_sw_promenade_bazaar", "street", 1720, -2160, 2.5, 130, -2, 600],
-  ["street08_south_charbagh_fair", "street", 1840, -2055, 2.5, 85, -2, 600],
+  ["street08_south_charbagh_fair", "street", 1825, -2056, 2.6, 88, -2, 600],
   ["street09_kiari_nahar_walk", "street", 2262, -2065, 2.4, 0, -2, 600],
   ["street10_dam_access_road", "street", 2465, -2185, 2.8, 325, -3, 550],
 
