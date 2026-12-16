@@ -54,7 +54,7 @@ def hide_controls_card(page):
         pass
 
 
-def wait_settled(page, min_steps=3, max_steps=18, sleep_s=1.5):
+def wait_settled(page, min_steps=3, max_steps=35, sleep_s=1.5):
     settled = False
     last_g = -1
     stable = 0
@@ -72,7 +72,8 @@ def wait_settled(page, min_steps=3, max_steps=18, sleep_s=1.5):
         else:
             stable = 0
         last_g = g_cnt
-        geom_ok = (tris >= 50000.0 and g_cnt >= 12) or (stable >= 2 and step >= 5) or (step >= 14)
+        has_props = (" P0" not in hud) or (tris >= 65000.0)
+        geom_ok = (has_props and (tris >= 55000.0 or g_cnt >= 12)) or (step >= 32)
         if stream_ok and upload_ok and geom_ok and step >= min_steps:
             settled = True
             break
@@ -121,7 +122,7 @@ def worker_run(worker_cam_jobs):
                     break
                 time.sleep(0.8)
             hide_controls_card(page)
-            wait_settled(page, min_steps=4, max_steps=18, sleep_s=1.5)
+            wait_settled(page, min_steps=4, max_steps=35, sleep_s=1.5)
             hide_controls_card(page)
             cdp = page.context.new_cdp_session(page)
 
@@ -132,7 +133,7 @@ def worker_run(worker_cam_jobs):
                         "([x, y, z, h, p]) => { window.__jwSky.setCameraPos(x, y, z, h, p); }",
                         [cam["pos"][0], cam["alt"], cam["pos"][1], cam["heading"], cam["pitch"]],
                     )
-                    settled = wait_settled(page, min_steps=3, max_steps=16, sleep_s=1.5)
+                    settled = wait_settled(page, min_steps=3, max_steps=35, sleep_s=1.5)
                 else:
                     settled = True
 
