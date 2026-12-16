@@ -1,29 +1,51 @@
 #!/usr/bin/env node
 // Part 5 W16 fixed-camera capture harness for z21 (City Palace, Jantar Mantar & Palace Quarter).
+// Persistent-page teleport mode (grouped by camera across day/golden/night for 10-20x speedup).
 // Usage:
-//   PASS=before TODS=day PICK="lm_|st_johari|ix_badi|cu_ground" CONC=2 node research/qa/part5-w16/capture_w16.mjs
+//   BASE=http://localhost:3160 PASS=after2 TIER=low WIDTH=800 HEIGHT=500 TODS=day,night PICK="lm_hawa|lm_city|lm_jantar|lm_tripolia" node research/qa/part5-w16/capture_w16.mjs
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 let chromium;
-try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("/dev/shm/pw_node/node_modules/playwright-core")); }
+for (const mod of [
+  "playwright",
+  "/tmp/pw_w16/node_modules/playwright-core",
+  "/dev/shm/pw_node/node_modules/playwright-core",
+]) {
+  try {
+    ({ chromium } = require(mod));
+    break;
+  } catch {}
+}
+if (!chromium) throw new Error("playwright / playwright-core not found");
+
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const env = process.env;
 const ROOT = env.JW_ROOT || process.cwd();
 import { profile } from "../../../tools/qa/v021/gl-profile.mjs";
-const BASE = env.BASE || "http://localhost:3000";
-const PASS = env.PASS || "before";
+const BASE = env.BASE || "http://localhost:3160";
+const PASS = env.PASS || "after2";
 const OUT = env.OUT || join(ROOT, "research/qa/part5-w16", PASS);
-const WIDTH = Number(env.WIDTH || 960);
-const HEIGHT = Number(env.HEIGHT || 600);
-const CONC = Math.max(1, Number(env.CONC || 2));
-const WAIT_S = Number(env.WAIT || 150);
-const TIER = env.TIER || "high";
+const WIDTH = Number(env.WIDTH || 800);
+const HEIGHT = Number(env.HEIGHT || 500);
+const CONC = Math.max(1, Number(env.CONC || 1));
+const WAIT_S = Number(env.WAIT || 120);
+const TIER = env.TIER || "low";
 const TODS = (env.TODS || "day,golden,night").split(",").map((s) => s.trim()).filter(Boolean);
 const PICK = env.PICK ? new RegExp(env.PICK) : null;
-const MODE = env.MODE || "all"; // grid | closeups | all
+const MODE = env.MODE || "all"; // grid | closeups | extra | all
 const FORCE = env.FORCE === "1";
+
+const CHROMIUM_ARGS = [
+  "--no-sandbox",
+  "--disable-setuid-sandbox",
+  "--disable-dev-shm-usage",
+  "--enable-webgl",
+  "--use-gl=angle",
+  "--use-angle=swiftshader",
+  "--enable-unsafe-swiftshader",
+];
 
 const hm = readFileSync(join(ROOT, "public/world/heightmap.bin"));
 function elev(x, z) {
@@ -95,74 +117,154 @@ export const CLOSEUP_CAMS = [
   ["cu_kitchen_haveli",      1335,  920, 1.8, 350,-10, 400, "closeup_kitchen"],
 ];
 
+export const EXTRA_CAMS = [
+  // 14 additional Royal Core viewpoints (total = 54 cams x 3 ToDs = 162 distinct frames)
+  ["ex_hawa_mahal_south",    1392, 1515, 5.5, 315,  4, 600, "extra_landmark"],
+  ["ex_hawa_mahal_north",    1392, 1435, 5.5, 225,  4, 600, "extra_landmark"],
+  ["ex_sarvatobhadra_e",     1045, 1395, 4.5, 270,  2, 600, "extra_palace"],
+  ["ex_pitam_niwas_s",        945, 1340, 4.0,   0,  6, 600, "extra_palace"],
+  ["ex_jantar_ram_yantra",   1135, 1502, 4.0, 270,  2, 550, "extra_observatory"],
+  ["ex_jantar_jaiprakash",   1110, 1495, 4.0, 260,  0, 550, "extra_observatory"],
+  ["ex_govind_shikhara",      902, 1068, 5.0, 290,  6, 600, "extra_temple"],
+  ["ex_badi_chaupar_nw",     1385, 1520, 4.5, 135, -5, 600, "extra_chowk"],
+  ["ex_badi_chaupar_se",     1445, 1595, 4.5, 315, -5, 600, "extra_chowk"],
+  ["ex_tripolia_east",       1040, 1632, 3.0, 270,  1, 550, "extra_bazaar"],
+  ["ex_johari_mid",          1448, 1740, 2.5, 180, -1, 550, "extra_bazaar"],
+  ["ex_sireh_deori_north",   1396, 1220, 2.5, 180, -1, 550, "extra_bazaar"],
+  ["ex_palace_wall_west",     845, 1340, 5.0,  85, -3, 600, "extra_wall"],
+  ["ex_royal_core_aerial",   1180, 1580,45.0, 325,-18, 850, "extra_aerial"],
+];
+
 const HOURS = { day: 10, golden: 17.5, night: 21.5 };
 
 let cams = [];
 if (MODE === "grid") cams = GRID_CAMS;
 else if (MODE === "closeups") cams = CLOSEUP_CAMS;
-else cams = [...GRID_CAMS, ...CLOSEUP_CAMS];
+else if (MODE === "extra") cams = EXTRA_CAMS;
+else cams = [...GRID_CAMS, ...CLOSEUP_CAMS, ...EXTRA_CAMS];
 
-const jobs = [];
+const camGroups = [];
 for (const c of cams) {
+  const alt = +(elev(c[1], c[2]) + c[3]).toFixed(2);
+  const todsForCam = [];
   for (const tod of TODS) {
     const id = `${c[0]}_${tod}`;
     if (PICK && !PICK.test(id)) continue;
-    const alt = +(elev(c[1], c[2]) + c[3]).toFixed(2);
-    const params = new URLSearchParams({
-      auto: "1",
-      pos: `${c[1]},${c[2]}`,
-      alt: String(alt),
-      heading: String(c[4]),
-      pitch: String(c[5]),
-      tier: TIER,
-      t: String(HOURS[tod] ?? 10),
-      pr: "1",
-      rd: String(env.RD ? Math.min(c[6], Number(env.RD)) : c[6]),
-      doy: "80",
-      lunar: "0.5",
-    });
-    jobs.push({
-      id,
+    const pngPath = join(OUT, `${id}.png`);
+    if (!FORCE && existsSync(pngPath)) {
+      console.log(`[skip] ${id}`);
+      continue;
+    }
+    todsForCam.push({ id, tod, hour: HOURS[tod] ?? 10 });
+  }
+  if (todsForCam.length > 0) {
+    camGroups.push({
       cam: c[0],
-      tod,
       x: c[1],
       z: c[2],
       alt,
       heading: c[4],
       pitch: c[5],
+      rd: env.RD ? Math.min(c[6], Number(env.RD)) : c[6],
       category: c[7],
-      qs: "/?" + params.toString(),
+      tods: todsForCam,
     });
   }
 }
 
+const totalShots = camGroups.reduce((a, g) => a + g.tods.length, 0);
 mkdirSync(OUT, { recursive: true });
-console.log(`Pass=${PASS} jobs=${jobs.length} conc=${CONC} out=${OUT}`);
+console.log(`Pass=${PASS} tier=${TIER} ${WIDTH}x${HEIGHT} cams=${camGroups.length} shots=${totalShots} conc=${CONC} out=${OUT}`);
 
-const CHROMIUM_ARGS = [
-  "--enable-precise-memory-info",
-  "--disable-background-timer-throttling",
-  "--enable-webgl",
-  "--use-gl=angle",
-  "--use-angle=swiftshader",
-  "--enable-unsafe-swiftshader",
-];
+if (totalShots === 0) {
+  console.log("DONE (nothing to capture)");
+  process.exit(0);
+}
 
-async function runJob(job, idx) {
-  const pngPath = join(OUT, `${job.id}.png`);
-  const metaPath = join(OUT, `${job.id}.json`);
-  if (!FORCE && existsSync(pngPath) && existsSync(metaPath)) {
-    console.log(`[${idx + 1}/${jobs.length}] SKIP ${job.id}`);
-    return;
-  }
-  const execPath = existsSync("/home/spark/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell") ? "/home/spark/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell" : undefined;
-  const browser = await chromium.launch({ headless: true, executablePath: execPath, args: CHROMIUM_ARGS });
-  const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
-  const page = await ctx.newPage();
-  const errors = [];
-  let status = "timeout";
+async function waitSettle(page, maxWaitSec, minFrames = 3) {
+  const deadline = Date.now() + maxWaitSec * 1000;
+  let seen = 0;
+  let unchanged = 0;
+  let lastKey = "";
+  let lastState = null;
   const t0 = Date.now();
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(600);
+    let state;
+    try {
+      state = await Promise.race([
+        page.evaluate(() => window.__QA_SAMPLE()),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("eval_timeout")), 15000)),
+      ]);
+    } catch {
+      continue;
+    }
+    const { st, p, title, frames } = state;
+    lastState = state;
+    if (!st) continue;
+    const count = (st.chunksR1 || 0) + (st.chunksR2 || 0) + (st.chunksR3 || 0);
+    if (!seen && st.chunksR1 && p?.activeBatchedMeshes) seen = Date.now() - t0;
+    const key = `${count},${p?.chunksLoaded},${p?.activeBatchedMeshes},${p?.texAtlasLoaded},${p?.uploadQueueDepth},${st.uploadQueueDepth}`;
+    if (key !== lastKey) {
+      unchanged = frames.length;
+      lastKey = key;
+    }
+    if (
+      title ||
+      !seen ||
+      (st.triangles || 0) < 10000 ||
+      st.queued ||
+      (p?.uploadQueueDepth || 0) > 0 ||
+      (p?.chunksLoaded || 0) < count ||
+      (p?.pendingBuilds || 0) > 0
+    ) {
+      continue;
+    }
+    if (frames.length - unchanged >= minFrames && !st.inFlight && !st.uploadQueueDepth) {
+      return { status: "settled", state };
+    }
+  }
+  return { status: "timeout", state: lastState };
+}
+
+async function waitRaf(page, n = 2, capMs = 20000) {
+  await page.evaluate(
+    ({ count, cap }) =>
+      new Promise((resolve) => {
+        let left = count;
+        const timer = setTimeout(resolve, cap);
+        function step() {
+          if (--left <= 0) {
+            clearTimeout(timer);
+            resolve();
+          } else {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }),
+    { count: n, cap: capMs },
+  );
+}
+
+let groupCursor = 0;
+let doneShots = 0;
+
+async function worker(workerId) {
+  const execPath = existsSync(
+    "/home/spark/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell",
+  )
+    ? "/home/spark/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell"
+    : undefined;
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: execPath,
+    args: CHROMIUM_ARGS,
+  });
+  const errors = [];
   try {
+    const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
     await page.addInitScript(() => {
       const origGC = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function (type, attrs) {
@@ -180,105 +282,98 @@ async function runJob(job, idx) {
         return seed / 4294967296;
       };
     });
+    page.on("pageerror", (e) => errors.push(String(e).slice(0, 300)));
     page.on("console", (m) => {
-      if (m.type() === "error") errors.push(m.text().slice(0, 500));
-    });
-    page.on("pageerror", (e) => errors.push("pageerror: " + String(e).slice(0, 500)));
-
-    console.log(`[${idx+1}/${jobs.length}] START ${job.id} ${job.qs}`);
-    await page.goto(BASE + job.qs, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await page.addStyleTag({
-      content: ".jw-root>:not(canvas),nextjs-portal{visibility:hidden!important}",
+      if (m.type() === "error") errors.push(m.text().slice(0, 300));
     });
 
-    let seen = 0;
-    let unchanged = 0;
-    let lastKey = "";
-    let lastState = null;
-    const deadline = t0 + WAIT_S * 1000;
+    let bootstrapped = false;
+    while (true) {
+      const gi = groupCursor++;
+      if (gi >= camGroups.length) break;
+      const g = camGroups[gi];
+      let settleRes;
 
-    while (Date.now() < deadline) {
-      await page.waitForTimeout(500);
-      const state = await Promise.race([page.evaluate(() => window.__QA_SAMPLE()), new Promise((_, rej) => setTimeout(() => rej(new Error("eval_timeout")), 15000))]);
-      const { st, p, title, frames } = state;
-      if (!st) continue;
-      const count = (st.chunksR1 || 0) + (st.chunksR2 || 0) + (st.chunksR3 || 0);
-      if (!seen && st.chunksR1 && p?.activeBatchedMeshes) seen = Date.now() - t0;
-      const key = `${count},${p?.chunksLoaded},${p?.activeBatchedMeshes},${p?.texAtlasLoaded},${p?.uploadQueueDepth},${st.uploadQueueDepth}`;
-      if (key !== lastKey) {
-        unchanged = frames.length;
-        lastKey = key;
+      if (!bootstrapped) {
+        const params = new URLSearchParams({
+          auto: "1",
+          pos: `${g.x},${g.z}`,
+          alt: String(g.alt),
+          heading: String(g.heading),
+          pitch: String(g.pitch),
+          tier: TIER,
+          t: String(g.tods[0].hour),
+          pr: "1",
+          rd: String(g.rd),
+          doy: "80",
+          lunar: "0.5",
+        });
+        await page.goto(BASE + "/?" + params.toString(), { waitUntil: "domcontentloaded", timeout: 60000 });
+        await page.addStyleTag({
+          content: ".jw-root>:not(canvas),nextjs-portal{visibility:hidden!important}",
+        });
+        bootstrapped = true;
+        settleRes = await waitSettle(page, WAIT_S, 3);
+      } else {
+        await page.evaluate(
+          ({ x, alt, z, heading, pitch, hour }) => {
+            window.__jwSky.setCameraPos(x, alt, z, heading, pitch);
+            window.__jwSky.setTime(hour);
+          },
+          { x: g.x, alt: g.alt, z: g.z, heading: g.heading, pitch: g.pitch, hour: g.tods[0].hour },
+        );
+        settleRes = await waitSettle(page, Math.min(WAIT_S, 60), 2);
       }
-      lastState = state;
-      if (
-        title ||
-        !seen ||
-        (st.triangles || 0) < 10000 ||
-        st.queued ||
-        (p?.uploadQueueDepth || 0) > 0 ||
-        (p?.chunksLoaded || 0) < count ||
-        (p?.pendingBuilds || 0) > 0
-      ) {
-        continue;
-      }
-      if (frames.length - unchanged >= 5 && !st.inFlight && !st.uploadQueueDepth) {
-        status = "settled";
-        break;
+
+      for (let ti = 0; ti < g.tods.length; ti++) {
+        const shot = g.tods[ti];
+        const tShot0 = Date.now();
+        if (ti > 0) {
+          await page.evaluate((h) => window.__jwSky.setTime(h), shot.hour);
+        }
+        await waitRaf(page, 2, 20000);
+        const state = await page.evaluate(() => window.__QA_SAMPLE()).catch(() => settleRes.state);
+        const dataUrl = await page.evaluate(() => {
+          const c = document.querySelector("canvas");
+          return c ? c.toDataURL("image/png") : null;
+        });
+        if (!dataUrl) throw new Error(`No canvas for ${shot.id}`);
+        const pngPath = join(OUT, `${shot.id}.png`);
+        const metaPath = join(OUT, `${shot.id}.json`);
+        writeFileSync(pngPath, Buffer.from(dataUrl.split(",")[1], "base64"));
+        const elapsed = Math.round((Date.now() - tShot0) / 1000);
+        const meta = {
+          id: shot.id,
+          cam: g.cam,
+          tod: shot.tod,
+          x: g.x,
+          z: g.z,
+          alt: g.alt,
+          heading: g.heading,
+          pitch: g.pitch,
+          category: g.category,
+          pass: PASS,
+          tier: TIER,
+          status: settleRes.status,
+          elapsedSec: elapsed,
+          triangles: state?.st?.triangles ?? 0,
+          drawCalls: state?.st?.drawCalls ?? 0,
+          batches: state?.p?.activeBatchedMeshes ?? 0,
+          placements: state?.p?.placements ?? 0,
+          backend: state?.p?.backend ?? "unknown",
+          errorCount: errors.length,
+        };
+        writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+        doneShots++;
+        console.log(
+          `[w${workerId} ${doneShots}/${totalShots}] ${settleRes.status} ${shot.id} (${elapsed}s, tri=${meta.triangles}, batches=${meta.batches}, err=${meta.errorCount})`,
+        );
       }
     }
-
-    if (status !== "settled") console.log(`  [${job.id}] not settled at deadline, snapping anyway`);
-    // Wait 2 rAF ticks (max 15s)
-    await page.evaluate(
-      () =>
-        new Promise((resolve) => {
-          let n = 2; setTimeout(resolve, 12000);
-          function f() {
-            if (--n <= 0) resolve();
-            else requestAnimationFrame(f);
-          }
-          requestAnimationFrame(f);
-        }),
-    );
-
-    const dataUrl = await page.evaluate(() => {
-      const c = document.querySelector("canvas");
-      return c ? c.toDataURL("image/png") : null;
-    });
-    if (!dataUrl) throw new Error("No canvas found");
-    writeFileSync(pngPath, Buffer.from(dataUrl.split(",")[1], "base64"));
-    const elapsed = Math.round((Date.now() - t0) / 1000);
-    const meta = {
-      ...job,
-      pass: PASS,
-      status,
-      elapsedSec: elapsed,
-      triangles: lastState?.st?.triangles ?? 0,
-      drawCalls: lastState?.st?.drawCalls ?? 0,
-      batches: lastState?.p?.activeBatchedMeshes ?? 0,
-      placements: lastState?.p?.placements ?? 0,
-      backend: lastState?.p?.backend ?? "unknown",
-      errorCount: errors.length,
-      errors: errors.slice(0, 5),
-    };
-    writeFileSync(metaPath, JSON.stringify(meta, null, 2));
-    console.log(
-      `[${idx + 1}/${jobs.length}] ${status} ${job.id} (${elapsed}s, tri=${meta.triangles}, batches=${meta.batches}, err=${meta.errorCount})`,
-    );
-  } catch (e) {
-    console.error(`[${idx + 1}/${jobs.length}] ERROR ${job.id}: ${e.message}`);
   } finally {
     await browser.close().catch(() => {});
   }
 }
 
-let cursor = 0;
-async function worker() {
-  while (cursor < jobs.length) {
-    const i = cursor++;
-    await runJob(jobs[i], i);
-  }
-}
-
-await Promise.all(Array.from({ length: Math.min(CONC, jobs.length) }, () => worker()));
+await Promise.all(Array.from({ length: Math.min(CONC, camGroups.length) }, (_, i) => worker(i + 1)));
 console.log("DONE");
