@@ -98,3 +98,46 @@ Per Part 5 rules, `src/` and `rust/` were NOT modified. Three concrete engine/Ru
 1. **Harmonize `qa_zones.py` G3b with `jw-height::ground()` (WASM/CLI):** Expose `jw-height::ground(x, z)` via a thin `jw-grade --sample-points` subcommand (or PyO3/CLI bridge) so `qa_zones.py` checks `G3b` against the exact rendered Catmull-Rom/smoothed terrain height rather than raw 2 m DEM samples. Eliminates the 39 ridge-crest false conflicts between `G3b` and `jw-bake --grade` (`Fmid`).
 2. **Batch Headless Capture Mode in `jw-bake` / Client Harness:** Adding a `?batch=<json_url>` camera-list mode to the Next.js client (keeping a single WebGL context & BC7 texture cache resident across camera teleports instead of reloading the page per shot) would cut 168-frame SwiftShader capture time from ~70 min to ~8–10 min (~7x speedup) with zero memory churn.
 3. **Slope-Adaptive Road Retaining Skirts in `jw-geo`:** Extrude an automatic 0.6 m sandstone/concrete kerb skirt downward from `roads.seg.*` outer edges in `jw-geo` when `abs(slope) > 8°`, eliminating downhill visual gaps on steep Aravalli switchbacks (`c10_2`, `c11_2`) without increasing placement count.
+
+---
+
+## Pass 2 & Pass 2.1 — GTA-6 Architectural Density, Enclosure & Hero Craft Overhaul
+
+Following owner feedback on Pass 1 visual density, we authored a dedicated bespoke catalog namespace (`handmade_p5w3`) and executed two native-vision-verified refinement passes (`pass2_gta6_overhaul.py`) across both `z03` and `z07`.
+
+### Bespoke `handmade_p5w3` Hero Catalog (6 Recipes, 4 Seamless 128×128 Textures — 0 QA Errors)
+
+| Recipe ID | Role | Variants | Key Features |
+| --- | --- | --- | --- |
+| `handmade_p5w3.fort.cannonball_rack.a` | Jaivana & Topkhana ordnance | `weathered_iron`, `bronze_ordnance`, `red_sandstone` | Stepped sandstone plinth + 10-sphere cast-iron pyramid |
+| `handmade_p5w3.fort.mashaal_brazier.a` | Fort & rampart firelight | `amber_flame`, `red_stone_torch`, `golden_diya` | Carved stone pedestal + forged iron bowl + warm `lightEmit` flame |
+| `handmade_p5w3.fort.royal_canopy.a` | Palace & darbar pavilions | `saffron_royal`, `crimson_darbar`, `ivory_court` | 4-pillar sandstone mandap, scalloped cloth valence + warm `lightEmit` lantern |
+| `handmade_p5w3.fort.tanka_basin.a` | Jaigarh water catchment | `monsoon_full`, `winter_clear`, `weathered_stone` | 12×12 m stepped ashlar catchment reservoir with water surface |
+| `handmade_p5w3.lake.ghat_terrace_steps.a` | Man Sagar Lake waterfront | `buff_ghat`, `pink_heritage`, `weathered_lake` | 10 m monumental stepped ghat descending to lake + glowing diya finials |
+| `handmade_p5w3.bazaar.jaipur_veranda_block.a` | Amer Rd & Gujarghati streetscape | `jaipur_geru`, `ochre_haveli`, `sandstone_bazaar` | 2-story Jaipur terracotta colonnade, glowing windows & rooftop chhatri finials |
+
+### Pass 2 & Pass 2.1 Visual & Architectural Upgrades (+368 High-Craft Placements, 0 Overlaps)
+
+- **Jaivana Bastion (`c11_0`):** Symmetrical cast-iron cannonball pyramids, 8 flaming mashaal fire braziers casting warm pools across the stone deck at night, twin royal viewing canopies, brass valley telescope, Dholpur benches, and royal flagpoles (strictly preserving the 16 m Jaivana GLB buffer).
+- **Topkhana Cannon Foundry (`c11_0`):** Fully enclosed courtyard with continuous crenellated sandstone perimeter walls, 3 corner round bastions, 6 cannonball racks, 8 flaming mashaal braziers, and heritage chhatri lamps.
+- **Subhat Niwas & Aram Mandir (`c11_1`):** Enclosed palace garden walls (east wall positioned cleanly behind `z03_h10` sightline), axial Mughal charbagh water channels, symmetrical palace flowerbeds, trimmed Ashoka cypresses, royal canopies, and warm chhatri garden lamps.
+- **North, West & East Fort Ramparts (`c11_0`, `c11_1`, `c12_0`):** Continuous crenellated sandstone ramparts, round watch bastions, royal Jaipur flagpoles, and patrol mashaal torches aligned directly along the visible Aravalli crests (`z03_h11`, `z03_h12`, `z03_h13`, `z03_h14`).
+- **Amer Road Toll Naka (`c13_0`):** Removed the camera-blocking 0.5 m traffic cabinet and misplaced ground-level corbelled sentry box (+ orphaned dish); framed with Jaipur terracotta veranda buildings, Ambassador taxi, green CNG auto, scooter, Amaltas tree, and double-lantern heritage lamps.
+- **Khazana Mahal (`c12_4`):** Enclosed Jaipur-pink compound walls, grand pol entry archway, charbagh water channel, crimson darbar canopy, rose flowerbeds, magenta bougainvillea arch trellis, and chhatri lamps.
+- **Man Sagar Lake North Ghats (`c13_4`):** 10 monumental stepped ghat terraces, waterfront ghat chhatris, glowing evening aarti lamp poles, clay diya rows, Jal Mahal promenade lamps, brass binoculars, cast-iron benches, and moored wooden rowboats.
+- **Amer Road Hotels North/South, Marriage Garden & Gujarghati Bazaar (`c13_3`, `c13_4`):** Transformed barren plazas into dense dual-sided Jaipur boulevards lined with 2- and 3-story heritage hotels, terracotta veranda arcades, triple-globe & double-lantern streetlamps, blooming Gulmohar & Amaltas boulevard trees, Ambassador taxis, CNG autos, and a grand illuminated Marriage Garden wedding entrance (`handmade_z26.bldg.marriage_garden_gate.a` + `lights.festive.arch.gate.a` + `soft_cloth.wedding.gate_arch_grand.a`).
+- **Hilltop Shrine Courtyard (`c10_4`):** Fixed `z07_d03_kitchen_c10_4` camera occlusion and elevation, adding brass diya stand, diya row, and mature Neem tree.
+
+### Final Verification Summary (Pass 2.1)
+
+| Gate / Metric | Final Result |
+| --- | --- |
+| `qa_objects.py --category heritage` | **171/171 PASS (0 errors, 0 warnings)** |
+| `qa_objects.py --category handmade_p5w3` | **6/6 PASS (0 errors, 0 warnings)** |
+| `qa_textures.py` (`heritage` + `handmade_p5w3`) | **34/34 PNGs 128×128 PASS (0 errors)** |
+| `qa_zones.py --zone z03` | **7,926 placements — PASS (0 errors)** |
+| `qa_zones.py --zone z07` | **5,747 placements — PASS (0 errors)** |
+| `grade_w3.py` Road Burial (`Bmid` / `Ball`) | **0 / 0 (0.00%)** across all 1,721 road slabs |
+| `grade_w3.py` Root Burial (`z07` / `z03`) | **0** in `z07`, **12** steep-cliff edge clamps in `z03` (down from 188) |
+| Native Vision Ledger (`vision-ledger.jsonl`) | **168 / 168 AFTER PASS (100.0%)** + 11 BEFORE baselines (179 SHA256-verified entries) |
+| TypeScript & Next.js Production Build | **`tsc --noEmit` & `npm run build` PASS (exit 0)** |
