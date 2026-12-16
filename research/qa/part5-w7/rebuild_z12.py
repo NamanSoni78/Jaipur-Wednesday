@@ -37,7 +37,7 @@ HERO_LANDMARKS = [
         "ref": "handmade_p5w7.landmark.karbala_masjid.a",
         "x": 1939.7,
         "z": -1578.1,
-        "rotY": 0.0,
+        "rotY": 270.0,
         "clear_r": 20.0,
         "paver_var": "sandstone",
         "wall_var": "chuna_cream",
@@ -374,13 +374,13 @@ def build_promenade_for_chunk(ck, x0, z0, hf, grid, out_list, bboxes, valid_vari
         else:
             if try_place(grid, out_list, bboxes, valid_variants,
                          "handmade_p5w7.promenade.wall_balustrade.a",
-                         x, root_snap_y(hf, x, zw_cur), zw_cur, (bay % 7) * 2.5 - 7.5, 1.0, None,
+                         x, root_snap_y(hf, x, zw_cur), zw_cur, ((bay % 5) - 2) * 0.6, 1.0, None,
                          "new", f"Man Sagar South sandstone promenade balustrade ({ck})"):
                 added += 1
 
         if try_place(grid, out_list, bboxes, valid_variants,
                      "handmade_p5w7.ground.plaza_paver.a",
-                     x, root_snap_y(hf, x, zwk_cur), zwk_cur, (bay % 4) * 90.0 + ((bay % 5) - 2) * 2.5, 1.0, PAVER_VARIANTS[bay % 3],
+                     x, root_snap_y(hf, x, zwk_cur), zwk_cur, (bay % 4) * 90.0 + ((bay % 5) - 2) * 0.5, 1.0, PAVER_VARIANTS[bay % 3],
                      "new", f"Man Sagar South sandstone boardwalk paving ({ck})"):
             added += 1
 
@@ -438,7 +438,7 @@ def build_promenade_for_chunk(ck, x0, z0, hf, grid, out_list, bboxes, valid_vari
                          "new", f"Moored wooden rowboat at Man Sagar South shore ({ck})"):
                 added += 1
 
-        x += 13.5
+        x += 12.18
         bay += 1
     return added
 
@@ -449,11 +449,26 @@ def build_landmarks_for_chunk(ck, x0, z0, hf, grid, out_list, bboxes, valid_vari
         if lm["chunk"] != ck:
             continue
         lx, lz, rot = lm["x"], lm["z"], lm["rotY"]
-        y_lm = root_snap_y(hf, lx, lz)
-        if try_place(grid, out_list, bboxes, valid_variants,
-                     lm["ref"], lx, y_lm, lz, rot, 1.0, None,
-                     "new", f"Hero landmark centerpiece: {lm['name']} ({ck})"):
-            added += 1
+        lm_placed = False
+        for r_s in (0.0, 3.0, 6.0, 9.0, 12.0, 16.0, 20.0):
+            for ang in ((0,) if r_s == 0.0 else (0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330)):
+                tx = lx + r_s * math.cos(math.radians(ang))
+                tz = lz + r_s * math.sin(math.radians(ang))
+                if not in_chunk_bounds(tx, tz, x0, z0, 12.0):
+                    continue
+                if try_place(grid, out_list, bboxes, valid_variants,
+                             lm["ref"], tx, root_snap_y(hf, tx, tz), tz, rot, 1.0, None,
+                             "new", f"Hero landmark centerpiece: {lm['name']} ({ck})"):
+                    lx, lz = tx, tz
+                    lm["x"], lm["z"] = tx, tz
+                    lm_placed = True
+                    added += 1
+                    print(f"  [HERO PLACED] {lm['name']} at ({tx:.1f}, {tz:.1f}) in {ck}")
+                    break
+            if lm_placed:
+                break
+        if not lm_placed:
+            print(f"  [HERO WARNING] Could not place {lm['name']} in {ck}!")
 
         bb = bboxes[lm["ref"]]
         rad = math.radians(rot)
@@ -465,11 +480,13 @@ def build_landmarks_for_chunk(ck, x0, z0, hf, grid, out_list, bboxes, valid_vari
             px = lx + fx * front_dist + rx * (side * 12.6)
             pz = lz + fz * front_dist + rz * (side * 12.6)
             if in_chunk_bounds(px, pz, x0, z0, 7.0):
-                if try_place(grid, out_list, bboxes, valid_variants,
-                             "handmade_p5w7.ground.plaza_paver.a",
-                             px, root_snap_y(hf, px, pz), pz, rot + side * 3.0, 1.0, lm["paver_var"],
-                             "new", f"{lm['name']} paved stone forecourt ({ck})"):
-                    added += 1
+                hs = [hf.height_at(px + dx, pz + dz) for dx in (-6.0, 6.0) for dz in (-6.0, 6.0)]
+                if (max(hs) - min(hs)) < 0.22:
+                    if try_place(grid, out_list, bboxes, valid_variants,
+                                 "handmade_p5w7.ground.plaza_paver.a",
+                                 px, root_snap_y(hf, px, pz), pz, rot + side * 3.0, 1.0, lm["paver_var"],
+                                 "new", f"{lm['name']} paved stone forecourt ({ck})"):
+                        added += 1
 
         half_w = bb[0] * 0.5 + 3.2
         half_d = bb[2] * 0.5 + 3.2
@@ -694,7 +711,7 @@ def main():
                         continue  # try next candidate building recipe!
 
                     for try_sc in ([sx, sy, sz], [SCALE_MIN, sy, SCALE_MIN]):
-                        for dx, dz in ((0.0, 0.0), (1.2, 0.0), (-1.2, 0.0), (0.0, 1.2), (0.0, -1.2)):
+                        for dx, dz in ((0.0, 0.0), (1.4, 0.0), (-1.4, 0.0), (0.0, 1.4), (0.0, -1.4), (2.6, 2.6), (-2.6, 2.6), (2.6, -2.6), (-2.6, -2.6)):
                             px, pz = cx + dx, cz + dz
                             if not in_chunk_bounds(px, pz, x0, z0, 2.0):
                                 continue
@@ -713,9 +730,8 @@ def main():
 
             if not placed:
                 fallback_refs = [
-                    ("handmade_p5w7.wall.compound_span.a", WALL_VARIANTS[b_idx % len(WALL_VARIANTS)]),
-                    ("street.bench.concrete.twin.a", "whitewashed"),
                     ("lights.wall.bollard.heritage.a", None),
+                    ("street.bench.concrete.twin.a", "whitewashed"),
                 ]
                 for fref, fvar in fallback_refs:
                     for r_step in (0.0, 2.0, 4.0, 7.0, 11.0, 16.0):

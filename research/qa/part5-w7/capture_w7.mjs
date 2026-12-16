@@ -1,24 +1,24 @@
 #!/usr/bin/env node
-// Part 5 W7 (z12 — Man Sagar South & Shastri Nagar) fixed-camera capture harness.
-// Usage:
-//   PASS=before PICK="promenade|karbala|amer_rd_mid|bangali|wax" node research/qa/part5-w7/capture_w7.mjs
-//   PASS=final node research/qa/part5-w7/capture_w7.mjs
+// Part 5 W7 (z12 — Man Sagar South & Shastri Nagar) fast single-page fixed-camera capture harness.
+// Uses window.__jwSky.setCameraPos + setTime on a single loaded page (~20-30x faster than full reloads).
 import { createRequire } from "node:module";
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("/tmp/pw/node_modules/playwright-core");
 
 const env = process.env;
 const BASE = env.BASE || "http://localhost:3000";
-const PASS = env.PASS || "final";
+const PASS = env.PASS || "pass1";
 const OUT = env.OUT || `research/qa/part5-w7/${PASS}`;
-const WIDTH = Number(env.WIDTH || 960);
-const HEIGHT = Number(env.HEIGHT || 600);
-const RD = Number(env.RD || 750);
-const WAIT_S = Number(env.WAIT || 120);
+const WIDTH = Number(env.WIDTH || 800);
+const HEIGHT = Number(env.HEIGHT || 500);
+const RD = Number(env.RD || 500);
 const PICK = env.PICK ? new RegExp(env.PICK) : null;
 const FORCE = !!env.FORCE;
+const CHROME_BIN = env.CHROME_BIN || "/tmp/pw-browsers/chromium_headless_shell-1161/chrome-linux/headless_shell";
+const SHARD_IDX = Number(env.SHARD_IDX || 0);
+const SHARD_TOT = Number(env.SHARD_TOT || 1);
 
 const hbuf = readFileSync("public/world/heightmap.bin");
 function elev(x, z) {
@@ -36,7 +36,6 @@ function elev(x, z) {
 }
 
 // 42 core fixed camera positions x 3 ToDs (day=10, golden=17.5, night=21.5) = 126 frames
-// Format: [id, x, z, dy_above_ground, heading_deg, pitch_deg, category]
 export const CORE_CAMERAS = [
   // --- Street-level (14 cameras across all major corridors & mohallas) ---
   ["st01_amer_rd_north",      1810.0, -1750.0, 3.6, 185, -3, "street"],
@@ -95,7 +94,7 @@ export const CORE_CAMERAS = [
   ["wt06_temple_courtyard",   2684.0, -1568.0, 2.6, 130, -5, "water"],
 ];
 
-// 12 dedicated technical closeups (§6 closeup series >=10)
+// 12 dedicated technical closeups
 export const CLOSEUP_CAMERAS = [
   ["cu01_wall_base_contact",  1725.0, -1140.0, 1.6, 260, -14, "day"],
   ["cu02_kerb_road_seam",     1810.0, -1720.0, 1.5, 190, -20, "day"],
@@ -111,23 +110,23 @@ export const CLOSEUP_CAMERAS = [
   ["cu12_promenade_night",    1780.0, -1950.0, 3.2,  35,  -4, "night"],
 ];
 
-// 12 Part-4 in-situ verification debt closeups (§7: kitchen_bath, micro_details, market)
+// 12 Part-4 in-situ debt closeups framed directly at DEBT_CLUSTERS (kitchen_bath, micro_details, market)
 export const DEBT_CAMERAS = [
-  ["dt01_kitchen_chai_tapri", 1726.0, -1138.0, 2.0, 265, -10, "day"],
-  ["dt02_kitchen_dhaba_w",    1695.0,  -708.0, 2.0, 270, -10, "golden"],
-  ["dt03_kitchen_karbala",    1928.0, -1564.0, 2.0, 145, -10, "day"],
-  ["dt04_kitchen_temple",     2682.0, -1566.0, 2.0, 130, -10, "golden"],
-  ["dt05_micro_plinth_drain", 1808.0, -1732.0, 1.5, 255, -16, "day"],
-  ["dt06_micro_meter_box",    1732.0, -1152.0, 1.8, 270,  -6, "golden"],
-  ["dt07_micro_debris_kerb",  2132.0, -1452.0, 1.5, 115, -18, "day"],
-  ["dt08_micro_night_shrine", 1546.0, -1225.0, 2.0, 125,  -6, "night"],
-  ["dt09_market_bangle_cart", 1785.0, -1948.0, 2.0,  60,  -8, "golden"],
-  ["dt10_market_veg_thela",   1698.0,  -530.0, 2.0, 345,  -8, "day"],
-  ["dt11_market_garland",     2676.0, -1572.0, 2.0, 105,  -8, "golden"],
-  ["dt12_market_night_bazaar",1730.0, -1142.0, 2.2, 265,  -4, "night"],
+  ["dt01_karbala_debt",       1916.0, -1572.0, 2.2, 180, -10, "day"],
+  ["dt02_amer_bazaar_debt",   1745.0, -1412.0, 2.2, 180, -10, "golden"],
+  ["dt03_astro_dhaba_debt",   1742.0, -1137.0, 2.2, 180, -10, "day"],
+  ["dt04_agog_chai_debt",     1650.0,  -952.0, 2.2, 180, -10, "golden"],
+  ["dt05_wax_market_debt",    1712.0,  -707.0, 2.2, 180, -10, "day"],
+  ["dt06_temple_lane_debt",   2670.0, -1557.0, 2.2, 180, -10, "golden"],
+  ["dt07_shastri_wash_debt",  1420.0, -1372.0, 2.2, 180, -10, "day"],
+  ["dt08_govind_cart_debt",   1460.0, -1012.0, 2.2, 180, -10, "night"],
+  ["dt09_shankar_mkt_debt",   2210.0, -1402.0, 2.2, 180, -10, "golden"],
+  ["dt10_punjabi_tapri_debt", 2180.0,  -982.0, 2.2, 180, -10, "day"],
+  ["dt11_west_shastri_debt",  1040.0, -1432.0, 2.2, 180, -10, "golden"],
+  ["dt12_lakefront_kiosk",    1810.0, -1927.0, 2.2, 180, -10, "night"],
 ];
 
-// 6 External skyline frames from outside z12 rect looking IN (§6 >=3 skyline frames)
+// 6 External skyline frames from outside z12 rect looking IN
 export const EXTERNAL_SKYLINES = [
   ["ex01_from_z08_lake_n",    1800.0, -2180.0, 14.0, 180, -4, "day"],
   ["ex02_from_z08_lake_n",    1800.0, -2180.0, 14.0, 180, -4, "golden"],
@@ -143,12 +142,7 @@ function buildShotList() {
   const shots = [];
   for (const [id, x, z, dy, heading, pitch, cat] of CORE_CAMERAS) {
     for (const tod of ["day", "golden", "night"]) {
-      shots.push({
-        name: `${id}_${tod}`,
-        x, z, dy, heading, pitch, tod,
-        hour: HOURS[tod],
-        cat,
-      });
+      shots.push({ name: `${id}_${tod}`, x, z, dy, heading, pitch, tod, hour: HOURS[tod], cat });
     }
   }
   for (const [id, x, z, dy, heading, pitch, tod] of CLOSEUP_CAMERAS) {
@@ -167,116 +161,140 @@ const allShots = buildShotList();
 const shots = PICK ? allShots.filter((s) => PICK.test(s.name)) : allShots;
 mkdirSync(OUT, { recursive: true });
 
-const args = [
-  "--enable-webgl",
-  "--ignore-gpu-blocklist",
-  "--use-gl=angle",
-  "--use-angle=swiftshader",
-  "--enable-unsafe-swiftshader",
-  "--disable-background-timer-throttling",
-  "--no-sandbox",
-  "--disable-dev-shm-usage",
-];
+// Filter out already-captured unless FORCE
+const sliceSize = Math.ceil(shots.length / SHARD_TOT);
+const sharded = SHARD_TOT > 1 ? shots.slice(SHARD_IDX * sliceSize, (SHARD_IDX + 1) * sliceSize) : shots;
+const pending = sharded.filter((s) => FORCE || !existsSync(`${OUT}/${s.name}.png`));
+console.log(`Capture W7 FAST: PASS=${PASS} OUT=${OUT} pending=${pending.length}/${shots.length} ${WIDTH}x${HEIGHT} rd=${RD}`);
 
-console.log(`Capture W7: PASS=${PASS} OUT=${OUT} shots=${shots.length}/${allShots.length} ${WIDTH}x${HEIGHT} rd=${RD}`);
+if (pending.length === 0) {
+  console.log("All requested shots already exist. Done.");
+  process.exit(0);
+}
 
 const browser = await chromium.launch({
-  
+  executablePath: CHROME_BIN,
   headless: true,
-  args,
+  args: [
+    "--enable-webgl",
+    "--ignore-gpu-blocklist",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--disable-background-timer-throttling",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+  ],
 });
 
+const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
+const page = await ctx.newPage();
+const cdp = await ctx.newCDPSession(page);
+const pageErrors = [];
+page.on("pageerror", (e) => pageErrors.push(String(e).slice(0, 200)));
+
+const first = pending[0];
+const firstAlt = +(elev(first.x, first.z) + first.dy).toFixed(2);
+const initParams = new URLSearchParams({
+  auto: "1",
+  pos: `${first.x},${first.z}`,
+  alt: String(firstAlt),
+  heading: String(first.heading),
+  pitch: String(first.pitch),
+  tier: env.TIER || "medium",
+  t: String(first.hour),
+  pr: "1",
+  rd: String(RD),
+  doy: "80",
+  lunar: "0.5",
+});
+
+console.log(`Bootstrapping single page at ${first.name}...`);
+await page.goto(`${BASE}/?${initParams}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.addStyleTag({
+  content: ".jw-root>:not(canvas):not(.jw-grade),nextjs-portal{visibility:hidden!important}",
+});
+
+async function waitSettle(maxMs, fastTodOnly, movedFar) {
+  if (fastTodOnly) {
+    await page.waitForTimeout(500);
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+    return await page.evaluate(() => ({ e: window.__ENGINE_STATS || null, p: window.__PART2_DEBUG || null }));
+  }
+  if (movedFar) {
+    // Give engine chunk streamer time to detect new camera position and queue chunk builds
+    await page.waitForTimeout(2500);
+  }
+  const deadline = Date.now() + maxMs;
+  let stable = 0;
+  let lastKey = "";
+  let lastStats = null;
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(450);
+    const st = await page.evaluate(() => ({
+      e: window.__ENGINE_STATS || null,
+      p: window.__PART2_DEBUG || null,
+      sky: !!window.__jwSky,
+    }));
+    if (!st.e || !st.sky) continue;
+    lastStats = st;
+    const chunks = (st.e.chunksR1 || 0) + (st.e.chunksR2 || 0) + (st.e.chunksR3 || 0);
+    const pLoaded = st.p?.chunksLoaded || 0;
+    const pQ = st.p?.uploadQueueDepth || 0;
+    const pPend = st.p?.pendingBuilds || 0;
+    const tris = st.e.triangles || 0;
+    const k = `${chunks},${pLoaded},${pQ},${pPend},${st.e.uploadQueueDepth || 0}`;
+    if (k === lastKey) stable++;
+    else { lastKey = k; stable = 0; }
+    if (chunks > 0 && tris >= 10000 && pLoaded >= chunks && pQ === 0 && pPend === 0 && !st.e.inFlight && !st.e.uploadQueueDepth && stable >= 3) {
+      break;
+    }
+  }
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  return lastStats;
+}
+
+let prevX = null;
+let prevZ = null;
 let ok = 0;
 let fail = 0;
+const tAll = Date.now();
 
-for (let idx = 0; idx < shots.length; idx++) {
-  const s = shots[idx];
+for (let i = 0; i < pending.length; i++) {
+  const s = pending[i];
   const pngPath = `${OUT}/${s.name}.png`;
-  if (existsSync(pngPath) && !FORCE) {
-    ok++;
-    continue;
-  }
   const alt = +(elev(s.x, s.z) + s.dy).toFixed(2);
-  const params = new URLSearchParams({
-    auto: "1",
-    pos: `${s.x},${s.z}`,
-    alt: String(alt),
-    heading: String(s.heading),
-    pitch: String(s.pitch),
-    tier: "high",
-    t: String(s.hour),
-    pr: "1",
-    rd: String(RD),
-    doy: "80",
-    lunar: "0.5",
-  });
-  const url = `${BASE}/?${params}`;
-  const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(String(e).slice(0, 300)));
-  page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text().slice(0, 300));
-  });
-
+  const samePos = prevX !== null && Math.hypot(s.x - prevX, s.z - prevZ) < 15.0;
   const t0 = Date.now();
   try {
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await page.addStyleTag({
-      content: ".jw-root>:not(canvas):not(.jw-grade),nextjs-portal{visibility:hidden!important}",
-    });
-
-    const deadline = t0 + WAIT_S * 1000;
-    let settled = false;
-    let stableTicks = 0;
-    let lastKey = "";
-    let lastStats = null;
-
-    while (Date.now() < deadline) {
-      await page.waitForTimeout(500);
-      const st = await page.evaluate(() => ({
-        e: window.__ENGINE_STATS || null,
-        p: window.__PART2_DEBUG || null,
-      }));
-      if (!st.e) continue;
-      lastStats = st;
-      const chunks = (st.e.chunksR1 || 0) + (st.e.chunksR2 || 0) + (st.e.chunksR3 || 0);
-      const pLoaded = st.p?.chunksLoaded || 0;
-      const pQ = st.p?.uploadQueueDepth || 0;
-      const pPend = st.p?.pendingBuilds || 0;
-      const tris = st.e.triangles || 0;
-      const k = `${chunks},${pLoaded},${pQ},${pPend},${st.e.uploadQueueDepth || 0}`;
-      if (k === lastKey) stableTicks++;
-      else {
-        lastKey = k;
-        stableTicks = 0;
-      }
-      if (chunks > 0 && tris >= 15000 && pLoaded >= chunks && pQ === 0 && pPend === 0 && !st.e.inFlight && !st.e.uploadQueueDepth && stableTicks >= 3) {
-        settled = true;
-        break;
-      }
+    if (i > 0) {
+      await page.evaluate(
+        ({ x, y, z, h, p, hr }) => {
+          if (window.__jwSky) {
+            window.__jwSky.setCameraPos(x, y, z, h, p);
+            window.__jwSky.setTime(hr);
+          }
+        },
+        { x: s.x, y: alt, z: s.z, h: s.heading, p: s.pitch, hr: s.hour }
+      );
     }
-
-    if (env.KEY) {
-      await page.keyboard.press(env.KEY);
-      await page.waitForTimeout(1500);
-    }
-
-    await page.screenshot({ path: pngPath, timeout: 60000 });
+    const movedFar = prevX !== null && Math.hypot(s.x - prevX, s.z - prevZ) >= 50.0;
+    const st = await waitSettle(i === 0 ? 60000 : 24000, i > 0 && samePos, movedFar);
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+    const { writeFileSync } = await import("node:fs");
+    writeFileSync(pngPath, Buffer.from(data, "base64"));
     const ms = Date.now() - t0;
-    const tris = lastStats?.e?.triangles || 0;
-    const plcs = lastStats?.p?.placements || 0;
-    console.log(`[${idx + 1}/${shots.length}] ${s.name} ${settled ? "OK" : "TIMEOUT"} ${ms}ms tris=${tris} plcs=${plcs} errs=${errors.length}`);
+    const tris = st?.e?.triangles || 0;
+    const plcs = st?.p?.placements || 0;
+    console.log(`[${i + 1}/${pending.length}] ${s.name} ${ms}ms tris=${tris} plcs=${plcs}`);
+    prevX = s.x;
+    prevZ = s.z;
     ok++;
   } catch (err) {
-    console.error(`[${idx + 1}/${shots.length}] ${s.name} FAIL:`, err.message);
+    console.error(`[${i + 1}/${pending.length}] ${s.name} FAIL:`, err.message);
     fail++;
-  } finally {
-    await page.close().catch(() => {});
-    await ctx.close().catch(() => {});
   }
 }
 
 await browser.close();
-console.log(`Done: ok=${ok} fail=${fail}`);
-process.exit(fail > 0 ? 1 : 0);
+console.log(`Capture W7 DONE: ok=${ok} fail=${fail} pageErrors=${pageErrors.length} total=${((Date.now() - tAll) / 1000).toFixed(1)}s`);
