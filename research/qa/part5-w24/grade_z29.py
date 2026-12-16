@@ -18,7 +18,7 @@ Matches src/engine/terrain.ts (slabDimensions + isRoot), src/engine/heightfield.
 import json, math, os, struct, sys
 from pathlib import Path
 
-ROOT = Path("/dev/shm/jw-w24")
+ROOT = Path(str(Path(__file__).resolve().parents[3]))
 HM_PATH = ROOT / "public/world/heightmap.bin"
 CAT_DIR = ROOT / "public/assets/objects/catalog"
 Z29_DIR = ROOT / "public/world/part2/z29/chunks"
