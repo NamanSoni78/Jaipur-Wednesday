@@ -1,0 +1,222 @@
+{
+  "id": "handmade_p5w13.rail.floodlight_tower.a",
+  "label": "NWR Yard 18m High-Mast Floodlight Tower",
+  "category": "handmade_p5w13",
+  "tags": [
+    "z18",
+    "rail",
+    "light",
+    "tower",
+    "industrial",
+    "class:infra"
+  ],
+  "bbox": [
+    2.2,
+    18.4,
+    2.2
+  ],
+  "materials": [
+    {
+      "tex": "theme/concrete_precast_weathered",
+      "color": "#9a968e",
+      "roughness": 0.9,
+      "metalness": 0.04
+    },
+    {
+      "tex": "theme/metal_ss_brushed_scratched",
+      "color": "#aeb6be",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "theme/plaster_lime_white_fresh",
+      "color": "#fff4d6",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffd88a",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "Galvanized Yard Mast",
+      "partColors": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.9,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.34,
+        9.0
+      ],
+      "pos": [
+        0.0,
+        5.4,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.22,
+        8.2
+      ],
+      "pos": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.14,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.28,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        18.22,
+        0.12
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.28,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        18.22,
+        -0.12
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.9,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.34,
+        9.0
+      ],
+      "pos": [
+        0.0,
+        5.4,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.22,
+        8.2
+      ],
+      "pos": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.9,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.34,
+        9.0
+      ],
+      "pos": [
+        0.0,
+        5.4,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      18.1,
+      0.0
+    ],
+    "ground": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
