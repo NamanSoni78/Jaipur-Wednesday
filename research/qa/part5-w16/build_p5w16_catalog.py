@@ -239,9 +239,9 @@ def add_chhatri(parts, cx, base_y, cz, r=1.1, h=2.4, mat_col=0, mat_dome=4, mat_
             parts.append({"op": "box", "size": [0.24, ph, 0.24], "pos": [cx + dx, base_y + 0.28 + ph * 0.5, cz + dz], "mat": mat_col, "_prio": prio, **kw})
     # Eave cornice + drum
     ey = base_y + 0.28 + ph
-    parts.append({"op": "box", "size": [r * 2.5, 0.22, r * 2.5], "pos": [cx, ey + 0.11, cz], "mat": mat_col, "_prio": prio + 1, **kw})
+    parts.append({"op": "box", "size": [r * 2.5, 0.22, r * 2.5], "pos": [cx, ey + 0.11, cz], "mat": mat_col, "_prio": prio + 2, **kw})
     # Fluted dome + brass kalash finial
-    parts.append({"op": "sphere", "r": r * 0.90, "pos": [cx, ey + 0.22 + r * 0.52, cz], "mat": mat_dome, "_prio": prio + 1, **kw})
+    parts.append({"op": "sphere", "r": r * 0.90, "pos": [cx, ey + 0.22 + r * 0.52, cz], "mat": mat_dome, "_prio": prio + 2, **kw})
     parts.append({"op": "cone", "r": r * 0.20, "h": 0.52, "pos": [cx, ey + 0.22 + r * 1.40, cz], "mat": mat_brass, "_prio": prio + 3, **kw})
 
 
@@ -256,13 +256,13 @@ def add_cusped_arch_span(parts, x1, x2, z, y_top, span_depth, mat_arch, axis="x"
         parts.append({"op": "box", "size": [span, 0.42, span_depth], "pos": [mid, y_top - 0.21, z], "mat": mat_arch, "_prio": prio})
         # Left & right cusped haunch corbels
         hw = span * 0.24
-        parts.append({"op": "box", "size": [hw, 0.55, span_depth * 0.92], "pos": [x1 + hw * 0.5, y_top - 0.65, z], "mat": mat_arch, "_prio": prio + 1})
-        parts.append({"op": "box", "size": [hw, 0.55, span_depth * 0.92], "pos": [x2 - hw * 0.5, y_top - 0.65, z], "mat": mat_arch, "_prio": prio + 1})
+        parts.append({"op": "box", "size": [hw, 0.55, span_depth * 0.92], "pos": [x1 + hw * 0.5, y_top - 0.65, z], "mat": mat_arch, "_prio": prio + 2})
+        parts.append({"op": "box", "size": [hw, 0.55, span_depth * 0.92], "pos": [x2 - hw * 0.5, y_top - 0.65, z], "mat": mat_arch, "_prio": prio + 2})
     else:
         parts.append({"op": "box", "size": [span_depth, 0.42, span], "pos": [z, y_top - 0.21, mid], "mat": mat_arch, "_prio": prio})
         hw = span * 0.24
-        parts.append({"op": "box", "size": [span_depth * 0.92, 0.55, hw], "pos": [z, y_top - 0.65, x1 + hw * 0.5], "mat": mat_arch, "_prio": prio + 1})
-        parts.append({"op": "box", "size": [span_depth * 0.92, 0.55, hw], "pos": [z, y_top - 0.65, x2 - hw * 0.5], "mat": mat_arch, "_prio": prio + 1})
+        parts.append({"op": "box", "size": [span_depth * 0.92, 0.55, hw], "pos": [z, y_top - 0.65, x1 + hw * 0.5], "mat": mat_arch, "_prio": prio + 2})
+        parts.append({"op": "box", "size": [span_depth * 0.92, 0.55, hw], "pos": [z, y_top - 0.65, x2 - hw * 0.5], "mat": mat_arch, "_prio": prio + 2})
 
 
 def add_framed_window(parts, cx, cy, cz, w, h, mat_frame, mat_glass, mat_trim, face="+z", prio=3, mirror=None):
@@ -270,13 +270,13 @@ def add_framed_window(parts, cx, cy, cz, w, h, mat_frame, mat_glass, mat_trim, f
     kw = {"mirror": mirror} if mirror else {}
     if face in ("+z", "-z"):
         sgn = 1.0 if face == "+z" else -1.0
-        parts.append({"op": "box", "size": [w + 0.30, h + 0.26, 0.16], "pos": [cx, cy, cz + sgn * 0.06], "mat": mat_frame, "_prio": prio + 1, **kw})
+        parts.append({"op": "box", "size": [w + 0.30, h + 0.26, 0.16], "pos": [cx, cy, cz + sgn * 0.06], "mat": mat_frame, "_prio": prio + 2, **kw})
         parts.append({"op": "box", "size": [w, h, 0.14], "pos": [cx, cy, cz + sgn * 0.11], "mat": mat_glass, "_prio": prio, **kw})
         parts.append({"op": "box", "size": [w + 0.42, 0.14, 0.28], "pos": [cx, cy - h * 0.5 - 0.09, cz + sgn * 0.12], "mat": mat_trim, "_prio": prio + 2, **kw})
         parts.append({"op": "box", "size": [w + 0.44, 0.14, 0.32], "pos": [cx, cy + h * 0.5 + 0.10, cz + sgn * 0.14], "mat": mat_trim, "_prio": prio + 2, **kw})
     else:
         sgn = 1.0 if face == "+x" else -1.0
-        parts.append({"op": "box", "size": [0.16, h + 0.26, w + 0.30], "pos": [cx + sgn * 0.06, cy, cz], "mat": mat_frame, "_prio": prio + 1, **kw})
+        parts.append({"op": "box", "size": [0.16, h + 0.26, w + 0.30], "pos": [cx + sgn * 0.06, cy, cz], "mat": mat_frame, "_prio": prio + 2, **kw})
         parts.append({"op": "box", "size": [0.14, h, w], "pos": [cx + sgn * 0.11, cy, cz], "mat": mat_glass, "_prio": prio, **kw})
         parts.append({"op": "box", "size": [0.28, 0.14, w + 0.42], "pos": [cx + sgn * 0.12, cy - h * 0.5 - 0.09, cz], "mat": mat_trim, "_prio": prio + 2, **kw})
 
@@ -434,8 +434,8 @@ def build_mubarak_mahal():
     # 4 corner chhatris + grand central lantern dome (square pillars = NEVER float at LOD1!)
     for sx in (-7.2, 7.2):
         for sz in (-7.2, 7.2):
-            add_chhatri(parts, sx, 11.9, sz, r=1.15, h=2.5, mat_col=1, mat_dome=4, mat_brass=5, prio=4)
-    add_chhatri(parts, 0.0, 11.9, 0.0, r=2.1, h=3.2, mat_col=2, mat_dome=4, mat_brass=5, prio=3)
+            add_chhatri(parts, sx, 11.9, sz, r=1.15, h=2.5, mat_col=1, mat_dome=4, mat_brass=5, prio=2)
+    add_chhatri(parts, 0.0, 11.9, 0.0, r=2.1, h=3.2, mat_col=2, mat_dome=4, mat_brass=5, prio=2)
 
     return save_recipe(
         "handmade_p5w16.landmark.mubarak_mahal.a",
@@ -488,7 +488,7 @@ def build_diwan_i_khas():
     # 4 corner rooftop chhatris
     for sx in (-6.0, 6.0):
         for sz in (-6.0, 6.0):
-            add_chhatri(parts, sx, 6.95, sz, r=1.05, h=2.3, mat_col=0, mat_dome=4, mat_brass=3, prio=4)
+            add_chhatri(parts, sx, 6.95, sz, r=1.05, h=2.3, mat_col=0, mat_dome=4, mat_brass=3, prio=2)
 
     return save_recipe(
         "handmade_p5w16.landmark.diwan_i_khas.a",

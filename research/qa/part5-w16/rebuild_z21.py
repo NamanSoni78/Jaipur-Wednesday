@@ -572,6 +572,18 @@ def main() -> None:
         else:
             print(f"WARN: Landmark failed to place: {ref} at ({x}, {z})")
     print(f"Layer 1 (Landmarks): {lm_ok}/{len(landmarks)} placed")
+    # Place royal courtyard fountains immediately after landmarks so they sit proudly as focal center-pieces
+    fountains = [
+        ("c12_13", "handmade_p5w16.ground.sandstone_fountain.a", 1002.0, 1422.0, 0.0, "Mubarak Mahal forecourt octagonal Rajput marble fountain"),
+        ("c12_13", "handmade_p5w16.ground.sandstone_fountain.a", 942.0, 1316.0, 22.5, "Pitam Niwas Chowk octagonal royal fountain before Chandra Mahal"),
+        ("c12_12", "handmade_p5w16.ground.sandstone_fountain.a", 920.0, 1012.0, 0.0, "Jai Niwas Mughal charbagh south garden fountain"),
+        ("c12_12", "handmade_p5w16.ground.sandstone_fountain.a", 920.0, 984.0, 45.0, "Jai Niwas Mughal charbagh north garden fountain"),
+    ]
+    f_ok = 0
+    for cid, ref, x, z, rot, why in fountains:
+        if world.try_add(cid, ref, x, z, rot, src="new", why=why, jitter_g6c=False, check_g6a=False):
+            f_ok += 1
+    print(f"Layer 1b (Royal Fountains): {f_ok}/{len(fountains)} placed")
 
     # =========================================================================
     # LAYER 2: RE-GRADED ROADS (Bmid=0, Fmid=0, Ball=0, 0 G3a overlaps, G4>=98%)
@@ -589,6 +601,8 @@ def main() -> None:
         for p in road_pls:
             ref = p["ref"]
             x, _, z = p["pos"]
+            if ref.startswith("roads.footpath.") and (960.0 <= x <= 1052.0 and 1360.0 <= z <= 1444.0):
+                continue
             rot = float(p.get("rotY", 0.0))
             sc = p.get("scale", [1.0, 1.0, 1.0])
             sc_t = parse_scale(sc)
