@@ -168,6 +168,8 @@ def remap_variant(ref, old_var, idx, vcache):
     vnames = get_valid_variants(ref, vcache)
     if not vnames:
         return old_var
+    if ref.startswith("vegetation.bougainvillea."):
+        vnames = [v for v in vnames if v != "paper_white"] or vnames
     if old_var in vnames:
         return old_var
     if not old_var:
@@ -245,25 +247,25 @@ def compute_road_y(road_slabs: dict, x: float, z: float, rot_y_deg: float, scale
             cgm = _gm_height_at(x + c * u + s * v, z - s * u + c * v)
             if cgm > max_corner_gm:
                 max_corner_gm = cgm
-    y_min = max(gm - slab_top + 0.005, ht - 0.015)
+    y_min = max(gm - slab_top + 0.005, ht - 0.018)
     y_max = min(gm + 0.175 - slab_top, ht + 0.28)
     y_ideal = max(gm, max_corner_gm - slab_top + 0.005)
     if y_min <= y_max:
         y = max(y_min, min(y_max, y_ideal))
     else:
-        y = ht - 0.015
+        y = ht - 0.018
     return round(y, 3)
 
 
 def compute_root_y(x: float, z: float):
     gm = _gm_height_at(x, z)
     ht = _height_at(x, z)
-    lo = max(gm - 0.11, ht - 0.015)
+    lo = max(gm - 0.11, ht - 0.018)
     hi = min(gm + 0.175, ht + 0.29)
     if lo <= hi:
         y = max(lo, min(hi, max(gm, ht)))
     else:
-        y = ht - 0.015
+        y = ht - 0.018
     return round(y, 3)
 
 
@@ -288,6 +290,15 @@ def main():
             if ref.startswith("roads.kerb."):
                 dropped_legacy_kerbs += 1
                 continue
+            if ref.startswith("roads.footpath."):
+                fx, fz = float(pl["pos"][0]), float(pl["pos"][2])
+                slope = max(
+                    abs(_gm_height_at(fx + 1.0, fz) - _gm_height_at(fx - 1.0, fz)),
+                    abs(_gm_height_at(fx, fz + 1.0) - _gm_height_at(fx, fz - 1.0)),
+                ) * 0.5
+                if slope > 0.010 or ("_2x2m" in ref and slope > 0.006):
+                    dropped_legacy_kerbs += 1
+                    continue
             item = dict(pl)
             item["_chunk"] = cid
             item["_orig_idx"] = i
@@ -348,6 +359,59 @@ def main():
             it["_aabb"] = world_aabb(it["pos"], it.get("rotY", 0.0), it.get("scale", 1.0), it["_bbox"])
 
     print(f"Remapped {remapped} variants; snapped all ground & rooftop elevations.")
+
+    # 2B. Quality Pass 3: Intersection Kerb X-Bar Cleaner!
+    # When two roads.seg.* with raised kerbs (bbox_h >= 0.25) cross at an angle (15..165 deg)
+    # within 9m, drop the encroaching minor stub (<= 6m) or swap 10m 2-lane stub to no_kerb
+    # so grey kerb bars never slice across asphalt intersections!
+    road_items = [it for it in all_items if it["ref"].startswith("roads.seg.")]
+    rgrid = SpatialGrid(16.0)
+    for r in road_items:
+        if r["_aabb"]:
+            rgrid.add(r)
+    drop_road_ids = set()
+    swapped_nokerb = 0
+    for r in road_items:
+        if id(r) in drop_road_ids or not r["_aabb"]:
+            continue
+        rb = r["_bbox"] or [7.0, 0.26, 10.0]
+        if rb[1] < 0.24:
+            continue
+        rx, rz = float(r["pos"][0]), float(r["pos"][2])
+        rrot = float(r.get("rotY", 0.0)) % 180.0
+        rw = float(rb[0])
+        qbox = ((rx - 9.5, -999.0, rz - 9.5), (rx + 9.5, 999.0, rz + 9.5))
+        for q in rgrid.query(qbox):
+            if q is r or id(q) in drop_road_ids:
+                continue
+            qb = q["_bbox"] or [7.0, 0.26, 10.0]
+            if qb[1] < 0.24:
+                continue
+            qx, qz = float(q["pos"][0]), float(q["pos"][2])
+            dist = math.hypot(rx - qx, rz - qz)
+            if dist > 8.8:
+                continue
+            qrot = float(q.get("rotY", 0.0)) % 180.0
+            ang_diff = abs(rrot - qrot)
+            ang_diff = min(ang_diff, 180.0 - ang_diff)
+            if 15.0 <= ang_diff <= 165.0:
+                qw = float(qb[0])
+                # Choose minor road to clean (narrower width, or shorter length, or higher orig_idx)
+                r_rank = (rw, float(rb[2]), -r["_orig_idx"])
+                q_rank = (qw, float(qb[2]), -q["_orig_idx"])
+                minor = r if r_rank < q_rank else q
+                if dist <= 6.2:
+                    drop_road_ids.add(id(minor))
+                elif minor["ref"].startswith("roads.seg.2l_7m_10m_") and "roads.seg.2l_7m_10m_no_kerb" in by_id:
+                    minor["ref"] = "roads.seg.2l_7m_10m_no_kerb"
+                    minor["_bbox"] = by_id[minor["ref"]].get("bbox")
+                    minor["variant"] = remap_variant(minor["ref"], minor.get("variant"), minor["_orig_idx"], vcache)
+                    minor["pos"][1] = compute_road_y(road_slabs, minor["pos"][0], minor["pos"][2], minor.get("rotY", 0.0), minor.get("scale", 1.0), minor["ref"])
+                    minor["_aabb"] = world_aabb(minor["pos"], minor.get("rotY", 0.0), minor.get("scale", 1.0), minor["_bbox"])
+                    swapped_nokerb += 1
+    if drop_road_ids:
+        all_items = [it for it in all_items if id(it) not in drop_road_ids]
+    print(f"Pass 3 Intersection Cleaner: dropped {len(drop_road_ids)} crossing kerb stubs, swapped {swapped_nokerb} to no_kerb.")
 
     # 3. Priority-Ordered De-Overlap (ZERO LATERAL ROAD NUDGING!)
     all_items.sort(key=lambda it: (-placement_priority(it), it["_chunk"], it["_orig_idx"]))
@@ -498,6 +562,55 @@ def main():
     print("De-overlap stats:", dict(stats))
     print(f"Kept {len(kept)} base placements.")
 
+    # 4H. Ridge-nudge pass for any floating_center road slabs (> +0.178m) — LONGITUDINAL ONLY!
+    ridge_fixed = 0
+    for it in kept:
+        if id(it) in parent_links or not it["ref"].startswith("roads.seg."):
+            continue
+        x, y, z = it["pos"]
+        cid = it["_chunk"]
+        x0, x1, z0, z1 = chunk_bounds(cid)
+        rw, st, rd = road_slabs.get(it["ref"], (7.0, 0.12, 10.0))
+        sc = it.get("scale", 1.0)
+        sy = float(sc[1]) if isinstance(sc, (list, tuple)) else float(sc)
+        slab_top = st * sy
+        gm = _gm_height_at(x, z)
+        if y + slab_top - gm > 0.178:
+            rad = math.radians(float(it.get("rotY", 0.0)))
+            ux, uz = math.sin(rad), math.cos(rad)
+            orig_pos = list(it["pos"])
+            orig_aabb = it["_aabb"]
+            grid.remove(it)
+            fixed = False
+            for dist in (1.0, -1.0, 2.0, -2.0, 3.2, -3.2, 4.5, -4.5, 5.8, -5.8, 7.2, -7.2):
+                nx, nz = round(x + ux * dist, 2), round(z + uz * dist, 2)
+                if not (x0 + 0.5 <= nx <= x1 - 0.5 and z0 + 0.5 <= nz <= z1 - 0.5):
+                    continue
+                ny = compute_road_y(road_slabs, nx, nz, it.get("rotY", 0.0), sc, it["ref"])
+                ngm = _gm_height_at(nx, nz)
+                if ny + slab_top - ngm <= 0.178:
+                    it["pos"] = [nx, ny, nz]
+                    it["_aabb"] = world_aabb(it["pos"], it.get("rotY", 0.0), sc, it["_bbox"])
+                    if has_conflict(it) is None:
+                        fixed = True
+                        ridge_fixed += 1
+                        break
+            if not fixed:
+                it["pos"] = orig_pos
+                it["_aabb"] = orig_aabb
+                # Trim slab vertical thickness slightly within G3c [0.85, 1.15] to clear sharp vertex
+                if isinstance(sc, (int, float)):
+                    sc2 = [float(sc), 0.855, float(sc)]
+                else:
+                    sc2 = [float(sc[0]), 0.855, float(sc[2])]
+                ny2 = compute_road_y(road_slabs, orig_pos[0], orig_pos[2], it.get("rotY", 0.0), sc2, it["ref"])
+                it["scale"] = sc2
+                it["pos"] = [orig_pos[0], ny2, orig_pos[2]]
+                it["_aabb"] = world_aabb(it["pos"], it.get("rotY", 0.0), sc2, it["_bbox"])
+            grid.add(it)
+    print(f"Longitudinal ridge-nudged {ridge_fixed} road slabs.")
+
+
     # 4. QUALITY PASS 2 MASSIVE STREETSCAPE & URBAN FABRIC ENRICHMENT
     added = Counter()
 
@@ -581,6 +694,8 @@ def main():
             tx = r["pos"][0] + math.cos(rad) * dist * side
             tz = r["pos"][2] - math.sin(rad) * dist * side
             vnames = get_valid_variants(ref, vcache)
+            if ref.startswith("vegetation.bougainvillea."):
+                vnames = [v for v in vnames if v != "paper_white"] or vnames
             var = vnames[(t_cnt + ri) % len(vnames)] if vnames else None
             if try_place(cid, ref, tx, tz, rot, round(0.92 + 0.16 * ((t_cnt % 5) / 4.0), 2), var, f"Avenue shade canopy & roadside greenery along {street}", max_search_r=3.5):
                 t_cnt += 1
@@ -837,53 +952,92 @@ def main():
 
     print("Quality Pass 2 added:", dict(added.most_common(12)))
 
-    # 4H. Ridge-nudge pass for any floating_center road slabs (> +0.178m) — LONGITUDINAL ONLY!
-    ridge_fixed = 0
-    for it in kept:
-        if id(it) in parent_links or not it["ref"].startswith("roads.seg."):
+    # 4G-bis. Quality Pass 3 Urban Infill: fill open urban plots near roads with authentic
+    # Sanganer craft rowhouses, karkhanas, mohalla houses, bazaar shops & courtyard neem trees
+    # so skyline & street vistas read like a dense, living Jaipur (zero empty grey voids)!
+    infill_craft = [
+        "handmade_z29.craft.artisan_rowhouse_2f",
+        "handmade_z29.craft.artisan_rowhouse_3f",
+        "handmade_z29.craft.dye_house_corner",
+        "handmade_z29.craft.print_karkhana_2f",
+        "handmade_z29.craft.workshop_courtyard",
+        "handmade_z29.res.mohalla_house_2f",
+        "handmade_z29.compact.narrow_shop_2f",
+        "handmade_z29.compact.narrow_townhouse_3f",
+    ]
+    infill_bazaar = [
+        "handmade_z29.bazaar.chameli_shop_2f",
+        "handmade_z29.bazaar.chameli_shop_3f",
+        "handmade_z29.res.haveli_house_2f",
+        "handmade_z29.res.corner_shop_flat",
+        "handmade_z29.res.modern_flat_3f",
+        "handmade_z29.res.mohalla_house_2f",
+        "handmade_z29.compact.narrow_townhouse_3f",
+    ]
+    infill_airport = [
+        "handmade_z29.craft.cargo_godown_sm",
+        "handmade_z29.craft.paper_mill_shed",
+        "handmade_z29.res.cscheme_bungalow_2f",
+        "handmade_z29.res.modern_flat_3f",
+        "handmade_z29.res.corner_shop_flat",
+        "handmade_z29.craft.workshop_courtyard",
+    ]
+    infill_trees = [
+        "vegetation.tree.neem.mature",
+        "vegetation.tree.amaltas.boulevard",
+        "vegetation.tree.gulmohar.compact",
+        "vegetation.tree.arjuna.avenue",
+    ]
+    infill_bldg_total = 0
+    infill_tree_total = 0
+    for cid in sorted(chunk_meta.keys()):
+        rds = roads_by_chunk[cid]
+        if not rds:
             continue
-        x, y, z = it["pos"]
-        cid = it["_chunk"]
         x0, x1, z0, z1 = chunk_bounds(cid)
-        rw, st, rd = road_slabs.get(it["ref"], (7.0, 0.12, 10.0))
-        sc = it.get("scale", 1.0)
-        sy = float(sc[1]) if isinstance(sc, (list, tuple)) else float(sc)
-        slab_top = st * sy
-        gm = _gm_height_at(x, z)
-        if y + slab_top - gm > 0.178:
-            rad = math.radians(float(it.get("rotY", 0.0)))
-            ux, uz = math.sin(rad), math.cos(rad)
-            orig_pos = list(it["pos"])
-            orig_aabb = it["_aabb"]
-            grid.remove(it)
-            fixed = False
-            for dist in (1.0, -1.0, 2.0, -2.0, 3.2, -3.2, 4.5, -4.5, 5.8, -5.8):
-                nx, nz = round(x + ux * dist, 2), round(z + uz * dist, 2)
-                if not (x0 + 0.5 <= nx <= x1 - 0.5 and z0 + 0.5 <= nz <= z1 - 0.5):
+        street = CHUNK_STREETS[cid]
+        if cid.endswith("_19"):
+            pool = infill_airport
+            bldg_cap = 32
+        elif cid in ("c5_17", "c5_18", "c6_17", "c6_18", "c7_17", "c7_18"):
+            pool = infill_craft
+            bldg_cap = 55
+        else:
+            pool = infill_bazaar
+            bldg_cap = 45
+        b_placed = 0
+        t_placed = 0
+        idx_scan = 0
+        for gx in range(int(x0 + 18), int(x1 - 18), 22):
+            for gz in range(int(z0 + 18), int(z1 - 18), 22):
+                idx_scan += 1
+                # Find nearest road within 48m so infill follows real urban street grid
+                best_d = 999.0
+                best_rot = 0.0
+                for r in rds[::2]:
+                    d = math.hypot(r["pos"][0] - gx, r["pos"][2] - gz)
+                    if d < best_d:
+                        best_d = d
+                        best_rot = float(r.get("rotY", 0.0))
+                if not (11.0 <= best_d <= 52.0):
                     continue
-                ny = compute_road_y(road_slabs, nx, nz, it.get("rotY", 0.0), sc, it["ref"])
-                ngm = _gm_height_at(nx, nz)
-                if ny + slab_top - ngm <= 0.178:
-                    it["pos"] = [nx, ny, nz]
-                    it["_aabb"] = world_aabb(it["pos"], it.get("rotY", 0.0), sc, it["_bbox"])
-                    if has_conflict(it) is None:
-                        fixed = True
-                        ridge_fixed += 1
-                        break
-            if not fixed:
-                it["pos"] = orig_pos
-                it["_aabb"] = orig_aabb
-                # Trim slab vertical thickness slightly within G3c [0.85, 1.15] to clear sharp vertex
-                if isinstance(sc, (int, float)):
-                    sc2 = [float(sc), 0.855, float(sc)]
-                else:
-                    sc2 = [float(sc[0]), 0.855, float(sc[2])]
-                ny2 = compute_road_y(road_slabs, orig_pos[0], orig_pos[2], it.get("rotY", 0.0), sc2, it["ref"])
-                it["scale"] = sc2
-                it["pos"] = [orig_pos[0], ny2, orig_pos[2]]
-                it["_aabb"] = world_aabb(it["pos"], it.get("rotY", 0.0), sc2, it["_bbox"])
-            grid.add(it)
-    print(f"Longitudinal ridge-nudged {ridge_fixed} road slabs.")
+                if b_placed < bldg_cap and (idx_scan % 3 != 0):
+                    ref = pool[(b_placed + idx_scan) % len(pool)]
+                    vnames = get_valid_variants(ref, vcache)
+                    var = vnames[(b_placed + idx_scan) % len(vnames)] if vnames else None
+                    rot = (best_rot + (90.0 if (b_placed % 2 == 0) else 0.0)) % 360.0
+                    if try_place(cid, ref, float(gx), float(gz), rot, 1.0, var, f"Urban fabric infill building along {street}", max_search_r=3.5):
+                        b_placed += 1
+                        infill_bldg_total += 1
+                        continue
+                if t_placed < 30:
+                    tref = infill_trees[(t_placed + idx_scan) % len(infill_trees)]
+                    vnames = get_valid_variants(tref, vcache)
+                    var = vnames[(t_placed + idx_scan) % len(vnames)] if vnames else None
+                    if try_place(cid, tref, float(gx), float(gz), (idx_scan * 37.0) % 360.0, 1.0, var, f"Courtyard & neighborhood shade tree in {street}", max_search_r=3.0):
+                        t_placed += 1
+                        infill_tree_total += 1
+    print(f"Pass 3 Urban Infill: added {infill_bldg_total} buildings + {infill_tree_total} courtyard trees.")
 
     # 4I. Break any G6b consecutive identical variant runs (>= 5) within each chunk
     by_chunk = defaultdict(list)

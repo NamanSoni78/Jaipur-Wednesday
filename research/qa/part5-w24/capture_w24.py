@@ -138,6 +138,10 @@ def capture_batch(p, batch, out_dir: Path, base_url: str, width: int, height: in
             else:
                 settled, st = wait_settled(page, wait_s, min_tris=10000)
 
+            if st.get("tris", 0) < 15000:
+                print(f"  SKIP {cam['id']} (tris={st.get('tris',0)} < 15000, settled={settled}) — will retry", flush=True)
+                err_total += len(tods)
+                continue
             cam_saved = 0
             for ti, tod in enumerate(tods):
                 if ti > 0:
