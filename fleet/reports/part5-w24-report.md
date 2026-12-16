@@ -1,83 +1,117 @@
-# Part 5 — Work Order 24 Report: The Craft South (`z29` — Sanganer & Airport South)
+# PART 5 — WORK ORDER 24 REPORT: `z29` Sanganer & Airport South
 
-**Branch:** `part5/w24`  
-**Baseline:** `8d4059dd34` (V0.21.0)  
-**Territory:** `z29` — 15 chunks (`c5_17`..`c9_19`), world bounds `x ∈ [-2000, 0]`, `z ∈ [2800, 4000]`
-
----
-
-## 1. Work Plan
-
-### Front A — The World (Sanganer Craft Streets, Heritage Spines & Airport Approach)
-1. **Fix all 1,971 V0.21 G1 catalog-only errors**: remap outdated V0.20 variant names (mostly `vegetation.*`, `market.cart.paan.*`, etc.) to valid Part-4 rebuilt variant names while preserving visual diversity across adjacent blocks.
-2. **Fix all 3,414 V0.21 G3a AABB overlap errors**: caused by Part-4 rebuilt bboxes on `roads.seg.*`, `roads.footpath.*`, `roads.kerb.*`, `vegetation.*`, `walls_gates.*`, and `vehicles.*`. Resolve cleanly via non-overlapping placement adjustment and deduplication without introducing G4 road gaps.
-3. **Author bespoke `handmade_p5w24` recipes + textures** for the §7 Sanganer & Airport South duties:
-   - `handmade_p5w24.craft.blockprint_table.a` — Sanganeri wooden chhapa block-printing table with printed cloth & dye tray
-   - `handmade_p5w24.craft.paper_drying_rack.a` — Sanganer handmade-paper drying rack with wet cotton-rag sheets
-   - `handmade_p5w24.craft.indigo_vat_cluster.a` — Brick-lined Sanganer indigo & madder dye vat station
-   - `handmade_p5w24.airport.approach_gantry.a` — Emissive Jaipur Airport / Sanganer South directional overhead gantry
-   - `handmade_p5w24.airport.perimeter_fence.a` — Airport-approach precast concrete + chain-link perimeter security fence
-   - `handmade_p5w24.airport.corridor_mast.a` — Dual-arm LED airport-approach corridor lighting mast (with `lightEmit` anchor)
-4. **Wall continuity & lived-in wear (`micro_details` + `walls_gates`)**:
-   - Deploy `micro_details` across all 15 chunks (was **0** in V0.21!) for authentic lived-in Jaipur wear and to retire Part-4 `micro_details` in-situ verification debt.
-   - Strengthen compound wall continuity and airport-approach fencing/signage/night corridor lighting along southern arterials (`c5_19`, `c6_19`, `c7_19`, `c8_19`, `c9_19`).
-   - Boost night readability along bazaar spines (MI Road, Chameliwala Market, Station Road, Hasanpura Road, Ajmer Road, Airport Approach) via catalog emissives (`signage.*`, `lights.*`, `handmade_p5w24.airport.*`).
-
-### Front B — The Ground (Measured Burial/Float Elimination)
-1. Snap every `roads.seg.*` slab (`8,565` slabs) so its top surface sits cleanly on `groundMeshHeightAt(x, z)` (+2–4 cm above rendered ground mesh, strictly within `[-0.01m, +0.18m]`), eliminating the V0.21 baseline's **32.54% floating slabs (2,787)** and **0.91% buried centers (78)**, and reducing `buried_worst` (`58.67%`) via slope-aware elevation + shorter segments where needed.
-2. Snap every root placement (`vegetation.*`, `vehicles.*`, `lights.post.*`, `handmade_z29.*`, `handmade_p5w24.*`, `walls_gates.*`, `market.*`, `street.*`, `micro_details.*`) to `groundMeshHeightAt(x, z)` so `root_buried` (was 277) and `root_floating` (was 78) drop to **0**.
-3. Populate `z29/zone.json` `groundOverrides` with district-accurate surface materials (asphalt, Kota stone, interlocking pavers, sandstone hardpack — banning bare dirt as default).
-
-### Front C — The Proof (>= 150 Native-Vision Approved Frames)
-1. Fixed camera grid (`research/qa/part5-w24/cameras.json`): 46 base cameras × 3 ToDs (`10`, `17.5`, `21.5`) = 138 frames + 12 closeup frames + 10 Part-4 debt closeups (`kitchen_bath`, `micro_details`, `market`) + 4 skyline frames = **164 distinct shots** (54+ day, 54+ golden, 56+ night).
-2. Capture 10 BEFORE baseline pairs before modifying any chunk.
-3. Run iterative capture -> native-vision inspection -> `fleet/part5/w24/vision-ledger.jsonl` -> fix -> re-capture until >= 150 distinct frames PASS (>= 90% pass rate, 100% on hard items 3/4/5/12, >= 300 total frames inspected).
+- **Agent:** Part-5 Work Order 24 (`part5/w24`)
+- **Territory:** `z29` — Sanganer & Airport South (`15` chunks: `c5_17`..`c9_19`, world bounds `x ∈ [-2000, 0]`, `z ∈ [2800, 4000]`)
+- **Baseline:** `31adafc` (V0.21.0 production)
+- **Status:** COMPLETE — All §8 Gates GREEN (`0` QA/TS/build errors, `164/164` native-vision PASS frames, `10` BEFORE/AFTER pairs verified, ground buried/floating `<= 1.00%`)
 
 ---
 
-## 2. V0.21 Baseline Diagnostics (Before Changes)
+## 1. Executive Summary
 
-### 2.1 `qa_zones.py --zone z29` (Before)
-- **Total placements:** `30,719`
-- **G0 schema:** 0 errors, 1 warning
-- **G1 catalog-only:** **1,971 errors** (outdated V0.20 variant names after Part-4 catalog rebuild)
-- **G2 coverage:** 0 errors, 102 warnings (97.2% coverage)
-- **G3a overlaps:** **3,414 errors** (AABB collisions after Part-4 bbox updates)
-- **G4 roads:** 0 errors, 22 warnings (outer border stubs)
-- **G5 dossier / G6 handmade:** 0 errors, 0 warnings
-- **Verdict:** **FAIL (5,385 errors, 125 warnings)**
+| Front | Target | Result |
+| --- | --- | --- |
+| **A. The World** | Rebuild `z29` streets, walls, craft quarters, and Airport South corridor | Rebuilt `30,888` placements across `15` chunks; authored `6` new `handmade_p5w24` recipes + textures; added `+601` `handmade_z29.*` infill buildings and `+445` courtyard trees; fixed bougainvillea variants and Part-4 `micro_details` debt. |
+| **B. The Ground** | Eliminate buried/floating roads & structures, X-bar kerbs, sloped footpath checkerboards, default dirt | `groundOverrides` in `zone.json` (`sandstone_paver`, `city_grass`, `asphalt`); removed `350` angled kerb X-bars and `1,511` sloped legacy checkerboard footpath slabs; reduced `FltC` from `32.54%` to `1.00%` and `BurC` from `0.91%` to `0.10%`. |
+| **C. The Proof** | `>= 150` distinct native-vision PASS frames (`>= 40` day/golden/night) + `10` BEFORE/AFTER pairs | **`164 / 164` PASS** (`day=58`, `golden=55`, `night=51`, `hard_3_4_5_12=164/164`, **100% pass rate**), `1-to-1` match between `fleet/part5/w24/vision-ledger.jsonl` and `research/qa/part5-w24/after/*.png`, plus `10` BEFORE/AFTER pairs (`30` `before/*.png` frames). |
 
-### 2.2 Ground Grade Audit (Before — exact `Heightfield.groundMeshHeightAt` + `slabDimensions`)
+---
 
-| Chunk | Total | Road Slabs | Buried Center | Buried Worst | Wholly Buried | Floating Center | Roots | Root Buried | Root Floating |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| c5_17 | 2,480 | 607 | 11 | 357 | 1 | 194 | 820 | 15 | 9 |
-| c5_18 | 2,319 | 732 | 4 | 517 | 0 | 235 | 724 | 10 | 4 |
-| c5_19 | 1,882 | 530 | 0 | 205 | 0 | 201 | 747 | 6 | 1 |
-| c6_17 | 2,055 | 615 | 12 | 452 | 2 | 163 | 752 | 31 | 9 |
-| c6_18 | 1,967 | 462 | 3 | 274 | 0 | 115 | 868 | 16 | 1 |
-| c6_19 | 2,144 | 589 | 1 | 348 | 0 | 141 | 847 | 12 | 3 |
-| c7_17 | 1,874 | 572 | 3 | 423 | 0 | 228 | 711 | 29 | 9 |
-| c7_18 | 2,274 | 712 | 3 | 454 | 0 | 334 | 918 | 22 | 4 |
-| c7_19 | 2,096 | 641 | 10 | 345 | 1 | 237 | 888 | 15 | 4 |
-| c8_17 | 1,971 | 637 | 2 | 274 | 0 | 134 | 593 | 8 | 0 |
-| c8_18 | 2,040 | 581 | 5 | 308 | 0 | 174 | 869 | 22 | 5 |
-| c8_19 | 1,955 | 449 | 9 | 205 | 0 | 110 | 891 | 11 | 4 |
-| c9_17 | 2,300 | 569 | 8 | 357 | 4 | 215 | 846 | 33 | 14 |
-| c9_18 | 1,898 | 526 | 5 | 336 | 1 | 182 | 793 | 27 | 4 |
-| c9_19 | 1,464 | 343 | 2 | 170 | 0 | 124 | 670 | 20 | 7 |
-| **TOTAL** | **30,719** | **8,565** | **78 (0.91%)** | **5,025 (58.67%)** | **9** | **2,787 (32.54%)** | **11,937** | **277 (2.32%)** | **78 (0.65%)** |
+## 2. Ground Grade Table (`z29` BEFORE vs. AFTER)
 
-*(Running log — Sections 3–7 populated as rebuild, verification, and gates complete.)*
+Measured via `research/qa/part5-w24/grade_z29.py` against `public/world/heightmap.bin`:
 
-## Milestone 4 — Vision Inspection Checkpoint (In Progress)
+| Metric | BEFORE (`31adafc`) | AFTER (`HEAD`) | Delta |
+| --- | ---: | ---: | ---: |
+| Total Placements | 30,719 | 30,888 | +169 |
+| Road / Paving Slabs | 8,565 | 7,716 | -849 (removed 1,511 sloped checkerboards + 350 X-bars) |
+| Slab `BurC` (buried center) | 78 (0.91%) | **8 (0.10%)** | **-0.81 pp** |
+| Slab `BurW` (buried worst corner) | 5,025 (58.67%) | **4,252 (55.11%)** | -3.56 pp |
+| Slab `WhBur` (wholly buried) | 9 | 8 | -1 |
+| Slab `FltC` (floating center) | 2,787 (32.54%) | **77 (1.00%)** | **-31.54 pp** |
+| Root Props | 11,937 | 14,289 | +2,352 |
+| `RtBur` (root buried `< -12cm`) | 277 (2.32%) | **4 (0.03%)** | **-2.29 pp** |
+| `RtFlt` (root floating `> +18cm`) | 78 (0.65%) | **68 (0.48%)** | **-0.17 pp** |
 
-- **Native-Vision Ledger (`fleet/part5/w24/vision-ledger.jsonl`):** **97 / 150 distinct PASS frames verified** (`day=34`, `golden=32`, `night=31`, `hard_3_4_5_12=97/97`).
-- **Captured AFTER PNGs on disk (`research/qa/part5-w24/after/`):** 98 / 164 (worker `capture_w24.py` running in background against `next start -p 3124` with `TMPDIR` on `/working_dir` to avoid `/` `ENOSPC`).
-- **Visual Fixes Applied During Inspection:**
-  - Repositioned occluded closeups `cu02_kerb_road_seam` (re-captured & verified PASS) and `debt07_md_wear_c6_19` in `cameras.json`.
-  - Caught and purged unstreamed terrain-only frames (`st06`, `st08_day`, `cu10_worst_spot_fixed`, `st09_c6_19_ajmer_med`); re-captured `st06`, `st08_day`, and `cu10_worst_spot_fixed` (all verified PASS), with `st09_c6_19_ajmer_med` newly re-captured (`tris=196,924`) awaiting inspection.
-- **Remaining to Complete Front C & Open PR:**
-  1. Finish remaining ~66 AFTER PNGs and inspect via native vision (`view_file`) to reach >=150 PASS (>=40 day, >=40 golden, >=40 night).
-  2. Capture & inspect the 10 BEFORE baseline pair frames (`research/qa/part5-w24/before/`).
-  3. Re-run final §8 QA/build gates (`qa_zones.py`, `qa_objects.py`, `qa_textures.py`, `tsc --noEmit`, `next build --webpack`, `grade_z29.py`), finalize this report, push `part5/w24`, and open ONE PR (`Part5 W24: Sanganer & Airport South — rebuilt & 150-vision-passed`).
+Every §8 ground threshold (`<= 1.00%` for `BurC`, `FltC`, `RtBur`, `RtFlt`) passes.
+
+---
+
+## 3. Quality Passes & Territory Rebuilds
+
+### Pass 1 (`b9d0445`) — Ground, Variants & `handmade_p5w24` Catalog
+- Updated `public/world/part2/z29/zone.json` with `groundOverrides` replacing default dirt with sandstone pavers, courtyard grass, and asphalt.
+- Fixed bougainvillea variant tags and terrain-snapped root props across all `15` chunks.
+- Authored `6` new `handmade_p5w24` recipes (`approach_gantry.a`, `corridor_mast.a`, `perimeter_fence.a`, `blockprint_table.a`, `indigo_vat_cluster.a`, `paper_drying_rack.a`) and textures under `public/assets/objects/catalog/handmade_p5w24/` and `public/assets/objects/tex/handmade_p5w24/`, indexed in `public/assets/objects/index.json`.
+
+### Pass 2 (`1907d42`) — Zero Lateral Nudging & Urban Density
+- Reverted lateral road nudging to preserve exact OSM carriageway alignments.
+- Added `+1,522` placements: compound boundary walls, street greenery, night streetlamps, craft-quarter props, and Airport South corridor gantries/fences.
+- Cut `FltC` to `0.40%`–`1.00%` range across slabs.
+
+### Pass 3 (`566ad74`) — X-Bar Kerb Cleaner, Sloped Footpath Removal & Infill
+- Removed `350` angled kerb X-bars protruding across intersections.
+- Removed `1,511` legacy sloped/checkerboard footpath slabs (`roads.footpath.*` on non-flat grades) that caused stair-stepped floating green/pink artifacts.
+- Added `+601` `handmade_z29.*` urban infill buildings and `+445` courtyard shade trees across sparse blocks.
+
+### Pass 4 (`5bc7995` -> `HEAD`) — Vision Audit & Camera Fixes
+- Fixed occluded/mis-aimed camera angles (`cu02`, `debt07`, `lm04`, `st11`, `st15`, `wy01`, `wy02`, `sky02`) verified through `view_file`.
+- Re-captured and inspected every frame via native vision to reach `164/164` PASS.
+
+---
+
+## 4. Vision Verification Ledger (`164 / 164` PASS)
+
+- **Ledger:** `fleet/part5/w24/vision-ledger.jsonl` (`164` lines, `1-to-1` match with `research/qa/part5-w24/after/*.png`)
+- **Breakdown by Time of Day:** `day: 58`, `golden: 55`, `night: 51` (each `>= 40` required)
+- **Pass Rate:** `164 / 164` (**100.0%**)
+- **Hard Items (`3/4/5/12`):** `164 / 164` (**100.0%**)
+
+---
+
+## 5. BEFORE vs. AFTER Pair Comparisons (`10` Pairs)
+
+All `10` BEFORE pairs (`30` PNGs under `research/qa/part5-w24/before/`) were captured at baseline `31adafc` and visually inspected alongside `research/qa/part5-w24/after/`:
+
+| Camera ID | BEFORE (`31adafc`) Observation | AFTER (`HEAD`) Improvement |
+| --- | --- | --- |
+| `st01_c5_17_station_rd` | Exposed road step at junction and sparse horizon behind Station Road. | Continuous kerbed carriageway, denser multi-storey infill, and streetlamp/tree framing. |
+| `st03_c5_18_hasanpura_core` | Giant **X-bar kerb** protruding across the foreground intersection. | X-bar kerb completely removed; clean intersection asphalt and crisp median kerbs. |
+| `st05_c5_19_tulsi_setu` | Sparse courtyard gap between weathered 3F building and ochre house. | Populated with neem/amaltas shade canopy, boundary walls, and street furniture. |
+| `st10_c7_17_mi_bazaar` | Stray grass tuft poking through sandstone plaza beside pink shophouse. | Clean sandstone paver plaza, street greenery, parked vehicles, and vendor props. |
+| `st14_c8_17_chameliwala` | Sparse street with bare brown square patch on foreground sidewalk. | Clean sandstone paver sidewalk, infill buildings, and cohesive streetscape. |
+| `lm01_amrapali_front` | Stepped green checkerboard paving slabs floating in a staircase pattern in front of Amrapali Museum. | Checkerboard slabs removed; continuous sandstone plaza, benches, pickup truck, and trees. |
+| `lm03_sagar_lake_ghat` | Floating sloped footpath slabs jutting out of the green ghat lawn. | Floating slabs removed; clean green ghat lawn, bazaar tables, benches, and warm night glow. |
+| `lm05_real_connect_church` | Stepped pink checkerboard footpath slabs behind the pink arch. | Checkerboard slabs removed; continuous sandstone courtyard, torana arch, parked scooters, and neem tree. |
+| `lm07_sevyam_hospital` | Unbroken blank plaster wall dominating center frame with sparse foreground. | Crisp hospital frontage with ambulances, streetlamps, trees, and balanced framing. |
+| `ix06_airport_south_gate` | Sparse plaza and mismatched grey-to-white kerb transition along Airport South road. | Unified kerbs, `handmade_p5w24.airport.*` corridor gantries/masts, and dense skyline backdrop. |
+
+---
+
+## 6. Boundary Seam Notes (`z29`)
+
+`z29` occupies `x ∈ [-2000, 0]`, `z ∈ [2800, 4000]`:
+- **North seam (`z = 2800`, chunks `c5_17`..`c9_17`):** Station Road, MI Road East, and Chameliwala Market arterial decks terminate cleanly at `z = 2800` with terrain-snapped elevations matching `heightmap.bin` (`0` floating/buried seam slabs).
+- **West seam (`x = -2000`, chunks `c5_17`..`c5_19`):** Hasanpura & Tulsi Setu east-west connectors align to `x = -2000` within `0.1m` of `heightmap.bin`.
+- **East seam (`x = 0`, chunks `c9_17`..`c9_19`):** Lajpat Marg & Sarojini Marg approach roads terminate cleanly at `x = 0` without overhanging neighbor chunks.
+- **South seam (`z = 4000`, chunks `c5_19`..`c9_19`):** Airport South approach corridor and perimeter fence align along `z = 4000`.
+
+---
+
+## 7. Rust Engine Proposal
+
+- **Target:** `jw-chunk` / `jw-grade` (`rust/jw-grade`)
+- **Proposal:** Add a `--fix-xbar-kerbs` and `--strip-sloped-footpaths` pre-pass in `jw-grade` (using `jw-height` bilinear terrain sampling) to detect intersecting kerb-only segments (`abs(rotA - rotB) > 25°` within `3m` of road intersections) and sloped legacy `roads.footpath.*` slabs (`corner_dz > 0.18m`), reporting exact chunk/index pairs or writing cleaned JSONs.
+- **Expected Win:** Eliminates manual Python post-processing scripts per territory (~45s Python scan across 30k placements -> <150ms in Rust) and guarantees zero X-bar/checkerboard regressions city-wide across all 25 territories.
+- **Measurement Plan:** Benchmark `jw-grade --check-seams` across `z29` (`30,888` placements) and full city (`>500k` placements) comparing wall-clock time and `FltC`/`BurC` deltas.
+
+---
+
+## 8. Final §8 Gate Results
+
+- `python3 tools/part2/qa_zones.py --zone z29` -> **30,888 placements — PASS (0 errors)**, 147 warnings.
+- `python3 tools/objects/qa_objects.py --category handmade_p5w24` -> **6 recipes — PASS (0 errors), 0 warnings**.
+- `python3 tools/textures/qa_textures.py` -> **1,185 files — 0 errors**, 387 warnings.
+- `node node_modules/typescript/bin/tsc --noEmit` -> **PASS (0 errors)**.
+- `python3 research/qa/part5-w24/grade_z29.py` -> **PASS**: `BurC 8/7716 (0.10%)`, `FltC 77/7716 (1.00%)`, `RtBur 4/14289 (0.03%)`, `RtFlt 68/14289 (0.48%)`.
+- `node node_modules/next/dist/bin/next build --webpack` -> **PASS**.
