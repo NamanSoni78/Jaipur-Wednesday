@@ -144,16 +144,14 @@ def add_pilasters_and_cornice(parts, w, d, h_body, plinth_h=0.55):
     parts.append(box([0, yc, -d * 0.5 + 0.12], [w + 0.16, 0.12, 0.34], 10))
     parts.append(box([-w * 0.5 + 0.12, yc, 0], [0.34, 0.12, d + 0.16], 10))
     parts.append(box([w * 0.5 - 0.12, yc, 0], [0.34, 0.12, d + 0.16], 10))
-    # Jaipur kangura merlons along front & back parapet + corner finials
-    n_mer = max(3, int(w / 1.5))
+    # Bold Jaipur kangura merlons on front parapet + 4 corner sandstone finials
+    n_mer = max(3, min(5, int(w / 2.2)))
     for i in range(n_mer):
         mx = -w * 0.5 + (i + 0.5) * (w / n_mer)
-        parts.append(box([mx, yc + 0.20, d * 0.5 - 0.12], [0.46, 0.28, 0.18], 11))
-        parts.append(box([mx, yc + 0.20, -d * 0.5 + 0.12], [0.46, 0.28, 0.18], 11))
+        parts.append(box([mx, yc + 0.20, d * 0.5 - 0.12], [0.58, 0.30, 0.20], 11))
     for sx in (-1, 1):
         for sz in (-1, 1):
-            parts.append(box([sx * (w * 0.5 - 0.12), yc + 0.26, sz * (d * 0.5 - 0.12)], [0.36, 0.40, 0.36], 10))
-            parts.append(cyl([sx * (w * 0.5 - 0.12), yc + 0.54, sz * (d * 0.5 - 0.12)], 0.12, 0.22, 11, 8))
+            parts.append(box([sx * (w * 0.5 - 0.12), yc + 0.28, sz * (d * 0.5 - 0.12)], [0.38, 0.44, 0.38], 10))
     return y_top + 0.28
 
 
@@ -163,11 +161,9 @@ def add_windows_row(parts, w, d, y_mid, n_x, n_z, win_w=1.22, win_h=1.35, add_ac
         wx = -w * 0.5 + (i + 0.5) * (w / n_x)
         for sign in (1, -1):
             z_face = sign * (d * 0.5)
-            # Dark window surround + glowing pane + projecting chajja + sandstone sill
-            parts.append(box([wx, y_mid, z_face + sign * 0.03], [win_w + 0.14, win_h + 0.14, 0.08], 8))
-            parts.append(box([wx, y_mid, z_face + sign * 0.06], [win_w, win_h, 0.06], 5))
-            parts.append(box([wx, y_mid + win_h * 0.5 + 0.11, z_face + sign * 0.26], [win_w + 0.36, 0.10, 0.48], 7))
-            parts.append(box([wx, y_mid - win_h * 0.5 - 0.08, z_face + sign * 0.13], [win_w + 0.22, 0.10, 0.22], 10))
+            # Glowing window pane + projecting chajja sunshade
+            parts.append(box([wx, y_mid, z_face + sign * 0.05], [win_w, win_h, 0.08], 5))
+            parts.append(box([wx, y_mid + win_h * 0.5 + 0.10, z_face + sign * 0.25], [win_w + 0.36, 0.10, 0.46], 7))
         if add_ac and i == n_x - 1:
             parts.append(box([wx + win_w * 0.48, y_mid - 0.35, d * 0.5 + 0.22], [0.76, 0.52, 0.36], 11))
             parts.append(box([wx + win_w * 0.48, y_mid - 0.35, d * 0.5 + 0.41], [0.36, 0.36, 0.04], 9))
@@ -176,7 +172,6 @@ def add_windows_row(parts, w, d, y_mid, n_x, n_z, win_w=1.22, win_h=1.35, add_ac
         for sign in (1, -1):
             x_face = sign * (w * 0.5)
             parts.append(box([x_face + sign * 0.04, y_mid, wz], [0.08, win_h, win_w], 5))
-            parts.append(box([x_face + sign * 0.24, y_mid + win_h * 0.5 + 0.10, wz], [0.44, 0.10, win_w + 0.30], 7))
 
 
 def add_balcony(parts, w, d, y_floor, depth=1.05):
