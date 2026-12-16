@@ -45,7 +45,7 @@ export const GRID_CAMERAS = [
   { id: 's05_rpa_south',        chunk: 'c0_10', x: -3787, z: 161,  alt: 2.2, h: 347, p: -4,  note: 'RPA Road south bazaar shops' },
 
   { id: 's06_vdn_west_north',   chunk: 'c1_8',  x: -3259, z: -530, alt: 2.2, h: 317, p: -4,  note: 'Vidyadhar Nagar Sector 1 north street' },
-  { id: 's07_vdn_sec2_slope',   chunk: 'c1_9',  x: -3552, z: -130, alt: 2.4, h: 236, p: -5,  note: 'Vidyadhar Nagar c1_9 slope street' },
+  { id: 's07_vdn_sec2_slope',   chunk: 'c1_9',  x: -3552, z: -130, alt: 2.4, h: 354, p: -5,  note: 'Vidyadhar Nagar c1_9 slope street' },
   { id: 's08_vdn_sec3_corner',  chunk: 'c1_9',  x: -3560, z: -246, alt: 2.2, h: 120, p: -4,  note: 'Vidyadhar Nagar Sector 3 bazaar intersection' },
   { id: 's09_rpa_mid_bazaar',   chunk: 'c1_10', x: -3459, z: 339,  alt: 2.2, h: 287, p: -4,  note: 'RPA Road mid bazaar strip & vibes' },
   { id: 's10_rpa_mid_elev',     chunk: 'c1_10', x: -3400, z: 260,  alt: 16,  h: 310, p: -18, note: 'Elevated overview of c1_10 bazaar belt' },
@@ -68,13 +68,37 @@ export const GRID_CAMERAS = [
   { id: 's24_kanwatia_circle',  chunk: 'c4_10', x: -2146, z: 222,  alt: 2.6, h: 180,   p: -4,  note: 'Kanwatia Circle roundabout & hero fountain' },
   { id: 's25_imperial_hosp',    chunk: 'c4_10', x: -2195, z: 348,  alt: 2.4, h: 180,   p: -2,  note: 'Imperial Hospital facade & pharmacy row' },
   { id: 's26_kanwatia_elev',    chunk: 'c4_10', x: -2100, z: 185,  alt: 22,  h: 325, p: -20, note: 'Kanwatia Circle + Imperial Hospital elevated overview' },
+  { id: 's27_c0_8_v1', chunk: 'c0_8', x: -3900, z: -796, alt: 2.2, h: 109, p: -4, note: 'Bazaar street view #1 in c0_8' },
+  { id: 's28_c0_8_v2', chunk: 'c0_8', x: -3778, z: -445, alt: 2.2, h: 34, p: -4, note: 'Bazaar street view #2 in c0_8' },
+  { id: 's29_c0_9_v1', chunk: 'c0_9', x: -3808, z: -297, alt: 2.2, h: 36, p: -4, note: 'Bazaar street view #1 in c0_9' },
+  { id: 's30_c0_9_v2', chunk: 'c0_9', x: -3772, z: -14, alt: 2.2, h: 29, p: -4, note: 'Bazaar street view #2 in c0_9' },
+  { id: 's31_c0_10_v1', chunk: 'c0_10', x: -3725, z: 60, alt: 2.2, h: 193, p: -4, note: 'Bazaar street view #1 in c0_10' },
+  { id: 's32_c0_10_v2', chunk: 'c0_10', x: -3993, z: 264, alt: 2.2, h: 242, p: -4, note: 'Bazaar street view #2 in c0_10' },
+  { id: 's33_c1_8_v1', chunk: 'c1_8', x: -3550, z: -725, alt: 2.2, h: 18, p: -4, note: 'Bazaar street view #1 in c1_8' },
+  { id: 's34_c1_8_v2', chunk: 'c1_8', x: -3327, z: -792, alt: 2.2, h: 179, p: -4, note: 'Bazaar street view #2 in c1_8' },
+  { id: 's35_c1_9_v1', chunk: 'c1_9', x: -3596, z: -11, alt: 2.2, h: 201, p: -4, note: 'Bazaar street view #1 in c1_9' },
+  { id: 's36_c1_9_v2', chunk: 'c1_9', x: -3552, z: -362, alt: 2.2, h: 319, p: -4, note: 'Bazaar street view #2 in c1_9' },
+  { id: 's37_c1_10_v1', chunk: 'c1_10', x: -3585, z: 98, alt: 2.2, h: 218, p: -4, note: 'Bazaar street view #1 in c1_10' },
+  { id: 's38_c1_10_v2', chunk: 'c1_10', x: -3241, z: 180, alt: 2.2, h: 122, p: -4, note: 'Bazaar street view #2 in c1_10' },
+  { id: 's39_c2_8_v1', chunk: 'c2_8', x: -3197, z: -717, alt: 2.2, h: 7, p: -4, note: 'Bazaar street view #1 in c2_8' },
+  { id: 's40_c2_8_v2', chunk: 'c2_8', x: -3129, z: -641, alt: 2.2, h: 246, p: -4, note: 'Bazaar street view #2 in c2_8' },
+  { id: 's41_c2_9_v1', chunk: 'c2_9', x: -3158, z: -220, alt: 2.2, h: 344, p: -4, note: 'Bazaar street view #1 in c2_9' },
+  { id: 's42_c2_9_v2', chunk: 'c2_9', x: -3054, z: -178, alt: 2.2, h: 77, p: -4, note: 'Bazaar street view #2 in c2_9' },
+  { id: 's43_c2_10_v1', chunk: 'c2_10', x: -3153, z: 167, alt: 2.2, h: 258, p: -4, note: 'Bazaar street view #1 in c2_10' },
+  { id: 's44_c2_10_v2', chunk: 'c2_10', x: -3090, z: 65, alt: 2.2, h: 43, p: -4, note: 'Bazaar street view #2 in c2_10' },
+  { id: 's45_c3_8_v1', chunk: 'c3_8', x: -2749, z: -433, alt: 2.2, h: 344, p: -4, note: 'Bazaar street view #1 in c3_8' },
+  { id: 's46_c3_9_v1', chunk: 'c3_9', x: -2798, z: -317, alt: 2.2, h: 157, p: -4, note: 'Bazaar street view #1 in c3_9' },
+  { id: 's47_c3_10_v1', chunk: 'c3_10', x: -2789, z: 38, alt: 2.2, h: 134, p: -4, note: 'Bazaar street view #1 in c3_10' },
+  { id: 's48_c4_8_v1', chunk: 'c4_8', x: -2400, z: -780, alt: 2.2, h: 202, p: -4, note: 'Bazaar street view #1 in c4_8' },
+  { id: 's49_c4_9_v1', chunk: 'c4_9', x: -2395, z: -321, alt: 2.2, h: 129, p: -4, note: 'Bazaar street view #1 in c4_9' },
+  { id: 's50_c4_10_v1', chunk: 'c4_10', x: -2397, z: 6, alt: 2.2, h: 94, p: -4, note: 'Bazaar street view #1 in c4_10' },
 ];
 
 export const CLOSEUP_CAMERAS = [
   { id: 'cu01_kerb_rpa',        chunk: 'c0_8',  x: -3951, z: -532, alt: 1.4, h: 147, p: -14, t: 10.0, note: 'Closeup: RPA Road clean kerb & Kota footpath seam' },
   { id: 'cu02_wall_gate_c09',   chunk: 'c0_9',  x: -3805, z: -195, alt: 1.8, h: 122, p: -4,  t: 10.0, note: 'Closeup: Jaipur compound wall & iron gate continuity' },
   { id: 'cu03_sarua_plaza',     chunk: 'c0_10', x: -3630, z: 196,  alt: 1.8, h: 180,   p: -6,  t: 17.5, note: 'Closeup: Sarua Haveli sandstone plaza & plinth grounding' },
-  { id: 'cu04_slope_c19',       chunk: 'c1_9',  x: -3552, z: -130, alt: 1.5, h: 236, p: -12, t: 10.0, note: 'Closeup: c1_9 slope road ground contact' },
+  { id: 'cu04_slope_c19',       chunk: 'c1_9',  x: -3552, z: -130, alt: 1.5, h: 354, p: -12, t: 10.0, note: 'Closeup: c1_9 slope road ground contact' },
   { id: 'cu05_canopy_c29',      chunk: 'c2_9',  x: -2859, z: -54,  alt: 1.8, h: 226, p: -2,  t: 17.5, note: 'Closeup: Sikar Road corrugated bazaar arcade canopy & signage' },
   { id: 'cu06_dhaba_night',     chunk: 'c2_9',  x: -2865, z: -62,  alt: 1.8, h: 45,  p: -4,  t: 21.5, note: 'Closeup: Open dhaba stall warm night glow' },
   { id: 'cu07_retaining_c48',   chunk: 'c4_8',  x: -2185, z: -644, alt: 1.9, h: 66,  p: -6,  t: 10.0, note: 'Closeup: Bhatta Basti Aravalli rubble retaining wall' },
@@ -314,7 +338,7 @@ async function main() {
   let browser = null;
   try {
     for (let i = 0; i < jobs.length; i++) {
-      if (!browser || i % 4 === 0) {
+      if (true) {
         if (browser) await browser.close();
         browser = await launchBrowser(port);
       }

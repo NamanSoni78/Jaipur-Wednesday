@@ -236,12 +236,13 @@ def optimal_road_y(hm, x, z, rot, sc, slab):
     w, top_h, l = slab
     h_base = hm.height(x, z)
     c_g = hm.ground(x, z)
-    ca, sa = math.cos(rot), math.sin(rot)
+    th = math.radians(rot)
+    ca, sa = math.cos(th), math.sin(th)
     hw, hl = 0.5 * w * sx, 0.5 * l * sz
     gs = [c_g]
     for dx in (-hw, hw):
         for dz in (-hl, hl):
-            gs.append(hm.ground(x + dx * ca - dz * sa, z + dx * sa + dz * ca))
+            gs.append(hm.ground(x + dx * ca + dz * sa, z - dx * sa + dz * ca))
     g_min, g_max = min(gs), max(gs)
     target_top = max(c_g + 0.01, min(c_g + 0.155, 0.5 * (g_min + g_max) + 0.06))
     y = target_top - top_h * sy
@@ -457,7 +458,7 @@ def main():
         # or for Imperial Hospital pharmacy row (c4_10 z in 364..382) so shopfronts face the camera/road!
         nr = nearest_road(x, z)
         if cid == "c4_10" and -2225 <= x <= -2165 and 364 <= z <= 382 and "imperial" not in ref:
-            face_rot = round(math.pi, 4)
+            face_rot = 180.0
             lo_f, hi_f = placement_aabb((x, y, z), face_rot, pl["scale"], cat_info[ref]["bbox"])
             if not sh.collides(lo_f, hi_f, tol=TOL_OVERLAP, pad=0.0):
                 rot = face_rot
@@ -466,9 +467,10 @@ def main():
         elif nr is not None and nr[3] < 24.0:
             rx, rz, _, d_rd = nr
             to_x, to_z = (rx - x) / max(0.01, d_rd), (rz - z) / max(0.01, d_rd)
-            dot = math.sin(rot) * to_x + math.cos(rot) * to_z
+            r_rad = math.radians(rot)
+            dot = math.sin(r_rad) * to_x + math.cos(r_rad) * to_z
             if dot < -0.15:
-                face_rot = round(math.atan2(rx - x, rz - z), 4)
+                face_rot = round(math.degrees(math.atan2(rx - x, rz - z)) % 360.0, 2)
                 lo_f, hi_f = placement_aabb((x, y, z), face_rot, pl["scale"], cat_info[ref]["bbox"])
                 if not sh.collides(lo_f, hi_f, tol=TOL_OVERLAP, pad=0.0):
                     rot = face_rot
@@ -503,7 +505,7 @@ def main():
                     nz = max(z0 - 20.0, min(z1 + 20.0, z + r * math.sin(ang)))
                     ny = hm.snap_root_y(nx, nz)
                     # Face road from new spot
-                    frot = round(math.atan2(nr[0] - nx, nr[1] - nz), 4) if nr else rot
+                    frot = round(math.degrees(math.atan2(nr[0] - nx, nr[1] - nz)) % 360.0, 2) if nr else rot
                     lo2, hi2 = placement_aabb((nx, ny, nz), frot, 0.86, cat_info[ref]["bbox"])
                     if not sh.collides(lo2, hi2, tol=TOL_OVERLAP, pad=0.0):
                         pl["pos"] = [round(nx, 3), ny, round(nz, 3)]
@@ -549,7 +551,7 @@ def main():
                 ax, az = pts[i]
                 bx, bz = pts[i + 1]
                 steps = max(1, int(math.hypot(bx - ax, bz - az) / 8.5))
-                ang = math.atan2(bx - ax, bz - az)
+                ang = round(math.degrees(math.atan2(bx - ax, bz - az)) % 360.0, 2)
                 for s in range(steps + 1):
                     t = s / steps
                     px, pz = ax + (bx - ax) * t, az + (bz - az) * t
@@ -577,7 +579,7 @@ def main():
         rad = math.radians(deg)
         lx, lz = kx + 14.0 * math.cos(rad), kz + 14.0 * math.sin(rad)
         if try_place(sh, cat_info, kept_by_chunk["c4_10"], "lights.post.sodium.bazaar.a",
-                     lx, hm.snap_root_y(lx, lz), lz, rad + math.pi, 1.0, None,
+                     lx, hm.snap_root_y(lx, lz), lz, (deg + 180.0) % 360.0, 1.0, None,
                      "Kanwatia Circle perimeter sodium bazaar streetlight", bounds=b410):
             added["lights"] += 1
 
@@ -608,13 +610,15 @@ def main():
                 break
             rx, _, rz = rd["pos"]
             rot = float(rd["rotY"])
-            nx, nz = math.cos(rot), -math.sin(rot)
+            r_rad = math.radians(rot)
+            nx, nz = math.cos(r_rad), -math.sin(r_rad)
             for side in (-1, 1):
                 wx, wz = rx + side * 6.0 * nx, rz + side * 6.0 * nz
                 if hm.height(wx, wz) > hm.height(rx, rz) + 0.05 or cid == "c4_8":
                     v = "rubble_a" if rw_n % 2 == 0 else "rubble_weathered"
+                    wrot = (rot + (90.0 if side < 0 else -90.0)) % 360.0
                     if try_place(sh, cat_info, kept_by_chunk[cid], "handmade_p5w9.ground.retaining_wall_10m",
-                                 wx, hm.snap_root_y(wx, wz), wz, rot, 1.0, v,
+                                 wx, hm.snap_root_y(wx, wz), wz, wrot, 1.0, v,
                                  f"Aravalli rubble retaining wall stabilizing slope in {cid}", bounds=bnds):
                         added["retaining_wall"] += 1
                         rw_n += 1
@@ -646,7 +650,8 @@ def main():
         for idx, rd in enumerate(roads):
             rx, _, rz = rd["pos"]
             rot = float(rd["rotY"])
-            nx, nz = math.cos(rot), -math.sin(rot)
+            r_rad = math.radians(rot)
+            nx, nz = math.cos(r_rad), -math.sin(r_rad)
             is_wide = "2l" in rd["ref"] or "4l" in rd["ref"]
             half_w = 4.2 if is_wide else 3.1
 
@@ -657,8 +662,9 @@ def main():
                 if cid == "c0_10" and -3635.0 <= lx <= -3626.0 and 184.0 <= lz <= 209.0:
                     continue
                 lref = "lights.post.cobra.led3k.a" if is_wide else "lights.post.sodium.bazaar.a"
+                lrot = (rot + (90.0 if side < 0 else -90.0)) % 360.0
                 if try_place(sh, cat_info, kept_by_chunk[cid], lref, lx, hm.snap_root_y(lx, lz), lz,
-                             rot + (math.pi if side < 0 else 0), 1.0, None,
+                             lrot, 1.0, None,
                              f"Regular bazaar streetlight along {cid} corridor", bounds=bnds):
                     light_pts.append((rx, rz))
                     added["lights"] += 1
@@ -668,74 +674,78 @@ def main():
                 side = -1 if (len(power_pts) % 2 == 0) else 1
                 px, pz = rx + side * (half_w + 1.7) * nx, rz + side * (half_w + 1.7) * nz
                 pref = "power_infra.bundle.bazaar_11kv_lt.a" if (len(power_pts) % 2 == 0) else "power_infra.pole.pcc.9m.a"
-                if try_place(sh, cat_info, kept_by_chunk[cid], pref, px, hm.snap_root_y(px, pz), pz, rot, 1.0, None,
+                if try_place(sh, cat_info, kept_by_chunk[cid], pref, px, hm.snap_root_y(px, pz), pz, rot % 360.0, 1.0, None,
                              f"Overhead 11kV/LT bazaar power pole in {cid}", bounds=bnds):
                     power_pts.append((rx, rz))
                     added["power_infra"] += 1
 
-            # 3) Kota footpaths hugging kerbs (up to 70/chunk)
+            # 3) Kota footpaths hugging kerbs (Z-long -> rot is parallel!)
             if foot_n < 70:
                 for side in (-1, 1):
                     fx, fz = rx + side * (half_w + 1.4) * nx, rz + side * (half_w + 1.4) * nz
                     if try_place(sh, cat_info, kept_by_chunk[cid], "handmade_p5w9.ground.kota_footpath_10m",
-                                 fx, hm.snap_root_y(fx, fz), fz, rot, 0.95, foot_vars[foot_n % len(foot_vars)],
+                                 fx, hm.snap_root_y(fx, fz), fz, rot % 360.0, 0.95, foot_vars[foot_n % len(foot_vars)],
                                  f"Kota stone pedestrian footpath along {cid} street kerb", bounds=bnds):
                         added["footpath"] += 1
                         foot_n += 1
                         break
 
-            # 4) CONTINUOUS Jaipur compound walls & iron gates hugging street edge (half_w + 2.5m, up to 160/chunk!)
+            # 4) CONTINUOUS Jaipur compound walls & iron gates PARALLEL to street (X-long -> rot +/- 90 deg!)
             if wall_n < 160:
                 for side in (-1, 1):
                     wx, wz = rx + side * (half_w + 2.6) * nx, rz + side * (half_w + 2.6) * nz
                     is_gate = (wall_n % 5 == 4)
                     wref = "handmade_p5w9.wall.compound_gate_5m" if is_gate else "handmade_p5w9.wall.bazaar_compound_8m"
                     wvar = ("iron_green" if wall_n % 2 == 0 else "iron_blue") if is_gate else wall_vars[wall_n % len(wall_vars)]
-                    if try_place(sh, cat_info, kept_by_chunk[cid], wref, wx, hm.snap_root_y(wx, wz), wz, rot, 1.0, wvar,
+                    wrot = (rot + (90.0 if side < 0 else -90.0)) % 360.0
+                    if try_place(sh, cat_info, kept_by_chunk[cid], wref, wx, hm.snap_root_y(wx, wz), wz, wrot, 1.0, wvar,
                                  f"Continuous Jaipur compound boundary wall/gate in {cid}", bounds=bnds):
                         added["walls"] += 1
                         wall_n += 1
                         break
 
-            # 5) Roadside neem/amaltas shade trees every 22m (breaks up bare paved voids!)
+            # 5) Roadside neem/amaltas shade trees every 22m
             if tree_refs and len(tree_pts) < 42 and all(math.hypot(rx - tx, rz - tz) > 22.0 for tx, tz in tree_pts):
                 side = 1 if (len(tree_pts) % 2 == 0) else -1
                 tx, tz = rx + side * (half_w + 2.2) * nx, rz + side * (half_w + 2.2) * nz
                 tref = tree_refs[len(tree_pts) % len(tree_refs)]
                 if try_place(sh, cat_info, kept_by_chunk[cid], tref, tx, hm.snap_root_y(tx, tz), tz,
-                             rng.uniform(0, 6.28), rng.uniform(0.9, 1.12), None,
+                             rng.uniform(0, 360.0), rng.uniform(0.9, 1.12), None,
                              f"Jaipur roadside shade tree along {cid} verge", bounds=bnds):
                     tree_pts.append((rx, rz))
                     added["trees"] += 1
 
-            # 6) Bazaar arcade canopies & shopfront awnings (up to 45/chunk)
+            # 6) Bazaar arcade canopies PARALLEL to shopfront row (X-long -> rot +/- 90 deg!)
             if canopy_n < 45 and (idx % 3 == 1):
                 side = 1 if (canopy_n % 2 == 0) else -1
                 cx, cz = rx + side * (half_w + 2.8) * nx, rz + side * (half_w + 2.8) * nz
+                crot = (rot + (90.0 if side < 0 else -90.0)) % 360.0
                 if try_place(sh, cat_info, kept_by_chunk[cid], "handmade_p5w9.bazaar.arcade_canopy_8m",
-                             cx, hm.snap_root_y(cx, cz), cz, rot, 0.95, canopy_vars[canopy_n % len(canopy_vars)],
+                             cx, hm.snap_root_y(cx, cz), cz, crot, 0.95, canopy_vars[canopy_n % len(canopy_vars)],
                              f"Corrugated tin bazaar shopfront arcade canopy in {cid}", bounds=bnds):
                     added["canopy"] += 1
                     canopy_n += 1
 
-            # 7) Open roadside dhabas with warm night glow (up to 10/chunk)
+            # 7) Open roadside dhabas PARALLEL & facing street (X-long -> rot +/- 90 deg!)
             if dhaba_n < 10 and (idx % 11 == 3):
                 side = 1 if (dhaba_n % 2 == 0) else -1
                 dx, dz = rx + side * (half_w + 3.8) * nx, rz + side * (half_w + 3.8) * nz
+                drot = (rot + (90.0 if side < 0 else -90.0)) % 360.0
                 if try_place(sh, cat_info, kept_by_chunk[cid], "handmade_p5w9.bazaar.dhaba_stall_open",
-                             dx, hm.snap_root_y(dx, dz), dz, rot + (math.pi if side < 0 else 0), 1.0,
+                             dx, hm.snap_root_y(dx, dz), dz, drot, 1.0,
                              "warm_jaipur" if dhaba_n % 2 == 0 else "teal_dhaba",
                              f"Roadside Jaipur open dhaba stall with warm night lamp in {cid}", bounds=bnds):
                     added["dhaba"] += 1
                     dhaba_n += 1
 
-            # 8) Street-edge bazaar stalls & handcarts (chai tapri, paan, fruit/veg thela, up to 24/chunk)
+            # 8) Street-edge bazaar stalls & handcarts facing street (degrees!)
             if stall_refs and stall_n < 24 and (idx % 6 == 2):
                 side = 1 if (stall_n % 2 == 0) else -1
                 sx, sz = rx + side * (half_w + 2.0) * nx, rz + side * (half_w + 2.0) * nz
                 sref = stall_refs[stall_n % len(stall_refs)]
+                srot = (rot + (90.0 if side < 0 else -90.0)) % 360.0
                 if try_place(sh, cat_info, kept_by_chunk[cid], sref, sx, hm.snap_root_y(sx, sz), sz,
-                             rot + (math.pi * 0.5 * side), 1.0, None,
+                             srot, 1.0, None,
                              f"Roadside Jaipur bazaar vendor stall/cart in {cid}", bounds=bnds):
                     added["stalls"] += 1
                     stall_n += 1
@@ -814,12 +824,12 @@ def main():
         base_x, base_z = cx + dist * fx, cz + dist * fz
         for ref, df, dr, roff, why in items:
             px, pz = base_x + df * fx + dr * rx, base_z + df * fz + dr * rz
-            ok = try_place(sh, cat_info, kept_by_chunk[cid], ref, px, hm.snap_root_y(px, pz), pz, hr + roff, 1.0, None, why, pad=0.03, bounds=bnds)
+            ok = try_place(sh, cat_info, kept_by_chunk[cid], ref, px, hm.snap_root_y(px, pz), pz, (h_deg + math.degrees(roff)) % 360.0, 1.0, None, why, pad=0.03, bounds=bnds)
             if not ok:
                 for rad in (0.9, 1.8, 2.8, 3.6):
                     for ad in range(0, 360, 45):
                         nx, nz = px + rad * math.cos(math.radians(ad)), pz + rad * math.sin(math.radians(ad))
-                        if try_place(sh, cat_info, kept_by_chunk[cid], ref, nx, hm.snap_root_y(nx, nz), nz, hr + roff, 1.0, None, why, pad=0.03, bounds=bnds):
+                        if try_place(sh, cat_info, kept_by_chunk[cid], ref, nx, hm.snap_root_y(nx, nz), nz, (h_deg + math.degrees(roff)) % 360.0, 1.0, None, why, pad=0.03, bounds=bnds):
                             ok = True
                             break
                     if ok:
@@ -843,7 +853,7 @@ def main():
             roof_y = round(bhi[1] + 0.025, 3)
             rref = roof_refs[r_added % len(roof_refs)]
             if try_place(sh, cat_info, kept_by_chunk[cid], rref, bx + rng.uniform(-0.6, 0.6), roof_y, bz + rng.uniform(-0.6, 0.6),
-                         rng.uniform(0, 6.28), 1.0, None, f"Jaipur rooftop tank/DTH dish on {cid} terrace", pad=0.0, bounds=bnds):
+                         rng.uniform(0, 360.0), 1.0, None, f"Jaipur rooftop tank/DTH dish on {cid} terrace", pad=0.0, bounds=bnds):
                 added["rooftop"] += 1
                 r_added += 1
 
