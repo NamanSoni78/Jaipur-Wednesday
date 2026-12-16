@@ -232,3 +232,18 @@ Anchor tile of southeastern Zone `z24` (`X:[2400, 2800], Z:[3200, 3600]`), joini
 
 ### Border Edge Decisions (`z25` East at `X=2800` & `z30` South at `Z=3600`)
 Strict containment inside `[2400.05, 2799.95] x [3200.05, 3599.95]` guarantees zero collision across `c16_17`, `c15_18`, `z25`, and `z30`. All five `z25` east-seam carriageways — **Mandir Marg** (`rd51` at `Z=3393.7`), `rd54` (`Z=3327.1`), `rd52` (`Z=3442.6`), `rd65` (`Z=3514.9`), and `rd71` (`Z=3578.8`) — plus all three `z30` south-seam exits — **Bhag Singh Rd** (`rd70` at `X=2757.7`), central spine `rd3` (`X=2614.4`), and west spine `rd1` (`X=2449.8`) — terminate `0.90 m` inside the boundary line (`<= 2.0 m` stitching gate) with asphalt aprons.
+
+
+---
+
+## Part 5 — Work Order 19 Rebuild Record (V0.21 -> P5W19)
+
+### Look Bible & Architectural Transition
+- **North Row (`c14_15`, `c15_15`, `c16_15` — Sanganeri Gate, Ghat Gate, Behlol Masjid, Agra Road edge)**: Pink City geru/terracotta sandstone (`jaipur_warm`) and warm weathered ochre (`sandstone_ochre`) articulated 4-wall shophouses, corner plazas, heritage havelis, stepped red-sandstone plinths, white corner pilasters and floor bands, striped bazaar awnings, and glowing warm-amber night shopfronts.
+- **Central Gopalpura & JLN / GT-WTP Belt (`c14_16`, `c14_17`, `c15_16`, `c15_17`, `c16_16` — Kali Mata Mandir, Gopalpura Coaching, Moti Doongri, GT/WTP Mall, Anandpuri Mandir Marg)**: Transitional mixed-use Jaipur corridors blending 5–6F coaching towers, glass-curtain commercial wings, hospitals/schools, and plotted Malviya kothis, framed by 4-lane divided arterials (`roads.seg.4l_14m_5m_median`), neem/gulmohar/amaltas shade trees, CNG auto-rickshaws, Jaipur city buses, chai stalls, and neon pylons.
+- **South & Industrial Belt (`c14_18`, `c15_18`, `c16_17`, `c16_18` — Ridhi Sidhi South, Malviya Nagar Sec 3, Malviya Industrial Area North & South)**: Post-1990s `modern_south` cream-grey builder flats and 4–6F apartment towers transitioning cleanly eastward into distinctive blue corrugated-metal industrial sheds and 2F factory blocks across `c16_17`–`c16_18`, anchored by sandstone retaining walls along sloped verges.
+
+### What Was Replaced & Verified
+- Replaced 74,844 fragmented V0.21 wall-sheet placements (2,343 QA errors: 1,110 G1 + 1,233 G3a; `Bmid=1.36%`, `Fmid=4.60%`) with **15,722** zero-overlap, terrain-seated placements using **36** newly authored `handmade_p5w19` recipes (36/36 `qa_objects.py` PASS, 0 errors, 0 warnings).
+- **Exact QA & Ground Grade Results**: `qa_zones.py --zone z24` **PASS (0 errors across G0–G6)**; `Bmid = 0 (0.00%)`, `Fmid = 0 (0.00%)`, `rootB = 0 (0.00%)`, `rootF = 0 (0.00%)`; 92.2%–98.0% OSM building footprint coverage across all 12 chunks; 100% road coverage.
+- **Native Vision Proof**: 189 distinct frames verified `PASS` via native vision (71 day, 60 golden, 58 night; 99.0% pass rate), 12 F4 burial/float overlay frames verified zero-red/zero-cyan, and 10 same-camera BEFORE/AFTER pairs committed in `research/qa/part5-w19/pairs/`.

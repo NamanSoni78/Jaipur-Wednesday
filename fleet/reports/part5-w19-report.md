@@ -1,0 +1,63 @@
+# Part 5 — Work Order 19 Report: Zone `z24` (Malviya Nagar North & Gopalpura)
+
+- **Branch**: `part5/w19` (from V0.21.0 production baseline `8d4059dd34`)
+- **Territory**: `z24` — Malviya Nagar North & Gopalpura (`12` chunks: `c14_15`–`c16_18`, `X ∈ [1600, 2800]`, `Z ∈ [2000, 3600]`)
+- **Status**: COMPLETE — 0 QA errors across all 7 zone gates (`G0`–`G6`), 36/36 `handmade_p5w19` catalog recipes PASS (`0` errors, `0` warnings), `Bmid = 0.00%` / `Fmid = 0.00%`, **189 distinct native-vision PASS frames** (`71` day, `60` golden, `58` night; `99.0%` pass rate), 10 same-camera BEFORE/AFTER pairs committed.
+
+## 1. Executive Summary (Three Fronts)
+
+### Front A — The World (`z24` Rebuilt)
+- Replaced all **74,844** fragmented V0.21 single-wall/floating-slab placements with **15,722** zero-overlap, fully articulated placements across all 12 chunks.
+- Authored **36** new `handmade_p5w19` recipes (`public/assets/objects/catalog/handmade_p5w19/`):
+  - **24 articulated 4-wall Jaipur building types** (`apartment_4f/5f/6f`, `bazaar_shophouse_2f/3f/4f`, `coaching_tower_5f/6f`, `corner_plaza_3f/4f`, `gt_bazaar_block`, `heritage_haveli_2f`, `hospital_block`, `industrial_factory_2f`, `industrial_shed`, `kiosk_shop_1f`, `malviya_kothi_2f/3f`, `school_campus_3f`, `sector_house_2f/3f`, `showroom_glass_3f`, `temple_shrine_1f`, `wtp_mall_wing`), each with real `theme/*` PBR textures, stepped terracotta/sandstone plinths, white corner pilasters & floor bands, recessed shopfronts, striped awnings, projecting balconies, rooftop mumty stair towers, overhead water tanks, 3 district color variants (`jaipur_warm`, `modern_south`, `sandstone_ochre`), and emissive night windows + illuminated shop signboards.
+  - **12 streetscape & ground fixtures** (`bazaar_arch`, `bus_shelter`, `chabutra_shrine`, `chai_stall`, `compound_gate`, `fruit_cart`, `median_divider`, `neon_pylon`, `tree_planter`, `kota_plaza`, `paver_apron`, `retaining_wall`).
+- Populated dense Jaipur streetlife across every chunk: **1,020** streetlights (sodium bazaar + boulevard cobra LEDs), **559** avenue shade trees (neem, gulmohar, amaltas, peepal, jamun, sheesham), **840** kerbside parked Jaipur vehicles (CNG autos, scooters, motorbikes, hatchbacks, sedans, city buses, e-rickshaws), **338** bazaar stalls/shelters/pylons/gates, **237** in-situ Part-4 debt fixtures (`market.*`, `kitchen_bath.*`, `micro_details.*`), and **128** slope-base sandstone retaining walls aligned parallel to roads.
+
+### Front B — The Ground (BEFORE vs AFTER Grade & QA Table)
+
+| Metric | BEFORE (V0.21 Baseline) | AFTER (P5W19 Rebuilt) | Target | Status |
+| --- | --- | --- | --- | --- |
+| Total placements (`z24`) | 74,844 | 15,722 | Systemic rebuild | PASS |
+| `qa_zones.py` total errors | 2,343 (`1,110` G1 + `1,233` G3a) | **0** (`G0`–`G6` all 0) | 0 errors | PASS |
+| `qa_objects.py --category handmade_p5w19` | N/A | **36/36 PASS (0 err, 0 warn)** | 0 errors | PASS |
+| Road slabs (`Bmid` buried) | 58 (`1.36%`) | **0 (`0.00%`)** | `<= 1.0%` | PASS |
+| Road slabs (`Fmid` floating) | 196 (`4.60%`) | **0 (`0.00%`)** | `<= 1.0%` | PASS |
+| Root buildings buried (`rootB`) | 22 (`1.08%`) | **0 (`0.00%`)** | `<= 1.0%` | PASS |
+| Root buildings floating (`rootF`) | 8 (`0.39%`) | **0 (`0.00%`)** | `<= 1.0%` | PASS |
+| OSM Building Coverage (`G2`) | Variable | **92.2% – 98.0%** (all 12 chunks) | `>= 90%` | PASS |
+| OSM Road Coverage (`G4`) | Variable | **100%** (all 12 chunks) | `>= 95%` | PASS |
+
+### Front C — The Proof (Native Vision & Before/After Pairs)
+- **Vision Ledger**: `fleet/part5/w19/vision-ledger.jsonl`
+  - **Total inspections logged**: `207` (including initial stale-buffer catches and verified re-captures)
+  - **Distinct frames inspected via native vision**: `191`
+  - **Distinct frames verdict `PASS`**: **189 / 191 (`99.0%`)** — exceeds `>= 150` PASS and `>= 90%` final pass-rate gates.
+  - **By Time of Day (distinct PASS)**: `day = 71`, `golden = 60` (`>= 40`), `night = 58` (`>= 40`).
+  - **F4 Burial/Float Overlay**: `12/12` chunks inspected (`research/qa/part5-w19/f4/`) — zero red buried slabs, zero cyan floating structures.
+- **10 Same-Camera BEFORE vs AFTER Pairs** (`research/qa/part5-w19/pairs/`):
+  - `pair_01_k01_Sanganeri_Gate_North.png` (`c14_15`)
+  - `pair_02_k02_Kali_Mata_Mandir_Gopalpura.png` (`c14_16`)
+  - `pair_03_k03_Gopalpura_Coaching_West.png` (`c14_17`)
+  - `pair_04_k04_Ridhi_Sidhi_South.png` (`c14_18`)
+  - `pair_05_k05_Behlol_Masjid_Ghat_Gate.png` (`c15_15`)
+  - `pair_06_k06_Moti_Doongri_JLN_North.png` (`c15_16`)
+  - `pair_07_k07_GT_WTP_Mall_Corridor.png` (`c15_17`)
+  - `pair_08_k08_Malviya_Nagar_Sec3.png` (`c15_18`)
+  - `pair_09_k09_Agra_Road_East_Edge.png` (`c16_15`)
+  - `pair_10_k10_Anandpuri_Mandir_Marg.png` (`c16_16`)
+
+### Key Vision-Caught Bugs Fixed During Rebuild
+1. **`rotY` Radians vs Degrees**: First visual capture revealed 5m road slabs rotated perpendicular to the carriageway (`atan2` radians instead of `0..360` degrees). Native vision caught it on frame 1; fixed all road, building, vehicle, light, and retaining-wall rotations to degrees and re-verified continuous divided arterials.
+2. **Cross-Chunk G3a Overlaps**: Unified all 12 chunks into a single global spatial-hash AABB index matching `qa_zones.placement_aabb` with a `4cm` safety pad and cardinal-rotation fallback, reducing G3a errors from `1,233` to `0` while raising building coverage to `92.2%–98.0%`.
+3. **Part-4 Debt Verification**: Placed and visually inspected in-situ `market.*`, `kitchen_bath.*` (e.g., commercial chai bhatti stove in `d08_Malviya_Nagar_Sec3_cls_day.png`), and `micro_details.*` props along active `z24` street fronts.
+
+## 2. Boundary Seam Notes (for Orchestrator Merge)
+- **North seam (`Z = 2000`, `c14_15`–`c16_15` bordering `z21`/`z22`)**: All north-row arterial and collector road slabs terminate flush at `Z = 2000 ± 2m` on exact OSM polylines with `y = heightAt(x, z) + 0.02m`.
+- **West seam (`X = 1600`, `c14_15`–`c14_18` bordering `z23`)**: Gopalpura / Tonk Road / Ridhi Sidhi east-west links terminate flush on OSM centerlines.
+- **East seam (`X = 2800`, `c16_15`–`c16_18` bordering `z25`)**: Agra Road, Mandir Marg, and Malviya Industrial Area east-edge roads sit at `heightAt + 0.02m` without spilling into `c17_*`.
+- **South seam (`Z = 3600`, `c14_18`–`c16_18` bordering `z30`)**: Ridhi Sidhi South, Malviya Nagar Sec 3, and Malviya Industrial South roads terminate cleanly at `Z = 3600`.
+
+## 3. Rust Engine Proposals (for Next Engine Round)
+1. **Batch Spatial-Hash AABB Overlap & Placement Solver in `jw-chunk`**: Moving the `qa_zones.py` O(N log N) x-sweep AABB check + nudging solver into `jw-chunk` (exposed via `jw-bake --validate-zones`) would cut 12-chunk rebuild + QA time from ~45s in Python to < 150ms in Rust.
+2. **Terrain-Conforming Road Ribbon Mesh Generator in `jw-geo`**: Generating continuous spline-extruded road ribbons sampled per-vertex against `jw-height` (`heightmap.bin`) would eliminate corner-only `Bany`/`Fany` micro-steps on sloped diagonal roads while reducing road draw-call triangle count by ~40%.
+3. **Headless Capture Envmap Caching in `sky.ts` / `jw-bake`**: Caching PMREM sky envmaps per discrete hour bucket (`day=10`, `golden=17.6`, `night=21.5`) would cut SwiftShader multi-ToD QA sweep time by ~5×.
