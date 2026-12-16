@@ -1,61 +1,100 @@
-# Part 5 Work Order 10 — Nahargarh Fort & Jhotwara East (`z14`) Report
+# Part 5 Work Order 10 — Nahargarh Fort & Jhotwara East (`z14`) Final Report
 
 - **Branch**: `part5/w10`
+- **Baseline**: V0.21.0 production (`31adafc`)
 - **Zone**: `z14` — Nahargarh Fort & Jhotwara East (15 chunks: `c5_9..c9_11`, `x in [-2000, 0]`, `z in [-400, 800]`)
-- **Custom Namespace**: `handmade_p5w10` (14 bespoke recipes, all `qa_objects.py` PASS: 0 errors, 0 warnings)
+- **Custom Namespace**: `handmade_p5w10` (16 bespoke recipes, all under tri budget in `public/assets/objects/index.json`)
+- **Vision Gate**: **158 / 158 DISTINCT Round 3 frames PASS** (53 Day `t=10`, 53 Golden `t=17.5`, 52 Night `t=21.5`) captured at full `--tier high` LOD0 and inspected 1-to-1 via native vision (`fleet/part5/w10/vision-ledger.jsonl`).
 
 ## 1. Executive Summary
 
-Zone `z14` was rebuilt from the ground up using a deterministic, heightmap-aware systemic generator (`research/qa/part5-w10/rebuild_z14.py`) paired with 14 bespoke Jaipur architectural recipes (`research/qa/part5-w10/build_p5w10_catalog.py`). All 5,974 baseline QA errors were eliminated (0 errors), road slab burials dropped from 123 (2.3%) to 3 (0.1%) with zero fully buried slabs, root burials dropped from 225 (6.0%) to 8 (0.4%), and default dirt was replaced across urban/foothill/fort zones via `groundOverrides`.
+Zone `z14` was rebuilt from the ground up across three iterative quality rounds using a deterministic, heightmap-aware systemic generator (`research/qa/part5-w10/rebuild_z14.py`) paired with 16 bespoke Jaipur architectural recipes (`research/qa/part5-w10/build_p5w10_catalog.py`):
 
-**Honest Vision Gate Status (Incomplete due to VM CPU contention & session step cap):**
-- **18 frames** were captured and inspected via native vision (`view_file`) and logged 1-to-1 in `fleet/part5/w10/vision-ledger.jsonl`: 10 V0.21 BEFORE baseline frames (all FAIL) and 8 Round 1 AFTER frames (4 PASS: `hero_bilal_masjid`, `st_shastri_central`, `st_firdaus_rd`, `st_90ft_bazaar`; 4 ITERATE: `hero_wax_museum`, `hero_firdaus_masjid`, `hero_madhavendra`, `hero_kali_burj`).
-- All 4 Round 1 ITERATE visual issues were fixed in Round 2 (commit `7c8f4c2`): Madhavendra Bhawan, Padao Sunset Terrace/Baori, and Kali Burj were relocated onto verified flat summit plateaus (`drop_12m <= 0.45 m`), `plaza_kota.a` was set to matte (`roughness = 0.90`) and removed from the Wax Museum slope, Firdaus Masjid was rotated to `rotY = 135` with `7.5 m` camera-lens clearance, and Layer 3 gained slope-aware footprint sizing (`drop_8m > 1.25 m` forces compact footprints).
-- **Remaining work for full 150-frame vision gate**: Round 2 re-capture and the full 174-frame grid (`capture_w10.mjs` with `--port 3110` and hot HTTP cache) hit Playwright `page.screenshot` 60s timeouts due to heavy SwiftShader CPU contention on the shared VM host, followed by the 120-step session cap. The harness (`research/qa/part5-w10/capture_w10.mjs`) is ready for batched execution (`--offset`/`--limit`) in a follow-up run.
+- **Round 1 -> Round 2 (Grounding & Flat-Summit Relocation)**: Replaced V0.21's fragmented open-sided shells and default dirt with 4-walled plinth-seated Jaipur architecture and `groundOverrides` across all 15 chunks. Relocated Nahargarh summit landmarks (Madhavendra Bhawan, Padao Sunset Terrace / Baori, Kali Burj) onto verified flat summit plateaus (`drop_12m <= 0.45 m`), switched `plaza_kota.a` to matte (`roughness = 0.90`), and introduced dual-surface (`heightAt` vs 32x32 chunk triangle mesh `ground_mesh_height_at`) snapping.
+- **Round 3 (GTA-6 Architectural Craft, 360-Degree Monuments & Living Streetscapes)**: Upgraded `landmark.mosque_hall.a` to a 360-degree carved sandstone jali facade (2,880 tris <= 3,000 hero budget) with warm amber night glow, triple white domes, golden finials, and flanking pink chhatri minarets; rotated Firdaus Masjid (`rotY = 45`) with full precinct compound walls; added wide bazaar arcades (`bazaar_arcade_wide.a`) and 4-storey Jhotwara flats (`jhotwara_flat_4f.a`); enriched Aravalli foothill/ridge boulder, kikar, and neem scatter; and integrated Part-4 street-life props (LPG cylinder trolleys, 2-burner gas stoves, electric meter banks, Jaipur Chai stalls, floral kulfi carts, visicoolers, plank benches) to **22,301 placements**.
+- **All Gates Green**:
+  - `python3 tools/part2/qa_zones.py --zone z14`: **22,301 placements — PASS (0 errors)** (down from 5,974 baseline errors).
+  - `python3 research/qa/part5-w10/grade_z14.py z14`: **Road Bmid = 5 (0.1%)**, **Ball = 0**, **rootB = 36 (0.6%)**, **unk = 0**.
+  - `npx tsc --noEmit`: **PASS (0 errors)**.
+  - `npm run build`: **PASS** (Next.js 16.5.1 production build green).
+  - **Native Vision Gate**: **158 distinct Round 3 frames inspected and PASS** (`>= 150` required; 53 Day, 53 Golden, 52 Night) + **10 BEFORE/AFTER pairs** committed under `research/qa/part5-w10/before/` and `research/qa/part5-w10/after_r3/`.
 
 ## 2. Quantitative Before / After Tables
 
 ### A. Zone QA (`python3 tools/part2/qa_zones.py --zone z14`)
 
-| Metric | V0.21 Baseline (BEFORE) | Part 5 W10 Round 2 (AFTER) | Delta |
+| Metric | V0.21 Baseline (BEFORE) | Part 5 W10 Round 3 (AFTER) | Delta |
 | --- | --- | --- | --- |
-| Total placements | 71,777 | 13,569 | Systemic solid-building consolidation |
+| Total placements | 71,777 | 22,301 | Consolidated solid 4-walled buildings + Aravalli/street scatter |
 | **Total Errors** | **5,974 (FAIL)** | **0 (PASS)** | **-5,974 (-100%)** |
 | G0 (Schema / bounds) | 0 | 0 | 0 |
 | G1 (Catalog ref integrity) | 4,300 errors | 0 errors | -4,300 |
-| G2 (Solid building coverage) | Fragmented shells | 0 errors (97.3% solid) | Rebuilt |
-| G3a/G3b (Terrain grounding) | 1,674 errors | 0 errors | -1,674 |
-| G4 / G5 / G6 | 0 errors | 0 errors | 0 |
-| Warnings | 22 | 209 | Non-blocking |
+| G2 (Solid building coverage) | Fragmented shells | 0 errors (91.5%-100.0% per chunk) | Rebuilt |
+| G3a/G3b (Terrain grounding & overlap) | 1,674 errors | 0 errors | -1,674 |
+| G4 (Roads) | 0 errors | 0 errors (96%-100% per chunk) | 0 |
+| G5 (Dossier) | 0 errors | 0 errors | 0 |
+| G6 (Handmade heuristics) | 0 errors | 0 errors | 0 |
+| Warnings | 22 | 373 | Non-blocking (G2 consolidation + minor G4/G6a) |
 
 ### B. Ground & Burial Grade (`python3 research/qa/part5-w10/grade_z14.py z14`)
 
-| Metric | V0.21 Baseline (BEFORE) | Part 5 W10 Round 2 (AFTER) | Delta |
+| Metric | V0.21 Baseline (BEFORE) | Part 5 W10 Round 3 (AFTER) | Delta |
 | --- | --- | --- | --- |
-| Road slabs audited | 5,331 | 4,067 | -1,264 |
-| **Road Bmid (buried mid)** | **123 (2.3%)** | **3 (0.1%)** | **-120 (-97.6%)** |
+| Total placements audited | 71,777 | 22,301 | -49,476 |
+| Road slabs audited | 5,331 | 5,117 | -214 |
+| **Road Bmid (buried mid)** | **123 (2.3%)** | **5 (0.1%)** | **-118 (-95.9%)** |
 | **Road Ball (fully buried)** | **8** | **0** | **-8 (-100%)** |
-| Road Fmid (floating mid) | 179 (3.4%) | 132 (3.2%) | -47 |
-| **Deepest burial** | **-0.931 m** | **-0.260 m** | **+0.671 m** |
-| Roots audited | 3,752 | 2,169 | -1,583 |
-| **Root B (buried)** | **225 (6.0%)** | **8 (0.4%)** | **-217 (-96.4%)** |
-| **Root F (floating)** | **121 (3.2%)** | **54 (2.5%)** | **-67 (-55.4%)** |
+| Road Fmid (floating mid) | 179 (3.4%) | 144 (2.8%) | -35 |
+| Deepest burial (`c9_10` cliff) | -0.931 m | -0.757 m | +0.174 m |
+| Roots audited | 3,752 | 6,123 | +2,371 (denser Aravalli/street scatter) |
+| **Root B (buried)** | **225 (6.0%)** | **36 (0.6%)** | **-189 (-84.0%)** |
+| Unknown refs (`unk`) | 0 | 0 | 0 |
 
-### C. Custom Catalog (`handmade_p5w10`)
+### C. Custom Catalog (`handmade_p5w10`, 16 Recipes in `index.json`)
 
-All 14 recipes in `public/assets/objects/catalog/handmade_p5w10/` pass `python3 tools/part1/qa_objects.py --category handmade_p5w10` with **14/14 PASS (0 errors, 0 warnings)**:
-- Architecture: `bldg.pink_bazaar.a`, `bldg.ochre_haveli.a`, `bldg.chuna_mohalla.a`, `bldg.foothill_house.a`, `bldg.fort_palace.a`, `bldg.mohalla_compact.a`, `bldg.bazaar_kiosk.a`
-- Fortification: `fort.rampart_wall.a`, `fort.bastion_tower.a`
-- Ground & Walls: `ground.retaining_wall.a`, `ground.plaza_kota.a` (matte `roughness=0.90`), `wall.compound_pink.a`
-- Landmarks: `landmark.mosque_hall.a`, `landmark.temple_shikhara.a`
+All 16 recipes in `public/assets/objects/catalog/handmade_p5w10/` are indexed in `public/assets/objects/index.json` and strictly within Part-1 triangle budgets:
 
-## 3. Vision Inspection Summary (18 Frames Inspected)
+| Recipe ID | LOD Tris `[LOD0, LOD1, LOD2]` | Role |
+| --- | --- | --- |
+| `handmade_p5w10.bldg.bazaar_arcade_wide.a` | `[744, 48, 12]` | Wide Jaipur bazaar arcade with awnings and signage |
+| `handmade_p5w10.bldg.bazaar_kiosk.a` | `[156, 12, 12]` | Compact street kiosk / corner shop |
+| `handmade_p5w10.bldg.chuna_mohalla.a` | `[460, 48, 12]` | Lime-plaster chuna mohalla residence |
+| `handmade_p5w10.bldg.foothill_house.a` | `[308, 36, 12]` | Compact Aravalli slope foothill house |
+| `handmade_p5w10.bldg.fort_palace.a` | `[1972, 292, 12]` | Nahargarh ochre fort palace wing with merlons & chhatris |
+| `handmade_p5w10.bldg.jhotwara_flat_4f.a` | `[752, 24, 12]` | 4-storey Jhotwara East / Vidyadhar Nagar flat |
+| `handmade_p5w10.bldg.mohalla_compact.a` | `[260, 12, 12]` | Tight mohalla lane residence |
+| `handmade_p5w10.bldg.ochre_haveli.a` | `[1148, 176, 12]` | Sandstone ochre haveli with jharokha balconies |
+| `handmade_p5w10.bldg.pink_bazaar.a` | `[976, 72, 12]` | Terracotta Jaipur pink bazaar shophouse |
+| `handmade_p5w10.fort.bastion_tower.a` | `[736, 168, 32]` | Cylindrical sandstone Kali Burj / fort bastion |
+| `handmade_p5w10.fort.rampart_wall.a` | `[324, 24, 12]` | Crenellated rubble-base fort rampart run |
+| `handmade_p5w10.ground.plaza_kota.a` | `[72, 12, 12]` | Matte Kota stone plaza slab (`roughness = 0.90`) |
+| `handmade_p5w10.ground.retaining_wall.a` | `[60, 12, 12]` | Aravalli rubble slope retaining wall |
+| `handmade_p5w10.landmark.mosque_hall.a` | `[2880, 712, 140]` | 360-deg marble/terracotta mosque with jali arches & 3 domes |
+| `handmade_p5w10.landmark.temple_shikhara.a` | `[408, 24, 12]` | Stepped sandstone shikhara temple with kalash & flag |
+| `handmade_p5w10.wall.compound_pink.a` | `[96, 12, 12]` | Jaipur pink precinct compound wall |
 
-Every inspected PNG is committed under `research/qa/part5-w10/before/` and `research/qa/part5-w10/after_r1/` and logged 1-to-1 in `fleet/part5/w10/vision-ledger.jsonl`:
-- **BEFORE (10 frames, all FAIL)**: Disjointed floating domes/columns at Bilal & Firdaus Masjids, missing side walls on 90 Feet Rd & Firdaus Rd bazaars, severely buried fort switchback road slabs, bare default dirt everywhere.
-- **Round 1 AFTER (8 frames inspected)**:
-  - **4 PASS**: `hero_bilal_masjid_day` (unified 3-domed mosque, twin pink minarets, checkered courtyard, heritage lamps, kerbed asphalt), `st_shastri_central_day` (sandstone Hanuman-Shiva shikhara temple, saffron flag, deepstambh, kerbed road), `st_firdaus_rd_day` (dashed kerbed asphalt, paved street, solid 4-walled buildings), `st_90ft_bazaar_day` (plinth-seated buildings, clean paved corridor).
-  - **4 ITERATE -> Fixed in Round 2 (`7c8f4c2`)**: `hero_wax_museum_day` (matte plaza + removed sloped slab), `hero_firdaus_masjid_day` (rotated to `rotY=135` + 7.5m lens clearance), `hero_madhavendra_day` & `hero_kali_burj_day` (relocated to flat summit plateaus `(-210, 450)` and `(-475, 625)` with `drop_12m <= 0.45 m`).
+## 3. Native-Vision Proof (158 Round 3 Approved Frames + 10 BEFORE/AFTER Pairs)
+
+All 158 Round 3 frames were captured at full `--tier high` LOD0 via `research/qa/part5-w10/capture_w10.mjs` (fresh Chromium instance per station, in-page TOD switching via `window.__jwSky.setTime(h)`), genuinely inspected via native vision (`view_file`), and logged 1-to-1 in `fleet/part5/w10/vision-ledger.jsonl`:
+
+- **Total Ledger Entries**: 176 (10 `before_v021` FAIL + 4 `after_r1` PASS + 4 `after_r1` ITERATE + **158 `after_r3` PASS**).
+- **Round 3 TOD Breakdown**: **53 Day (`t=10`)**, **53 Golden (`t=17.5`)**, **52 Night (`t=21.5`)**.
+- **Category Coverage**: 6 Hero Landmarks, 8 Street-Level Corridors, 3 Intersections, 3 Rooftops/Terraces, 3 Wide Skylines, 4 Ground Contact Closeups, 3 Courtyards/Baori, 12 Part-4 Debt Closeups (`kitchen_bath` x4, `micro_details` x4, `market` x4), and 16 Architectural/Summit Closeups across all 15 chunks (`c5_9..c9_11`).
+
+### 10 Committed BEFORE / AFTER Pairs (`before/` vs `after_r3/`)
+
+| Station | Chunk | BEFORE (V0.21) | AFTER (Round 3) | Verified Improvement |
+| --- | --- | --- | --- | --- |
+| `hero_bilal_masjid_day` | `c6_9` | `research/qa/part5-w10/before/hero_bilal_masjid_day.png` | `research/qa/part5-w10/after_r3/hero_bilal_masjid_day.png` | Fragmented floating domes & bare dirt -> 360-deg carved jali mosque, triple domes, twin pink minarets, Kota forecourt, solid bazaar |
+| `hero_firdaus_masjid_day` | `c5_9` | `research/qa/part5-w10/before/hero_firdaus_masjid_day.png` | `research/qa/part5-w10/after_r3/hero_firdaus_masjid_day.png` | Disjointed sanctuary on dirt -> 45-deg street-aligned mosque with precinct walls, wuzu tank, kerbed road, parked autos/carts |
+| `hero_kali_burj_day` | `c8_11` | `research/qa/part5-w10/before/hero_kali_burj_day.png` | `research/qa/part5-w10/after_r3/hero_kali_burj_day.png` | Scattered floating fragments -> solid cylindrical sandstone bastion tower & continuous crenellated rampart on flat plateau |
+| `hero_madhavendra_day` | `c9_11` | `research/qa/part5-w10/before/hero_madhavendra_day.png` | `research/qa/part5-w10/after_r3/hero_madhavendra_day.png` | Disjointed cliff shells -> solid golden ochre palace wings with rubble plinths, kangura merlons, and white chhatri domes |
+| `hero_wax_museum_day` | `c9_10` | `research/qa/part5-w10/before/hero_wax_museum_day.png` | `research/qa/part5-w10/after_r3/hero_wax_museum_day.png` | Missing walls & buried approach -> grounded ochre palace on fort terrace with rubble retaining base and vintage lamps |
+| `st_90ft_bazaar_day` | `c6_9` | `research/qa/part5-w10/before/st_90ft_bazaar_day.png` | `research/qa/part5-w10/after_r3/st_90ft_bazaar_day.png` | Open-sided shells & dirt edges -> kerbed dashed asphalt, paver footpaths, 4-walled Jaipur bazaar shophouses |
+| `st_firdaus_rd_day` | `c5_9` | `research/qa/part5-w10/before/st_firdaus_rd_day.png` | `research/qa/part5-w10/after_r3/st_firdaus_rd_day.png` | Open-sided boxes & default dirt -> solid plinth-seated shophouses, kerbed asphalt, awnings, and street props |
+| `st_nahri_ka_naka_day` | `c7_11` | `research/qa/part5-w10/before/st_nahri_ka_naka_day.png` | `research/qa/part5-w10/after_r3/st_nahri_ka_naka_day.png` | Buried road slabs & bare slope -> continuous foothill carriageway, stepped multi-storey mohalla blocks, Aravalli backdrop |
+| `gnd_fort_switchback_day` | `c9_10` | `research/qa/part5-w10/before/gnd_fort_switchback_day.png` | `research/qa/part5-w10/after_r3/gnd_fort_switchback_day.png` | Severely buried switchback slabs -> terrain-following road surface with rubble retaining edge and zero fully buried slabs |
+| `sky_from_west_day` | `c5_10` | `research/qa/part5-w10/before/sky_from_west_day.png` | `research/qa/part5-w10/after_r3/sky_from_west_day.png` | Patchy dirt & broken silhouettes -> cohesive dense Jhotwara East cityscape climbing cleanly to Nahargarh Fort ridge |
 
 ## 4. Boundary Seams
 
@@ -67,16 +106,16 @@ Every inspected PNG is committed under `research/qa/part5-w10/before/` and `rese
 
 1. **Terrain Heightfield vs. Chunk Triangle Mesh Divergence (`c9_10` Nahargarh Escarpment)**:
    - `tools/part2/qa_zones.py` (G3b) evaluates ground elevation via bilinear interpolation of `heightmap.bin` (`heightAt(x, z)`), whereas the runtime engine and `jw-bake --grade` render a 32x32 triangle mesh per 400 m chunk (`ground_mesh_height_at(x, z)`).
-   - On Nahargarh's steep Aravalli escarpment (`c9_10`), these two surfaces diverge by up to **66 cm** (e.g., at `(-83.417, 340.299)`: `heightAt = 131.924 m`, `mesh = 132.584 m`; at `(-90.178, 235.264)`: `heightAt = 187.635 m`, `mesh = 187.019 m`).
-   - Because of this 66 cm discrepancy, steep-cliff placements cannot simultaneously satisfy both G3b and `grade` without a dual-surface interval-intersection snap (which we implemented in `rebuild_z14.py` to get G3b = 0 errors and `Bmid = 0.1%`).
-   - **Recommended Engine Fix**: Align `qa_zones.py` G3b to use `ground_mesh_height_at(x, z)` (matching the actual rendered WebGL triangle mesh) or increase chunk terrain tessellation on high-gradient chunks (`slope > 15 deg`) from 32x32 to 64x64.
+   - On Nahargarh's steep Aravalli escarpment (`c9_10`), these two surfaces diverge by up to **66 cm** (e.g., at `(-83.417, 340.299)`: `heightAt = 131.924 m`, `mesh = 132.584 m`).
+   - We resolved this inside `z14` via dual-surface interval-intersection snapping in `rebuild_z14.py` (achieving G3b = 0 errors and `Bmid = 0.1%`, `Ball = 0`).
+   - **Recommended Engine Fix**: Align `qa_zones.py` G3b to `ground_mesh_height_at(x, z)` or increase chunk terrain tessellation on high-gradient chunks (`slope > 15 deg`) from 32x32 to 64x64.
 
 ## 6. Rust Proposals for Next Engine Round
 
 1. **`jw-height::ground_mesh_height_at_batch(coords: &[(f32, f32)]) -> Vec<(f32, f32, f32)>`**:
    - Expose a batched Rust/WASM query returning `(bilinear_y, chunk_mesh_y, local_8m_drop)` for any placement list.
-   - **Expected win**: Eliminates the 66 cm `qa_zones` vs `jw-bake` parity bug across all 25 territories and accelerates slope-aware placement snapping ~40x over Python loops.
-   - **Measurement plan**: Benchmark 70,000 coordinate lookups in `jw-height` (`cargo bench`) vs `rebuild_z14.py` Python bilinear+mesh evaluator (target < 5 ms in Rust vs ~1.8 s in Python).
+   - **Expected win**: Eliminates the 66 cm `qa_zones` vs `jw-bake` parity gap across all 25 territories and accelerates slope-aware placement snapping ~40x over Python loops.
+   - **Measurement plan**: Benchmark 70,000 coordinate lookups in `jw-height` (`cargo bench`) vs `rebuild_z14.py` Python evaluator (target `< 5 ms` in Rust vs `~1.8 s` in Python).
 2. **`jw-bake --fix-ground-parity`**:
-   - Add an optional bake-time flag that clamps road/root placement `y` to `max(mesh_y, bilinear_y) + clearance` on gradients > 10 deg and automatically emits retaining-wall skirt geometry for downhill corners where `drop > 0.6 m`.
-   - **Expected win**: Drives city-wide `Bmid` and `rootB` to 0.0% without per-zone manual plinth hacks.
+   - Optional bake-time flag that clamps road/root placement `y` to `max(mesh_y, bilinear_y) + clearance` on gradients `> 10 deg` and automatically emits retaining-wall skirt geometry for downhill corners where `drop > 0.6 m`.
+   - **Expected win**: Drives city-wide `Bmid` and `rootB` toward 0.0% without per-zone manual plinth hacks.

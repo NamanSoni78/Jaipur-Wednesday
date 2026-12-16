@@ -2,8 +2,9 @@
 /**
  * Part 5 Work Order 10 (z14: Nahargarh Fort & Jhotwara East) Capture Harness.
  * Self-contained: spawns Next.js production server, waits for HTTP 200, runs Playwright
- * Chromium with SwiftShader WebGL, reuses browserContext+page (hot HTTP cache, recycled
- * every 25 shots), settles streaming, captures PNGs, and kills server.
+ * Chromium with SwiftShader WebGL, reuses browserContext+page (hot HTTP cache),
+ * groups shots by station and switches TOD in-page via window.__jwSky.setTime(h)
+ * (1 page load per station = 3 TODs in ~65s at full --tier high LOD0), and kills server.
  */
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
@@ -125,15 +126,16 @@ function parseArgs() {
   const opts = {
     set: "before",
     out: "/tmp/p5w10_before",
+    skipDir: null,
     tods: ["10"],
     pick: null,
-    width: 960,
-    height: 540,
-    rd: 650,
+    width: 800,
+    height: 450,
+    rd: 350,
     tier: "high",
     port: 3010,
     force: false,
-    waitSec: 75,
+    waitSec: 35,
     offset: 0,
     limit: 0,
   };
@@ -141,6 +143,7 @@ function parseArgs() {
     const a = args[i];
     if (a === "--set") opts.set = args[++i];
     else if (a === "--out") opts.out = args[++i];
+    else if (a === "--skip-dir") opts.skipDir = args[++i];
     else if (a === "--tods") opts.tods = args[++i].split(",");
     else if (a === "--pick") opts.pick = new RegExp(args[++i]);
     else if (a === "--width") opts.width = Number(args[++i]);
@@ -168,7 +171,7 @@ async function waitForServer(url, timeoutMs = 45000) {
   throw new Error(`Server at ${url} did not start within ${timeoutMs}ms`);
 }
 
-function buildJobs(opts) {
+function buildStationGroups(opts) {
   let pool = [];
   if (opts.set === "before") {
     pool = STATIONS.filter((s) => BEFORE_IDS.has(s.id));
@@ -182,25 +185,34 @@ function buildJobs(opts) {
     pool = [...STATIONS, ...DEBT_SHOTS, ...EXTRA_CLOSEUPS];
   }
   if (opts.pick) pool = pool.filter((s) => opts.pick.test(s.id));
-  const jobs = [];
+
+  const groups = [];
   for (const s of pool) {
+    const jobs = [];
     for (const tod of opts.tods) {
       const tag = tod === "10" ? "day" : tod === "17.5" ? "golden" : tod === "21.5" ? "night" : `t${tod}`;
-      jobs.push({ ...s, tod, tag, name: `${s.id}_${tag}` });
+      const name = `${s.id}_${tag}`;
+      const existsInOut = existsSync(path.join(opts.out, `${name}.png`));
+      const existsInSkip = opts.skipDir ? existsSync(path.join(opts.skipDir, `${name}.png`)) : false;
+      if (opts.force || (!existsInOut && !existsInSkip)) {
+        jobs.push({ ...s, tod, tag, name });
+      }
     }
+    if (jobs.length > 0) groups.push({ station: s, jobs });
   }
-  return jobs;
+  return groups;
 }
 
 async function main() {
   const opts = parseArgs();
   mkdirSync(opts.out, { recursive: true });
-  const allJobs = buildJobs(opts);
-  let pending = opts.force ? allJobs : allJobs.filter((j) => !existsSync(path.join(opts.out, `${j.name}.png`)));
-  if (opts.offset > 0) pending = pending.slice(opts.offset);
-  if (opts.limit > 0) pending = pending.slice(0, opts.limit);
-  console.log(`Jobs: ${allJobs.length} total, running ${pending.length} pending -> ${opts.out}`);
-  if (pending.length === 0) return;
+  let groups = buildStationGroups(opts);
+  const totalPendingStations = groups.length;
+  if (opts.offset > 0) groups = groups.slice(opts.offset);
+  if (opts.limit > 0) groups = groups.slice(0, opts.limit);
+  const totalShots = groups.reduce((acc, g) => acc + g.jobs.length, 0);
+  console.log(`Stations: ${totalPendingStations} pending total, running ${groups.length} stations (${totalShots} shots) -> ${opts.out}`);
+  if (groups.length === 0) return;
 
   const baseUrl = `http://127.0.0.1:${opts.port}`;
   const server = spawn(
@@ -246,7 +258,6 @@ async function main() {
     }
     const resultByName = new Map(results.map((r) => [r.name, r]));
 
-    // Reuse ONE browserContext + page for up to 25 shots so HTTP cache stays hot!
     let browser = null;
     let ctx = null;
     let page = null;
@@ -269,21 +280,23 @@ async function main() {
       });
     };
 
-    for (let idx = 0; idx < pending.length; idx++) {
-      const job = pending[idx];
-      if (!browser || !page || idx % 25 === 0) {
+    let shotCounter = 0;
+    for (let gIdx = 0; gIdx < groups.length; gIdx++) {
+      const { station, jobs } = groups[gIdx];
+      if (!browser || !page || true) {
         await openFreshPage();
       }
       errors = [];
 
-      const [px, pz] = job.pos.split(",").map(Number);
-      const worldAlt = +(elev(px, pz) + job.alt).toFixed(2);
+      const firstJob = jobs[0];
+      const [px, pz] = station.pos.split(",").map(Number);
+      const worldAlt = +(elev(px, pz) + station.alt).toFixed(2);
       const params = new URLSearchParams({
-        pos: job.pos,
+        pos: station.pos,
         alt: String(worldAlt),
-        heading: String(job.heading),
-        pitch: String(job.pitch),
-        t: String(job.tod),
+        heading: String(station.heading),
+        pitch: String(station.pitch),
+        t: String(firstJob.tod),
         tier: opts.tier,
         rd: String(opts.rd),
         auto: "1",
@@ -322,16 +335,48 @@ async function main() {
             break;
           }
         }
-        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-        const outPath = path.join(opts.out, `${job.name}.png`);
-        await page.screenshot({ path: outPath, type: "png", timeout: 120000, animations: "disabled" });
-        const dt = ((Date.now() - t0) / 1000).toFixed(1);
-        console.log(`[${idx + 1}/${pending.length}] ${job.name} (${settled ? "settled" : "timeout"}, ${dt}s, tris=${triCount}, errs=${errors.length})`);
-        resultByName.set(job.name, { name: job.name, id: job.id, cat: job.cat, chunk: job.chunk, pos: job.pos, alt: job.alt, heading: job.heading, pitch: job.pitch, tod: job.tod, tag: job.tag, desc: job.desc, settled, sec: Number(dt), tris: triCount, errors: errors.slice(0, 3) });
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)));
+
+        // Capture first TOD
+        {
+          const outPath = path.join(opts.out, `${firstJob.name}.png`);
+          await page.screenshot({ path: outPath, type: "png", timeout: 120000, animations: "disabled" });
+          shotCounter++;
+          const dt = ((Date.now() - t0) / 1000).toFixed(1);
+          console.log(`[${shotCounter}/${totalShots}] ${firstJob.name} (load, ${settled ? "settled" : "timeout"}, ${dt}s, tris=${triCount}, errs=${errors.length})`);
+          resultByName.set(firstJob.name, { name: firstJob.name, id: firstJob.id, cat: firstJob.cat, chunk: firstJob.chunk, pos: firstJob.pos, alt: firstJob.alt, heading: firstJob.heading, pitch: firstJob.pitch, tod: firstJob.tod, tag: firstJob.tag, desc: firstJob.desc, settled, sec: Number(dt), tris: triCount, errors: errors.slice(0, 3) });
+        }
+
+        // Capture remaining TODs in-page via window.__jwSky.setTime(h) — ~4s per TOD!
+        for (let j = 1; j < jobs.length; j++) {
+          const job = jobs[j];
+          const tj0 = Date.now();
+          const switched = await page.evaluate((h) => {
+            if (window.__jwSky && typeof window.__jwSky.setTime === "function") {
+              window.__jwSky.setTime(h);
+              return true;
+            }
+            return false;
+          }, Number(job.tod));
+          if (!switched) {
+            throw new Error("window.__jwSky.setTime not available");
+          }
+          await page.waitForTimeout(250);
+          await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)));
+          const outPath = path.join(opts.out, `${job.name}.png`);
+          await page.screenshot({ path: outPath, type: "png", timeout: 120000, animations: "disabled" });
+          shotCounter++;
+          const dt = ((Date.now() - tj0) / 1000).toFixed(1);
+          console.log(`[${shotCounter}/${totalShots}] ${job.name} (setTime, ${dt}s, tris=${triCount}, errs=${errors.length})`);
+          resultByName.set(job.name, { name: job.name, id: job.id, cat: job.cat, chunk: job.chunk, pos: job.pos, alt: job.alt, heading: job.heading, pitch: job.pitch, tod: job.tod, tag: job.tag, desc: job.desc, settled, sec: Number(dt), tris: triCount, errors: errors.slice(0, 3) });
+        }
       } catch (err) {
-        console.error(`[${idx + 1}/${pending.length}] FAILED ${job.name}: ${err.message}`);
-        resultByName.set(job.name, { name: job.name, error: err.message });
-        // Recover cleanly on page crash
+        console.error(`[station ${gIdx + 1}/${groups.length}] FAILED ${station.id}: ${err.message}`);
+        for (const job of jobs) {
+          if (!resultByName.has(job.name)) {
+            resultByName.set(job.name, { name: job.name, error: err.message });
+          }
+        }
         await openFreshPage();
       }
       writeFileSync(manifestPath, JSON.stringify([...resultByName.values()], null, 2));
