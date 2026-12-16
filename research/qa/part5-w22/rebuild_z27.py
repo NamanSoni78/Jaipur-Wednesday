@@ -448,7 +448,7 @@ VIGNETTES = [
         ("handmade_p5w22.plinth.kota_apron_5m", 0.0, 0.0, 0.0, 1.0),
         ("market.cart.flower.garland.a", -0.2, 0.0, -0.3, 1.0),
         ("kitchen_bath.storage.matka_set_twin.a", 1.8, 0.0, -0.9, 1.0),
-        ("micro_details.bundle.gali_utility_wall.a", -1.9, 0.0, -1.4, 1.0),
+        ("kitchen_bath.gas.sigri_coal.a", -1.9, 0.0, -1.4, 1.0),
         ("kitchen_bath.bath.bucket_20l.a", 1.6, 0.0, 1.2, 1.0),
         ("kitchen_bath.util.broom_phool_standing.a", -1.6, 0.0, 1.3, 1.0),
     ]),
@@ -473,7 +473,7 @@ VIGNETTES = [
         ("kitchen_bath.storage.matka_painted.a", 1.6, 0.0, -1.2, 1.0),
         ("kitchen_bath.gas.set_chulha_corner.a", 1.6, 0.0, 0.9, 1.0),
         ("kitchen_bath.cookware.handi_brass_biryani.a", -1.7, 0.0, 1.2, 1.0),
-        ("micro_details.bundle.chulha_kitchen_wall.a", -1.9, 0.0, -1.5, 1.0),
+        ("kitchen_bath.cookware.flask_thermos_1l.a", -1.9, 0.0, -1.5, 1.0),
     ]),
     ("vig_14_ganga_jamuna_bazaar", "c9_15", -235.0, 2195.0, 0.0, "Ganga Jamuna old-quarter fruit thela & spice jars", [
         ("handmade_p5w22.plinth.kota_apron_5m", 0.0, 0.0, 0.0, 1.0),
@@ -489,7 +489,7 @@ VIGNETTES = [
         ("kitchen_bath.storage.kothi_grain_bin.a", 1.5, 0.0, -1.2, 1.0),
         ("kitchen_bath.cookware.handi_copper_large.a", -1.5, 0.0, 1.1, 1.0),
         ("kitchen_bath.bath.triad_squat_fresh.a", 1.5, 0.0, 1.1, 1.0),
-        ("micro_details.bundle.gali_utility_wall.a", 0.0, 0.0, -1.9, 1.0),
+        ("kitchen_bath.gas.sigri_coal.a", 0.0, 0.0, -1.9, 1.0),
     ]),
     ("vig_16_sawai_circle_snacks", "c6_15", -1485.0, 2065.0, 0.0, "Sawai Jai Singh Circle evening bhutta & kulfi carts", [
         ("handmade_p5w22.plinth.kota_apron_5m", 0.0, 0.0, 0.0, 1.0),
@@ -677,7 +677,7 @@ def main():
                 else:
                     # Try slightly trimmed scale (0.88, within G3c [0.85, 1.15]) so diagonal/curved roads don't leave 10m gaps
                     placed_r = False
-                    for sc_try in ([0.88, 1.0, 0.88], [0.85, 1.0, 0.85]):
+                    for sc_try in ([0.93, 1.0, 0.93], [0.88, 1.0, 0.88], [0.85, 1.0, 0.85]):
                         cand_s = dict(cand)
                         cand_s["scale"] = sc_try
                         if try_place(cid, cand_s, tol=0.018):
@@ -704,9 +704,12 @@ def main():
                                 "src": src,
                                 "why": f"5m road segment preserving continuity around junction in {cid}",
                             }
-                            if try_place(cid, c_half, tol=0.018):
-                                stats["roads_half_kept"] += 1
-                                placed_r = True
+                            for sc_h in (scale, [0.92, 1.0, 0.92], [0.85, 1.0, 0.85]):
+                                c_h = dict(c_half, scale=sc_h)
+                                if try_place(cid, c_h, tol=0.018):
+                                    stats["roads_half_kept"] += 1
+                                    placed_r = True
+                                    break
                     if not placed_r:
                         stats["roads_dropped_ov"] += 1
             else:

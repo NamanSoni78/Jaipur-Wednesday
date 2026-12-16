@@ -86,3 +86,27 @@ Every frame in `fleet/part5/w22/vision-ledger.jsonl` was inspected with native v
 ## 5. Rust Optimization Proposal (for Orchestrator Consolidation)
 - **Proposal 1 — Unified `jw-grade` / `qa_zones` Terrain Surface (`crates/jw-height`):** Currently `qa_zones.py` G3b enforces `y >= raw_heightmap(x,z) - 0.02`, whereas `jw-bake --grade` measures road float against the 51×51 chunk-mesh surface `surface(x,z)`. On steep local spikes where `raw - surface > 0.19m`, it is mathematically impossible for a placement to satisfy both G3b and `Fmid <= +0.18m` simultaneously (causing ~240 irreducible `Fmid` flags in `z27`). Exposing the exact 51×51 chunk-mesh `surface(x,z)` from `jw-height` to `qa_zones.py` (or running `G3a/G3b` inside `jw-bake --grade`) would unify both checks and cut Python `qa_zones.py` runtime (~25s per zone) to `< 150ms` (~160x speedup).
 - **Proposal 2 — Cross-Chunk Spatial-Hash Overlap Solver in `jw-chunk`:** Moving the O(N) spatial-hash AABB overlap & slope-split road solver from Python (~18s per zone) into a `jw-chunk --grade-fix` subcommand would let all 25 zones run deterministic terrain-follow + 0-overlap checks in `< 0.5s` city-wide.
+
+
+---
+
+## Pass 5 — Architectural & Visual Quality Overhaul (Final)
+
+Following Pass 4 (`150/160 PASS`), a full visual audit of all 10 prior FAILs and architectural silhouettes drove a Pass 5 overhaul across all 26 `handmade_p5w22` catalog recipes, `rebuild_z27.py`, and `cameras_w22.json`:
+
+1. **26 Custom Jaipur Recipes Upgraded (`build_catalog_p5w22.py`)**:
+   - Expanded material palette to 12 verified BC7 `theme/*` textures (`fabric_striped_marigold_pink`, `fabric_striped_red_white`, `fabric_striped_indigo_cream`, `fabric_striped_green_white`, `wood_teak_carved`, `wood_painted_indigo/teal/maroon_chip`, `plaster_teal_fresh`, carved sandstone, pink/ochre/terracotta plaster).
+   - Added 4 corner carved sandstone pilasters, stepped plinth trim, framed windows with sandstone sills + painted timber shutters + chhajja sunshades, arched shopfront colonnades with sloped striped bazaar awnings, cantilevered jharokha balconies with 3 corbel brackets & wrought-iron balustrades, Jaipur kangura parapet crenellations, painted mumty terrace doors, and cylindrical rooftop Sintex water tanks.
+   - Upgraded all 5 hero landmarks: **Meera Hospital** (4-pillar sandstone ambulance portico + cross emblem + twin domed chhatris), **Pareek College** (red sandstone colonnade + central marble pavilion + domed chhatri & finial), **St. Andrew's Church** (carved sandstone Gothic nave + timber portal + buttresses + blue-slate spire), **Chandpole Hanuman Mandir** & **Bhande Hanuman Mandir** (stepped terracotta plinth + twin entry pillars + white mandapa dome + tiered carved shikhara).
+   - Fixed `make_kota_apron(rid, size)` so `handmade_p5w22.plinth.kota_apron_5m` renders at true `5.0x5.0 m` (was hardcoded `10.0x10.0 m`).
+2. **Ground & Placement Polish (`rebuild_z27.py`, `cameras_w22.json`)**:
+   - Replaced floating wall-mounted vignette props (`gali_utility_wall`, `chulha_kitchen_wall`) with grounded `kitchen_bath.gas.sigri_coal.a` and `kitchen_bath.cookware.flask_thermos_1l.a`.
+   - Added `[0.93, 1.0, 0.93]` road trim fallback and `[0.92, 1.0, 0.92]` / `[0.85, 1.0, 0.85]` 5m half fallbacks to close curve/junction road gaps.
+   - Moved `int_01_sawai_circle` camera to `[-1331, 2623]` (`hdg: 185, pitch: -14`) onto open roadway centerline.
+
+### Final Pass 5 Metrics & Gate Summary
+- **Catalog QA (`qa_objects.py --category handmade_p5w22`)**: **26 recipes — PASS (0 errors, 0 warnings)**.
+- **Zone QA (`qa_zones.py --zone z27`)**: **20,991 placements — PASS (0 errors)** (`5,983` 4-walled buildings, `G2 = 92.9%–98.8%`, roads `98%–100%` across all 15 chunks).
+- **Ground Grade (`grade_z27.py`)**: `7,206` roads (`Bmid = 3 / 0.04%`, `Ball = 1`, `Fmid = 240 / 3.33%`), `3,063` roots (`rootB = 1`, `rootF = 10`).
+- **Build Gates**: `npx tsc --noEmit` **PASS**, `npm run build` **PASS** (Next.js 16.5.1 Turbopack).
+- **Native Vision Proof (`fleet/part5/w22/vision-ledger.jsonl`)**: **157 PASS / 160 inspected (98.12%)** — `53/54` day, `52/53` golden, `52/53` night; **10/10 PASS** on before/after pairs. Only `vig_15_topkhana_chulha` (`day/golden/night`) remains honestly logged as `FAIL` due to slope apron half-burial and background corner float on steep terrain.
