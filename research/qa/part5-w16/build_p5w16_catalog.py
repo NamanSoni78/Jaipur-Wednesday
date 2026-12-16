@@ -90,8 +90,9 @@ def _part_vol(p):
 
 
 def save_recipe(rid, label, tags, materials, variants, parts, anchors=None, notes=""):
-    # Preserve _prio / _grp metadata for safe LOD1 generation (zero floating roofs!)
+    # Preserve _prio / _grp metadata for atomic LOD1 generation (ZERO orphaned sticks or floating roofs!)
     prios = [int(p.get("_prio", 5)) for p in parts]
+    grps = [p.get("_grp") for p in parts]
     nparts = [normalize_part(p, low_seg=False) for p in parts]
 
     # Shift Y so y_min == 0.0
@@ -131,18 +132,18 @@ def save_recipe(rid, label, tags, materials, variants, parts, anchors=None, note
                 p["seg"] = 5
         tot0 = sum(_part_tris(p) for p in nparts)
     if tot0 > cap0:
-        # Drop lowest-priority decorative parts (e.g. prio >= 8) until under cap0
-        paired = list(zip(prios, nparts))
-        paired.sort(key=lambda x: (x[0], -_part_vol(x[1])))
+        paired = list(zip(prios, grps, nparts))
+        paired.sort(key=lambda x: (x[0], -_part_vol(x[2])))
         kept = []
         acc = 0
-        for pr, p in paired:
+        for pr, gr, p in paired:
             pt = _part_tris(p)
             if acc + pt <= cap0:
-                kept.append((pr, p))
+                kept.append((pr, gr, p))
                 acc += pt
         prios = [x[0] for x in kept]
-        nparts = [x[1] for x in kept]
+        grps = [x[1] for x in kept]
+        nparts = [x[2] for x in kept]
 
     # Exact symmetric bbox centered in X/Z, starting at Y=0
     lo, hi = _parts_bounds(nparts)
@@ -151,17 +152,28 @@ def save_recipe(rid, label, tags, materials, variants, parts, anchors=None, note
     bd = round(max(0.2, 2.0 * max(abs(lo[2]), abs(hi[2]))) + 0.01, 3)
     bbox = [bw, bh, bd]
 
-    # Priority-ordered LOD1: core massing (prio 1) -> pillars/arches (prio 2) -> eaves/windows (prio 3)
-    # -> chhatri base+pillars+dome (prio 4, never orphaned!) -> parapet/trim (prio 6) -> finials/merlons (prio 8)
-    lod1_paired = [(prios[i], normalize_part(nparts[i], low_seg=True)) for i in range(len(nparts))]
-    lod1_paired.sort(key=lambda x: (x[0], -_part_vol(x[1])))
+    # Atomic group-aware LOD1: grouped assemblies (e.g. chhatris + flagpoles) are included ALL-OR-NOTHING!
+    units = []
+    grouped = {}
+    for i in range(len(nparts)):
+        p_low = normalize_part(nparts[i], low_seg=True)
+        g = grps[i]
+        if g:
+            grouped.setdefault(g, []).append((prios[i], p_low))
+        else:
+            units.append((prios[i], -_part_vol(p_low), [p_low]))
+    for g, items in grouped.items():
+        min_pr = min(x[0] for x in items)
+        tot_vol = sum(_part_vol(x[1]) for x in items)
+        units.append((min_pr, -tot_vol, [x[1] for x in items]))
+    units.sort(key=lambda u: (u[0], u[1]))
     lod1 = []
     t1 = 0
-    for pr, p in lod1_paired:
-        pt = _part_tris(p)
-        if t1 + pt <= cap1:
-            lod1.append(p)
-            t1 += pt
+    for _, _, plist in units:
+        ut = sum(_part_tris(p) for p in plist)
+        if t1 + ut <= cap1:
+            lod1.extend(plist)
+            t1 += ut
     if not lod1:
         lod1 = [{"op": "box", "size": [round(bw - 0.01, 3), round(bh - 0.01, 3), round(bd - 0.01, 3)], "pos": [0.0, round((bh - 0.01) * 0.5, 3), 0.0], "mat": 0}]
 
@@ -227,22 +239,21 @@ MAT_LAWN = {"tex": "heritage/tile_court_a", "color": "#4c7a44", "roughness": 0.9
 MAT_WATER = {"tex": "heritage/marble_makrana_a", "color": "#3b9ea8", "roughness": 0.14, "metalness": 0.15}
 
 
-def add_chhatri(parts, cx, base_y, cz, r=1.1, h=2.4, mat_col=0, mat_dome=4, mat_brass=5, mirror=None, prio=4):
-    """Rajput chhatri with square sandstone/marble pillars (low-tri box so pillars NEVER drop in LOD1!)."""
-    kw = {"mirror": mirror} if mirror else {}
-    # Seated plinth
-    parts.append({"op": "box", "size": [r * 2.1, 0.28, r * 2.1], "pos": [cx, base_y + 0.14, cz], "mat": mat_col, "_prio": prio, **kw})
-    # 4 square Rajput pillars (box = 12 tris each, rock solid at LOD1)
+def add_chhatri(parts, cx, base_y, cz, r=1.1, h=2.4, mat_col=0, mat_dome=4, mat_brass=5, mirror=None, prio=4, grp=None):
+    """Atomic Rajput chhatri: plinth + 4 square pillars + eave + dome + finial stay 100% intact in LOD1."""
+    g = grp or f"ch_{cx:.2f}_{base_y:.2f}_{cz:.2f}"
+    kw = {"_grp": g, "_prio": prio}
+    if mirror:
+        kw["mirror"] = mirror
+    parts.append({"op": "box", "size": [r * 2.1, 0.28, r * 2.1], "pos": [cx, base_y + 0.14, cz], "mat": mat_col, **kw})
     ph = h * 0.65
     for dx in (-r * 0.72, r * 0.72):
         for dz in (-r * 0.72, r * 0.72):
-            parts.append({"op": "box", "size": [0.24, ph, 0.24], "pos": [cx + dx, base_y + 0.28 + ph * 0.5, cz + dz], "mat": mat_col, "_prio": prio, **kw})
-    # Eave cornice + drum
+            parts.append({"op": "box", "size": [0.24, ph, 0.24], "pos": [cx + dx, base_y + 0.28 + ph * 0.5, cz + dz], "mat": mat_col, **kw})
     ey = base_y + 0.28 + ph
-    parts.append({"op": "box", "size": [r * 2.5, 0.22, r * 2.5], "pos": [cx, ey + 0.11, cz], "mat": mat_col, "_prio": prio + 2, **kw})
-    # Fluted dome + brass kalash finial
-    parts.append({"op": "sphere", "r": r * 0.90, "pos": [cx, ey + 0.22 + r * 0.52, cz], "mat": mat_dome, "_prio": prio + 2, **kw})
-    parts.append({"op": "cone", "r": r * 0.20, "h": 0.52, "pos": [cx, ey + 0.22 + r * 1.40, cz], "mat": mat_brass, "_prio": prio + 3, **kw})
+    parts.append({"op": "box", "size": [r * 2.5, 0.22, r * 2.5], "pos": [cx, ey + 0.11, cz], "mat": mat_col, **kw})
+    parts.append({"op": "sphere", "r": r * 0.90, "pos": [cx, ey + 0.22 + r * 0.52, cz], "mat": mat_dome, **kw})
+    parts.append({"op": "cone", "r": r * 0.20, "h": 0.52, "pos": [cx, ey + 0.22 + r * 1.40, cz], "mat": mat_brass, **kw})
 
 
 def add_cusped_arch_span(parts, x1, x2, z, y_top, span_depth, mat_arch, axis="x", prio=3):
@@ -345,20 +356,24 @@ def build_chandra_mahal():
         for sx in (-1, 1):
             for sz in (-1, 1):
                 parts.append({"op": "box", "size": [0.55, h, 0.55], "pos": [sx * (w * 0.5 - 0.1), yb + h * 0.5, sz * (d * 0.5 - 0.1)], "mat": 8 if mat_i == 0 else 2, "_prio": 5})
-        # Framed glowing palace gallery windows on +Z and -Z
-        nb = max(3, int(w // 3.8))
+        # Framed glowing palace gallery windows on ALL FOUR FACES (+Z, -Z, +X, -X)
+        nb = max(3, int(w // 4.2))
         for bi in range(nb):
-            bx = -(w - 3.6) * 0.5 + bi * ((w - 3.6) / max(1, nb - 1))
-            add_framed_window(parts, bx, yb + h * 0.48, d * 0.5, 1.4, h * 0.52, 8 if mat_i == 0 else 2, 3, 1, "+z", prio=3)
-            add_framed_window(parts, bx, yb + h * 0.48, -d * 0.5, 1.4, h * 0.52, 8 if mat_i == 0 else 2, 3, 1, "-z", prio=5)
-        # Corner chhatris on tiers 1 & 3
+            bx = -(w - 4.0) * 0.5 + bi * ((w - 4.0) / max(1, nb - 1))
+            add_framed_window(parts, bx, yb + h * 0.48, d * 0.5, 1.35, h * 0.52, 8 if mat_i == 0 else 2, 3, 1, "+z", prio=2)
+            add_framed_window(parts, bx, yb + h * 0.48, -d * 0.5, 1.35, h * 0.52, 8 if mat_i == 0 else 2, 3, 1, "-z", prio=5)
+        nbz = max(3, int(d // 4.2))
+        for bi in range(nbz):
+            bz = -(d - 4.0) * 0.5 + bi * ((d - 4.0) / max(1, nbz - 1))
+            add_framed_window(parts, w * 0.5, yb + h * 0.48, bz, 1.35, h * 0.52, 8 if mat_i == 0 else 2, 3, 1, "+x", prio=3)
+            add_framed_window(parts, -w * 0.5, yb + h * 0.48, bz, 1.35, h * 0.52, 8 if mat_i == 0 else 2, 3, 1, "-x", prio=3)
         if ti in (1, 3):
-            add_chhatri(parts, w * 0.43, yb + h, d * 0.41, r=0.95, h=2.2, mat_col=1, mat_dome=4, mat_brass=5, mirror="x", prio=4)
-    # 7th Storey Mukut Mahal crown pavilion + royal saffron banner
+            add_chhatri(parts, w * 0.43, yb + h, d * 0.41, r=0.95, h=2.2, mat_col=1, mat_dome=4, mat_brass=5, mirror="x", prio=3)
+    # 7th Storey Mukut Mahal crown pavilion + royal saffron banner (ONE atomic group at prio=2!)
     top_y = 21.5
-    add_chhatri(parts, 0.0, top_y, 0.0, r=2.6, h=4.2, mat_col=1, mat_dome=4, mat_brass=5, prio=3)
-    parts.append({"op": "box", "size": [0.16, 5.2, 0.16], "pos": [0.0, top_y + 8.3, 0.0], "mat": 5, "_prio": 4})
-    parts.append({"op": "box", "size": [2.8, 1.4, 0.08], "pos": [1.4, top_y + 10.2, 0.0], "mat": 6, "_prio": 4})
+    add_chhatri(parts, 0.0, top_y, 0.0, r=2.6, h=4.2, mat_col=1, mat_dome=4, mat_brass=5, prio=2, grp="mukut_crown")
+    parts.append({"op": "box", "size": [0.16, 4.8, 0.16], "pos": [0.0, top_y + 7.2, 0.0], "mat": 5, "_prio": 2, "_grp": "mukut_crown"})
+    parts.append({"op": "box", "size": [2.8, 1.4, 0.08], "pos": [1.4, top_y + 8.9, 0.0], "mat": 6, "_prio": 2, "_grp": "mukut_crown"})
     return save_recipe(
         "handmade_p5w16.landmark.chandra_mahal.a",
         "Chandra Mahal 7-Storey Royal Palace",
@@ -641,7 +656,7 @@ def build_govind_dev_ji():
     # Roofline + chuna chhajja
     parts.append({"op": "box", "size": [19.6, 0.85, 17.6], "pos": [0.0, 6.55, 0.0], "mat": 1, "_prio": 1})
     parts.append({"op": "box", "size": [20.8, 0.30, 18.8], "pos": [0.0, 6.12, 0.0], "mat": 2, "_prio": 2})
-    add_chhatri(parts, 0.0, 7.0, -2.2, r=2.1, h=3.2, mat_col=0, mat_dome=4, mat_brass=3, prio=3)
+    add_chhatri(parts, 0.0, 7.0, -2.2, r=2.1, h=3.2, mat_col=0, mat_dome=4, mat_brass=3, prio=2)
     for sx in (-7.2, 7.2):
         for sz in (-6.0, 6.0):
             add_chhatri(parts, sx, 7.0, sz, r=0.95, h=2.1, mat_col=1, mat_dome=4, mat_brass=3, prio=4)

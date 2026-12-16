@@ -557,10 +557,10 @@ def main() -> None:
             world.grid[c].append((lo, hi, "hero_glb"))
 
     landmarks = [
-        ("c12_13", "handmade_p5w16.landmark.chandra_mahal.a", 941.0, 1278.0, 278.2, (1.0, 1.0, 1.0), "Chandra Mahal 7-storey royal residence in City Palace facing Pitam Niwas Chowk"),
+        ("c12_13", "handmade_p5w16.landmark.chandra_mahal.a", 941.0, 1278.0, 8.5, (1.0, 1.0, 1.0), "Chandra Mahal 7-storey royal residence in City Palace facing Pitam Niwas Chowk"),
         ("c12_13", "handmade_p5w16.landmark.mubarak_mahal.a", 1002.3, 1398.4, 8.7, (1.0, 1.0, 1.0), "Mubarak Mahal (1899) marble-and-sandstone reception pavilion in City Palace courtyard"),
         ("c12_13", "handmade_p5w16.landmark.diwan_i_khas.a", 1034.4, 1384.0, 278.7, (1.0, 1.0, 1.0), "Diwan-i-Khas (Sarvatobhadra) open-pillared pink marble audience hall"),
-        ("c12_13", "handmade_p5w16.landmark.ram_yantra.a", 1112.0, 1504.0, 8.5, (1.0, 1.0, 1.0), "Ram Yantra cylindrical altitude/azimuth instrument in Jantar Mantar"),
+        ("c12_13", "handmade_p5w16.landmark.ram_yantra.a", 1142.0, 1492.0, 8.5, (1.0, 1.0, 1.0), "Ram Yantra cylindrical altitude/azimuth instrument in Jantar Mantar"),
         ("c12_14", "handmade_p5w16.landmark.tripolia_gate.a", 988.0, 1608.9, 8.6, (1.0, 1.0, 1.0), "Tripolia Gate monumental triple-arched royal entrance on Tripolia Bazaar"),
         ("c12_12", "handmade_p5w16.landmark.govind_dev_ji.a", 917.9, 1061.9, 188.5, (1.0, 1.0, 1.0), "Govind Dev Ji Temple open Krishna mandapa pavilion in Jai Niwas Garden"),
         ("c13_12", "handmade_p5w16.bldg.white_haveli.a", 1344.36, 896.35, 188.0, (1.15, 1.15, 1.15), "Gemstone Ganesh Museum (499 Bhargava Bhavan) all-white heritage haveli"),
@@ -574,7 +574,7 @@ def main() -> None:
     print(f"Layer 1 (Landmarks): {lm_ok}/{len(landmarks)} placed")
     # Place royal courtyard fountains immediately after landmarks so they sit proudly as focal center-pieces
     fountains = [
-        ("c12_13", "handmade_p5w16.ground.sandstone_fountain.a", 1002.0, 1422.0, 0.0, "Mubarak Mahal forecourt octagonal Rajput marble fountain"),
+        ("c12_13", "handmade_p5w16.ground.sandstone_fountain.a", 1017.5, 1413.0, 0.0, "Mubarak Mahal forecourt octagonal Rajput marble fountain"),
         ("c12_13", "handmade_p5w16.ground.sandstone_fountain.a", 942.0, 1316.0, 22.5, "Pitam Niwas Chowk octagonal royal fountain before Chandra Mahal"),
         ("c12_12", "handmade_p5w16.ground.sandstone_fountain.a", 920.0, 1012.0, 0.0, "Jai Niwas Mughal charbagh south garden fountain"),
         ("c12_12", "handmade_p5w16.ground.sandstone_fountain.a", 920.0, 984.0, 45.0, "Jai Niwas Mughal charbagh north garden fountain"),
