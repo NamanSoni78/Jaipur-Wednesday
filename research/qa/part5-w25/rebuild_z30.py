@@ -719,11 +719,11 @@ def main():
         "walls_gates.gate.steel_double_jaali.mughal_360",
     ]
     # Collect building positions per chunk
-    bldg_count_walled = 0
     for cid in CHUNKS:
+        bldg_count_walled = 0
         bldgs = [p for p in per_chunk[cid] if p["ref"].startswith("handmade_z30.bldg.") or p["ref"].startswith("handmade_z30.civic.")]
         for idx, b in enumerate(bldgs):
-            if bldg_count_walled >= 260:
+            if bldg_count_walled >= 180:
                 break
             bx, _, bz = b["pos"]
             ab = world_aabb(b, bboxes)
@@ -868,6 +868,112 @@ def main():
     ]
     for ref, dx, dz, drot, dwhy in debt_props:
         try_place(ref, dx, dz, drot, dwhy, jitter=False, search_r=2.5)
+
+    # ------------------------------------------------------------------
+    # PHASE 4E: Quality Pass v2 — Statue Circle Roundabout Fill, Dense Night Lighting,
+    #           Avenue Trees & Street-Level Life across ALL 7 chunks
+    # ------------------------------------------------------------------
+    # 1. Statue Circle outer roundabout kerb promenade + 16 outer triple-globe lamps + 8 statue floodlights
+    sc_true_x, sc_true_z = 56.0, 3930.0
+    for i in range(16):
+        ang = (2 * math.pi * i) / 16.0
+        ox = sc_true_x + math.cos(ang) * 63.5
+        oz = sc_true_z + math.sin(ang) * 63.5
+        try_place(
+            "lights.post.heritage.globe.triple.a" if i % 2 == 0 else "lights.post.sodium.classic.a",
+            ox, oz, math.degrees(ang) + 90.0,
+            "Statue Circle outer roundabout boulevard warm streetlamp",
+            search_r=3.0,
+        )
+        if i % 2 == 0:
+            fx = sc_true_x + math.cos(ang) * 14.5
+            fz = sc_true_z + math.sin(ang) * 14.5
+            try_place(
+                "lights.post.flood.single.a",
+                fx, fz, (math.degrees(ang) + 180.0) % 360.0,
+                "Statue Circle marble statue warm architectural floodlight",
+                search_r=2.5,
+            )
+
+    # 2. Statue Circle roundabout ring gap-filler (smooth out piano-key gaps at r=56..58m)
+    for i in range(64):
+        ang = (2 * math.pi * i) / 64.0
+        rx = sc_true_x + math.cos(ang) * 57.5
+        rz = sc_true_z + math.sin(ang) * 57.5
+        rot_tan = (math.degrees(ang) + 90.0) % 360.0
+        try_place(
+            "roads.seg.1l_5m_plain",
+            rx, rz, rot_tan,
+            "Statue Circle roundabout asphalt continuity infill segment",
+            jitter=False,
+            search_r=1.2,
+        )
+
+    # 3. Road-following Night Lighting Boulevard + Avenue Trees + Kerbside Life across ALL 7 chunks
+    street_lamp_refs = [
+        "lights.post.sodium.classic.a",
+        "lights.post.sodium.twin.a",
+        "lights.post.cobra.led3k.a",
+        "lights.post.heritage.lantern.double.a",
+    ]
+    avenue_tree_refs = [
+        "vegetation.tree.gulmohar.boulevard_hero",
+        "vegetation.tree.neem.tall_avenue",
+        "vegetation.tree.amaltas.boulevard",
+        "vegetation.tree.palm.avenue_slim",
+        "vegetation.tree.peepal.mature",
+        "vegetation.tree.sheesham.avenue",
+    ]
+    kerb_vehicle_refs = [
+        "vehicles.car.hatch.modern.a",
+        "vehicles.car.hatch.ev.a",
+        "vehicles.auto.cng.closed.a",
+        "vehicles.scooter.chetak.vintage.a",
+    ]
+    for cid in CHUNKS:
+        roads_in_chunk = [p for p in per_chunk[cid] if p["ref"].startswith("roads.seg.")]
+        lamp_pts = []
+        tree_pts = []
+        veh_pts = []
+        for idx, rp_obj in enumerate(roads_in_chunk):
+            rx, _, rz = rp_obj["pos"]
+            rrot = rp_obj.get("rotY", 0.0)
+            rad = math.radians(rrot)
+            # Perpendicular normal to road direction
+            nx, nz = math.cos(rad), -math.sin(rad)
+            side = 1.0 if (idx % 2 == 0) else -1.0
+
+            # Warm streetlamp every >= 24 m along roads
+            if all((rx - lx) ** 2 + (rz - lz) ** 2 > 24.0 ** 2 for lx, lz in lamp_pts):
+                lx = rx + nx * side * 6.2
+                lz = rz + nz * side * 6.2
+                lref = street_lamp_refs[(idx + det_hash(cid)) % len(street_lamp_refs)]
+                if try_place(lref, lx, lz, (rrot + (90.0 if side > 0 else 270.0)) % 360.0, f"Roadside warm boulevard streetlamp in {cid}", search_r=2.5):
+                    lamp_pts.append((rx, rz))
+
+            # Avenue tree every >= 28 m along roads
+            if all((rx - tx) ** 2 + (rz - tz) ** 2 > 28.0 ** 2 for tx, tz in tree_pts):
+                tx = rx - nx * side * 8.2
+                tz = rz - nz * side * 8.2
+                tref = avenue_tree_refs[(idx + det_hash(cid)) % len(avenue_tree_refs)]
+                if try_place(tref, tx, tz, (idx * 47.0) % 360.0, f"Roadside boulevard shade tree in {cid}", search_r=3.0):
+                    tree_pts.append((rx, rz))
+
+            # Kerbside parked vehicle every >= 55 m along roads (urban life)
+            if len(veh_pts) < 18 and all((rx - vx) ** 2 + (rz - vz) ** 2 > 55.0 ** 2 for vx, vz in veh_pts):
+                vx = rx + nx * side * 5.2
+                vz = rz + nz * side * 5.2
+                vref = kerb_vehicle_refs[(idx + det_hash(cid)) % len(kerb_vehicle_refs)]
+                if try_place(vref, vx, vz, rrot, f"Kerbside parked Jaipur vehicle in {cid}", search_r=2.0):
+                    veh_pts.append((rx, rz))
+
+    # 4. Extra C-Scheme & Central Park garden hedges & flowerbeds near Statue Circle (c10_19) and Central Park (c11_19, c12_19)
+    for i in range(24):
+        ang = (2 * math.pi * i) / 24.0
+        hx = sc_true_x + math.cos(ang) * 35.5
+        hz = sc_true_z + math.sin(ang) * 35.5
+        href = "vegetation.hedge.straight_2m_med" if i % 2 == 0 else "vegetation.flowerbed.marigold_circle"
+        try_place(href, hx, hz, (math.degrees(ang) + 90.0) % 360.0, "Statue Circle lush perimeter hedge & marigold bed", search_r=2.0)
 
     # ------------------------------------------------------------------
     # PHASE 5: Final G6b consecutive-variant guard & save chunks
