@@ -620,6 +620,7 @@ def main():
             sy_pref = SCALE_MIN if (ref in slabs and (dem_r - 0.018 + slabs[ref][1] * base_sc[1] - mesh_r) > 0.16) else base_sc[1]
             cand_tries = [
                 (ref, x, z, (base_sc[0], sy_pref, base_sc[2])),
+                (ref, x, z, (SCALE_MIN, sy_pref, base_sc[2])),
                 (ref, x, z, (SCALE_MIN, sy_pref, SCALE_MIN)),
                 ("roads.seg.1l_5m_plain", x, z, (SCALE_MIN, SCALE_MIN, SCALE_MIN)),
             ]
@@ -788,23 +789,92 @@ def main():
             else:
                 st["props_skipped"] += 1
 
-        # Add night illumination lamps along road corridors
+        # Rich Jaipur Street-Life Dressing along all road corridors:
+        # 1) Warm night streetlamps every ~6th slab
+        # 2) Avenue Neem / Amaltas / Peepal trees every ~7th slab
+        # 3) Parked Jaipur autos, Activa scooters, cycle-rickshaws, Tata Ace every ~8th slab
+        # 4) Bazaar carts, striped shop awnings, benches, and JVVNL power poles every ~13th slab
         kept_roads = [p for p in out if p["ref"].startswith("roads.")]
-        for r_i in range(0, len(kept_roads), 10):
-            rp = kept_roads[r_i]
+        avenue_trees = [
+            "vegetation.tree.neem.tall_avenue",
+            "vegetation.tree.neem.mature",
+            "vegetation.tree.amaltas.boulevard",
+            "vegetation.tree.peepal.courtyard",
+            "vegetation.tree.arjuna.avenue",
+            "vegetation.tree.neem.whitewashed",
+        ]
+        parked_vehicles = [
+            "vehicles.auto.beater.a",
+            "vehicles.scooter.activa.a",
+            "vehicles.scooter.activa.basket.a",
+            "vehicles.cyclerickshaw.decorated.a",
+            "vehicles.scooter.chetak.rusty.a",
+            "vehicles.ace.tarp.a",
+        ]
+        bazaar_props = [
+            "market.cart.chai.tapri.a",
+            "market.cart.bicycle.fruit.a",
+            "market.cart.chaat.golgappa.a",
+            "soft_cloth.awning.striped_shop_300.a",
+            "street.bench.castiron.garden.a",
+            "power_infra.bundle.bazaar_11kv_lt.a",
+        ]
+
+        for r_i, rp in enumerate(kept_roads):
             rx, _, rz = rp["pos"]
             rrot = math.radians(rp["rotY"])
-            side = 1 if (r_i % 20 == 0) else -1
-            lx = rx + side * math.cos(rrot) * 8.5
-            lz = rz - side * math.sin(rrot) * 8.5
-            if not in_chunk_bounds(lx, lz, x0, z0, 3.0):
-                continue
-            lref = "lights.post.cobra.led3k.a" if (r_i % 30 != 0) else "lights.post.heritage.globe.single.a"
-            lrot = (rp["rotY"] + (90.0 if side > 0 else 270.0) + (r_i % 7) * 5.1) % 360.0
-            if try_place(grid, out, bboxes, valid_variants,
-                         lref, lx, root_snap_y(hf, lx, lz), lz, lrot,
-                         1.0, None, "new", f"Corridor night illumination lamp ({ck})"):
-                st["night_lamps_added"] += 1
+            side = 1 if (r_i % 2 == 0) else -1
+            # Kerb offset depends on road width (4-lane vs 2-lane vs narrow lane)
+            road_ref = rp["ref"]
+            kerb_off = 9.2 if "4l_" in road_ref else (6.0 if "2l_" in road_ref else 4.6)
+
+            # 1) Streetlamps (every 6th slab)
+            if r_i % 6 == 0:
+                lx = rx + side * math.cos(rrot) * kerb_off
+                lz = rz - side * math.sin(rrot) * kerb_off
+                if in_chunk_bounds(lx, lz, x0, z0, 3.0):
+                    lref = "lights.post.heritage.globe.single.a" if (r_i % 18 == 0) else "lights.post.cobra.led3k.a"
+                    lrot = (rp["rotY"] + (90.0 if side > 0 else 270.0) + (r_i % 11) * 7.3) % 360.0
+                    if try_place(grid, out, bboxes, valid_variants,
+                                 lref, lx, root_snap_y(hf, lx, lz), lz, lrot,
+                                 1.0, None, "new", f"Corridor night illumination lamp ({ck})"):
+                        st["night_lamps_added"] += 1
+
+            # 2) Avenue shade trees (every 7th slab)
+            if r_i % 7 == 2:
+                tx = rx - side * math.cos(rrot) * (kerb_off + 1.8)
+                tz = rz + side * math.sin(rrot) * (kerb_off + 1.8)
+                if in_chunk_bounds(tx, tz, x0, z0, 4.5):
+                    tref = avenue_trees[(r_i // 7 + det_hash(ck)) % len(avenue_trees)]
+                    trot = (r_i * 47.3) % 360.0
+                    if try_place(grid, out, bboxes, valid_variants,
+                                 tref, tx, root_snap_y(hf, tx, tz), tz, trot,
+                                 0.92, None, "new", f"Avenue shade tree along corridor ({ck})"):
+                        st["street_trees_added"] += 1
+
+            # 3) Parked Jaipur vehicles tucked along kerb (every 8th slab)
+            if r_i % 8 == 3:
+                vx = rx + side * math.cos(rrot) * (kerb_off - 0.6)
+                vz = rz - side * math.sin(rrot) * (kerb_off - 0.6)
+                if in_chunk_bounds(vx, vz, x0, z0, 3.5):
+                    vref = parked_vehicles[(r_i // 8 + det_hash(ck)) % len(parked_vehicles)]
+                    vrot = (rp["rotY"] + (0.0 if side > 0 else 180.0) + ((r_i % 5) - 2) * 4.5) % 360.0
+                    if try_place(grid, out, bboxes, valid_variants,
+                                 vref, vx, root_snap_y(hf, vx, vz), vz, vrot,
+                                 1.0, None, "new", f"Kerbside parked Jaipur vehicle ({ck})"):
+                        st["vehicles_added"] += 1
+
+            # 4) Bazaar stalls, awnings, benches, power poles (every 13th slab)
+            if r_i % 13 == 5:
+                bx = rx - side * math.cos(rrot) * (kerb_off + 0.8)
+                bz = rz + side * math.sin(rrot) * (kerb_off + 0.8)
+                if in_chunk_bounds(bx, bz, x0, z0, 4.0):
+                    bref = bazaar_props[(r_i // 13 + det_hash(ck)) % len(bazaar_props)]
+                    brot = (rp["rotY"] + (90.0 if side > 0 else 270.0) + (r_i % 9) * 6.1) % 360.0
+                    if try_place(grid, out, bboxes, valid_variants,
+                                 bref, bx, root_snap_y(hf, bx, bz), bz, brot,
+                                 1.0, None, "new", f"Lived-in Jaipur bazaar street prop ({ck})"):
+                        st["bazaar_added"] += 1
 
     # Save all 20 chunks
     for ck in chunks:

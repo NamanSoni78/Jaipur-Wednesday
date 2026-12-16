@@ -193,13 +193,13 @@ def std_bldg_mats(wall_tex="handmade_p5w7/jaipur_pink_plaster", wall_col="#d8927
 
 
 def bldg_variants():
-    base_tail = ["#e0baa4", "#efe4ce", "#ffcf75", "#5d3a24", "#6d7884", "#d86458", "#2a2d30", "#8e887f", "#ffe29a", "#3d6b94"]
+    base_tail = ["#d9b095", "#f2ead8", "#ffcf75", "#5a3620", "#687684", "#d95b4e", "#2d3034", "#928b80", "#ffe49e", "#366796"]
     return [
-        {"name": "jaipur_pink", "partColors": ["#d88d7a"] + base_tail},
-        {"name": "chuna_cream", "partColors": ["#ece1ca"] + base_tail},
-        {"name": "ochre_warm", "partColors": ["#dfb072"] + base_tail},
-        {"name": "lime_white", "partColors": ["#e9e5db"] + base_tail},
-        {"name": "sandstone_rose", "partColors": ["#c98574"] + base_tail},
+        {"name": "jaipur_pink", "partColors": ["#d67c68"] + base_tail},
+        {"name": "chuna_cream", "partColors": ["#f0e6d0"] + base_tail},
+        {"name": "ochre_warm", "partColors": ["#e3b568"] + base_tail},
+        {"name": "lime_white", "partColors": ["#d6e3dc"] + base_tail},
+        {"name": "sandstone_rose", "partColors": ["#c47260"] + base_tail},
     ]
 
 
@@ -232,8 +232,10 @@ def make_building(rid: str, label: str, w: float, d: float, floors: int, shopfro
     parts.append(box(w + 0.35, plinth_h, d + 0.35, 0, plinth_h / 2, 0, 1))
     # Main building body
     if stilt:
-        # Stilt columns on ground floor + recessed core
-        parts.append(box(w * 0.65, fh, d * 0.65, 0, plinth_h + fh / 2, -d * 0.1, 8))
+        # Stilt columns on ground floor + warm recessed lobby core + entry glow
+        parts.append(box(w * 0.64, fh, d * 0.62, 0, plinth_h + fh / 2, -d * 0.12, 2))
+        parts.append(box(2.2, 2.3, 0.16, 0, plinth_h + 1.15, d * 0.19, 4))
+        parts.append(box(2.4, 0.38, 0.16, 0, plinth_h + 2.55, d * 0.20, 9))
         for cx in (-w / 2 + 0.45, 0, w / 2 - 0.45):
             for cz in (-d / 2 + 0.45, d / 2 - 0.45):
                 parts.append(box(0.5, fh, 0.5, cx, plinth_h + fh / 2, cz, 2))
@@ -281,26 +283,42 @@ def make_building(rid: str, label: str, w: float, d: float, floors: int, shopfro
             n_win = 3 if w >= 9.5 else (2 if w >= 6.0 else 1)
             xs = [0.0] if n_win == 1 else ([-w * 0.26, w * 0.26] if n_win == 2 else [-w * 0.32, 0.0, w * 0.32])
             for wx in xs:
-                # Front glowing window + stone hood
-                parts.append(box(1.18, 1.35, 0.14, wx, wy, fz + 0.04, 3))
-                parts.append(box(1.42, 0.14, 0.48, wx, wy + 0.75, fz + 0.22, 1))
-                # Rear glowing window
+                # Front carved wood frame + glowing window + sandstone sill + chhajja sunshade
+                parts.append(box(1.36, 1.50, 0.10, wx, wy, fz + 0.03, 4))
+                parts.append(box(1.12, 1.28, 0.14, wx, wy, fz + 0.06, 3))
+                parts.append(box(1.48, 0.14, 0.50, wx, wy + 0.80, fz + 0.24, 1))
+                parts.append(box(1.40, 0.12, 0.26, wx, wy - 0.78, fz + 0.12, 2))
+                # Rear glowing window + chhajja
                 parts.append(box(1.12, 1.25, 0.14, wx, wy, -fz - 0.04, 3))
-            # Side windows (1 per floor on +X and -X)
+                parts.append(box(1.34, 0.12, 0.36, wx, wy + 0.70, -fz - 0.16, 1))
+            # Side windows + hoods (1 per floor on +X and -X)
             if d >= 5.5:
-                parts.append(box(0.14, 1.2, 1.1, w / 2 + 0.04, wy, 0, 3))
-                parts.append(box(0.14, 1.2, 1.1, -w / 2 - 0.04, wy, 0, 3))
-            # Projecting balcony on front
+                parts.append(box(0.14, 1.22, 1.12, w / 2 + 0.04, wy, 0, 3))
+                parts.append(box(0.36, 0.12, 1.34, w / 2 + 0.16, wy + 0.68, 0, 1))
+                parts.append(box(0.14, 1.22, 1.12, -w / 2 - 0.04, wy, 0, 3))
+                parts.append(box(0.36, 0.12, 1.34, -w / 2 - 0.16, wy + 0.68, 0, 1))
+            # Open Jaipur sandstone + wrought-iron balcony (NO solid black slabs!)
             if fl == 1 or (floors >= 4 and fl == 3):
-                bw = min(w * 0.62, 5.2)
+                bw = min(w * 0.64, 5.4)
                 by = plinth_h + fl * fh + 0.08
-                parts.append(box(bw, 0.18, 1.05, 0, by, fz + 0.52, 1))
-                parts.append(box(bw, 0.88, 0.10, 0, by + 0.52, fz + 1.0, 7))
-                parts.append(box(0.10, 0.88, 1.0, -bw / 2 + 0.05, by + 0.52, fz + 0.52, 7))
-                parts.append(box(0.10, 0.88, 1.0, bw / 2 - 0.05, by + 0.52, fz + 0.52, 7))
+                # Sandstone balcony deck + brackets
+                parts.append(box(bw, 0.20, 1.08, 0, by, fz + 0.54, 1))
+                # Low carved sandstone dwarf parapet (0.48m) + slim iron top rail (0.08m) + corner pillars
+                parts.append(box(bw, 0.48, 0.14, 0, by + 0.34, fz + 1.00, 2))
+                parts.append(box(bw, 0.07, 0.08, 0, by + 0.92, fz + 1.00, 7))
+                parts.append(box(0.24, 0.92, 0.24, -bw / 2 + 0.12, by + 0.54, fz + 0.96, 1))
+                parts.append(box(0.24, 0.92, 0.24, bw / 2 - 0.12, by + 0.54, fz + 0.96, 1))
+                parts.append(box(0.12, 0.50, 0.96, -bw / 2 + 0.06, by + 0.34, fz + 0.54, 2))
+                parts.append(box(0.12, 0.50, 0.96, bw / 2 - 0.06, by + 0.34, fz + 0.54, 2))
 
-        # Roof cornice + 4 parapet walls + terrace slab
-        parts.append(box(w + 0.45, 0.24, d + 0.45, 0, total_h + 0.10, 0, 2))
+        # Vertical sandstone corner pilasters for authentic Jaipur facade articulation
+        pil_h = (floors - (1 if stilt else 0)) * fh
+        pil_y = plinth_h + (fh if stilt else 0.0) + pil_h / 2
+        for px in (-w / 2 + 0.12, w / 2 - 0.12):
+            for pz in (-d / 2 + 0.12, d / 2 - 0.12):
+                parts.append(box(0.32, pil_h, 0.32, px, pil_y, pz, 2))
+        # Roof cornice + 4 parapet walls + corner coping finials
+        parts.append(box(w + 0.48, 0.26, d + 0.48, 0, total_h + 0.10, 0, 2))
         par_h = 0.92
         par_y = total_h + 0.22 + par_h / 2
         parts.append(box(w, par_h, 0.24, 0, par_y, d / 2 - 0.12, 0))
