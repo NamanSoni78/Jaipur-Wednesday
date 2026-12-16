@@ -85,3 +85,9 @@ Carries the north-bank fabric down to the walled-city threshold (elev 42.6–57.
 - `rooftop.antenna.dth.parapet_pole` at `(402.38, 284.62)`: Rooftop DTH satellite dish pole adding authentic everyday Jaipur silhouette detail above the southern gallis.
 - `rooftop.structure.mumty.sandstone_chhatri` at `(408.79, 375.85)`: Ornate domed terrace pavilion marking a prominent merchant residence near the Chandpole Ghati approach.
 - `rooftop.tank.stand.1000l_rcc_slab` at `(459.2, 347.2)`: Concrete overhead water tank platform supporting a multi-family tenement block along Brahmpuri Road.
+
+---
+
+## Part 5 — Work Order 8 Rebuild & Quality Pass 2 Summary (`z15`)
+- **Ground & Burial Remediation:** Zeroed all midpoint road burials (`Bmid: 33 -> 0`, `Ball: 1 -> 0`) and building/root burials (`rootB: 83 -> 0`), reduced floating roots from `376 (20.58%)` to `30 (1.66%)`, added sandstone/asphalt `groundOverrides` in `z15/zone.json`, and cut `qa_zones.py` errors from `1,045` down to **`0` errors** (`52,807` placements).
+- **Gaitor Chhatris & Brahmapuri Quality Pass 2:** Installed custom `handmade_p5w8` Makrana marble chhatri pavilions, red-sandstone chabutra plinths, kund basin, ghat steps, and continuous Jaipur compound walls across `c10_8`/`c11_8`. Removed diagonal terrain-clipping slabs on sloped `z15` streets (`c10_9`, `c11_8`, `c11_9`, `c11_10`) and enriched Brahmapuri bazaars and chowks with peepal/neem/gulmohar trees, bangle/chaat/coconut/fruit carts, auto-rickshaws, cast-iron benches, and night diyas. Verified 100% PASS across all `z15` and debt-closeup frames in `fleet/part5/w8/vision-ledger.jsonl`.

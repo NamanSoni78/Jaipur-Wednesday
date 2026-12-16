@@ -28,7 +28,7 @@ export const CAMERAS = [
   // === 12 Z11 KISHAN BAGH, CHARAN MANDIR, AMBIKA VAN & GARH GANESH ===
   { id: "z11_c10_5_trail", zone: "z11", chunk: "c10_5", group: "z11", pos: "212,-1636", alt: "2.2", heading: "330", pitch: "0", desc: "Ambika Van Charan Mandir North Trailhead chhatri & ridge path" },
   { id: "z11_c10_5_road", zone: "z11", chunk: "c10_5", group: "z11", pos: "352,-1730", alt: "2.2", heading: "198", pitch: "-5", desc: "Nahargarh Road c10_5 carriageway & hillside retaining edge" },
-  { id: "z11_c10_6_mandir", zone: "z11", chunk: "c10_6", group: "z11", pos: "210,-1492", alt: "2.4", heading: "0", pitch: "4", desc: "Charan Mandir (S-RJ-152) shikhara, mandapa & pradakshina" },
+  { id: "z11_c10_6_mandir", zone: "z11", chunk: "c10_6", group: "z11", pos: "204,-1498", alt: "2.4", heading: "18", pitch: "4", desc: "Charan Mandir (S-RJ-152) shikhara, mandapa & pradakshina" },
   { id: "z11_c10_6_road", zone: "z11", chunk: "c10_6", group: "z11", pos: "288,-1588", alt: "2.2", heading: "208", pitch: "-4", desc: "Nahargarh Road c10_6 crest curve & compound walls" },
   { id: "z11_c10_7_dhani", zone: "z11", chunk: "c10_7", group: "z11", pos: "145,-1184", alt: "2.2", heading: "210", pitch: "-4", desc: "Nahargarh Ridge Dhani road & foothill cottages" },
   { id: "z11_c11_5_overlook", zone: "z11", chunk: "c11_5", group: "z11", pos: "446,-1934", alt: "2.4", heading: "260", pitch: "0", desc: "Khazana / Man Sagar 3-chhatri overlook crest" },
@@ -37,7 +37,7 @@ export const CAMERAS = [
   { id: "z11_c11_6_viewpt", zone: "z11", chunk: "c11_6", group: "z11", pos: "750,-1340", alt: "2.2", heading: "38", pitch: "0", desc: "Kishan Bagh Man Sagar dome4 lakeside viewpoint" },
   { id: "z11_c11_6_garden", zone: "z11", chunk: "c11_6", group: "z11", pos: "696,-1236", alt: "2.2", heading: "42", pitch: "0", desc: "Kishan Bagh garden pavilion & stone-paved paths" },
   { id: "z11_c11_7_steps", zone: "z11", chunk: "c11_7", group: "z11", pos: "676,-908", alt: "2.2", heading: "305", pitch: "6", desc: "Garh Ganesh 365-step pilgrim ridge archway & stair climb" },
-  { id: "z11_c11_7_shrine", zone: "z11", chunk: "c11_7", group: "z11", pos: "470,-842", alt: "2.4", heading: "240", pitch: "-2", desc: "Garh Ganesh spur shrine & ridge terrace" },
+  { id: "z11_c11_7_shrine", zone: "z11", chunk: "c11_7", group: "z11", pos: "660,-1134", alt: "2.2", heading: "0", pitch: "0", desc: "Garh Ganesh lower ridge shrine & sandstone terrace" },
 
   // === 14 Z15 BRAHMAPURI STREETS, INTERSECTIONS & GROUND ===
   { id: "z15_c10_8_road", zone: "z15", chunk: "c10_8", group: "z15", pos: "305,-651", alt: "2.2", heading: "75", pitch: "-3", desc: "Gaitor West residential arterial & compound walls" },
@@ -58,7 +58,7 @@ export const CAMERAS = [
   // === 10 PART-4 DEBT CLOSEUPS (kitchen_bath, micro_details, market) ===
   { id: "debt_kb_01", zone: "z11", chunk: "c10_6", group: "debt", pos: "204,-1504", alt: "1.6", heading: "35", pitch: "-12", desc: "Debt closeup (kitchen_bath): Charan Mandir dharamshala wash basin & water vessel" },
   { id: "debt_kb_02", zone: "z11", chunk: "c11_6", group: "debt", pos: "700,-1230", alt: "1.6", heading: "45", pitch: "-12", desc: "Debt closeup (kitchen_bath): Kishan Bagh courtyard brass tap & wash station" },
-  { id: "debt_kb_03", zone: "z15", chunk: "c10_8", group: "debt", pos: "386,-518", alt: "1.6", heading: "15", pitch: "-12", desc: "Debt closeup (kitchen_bath): Gaitor Priests' Quarter ablution sink & chulha alcove" },
+  { id: "debt_kb_03", zone: "z15", chunk: "c10_8", group: "debt", pos: "418,-448", alt: "1.6", heading: "270", pitch: "-12", desc: "Debt closeup (kitchen_bath): Gaitor Priests' Quarter ablution sink & chulha alcove" },
   { id: "debt_kb_04", zone: "z15", chunk: "c11_9", group: "debt", pos: "514,-234", alt: "1.6", heading: "280", pitch: "-12", desc: "Debt closeup (kitchen_bath): Brahmapuri haveli courtyard brass washbasin & storage" },
   { id: "debt_micro_01", zone: "z15", chunk: "c11_8", group: "debt", pos: "412,-420", alt: "1.4", heading: "300", pitch: "-14", desc: "Debt closeup (micro_details): Gaitor Great Chhatri brass diyas, garlands & incense" },
   { id: "debt_micro_02", zone: "z11", chunk: "c10_6", group: "debt", pos: "208,-1506", alt: "1.5", heading: "15", pitch: "-12", desc: "Debt closeup (micro_details): Charan Mandir bell frame, brass kalash & offering bowls" },

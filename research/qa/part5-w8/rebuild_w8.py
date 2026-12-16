@@ -341,21 +341,22 @@ def main():
     # 4d. Continuous Jaipur Terracotta-Pink & Sandstone Compound Perimeter Wall around Gaitor
     # Spacing 8.45m (> 8.26m bbox -> zero overlap, seamless visual enclosure with pilasters)
     # West wall (x=368, z=-464..-398, rotY=90)
-    for wz in range(-462, -396, 9):
+    w_vars = ["jaipur_pink", "terracotta_geru", "jaipur_pink", "ochre_haveli"]
+    for wi, wz in enumerate(range(-462, -396, 9)):
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", 368.0, hm.height(368.0, wz), float(wz),
-                 rotY=90.0, variant="jaipur_pink", note="p5w8:gaitor_wall_w")
+                 rotY=90.0 + ((wi % 3) - 1) * 0.6, variant=w_vars[wi % len(w_vars)], note="p5w8:gaitor_wall_w")
     # East wall (x=440, z=-462..-404, rotY=90) — leave ceremonial opening at z=-400..-392 for Gaitor Pol
-    for wz in range(-462, -406, 9):
+    for wi, wz in enumerate(range(-462, -406, 9)):
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", 440.0, hm.height(440.0, wz), float(wz),
-                 rotY=90.0, variant="jaipur_pink", note="p5w8:gaitor_wall_e")
+                 rotY=90.0 + ((wi % 3) - 1) * 0.6, variant=w_vars[(wi + 1) % len(w_vars)], note="p5w8:gaitor_wall_e")
     # South wall (z=-394, x=374..422, rotY=0) — leaves Gaitor Pol opening at x=426..438
-    for wx in [374, 383, 411, 420]:
+    for wi, wx in enumerate([374, 383, 411, 420]):
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", float(wx), hm.height(wx, -394.0), -394.0,
-                 rotY=0.0, variant="jaipur_pink", note="p5w8:gaitor_wall_s")
+                 rotY=((wi % 3) - 1) * 0.6, variant=w_vars[wi % len(w_vars)], note="p5w8:gaitor_wall_s")
     # North wall (z=-466, x=374..390 and x=412..436 — open at x=392..406 for ghat_steps!)
-    for wx in [374.0, 383.0, 412.0, 421.0, 430.0]:
+    for wi, wx in enumerate([374.0, 383.0, 412.0, 421.0, 430.0]):
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", wx, hm.height(wx, -466.0), -466.0,
-                 rotY=0.0, variant="jaipur_pink", note="p5w8:gaitor_wall_n")
+                 rotY=((wi % 3) - 1) * 0.6, variant=w_vars[(wi + 2) % len(w_vars)], note="p5w8:gaitor_wall_n")
 
     # 4e. Gaitor Pol Ceremonial Gateway (at 426,-401 framed by gaitor_04 at 432,-396 heading 310)
     add_item(chunks_data, "heritage.haveli.doorway.pol.a", 425.0, hm.height(425.0, -402.0), -402.0,
@@ -371,9 +372,9 @@ def main():
     ]
     lamp_var = best_variant("brass", variants.get("lights.post.heritage.chhatri.a", []))
     diya_var = best_variant("warm", variants.get("lights.festive.diya.row.a", []))
-    for lx, lz in gaitor_lamps:
+    for li, (lx, lz) in enumerate(gaitor_lamps):
         add_item(chunks_data, "lights.post.heritage.chhatri.a", lx, hm.height(lx, lz), lz,
-                 rotY=0.0, variant=lamp_var, note="p5w8:gaitor_lamp")
+                 rotY=float((li * 41) % 360), variant=lamp_var, note="p5w8:gaitor_lamp")
     for dx, dz, dr in [(408.5, -422.5, 45.0), (398.5, -422.5, 315.0), (403.5, -434.0, 0.0), (398.0, -466.5, 0.0)]:
         add_item(chunks_data, "lights.festive.diya.row.a", dx, hm.height(dx, dz) + 0.06, dz,
                  rotY=dr, variant=diya_var, note="p5w8:gaitor_diya")
@@ -413,10 +414,8 @@ def main():
 
     # 5b. Kishan Bagh Old Baori & Orchard Sandstone Terrace (z11_c11_6_baori at 646,-1380 heading 340 -> NNW)
     # Forward from (646,-1380) heading 340: (-0.342, -0.940) -> +12m = (641.9, -1391.3), +22m = (638.5, -1400.7)
-    add_item(chunks_data, "handmade_p5w8.gaitor.ghat_steps", 642.0, hm.height(642.0, -1391.0), -1391.0,
-             rotY=160.0, variant="baori_buff", note="p5w8:baori_steps")
-    add_item(chunks_data, "handmade_p5w8.gaitor.kund_basin", 638.5, hm.height(638.5, -1402.0), -1402.0,
-             rotY=340.0, variant="baori_emerald", note="p5w8:baori_kund")
+    add_item(chunks_data, "handmade_p5w8.wall.retaining_terrace_8m", 640.0, hm.height(640.0, -1394.0) - 0.3, -1394.0,
+             rotY=70.0, variant="aravalli_stone", note="p5w8:baori_retaining")
     add_item(chunks_data, "handmade_p5w8.gaitor.marble_chhatri_pavilion", 633.0, hm.height(633.0, -1413.0), -1413.0,
              rotY=20.0, variant="warm_sandstone", note="p5w8:baori_chhatri")
     add_item(chunks_data, "handmade_p5w8.gaitor.courtyard_flagstone", 645.0, hm.height(645.0, -1382.0) - 0.015, -1382.0,
@@ -453,7 +452,18 @@ def main():
              rotY=215.0, variant="aravalli_stone", note="p5w8:gg_retaining2")
     add_item(chunks_data, "handmade_p5w8.gaitor.marble_chhatri_pavilion", 654.0, hm.height(654.0, -923.0), -923.0,
              rotY=305.0, variant="warm_sandstone", note="p5w8:gg_chhatri")
-    for lx, lz in [(671.0, -914.0), (666.0, -908.0), (659.0, -917.0), (464.0, -846.0), (212.0, -1644.0), (440.0, -1934.0)]:
+    # 5d-2. Garh Ganesh Lower Ridge Shrine Terrace (z11_c11_7_shrine at 660,-1134 heading 0 -> North -Z)
+    add_item(chunks_data, "handmade_p5w8.gaitor.courtyard_flagstone", 660.0, hm.height(660.0, -1144.0) - 0.015, -1144.0,
+             rotY=0.0, variant="gaitor_sandstone", note="p5w8:shrine_paving")
+    add_item(chunks_data, "handmade_p5w8.gaitor.marble_chhatri_pavilion", 660.0, hm.height(660.0, -1146.0), -1146.0,
+             rotY=0.0, variant="warm_sandstone", note="p5w8:shrine_chhatri")
+    add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", 660.0, hm.height(660.0, -1153.0), -1153.0,
+             rotY=0.0, variant="terracotta_geru", note="p5w8:shrine_wall")
+    for tx, tz in [(651.0, -1145.0), (669.0, -1145.0)]:
+        add_item(chunks_data, "vegetation.tree.mango.orchard", tx, hm.height(tx, tz), tz,
+                 rotY=30.0, variant=best_variant("default", variants.get("vegetation.tree.mango.orchard", [])),
+                 note="p5w8:shrine_tree")
+    for lx, lz in [(655.0, -1140.0), (665.0, -1140.0), (671.0, -914.0), (666.0, -908.0), (659.0, -917.0), (464.0, -846.0), (212.0, -1644.0), (440.0, -1934.0)]:
         add_item(chunks_data, "lights.post.heritage.chhatri.a", lx, hm.height(lx, lz), lz,
                  rotY=0.0, variant=lamp_var, note="p5w8:z11_lamp")
 
@@ -467,29 +477,49 @@ def main():
     # ------------------------------------------------------------------
     # PASS 6: Z15 BRAHMAPURI PLAZAS, CONTINUOUS WALLS & WARM NIGHT LAMPS
     # ------------------------------------------------------------------
-    # Dressed red-sandstone chowk paving pads across key Brahmapuri plazas (eliminates bare grey dirt)
-    plaza_centers = [
-        # South Brahmapuri Heritage Bazaar (z15_c11_10_bazaar 484,136 h=136 -> SE)
-        (492.0, 144.0, 136.0, "bazaar_redstone"),
-        (500.0, 152.0, 136.0, "bazaar_redstone"),
-        (482.0, 146.0, 136.0, "kota_slate"),
-        # Tanaji Marg (z15_c11_10_tanaji 415,86 h=338 -> NNW)
-        (411.0, 75.0, 338.0, "bazaar_redstone"),
-        # Brahmpuri Murtikar & Core (z15_c11_9_murtikar 519,-240; z15_c11_9_core 453,-114)
-        (511.0, -247.0, 310.0, "bazaar_redstone"),
-        (449.0, -124.0, 336.0, "bazaar_redstone"),
-        (771.0, -371.0, 145.0, "kota_slate"),
-        # New Rambah Rd & Upper Brahmapuri
-        (188.0, 110.0, 205.0, "kota_slate"),
-        (402.0, 296.0, 84.0, "bazaar_redstone"),
-        (366.0, -13.0, 250.0, "kota_slate"),
-        (354.0, -195.0, 60.0, "bazaar_redstone"),
-        (545.0, -534.0, 178.0, "kota_slate"),
-        (316.0, -654.0, 75.0, "bazaar_redstone"),
+    # Quality Pass 2: Replace sloped flat 10m slabs (which caused diagonal terrain-clipping)
+    # with authentic Jaipur street-life ensembles seated directly on groundOverrides stone paving!
+    street_life = [
+        # Brahmapuri Core plaza (z15_c11_9_core at 453,-114 h=336 -> NNW)
+        ("vegetation.tree.peepal.courtyard", 446.5, -128.0, 25.0),
+        ("market.cart.chaat.golgappa.a", 450.5, -125.0, 155.0),
+        ("market.cart.bangle.a", 444.0, -122.0, 120.0),
+        ("vehicles.scooter.activa.a", 454.5, -121.0, 210.0),
+        ("street.bench.castiron.garden.a", 448.0, -129.0, 336.0),
+        ("lights.festive.diya.rangoli.a", 449.5, -122.5, 0.0),
+        # Murtikar Square (z15_c11_9_murtikar at 519,-240 h=310 -> NW)
+        ("vegetation.tree.neem.mature", 507.0, -251.0, 42.0),
+        ("market.cart.bicycle.fruit.a", 513.5, -246.5, 130.0),
+        ("market.display.brass.table.a", 510.0, -249.0, 140.0),
+        ("street.bench.castiron.garden.a", 515.0, -249.5, 310.0),
+        ("lights.festive.diya.row.a", 512.0, -244.5, 310.0),
+        # Upper Brahmapuri Terrace (z15_c10_9_terrace at 346,-199 h=60 -> ENE)
+        ("vegetation.tree.gulmohar.mature", 357.0, -193.0, 60.0),
+        ("market.cart.chai.tapri.b", 355.0, -196.5, 240.0),
+        ("street.bench.castiron.garden.a", 352.5, -194.0, 60.0),
+        ("lights.festive.diya.row.a", 353.0, -197.0, 60.0),
+        # Mangala Overlook (z15_c11_8_mangala at 545,-524 h=178 -> South)
+        ("vegetation.tree.neem.mature", 552.0, -535.0, 15.0),
+        ("vegetation.tree.gulmohar.mature", 538.0, -535.0, 75.0),
+        ("street.bench.castiron.garden.a", 548.0, -532.0, 178.0),
+        # South Brahmapuri Heritage Bazaar (z15_c11_10_bazaar at 484,136 h=136 -> SE)
+        ("vegetation.tree.neem.mature", 501.0, 151.0, 88.0),
+        ("market.cart.coconut.a", 495.5, 146.0, 316.0),
+        ("market.cart.bangle.b", 491.0, 149.0, 300.0),
+        ("vehicles.auto.beater.a", 498.0, 143.0, 225.0),
+        # Brahmapuri East (z15_c11_9_east at 764,-380 h=145 -> SE)
+        ("vegetation.tree.peepal.courtyard", 774.0, -370.0, 50.0),
+        ("market.cart.bicycle.veg.a", 770.5, -372.0, 325.0),
+        ("street.bench.castiron.garden.a", 768.0, -373.5, 145.0),
+        # New Rambah Square (z15_c10_10_rambah at 192,118 h=205 -> SSW)
+        ("vegetation.tree.neem.mature", 185.0, 108.0, 110.0),
+        ("market.cart.chai.tapri.a", 189.0, 110.5, 25.0),
+        ("vehicles.scooter.activa.a", 186.5, 113.0, 160.0),
     ]
-    for px, pz, prot, pvar in plaza_centers:
-        add_item(chunks_data, "handmade_p5w8.bazaar.plaza_paving_10m", px, hm.height(px, pz), pz,
-                 rotY=prot, variant=pvar, note="p5w8:z15_plaza")
+    for sref, sx, sz, srot in street_life:
+        if sref in variants:
+            svar = best_variant("default", variants.get(sref, []))
+            add_item(chunks_data, sref, sx, hm.height(sx, sz), sz, rotY=srot, variant=svar, note="p5w8:street_life")
 
     # Continuous Jaipur compound walls closing exposed dirt flanks at South Brahmapuri Bazaar & New Rambah
     bazaar_walls = [
@@ -519,7 +549,7 @@ def main():
     for i, (lx, lz) in enumerate(z15_lamps):
         lref = "lights.post.heritage.chhatri.a" if i % 2 == 0 else "lights.post.sodium.bazaar.a"
         lvar = lamp_var if i % 2 == 0 else bazaar_lamp_var
-        add_item(chunks_data, lref, lx, hm.height(lx, lz), lz, rotY=0.0, variant=lvar, note="p5w8:street_lamp")
+        add_item(chunks_data, lref, lx, hm.height(lx, lz), lz, rotY=float((i * 47) % 360), variant=lvar, note="p5w8:street_lamp")
 
     # ------------------------------------------------------------------
     # PASS 7: STAGE ALL 10 PART-4 DEBT CLOSEUPS IN-SITU (kitchen_bath, micro_details, market)
@@ -541,8 +571,8 @@ def main():
             ("kitchen_bath.storage.matka_set_stand_ladle.a", 3.9, 0.9, 190.0),
             ("kitchen_bath.bath.tap_longbody_brass.a", 4.1, -0.6, 180.0),
         ]),
-        # debt_kb_03: Gaitor Priests' Quarter ablution sink & chulha alcove (386,-518 h=15)
-        (386.0, -518.0, 15.0, [
+        # debt_kb_03: Gaitor Priests' Quarter ablution sink & chulha alcove (418,-448 h=270)
+        (418.0, -448.0, 270.0, [
             ("kitchen_bath.gas.chulha_mud_double.a", 3.8, -0.6, 180.0),
             ("kitchen_bath.storage.matka_set_stand_ladle.a", 3.9, 0.6, 180.0),
             ("kitchen_bath.storage.masala_dabba_brass.a", 3.2, 0.0, 160.0),
@@ -564,8 +594,9 @@ def main():
         ]),
         # debt_micro_02: Charan Mandir utility & kitchen wall details (208,-1506 h=15)
         (208.0, -1506.0, 15.0, [
-            ("micro_details.bundle.chulha_kitchen_wall.a", 3.8, -0.5, 180.0),
-            ("micro_details.bundle.gali_utility_wall.a", 4.0, 0.7, 180.0),
+            ("handmade_p5w8.wall.jaipur_compound_8m", 4.25, 0.0, 0.0),
+            ("micro_details.bundle.chulha_kitchen_wall.a", 3.85, -0.5, 180.0),
+            ("micro_details.bundle.gali_utility_wall.a", 3.85, 0.7, 180.0),
             ("micro_details.ground.drain_cover.iron_grate.a", 3.1, 0.1, 0.0),
             ("lights.festive.diya.row.a", 3.5, -0.8, 180.0),
         ]),
