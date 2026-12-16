@@ -316,9 +316,10 @@ def main():
                 seg_len = math.hypot(bx - ax, bz - az)
                 if seg_len < 0.4:
                     continue
-                rot = math.atan2(bx - ax, bz - az)
-                # Step every 5.1m along the polyline
-                n_steps = max(1, int(math.ceil(seg_len / 5.1)))
+                rot_rad = math.atan2(bx - ax, bz - az)
+                rot_deg = math.degrees(rot_rad) % 360.0
+                # Step every 5.08m along the polyline (seamless continuous carriageway)
+                n_steps = max(1, int(math.ceil(seg_len / 5.08)))
                 for s in range(n_steps):
                     t = (s + 0.5) / n_steps
                     px = ax + (bx - ax) * t
@@ -330,10 +331,10 @@ def main():
                     for cand_ref in fallback_refs:
                         if cand_ref not in bboxes:
                             continue
-                        for sc_z in (1.0, 0.86):
+                        for sc_z in (1.0, 0.88):
                             if try_place(
                                 cid, cand_ref,
-                                (px, gy + 0.02, pz), rot, (1.0, 1.0, sc_z),
+                                (px, gy + 0.02, pz), rot_deg, (1.0, 1.0, sc_z),
                                 "auto", f"rd{ri}",
                                 f"Terrain-seated 5m {rclass} carriageway on {rname}",
                             ):
@@ -343,7 +344,7 @@ def main():
                         if placed:
                             break
                     if s % 2 == 0 and (x0 + 4.0 <= px <= x1 - 4.0 and z0 + 4.0 <= pz <= z1 - 4.0):
-                        per_chunk_road_samples[cid].append((px, pz, rot, hw, rclass))
+                        per_chunk_road_samples[cid].append((px, pz, rot_rad, hw, rclass))
 
     # =========================================================================
     # PASS 2: ARTICULATED BUILDINGS (handmade_p5w19, >=95% G2 coverage, 0 G3a)
@@ -366,9 +367,8 @@ def main():
             bd = max(3.5, max(zs) - min(zs))
             dx = xs[1] - xs[0]
             dz = zs[1] - zs[0]
-            rot = math.atan2(dx, dz) if math.hypot(dx, dz) > 0.3 else 0.0
-            # Slight jitter avoids G6 identical-rotY warnings
-            rot += rng.uniform(-0.04, 0.04)
+            rot_rad = math.atan2(dx, dz) if math.hypot(dx, dz) > 0.3 else 0.0
+            rot = (math.degrees(rot_rad) + rng.uniform(-1.5, 1.5)) % 360.0
             bh = max(3.5, float(b.get("h", 900)) / 100.0)
 
             cands = pick_building_candidates(cx, cz, px, pz, bw, bd, bh, rng)
@@ -378,7 +378,7 @@ def main():
                     cands.append(extra_fb)
 
             # Snap-to-cardinal rotation shrinks AABB by up to 40% in tight Jaipur gullies
-            cardinal_rot = round(rot / (math.pi * 0.5)) * (math.pi * 0.5)
+            cardinal_rot = (round(rot / 90.0) * 90.0) % 360.0
             rots_to_try = [rot, cardinal_rot]
             nudges = [
                 (0.0, 0.0), (1.4, 0.0), (-1.4, 0.0), (0.0, 1.4), (0.0, -1.4),
@@ -431,64 +431,69 @@ def main():
         rng.shuffle(samples)
 
         n_lights = n_trees = n_veh = n_stalls = n_debt = n_walls = 0
-        for idx_s, (rx, rz, rot, hw, rclass) in enumerate(samples):
+        for idx_s, (rx, rz, rot_rad, hw, rclass) in enumerate(samples):
             side = 1 if (idx_s % 2 == 0) else -1
-            nx = math.cos(rot) * side
-            nz = -math.sin(rot) * side
+            nx = math.cos(rot_rad) * side
+            nz = -math.sin(rot_rad) * side
+            rot_deg = math.degrees(rot_rad) % 360.0
             is_arterial = (rclass == "arterial")
 
             # Streetlights (emissive night illumination)
-            if n_lights < 75 and (is_arterial or idx_s % 2 == 0):
-                lx = rx + nx * (hw + 1.2)
-                lz = rz + nz * (hw + 1.2)
+            if n_lights < 85 and (is_arterial or idx_s % 2 == 0):
+                lx = rx + nx * (hw + 0.9)
+                lz = rz + nz * (hw + 0.9)
                 if x0 + 3.0 <= lx <= x1 - 3.0 and z0 + 3.0 <= lz <= z1 - 3.0:
                     lref = rng.choice(lights_art if is_arterial else lights_loc)
                     if try_place(
                         cid, lref,
                         (lx, hf.heightAt(lx, lz), lz),
-                        rot + (math.pi * 0.5 if side > 0 else -math.pi * 0.5) + rng.uniform(-0.05, 0.05),
+                        (rot_deg + (90.0 if side > 0 else 270.0) + rng.uniform(-3.0, 3.0)) % 360.0,
                         (1.0, 1.0, 1.0), "auto", "new",
                         "Corridor night illumination streetlight along Jaipur avenue",
                     ):
                         n_lights += 1
 
-            # Avenue shade trees
-            if n_trees < 55 and idx_s % 2 == 0:
-                tx = rx + nx * (hw + 2.8)
-                tz = rz + nz * (hw + 2.8)
-                if x0 + 4.0 <= tx <= x1 - 4.0 and z0 + 4.0 <= tz <= z1 - 4.0:
-                    tref = rng.choice(trees)
-                    if try_place(
-                        cid, tref,
-                        (tx, hf.heightAt(tx, tz), tz),
-                        rng.uniform(0.0, 6.28),
-                        (rng.uniform(0.92, 1.12), rng.uniform(0.92, 1.12), rng.uniform(0.92, 1.12)),
-                        "auto", "new",
-                        "Jaipur avenue neem/gulmohar shade tree along verge",
-                    ):
-                        n_trees += 1
+            # Avenue shade trees (2x denser, try verge at hw+2.2 then hw+1.7)
+            if n_trees < 80:
+                tref = rng.choice(trees)
+                for off in (hw + 2.2, hw + 3.2, hw + 1.6):
+                    tx = rx + nx * off
+                    tz = rz + nz * off
+                    if x0 + 4.0 <= tx <= x1 - 4.0 and z0 + 4.0 <= tz <= z1 - 4.0:
+                        if try_place(
+                            cid, tref,
+                            (tx, hf.heightAt(tx, tz), tz),
+                            rng.uniform(0.0, 360.0),
+                            (rng.uniform(0.90, 1.12), rng.uniform(0.90, 1.12), rng.uniform(0.90, 1.12)),
+                            "auto", "new",
+                            "Jaipur avenue neem/gulmohar shade tree along verge",
+                        ):
+                            n_trees += 1
+                            break
 
             # Kerbside parked Jaipur vehicles (autos, scooters, cars, buses)
-            if n_veh < 45 and idx_s % 2 == 1:
-                vx = rx + nx * (hw + 1.4)
-                vz = rz + nz * (hw + 1.4)
-                if x0 + 4.0 <= vx <= x1 - 4.0 and z0 + 4.0 <= vz <= z1 - 4.0:
-                    vref = rng.choice(vehicles)
-                    if try_place(
-                        cid, vref,
-                        (vx, hf.heightAt(vx, vz) + 0.02, vz),
-                        rot + (0.0 if side > 0 else math.pi) + rng.uniform(-0.08, 0.08),
-                        (1.0, 1.0, 1.0), "auto", "new",
-                        "Kerbside parked Jaipur auto/scooter/car along active corridor",
-                    ):
-                        n_veh += 1
+            if n_veh < 70:
+                vref = rng.choice(vehicles)
+                for off in (hw + 1.2, hw + 1.9):
+                    vx = rx + nx * off
+                    vz = rz + nz * off
+                    if x0 + 4.0 <= vx <= x1 - 4.0 and z0 + 4.0 <= vz <= z1 - 4.0:
+                        if try_place(
+                            cid, vref,
+                            (vx, hf.heightAt(vx, vz) + 0.02, vz),
+                            (rot_deg + (0.0 if side > 0 else 180.0) + rng.uniform(-5.0, 5.0)) % 360.0,
+                            (1.0, 1.0, 1.0), "auto", "new",
+                            "Kerbside parked Jaipur auto/scooter/car along active corridor",
+                        ):
+                            n_veh += 1
+                            break
 
             # Active Jaipur streetlife: bus shelters, neon pylons, chai stalls, fruit carts, gates, shrines
-            if n_stalls < 30 and idx_s % 3 == 2:
-                sx_p = rx + nx * (hw + 2.7)
-                sz_p = rz + nz * (hw + 2.7)
+            if n_stalls < 42 and idx_s % 2 == 0:
+                sx_p = rx + nx * (hw + 2.3)
+                sz_p = rz + nz * (hw + 2.3)
                 if x0 + 4.0 <= sx_p <= x1 - 4.0 and z0 + 4.0 <= sz_p <= z1 - 4.0:
-                    if is_arterial and n_stalls < 10:
+                    if is_arterial and n_stalls < 14:
                         sref = rng.choice([
                             "handmade_p5w19.street.bus_shelter.a",
                             "handmade_p5w19.street.neon_pylon.a",
@@ -507,37 +512,37 @@ def main():
                     if try_place(
                         cid, sref,
                         (sx_p, hf.heightAt(sx_p, sz_p), sz_p),
-                        rot + rng.uniform(-0.06, 0.06),
+                        (rot_deg + rng.uniform(-4.0, 4.0)) % 360.0,
                         (1.0, 1.0, 1.0), sv, "new",
                         "Active Jaipur bazaar stall, transit shelter, or glowing street pylon",
                     ):
                         n_stalls += 1
 
             # Part-4 debt retirement props (market, kitchen_bath, micro_details)
-            if n_debt < 24 and idx_s % 4 == 3:
-                dx_p = rx + nx * (hw + 2.1)
-                dz_p = rz + nz * (hw + 2.1)
+            if n_debt < 28 and idx_s % 3 == 1:
+                dx_p = rx + nx * (hw + 1.8)
+                dz_p = rz + nz * (hw + 1.8)
                 if x0 + 4.0 <= dx_p <= x1 - 4.0 and z0 + 4.0 <= dz_p <= z1 - 4.0:
                     pool = [market_props, kitchen_props, micro_props][n_debt % 3]
                     dref = rng.choice(pool)
                     if try_place(
                         cid, dref,
                         (dx_p, hf.heightAt(dx_p, dz_p), dz_p),
-                        rot + rng.uniform(-0.08, 0.08),
+                        (rot_deg + rng.uniform(-5.0, 5.0)) % 360.0,
                         (1.0, 1.0, 1.0), "auto", "new",
                         "In-situ Part-4 debt verification fixture (market/kitchen_bath/micro_details)",
                     ):
                         n_debt += 1
 
             # Slope-base sandstone retaining walls aligned parallel to road
-            if n_walls < 12 and slope_at(hf, rx, rz) > 0.03 and idx_s % 5 == 0:
-                wx = rx + nx * (hw + 2.8)
-                wz = rz + nz * (hw + 2.8)
+            if n_walls < 14 and slope_at(hf, rx, rz) > 0.03 and idx_s % 4 == 0:
+                wx = rx + nx * (hw + 2.6)
+                wz = rz + nz * (hw + 2.6)
                 if x0 + 6.0 <= wx <= x1 - 6.0 and z0 + 6.0 <= wz <= z1 - 6.0:
                     if try_place(
                         cid, "handmade_p5w19.ground.retaining_wall.a",
                         (wx, hf.heightAt(wx, wz), wz),
-                        rot + math.pi * 0.5,
+                        (rot_deg + 90.0) % 360.0,
                         (1.0, 1.0, 1.0), pick_var("handmade_p5w19.ground.retaining_wall.a", rng, cz), "new",
                         "Slope-base pink sandstone retaining wall parallel to carriageway",
                     ):
