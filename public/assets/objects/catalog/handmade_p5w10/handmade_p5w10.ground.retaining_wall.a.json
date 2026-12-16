@@ -1,28 +1,28 @@
 {
   "id": "handmade_p5w10.ground.retaining_wall.a",
-  "label": "Aravalli Battered Stone Retaining Wall",
+  "label": "Aravalli Hillside Stone Retaining Wall with Buttresses",
   "category": "handmade_p5w10",
   "tags": [
     "ground",
-    "retaining_wall",
-    "slope",
+    "wall",
+    "retaining",
     "p5w10",
     "class:hero"
   ],
   "bbox": [
     10.0,
     3.6,
-    1.8
+    2.28
   ],
   "materials": [
     {
-      "color": "#8f7e68",
-      "roughness": 0.94,
+      "color": "#8f7f6b",
+      "roughness": 0.92,
       "metalness": 0.02,
       "tex": "heritage/fort_rubble_a"
     },
     {
-      "color": "#baa58a",
+      "color": "#b79b76",
       "roughness": 0.88,
       "metalness": 0.02,
       "tex": "heritage/sandstone_buff_a"
@@ -32,13 +32,13 @@
     {
       "op": "box",
       "size": [
-        10.0,
-        1.7,
-        1.78
+        9.9,
+        3.2,
+        1.9
       ],
       "pos": [
         0,
-        0.85,
+        1.6,
         0
       ],
       "mat": 0
@@ -47,22 +47,8 @@
       "op": "box",
       "size": [
         10.0,
-        1.5,
-        1.42
-      ],
-      "pos": [
-        0,
-        2.45,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        10.0,
-        0.38,
-        1.56
+        0.36,
+        2.0
       ],
       "pos": [
         0,
@@ -70,19 +56,61 @@
         0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        3.2,
+        0.32
+      ],
+      "pos": [
+        -3.6,
+        1.6,
+        0.95
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        3.2,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        1.6,
+        0.95
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        3.2,
+        0.32
+      ],
+      "pos": [
+        3.6,
+        1.6,
+        0.95
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        10.0,
-        3.4,
-        1.6
+        9.9,
+        3.5,
+        1.95
       ],
       "pos": [
         0,
-        1.7,
+        1.75,
         0
       ],
       "mat": 0
@@ -92,13 +120,13 @@
     {
       "op": "box",
       "size": [
-        10.0,
-        3.4,
-        1.6
+        9.9,
+        3.5,
+        1.95
       ],
       "pos": [
         0,
-        1.7,
+        1.75,
         0
       ],
       "mat": 0
@@ -106,24 +134,17 @@
   ],
   "variants": [
     {
-      "name": "aravalli_stone",
+      "name": "aravalli_rubble",
       "partColors": [
-        "#8f7e68",
-        "#baa58a"
+        "#8f7f6b",
+        "#b79b76"
       ]
     },
     {
       "name": "dressed_sandstone",
       "partColors": [
-        "#a38c6e",
-        "#c9b292"
-      ]
-    },
-    {
-      "name": "rubble_aged",
-      "partColors": [
-        "#7d6f5d",
-        "#a6947c"
+        "#a98e6b",
+        "#c5a77d"
       ]
     }
   ]

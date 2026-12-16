@@ -1,90 +1,62 @@
 {
   "id": "handmade_p5w10.fort.bastion_tower.a",
-  "label": "Nahargarh Fort Octagonal Bastion Tower (Kali Burj)",
+  "label": "Nahargarh Fort Circular Watch Bastion with Crowned Chhatri",
   "category": "handmade_p5w10",
   "tags": [
     "fort",
     "bastion",
-    "kali_burj",
-    "nahargarh",
+    "heritage",
     "p5w10",
-    "emissive",
     "class:hero"
   ],
   "bbox": [
-    8.0,
     10.0,
-    8.0
+    12.94,
+    10.06
   ],
   "materials": [
     {
-      "color": "#948066",
-      "roughness": 0.93,
+      "color": "#b49770",
+      "roughness": 0.9,
       "metalness": 0.02,
       "tex": "heritage/fort_rubble_a"
     },
     {
-      "color": "#d1a66c",
+      "color": "#cfa974",
       "roughness": 0.86,
       "metalness": 0.02,
       "tex": "heritage/sandstone_buff_a"
     },
     {
-      "color": "#e5dac5",
-      "roughness": 0.84,
+      "color": "#7e705d",
+      "roughness": 0.92,
+      "metalness": 0.02,
+      "tex": "heritage/fort_rubble_a"
+    },
+    {
+      "color": "#f0e6d6",
+      "roughness": 0.82,
       "metalness": 0.02,
       "tex": "heritage/lime_plaster_aged_a"
     },
     {
-      "color": "#ffbc5e",
+      "color": "#c99a3c",
       "roughness": 0.35,
-      "metalness": 0.0,
-      "emissive": "#ff962e",
-      "emissiveIntensity": 1.6
+      "metalness": 0.72
     }
   ],
   "parts": [
     {
       "op": "cyl",
       "size": [
-        3.6,
-        3.95,
-        3.0
+        4.6,
+        4.95,
+        4.0
       ],
-      "seg": 8,
+      "seg": 14,
       "pos": [
         0,
-        1.5,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        3.25,
-        3.55,
-        4.4
-      ],
-      "seg": 8,
-      "pos": [
-        0,
-        5.2,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        3.65,
-        3.35,
-        0.55
-      ],
-      "seg": 8,
-      "pos": [
-        0,
-        7.6,
+        2.0,
         0
       ],
       "mat": 2
@@ -92,14 +64,222 @@
     {
       "op": "cyl",
       "size": [
-        3.55,
-        3.55,
-        0.16
+        4.35,
+        4.6,
+        4.0
+      ],
+      "seg": 14,
+      "pos": [
+        0,
+        6.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        4.65,
+        4.45,
+        0.42
+      ],
+      "seg": 14,
+      "pos": [
+        0,
+        8.2,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        4.45,
+        4.55,
+        0.95
+      ],
+      "seg": 14,
+      "pos": [
+        0,
+        8.85,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.897,
+        2.013,
+        0.36
       ],
       "seg": 8,
       "pos": [
         0,
-        7.95,
+        9.13,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        1.402,
+        9.985,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        0.992,
+        9.985,
+        0.992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        9.985,
+        1.402
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        -0.992,
+        9.985,
+        0.992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        -1.402,
+        9.985,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        -0.992,
+        9.985,
+        -0.992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        -0.0,
+        9.985,
+        -1.402
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.35
+      ],
+      "seg": 6,
+      "pos": [
+        0.992,
+        9.985,
+        -0.992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.947,
+        2.277,
+        0.24
+      ],
+      "seg": 8,
+      "pos": [
+        0,
+        10.78,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.518,
+        1.617,
+        0.38
+      ],
+      "seg": 8,
+      "pos": [
+        0,
+        11.08,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        1.452
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        11.48,
         0
       ],
       "mat": 3
@@ -107,109 +287,85 @@
     {
       "op": "cyl",
       "size": [
-        3.45,
-        3.5,
-        1.45
+        0.03,
+        0.14,
+        0.48
       ],
-      "seg": 8,
+      "seg": 6,
       "pos": [
         0,
-        8.75,
+        12.31,
         0
       ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        3.5,
-        3.5,
-        0.55
-      ],
-      "seg": 8,
-      "pos": [
-        0,
-        9.68,
-        0
-      ],
-      "mat": 2
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        3.6,
-        3.95,
-        3.0
+        4.5,
+        4.9,
+        8.8
       ],
-      "seg": 8,
+      "seg": 10,
       "pos": [
         0,
-        1.5,
+        4.4,
         0
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "sphere",
       "size": [
-        3.4,
-        3.55,
-        6.8
+        1.45
       ],
       "seg": 8,
       "pos": [
         0,
-        6.4,
+        10.9,
         0
       ],
-      "mat": 1
+      "mat": 3
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        3.5,
-        3.9,
-        9.8
+        4.5,
+        4.9,
+        9.6
       ],
-      "seg": 6,
+      "seg": 8,
       "pos": [
         0,
-        4.9,
+        4.8,
         0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "variants": [
     {
-      "name": "kali_burj_ochre",
+      "name": "fort_sandstone",
       "partColors": [
-        "#948066",
-        "#d1a66c",
-        "#e5dac5",
-        "#ffbc5e"
+        "#b49770",
+        "#cfa974",
+        "#7e705d",
+        "#f0e6d6",
+        "#c99a3c"
       ]
     },
     {
-      "name": "rubble_stone",
+      "name": "aravalli_rubble",
       "partColors": [
-        "#8a775f",
-        "#b8966b",
-        "#dcd0bc",
-        "#ffae4d"
-      ]
-    },
-    {
-      "name": "palace_sandstone",
-      "partColors": [
-        "#9c876c",
-        "#ddb476",
-        "#eee4d2",
-        "#ffc46b"
+        "#9c8971",
+        "#ba9e78",
+        "#746858",
+        "#ece2d2",
+        "#c99a3c"
       ]
     }
   ]

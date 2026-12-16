@@ -1,69 +1,73 @@
 {
   "id": "handmade_p5w10.bldg.bazaar_kiosk.a",
-  "label": "Compact Jaipur Corner Shop Kiosk (1F)",
+  "label": "Jaipur Corner Bazaar Shop Kiosk with Awning & Signboard",
   "category": "handmade_p5w10",
   "tags": [
     "building",
-    "shop",
+    "kiosk",
     "bazaar",
-    "compact",
     "p5w10",
     "emissive",
     "class:hero"
   ],
   "bbox": [
-    3.6,
-    3.8,
-    3.6
+    4.5,
+    4.2,
+    5.79
   ],
   "materials": [
     {
-      "color": "#c97966",
+      "color": "#c8775f",
       "roughness": 0.86,
       "metalness": 0.02,
-      "tex": "theme/plaster_jaipur_pink_fresh"
+      "tex": "heritage/sandstone_pink_a"
     },
     {
-      "color": "#e9dfd0",
+      "color": "#e8dfd2",
       "roughness": 0.84,
       "metalness": 0.02,
-      "tex": "theme/plaster_chuna_fresh"
+      "tex": "heritage/lime_plaster_aged_a"
     },
     {
-      "color": "#2f3942",
-      "roughness": 0.65,
-      "metalness": 0.45
+      "color": "#261f1a",
+      "roughness": 0.9,
+      "metalness": 0.04
     },
     {
-      "color": "#ffd27d",
-      "roughness": 0.25,
+      "color": "#ffc670",
+      "roughness": 0.3,
       "metalness": 0.0,
-      "emissive": "#ffaa3b",
-      "emissiveIntensity": 1.8
+      "emissive": "#ff9e38",
+      "emissiveIntensity": 2.0
     },
     {
-      "color": "#7c7770",
+      "color": "#7b756d",
       "roughness": 0.92,
       "metalness": 0.02,
       "tex": "theme/concrete_raw_weathered"
     },
     {
-      "color": "#a84432",
-      "roughness": 0.8,
-      "metalness": 0.04
+      "color": "#28617a",
+      "roughness": 0.65,
+      "metalness": 0.3
+    },
+    {
+      "color": "#c9462c",
+      "roughness": 0.82,
+      "metalness": 0.02
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        3.54,
-        0.36,
-        3.54
+        4.3,
+        0.4,
+        4.0
       ],
       "pos": [
         0,
-        0.18,
+        0.2,
         0
       ],
       "mat": 4
@@ -71,13 +75,13 @@
     {
       "op": "box",
       "size": [
-        3.36,
-        2.92,
-        3.36
+        3.9,
+        2.9,
+        3.6
       ],
       "pos": [
         0,
-        1.82,
+        1.85,
         0
       ],
       "mat": 0
@@ -85,69 +89,102 @@
     {
       "op": "box",
       "size": [
-        2.3,
-        2.15,
-        0.12
+        2.7,
+        1.85,
+        0.14
       ],
       "pos": [
         0,
-        1.45,
-        1.7
+        1.72,
+        1.84
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        1.85,
-        1.45,
-        0.05
+        2.2,
+        1.4,
+        0.06
       ],
       "pos": [
         0,
-        1.45,
-        1.73
+        1.72,
+        1.9
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        2.8,
-        0.38,
-        0.12
-      ],
-      "pos": [
-        0,
-        2.74,
-        1.7
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        3.3,
+        2.9,
         0.14,
+        0.45
+      ],
+      "pos": [
+        0,
+        1.02,
+        2.08
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.8,
+        0.62,
         0.16
       ],
       "pos": [
         0,
-        2.98,
-        1.72
+        3.02,
+        1.95
       ],
       "mat": 5
     },
     {
       "op": "box",
       "size": [
-        3.52,
-        0.16,
-        3.52
+        3.3,
+        0.38,
+        0.05
       ],
       "pos": [
         0,
-        3.3,
+        3.02,
+        2.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.1,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        0,
+        2.55,
+        2.38
+      ],
+      "mat": 6,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        4.3,
+        0.18,
+        4.0
+      ],
+      "pos": [
+        0,
+        3.42,
         0
       ],
       "mat": 1
@@ -155,55 +192,41 @@
     {
       "op": "box",
       "size": [
-        3.24,
-        0.1,
-        3.24
+        4.0,
+        0.46,
+        0.2
       ],
       "pos": [
         0,
-        3.42,
-        0
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        3.44,
-        0.36,
-        0.18
-      ],
-      "pos": [
-        0,
-        3.6,
-        1.64
+        3.74,
+        1.78
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        3.44,
-        0.36,
-        0.18
+        4.0,
+        0.46,
+        0.2
       ],
       "pos": [
         0,
-        3.6,
-        -1.64
+        3.74,
+        -1.78
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.18,
-        0.36,
-        3.1
+        0.2,
+        0.46,
+        3.4
       ],
       "pos": [
-        1.64,
-        3.6,
+        1.92,
+        3.74,
         0
       ],
       "mat": 0
@@ -211,13 +234,13 @@
     {
       "op": "box",
       "size": [
-        0.18,
-        0.36,
-        3.1
+        0.2,
+        0.46,
+        3.4
       ],
       "pos": [
-        -1.64,
-        3.6,
+        -1.92,
+        3.74,
         0
       ],
       "mat": 0
@@ -227,41 +250,13 @@
     {
       "op": "box",
       "size": [
-        3.54,
-        0.36,
-        3.54
-      ],
-      "pos": [
-        0,
-        0.18,
-        0
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        3.42,
-        3.2,
-        3.42
+        4.1,
+        3.9,
+        3.8
       ],
       "pos": [
         0,
         1.95,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        3.48,
-        0.36,
-        3.48
-      ],
-      "pos": [
-        0,
-        3.6,
         0
       ],
       "mat": 0
@@ -271,13 +266,13 @@
     {
       "op": "box",
       "size": [
-        3.48,
-        3.76,
-        3.48
+        4.1,
+        3.9,
+        3.8
       ],
       "pos": [
         0,
-        1.88,
+        1.95,
         0
       ],
       "mat": 0
@@ -285,36 +280,39 @@
   ],
   "variants": [
     {
-      "name": "kiosk_pink",
+      "name": "pink_kirana",
       "partColors": [
-        "#c97966",
-        "#e9dfd0",
-        "#2f3942",
-        "#ffd27d",
-        "#7c7770",
-        "#a84432"
+        "#c8775f",
+        "#e8dfd2",
+        "#261f1a",
+        "#ffc670",
+        "#7b756d",
+        "#28617a",
+        "#c9462c"
       ]
     },
     {
-      "name": "kiosk_ochre",
+      "name": "ochre_chai",
       "partColors": [
-        "#d19c63",
-        "#ece2d3",
-        "#2f3942",
-        "#ffc96e",
-        "#7c7770",
-        "#2f6b5c"
+        "#d1a266",
+        "#efe5d5",
+        "#261f1a",
+        "#ffc670",
+        "#7b756d",
+        "#2b6948",
+        "#c9462c"
       ]
     },
     {
-      "name": "kiosk_cream",
+      "name": "blue_paan",
       "partColors": [
-        "#dfd4c1",
-        "#f0e8da",
-        "#34414d",
-        "#ffd88a",
-        "#7c7770",
-        "#3a5678"
+        "#b8cad8",
+        "#edf1f5",
+        "#261f1a",
+        "#ffd085",
+        "#7b756d",
+        "#7d2c2c",
+        "#28617a"
       ]
     }
   ]

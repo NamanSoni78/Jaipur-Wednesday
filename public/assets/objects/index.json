@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T12:48:07+00:00",
+  "generatedAt": "2026-12-16T07:57:18+00:00",
   "categories": {
     "decor": {
       "count": 397,
@@ -1243,12 +1243,14 @@
       ]
     },
     "handmade_p5w10": {
-      "count": 14,
+      "count": 16,
       "ids": [
+        "handmade_p5w10.bldg.bazaar_arcade_wide.a",
         "handmade_p5w10.bldg.bazaar_kiosk.a",
         "handmade_p5w10.bldg.chuna_mohalla.a",
         "handmade_p5w10.bldg.foothill_house.a",
         "handmade_p5w10.bldg.fort_palace.a",
+        "handmade_p5w10.bldg.jhotwara_flat_4f.a",
         "handmade_p5w10.bldg.mohalla_compact.a",
         "handmade_p5w10.bldg.ochre_haveli.a",
         "handmade_p5w10.bldg.pink_bazaar.a",
@@ -36572,39 +36574,62 @@
         36
       ]
     },
-    "handmade_p5w10.bldg.bazaar_kiosk.a": {
-      "id": "handmade_p5w10.bldg.bazaar_kiosk.a",
+    "handmade_p5w10.bldg.bazaar_arcade_wide.a": {
+      "id": "handmade_p5w10.bldg.bazaar_arcade_wide.a",
       "category": "handmade_p5w10",
-      "label": "Compact Jaipur Corner Shop Kiosk (1F)",
+      "label": "Wide 4-Bay Jaipur Pink City Bazaar Arcade Block",
       "bbox": [
-        3.6,
-        3.8,
-        3.6
+        14.5,
+        7.94,
+        10.91
       ],
       "tags": [
         "building",
-        "shop",
         "bazaar",
-        "compact",
+        "jaipur",
         "p5w10",
         "emissive",
         "class:hero"
       ],
       "variants": 3,
       "tris": [
-        144,
-        36,
+        744,
+        48,
+        12
+      ]
+    },
+    "handmade_p5w10.bldg.bazaar_kiosk.a": {
+      "id": "handmade_p5w10.bldg.bazaar_kiosk.a",
+      "category": "handmade_p5w10",
+      "label": "Jaipur Corner Bazaar Shop Kiosk with Awning & Signboard",
+      "bbox": [
+        4.5,
+        4.2,
+        5.79
+      ],
+      "tags": [
+        "building",
+        "kiosk",
+        "bazaar",
+        "p5w10",
+        "emissive",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        156,
+        12,
         12
       ]
     },
     "handmade_p5w10.bldg.chuna_mohalla.a": {
       "id": "handmade_p5w10.bldg.chuna_mohalla.a",
       "category": "handmade_p5w10",
-      "label": "Shastri Nagar & Jhotwara East Residential House",
+      "label": "3-Story Shastri Nagar & Jhotwara East Residential House with Balconies",
       "bbox": [
-        8.0,
-        6.0,
-        8.0
+        10.0,
+        10.23,
+        10.02
       ],
       "tags": [
         "building",
@@ -36614,50 +36639,50 @@
         "emissive",
         "class:hero"
       ],
-      "variants": 4,
+      "variants": 5,
       "tris": [
-        276,
-        36,
+        460,
+        48,
         12
       ]
     },
     "handmade_p5w10.bldg.foothill_house.a": {
       "id": "handmade_p5w10.bldg.foothill_house.a",
       "category": "handmade_p5w10",
-      "label": "Aravalli Foothill Stepped Rubble-Plinth Residence",
+      "label": "Aravalli Foothill Stepped Stone-Plinth House with Balcony & Tin Shed",
       "bbox": [
-        7.0,
-        6.0,
-        7.0
+        8.5,
+        7.95,
+        9.01
       ],
       "tags": [
         "building",
         "foothill",
-        "sanjay_nagar",
+        "jaipur",
         "p5w10",
         "emissive",
         "class:hero"
       ],
       "variants": 4,
       "tris": [
-        204,
-        24,
+        308,
+        36,
         12
       ]
     },
     "handmade_p5w10.bldg.fort_palace.a": {
       "id": "handmade_p5w10.bldg.fort_palace.a",
       "category": "handmade_p5w10",
-      "label": "Nahargarh Fort Rajput Palace Wing (Madhavendra / Wax Museum)",
+      "label": "Monumental Nahargarh Fort Madhavendra Rajput Palace Wing with Twin Chhatris",
       "bbox": [
-        10.0,
-        8.2,
-        10.0
+        16.0,
+        12.96,
+        12.93
       ],
       "tags": [
+        "building",
         "fort",
         "palace",
-        "nahargarh",
         "heritage",
         "p5w10",
         "emissive",
@@ -36665,44 +36690,67 @@
       ],
       "variants": 3,
       "tris": [
-        408,
-        36,
+        1972,
+        292,
+        12
+      ]
+    },
+    "handmade_p5w10.bldg.jhotwara_flat_4f.a": {
+      "id": "handmade_p5w10.bldg.jhotwara_flat_4f.a",
+      "category": "handmade_p5w10",
+      "label": "4-Story Jhotwara & Shastri Nagar Commercial Apartment Block",
+      "bbox": [
+        12.5,
+        13.61,
+        10.88
+      ],
+      "tags": [
+        "building",
+        "apartment",
+        "jaipur",
+        "p5w10",
+        "emissive",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        752,
+        24,
         12
       ]
     },
     "handmade_p5w10.bldg.mohalla_compact.a": {
       "id": "handmade_p5w10.bldg.mohalla_compact.a",
       "category": "handmade_p5w10",
-      "label": "Compact Jaipur Mohalla Gali House (2F)",
+      "label": "Compact 2-Story Jaipur Gali Townhouse with Balcony & Water Tank",
       "bbox": [
-        4.2,
-        5.2,
-        4.2
+        6.2,
+        7.6,
+        7.5
       ],
       "tags": [
         "building",
         "residential",
         "mohalla",
-        "compact",
         "p5w10",
         "emissive",
         "class:hero"
       ],
-      "variants": 4,
+      "variants": 5,
       "tris": [
-        216,
-        36,
+        260,
+        12,
         12
       ]
     },
     "handmade_p5w10.bldg.ochre_haveli.a": {
       "id": "handmade_p5w10.bldg.ochre_haveli.a",
       "category": "handmade_p5w10",
-      "label": "Jaipur Ochre & Sandstone Haveli Building",
+      "label": "3-Story Carved Sandstone Jaipur Haveli with Jharokha & Rooftop Chhatri",
       "bbox": [
-        8.0,
-        6.4,
-        8.0
+        11.0,
+        12.25,
+        10.7
       ],
       "tags": [
         "building",
@@ -36714,19 +36762,19 @@
       ],
       "variants": 4,
       "tris": [
-        324,
-        48,
+        1148,
+        176,
         12
       ]
     },
     "handmade_p5w10.bldg.pink_bazaar.a": {
       "id": "handmade_p5w10.bldg.pink_bazaar.a",
       "category": "handmade_p5w10",
-      "label": "Jaipur Pink City Bazaar Building with Lit Shopfronts",
+      "label": "3-Story Jaipur Pink City Bazaar Shophouse with Awnings, Balcony & Jharokha",
       "bbox": [
-        8.0,
-        6.4,
-        8.0
+        11.0,
+        10.69,
+        10.91
       ],
       "tags": [
         "building",
@@ -36738,56 +36786,53 @@
       ],
       "variants": 4,
       "tris": [
-        432,
-        48,
+        976,
+        72,
         12
       ]
     },
     "handmade_p5w10.fort.bastion_tower.a": {
       "id": "handmade_p5w10.fort.bastion_tower.a",
       "category": "handmade_p5w10",
-      "label": "Nahargarh Fort Octagonal Bastion Tower (Kali Burj)",
+      "label": "Nahargarh Fort Circular Watch Bastion with Crowned Chhatri",
       "bbox": [
-        8.0,
         10.0,
-        8.0
+        12.94,
+        10.06
       ],
       "tags": [
         "fort",
         "bastion",
-        "kali_burj",
-        "nahargarh",
+        "heritage",
         "p5w10",
-        "emissive",
         "class:hero"
       ],
-      "variants": 3,
+      "variants": 2,
       "tris": [
-        192,
-        64,
-        24
+        736,
+        168,
+        32
       ]
     },
     "handmade_p5w10.fort.rampart_wall.a": {
       "id": "handmade_p5w10.fort.rampart_wall.a",
       "category": "handmade_p5w10",
-      "label": "Nahargarh Fort Battered Sandstone Rampart Wall",
+      "label": "Nahargarh Fort Crenellated Stone Rampart Wall with Buttresses",
       "bbox": [
-        10.0,
-        6.2,
-        2.2
+        16.0,
+        6.81,
+        3.72
       ],
       "tags": [
         "fort",
-        "rampart",
         "wall",
-        "nahargarh",
+        "heritage",
         "p5w10",
         "class:hero"
       ],
-      "variants": 3,
+      "variants": 2,
       "tris": [
-        132,
+        324,
         24,
         12
       ]
@@ -36795,23 +36840,22 @@
     "handmade_p5w10.ground.plaza_kota.a": {
       "id": "handmade_p5w10.ground.plaza_kota.a",
       "category": "handmade_p5w10",
-      "label": "Jaipur Kota Stone & Sandstone Courtyard Plaza Slab",
+      "label": "Matte Kota Stone & Sandstone Dressed Courtyard Plaza",
       "bbox": [
-        10.0,
-        0.28,
-        10.0
+        12.0,
+        0.36,
+        12.06
       ],
       "tags": [
         "ground",
         "plaza",
-        "courtyard",
         "kota",
         "p5w10",
         "class:hero"
       ],
-      "variants": 3,
+      "variants": 2,
       "tris": [
-        60,
+        72,
         12,
         12
       ]
@@ -36819,22 +36863,22 @@
     "handmade_p5w10.ground.retaining_wall.a": {
       "id": "handmade_p5w10.ground.retaining_wall.a",
       "category": "handmade_p5w10",
-      "label": "Aravalli Battered Stone Retaining Wall",
+      "label": "Aravalli Hillside Stone Retaining Wall with Buttresses",
       "bbox": [
         10.0,
         3.6,
-        1.8
+        2.28
       ],
       "tags": [
         "ground",
-        "retaining_wall",
-        "slope",
+        "wall",
+        "retaining",
         "p5w10",
         "class:hero"
       ],
-      "variants": 3,
+      "variants": 2,
       "tris": [
-        36,
+        60,
         12,
         12
       ]
@@ -36842,71 +36886,70 @@
     "handmade_p5w10.landmark.mosque_hall.a": {
       "id": "handmade_p5w10.landmark.mosque_hall.a",
       "category": "handmade_p5w10",
-      "label": "Jaipur Neighborhood Masjid Unified Prayer Hall & Domes",
+      "label": "Monumental Jaipur Masjid with Cusped Pishtaq, Carved Jali Bays & 3 Onion Domes",
       "bbox": [
-        14.0,
-        13.5,
-        12.0
+        18.0,
+        12.63,
+        14.01
       ],
       "tags": [
-        "mosque",
         "landmark",
-        "bilal_masjid",
-        "firdaus_masjid",
+        "mosque",
+        "heritage",
         "p5w10",
         "emissive",
         "class:hero"
       ],
       "variants": 2,
       "tris": [
-        1164,
-        152,
-        84
+        2672,
+        712,
+        140
       ]
     },
     "handmade_p5w10.landmark.temple_shikhara.a": {
       "id": "handmade_p5w10.landmark.temple_shikhara.a",
       "category": "handmade_p5w10",
-      "label": "Jaipur Nagara Shikhara Neighborhood Temple",
+      "label": "Carved Jaipur Nagara Shikhara Temple with Pillared Mandapa & Saffron Flag",
       "bbox": [
-        8.0,
-        11.5,
-        8.0
+        10.5,
+        11.8,
+        11.21
       ],
       "tags": [
-        "temple",
         "landmark",
-        "shikhara",
+        "temple",
+        "heritage",
         "p5w10",
         "emissive",
         "class:hero"
       ],
       "variants": 2,
       "tris": [
-        192,
-        36,
+        408,
+        24,
         12
       ]
     },
     "handmade_p5w10.wall.compound_pink.a": {
       "id": "handmade_p5w10.wall.compound_pink.a",
       "category": "handmade_p5w10",
-      "label": "Continuous Jaipur Compound Wall with Pilasters",
+      "label": "Jaipur Pink Compound Boundary Wall with Sandstone Piers",
       "bbox": [
-        8.0,
-        2.3,
-        0.48
+        8.18,
+        2.35,
+        0.63
       ],
       "tags": [
         "wall",
         "compound",
-        "streetwall",
+        "jaipur",
         "p5w10",
         "class:hero"
       ],
-      "variants": 4,
+      "variants": 3,
       "tris": [
-        72,
+        96,
         12,
         12
       ]

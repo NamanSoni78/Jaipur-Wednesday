@@ -1,45 +1,64 @@
 {
   "id": "handmade_p5w10.ground.plaza_kota.a",
-  "label": "Jaipur Kota Stone & Sandstone Courtyard Plaza Slab",
+  "label": "Matte Kota Stone & Sandstone Dressed Courtyard Plaza",
   "category": "handmade_p5w10",
   "tags": [
     "ground",
     "plaza",
-    "courtyard",
     "kota",
     "p5w10",
     "class:hero"
   ],
   "bbox": [
-    10.0,
-    0.28,
-    10.0
+    12.0,
+    0.36,
+    12.06
   ],
   "materials": [
     {
-      "color": "#9ea39b",
-      "roughness": 0.84,
+      "color": "#b8b0a0",
+      "roughness": 0.9,
       "metalness": 0.02,
-      "tex": "heritage/tile_court_a"
+      "tex": "theme/concrete_precast_weathered"
     },
     {
-      "color": "#c9a882",
-      "roughness": 0.86,
+      "color": "#c9b392",
+      "roughness": 0.9,
       "metalness": 0.02,
       "tex": "heritage/sandstone_buff_a"
+    },
+    {
+      "color": "#948c7d",
+      "roughness": 0.92,
+      "metalness": 0.02,
+      "tex": "theme/concrete_raw_weathered"
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        9.96,
-        0.24,
-        9.96
+        11.9,
+        0.28,
+        11.9
       ],
       "pos": [
         0,
-        0.12,
+        0.14,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        11.2,
+        0.08,
+        11.2
+      ],
+      "pos": [
+        0,
+        0.3,
         0
       ],
       "mat": 0
@@ -47,41 +66,41 @@
     {
       "op": "box",
       "size": [
-        9.96,
-        0.28,
-        0.26
+        11.9,
+        0.08,
+        0.36
       ],
       "pos": [
         0,
-        0.14,
-        4.86
+        0.32,
+        5.78
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        9.96,
-        0.28,
-        0.26
+        11.9,
+        0.08,
+        0.36
       ],
       "pos": [
         0,
-        0.14,
-        -4.86
+        0.32,
+        -5.78
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.26,
-        0.28,
-        9.48
+        0.36,
+        0.08,
+        11.2
       ],
       "pos": [
-        4.86,
-        0.14,
+        5.78,
+        0.32,
         0
       ],
       "mat": 1
@@ -89,13 +108,13 @@
     {
       "op": "box",
       "size": [
-        0.26,
-        0.28,
-        9.48
+        0.36,
+        0.08,
+        11.2
       ],
       "pos": [
-        -4.86,
-        0.14,
+        -5.78,
+        0.32,
         0
       ],
       "mat": 1
@@ -105,13 +124,13 @@
     {
       "op": "box",
       "size": [
-        9.96,
-        0.24,
-        9.96
+        11.9,
+        0.36,
+        11.9
       ],
       "pos": [
         0,
-        0.12,
+        0.18,
         0
       ],
       "mat": 0
@@ -121,13 +140,13 @@
     {
       "op": "box",
       "size": [
-        9.96,
-        0.24,
-        9.96
+        11.9,
+        0.36,
+        11.9
       ],
       "pos": [
         0,
-        0.12,
+        0.18,
         0
       ],
       "mat": 0
@@ -135,24 +154,19 @@
   ],
   "variants": [
     {
-      "name": "kota_stone",
+      "name": "kota_green",
       "partColors": [
-        "#9ea39b",
-        "#c9a882"
+        "#a8afa4",
+        "#c9b392",
+        "#8e887b"
       ]
     },
     {
-      "name": "jaipur_sandstone",
+      "name": "sandstone_buff",
       "partColors": [
-        "#c79b78",
-        "#b37c5c"
-      ]
-    },
-    {
-      "name": "herringbone_brick",
-      "partColors": [
-        "#b5725a",
-        "#c9b398"
+        "#c8b393",
+        "#b89c74",
+        "#8e8474"
       ]
     }
   ]

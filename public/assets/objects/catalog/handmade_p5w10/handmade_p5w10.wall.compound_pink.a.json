@@ -1,50 +1,64 @@
 {
   "id": "handmade_p5w10.wall.compound_pink.a",
-  "label": "Continuous Jaipur Compound Wall with Pilasters",
+  "label": "Jaipur Pink Compound Boundary Wall with Sandstone Piers",
   "category": "handmade_p5w10",
   "tags": [
     "wall",
     "compound",
-    "streetwall",
+    "jaipur",
     "p5w10",
     "class:hero"
   ],
   "bbox": [
-    8.0,
-    2.3,
-    0.48
+    8.18,
+    2.35,
+    0.63
   ],
   "materials": [
     {
-      "color": "#877f76",
-      "roughness": 0.92,
-      "metalness": 0.02,
-      "tex": "theme/concrete_raw_weathered"
-    },
-    {
-      "color": "#d18b76",
+      "color": "#c97b64",
       "roughness": 0.86,
       "metalness": 0.02,
-      "tex": "theme/brick_painted_pink"
+      "tex": "heritage/sandstone_pink_a"
     },
     {
-      "color": "#e6ddd0",
+      "color": "#e8dfd2",
       "roughness": 0.84,
       "metalness": 0.02,
       "tex": "heritage/lime_plaster_aged_a"
+    },
+    {
+      "color": "#877f75",
+      "roughness": 0.92,
+      "metalness": 0.02,
+      "tex": "theme/concrete_raw_weathered"
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        7.98,
-        0.44,
-        0.44
+        7.9,
+        0.32,
+        0.48
       ],
       "pos": [
         0,
-        0.22,
+        0.16,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        7.7,
+        1.72,
+        0.34
+      ],
+      "pos": [
+        0,
+        1.18,
         0
       ],
       "mat": 0
@@ -52,13 +66,13 @@
     {
       "op": "box",
       "size": [
-        7.96,
-        1.64,
-        0.34
+        7.95,
+        0.14,
+        0.44
       ],
       "pos": [
         0,
-        1.25,
+        2.1,
         0
       ],
       "mat": 1
@@ -66,36 +80,36 @@
     {
       "op": "box",
       "size": [
-        7.98,
-        0.16,
-        0.42
-      ],
-      "pos": [
-        0,
-        2.15,
-        0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
         0.46,
-        2.28,
-        0.46
+        2.24,
+        0.52
       ],
       "pos": [
-        -3.76,
+        -3.82,
         1.15,
         0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.42,
-        2.28,
+        0.54,
+        0.1,
+        0.56
+      ],
+      "pos": [
+        -3.82,
+        2.3,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        2.2,
         0.46
       ],
       "pos": [
@@ -103,86 +117,92 @@
         1.15,
         0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         0.46,
-        2.28,
-        0.46
+        2.24,
+        0.52
       ],
       "pos": [
-        3.76,
+        3.82,
         1.15,
         0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1,
+        0.56
+      ],
+      "pos": [
+        3.82,
+        2.3,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        7.98,
-        2.24,
-        0.42
+        7.9,
+        2.2,
+        0.44
       ],
       "pos": [
         0,
-        1.12,
+        1.15,
         0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        7.98,
-        2.24,
-        0.42
+        7.9,
+        2.2,
+        0.44
       ],
       "pos": [
         0,
-        1.12,
+        1.15,
         0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "variants": [
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#877f76",
-        "#d18b76",
-        "#e6ddd0"
+        "#c97b64",
+        "#e8dfd2",
+        "#877f75"
       ]
     },
     {
-      "name": "chuna_white",
+      "name": "chuna_cream",
       "partColors": [
-        "#877f76",
-        "#e2dacb",
-        "#c9bba6"
+        "#ded3c2",
+        "#f2ece2",
+        "#877f75"
       ]
     },
     {
-      "name": "ochre_stucco",
+      "name": "sandstone_ochre",
       "partColors": [
-        "#877f76",
-        "#d4ad74",
-        "#ebe2d2"
-      ]
-    },
-    {
-      "name": "red_brick",
-      "partColors": [
-        "#877f76",
-        "#a85d49",
-        "#d9cebe"
+        "#cba16a",
+        "#e8dcc8",
+        "#877f75"
       ]
     }
   ]

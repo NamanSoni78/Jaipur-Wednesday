@@ -1,64 +1,67 @@
 {
   "id": "handmade_p5w10.landmark.temple_shikhara.a",
-  "label": "Jaipur Nagara Shikhara Neighborhood Temple",
+  "label": "Carved Jaipur Nagara Shikhara Temple with Pillared Mandapa & Saffron Flag",
   "category": "handmade_p5w10",
   "tags": [
-    "temple",
     "landmark",
-    "shikhara",
+    "temple",
+    "heritage",
     "p5w10",
     "emissive",
     "class:hero"
   ],
   "bbox": [
-    8.0,
-    11.5,
-    8.0
+    10.5,
+    11.8,
+    11.21
   ],
   "materials": [
     {
-      "color": "#c98b6b",
+      "color": "#d59e67",
       "roughness": 0.84,
-      "metalness": 0.02,
-      "tex": "heritage/shikhara_stone_a"
-    },
-    {
-      "color": "#d6b083",
-      "roughness": 0.86,
       "metalness": 0.02,
       "tex": "heritage/sandstone_buff_a"
     },
     {
-      "color": "#ffaa33",
-      "roughness": 0.3,
+      "color": "#bf6c54",
+      "roughness": 0.86,
+      "metalness": 0.02,
+      "tex": "heritage/sandstone_pink_a"
+    },
+    {
+      "color": "#261d17",
+      "roughness": 0.9,
+      "metalness": 0.04
+    },
+    {
+      "color": "#ffbc58",
+      "roughness": 0.28,
       "metalness": 0.0,
-      "emissive": "#ff8811",
+      "emissive": "#ff8c24",
       "emissiveIntensity": 2.2
     },
     {
-      "color": "#d4af37",
-      "roughness": 0.32,
-      "metalness": 0.85,
-      "tex": "heritage/brass_gilded_a"
+      "color": "#d4a63e",
+      "roughness": 0.3,
+      "metalness": 0.78
     },
     {
-      "color": "#e05a1e",
-      "roughness": 0.78,
-      "metalness": 0.02,
-      "tex": "heritage/fabric_saffron_a"
+      "color": "#e66424",
+      "roughness": 0.75,
+      "metalness": 0.02
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        7.8,
-        0.6,
-        7.8
+        10.2,
+        0.7,
+        10.2
       ],
       "pos": [
         0,
-        0.3,
+        0.35,
         0
       ],
       "mat": 1
@@ -66,27 +69,13 @@
     {
       "op": "box",
       "size": [
-        6.8,
-        0.6,
-        6.8
+        9.2,
+        0.34,
+        9.2
       ],
       "pos": [
         0,
-        0.9,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        5.4,
-        3.6,
-        5.4
-      ],
-      "pos": [
-        0,
-        3.0,
+        0.85,
         0
       ],
       "mat": 0
@@ -94,28 +83,130 @@
     {
       "op": "box",
       "size": [
-        1.8,
-        2.5,
-        0.16
+        3.2,
+        0.9,
+        0.85
       ],
       "pos": [
         0,
-        2.5,
-        2.74
+        0.45,
+        5.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        6.2,
+        3.6,
+        6.2
+      ],
+      "pos": [
+        0,
+        2.8,
+        -0.8
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        2.6,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.4,
+        2.38
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        5.9,
-        0.28,
-        5.9
+        1.5,
+        2.0,
+        0.06
       ],
       "pos": [
         0,
-        4.9,
-        0
+        2.3,
+        2.46
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        3.2
+      ],
+      "seg": 8,
+      "pos": [
+        -2.4,
+        2.6,
+        3.8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        3.2
+      ],
+      "seg": 8,
+      "pos": [
+        2.4,
+        2.6,
+        3.8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        3.2
+      ],
+      "seg": 8,
+      "pos": [
+        -2.4,
+        2.6,
+        2.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        3.2
+      ],
+      "seg": 8,
+      "pos": [
+        2.4,
+        2.6,
+        2.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        0.36,
+        2.8
+      ],
+      "pos": [
+        0,
+        4.35,
+        3.0
       ],
       "mat": 1
     },
@@ -123,13 +214,41 @@
       "op": "box",
       "size": [
         4.6,
-        1.25,
-        4.6
+        0.58,
+        2.2
       ],
       "pos": [
         0,
-        5.65,
-        0
+        4.82,
+        3.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.4,
+        1.15,
+        5.4
+      ],
+      "pos": [
+        0,
+        5.15,
+        -0.8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.5,
+        1.1,
+        4.5
+      ],
+      "pos": [
+        0,
+        6.25,
+        -0.8
       ],
       "mat": 0
     },
@@ -137,114 +256,115 @@
       "op": "box",
       "size": [
         3.6,
-        1.15,
+        1.05,
         3.6
       ],
       "pos": [
         0,
-        6.85,
-        0
+        7.3,
+        -0.8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.7,
+        0.95,
+        2.7
+      ],
+      "pos": [
+        0,
+        8.28,
+        -0.8
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.6,
-        1.05,
-        2.6
+        1.85,
+        0.82,
+        1.85
       ],
       "pos": [
         0,
-        7.95,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.65,
-        0.95,
-        1.65
-      ],
-      "pos": [
-        0,
-        8.95,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.95,
-        1.05,
-        0.52
-      ],
-      "seg": 10,
-      "pos": [
-        0,
-        9.7,
-        0
+        9.15,
+        -0.8
       ],
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.1,
-        0.42,
-        0.98
+        1.05,
+        1.15,
+        0.45
       ],
-      "seg": 8,
+      "seg": 12,
       "pos": [
         0,
-        10.45,
-        0
+        9.78,
+        -0.8
       ],
-      "mat": 3
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.36,
+        1.15
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        10.55,
+        -0.8
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        1.6
+      ],
+      "seg": 6,
+      "pos": [
+        0.55,
+        10.85,
+        -0.8
+      ],
+      "mat": 4
     },
     {
       "op": "box",
       "size": [
-        0.9,
-        0.55,
+        1.15,
+        0.58,
         0.06
       ],
       "pos": [
-        0.55,
-        10.85,
-        0
+        1.15,
+        11.28,
+        -0.8
       ],
-      "mat": 4
+      "mat": 5
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        7.6,
-        1.2,
+        6.6,
+        4.6,
         7.6
       ],
       "pos": [
         0,
-        0.6,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        5.4,
-        3.6,
-        5.4
-      ],
-      "pos": [
-        0,
-        3.0,
+        2.6,
         0
       ],
       "mat": 0
@@ -252,29 +372,29 @@
     {
       "op": "box",
       "size": [
-        3.4,
-        4.6,
-        3.4
+        3.8,
+        4.8,
+        3.8
       ],
       "pos": [
         0,
         7.2,
-        0
+        -0.8
       ],
-      "mat": 0
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        5.6,
-        10.2,
-        5.6
+        6.6,
+        9.6,
+        6.6
       ],
       "pos": [
         0,
-        5.2,
+        4.8,
         0
       ],
       "mat": 0
@@ -282,23 +402,25 @@
   ],
   "variants": [
     {
-      "name": "pink_sandstone",
+      "name": "jaipur_sandstone",
       "partColors": [
-        "#c98b6b",
-        "#d6b083",
-        "#ffaa33",
-        "#d4af37",
-        "#e05a1e"
+        "#d59e67",
+        "#bf6c54",
+        "#261d17",
+        "#ffbc58",
+        "#d4a63e",
+        "#e66424"
       ]
     },
     {
-      "name": "buff_sandstone",
+      "name": "marble_shrine",
       "partColors": [
-        "#cfa574",
-        "#dec298",
-        "#ffaa33",
-        "#d4af37",
-        "#e05a1e"
+        "#efe8dc",
+        "#c9765f",
+        "#261d17",
+        "#ffc266",
+        "#d4a63e",
+        "#e66424"
       ]
     }
   ]
