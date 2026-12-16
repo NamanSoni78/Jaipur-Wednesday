@@ -41,7 +41,7 @@ export const GRID_CAMERAS = [
   { id: 's01_rpa_north',        chunk: 'c0_8',  x: -3951, z: -538, alt: 2.2, h: 147, p: -4,  note: 'RPA Road north bazaar corridor' },
   { id: 's02_rpa_central',      chunk: 'c0_9',  x: -3810, z: -200, alt: 2.2, h: 212, p: -4,  note: 'RPA Road central bazaar arterial' },
   { id: 's03_rpa_junction',     chunk: 'c0_9',  x: -3959, z: -70,  alt: 2.4, h: 70,  p: -5,  note: 'RPA Road / cross lane junction' },
-  { id: 's04_sarua_haveli',     chunk: 'c0_10', x: -3630, z: 185,  alt: 2.4, h: 0,   p: -3,  note: 'Sarua Haveli gatehouse & courtyard approach' },
+  { id: 's04_sarua_haveli',     chunk: 'c0_10', x: -3630, z: 185,  alt: 2.4, h: 180,   p: -3,  note: 'Sarua Haveli gatehouse & courtyard approach' },
   { id: 's05_rpa_south',        chunk: 'c0_10', x: -3787, z: 161,  alt: 2.2, h: 347, p: -4,  note: 'RPA Road south bazaar shops' },
 
   { id: 's06_vdn_west_north',   chunk: 'c1_8',  x: -3259, z: -530, alt: 2.2, h: 317, p: -4,  note: 'Vidyadhar Nagar Sector 1 north street' },
@@ -65,21 +65,21 @@ export const GRID_CAMERAS = [
   { id: 's21_bhatta_foothills', chunk: 'c4_8',  x: -2180, z: -641, alt: 2.5, h: 156, p: -5,  note: 'Bhatta Basti Aravalli slope & retaining wall' },
   { id: 's22_bhatta_elev',      chunk: 'c4_8',  x: -2280, z: -560, alt: 16,  h: 320, p: -18, note: 'Bhatta Basti hillside overview' },
   { id: 's23_ram_nagar',        chunk: 'c4_9',  x: -2117, z: -286, alt: 2.2, h: 218, p: -4,  note: 'Ram Nagar Shastri Nagar market street' },
-  { id: 's24_kanwatia_circle',  chunk: 'c4_10', x: -2146, z: 215,  alt: 2.6, h: 0,   p: -4,  note: 'Kanwatia Circle roundabout & hero fountain' },
-  { id: 's25_imperial_hosp',    chunk: 'c4_10', x: -2195, z: 348,  alt: 2.4, h: 0,   p: -2,  note: 'Imperial Hospital facade & pharmacy row' },
+  { id: 's24_kanwatia_circle',  chunk: 'c4_10', x: -2146, z: 222,  alt: 2.6, h: 180,   p: -4,  note: 'Kanwatia Circle roundabout & hero fountain' },
+  { id: 's25_imperial_hosp',    chunk: 'c4_10', x: -2195, z: 348,  alt: 2.4, h: 180,   p: -2,  note: 'Imperial Hospital facade & pharmacy row' },
   { id: 's26_kanwatia_elev',    chunk: 'c4_10', x: -2100, z: 185,  alt: 22,  h: 325, p: -20, note: 'Kanwatia Circle + Imperial Hospital elevated overview' },
 ];
 
 export const CLOSEUP_CAMERAS = [
   { id: 'cu01_kerb_rpa',        chunk: 'c0_8',  x: -3951, z: -532, alt: 1.4, h: 147, p: -14, t: 10.0, note: 'Closeup: RPA Road clean kerb & Kota footpath seam' },
   { id: 'cu02_wall_gate_c09',   chunk: 'c0_9',  x: -3805, z: -195, alt: 1.8, h: 122, p: -4,  t: 10.0, note: 'Closeup: Jaipur compound wall & iron gate continuity' },
-  { id: 'cu03_sarua_plaza',     chunk: 'c0_10', x: -3630, z: 196,  alt: 1.8, h: 0,   p: -6,  t: 17.5, note: 'Closeup: Sarua Haveli sandstone plaza & plinth grounding' },
+  { id: 'cu03_sarua_plaza',     chunk: 'c0_10', x: -3630, z: 196,  alt: 1.8, h: 180,   p: -6,  t: 17.5, note: 'Closeup: Sarua Haveli sandstone plaza & plinth grounding' },
   { id: 'cu04_slope_c19',       chunk: 'c1_9',  x: -3552, z: -130, alt: 1.5, h: 236, p: -12, t: 10.0, note: 'Closeup: c1_9 slope road ground contact' },
   { id: 'cu05_canopy_c29',      chunk: 'c2_9',  x: -2859, z: -54,  alt: 1.8, h: 226, p: -2,  t: 17.5, note: 'Closeup: Sikar Road corrugated bazaar arcade canopy & signage' },
   { id: 'cu06_dhaba_night',     chunk: 'c2_9',  x: -2865, z: -62,  alt: 1.8, h: 45,  p: -4,  t: 21.5, note: 'Closeup: Open dhaba stall warm night glow' },
   { id: 'cu07_retaining_c48',   chunk: 'c4_8',  x: -2185, z: -644, alt: 1.9, h: 66,  p: -6,  t: 10.0, note: 'Closeup: Bhatta Basti Aravalli rubble retaining wall' },
-  { id: 'cu08_fountain_c410',   chunk: 'c4_10', x: -2146, z: 234,  alt: 1.9, h: 0,   p: -4,  t: 17.5, note: 'Closeup: Kanwatia Circle hero sandstone fountain' },
-  { id: 'cu09_imperial_night',  chunk: 'c4_10', x: -2195, z: 365,  alt: 2.0, h: 0,   p: -3,  t: 21.5, note: 'Closeup: Imperial Hospital night pharmacy & facade lighting' },
+  { id: 'cu08_fountain_c410',   chunk: 'c4_10', x: -2146, z: 238,  alt: 1.9, h: 180,   p: -4,  t: 17.5, note: 'Closeup: Kanwatia Circle hero sandstone fountain' },
+  { id: 'cu09_imperial_night',  chunk: 'c4_10', x: -2195, z: 365,  alt: 2.0, h: 180,   p: -3,  t: 21.5, note: 'Closeup: Imperial Hospital night pharmacy & facade lighting' },
   { id: 'cu10_power_rooftop',   chunk: 'c3_8',  x: -2453, z: -655, alt: 6.0, h: 180, p: -4,  t: 17.5, note: 'Closeup: Power poles, overhead cables & rooftop tanks' },
 ];
 
@@ -314,7 +314,7 @@ async function main() {
   let browser = null;
   try {
     for (let i = 0; i < jobs.length; i++) {
-      if (!browser || i % 20 === 0) {
+      if (!browser || i % 4 === 0) {
         if (browser) await browser.close();
         browser = await launchBrowser(port);
       }

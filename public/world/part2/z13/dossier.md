@@ -360,3 +360,18 @@ road polylines and chunk borders in the source data. Classification:
 - `b339` (c4_10, 24.1x23.6 m, 3F) @ (-2169, 303): UNCLASSIFIED — needs review
 - `b342` (c4_10, 6.7x6.8 m, 1F) @ (-2098, 347): UNCLASSIFIED — needs review
 </details>
+
+---
+
+## Part 5 W9 — Full Territory Rebuild Record (2026-12-15)
+
+### Look Bible & Material Identity
+- **Bazaar Spine (RPA Road, Sikar Road, Vidyadhar Nagar, Nahari Ka Naka, Shastri Nagar):** Jaipur pink-terracotta (`c01–c06`), ochre sandstone (`c12–c16`), and limewashed cream (`c19–c22`) compound walls with dark-green and Jaipur-blue iron courtyard gates (`handmade_p5w9.wall.bazaar_compound_8m`, `handmade_p5w9.wall.compound_gate_5m`), corrugated tin shopfront arcade canopies (`handmade_p5w9.bazaar.arcade_canopy_8m`), Kota stone pedestrian footpaths (`handmade_p5w9.ground.kota_footpath_10m`), and warm sodium-amber night lighting pools (`lights.post.sodium.bazaar.a`, `lights.post.cobra.led3k.a`, `handmade_p5w9.bazaar.dhaba_stall_open`).
+- **Civic & Heritage Landmarks:** Sandstone plaza aprons (`handmade_p5w9.ground.sandstone_plaza_12m`) at **Sarua Haveli (`c0_10`)** and **Imperial Hospital (`c4_10`)**, plus the bespoke **Kanwatia Circle Hero Sandstone Fountain (`handmade_p5w9.hero.kanwatia_fountain`)** replacing the former +3.61 m floating roundabout chowk at `(-2146.43, 255.80)`.
+- **Aravalli Foothill Cut (`c4_8` Bhatta Basti & `c1_9`/`c3_9` slopes):** Dressed Aravalli quartzite rubble retaining walls (`handmade_p5w9.ground.retaining_wall_10m`) stabilizing road cuts against the hillside.
+
+### Ground War & QA Summary (`c0_8` .. `c4_10`)
+- **Road Center Grounding (`grade_z13.py`):** `Bmid` reduced from `45 (0.33%)` to **`0 (0.00%)`**; `Ball` reduced from `4 (0.03%)` to **`0 (0.00%)`**; `Fmid` reduced from `9,350 (67.83%)` to **`0 (0.00%)`** (`deepest +0.010 m`, `highest +0.175 m` across all 9,807 road segments).
+- **Root Structure Grounding:** `rootB` reduced from `138 (2.31%)` to **`13 (0.17%)`**; `rootF` at **`50 (0.65%)`** across 7,745 root placements.
+- **`qa_zones.py --zone z13`:** Reduced from **`9,328` errors** (`1,169` G1 variant mismatches + `8,159` G3a overlaps) to **`0` errors (PASS)** across 25,446 placements.
+- **Part-4 Debt In-Situ Integration:** Placed grounded ensembles across `market` (spice tiers, paan/chai kiosks, fruit/veg thelas, garment racks, produce crates), `micro_details` (electric meter banks, bollards, iron drain grates, pavement drain decay, corner wear), and `kitchen_bath` (commercial dhaba bhatti stoves, 19 kg LPG cylinders, brass halwai kadhais, steel wash basins, matka stands, 20 L clinic water dispensers).
