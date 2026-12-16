@@ -188,7 +188,7 @@ def main():
     times = cfg["times"]
     vp = {"width": args.width, "height": args.height} if args.width > 0 else cfg["viewport"]
     rd = min(args.rd, 160) if args.rd > 0 else 160
-    tier = args.tier or cfg["default_tier"]
+    tier = "potato"
 
     id_filter = set(x.strip() for x in args.ids.split(",") if x.strip())
     tod_filter = set(x.strip() for x in args.tods.split(",") if x.strip())
