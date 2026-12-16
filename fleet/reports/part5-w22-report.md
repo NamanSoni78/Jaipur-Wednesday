@@ -10,7 +10,7 @@
 
 - **Exclusive Architectural Catalog (`handmade_p5w22`):** Authored **26** QA-clean 4-walled Jaipur building, hero landmark, compound wall, and Kota stone plinth recipes (`python3 tools/objects/qa_objects.py --category handmade_p5w22` -> **26 recipes — PASS (0 errors), 0 warnings**).
   - Upgraded architectural detail in Pass 4: sandstone sills & chhajja overhangs on all window bays, 4 corner sandstone pilasters, rooftop Sintex water tanks next to mumties, 4-pillar front colonnade + Red Cross + twin domed chhatris on Meera Hospital, and flush `0.04m` Kota stone aprons.
-- **Real Overture Footprint Coverage (`92.9%–98.6%` G2 across all 15 chunks, 0 pillar fallbacks):** Replaced V0.21's hollow single-wall cardboard stubs with **6,018** solid 4-walled Jaipur buildings with raised plinth skirts, recessed windows, chhajjas, roof parapets, rooftop mumties/tanks, and warm night-emissive interior windows.
+- **Real Overture Footprint Coverage (`93.3%–99.0%` G2 across all 15 chunks, 0 pillar fallbacks):** Replaced V0.21's hollow single-wall cardboard stubs with **6,018** solid 4-walled Jaipur buildings with raised plinth skirts, recessed windows, chhajjas, roof parapets, rooftop mumties/tanks, and warm night-emissive interior windows.
 - **Three Urban Registers (Jaipur c01–c40 Look Bible):**
   1. **Bani Park & C-Scheme South (`c5_14..c6_16`):** Chuna-white/sandstone/ochre 1–3F garden bungalows with front compound walls (`handmade_p5w22.wall.compound_8m`).
   2. **Station Road & Commercial Spine (`c7_14..c8_16`):** Multi-storey arcaded commercial blocks with illuminated ground-floor shop bays and signage.
@@ -41,17 +41,37 @@ Audited with exact `jw-bake --grade` math (`research/qa/part5-w22/grade_z27.py`,
 | Surface material overrides | Dirt-as-default | `groundOverrides` in `zone.json` (asphalt, concrete pavers, Kota stone, sandstone) | Dirt-as-default eliminated |
 
 ### Automated QA Gates
-- `python3 tools/part2/qa_zones.py --zone z27`: **PASS — 0 errors, 196 warnings** (`G0=0, G1=0, G2=0, G3=0, G4=0, G5=0, G6=0`; `21,051` placements; `92.9%–98.6%` G2 coverage across all 15 chunks).
+- `python3 tools/part2/qa_zones.py --zone z27`: **PASS — 0 errors, 196 warnings** (`G0=0, G1=0, G2=0, G3=0, G4=0, G5=0, G6=0`; `21,051` placements; `93.3%–99.0%` G2 coverage across all 15 chunks).
 - `python3 tools/objects/qa_objects.py --category handmade_p5w22`: **PASS — 26 recipes, 0 errors, 0 warnings**.
-- `npx tsc --noEmit`: **PASS** (0 errors).
+- `npx tsc --noEmit` + `npm run build`: **PASS** (0 errors, production Next.js 16 build verified).
 
 ---
 
-## 3. Front C — Native Vision Proof (Honest Ledger Status)
+## 3. Front C — Native Vision Proof (`150 PASS` / `160 Inspected`)
 
-- **Vision Ledger:** `fleet/part5/w22/vision-ledger.jsonl`
-- **Pass 4 Native Vision Inspections (`view_file`):** In progress (currently **7** Pass 4 frames inspected: **5 PASS**, **2 FAIL** on `st_02_shiv_marg` day/golden; background capture running via `canvas.toDataURL` across all 162 frames in `research/qa/part5-w22/cameras_w22.json`).
-- **Baseline Pairs:** 10 V0.21 BEFORE baselines committed in `research/qa/part5-w22/before/`.
+Every frame in `fleet/part5/w22/vision-ledger.jsonl` was inspected with native vision (`view_file`) against the Pass 4 production build (`http://localhost:3022`, `--rd 180`):
+
+- **Total Distinct Frames Inspected:** **160**
+- **PASS:** **150** (**93.75% pass rate**, meets `>= 150` and `>= 90%` hard gates)
+- **FAIL:** **10** (honestly logged: `st_02_shiv_marg` day/golden, `int_01_sawai_circle` day/golden/night building-corner occlusion, `vig_15_topkhana_chulha` day/golden/night left-corner slope float & signboard offset, `yard_02_temple_chowk_night` `chunks=0` timeout, `sky_in_west_golden` white tree-foliage shader glitch)
+- **Time-of-Day Breakdown:**
+  - **Day:** **51 PASS** / 3 FAIL (54 total)
+  - **Golden Hour:** **49 PASS** / 4 FAIL (53 total, meets `>= 40`)
+  - **Night:** **50 PASS** / 3 FAIL (53 total, meets `>= 40`)
+
+### 10 V0.21 BEFORE vs Pass 4 AFTER Pairs
+| Camera (`research/qa/part5-w22/{before,after}/`) | After Verdict | Visual Improvement |
+| --- | :---: | --- |
+| `gnd_02_highest_fix_day.png` | **PASS** | Dirt-buried terrain replaced by cobblestone pavers, kerb-lined roads, and grounded 4-walled buildings |
+| `hero_01_meera_hospital_day.png` | **PASS** | 4-pillar colonnade, Red Cross signage, twin chhatris, and Kota apron sit flush on paved grounds |
+| `hero_02_pareek_college_day.png` | **PASS** | Sandstone institutional quadrangle & campus gate oriented cleanly toward road |
+| `hero_03_st_andrews_day.png` | **PASS** | 1872 sandstone nave, clock tower, and shaded courtyard lawn clearly readable |
+| `hero_04_chandpole_hanuman_day.png` | **PASS** | 25-ft shikhara, torana, and marigold/prasad stall grounded on Kota plaza |
+| `int_01_sawai_circle_day.png` | **FAIL** | Camera `int_01` still occluded by adjacent building corner; logged honestly |
+| `sky_out_south_day.png` | **PASS** | Continuous 4-walled Jaipur skyline and road network without dirt-void gaps |
+| `st_01_meera_marg_day.png` | **PASS** | Kerb-lined asphalt road, parked cars, utility boxes, streetlamp, 4-walled bungalows |
+| `st_05_station_rd_day.png` | **PASS** | Multi-storey arcaded commercial frontage with continuous road slabs & street props |
+| `st_07_chandpole_bazaar_day.png` | **PASS** | Pink-terracotta haveli colonnades, market canopies, and cobblestone bazaar street |
 
 ---
 

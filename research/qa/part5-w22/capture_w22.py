@@ -16,7 +16,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
-CHROMIUM = "/home/spark/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+CHROMIUM = "/home/spark/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
 BASE_URL = "http://localhost:3022"
 
 _HM = None
