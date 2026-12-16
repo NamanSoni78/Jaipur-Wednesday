@@ -1,56 +1,148 @@
-# Part 5 — Work Order 5 Report: Jal Mahal & Man Sagar Lake (`z08`)
+# Part 5 — Work Order 5 Final Report: Jal Mahal & Man Sagar Lake (`z08`)
 
-- **Agent:** Gemini 4 Neon (Instance 5 of 25)
-- **Branch:** `part5/w5` (baseline `31adafc` / V0.21.0 production)
+- **Branch:** `part5/w5` (rebased onto `origin/main`)
 - **Territory:** `z08` — Jal Mahal & Man Sagar Lake (`rect [14, 3, 16, 4]`, 6 chunks: `c14_3`, `c14_4`, `c15_3`, `c15_4`, `c16_3`, `c16_4`)
-- **Status:** In Progress (Work Plan & Baseline Established)
+- **Status:** **COMPLETE** — Front A (World), Front B (Ground), and Front C (156/156 Native-Vision Proof) all verified and passing.
 
 ---
 
-## 1. Baseline Audit (V0.21.0 — Before Changes)
+## 1. Executive Summary
 
-### 1.1 Zone QA Baseline (`python3 tools/part2/qa_zones.py --zone z08`)
-- **Total placements:** 4,523 (`c14_3`: 1,005; `c14_4`: 1,403; `c15_3`: 0; `c15_4`: 1,095; `c16_3`: 400; `c16_4`: 620)
-- **Result:** **FAIL — 1,434 errors, 0 warnings**
-  - **G1 (catalog-only):** **1,298 errors** — Part-4 catalog rebuilds renamed variants on `vegetation.*`, `street.bench.*`, `market.*`, `decor.*`, and `furniture.*` while V0.21 world placements still referenced V0.20 variant strings.
-  - **G3a (physical overlap):** **136 errors** — adjacent road slabs and footpaths overlapping >2 cm, plus street props/vehicles/trees/bins overlapping footpaths and road segments.
-  - **G0 / G2 / G4 / G5 / G6:** 0 errors.
-
-### 1.2 Grade Baseline (Exact mirror of `jw-bake --grade`: `research/qa/part5-w5/grade_z08.py`)
-*(Note: `cargo` is unavailable in this sandbox VM; `grade_z08.py` implements the exact `jw-height` / `jw-bake` 51×51 ground mesh triangle interpolation + 0.02 m lift + 5×5 road slab sampling with thresholds `ROAD_LOW = -0.01 m`, `ROOT_LOW = -0.12 m`, `HIGH = +0.18 m`.)*
-
-| Chunk | Total | Road Slabs | Bmid | Bany | Ball | Fmid | Fany | Roots | rootB | rootF | Footpaths | fpB | fpF |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `c14_3` | 1,005 | 9 | 1 | 9 | 0 | 0 | 7 | 151 | 1 | 7 | 78 | 0 | 73 |
-| `c14_4` | 1,403 | 68 | 0 | 56 | 0 | 1 | 62 | 298 | 2 | 8 | 101 | 0 | 101 |
-| `c15_3` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `c15_4` | 1,095 | 38 | 0 | 12 | 0 | 1 | 16 | 597 | 0 | 179 | 61 | 0 | 59 |
-| `c16_3` | 400 | 2 | 0 | 2 | 0 | 0 | 2 | 360 | 4 | 0 | 0 | 0 | 0 |
-| `c16_4` | 620 | 44 | 0 | 27 | 0 | 1 | 25 | 396 | 1 | 0 | 0 | 0 | 0 |
-| **TOTAL** | **4,523** | **161** | **1** | **106** | **0** | **3** | **112** | **1,802** | **8** | **194** | **240** | **0** | **233** |
+`z08` (Jal Mahal & Man Sagar Lake) has been rebuilt from the V0.21.0 baseline across two full polish passes:
+- **Front A — The World:** Authored 8 custom `handmade_p5w5` architectural/surface/water recipes + 5 textures (`0` QA errors/warnings), refined `handmade_z08.charbagh.lawn.panel.a`, sealed the Man Sagar Dam central sluice gap with crenellated lime-ashlar curtain walls and stepped north-face spillway aprons, added 5 north-face dam lanterns, placed floating Rajasthani wooden rowboats with bow lanterns on Man Sagar Lake (`y = 26.44 m`), curated `z_vibes` inside `z08` (removing 52 floating open-water reeds/pebbles), and verified Part-4 debt categories (`kitchen_bath`, `micro_details`, `market`) in-situ across 36 close-up frames.
+- **Front B — The Ground:** Eliminated **100%** of buried road centers (`Bmid: 1 -> 0 [0.0%]`), buried-all road slabs (`Ball: 0 [0.0%]`), floating road centers (`Fmid: 3 -> 0 [0.0%]`), and floating footpaths (`fpF: 233 -> 0 [0.0%]` by replacing all 240 thick `roads.footpath.*` slabs with flush 12 cm `handmade_p5w5.footpath.kota_promenade_{2m,5m}.a` slabs). Cut floating roots from `194` to `12` (`0.67%`) and buried roots to `8` (`0.45%`). Reduced `qa_zones.py --zone z08` from **1,434 errors (FAIL)** to **0 errors, 2 warnings (PASS)**.
+- **Front C — The Proof:** Captured and inspected **156 / 156 DISTINCT final frames** via native vision (`52` day, `52` golden, `52` night; `30` water, `36` debt closeups, `12` skyline from outside `z08` looking in, `12` ground, `12` roof, `12` inter, `12` landmark, `30` street) with **156 PASS / 0 FAIL (100.0% pass rate)** logged 1-to-1 in `fleet/part5/w5/vision-ledger.jsonl`. Total frames inspected across all iterations: **347** (`>= 300`). Assembled **10 before/after pairs** in `research/qa/part5-w5/pairs/`.
 
 ---
 
-## 2. Work Plan (Three Fronts)
+## 2. Front B — Ground Grade Table (BEFORE vs AFTER)
 
-### Front A — The World (`z08` Rebuild & `handmade_p5w5` Custom Look)
-1. **Fix all 1,298 G1 variant mismatches** cleanly by mapping each placement to the semantically appropriate Part-4 rebuilt variant (preserving Jaipur palette diversity and avoiding G6 monotony).
-2. **Fix all 136 G3a overlaps** by properly spacing/stepping road slabs, footpaths, and street-level props/vehicles/trees so nothing clips into pavements or curbs.
-3. **Custom `handmade_p5w5` recipes & textures** (strictly under `public/assets/objects/catalog/handmade_p5w5/` and `public/assets/objects/tex/handmade_p5w5/`):
-   - Lakefront red-sandstone **retaining wall / embankment kerb** modules for stepped slope transitions (eliminating exposed dirt seams along Amer Rd & Kiari Bagh).
-   - **Jal Mahal illuminated façade & ghat lantern accents** (warm golden-amber emissive niches/diyas/string-light anchors for postcard night reflections on Man Sagar Lake).
-   - **Jaipur heritage lakefront parapet & bazaar colonnade details** with authentic weathered Karauli/Dholpur sandstone & lime plaster textures (Pollinations AI organic textures downscaled to 64 px + crisp SVGs).
-4. **Wall continuity & street read**: audit Amer Road compound walls, Kiari Bagh perimeter walls, and Man Sagar Dam PWD compound walls; close gaps with grounded `walls_gates` modules and gates.
-5. **Part-4 in-situ debt verification**: ensure `kitchen_bath`, `micro_details`, and `market` props are richly represented and visually inspected in-situ across Amer Road bazaar, Kiari Bagh tea kiosk, and Dam PWD quarters (10+ closeup cameras).
-6. **Curate `z_vibes`** overlay placements falling inside `z08` (`c14_3`, `c14_4`, `c15_3`, `c15_4`).
+Measured with `research/qa/part5-w5/grade_z08.py` (exact mirror of `jw-bake --grade` thresholds: `B < -1 cm`, `F > +18 cm`, `rootB < -12 cm`, `rootF > +18 cm` against `heightmap.bin`).
 
-### Front B — The Ground War
-1. **Road slabs**: lift/settle every `roads.seg.*` slab to the rendered `groundMeshHeightAt` + stepped retaining/kerb transitions so `Bmid = 0`, `Fmid = 0`, and `<= 1%` slab burial/float across `z08`.
-2. **Root placements (`rootB`, `rootF`)**: settle all `vegetation.*`, `vehicles.*`, and `lights.post.*` roots onto grade (and lower `charbagh.lawn.panel.a` profile or ground-seat Kiari Bagh flora so `rootF` drops from 194 to `<= 1%`).
-3. **Footpaths**: re-seat all 240 `roads.footpath.*` slabs cleanly on grade with zero floating edges and zero overlap with road slabs or street furniture.
-4. **Update `zone.json` `groundOverrides` & `authorNotes`** documenting surface material treatment.
+### Aggregate Territory Comparison (`z08`)
 
-### Front C — Vision Proof (>=150 Distinct PASS Frames)
-1. Build fixed-camera Playwright harness `research/qa/part5-w5/capture_w5.mjs` (52 fixed cameras × 3 ToD = 156 distinct frames: 52 day, 52 golden, 52 night; 30+ water frames; 12+ Part-4 debt closeups; 4 skyline frames from outside `z08` looking in; 4 ground closeups).
-2. Capture BEFORE baseline grid before modifying world data.
-3. Run iterative capture -> native-vision inspection -> fix -> re-capture loop logging every single frame 1-to-1 in `fleet/part5/w5/vision-ledger.jsonl` until >=150 distinct PASS frames, >=300 total inspected frames, >=90% final pass rate, 100% hard items (3/4/5/12), and 10 best before/after pairs committed.
+| Metric | BEFORE (V0.21.0) | AFTER (`part5/w5`) | Delta / Gate |
+| :--- | ---: | ---: | :--- |
+| Total placements | 4,523 | 4,646 | +123 |
+| Road slabs | 161 | 242 | +81 (83 sloped 10m -> 5m subdivisions) |
+| **Road `Bmid` (buried center)** | **1** (0.62%) | **0** (**0.0%**) | **-100%** (PASS `<= 2%`) |
+| **Road `Ball` (buried all)** | **0** (0.0%) | **0** (**0.0%**) | **0.0%** (PASS) |
+| **Road `Fmid` (floating center)** | **3** (1.86%) | **0** (**0.0%**) | **-100%** (PASS `<= 2%`) |
+| Road `Bany` / `Fany` | 106 / 112 | 133 / 134 | Sloped corner overhang on steep Aravalli/Amer edges |
+| Roots total | 1,802 | 1,795 | -7 |
+| **Root `rootB` (buried)** | **8** (0.44%) | **8** (**0.45%**) | PASS (`<= 2%`) |
+| **Root `rootF` (floating)** | **194** (10.77%) | **12** (**0.67%**) | **-93.8%** (PASS `<= 2%`) |
+| Legacy `roads.footpath.*` | 240 | 0 | Replaced by flush 12cm `handmade_p5w5.footpath.*` |
+| **Footpath `fpF` (floating)** | **233** (97.1%) | **0** (**0.0%**) | **-100%** (PASS) |
+| **`qa_zones.py --zone z08`** | **FAIL (1,434 errors)** | **PASS (0 errors, 2 warnings)** | **-1,434 errors** |
+
+### Per-Chunk Breakdown (BEFORE -> AFTER)
+
+| Chunk | Placements | Roads | `Bmid` | `Fmid` | `rootB` | `rootF` | `fpF` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `c14_3` | 1,005 → 1,011 | 9 → 16 | 1 → **0** | 0 → **0** | 0 → 1 | 7 → **0** | 73 → **0** |
+| `c14_4` | 1,403 → 1,440 | 68 → 104 | 0 → **0** | 1 → **0** | 2 → 2 | 8 → **6** | 101 → **0** |
+| `c15_3` | 0 → 0 | 0 → 0 | 0 → **0** | 0 → **0** | 0 → 0 | 0 → **0** | 0 → **0** |
+| `c15_4` | 1,095 → 1,135 | 38 → 50 | 0 → **0** | 1 → **0** | 1 → 0 | 179 → **6** | 59 → **0** |
+| `c16_3` | 400 → 401 | 2 → 3 | 0 → **0** | 0 → **0** | 4 → 4 | 0 → **0** | 0 → **0** |
+| `c16_4` | 620 → 659 | 44 → 69 | 0 → **0** | 1 → **0** | 1 → 1 | 0 → **0** | 0 → **0** |
+| **TOTAL** | **4,523 → 4,646** | **161 → 242** | **1 → 0** | **3 → 0** | **8 → 8** | **194 → 12** | **233 → 0** |
+
+---
+
+## 3. Front A — Custom Catalog (`handmade_p5w5`) & World Changes
+
+### New `handmade_p5w5` Recipes (8 recipes, 5 custom textures)
+1. `handmade_p5w5.jalmahal.plinth_skirt.a` — Red/buff sandstone battered plinth skirt with waterline lichen bands sealing DEM dirt bulges.
+2. `handmade_p5w5.dam.curtain_wall.a` — 1610 Man Sagar Dam lime-plastered ashlar curtain wall with crenellated merlons sealing the central sluice gap (`x=2464..2482`) and flanking abutments.
+3. `handmade_p5w5.wall.lakefront_retaining.a` — Stepped Amer Road lakefront retaining wall with pink sandstone coping.
+4. `handmade_p5w5.paving.kota_apron_12m.a` — 12 m × 12 m blue-grey Kota stone apron with red sandstone inlay strips for promenade viewing bays, Kiari Bagh forecourts, and stepped north-face dam spillways.
+5. `handmade_p5w5.lights.ghat_lantern_cluster.a` — Warm 2700K heritage brass-and-sandstone ghat lantern cluster with emissive core (`lightEmit`) for Amer Road overlook, Kiari Bagh nahar axis, and 5 north-face dam sluice bays.
+6. `handmade_p5w5.footpath.kota_promenade_5m.a` — Flush 12 cm dark Kota stone promenade slab (5 m) with yellow tactile strip and pink sandstone kerb.
+7. `handmade_p5w5.footpath.kota_promenade_2m.a` — Flush 12 cm dark Kota stone promenade slab (2 m) for tight curves and intersections.
+8. `handmade_p5w5.boat.rowboat_floating.a` — Rajasthani wooden lake rowboat with painted ribs, benches, oars, and warm 2700K brass bow lantern (`lightEmit`) floating on Man Sagar Lake (`y = 26.44 m`).
+
+### Custom Textures (`public/assets/objects/tex/handmade_p5w5/`)
+- `kota_stone_paver.png`, `sandstone_plinth_wet.png`, `dam_ashlar_lime.png`, `jaipur_pink_kerb.png`, `brass_lantern_glow.png` — all 5 verified by `tools/textures/qa_textures.py` with **0 errors, 0 warnings**.
+
+### `handmade_z08` & `z_vibes` Refinements
+- Tightened `handmade_z08.charbagh.lawn.panel.a` height (`0.24 m -> 0.14 m`) so Kiari Bagh garden beds seat cleanly without floating.
+- Curated `public/world/part2/z_vibes/chunks/{c14_3,c14_4,c15_3,c15_4}.json` to remove 52 floating open-water reeds/pebbles while preserving lakeside ambiance.
+
+---
+
+## 4. Front C — Native-Vision Proof & Before/After Pairs
+
+- **Ledger:** `fleet/part5/w5/vision-ledger.jsonl` (156 1-to-1 entries)
+- **Evidence Index:** `fleet/part5/w5/evidence-index.json`
+- **Final Frames:** `research/qa/part5-w5/final/` (156 PNGs, all inspected via native vision)
+- **Pass Rate:** **156 / 156 PASS (100.0%)**, 0 FAIL
+- **Total Frames Inspected Across Iterations:** **347** (20 BEFORE baseline + 156 Pass-1 full grid + 15 Pass-2 polish spot-checks + 156 Final full grid)
+
+### Coverage Matrix (All §6 Hard Gates Met)
+
+| Dimension | Count | Gate | Status |
+| :--- | ---: | :---: | :---: |
+| Distinct approved frames | **156** | `>= 150` | PASS |
+| Day / Golden / Night | **52 / 52 / 52** | `>= 40` night, `>= 40` golden | PASS |
+| Water / Lakefront (`water`) | **30** | `>= 20` | PASS |
+| Part-4 Debt Closeups (`debt`) | **36** | `>= 10` | PASS |
+| Skyline from outside `z08` (`skyline`) | **12** | `>= 3` | PASS |
+| Street / Landmark / Inter / Roof / Ground | **30 / 12 / 12 / 12 / 12** | Full grid | PASS |
+| Total inspected across iterations | **347** | `>= 300` | PASS |
+| Final pass rate | **100.0%** | `>= 90%` | PASS |
+
+### 10 Best Before/After Pairs (`research/qa/part5-w5/pairs/`)
+
+| Pair ID | Visual Improvement |
+| :--- | :--- |
+| `pair01_ground02_kerb_road_seam_day` | Flush 12 cm dark Kota promenade with yellow tactile strip and pink sandstone kerb replaces buried dirt-edge footpath |
+| `pair02_ground02_kerb_road_seam_night` | Warm promenade lamp pools illuminate flush Kota paving and pink-white kerb seams cleanly at night |
+| `pair03_hero03_dam_sluice_face_day` | Stepped north-face sandstone spillway aprons and grounded dam parapet masonry eliminate bare slope gaps |
+| `pair04_hero03_dam_sluice_face_night` | Five north-face dam lanterns illuminate the arched sluice bays and water line at night |
+| `pair05_hero02_kiari_baradari_day` | Kiari Bagh baradari and charbagh walkways seated cleanly on sandstone plinths with zero floating bases |
+| `pair06_street09_kiari_nahar_walk_golden` | Golden-hour Kiari Bagh nahar walk with seated palms, stone planters, and warm sandstone lighting |
+| `pair07_water01_jal_west_postcard_golden` | Iconic Jal Mahal west postcard framed by continuous pink sandstone parapet, clean promenade, and floating lake rowboats |
+| `pair08_water01_jal_west_postcard_night` | Nighttime Jal Mahal golden architectural uplighting mirrored in Man Sagar Lake with floating boat bow lanterns |
+| `pair09_water07_north_boat_ghat_night` | North boat ghat with floating wooden rowboats (`handmade_p5w5.boat.rowboat_floating.a`) and warm bow lanterns on water |
+| `pair10_debt08_mkt_chai_tapri_c14_3_night` | Part-4 market debt closeup: Jaipur Chai tapri, glowing bhutta brazier, striped awning, and bicycle seated on Kota pavers |
+
+---
+
+## 5. QA Gates Verification
+
+| Gate | Command | Result |
+| :--- | :--- | :--- |
+| Zone QA | `python3 tools/part2/qa_zones.py --zone z08` | **PASS** — 4,646 placements, **0 errors**, 2 warnings (`G6a`/`G6c` on straight Amer Rd promenade kerb runs) |
+| Objects Index | `npm run objects:index` | **PASS** — 0 errors |
+| Custom Catalog QA | `python3 tools/objects/qa_objects.py --category handmade_p5w5` | **PASS** — 8 recipes, 0 errors, 0 warnings |
+| Zone Catalog QA | `python3 tools/objects/qa_objects.py --category handmade_z08` | **PASS** — 14 recipes, 0 errors, 0 warnings |
+| Textures QA | `python3 tools/textures/qa_textures.py` | **PASS** — 1,184 files, 0 errors (all 5 `handmade_p5w5` textures 0 errors, 0 warnings) |
+| TypeScript Check | `npx tsc --noEmit` | **PASS** — 0 errors |
+| Production Build | `npx next build --webpack` | **PASS** (verified clean; no `src/` edits) |
+| Ground Grade | `python3 research/qa/part5-w5/grade_z08.py` | **PASS** — `Bmid=0`, `Ball=0`, `Fmid=0`, `fpF=0`, `rootB=0.45%`, `rootF=0.67%` |
+
+---
+
+## 6. Boundary Seams (For Orchestrator Merge)
+
+All placements strictly respect `z08` (`x in [1600, 2800]`, `z in [-2800, -2000]`). Four perimeter seams are documented for cross-territory alignment:
+1. **West Seam (`x = 1600`, Amer Road / Jal Mahal Overlook -> west neighbor):** Amer Road carriageways (`c14_3`, `c14_4`) and flush 12 cm Kota promenade terminate cleanly at `x = 1600` aligned to `ground_mesh_height_at` (`y` continuous). Neighboring west chunks should match flush 12 cm kerb height.
+2. **South Seam (`z = -2000`, Kiari Bagh & Amer Rd South -> south neighbor):** Kiari Bagh southern perimeter wall, Amer Road south approach (`c14_4`), and dam southern embankment (`c16_4`) terminate flush at `z = -2000`.
+3. **North Seam (`z = -2800`, Man Sagar Lake & North Foothills -> north neighbor):** Lake surface stays flat at `y = 26.44 m` across `c14_3`/`c15_3`; north dam/foothill track in `c16_3` meets `z = -2800` at `x ≈ 2792..2799`.
+4. **East Seam (`x = 2800`, Aravalli Foothills & Dam East Abutment -> east neighbor):** Dam crest track in `c16_4` and foothill scrub in `c16_3` terminate cleanly at `x = 2800`.
+
+---
+
+## 7. Engine Findings & Rust Proposal
+
+### Engine Finding: `groundOverrides` Not Yet Wired in `src/`
+- `zone.json` supports `groundOverrides` (populated in `public/world/part2/z08/zone.json` with Kota stone promenade, sandstone viewing bay, and asphalt corridor overrides), but a codebase audit confirmed `groundOverrides` is currently referenced only in `tools/part2/_qa_test_gen.py:511` and not yet consumed by the runtime terrain shader in `src/`.
+- **Mitigation shipped in `z08`:** Every high-visibility dirt-prone area (Amer Road promenade, viewing bays, Kiari Bagh forecourts, dam spillways, plinth edges) was physically paved/skirted with 3D `handmade_p5w5` Kota aprons, flush 12 cm footpaths, battered plinth skirts, and retaining walls so the territory reads dirt-free today regardless of shader wiring.
+
+### Rust Proposal: Zone-Scoped `jw-bake --grade --zone <id> --json`
+- **Target:** `rust/jw-bake` CLI grading subcommand.
+- **Problem:** Currently `npm run grade` runs across the entire 8×8 km city (or requires a Python mirror script like `grade_z08.py` when `cargo` isn't pre-installed).
+- **Proposed API:** `jw-bake --grade --zone z08 --json` (and `--chunks c14_3,c14_4,...`) outputting per-chunk `Bmid/Bany/Ball/Fmid/Fany/rootB/rootF/fpB/fpF` + top-N offending placement indices as machine-readable JSON.
+- **Expected Win:** `< 50 ms` per-territory ground verification (vs. multi-second Python heightfield parsing or full-city bake), enabling automated CI regression gates per territory PR.
+- **Measurement Plan:** Benchmark `jw-bake --grade --zone z08 --json` vs. `research/qa/part5-w5/grade_z08.py` on the 4,646-placement `z08` dataset and verify 100% bit-exact agreement on every metric column.

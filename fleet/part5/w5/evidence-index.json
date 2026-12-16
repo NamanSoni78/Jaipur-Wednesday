@@ -1,0 +1,112 @@
+{
+  "work_order": "part5-w5",
+  "zone": "z08",
+  "territory_name": "Jal Mahal & Man Sagar Lake",
+  "chunks": [
+    "c14_3",
+    "c14_4",
+    "c15_3",
+    "c15_4",
+    "c16_3",
+    "c16_4"
+  ],
+  "final_frames_total": 156,
+  "final_frames_passed": 156,
+  "final_frames_failed": 0,
+  "pass_rate_pct": 100.0,
+  "total_frames_inspected_across_iterations": 347,
+  "iteration_breakdown": {
+    "before_baseline": 20,
+    "pass1_full_grid": 156,
+    "pass2_polish_spotcheck": 15,
+    "final_full_grid": 156
+  },
+  "counts_by_tod": {
+    "day": 52,
+    "golden": 52,
+    "night": 52
+  },
+  "counts_by_category": {
+    "water": 30,
+    "street": 30,
+    "landmark": 12,
+    "inter": 12,
+    "roof": 12,
+    "ground": 12,
+    "debt": 36,
+    "skyline": 12
+  },
+  "hard_gates": {
+    "distinct_approved_gte_150": true,
+    "night_gte_40": true,
+    "golden_gte_40": true,
+    "water_gte_20": true,
+    "debt_closeups_gte_10": true,
+    "skyline_gte_3": true,
+    "total_inspected_gte_300": true,
+    "pass_rate_gte_90_pct": true
+  },
+  "before_after_pairs": [
+    {
+      "pair_id": "pair01_ground02_kerb_road_seam_day",
+      "before": "research/qa/part5-w5/pairs/pair01_ground02_kerb_road_seam_day_before.png",
+      "after": "research/qa/part5-w5/pairs/pair01_ground02_kerb_road_seam_day_after.png",
+      "improvement": "Flush 12cm dark Kota promenade with yellow tactile strip and pink sandstone kerb replaces buried dirt-edge footpath"
+    },
+    {
+      "pair_id": "pair02_ground02_kerb_road_seam_night",
+      "before": "research/qa/part5-w5/pairs/pair02_ground02_kerb_road_seam_night_before.png",
+      "after": "research/qa/part5-w5/pairs/pair02_ground02_kerb_road_seam_night_after.png",
+      "improvement": "Warm promenade lamp pools illuminate flush Kota paving and pink-white kerb seams cleanly at night"
+    },
+    {
+      "pair_id": "pair03_hero03_dam_sluice_face_day",
+      "before": "research/qa/part5-w5/pairs/pair03_hero03_dam_sluice_face_day_before.png",
+      "after": "research/qa/part5-w5/pairs/pair03_hero03_dam_sluice_face_day_after.png",
+      "improvement": "Stepped north-face sandstone spillway aprons and grounded dam parapet masonry eliminate bare slope gaps"
+    },
+    {
+      "pair_id": "pair04_hero03_dam_sluice_face_night",
+      "before": "research/qa/part5-w5/pairs/pair04_hero03_dam_sluice_face_night_before.png",
+      "after": "research/qa/part5-w5/pairs/pair04_hero03_dam_sluice_face_night_after.png",
+      "improvement": "Five north-face dam lanterns illuminate the arched sluice bays and water line at night"
+    },
+    {
+      "pair_id": "pair05_hero02_kiari_baradari_day",
+      "before": "research/qa/part5-w5/pairs/pair05_hero02_kiari_baradari_day_before.png",
+      "after": "research/qa/part5-w5/pairs/pair05_hero02_kiari_baradari_day_after.png",
+      "improvement": "Kiari Bagh baradari and charbagh walkways seated cleanly on sandstone plinths with zero floating bases"
+    },
+    {
+      "pair_id": "pair06_street09_kiari_nahar_walk_golden",
+      "before": "research/qa/part5-w5/pairs/pair06_street09_kiari_nahar_walk_golden_before.png",
+      "after": "research/qa/part5-w5/pairs/pair06_street09_kiari_nahar_walk_golden_after.png",
+      "improvement": "Golden-hour Kiari Bagh nahar walk with seated palms, stone planters, and warm sandstone lighting"
+    },
+    {
+      "pair_id": "pair07_water01_jal_west_postcard_golden",
+      "before": "research/qa/part5-w5/pairs/pair07_water01_jal_west_postcard_golden_before.png",
+      "after": "research/qa/part5-w5/pairs/pair07_water01_jal_west_postcard_golden_after.png",
+      "improvement": "Iconic Jal Mahal west postcard framed by continuous pink sandstone parapet, clean promenade, and floating lake rowboats"
+    },
+    {
+      "pair_id": "pair08_water01_jal_west_postcard_night",
+      "before": "research/qa/part5-w5/pairs/pair08_water01_jal_west_postcard_night_before.png",
+      "after": "research/qa/part5-w5/pairs/pair08_water01_jal_west_postcard_night_after.png",
+      "improvement": "Nighttime Jal Mahal golden architectural uplighting mirrored in Man Sagar Lake with floating boat bow lanterns"
+    },
+    {
+      "pair_id": "pair09_water07_north_boat_ghat_night",
+      "before": "research/qa/part5-w5/pairs/pair09_water07_north_boat_ghat_night_before.png",
+      "after": "research/qa/part5-w5/pairs/pair09_water07_north_boat_ghat_night_after.png",
+      "improvement": "North boat ghat with floating wooden rowboats (handmade_p5w5.boat.rowboat_floating.a) and warm bow lanterns on water"
+    },
+    {
+      "pair_id": "pair10_debt08_mkt_chai_tapri_c14_3_night",
+      "before": "research/qa/part5-w5/pairs/pair10_debt08_mkt_chai_tapri_c14_3_night_before.png",
+      "after": "research/qa/part5-w5/pairs/pair10_debt08_mkt_chai_tapri_c14_3_night_after.png",
+      "improvement": "Part-4 market debt closeup: Jaipur Chai tapri, glowing bhutta brazier, striped awning, and bicycle seated on Kota pavers"
+    }
+  ],
+  "ledger": "fleet/part5/w5/vision-ledger.jsonl"
+}
