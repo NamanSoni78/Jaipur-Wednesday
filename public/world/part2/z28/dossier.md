@@ -107,3 +107,18 @@ Jacob Road civic compounds and the Sirsi–Hasanpura arterial junction, blending
 - **Roads & density (c4_19):** Hasanpura Road, Jacob Road, Sirsi Road | **1537** placements (144/144 footprints = 100.0%), top categories: walls_gates=653, roads=453, vegetation=97, rooftop=71, signage=59, soft_cloth=55, furniture=29, windows=26, doors=24, stairs_balconies=24.
 - **Edge handoff (c4_19):** Southeast corner of Z28: east edge (x=-2000) stitches Sirsi Road and Jacob Road directly into z29 Sanganer & Airport South.
 
+## Part 5 W23 — Pass 2 GTA-6 Rebuild & Look Bible
+
+### What Was Replaced vs Kept
+- **Kept**: All real OSM/Overture road spines (`Station Approach`, `Ram Mandir Road`, `Kabir Marg`, `Kailash Marg`, `Hasanpura Road`, `Sirsi Road`, `Jacob Road`), real DEM topography, and hero landmark anchors (`c1_17` Station West, `c3_17` Junction South, `c4_17` Station Approach Plaza, `c4_18` Silver Leaf School, `c4_19` Jacob Rd / Sirsi–Hasanpura Chauraha).
+- **Replaced**: Eliminated all 2,598 V0.21 QA errors and rebuilt all 15 chunks (`10,294` total placements, `0` QA errors) with complete enclosed Rajasthani buildings, continuous kerbed road slabs (`<= 0.07%` buried/float, highest road `+0.1956m` down from `+0.4863m`), both-sides Kota/sandstone footpaths, compound walls, and 2.5–3x denser trees, parked Indian vehicles, and bazaar street life.
+
+### Look Bible (`handmade_p5w23` — 24 Bespoke Recipes)
+- **Palette**: Warm Jaipur cream/ochre lime-wash walls paired with pink-terracotta Bansi Paharpur sandstone pilasters, stringcourses, kangura crenellations, and chhatri domes, Kota blue-grey plinths & footpaths, deep indigo rolling shutters, and warm sodium/amber emissive windows & illuminated fascia boards at night.
+- **6 Hero Showstoppers**: `rail.junction_concourse` (`c3_17`), `rail.fob_truss` (`c1_17`, `c3_17`), `hotel.heritage_palace_4f` (`c4_17`), `civic.school_gate_arch` (`c4_18`), `civic.chauraha_pillar` (`c4_19`), `infra.covered_bus_stand` (`c3_17`, `c4_17`, `c4_19`).
+
+### Boundary & Seam Notes
+- **North seam (`z = 2800`, adjacent to `z26`)**: `Ram Mandir Road`, `Station Approach`, and `c1_17`/`c2_17` railway approaches terminate cleanly at `z >= 2802` on DEM-settled road slabs; no placements spill into `z26`.
+- **East seam (`x = -2000`, adjacent to `z27`)**: `Kabir Marg`, `Kailash Marg`, `Station Approach`, `Hasanpura Road`, and `Jacob Road` terminate cleanly at `x <= -2002` with matched Kota footpaths; no placements spill into `z27`.
+- **West & South perimeter (`x = -4000`, `z = 4000`)**: Bhankrota plotted fringe (`c0_17..c0_19`) and Khatipura South (`c1_19..c2_19`) transition cleanly with compound walls and scrub vegetation inside chunk bounds.
+

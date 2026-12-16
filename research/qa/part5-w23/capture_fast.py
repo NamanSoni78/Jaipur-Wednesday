@@ -183,8 +183,6 @@ with sync_playwright() as pw:
                 try:
                     if not (ji == 0 and ti == 0):
                         page.evaluate("(h) => window.__jwSky.setTime(h)", item["t"])
-                        # Give one rAF for sky/lighting uniforms to update before grab
-                        page.evaluate("() => new Promise(r => requestAnimationFrame(r))")
                     st_now = page.evaluate("""() => {
                         const st = window.__ENGINE_STATS;
                         const p = window.__PART2_DEBUG?.getStats?.() || window.__PART2_DEBUG;
