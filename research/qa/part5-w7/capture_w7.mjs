@@ -11,9 +11,9 @@ const env = process.env;
 const BASE = env.BASE || "http://localhost:3000";
 const PASS = env.PASS || "pass1";
 const OUT = env.OUT || `research/qa/part5-w7/${PASS}`;
-const WIDTH = Number(env.WIDTH || 800);
-const HEIGHT = Number(env.HEIGHT || 500);
-const RD = Number(env.RD || 500);
+const WIDTH = Number(env.WIDTH || 640);
+const HEIGHT = Number(env.HEIGHT || 400);
+const RD = Number(env.RD || 380);
 const PICK = env.PICK ? new RegExp(env.PICK) : null;
 const FORCE = !!env.FORCE;
 const CHROME_BIN = env.CHROME_BIN || "/tmp/pw-browsers/chromium_headless_shell-1161/chrome-linux/headless_shell";
@@ -56,8 +56,8 @@ export const CORE_CAMERAS = [
   // --- Landmarks / Hero Setpieces (6 cameras) ---
   ["lm01_karbala_masjid",     1915.0, -1578.0, 4.5,  90, -2, "landmark"],
   ["lm02_astro_museum",       1735.0, -1165.0, 4.2, 290, -2, "landmark"],
-  ["lm03_agog_inst",          1650.0,  -942.0, 4.5, 275, -2, "landmark"],
-  ["lm04_wax_museum",         1710.0,  -700.0, 4.2, 270, -2, "landmark"],
+  ["lm03_agog_inst",          1628.0,  -906.0, 4.5, 188, -2, "landmark"],
+  ["lm04_wax_museum",         1698.0,  -684.0, 4.2, 210, -2, "landmark"],
   ["lm05_bangali_baba",       2665.0, -1570.0, 4.5,  95, -2, "landmark"],
   ["lm06_promenade_hero",     1780.0, -1955.0, 3.8,  20, -3, "landmark"],
 
@@ -164,7 +164,8 @@ mkdirSync(OUT, { recursive: true });
 // Filter out already-captured unless FORCE
 const sliceSize = Math.ceil(shots.length / SHARD_TOT);
 const sharded = SHARD_TOT > 1 ? shots.slice(SHARD_IDX * sliceSize, (SHARD_IDX + 1) * sliceSize) : shots;
-const pending = sharded.filter((s) => FORCE || !existsSync(`${OUT}/${s.name}.png`));
+const MAX_SHOTS = Number(env.MAX_SHOTS || 999);
+const pending = sharded.filter((s) => FORCE || !existsSync(`${OUT}/${s.name}.png`)).slice(0, MAX_SHOTS);
 console.log(`Capture W7 FAST: PASS=${PASS} OUT=${OUT} pending=${pending.length}/${shots.length} ${WIDTH}x${HEIGHT} rd=${RD}`);
 
 if (pending.length === 0) {
@@ -187,9 +188,9 @@ const browser = await chromium.launch({
   ],
 });
 
-const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
-const page = await ctx.newPage();
-const cdp = await ctx.newCDPSession(page);
+let ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
+let page = await ctx.newPage();
+let cdp = await ctx.newCDPSession(page);
 const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(String(e).slice(0, 200)));
 
@@ -217,8 +218,8 @@ await page.addStyleTag({
 
 async function waitSettle(maxMs, fastTodOnly, movedFar) {
   if (fastTodOnly) {
-    await page.waitForTimeout(500);
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+    await page.waitForTimeout(250);
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)));
     return await page.evaluate(() => ({ e: window.__ENGINE_STATS || null, p: window.__PART2_DEBUG || null }));
   }
   if (movedFar) {
@@ -246,11 +247,11 @@ async function waitSettle(maxMs, fastTodOnly, movedFar) {
     const k = `${chunks},${pLoaded},${pQ},${pPend},${st.e.uploadQueueDepth || 0}`;
     if (k === lastKey) stable++;
     else { lastKey = k; stable = 0; }
-    if (chunks > 0 && tris >= 10000 && pLoaded >= chunks && pQ === 0 && pPend === 0 && !st.e.inFlight && !st.e.uploadQueueDepth && stable >= 3) {
+    if (chunks > 0 && tris >= 45000 && pLoaded >= chunks && pQ === 0 && pPend === 0 && !st.e.inFlight && !st.e.uploadQueueDepth && stable >= 3) {
       break;
     }
   }
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)));
   return lastStats;
 }
 
@@ -267,7 +268,21 @@ for (let i = 0; i < pending.length; i++) {
   const samePos = prevX !== null && Math.hypot(s.x - prevX, s.z - prevZ) < 15.0;
   const t0 = Date.now();
   try {
-    if (i > 0) {
+    const movedFar = prevX !== null && Math.hypot(s.x - prevX, s.z - prevZ) >= 150.0;
+    if (i > 0 && movedFar) {
+      const p2 = new URLSearchParams({
+        auto: "1", pos: `${s.x},${s.z}`, alt: String(alt),
+        heading: String(s.heading), pitch: String(s.pitch),
+        tier: env.TIER || "medium", t: String(s.hour), pr: "1", rd: String(RD), doy: "80", lunar: "0.5",
+      });
+      await page.close().catch(() => {});
+      await ctx.close().catch(() => {});
+      ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
+      page = await ctx.newPage();
+      cdp = await ctx.newCDPSession(page);
+      await page.goto(`${BASE}/?${p2}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await page.addStyleTag({ content: ".jw-root>:not(canvas):not(.jw-grade),nextjs-portal{visibility:hidden!important}" });
+    } else if (i > 0) {
       await page.evaluate(
         ({ x, y, z, h, p, hr }) => {
           if (window.__jwSky) {
@@ -278,8 +293,7 @@ for (let i = 0; i < pending.length; i++) {
         { x: s.x, y: alt, z: s.z, h: s.heading, p: s.pitch, hr: s.hour }
       );
     }
-    const movedFar = prevX !== null && Math.hypot(s.x - prevX, s.z - prevZ) >= 50.0;
-    const st = await waitSettle(i === 0 ? 60000 : 24000, i > 0 && samePos, movedFar);
+    const st = await waitSettle(65000, i > 0 && samePos, false);
     const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
     const { writeFileSync } = await import("node:fs");
     writeFileSync(pngPath, Buffer.from(data, "base64"));
