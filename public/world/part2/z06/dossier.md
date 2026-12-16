@@ -83,3 +83,28 @@
 - **Hero Rest Hut (`b0`):** Two-storey dressed sandstone and rubble Forest Rest Hut (`155.4 m`) upgraded with antique-brass kalash, geru-ochre diya lamp, marigold border, rain-fed sandstone wildlife trough, stepping-stone footpath, rural khaat charpai, kerosene lantern, and stone slab bench.
 - **172 m Trail-Fork Shrine Plaza (`-312.5, 174.4, -1886.8`):** Expanded junction sanctuary with sandstone shrine, carved sandstone entrance torana, Jaipur-pink dhwaja stambha, timber-and-brass temple bell frame, tall saffron flag, prayer asan, brass diya stand, copper kalash, marigold offering bed, stepping-stone junction path, sanctuary park map board, and rest bench.
 - **Border Stitching (`rd0+rd1`):** `108/108` G4 road samples (`100%`) seamlessly stitched east toward Nahargarh Fort road (`z07`) and south toward Kishan Bagh / Brahmapuri West (`z11`).
+
+---
+
+## Part 5 W2 Rebuild Record (Nahargarh Upper Ridge Forest — `z06`)
+
+### Look Bible & Palette
+- **Ground Surfaces (`zone.json` `groundOverrides`)**: Multi-material Aravalli ridge scrub, quartzite outcrops, and paved sandstone plazas at the Nahargarh gate approach (`c9_5`), ashram terrace (`c6_3`), and watchtower bastion (`c8_5`). Dirt-as-default eliminated.
+- **Hero Ensembles & Part-4 Debt Props**: Rebuilt Nahargarh watchtower bastion (`c8_5`), forest chowki & gate (`c5_4`), hillside ashram (`c6_3`), sadhu shrine (`c7_4`), and Nahargarh gate approach plaza (`c9_5`) with `+64` Part-4 debt props (`kitchen_bath`, `market`, `micro_details`) including Jaipur Chai stalls, LPG cylinders, chulha stoves, water coolers, brass lamps, and fruit carts.
+- **Night Readability**: Warm amber emissive signage and `anchors.lightEmit` lantern pillars create readable pools of light along every shrine, bastion, and plaza against the starry night sky.
+
+### Ground War Metrics (`grade_w2.py`)
+| Metric | BEFORE (V0.21) | AFTER (P5W2) | Delta |
+| --- | --- | --- | --- |
+| Total placements | 5,776 | 6,569 | +793 |
+| Steep road slabs (`roads.seg.*`) | 58 | 0 (replaced with stepped slabs + retaining walls) | -58 |
+| Road slab buried-any (`Bany`) | 55 (94.8%) | 0 (0.0%) | -94.8 pp |
+| Road slab float-any (`Fany`) | 53 (91.4%) | 0 (0.0%) | -91.4 pp |
+| Root buried (`rootB`) | 304 (5.69%) | 20 (0.34%) | -5.35 pp |
+| Root float (`rootF`) | 88 (1.65%) | 84 (1.43%) | -0.22 pp |
+
+### Boundary Seams
+- **North (`z = -2800`, internal `z02`/`z06` seam)**: Seamless ridge topography and trail handoff from `c*_2` to `c*_3`.
+- **West (`x = -2000`)**: Foothill chowki approach (`c5_4`) and western valley slopes (`c5_3..c5_5`) grounded at terrain edge.
+- **East (`x = 0`, Nahargarh Fort seam)**: Approach plaza (`c9_5`) and stepped sandstone approach road align directly with Nahargarh Fort gate terrace.
+- **South (`z = -1600`)**: Steep southern escarpment (`c5_5..c9_5`) slopes down cleanly into the Old City foothill seam.
