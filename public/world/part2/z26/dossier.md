@@ -143,3 +143,7 @@ All **13 screenshots** (`1280×720`) were captured live in the Next.js WebGL vie
 - **`qa_zones.py --zone z26`**: `1,440` G3a errors -> **0 errors**, 0 warnings (`16,890` placements, `409` distinct refs, `100.0%` building coverage, `100%` road coverage across all 15 chunks).
 - **`zone.json`**: Added `groundOverrides` across all 15 chunks banning dirt-as-default (asphalt/concrete/pavers/grass/sandstone per chunk character).
 - **`z_vibes` inside z26**: Curated (`97` kept snapped to exact terrain, `6` out-of-place dust devils/lake egrets removed from paved civic chunks `c1_14`/`c2_14`).
+
+### V2.5 Opaque Ground-Square Elimination & Final Ground Verification
+- **Removed 72 `handmade_p5w21.light.street_pool_warm.a` placements (`fix_v2_5_pools.py`):** Native vision on `s18_c4_15_east_arterial` revealed opaque ground squares rendering as grey-tan diagonal triangles in day/golden and flat bright yellow squares on slopes at night. Removing all 72 across 12 chunks left night scenes lit cleanly by engine streetlamps, glowing shopfront fascias, dhaba string lights, and lit residential windows.
+- **V2.5 Final Counts:** **16,880** placements across 15 chunks (`0` errors, `0` warnings in `qa_zones.py --zone z26`; `100.0%` building coverage `2,919/2,919`; `100%` road coverage); **`0 / 828 (0.00%)` bad road slabs** (`[-0.008, +0.176] m`); **`36 / 6,383 (0.56%)` bad rooted (`0` buried)**; all 10 `p4d01..p4d10` in-situ debt closeups verified PASS.
