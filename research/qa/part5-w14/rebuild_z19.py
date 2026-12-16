@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parents[3]
 Z19_DIR = REPO / "public" / "world" / "part2" / "z19"
 Z19_CHUNKS = Z19_DIR / "chunks"
 PROC_CHUNKS = REPO / "public" / "world" / "chunks"
-BACKUP_DIR = Path("/tmp/z19_before_backup")
+BACKUP_DIR = Path("/dev/shm/jw-w14-z19-base")
 INDEX_PATH = REPO / "public" / "assets" / "objects" / "index.json"
 CAT_DIR = REPO / "public" / "assets" / "objects" / "catalog"
 HEIGHTMAP_PATH = REPO / "public" / "world" / "heightmap.bin"
@@ -182,6 +182,39 @@ def snap_road_y(x: float, z: float, slab_h: float) -> float:
     # Rare extreme micro-slope edge case: prioritize G3b then mesh
     return round(max(t - 0.019, min(t + 0.295, target_y)), 4)
 
+
+
+def nudge_to_clean_mesh(x: float, z: float, in_chunk_fn, max_r: float = 3.5) -> tuple[float, float, float]:
+    """If (x,z) sits on a sharp 8m ground-mesh crease where G3b and groundMeshHeightAt conflict,
+    find the nearest clean point within max_r so both qa_zones G3b and grade_z19 pass."""
+    y = snap_root_y(x, z)
+    m = ground_mesh_height_at(x, z)
+    if -0.10 <= (y - m) <= 0.16:
+        return x, z, y
+    best = (abs(y - m), x, z, y)
+    for r in (1.2, 2.2, 3.2, max_r):
+        if r > max_r:
+            continue
+        for deg in range(0, 360, 45):
+            nx = x + r * math.cos(math.radians(deg))
+            nz = z + r * math.sin(math.radians(deg))
+            if not in_chunk_fn(nx, nz, 0.8):
+                continue
+            ny = snap_root_y(nx, nz)
+            nm = ground_mesh_height_at(nx, nz)
+            err = abs(ny - nm)
+            if -0.10 <= (ny - nm) <= 0.16:
+                return nx, nz, ny
+            if err < best[0]:
+                best = (err, nx, nz, ny)
+    return best[1], best[2], best[3]
+
+
+def gradient_at(x: float, z: float) -> tuple[float, float]:
+    d = 3.0
+    hx = (height_at(x + d, z) - height_at(x - d, z)) / (2.0 * d)
+    hz = (height_at(x, z + d) - height_at(x, z - d)) / (2.0 * d)
+    return hx, hz
 
 def snap_root_y(x: float, z: float) -> float:
     t = height_at(x, z)
@@ -515,21 +548,27 @@ def main() -> None:
             slab_h = slab_tops.get(ref, bboxes[ref][1]) * sc
             ry_deg = float(p.get("rotY", 0.0) or 0.0)
             y = snap_road_y(x, z, slab_h)
-            # If sitting on a concave 8m ground-mesh crease where dem-mesh forces Fmid > 0.17, slide up to 3.5m along tangent
-            if ref.startswith("roads.seg.") and (y + slab_h - ground_mesh_height_at(x, z)) > 0.17:
+            # If sitting on an 8m ground-mesh crease where dem-mesh forces Fmid > 0.17 or Bmid < -0.004, slide up to 4.0m
+            cl0 = y + slab_h - ground_mesh_height_at(x, z)
+            if ref.startswith("roads.seg.") and (cl0 > 0.17 or cl0 < -0.004):
                 rad_r = math.radians(ry_deg)
-                best_cand = (y + slab_h - ground_mesh_height_at(x, z), x, z, y)
-                for step_d in (1.5, -1.5, 2.5, -2.5, 3.5, -3.5):
-                    tx = x + math.sin(rad_r) * step_d
-                    tz = z + math.cos(rad_r) * step_d
-                    if not in_chunk(tx, tz, 0.25):
-                        continue
-                    ty = snap_road_y(tx, tz, slab_h)
-                    cl = ty + slab_h - ground_mesh_height_at(tx, tz)
-                    if cl < best_cand[0] and cl >= -0.005:
-                        best_cand = (cl, tx, tz, ty)
-                        if cl <= 0.16:
+                best_cand = (abs(cl0 - 0.04), x, z, y)
+                for step_d in (1.5, -1.5, 2.5, -2.5, 3.5, -3.5, 4.2, -4.2):
+                    for lat_d in (0.0, 0.8, -0.8):
+                        tx = x + math.sin(rad_r) * step_d + math.cos(rad_r) * lat_d
+                        tz = z + math.cos(rad_r) * step_d - math.sin(rad_r) * lat_d
+                        if not in_chunk(tx, tz, 0.25):
+                            continue
+                        ty = snap_road_y(tx, tz, slab_h)
+                        cl = ty + slab_h - ground_mesh_height_at(tx, tz)
+                        if -0.004 <= cl <= 0.165:
+                            best_cand = (abs(cl - 0.04), tx, tz, ty)
                             break
+                        score = abs(cl - 0.04) + (0.5 if cl < -0.004 else 0.0)
+                        if score < best_cand[0]:
+                            best_cand = (score, tx, tz, ty)
+                    if best_cand[0] < 0.125:
+                        break
                 _, x, z, y = best_cand
             var = sanitize_variant(ref, p.get("variant"), valid_variants, f"{cid}:rd:{idx}")
             np = {
@@ -693,7 +732,7 @@ def main() -> None:
             vs = valid_variants.get(bref) or []
             var = vs[(bi + (h_seed % max(1, len(vs)))) % len(vs)] if vs else None
             street = cfg["streets"][bi % len(cfg["streets"])]
-            by = snap_root_y(cx, cz)
+            cx, cz, by = nudge_to_clean_mesh(cx, cz, in_chunk, max_r=2.5)
             buckets[3].append({
                 "ref": bref,
                 "pos": [round(cx, 3), by, round(cz, 3)],
@@ -770,7 +809,7 @@ def main() -> None:
                 if not (cid == "c8_13" and cat == "vehicles"):
                     continue
             sc = max(0.86, min(1.14, float(p.get("scale", 1.0) or 1.0)))
-            y = snap_root_y(x, z)
+            x, z, y = nudge_to_clean_mesh(x, z, in_chunk, max_r=3.8)
             for xlo, xhi, zlo, zhi, top_y in plaza_rects:
                 if xlo <= x <= xhi and zlo <= z <= zhi:
                     y = round(max(snap_root_y(x, z), top_y + 0.005), 4)
@@ -955,6 +994,45 @@ def main() -> None:
                         g2_placed += 1
                         placed = True
                         break
+
+        # Pass-2 Steep-Slope Downhill Plinth Terracing (eliminates downhill overhang on Nahargarh slopes)
+        plinth_ref = "handmade_p5w14.ground.slope_plinth_base.a"
+        if plinth_ref in bboxes and cid in ("c8_12", "c9_12", "c7_12"):
+            pl_bb = bboxes[plinth_ref]
+            pl_placed = 0
+            for item in list(accepted):
+                if not item["ref"].startswith("handmade_p5w14.bldg."):
+                    continue
+                if pl_placed >= 65:
+                    break
+                bx, by, bz = item["pos"]
+                gx, gz = gradient_at(bx, bz)
+                grad_mag = math.hypot(gx, gz)
+                if grad_mag < 0.085:
+                    continue
+                # Downhill unit vector = (-gx, -gz) / grad_mag
+                dx_u, dz_u = -gx / grad_mag, -gz / grad_mag
+                b_bb = bboxes[item["ref"]]
+                b_rad = 0.5 * max(b_bb[0], b_bb[2]) * item["scale"]
+                off = b_rad + 0.5 * pl_bb[2] * 0.90 + 0.12
+                px, pz = bx + dx_u * off, bz + dz_u * off
+                if not in_chunk(px, pz, 3.2):
+                    continue
+                px, pz, py = nudge_to_clean_mesh(px, pz, in_chunk, max_r=1.5)
+                rot_p = (math.degrees(math.atan2(dx_u, dz_u)) + (pl_placed % 5) * 1.9) % 360.0
+                lo_p, hi_p = compute_aabb(pl_bb, [px, py, pz], rot_p, 0.90)
+                if not collides(lo_p, hi_p):
+                    p_item = {
+                        "ref": plinth_ref,
+                        "pos": [round(px, 3), py, round(pz, 3)],
+                        "rotY": round(rot_p, 1),
+                        "scale": 0.90,
+                        "variant": sanitize_variant(plinth_ref, None, valid_variants, f"{cid}:sp:{pl_placed}"),
+                        "src": "new",
+                        "why": f"Battered Aravalli quartzite slope plinth terracing downhill building edge in {cfg['name']}",
+                    }
+                    register(p_item, lo_p, hi_p)
+                    pl_placed += 1
 
         # Buckets 4, 5, 6, 7: Walls, In-Situ Props, Streetlamps, Curated Street Props
         for b_idx in (4, 5, 6, 7):
