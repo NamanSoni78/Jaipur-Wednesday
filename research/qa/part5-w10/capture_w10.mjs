@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Part 5 Work Order 10 (z14: Nahargarh Fort & Jhotwara East) Capture Harness.
- * Self-contained: spawns Next.js dev server, waits for HTTP 200, runs Playwright
- * Chromium with SwiftShader WebGL, settles streaming, captures PNGs, and kills server.
+ * Self-contained: spawns Next.js production server, waits for HTTP 200, runs Playwright
+ * Chromium with SwiftShader WebGL, reuses browserContext+page (hot HTTP cache, recycled
+ * every 25 shots), settles streaming, captures PNGs, and kills server.
  */
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
@@ -28,13 +29,12 @@ function elev(x, z) {
   return ((1 - u) * at(i, j) + u * at(i + 1, j)) * (1 - v) + ((1 - u) * at(i, j + 1) + u * at(i + 1, j + 1)) * v;
 }
 
-
 // 30 fixed camera stations covering all 15 chunks of z14 (c5_9..c9_11)
 export const STATIONS = [
   // Hero Landmarks (6)
   { id: "hero_madhavendra", cat: "hero", chunk: "c9_11", pos: "-150,560", alt: 18, heading: 35, pitch: -12, desc: "Nahargarh Fort Madhavendra Bhawan" },
   { id: "hero_wax_museum", cat: "hero", chunk: "c9_10", pos: "-160,290", alt: 12, heading: 45, pitch: -8, desc: "Jaipur Wax Museum / Vishram Griha" },
-  { id: "hero_padao_baori", cat: "hero", chunk: "c9_11", pos: "-290,525", alt: 8, heading: 80, pitch: -10, desc: "Padao Sunset Terrace & Rang De Basanti Baori" },
+  { id: "hero_padao_baori", cat: "hero", chunk: "c9_11", pos: "-380,570", alt: 8, heading: 55, pitch: -10, desc: "Padao Sunset Terrace & Rang De Basanti Baori" },
   { id: "hero_kali_burj", cat: "hero", chunk: "c8_11", pos: "-525,695", alt: 10, heading: 65, pitch: -8, desc: "Sunset Point / Kali Burj Promenade" },
   { id: "hero_bilal_masjid", cat: "hero", chunk: "c6_9", pos: "-1385,-165", alt: 4, heading: 355, pitch: -4, desc: "Bilal Masjid & 90 Feet Road Bazaar" },
   { id: "hero_firdaus_masjid", cat: "hero", chunk: "c5_9", pos: "-1745,-80", alt: 4, heading: 315, pitch: -4, desc: "Firdaus Masjid Sanctuary Precinct" },
@@ -71,8 +71,8 @@ export const STATIONS = [
   { id: "gnd_firdaus_kerb", cat: "ground", chunk: "c5_9", pos: "-1760,-120", alt: 1.5, heading: 30, pitch: -22, desc: "Firdaus Masjid Road Kerb & Shop Apron" },
 
   // Water / Courtyard / Garden / Baori (3)
-  { id: "yard_baori", cat: "yard", chunk: "c9_11", pos: "-275,535", alt: 4.0, heading: 120, pitch: -15, desc: "Rang De Basanti Baori Courtyard" },
-  { id: "yard_fort_court", cat: "yard", chunk: "c9_11", pos: "-155,520", alt: 4.0, heading: 45, pitch: -10, desc: "Madhavendra Bhawan Inner Courtyard" },
+  { id: "yard_baori", cat: "yard", chunk: "c9_11", pos: "-365,555", alt: 4.5, heading: 55, pitch: -15, desc: "Rang De Basanti Baori Courtyard" },
+  { id: "yard_fort_court", cat: "yard", chunk: "c9_11", pos: "-245,475", alt: 6.0, heading: 50, pitch: -10, desc: "Madhavendra Bhawan Inner Courtyard" },
   { id: "yard_watch_chowki", cat: "yard", chunk: "c8_9", pos: "-645,-320", alt: 3.0, heading: 280, pitch: -8, desc: "Aravalli Forest Beat Watch-Chowki Yard" },
 ];
 
@@ -94,8 +94,12 @@ export const DEBT_SHOTS = [
   { id: "debt_mkt_counter2", cat: "debt_market", chunk: "c5_9", pos: "-1753,-74", alt: 1.5, heading: 135, pitch: -15, desc: "Market Firdaus Precinct Counter (c5_9)" },
 ];
 
-// 12 Extra Hero/Wall/Detail Closeups across z14
+// 16 Extra Hero/Wall/Detail Closeups across z14 (including flat-summit fort landmarks)
 export const EXTRA_CLOSEUPS = [
+  { id: "cu_madhavendra_summit", cat: "closeup", chunk: "c9_11", pos: "-255,485", alt: 10.0, heading: 52, pitch: -10, desc: "Madhavendra Bhawan Flat Summit Complex" },
+  { id: "cu_padao_summit", cat: "closeup", chunk: "c9_11", pos: "-385,575", alt: 8.0, heading: 55, pitch: -8, desc: "Padao Sunset Terrace & Baori Flat Plateau" },
+  { id: "cu_kali_burj_summit", cat: "closeup", chunk: "c8_11", pos: "-515,660", alt: 8.0, heading: 48, pitch: -8, desc: "Kali Burj Bastion Flat Crest" },
+  { id: "cu_fort_approach_walls", cat: "closeup", chunk: "c9_10", pos: "-180,380", alt: 8.0, heading: 340, pitch: -8, desc: "Nahargarh Approach Ramparts & Terraces" },
   { id: "cu_fort_wall_north", cat: "closeup", chunk: "c9_9", pos: "-170,-110", alt: 5.0, heading: 110, pitch: -10, desc: "Nahargarh North Rampart Wall Continuity" },
   { id: "cu_fort_gate_tadi", cat: "closeup", chunk: "c9_11", pos: "-210,560", alt: 4.0, heading: 70, pitch: -8, desc: "Nahargarh Tadigate & Fort Approach Wall" },
   { id: "cu_kali_burj_edge", cat: "closeup", chunk: "c8_11", pos: "-488,672", alt: 3.5, heading: 40, pitch: -12, desc: "Kali Burj Bastion & Vendor Parapet" },
@@ -112,8 +116,8 @@ export const EXTRA_CLOSEUPS = [
 
 const BEFORE_IDS = new Set([
   "hero_madhavendra", "hero_wax_museum", "hero_kali_burj", "hero_bilal_masjid", "hero_firdaus_masjid",
-  "st_90ft_bazaar", "st_firdaus_rd", "st_shastri_central", "st_nahri_ka_naka",
-  "gnd_fort_switchback", "gnd_aravalli_slope", "sky_from_west",
+  "st_90ft_bazaar", "st_firdaus_rd", "st_nahri_ka_naka",
+  "gnd_fort_switchback", "sky_from_west",
 ]);
 
 function parseArgs() {
@@ -129,7 +133,9 @@ function parseArgs() {
     tier: "high",
     port: 3010,
     force: false,
-    waitSec: 90,
+    waitSec: 75,
+    offset: 0,
+    limit: 0,
   };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -143,6 +149,8 @@ function parseArgs() {
     else if (a === "--tier") opts.tier = args[++i];
     else if (a === "--port") opts.port = Number(args[++i]);
     else if (a === "--wait") opts.waitSec = Number(args[++i]);
+    else if (a === "--offset") opts.offset = Number(args[++i]);
+    else if (a === "--limit") opts.limit = Number(args[++i]);
     else if (a === "--force") opts.force = true;
   }
   return opts;
@@ -187,9 +195,11 @@ function buildJobs(opts) {
 async function main() {
   const opts = parseArgs();
   mkdirSync(opts.out, { recursive: true });
-  const jobs = buildJobs(opts);
-  const pending = opts.force ? jobs : jobs.filter((j) => !existsSync(path.join(opts.out, `${j.name}.png`)));
-  console.log(`Jobs: ${jobs.length} total, ${pending.length} pending -> ${opts.out}`);
+  const allJobs = buildJobs(opts);
+  let pending = opts.force ? allJobs : allJobs.filter((j) => !existsSync(path.join(opts.out, `${j.name}.png`)));
+  if (opts.offset > 0) pending = pending.slice(opts.offset);
+  if (opts.limit > 0) pending = pending.slice(0, opts.limit);
+  console.log(`Jobs: ${allJobs.length} total, running ${pending.length} pending -> ${opts.out}`);
   if (pending.length === 0) return;
 
   const baseUrl = `http://127.0.0.1:${opts.port}`;
@@ -229,26 +239,42 @@ async function main() {
       "--host-resolver-rules=MAP jw.local 127.0.0.1",
     ];
 
-    const results = [];
-    // Recycle browser every 12 shots to keep SwiftShader RAM bounded
+    const manifestPath = path.join(opts.out, "manifest.json");
+    let results = [];
+    if (existsSync(manifestPath)) {
+      try { results = JSON.parse(readFileSync(manifestPath, "utf8")); } catch {}
+    }
+    const resultByName = new Map(results.map((r) => [r.name, r]));
+
+    // Reuse ONE browserContext + page for up to 25 shots so HTTP cache stays hot!
     let browser = null;
-    for (let idx = 0; idx < pending.length; idx++) {
-      const job = pending[idx];
-      if (!browser || idx % 12 === 0) {
-        if (browser) await browser.close();
-        browser = await chromium.launch({
-          headless: true,
-          executablePath: "/usr/bin/google-chrome",
-          args: launchArgs,
-        });
-      }
-      const ctx = await browser.newContext({ viewport: { width: opts.width, height: opts.height } });
-      const page = await ctx.newPage();
-      const errors = [];
+    let ctx = null;
+    let page = null;
+    let errors = [];
+
+    const openFreshPage = async () => {
+      if (ctx) { try { await ctx.close(); } catch {} }
+      if (browser) { try { await browser.close(); } catch {} }
+      browser = await chromium.launch({
+        headless: true,
+        executablePath: "/usr/bin/google-chrome",
+        args: launchArgs,
+      });
+      ctx = await browser.newContext({ viewport: { width: opts.width, height: opts.height } });
+      page = await ctx.newPage();
+      await page.addInitScript(profile);
       page.on("pageerror", (e) => errors.push(String(e).slice(0, 300)));
       page.on("console", (m) => {
         if (m.type() === "error") errors.push(m.text().slice(0, 300));
       });
+    };
+
+    for (let idx = 0; idx < pending.length; idx++) {
+      const job = pending[idx];
+      if (!browser || !page || idx % 25 === 0) {
+        await openFreshPage();
+      }
+      errors = [];
 
       const [px, pz] = job.pos.split(",").map(Number);
       const worldAlt = +(elev(px, pz) + job.alt).toFixed(2);
@@ -270,7 +296,6 @@ async function main() {
       let settled = false;
       let triCount = 0;
       try {
-        await page.addInitScript(profile);
         await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
         await page.addStyleTag({
           content: ".jw-root>:not(canvas):not(.jw-grade):not(.jw-perf),nextjs-portal{visibility:hidden!important}",
@@ -279,7 +304,7 @@ async function main() {
         let seen = 0, unchanged = 0, lastKey = "";
         const deadline = Date.now() + opts.waitSec * 1000;
         while (Date.now() < deadline) {
-          await page.waitForTimeout(500);
+          await page.waitForTimeout(400);
           const state = await page.evaluate(() => window.__QA_SAMPLE ? window.__QA_SAMPLE() : null);
           if (!state || !state.st) continue;
           const { now, st, p, title, frames } = state;
@@ -292,27 +317,27 @@ async function main() {
             lastKey = cur;
           }
           if (title || !seen || triCount < 10000 || st.queued || p?.uploadQueueDepth || (p?.chunksLoaded || 0) < count || (p?.pendingBuilds ?? 0) > 0) continue;
-          if (frames.length - unchanged >= 3 && !st.inFlight && !st.uploadQueueDepth) {
+          if (frames.length - unchanged >= 2 && !st.inFlight && !st.uploadQueueDepth) {
             settled = true;
             break;
           }
         }
-        // Let 2 extra rAFs render
         await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
         const outPath = path.join(opts.out, `${job.name}.png`);
         await page.screenshot({ path: outPath, type: "png", timeout: 60000 });
         const dt = ((Date.now() - t0) / 1000).toFixed(1);
         console.log(`[${idx + 1}/${pending.length}] ${job.name} (${settled ? "settled" : "timeout"}, ${dt}s, tris=${triCount}, errs=${errors.length})`);
-        results.push({ name: job.name, id: job.id, cat: job.cat, chunk: job.chunk, tod: job.tod, tag: job.tag, settled, sec: Number(dt), tris: triCount, errors: errors.slice(0, 3) });
+        resultByName.set(job.name, { name: job.name, id: job.id, cat: job.cat, chunk: job.chunk, pos: job.pos, alt: job.alt, heading: job.heading, pitch: job.pitch, tod: job.tod, tag: job.tag, desc: job.desc, settled, sec: Number(dt), tris: triCount, errors: errors.slice(0, 3) });
       } catch (err) {
         console.error(`[${idx + 1}/${pending.length}] FAILED ${job.name}: ${err.message}`);
-        results.push({ name: job.name, error: err.message });
-      } finally {
-        await ctx.close();
+        resultByName.set(job.name, { name: job.name, error: err.message });
+        // Recover cleanly on page crash
+        await openFreshPage();
       }
+      writeFileSync(manifestPath, JSON.stringify([...resultByName.values()], null, 2));
     }
+    if (ctx) await ctx.close();
     if (browser) await browser.close();
-    writeFileSync(path.join(opts.out, "manifest.json"), JSON.stringify(results, null, 2));
   } finally {
     cleanup();
   }

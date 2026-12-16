@@ -448,3 +448,18 @@ Cluster 5 (`X ∈ [-2000, -1600]`, `Z ∈ [-400, 800]`) spans **Firdaus Masjid R
 - **c7_9 (North Foothill Mohalla & Bhatta Basti Slope):** Upgraded from 2,043 to **2,249 placements** (+206 stacked multi-storey masonry wall tiers and roof terrace slabs across 57/222 procedural buildings), achieving 100% unique per-placement `why` reasoning and true 5.0–7.5 m Jaipur streetwall scale.
 - **c7_10 (Bhatta Basti East & Aravalli Foothill Cascade):** Upgraded from 4,785 to **6,177 placements** (+1,392 stacked multi-storey masonry wall tiers and roof terrace slabs across 325/814 procedural buildings), achieving 100% unique per-placement `why` reasoning and true 5.0–7.5 m Jaipur streetwall scale.
 - **c7_11 (Nahri Ka Naka & South Foothill Lanes):** Upgraded from 5,498 to **7,881 placements** (+2,383 stacked multi-storey masonry wall tiers and roof terrace slabs across 533/980 procedural buildings), achieving 100% unique per-placement `why` reasoning and true 5.0–7.5 m Jaipur streetwall scale.
+
+
+---
+
+## Part 5 W10 Rebuild Addendum (Nahargarh Fort & Jhotwara East)
+
+### Look Bible & Material Strategy
+- **Default dirt banned**: `zone.json` `groundOverrides` swap bare earth for urban concrete pavers/Kota stone in Jhotwara East & Shastri Nagar (`c5_9..c7_11`), sandstone cobble/plaza in the Nahargarh Fort precinct (`c9_9..c9_11`), and rocky Aravalli scree only on natural escarpment slopes (`c8_9..c8_10`).
+- **Palette**: Jaipur-physical c01-c40 sandstone ochre, terracotta pink (`pink_bazaar`), lime-plaster chuna (`chuna_mohalla`), matte Kota stone (`roughness = 0.90` on `plaza_kota.a`), and weathered Aravalli rubble masonry (`retaining_wall.a`).
+- **Bespoke `handmade_p5w10` Catalog (14 recipes, 0 QA errors)**: Replaced fragmented shells with solid 4-walled plinth-seated buildings (`pink_bazaar`, `ochre_haveli`, `chuna_mohalla`, `foothill_house`, `fort_palace`, `mohalla_compact`, `bazaar_kiosk`), unified `landmark.mosque_hall.a` and `landmark.temple_shikhara.a`, continuous `fort.rampart_wall.a` / `fort.bastion_tower.a`, and `wall.compound_pink.a`.
+
+### Round 2 Visual & Grounding Fixes
+- Relocated summit hero ensembles onto verified flat plateaus (`drop_12m <= 0.45 m`): Madhavendra Bhawan `(-210, 450)`, Padao Sunset Terrace & Baori `(-340, 540)`, Kali Burj `(-475, 625)`.
+- Slope-aware Layer 3 footprint sizing (`drop_8m > 1.25 m` enforces compact footprints so buildings never overhang steep Aravalli cliffs).
+- Dual-heightfield interval-intersection snap (`heightAt` vs 32x32 chunk triangle mesh `ground_mesh_height_at`) reduced `qa_zones.py` errors from 5,974 to **0** and road `Bmid` from 123 (2.3%) to **3 (0.1%)** with `Ball = 0`.
