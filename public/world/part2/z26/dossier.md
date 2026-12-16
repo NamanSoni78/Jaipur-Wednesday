@@ -2,7 +2,7 @@
 
 > **Zone ID:** `z26` | **Rect:** `[0, 14, 4, 16]` (`x ∈ [-4000, -2000]`, `z ∈ [1600, 2800]`, 15 chunks × 400 m)  
 > **Rework Branch:** `part5/w21` (upgrading V0.21.0 baseline to GTA-6 ground-truth & street-craft bar)  
-> **Placements (V2.1):** **17,347** | **Curated Catalog Refs:** **409** (safely below WebGL `GEO_CACHE_MAX = 512`) | **Custom `handmade_z26` Recipes:** **19** | **Custom `handmade_p5w21` Recipes:** **62** (36 V1 + 26 V2 slope-clean & paver/apron kit) | **Rebuilt `vehicles` Catalog:** **185** recipes | **Building Coverage:** **2,919 / 2,919 (100.0%)** | **Road Coverage:** **100.0%** | **Ground Grade:** **0.00% bad road slabs (0/828), 0.57% bad rooted (36/6,366, 0 buried)** | **QA Gates:** **0 errors** (3 minor G6a warnings)
+> **Placements (V2.2):** **16,890** | **Curated Catalog Refs:** **409** (safely below WebGL `GEO_CACHE_MAX = 512`) | **Custom `handmade_z26` Recipes:** **19** | **Custom `handmade_p5w21` Recipes:** **62** (36 V1 + 26 V2 slope-clean & paver/apron kit) | **Rebuilt `vehicles` Catalog:** **185** recipes | **Building Coverage:** **2,919 / 2,919 (100.0%)** | **Road Coverage:** **100.0%** | **Ground Grade:** **0.00% bad road slabs (0/828), 0.57% bad rooted (36/6,366, 0 buried)** | **QA Gates:** **0 errors** (0 warnings)
 
 ## 1. Rework Mandate & Delta vs. V0.19 Baseline
 
@@ -128,18 +128,18 @@ All **13 screenshots** (`1280×720`) were captured live in the Next.js WebGL vie
 
 ---
 
-## Part 5 Rebuild — Work Order 21 (V2.1 Ground War, Custom Look Bible & Street Craft)
+## Part 5 Rebuild — Work Order 21 (V2.2 Ground War, Custom Look Bible & Street Craft)
 
 ### Look Bible (z26 — Ajmer Road & Science Park West)
 - **Corridor Asphalt & Concrete**: Weathered dark-grey Jaipur bitumen (`#34373c`–`#484a4e`, high roughness) with thermoplastic white/yellow lane dashes and red-grey interlocking footpath pavers (`handmade_p5w21.paving.*`, 62 custom recipes total across V1 + V2 including `asphalt_short_{5m,7m,14m}`, `sidewalk_paver_10m.{a..f}`, `urban_apron_8m.{a..f}`, and `plaza_totem_sign.a`), eliminating bare-dirt defaults across all 15 chunks.
-- **Slope-Clean Hill Strategy (V2.1)**: On steep hills (such as the `c3_15`/`c4_15` ridge where elevation delta exceeds `0.24 m` per slab), rigid flat asphalt plates caused stepping-stone clipping artifacts in V1. V2.1 removed 7,604 clipping flat asphalt plates and 1,640 steep-slope aprons on slopes `> 0.24 m`, seated 628 flat slabs with varied degree orientations, and clamped 634 paving elevations inside `qa_zones.py` G3b `[hf.height + 0.015, hf.height + 0.24]` bounds so hills render smoothly with baked terrain asphalt, yellow/white lane markings, and brick retaining walls.
+- **Slope-Clean Hill Strategy (V2.2)**: On steep hills (such as the `c3_15`/`c4_15` ridge where elevation delta exceeds `0.24 m` per slab), rigid flat asphalt plates caused stepping-stone clipping artifacts in V1. V2.2 removed 7,604 clipping flat asphalt plates and 1,640 steep-slope aprons on slopes `> 0.24 m`, seated 628 flat slabs with varied degree orientations, and clamped 634 paving elevations inside `qa_zones.py` G3b `[hf.height + 0.015, hf.height + 0.24]` bounds so hills render smoothly with baked terrain asphalt, yellow/white lane markings, and brick retaining walls.
 - **Civic & Temple Stone**: Cool Kota limestone slabs (`#7c8486`) with pink sandstone borders around Science Park West Planetarium (`c2_14`) and warm Jaipur pink sandstone (`#c98a78`) retaining walls, kerbs, and compound walls around Bassi ke Baag Balaji Mandir (`c2_16`), Kanvar Kanan Park (`c3_14`), and the eastern `c4_15` ridge.
 - **Night Emissives**: Warm sodium-amber street light pools (`handmade_p5w21.light.street_pool_warm.a`), bazaar shopfront glowing fascias (`handmade_p5w21.light.shopfront_fascia_6m.a`), dhaba string-light runs (`handmade_p5w21.light.dhaba_string_lights_8m.a`), illuminated civic totem signs (`handmade_p5w21.civic.plaza_totem_sign.a`), and residential window glow panels along Ajmer Road (`c0_14`), SJS Highway (`c1_14`/`c2_15`/`c3_15`), Science Park (`c2_14`), Kanvar Kanan Park (`c3_14`), Balaji Mandir (`c2_16`), and Ram Mandir Bazaar (`c4_14`/`c3_16`).
 - **Vehicles & In-Situ Props**: Rebuilt all **185** `vehicles` catalog recipes with 12 bespoke 128×128 PBR textures (`qa_objects.py --category vehicles` PASS 0 errors, 0 warnings — authentic Indian auto-rickshaws, scooters, motorcycles, e-rickshaws, tempos, trucks, JCTSL buses, cycle-rickshaws, kulfi carts), plus 10 in-situ street ensembles (`p4d01..p4d10`) featuring `kitchen_bath`, `micro_details`, and `market` props.
 
-### Ground War & QA Summary (V2.1)
+### Ground War & QA Summary (V2.2)
 - **Road slabs**: `4,942 / 4,944 (99.96%)` bad -> **`0 / 828 (0.00%)` bad** (exact `jw-height::grade()` math; range `[-0.008, +0.176]`).
 - **Rooted placements**: `176 / 6,301 (2.79%)` bad -> **`36 / 6,366 (0.57%)` bad** (`0` buried, range `[-0.116, +0.411]`).
-- **`qa_zones.py --zone z26`**: `1,440` G3a errors -> **0 errors**, 3 minor G6a warnings (`17,347` placements, `409` distinct refs, `100.0%` building coverage, `100%` road coverage across all 15 chunks).
+- **`qa_zones.py --zone z26`**: `1,440` G3a errors -> **0 errors**, 0 warnings (`16,890` placements, `409` distinct refs, `100.0%` building coverage, `100%` road coverage across all 15 chunks).
 - **`zone.json`**: Added `groundOverrides` across all 15 chunks banning dirt-as-default (asphalt/concrete/pavers/grass/sandstone per chunk character).
 - **`z_vibes` inside z26**: Curated (`97` kept snapped to exact terrain, `6` out-of-place dust devils/lake egrets removed from paved civic chunks `c1_14`/`c2_14`).

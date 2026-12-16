@@ -104,9 +104,9 @@ def worker_run(worker_cam_jobs):
                 "--disable-dev-shm-usage",
                 "--disable-extensions",
                 "--disable-background-networking",
-                "--disable-default-apps",
+                "--disable-default-apps","--disable-gpu-shader-disk-cache","--disk-cache-size=1","--media-cache-size=1",
                 "--renderer-process-limit=1",
-                "--js-flags=--max-old-space-size=512",
+                "--js-flags=--max-old-space-size=256",
             ],
         )
         page = browser.new_page(viewport=vp)
@@ -181,19 +181,21 @@ def main():
     ap.add_argument("--height", type=int, default=360)
     ap.add_argument("--rd", type=int, default=260)
     ap.add_argument("--tier", default="low")
+    ap.add_argument("--out-dir", default="")
     args = ap.parse_args()
 
     cfg = json.loads(CAM_FILE.read_text())
     times = cfg["times"]
     vp = {"width": args.width, "height": args.height} if args.width > 0 else cfg["viewport"]
-    rd = args.rd if args.rd > 0 else cfg["default_rd"]
+    rd = min(args.rd, 160) if args.rd > 0 else 160
     tier = args.tier or cfg["default_tier"]
 
     id_filter = set(x.strip() for x in args.ids.split(",") if x.strip())
     tod_filter = set(x.strip() for x in args.tods.split(",") if x.strip())
     grp_filter = set(x.strip() for x in args.groups.split(",") if x.strip())
 
-    out_dir = Path(__file__).resolve().parent / args.phase
+    repo_dir = Path(__file__).resolve().parent / args.phase
+    out_dir = Path(args.out_dir) if args.out_dir else repo_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
     cam_jobs = []
@@ -209,7 +211,8 @@ def main():
             if tod_filter and tod not in tod_filter:
                 continue
             out_path = out_dir / f"{cam['id']}_{tod}.png"
-            if args.skip_existing and out_path.exists() and out_path.stat().st_size > 10000:
+            repo_path = repo_dir / f"{cam['id']}_{tod}.png"
+            if args.skip_existing and ((out_path.exists() and out_path.stat().st_size > 10000) or (repo_path.exists() and repo_path.stat().st_size > 10000)):
                 continue
             tod_list.append((tod, times[tod], str(out_path)))
         if tod_list:
