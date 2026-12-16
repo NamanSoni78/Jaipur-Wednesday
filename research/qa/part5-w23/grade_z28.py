@@ -204,7 +204,7 @@ def grade_zone(root: Path, zone: str = "z28"):
 
 
 if __name__ == "__main__":
-    root = Path("/tmp/Jaipur-Wednesday")
+    root = Path(__file__).resolve().parents[3]
     res = grade_zone(root, "z28")
     if "--json" in sys.argv:
         print(json.dumps(res, indent=2))

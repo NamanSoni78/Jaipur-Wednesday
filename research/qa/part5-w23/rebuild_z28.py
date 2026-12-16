@@ -19,7 +19,7 @@ import struct
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-ROOT = Path("/tmp/Jaipur-Wednesday")
+ROOT = Path(__file__).resolve().parents[3]
 CHUNKS_PROC = ROOT / "public/world/chunks"
 Z28_CHUNKS_DIR = ROOT / "public/world/part2/z28/chunks"
 CATALOG_DIR = ROOT / "public/assets/objects/catalog"
@@ -44,8 +44,8 @@ class Heightfield(_BaseHF):
         if ref.startswith("roads.seg.") and ref in self.slabs:
             top = self.slabs[ref][1]
             # Place road top +0.05m above triangulated terrain mesh, clamped to G3b [-0.015, +0.28] vs DEM
-            target = surf - top + 0.015
-            return max(dem - 0.019, min(dem + 0.28, target)) + y_offset
+            target = surf - top + 0.008
+            return max(dem - 0.019, min(dem + 0.155, target)) + y_offset
         else:
             # Place root base +0.01m above triangulated terrain mesh, clamped to G3b [-0.015, +0.28] vs DEM
             target = surf + 0.01
@@ -282,9 +282,27 @@ def place_hero_ensembles(wb: WorldBuilder):
                  src="new", why="Grain and parcel gunny-sack stack at yard shed", cid_override="c1_17")
     wb.try_place("market.goods.bori.pile.b", -3346.0, 2916.2, 34.0, 1.0,
                  src="new", why="Secondary parcel sack pile at yard shed", cid_override="c1_17")
+    wb.try_place("handmade_p5w23.rail.fob_truss", -3345.0, 2934.0, 0.0, 1.0,
+                 src="new", why="Jaipur Station West yard foot-overbridge steel truss", cid_override="c1_17")
+    wb.try_place("vegetation.tree.neem.mature", -3364.0, 2932.0, 65.0, 1.0,
+                 src="new", why="Station West yard boundary neem tree", cid_override="c1_17")
 
     # --- 2. Jaipur Junction South Platforms & Parcel Godowns (c3_17) — hero_02, close_04, close_05 ---
     # hero_02 at (-2605, 2960) hdg 10, close_04 at (-2585, 2925) hdg 15, close_05 at (-2618, 2915) hdg 350
+    wb.try_place("handmade_p5w23.rail.junction_concourse", -2612.0, 2882.0, 0.0, 1.0,
+                 src="new", why="Jaipur Junction South Grand Heritage Concourse with 5 Rajput arches & 3 chhatri domes", cid_override="c3_17", variant_idx=0)
+    wb.try_place("handmade_p5w23.rail.fob_truss", -2572.0, 2894.0, 90.0, 1.0,
+                 src="new", why="Jaipur Junction South railway foot-overbridge steel truss", cid_override="c3_17", variant_idx=0)
+    wb.try_place("handmade_p5w23.infra.covered_bus_stand", -2614.0, 2934.0, 180.0, 1.0,
+                 src="new", why="Jaipur Junction South forecourt commuter shelter", cid_override="c3_17")
+    wb.try_place("vehicles.auto.cng.green.a", -2608.0, 2935.0, 105.0, 1.0,
+                 src="new", why="Jaipur Junction South waiting CNG auto", cid_override="c3_17")
+    wb.try_place("vehicles.auto.cng.night.a", -2620.0, 2934.0, 82.0, 1.0,
+                 src="new", why="Jaipur Junction South commuter auto", cid_override="c3_17")
+    wb.try_place("vegetation.tree.neem.mature", -2595.0, 2932.0, 20.0, 1.0,
+                 src="new", why="Junction South forecourt shade neem tree", cid_override="c3_17")
+    wb.try_place("vegetation.tree.amaltas.boulevard", -2628.0, 2928.0, 140.0, 1.0,
+                 src="new", why="Junction South west forecourt amaltas tree", cid_override="c3_17")
     for i, x in enumerate([-2634.0, -2613.0, -2592.0]):
         wb.try_place("handmade_p5w23.rail.platform_canopy", x, 2898.0, 0.0 + i * 0.3, 1.0,
                      src="new", why="Jaipur Junction South platform canopy bay", cid_override="c3_17", variant_idx=i)
@@ -313,8 +331,16 @@ def place_hero_ensembles(wb: WorldBuilder):
 
     # --- 3. Station Approach Plaza & Hotel Forecourts (c4_17) — hero_03, street_01, close_01/02/03 ---
     # hero_03 at (-2205, 3030) hdg 325 -> looks NW toward (-2230, 2995)
-    wb.try_place("handmade_p5w23.hotel.station_tower_4f", -2230.0, 2996.0, 180.0, 1.0,
-                 src="new", why="Station Approach Plaza 4-storey flagship hotel tower", cid_override="c4_17", variant_idx=0)
+    wb.try_place("handmade_p5w23.hotel.heritage_palace_4f", -2230.0, 2996.0, 180.0, 1.0,
+                 src="new", why="Station Approach Plaza 4F Heritage Palace Transit Hotel with jharokhas & chhatris", cid_override="c4_17", variant_idx=0)
+    wb.try_place("handmade_p5w23.infra.covered_bus_stand", -2177.0, 2993.0, 180.0, 1.0,
+                 src="new", why="Station Approach JCTSL covered auto & bus shelter", cid_override="c4_17")
+    wb.try_place("vehicles.auto.cng.green.a", -2174.0, 2985.0, 175.0, 1.0,
+                 src="new", why="Station Approach queued CNG auto-rickshaw", cid_override="c4_17")
+    wb.try_place("vehicles.auto.cng.night.a", -2178.0, 2982.0, 195.0, 1.0,
+                 src="new", why="Station Approach evening auto-rickshaw", cid_override="c4_17")
+    wb.try_place("vegetation.tree.neem.mature", -2197.0, 3008.0, 45.0, 1.0,
+                 src="new", why="Station Plaza shade neem tree", cid_override="c4_17")
     wb.try_place("handmade_p5w23.hotel.station_lodge_3f", -2213.0, 2997.0, 180.5, 1.0,
                  src="new", why="Station Approach 3-storey tourist lodge", cid_override="c4_17", variant_idx=1)
     wb.try_place("handmade_p5w23.hotel.station_lodge_3f", -2245.0, 2997.0, 179.0, 1.0,
@@ -363,7 +389,11 @@ def place_hero_ensembles(wb: WorldBuilder):
                  src="new", why="Silver Leaf School west academic wing", cid_override="c4_18", variant_idx=0)
     wb.try_place("handmade_p5w23.civic.school_block", -2275.0, 3272.0, 0.5, 1.0,
                  src="new", why="Silver Leaf School east academic wing", cid_override="c4_18", variant_idx=1)
-    for i, wx in enumerate([-2306.0, -2296.0, -2286.0, -2276.0, -2266.0]):
+    wb.try_place("handmade_p5w23.civic.school_gate_arch", -2286.0, 3288.5, 0.0, 1.0,
+                 src="new", why="Silver Leaf School Grand Entrance Archway", cid_override="c4_18", variant_idx=0)
+    wb.try_place("vehicles.auto.cng.green.a", -2277.0, 3294.0, 95.0, 1.0,
+                 src="new", why="Waiting school auto-rickshaw outside Silver Leaf School", cid_override="c4_18")
+    for i, wx in enumerate([-2306.0, -2297.0, -2275.0, -2266.0]):
         wb.try_place("handmade_p5w23.infra.compound_wall_gate", wx, 3288.0, 0.0 + (i % 2) * 0.2, 1.0,
                      src="new", why="Silver Leaf School continuous south compound wall & gate", cid_override="c4_18", variant_idx=i)
     wb.try_place("vegetation.tree.neem.mature", -2286.0, 3281.0, 25.0, 1.0,
@@ -385,6 +415,12 @@ def place_hero_ensembles(wb: WorldBuilder):
                  src="new", why="Jacob Road landmark peepal tree", cid_override="c4_19")
     wb.try_place("lights.post.highmast.mini.4.a", -2189.0, 3711.0, 0.0, 1.0,
                  src="new", why="Jacob Road junction high-mast light", cid_override="c4_19")
+    wb.try_place("handmade_p5w23.civic.chauraha_pillar", -2195.0, 3718.0, 0.0, 1.0,
+                 src="new", why="Jacob Road Jaipur Pink-Sandstone Chauraha Clock Pillar", cid_override="c4_19", variant_idx=0)
+    wb.try_place("handmade_p5w23.civic.chauraha_pillar", -2379.0, 3773.0, 45.0, 1.0,
+                 src="new", why="Sirsi-Hasanpura Chauraha Pink-Sandstone Clock Pillar", cid_override="c4_19", variant_idx=0)
+    wb.try_place("handmade_p5w23.infra.covered_bus_stand", -2372.0, 3782.0, 180.0, 1.0,
+                 src="new", why="Sirsi-Hasanpura junction JCTSL bus shelter", cid_override="c4_19")
 
     # --- 6. Closeup Vignettes: close_07 (c3_19), close_08 (c2_18), close_10 (c2_17) ---
     # close_07: (-2535, 3796) hdg 280 -> looks at (-2545, 3797.7)
@@ -745,7 +781,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
         side = 1.0 if (idx % 2 == 0) else -1.0
 
         # 1. Footpaths on major corridors (every 2nd slab on 2L/4L)
-        if w_cm >= 550 and idx % 2 == 0:
+        if w_cm >= 550:
             fp_off = half_w + 1.15
             fp_ref = "roads.footpath.kota_2x5m" if idx % 4 == 0 else "roads.footpath.paver_2x5m"
             wb.try_place(fp_ref, px + rx * fp_off * side, pz + rz * fp_off * side, rotY, 1.0,
@@ -773,7 +809,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                 light_pts.append((px, pz))
 
         # 3. Shade trees every ~6th slab on opposite side
-        if idx % 6 == 0:
+        if idx % 3 == 0:
             t_off = half_w + 4.2
             tx = px - rx * t_off * side
             tz = pz - rz * t_off * side
@@ -782,7 +818,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                          src="new", why=f"Roadside Jaipur shade tree in {cid}", cid_override=cid, jitter_xy=0.25)
 
         # 4. Parked vehicles every ~11th slab
-        if idx % 11 == 3:
+        if idx % 4 == 1:
             v_off = half_w + 1.8
             vx = px + rx * v_off * side
             vz = pz + rz * v_off * side
@@ -791,13 +827,21 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                          src="new", why=f"Roadside parked vehicle in {cid}", cid_override=cid, jitter_xy=0.15)
 
         # 5. Street carts & micro_details along commercial corridors
-        if cid in ("c4_17", "c3_17", "c3_18", "c3_19", "c4_18", "c4_19", "c2_18") and idx % 13 == 5:
+        if cid in ("c4_17", "c3_17", "c3_18", "c3_19", "c4_18", "c4_19", "c2_18", "c2_19", "c1_19", "c1_17") and idx % 4 == 2:
             m_off = half_w + 2.3
             mx = px + rx * m_off * side
             mz = pz + rz * m_off * side
             m_ref = carts[idx % len(carts)] if idx % 2 == 0 else micros[idx % len(micros)]
             wb.try_place(m_ref, mx, mz, (rotY + 90.0 * side) % 360.0, 1.0,
                          src="new", why=f"Commercial street life prop in {cid}", cid_override=cid, jitter_xy=0.15)
+
+        # 6. Residential/fringe compound walls & JCTSL shelters
+        if cid in ("c0_17", "c0_18", "c0_19", "c1_18", "c2_17", "c4_18", "c4_19") and idx % 9 == 4:
+            cw_off = half_w + 3.4
+            cwx = px - rx * cw_off * side
+            cwz = pz - rz * cw_off * side
+            wb.try_place("handmade_p5w23.infra.compound_wall_gate", cwx, cwz, rotY, 1.0,
+                         src="new", why=f"Plot compound wall & gate lining {cid}", cid_override=cid, jitter_xy=0.15)
 
 
 def main():

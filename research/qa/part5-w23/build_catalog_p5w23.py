@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""Generate 18 bespoke architectural recipes in public/assets/objects/catalog/handmade_p5w23/."""
+"""
+Part 5 W23 — Pass 2 GTA-6 Architectural Catalog Generator (24 bespoke recipes).
+Generates 18 upgraded rich Jaipur recipes + 6 hero showstoppers in:
+  public/assets/objects/catalog/handmade_p5w23/
+Every building features:
+  - Stepped Jaipur crenellated parapets (kangura) + corner sandstone finials
+  - Corner vertical pilasters + horizontal sandstone stringcourses
+  - Recessed dark window frames with mullions, sills, and bracketed chajjas
+  - Recessed shop colonnades, rolling shutters, striped awnings, lit fascia & blade signs
+  - Rooftop mumty stairwells, Sintex water tanks, DTH dish antennas, split-AC condensers
+"""
 import json
 from pathlib import Path
 
-ROOT = Path("/tmp/Jaipur-Wednesday")
+ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = ROOT / "public/assets/objects/catalog/handmade_p5w23"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -16,7 +26,13 @@ def box(pos, size, mat, rot=None):
 
 
 def cyl(pos, r, h, mat, seg=12):
-    return {"op": "cyl", "pos": [round(v, 3) for v in pos], "size": [round(r, 3), round(r, 3), round(h, 3)], "mat": mat, "segs": seg}
+    return {
+        "op": "cyl",
+        "pos": [round(v, 3) for v in pos],
+        "size": [round(r, 3), round(r, 3), round(h, 3)],
+        "mat": mat,
+        "segs": seg,
+    }
 
 
 def compute_bbox(parts):
@@ -24,12 +40,11 @@ def compute_bbox(parts):
     max_x = max_y = max_z = -1e9
     for p in parts:
         px, py, pz = p["pos"]
+        sx, sy, sz = p["size"]
         if p["op"] == "box":
-            sx, sy, sz = p["size"]
             hx, hy, hz = sx * 0.5, sy * 0.5, sz * 0.5
         else:
-            r = p.get("r", 0.5)
-            hx, hy, hz = r, p.get("h", 1.0) * 0.5, r
+            hx, hy, hz = sx, sz * 0.5, sy
         min_x = min(min_x, px - hx)
         max_x = max(max_x, px + hx)
         min_y = min(min_y, py - hy)
@@ -40,7 +55,7 @@ def compute_bbox(parts):
 
 
 def make_materials():
-    """Shared 14-material palette for z28 Jaipur Junction South & Bhankrota buildings."""
+    """Shared 14-material Jaipur-physical palette for z28."""
     return [
         # 0: main plaster wall
         {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e4d4be", "roughness": 0.88, "metalness": 0.0},
@@ -51,404 +66,710 @@ def make_materials():
         # 3: striped shop awning
         {"tex": "market/awning_stripe_a", "color": "#ffffff", "roughness": 0.85, "metalness": 0.0, "side": "double"},
         # 4: glowing backlit commercial / station signboard
-        {"tex": "signage/biz_acrylic_a", "color": "#ffffff", "roughness": 0.42, "metalness": 0.05, "emissive": "#ffe0a0", "emissiveIntensity": 1.35},
+        {"tex": "signage/biz_acrylic_a", "color": "#ffffff", "roughness": 0.40, "metalness": 0.05, "emissive": "#ffe2a8", "emissiveIntensity": 1.45},
         # 5: warm glowing residential / hotel glass window
-        {"tex": "windows/glass_tinted_dusty_a", "color": "#a8c4d4", "roughness": 0.22, "metalness": 0.15, "emissive": "#ffcf82", "emissiveIntensity": 0.55},
+        {"tex": "windows/glass_tinted_dusty_a", "color": "#9ec0d4", "roughness": 0.20, "metalness": 0.18, "emissive": "#ffd080", "emissiveIntensity": 0.62},
         # 6: balcony iron grille cutout
-        {"tex": "stairs_balconies/grill_diamond_a_cutout", "color": "#282e36", "roughness": 0.55, "metalness": 0.65, "alphaTest": 0.45, "side": "double"},
+        {"tex": "stairs_balconies/grill_diamond_a_cutout", "color": "#262c34", "roughness": 0.52, "metalness": 0.68, "alphaTest": 0.45, "side": "double"},
         # 7: RCC roof slab / chajja / cornice
         {"tex": "rooftop/concrete_rcc_a", "color": "#c8bfb0", "roughness": 0.90, "metalness": 0.0},
-        # 8: Sintex water tank (black/blue)
-        {"tex": "rooftop/sintex_ribbed_a", "color": "#1a2026", "roughness": 0.50, "metalness": 0.05},
+        # 8: Sintex water tank / dark iron frames
+        {"tex": "rooftop/sintex_ribbed_a", "color": "#1c232b", "roughness": 0.48, "metalness": 0.10},
         # 9: forged iron / steel columns & trusses
-        {"tex": "stairs_balconies/iron_forged_a", "color": "#38414a", "roughness": 0.52, "metalness": 0.72},
-        # 10: sandstone / trim / Jaipur accent band
-        {"tex": "walls_gates/sandstone_buff_a", "color": "#d6a47c", "roughness": 0.84, "metalness": 0.0},
-        # 11: AC casing / utility metal
-        {"tex": "windows/ac_casing_aged_a", "color": "#e4dfd2", "roughness": 0.65, "metalness": 0.25},
+        {"tex": "stairs_balconies/iron_forged_a", "color": "#353f49", "roughness": 0.50, "metalness": 0.72},
+        # 10: sandstone / trim / Jaipur accent band / chhatri dome
+        {"tex": "walls_gates/sandstone_buff_a", "color": "#d6a47c", "roughness": 0.82, "metalness": 0.0},
+        # 11: AC casing / white lime plaster ornament
+        {"tex": "windows/ac_casing_aged_a", "color": "#ece7dc", "roughness": 0.65, "metalness": 0.20},
         # 12: corrugated GI roof sheet
-        {"tex": "rooftop/corrugated_sheet_a", "color": "#8e99a4", "roughness": 0.58, "metalness": 0.45},
+        {"tex": "rooftop/corrugated_sheet_a", "color": "#8a96a3", "roughness": 0.55, "metalness": 0.48},
         # 13: Kota stone forecourt / platform paving
         {"tex": "stairs_balconies/kota_stone_a", "color": "#9ea49b", "roughness": 0.80, "metalness": 0.0},
     ]
 
 
 def make_variants(palettes):
-    """Build 4 variants overriding mat 0 (wall), mat 2 (shutter), mat 10 (trim)."""
     out = []
     for name, wall, shutter, trim in palettes:
         cols = ["#ffffff"] * 14
         cols[0] = wall
         cols[2] = shutter
         cols[10] = trim
-        out.append({"name": name, "partColors": cols})
+        out.append({"label": name, "partColors": cols})
     return out
 
 
 PAL_URBAN = [
-    ("jaipur_terracotta", "#d88d7c", "#3b5c7a", "#e8d8c0"),
-    ("sandstone_cream", "#e5d7bf", "#4e6d68", "#c97a63"),
-    ("warm_ochre", "#d8b074", "#6e3b36", "#ede2cf"),
-    ("soft_sage_plaster", "#cfd9ce", "#3c546e", "#d49b76"),
+    ("jaipur_terracotta", "#d88774", "#355878", "#eee0cb"),
+    ("sandstone_cream", "#e5d5bc", "#466862", "#c8745c"),
+    ("warm_ochre", "#d8ad6e", "#6b3832", "#f0e5d2"),
+    ("soft_sage_plaster", "#ccd7cb", "#38526c", "#d2966e"),
 ]
 
 PAL_RAIL = [
-    ("nwr_heritage_pink", "#d28372", "#344c64", "#f0e4d2"),
-    ("nwr_sandstone_buff", "#dbc7a8", "#485660", "#b86b58"),
-    ("yard_industrial_grey", "#c8c4bc", "#3e5262", "#9e5c4e"),
-    ("station_ochre_wash", "#d8b47c", "#2f4a5c", "#e6d8c3"),
+    ("nwr_heritage_pink", "#cf7b6a", "#314962", "#f2e7d6"),
+    ("nwr_sandstone_buff", "#dbc4a2", "#44535e", "#b56552"),
+    ("yard_industrial_grey", "#c6c2ba", "#3a4f60", "#9c584a"),
+    ("station_ochre_wash", "#d8b076", "#2c475a", "#e8dac4"),
 ]
 
 PAL_CIVIC = [
-    ("civic_cream_red", "#e8dcc8", "#35556e", "#b96654"),
-    ("institutional_ochre", "#dec290", "#3e5e58", "#d68d72"),
-    ("colony_pink_trim", "#d99888", "#3f5368", "#efe3d0"),
-    ("limestone_white", "#e2ded5", "#4c5c6a", "#c8956e"),
+    ("civic_cream_red", "#e8dac4", "#32526c", "#b8614e"),
+    ("institutional_ochre", "#debe8a", "#3a5a54", "#d4866c"),
+    ("colony_pink_trim", "#d99282", "#3b5066", "#f0e4d2"),
+    ("limestone_white", "#e2ddd2", "#485866", "#c69068"),
 ]
 
 
-def add_windows_row(parts, w, d, y_mid, n_x, n_z, win_w=1.15, win_h=1.25):
-    """Place recessed glowing windows + concrete chajjas on all 4 facades."""
-    # Front (+z) and Back (-z)
+def add_pilasters_and_cornice(parts, w, d, h_body, plinth_h=0.55):
+    """Add 4 corner sandstone pilasters + stepped cornice + Jaipur kangura parapet merlons."""
+    # Corner pilasters for vertical shadow relief
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            parts.append(box([sx * (w * 0.5 + 0.04), plinth_h + h_body * 0.5, sz * (d * 0.5 + 0.04)], [0.34, h_body, 0.34], 10))
+    # Top projecting roof cornice (double stepped)
+    y_top = plinth_h + h_body
+    parts.append(box([0, y_top + 0.08, 0], [w + 0.44, 0.16, d + 0.44], 10))
+    parts.append(box([0, y_top + 0.22, 0], [w + 0.62, 0.12, d + 0.62], 7))
+    # Continuous perimeter parapet wall (0.95m tall)
+    ph = 0.92
+    yp = y_top + 0.28 + ph * 0.5
+    parts.append(box([0, yp, d * 0.5 - 0.12], [w, ph, 0.24], 0))
+    parts.append(box([0, yp, -d * 0.5 + 0.12], [w, ph, 0.24], 0))
+    parts.append(box([-w * 0.5 + 0.12, yp, 0], [0.24, ph, d - 0.48], 0))
+    parts.append(box([w * 0.5 - 0.12, yp, 0], [0.24, ph, d - 0.48], 0))
+    # Coping band on top of parapet
+    yc = y_top + 0.28 + ph + 0.06
+    parts.append(box([0, yc, d * 0.5 - 0.12], [w + 0.16, 0.12, 0.34], 10))
+    parts.append(box([0, yc, -d * 0.5 + 0.12], [w + 0.16, 0.12, 0.34], 10))
+    parts.append(box([-w * 0.5 + 0.12, yc, 0], [0.34, 0.12, d + 0.16], 10))
+    parts.append(box([w * 0.5 - 0.12, yc, 0], [0.34, 0.12, d + 0.16], 10))
+    # Jaipur kangura merlons along front & back parapet + corner finials
+    n_mer = max(3, int(w / 1.5))
+    for i in range(n_mer):
+        mx = -w * 0.5 + (i + 0.5) * (w / n_mer)
+        parts.append(box([mx, yc + 0.20, d * 0.5 - 0.12], [0.46, 0.28, 0.18], 11))
+        parts.append(box([mx, yc + 0.20, -d * 0.5 + 0.12], [0.46, 0.28, 0.18], 11))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            parts.append(box([sx * (w * 0.5 - 0.12), yc + 0.26, sz * (d * 0.5 - 0.12)], [0.36, 0.40, 0.36], 10))
+            parts.append(cyl([sx * (w * 0.5 - 0.12), yc + 0.54, sz * (d * 0.5 - 0.12)], 0.12, 0.22, 11, 8))
+    return y_top + 0.28
+
+
+def add_windows_row(parts, w, d, y_mid, n_x, n_z, win_w=1.22, win_h=1.35, add_ac=False):
+    """Place recessed dark-framed glowing windows with mullions, bracketed chajjas, and sills."""
     for i in range(n_x):
         wx = -w * 0.5 + (i + 0.5) * (w / n_x)
         for sign in (1, -1):
-            # Window frame + glass
-            parts.append(box([wx, y_mid, sign * (d * 0.5 + 0.04)], [win_w, win_h, 0.10], 5))
-            # Chajja sunshade above window
-            parts.append(box([wx, y_mid + win_h * 0.5 + 0.10, sign * (d * 0.5 + 0.22)], [win_w + 0.28, 0.10, 0.42], 7))
-            # Sill
-            parts.append(box([wx, y_mid - win_h * 0.5 - 0.06, sign * (d * 0.5 + 0.10)], [win_w + 0.16, 0.08, 0.18], 10))
-    # Left (-x) and Right (+x)
-    for j in range(n_z):
-        wz = -d * 0.5 + (j + 0.5) * (d / n_z)
+            z_face = sign * (d * 0.5)
+            # Dark window surround + glowing pane + projecting chajja + sandstone sill
+            parts.append(box([wx, y_mid, z_face + sign * 0.03], [win_w + 0.14, win_h + 0.14, 0.08], 8))
+            parts.append(box([wx, y_mid, z_face + sign * 0.06], [win_w, win_h, 0.06], 5))
+            parts.append(box([wx, y_mid + win_h * 0.5 + 0.11, z_face + sign * 0.26], [win_w + 0.36, 0.10, 0.48], 7))
+            parts.append(box([wx, y_mid - win_h * 0.5 - 0.08, z_face + sign * 0.13], [win_w + 0.22, 0.10, 0.22], 10))
+        if add_ac and i == n_x - 1:
+            parts.append(box([wx + win_w * 0.48, y_mid - 0.35, d * 0.5 + 0.22], [0.76, 0.52, 0.36], 11))
+            parts.append(box([wx + win_w * 0.48, y_mid - 0.35, d * 0.5 + 0.41], [0.36, 0.36, 0.04], 9))
+    for i in range(n_z):
+        wz = -d * 0.5 + (i + 0.5) * (d / n_z)
         for sign in (1, -1):
-            parts.append(box([sign * (w * 0.5 + 0.04), y_mid, wz], [0.10, win_h, win_w], 5))
-            parts.append(box([sign * (w * 0.5 + 0.22), y_mid + win_h * 0.5 + 0.10, wz], [0.42, 0.10, win_w + 0.28], 7))
+            x_face = sign * (w * 0.5)
+            parts.append(box([x_face + sign * 0.04, y_mid, wz], [0.08, win_h, win_w], 5))
+            parts.append(box([x_face + sign * 0.24, y_mid + win_h * 0.5 + 0.10, wz], [0.44, 0.10, win_w + 0.30], 7))
 
 
-def add_roof_parapet_and_tanks(parts, w, d, roof_y, has_mumty=True, has_ac=True):
-    """Add solid parapet wall around roof, mumty stairhead, and Sintex water tank."""
-    ph = 0.85
-    pt = 0.22
-    parts.append(box([0, roof_y + ph * 0.5, d * 0.5 - pt * 0.5], [w, ph, pt], 0))
-    parts.append(box([0, roof_y + ph * 0.5, -d * 0.5 + pt * 0.5], [w, ph, pt], 0))
-    parts.append(box([w * 0.5 - pt * 0.5, roof_y + ph * 0.5, 0], [pt, ph, d - 2 * pt], 0))
-    parts.append(box([-w * 0.5 + pt * 0.5, roof_y + ph * 0.5, 0], [pt, ph, d - 2 * pt], 0))
-    # Coping band
-    parts.append(box([0, roof_y + ph + 0.06, d * 0.5 - pt * 0.5], [w + 0.12, 0.12, pt + 0.10], 10))
-    parts.append(box([0, roof_y + ph + 0.06, -d * 0.5 + pt * 0.5], [w + 0.12, 0.12, pt + 0.10], 10))
-    # Sintex tank
-    tx, tz = -w * 0.28, -d * 0.25
-    parts.append(box([tx, roof_y + 0.15, tz], [1.3, 0.30, 1.3], 7))
-    parts.append(cyl([tx, roof_y + 0.90, tz], 0.55, 1.20, 8, seg=12))
-    if has_mumty and w >= 7.0 and d >= 6.0:
-        mx, mz = w * 0.24, -d * 0.22
-        parts.append(box([mx, roof_y + 1.15, mz], [2.4, 2.3, 2.2], 0))
-        parts.append(box([mx, roof_y + 2.36, mz], [2.6, 0.16, 2.4], 7))
-        parts.append(box([mx, roof_y + 0.95, mz + 1.12], [0.95, 1.9, 0.08], 2))
-    if has_ac:
-        parts.append(box([w * 0.30, roof_y - 1.2, d * 0.5 + 0.24], [0.85, 0.58, 0.36], 11))
+def add_balcony(parts, w, d, y_floor, depth=1.05):
+    """Front projecting balcony with corbel brackets, iron grille, handrail, and corner pillars."""
+    bw = w * 0.80
+    # Slab + sandstone fascia lip
+    parts.append(box([0, y_floor, d * 0.5 + depth * 0.5], [bw, 0.16, depth], 7))
+    parts.append(box([0, y_floor - 0.06, d * 0.5 + depth + 0.02], [bw + 0.08, 0.14, 0.08], 10))
+    # Corbel support brackets underneath
+    for bx in (-bw * 0.42, 0.0, bw * 0.42):
+        parts.append(box([bx, y_floor - 0.22, d * 0.5 + depth * 0.38], [0.16, 0.32, depth * 0.65], 10))
+    # Iron grille front & sides
+    parts.append(box([0, y_floor + 0.54, d * 0.5 + depth - 0.04], [bw, 0.94, 0.05], 6))
+    parts.append(box([-bw * 0.5 + 0.03, y_floor + 0.54, d * 0.5 + depth * 0.5], [0.05, 0.94, depth], 6))
+    parts.append(box([bw * 0.5 - 0.03, y_floor + 0.54, d * 0.5 + depth * 0.5], [0.05, 0.94, depth], 6))
+    # Forged top handrail + corner posts
+    parts.append(box([0, y_floor + 1.03, d * 0.5 + depth - 0.04], [bw + 0.08, 0.07, 0.09], 9))
+    for bx in (-bw * 0.5, 0.0, bw * 0.5):
+        parts.append(box([bx, y_floor + 0.54, d * 0.5 + depth - 0.04], [0.08, 0.98, 0.08], 9))
 
 
-def build_multistory(oid, label, w, d, floors, commercial=False, hotel=False, balcony=True, tags=None, palettes=PAL_URBAN):
-    parts = []
-    plinth_h = 0.45
-    floor_h = 3.15
-    total_wall_h = floors * floor_h
-    roof_y = plinth_h + total_wall_h
+def add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=False):
+    """Add Jaipur rooftop life: stair mumty, Sintex water tank, DTH dish, and optional chhatri."""
+    if has_mumty:
+        mw, md, mh = min(3.2, w * 0.34), min(2.8, d * 0.34), 2.35
+        mx, mz = -w * 0.24, -d * 0.22
+        parts.append(box([mx, y_roof + mh * 0.5, mz], [mw, mh, md], 0))
+        parts.append(box([mx, y_roof + mh + 0.10, mz], [mw + 0.38, 0.18, md + 0.38], 7))
+        parts.append(box([mx, y_roof + mh * 0.5, mz + md * 0.5 + 0.04], [0.95, 1.85, 0.08], 2))
+    # Sintex water tank on brick stand
+    tx, tz = w * 0.26, -d * 0.24
+    parts.append(box([tx, y_roof + 0.22, tz], [1.25, 0.44, 1.25], 1))
+    parts.append(cyl([tx, y_roof + 1.04, tz], 0.56, 1.24, 8, 12))
+    parts.append(cyl([tx, y_roof + 1.72, tz], 0.26, 0.16, 8, 10))
+    # DTH satellite dish pole on parapet corner
+    dx, dz = w * 0.38, d * 0.28
+    parts.append(cyl([dx, y_roof + 0.65, dz], 0.04, 1.30, 9, 6))
+    parts.append(box([dx, y_roof + 1.25, dz + 0.12], [0.65, 0.65, 0.08], 11, rot=[0.45, 0.0, 0.0]))
+    if has_chhatri:
+        add_chhatri_pavilion(parts, 0.0, y_roof, d * 0.22, size=2.4)
 
-    # Solid concrete/Kota stone plinth extending cleanly from y=0
-    parts.append(box([0, plinth_h * 0.5, 0], [w + 0.40, plinth_h, d + 0.40], 1))
-    if hotel:
-        # Extra Kota stone forecourt apron + entry steps on +z front
-        parts.append(box([0, 0.18, d * 0.5 + 0.65], [w + 0.40, 0.36, 1.0], 13))
-    # Main enclosed building volume
-    parts.append(box([0, plinth_h + total_wall_h * 0.5, 0], [w, total_wall_h, d], 0))
-    # Roof slab overhang
-    parts.append(box([0, roof_y + 0.09, 0], [w + 0.32, 0.18, d + 0.32], 7))
-    # Horizontal stringcourse bands between floors
-    for f in range(1, floors):
-        by = plinth_h + f * floor_h
-        parts.append(box([0, by, 0], [w + 0.18, 0.22, d + 0.18], 10))
 
-    # Ground floor front (+z)
-    if commercial or hotel:
-        n_shops = max(1, int(w // 3.4))
-        sw = (w - 0.8) / n_shops
-        for i in range(n_shops):
-            sx = -(w - 0.8) * 0.5 + (i + 0.5) * sw
-            # Shutter or recessed glass lobby
-            parts.append(box([sx, plinth_h + 1.25, d * 0.5 + 0.04], [sw - 0.45, 2.4, 0.10], 5 if (hotel and i == n_shops // 2) else 2))
-            # Striped awning
-            parts.append(box([sx, plinth_h + 2.55, d * 0.5 + 0.48], [sw - 0.30, 0.10, 0.90], 3, rot=[0.22, 0, 0]))
-        # Glowing backlit fascia signboard across full front
-        parts.append(box([0, plinth_h + floor_h - 0.25, d * 0.5 + 0.16], [w - 0.6, 0.72, 0.18], 4))
-    else:
-        # Residential doorway + ground windows
-        parts.append(box([0, plinth_h + 1.10, d * 0.5 + 0.04], [1.25, 2.20, 0.10], 2))
-        parts.append(box([0, plinth_h + 2.30, d * 0.5 + 0.32], [1.65, 0.12, 0.58], 7))
-        if w >= 6.5:
-            for sign in (-1, 1):
-                parts.append(box([sign * (w * 0.30), plinth_h + 1.55, d * 0.5 + 0.04], [1.15, 1.25, 0.10], 5))
-                parts.append(box([sign * (w * 0.30), plinth_h + 2.25, d * 0.5 + 0.22], [1.35, 0.10, 0.40], 7))
+def add_chhatri_pavilion(parts, cx, y_base, cz, size=2.4):
+    """Octagonal/square Rajasthani rooftop chhatri dome pavilion."""
+    hs = size * 0.42
+    # Plinth
+    parts.append(box([cx, y_base + 0.16, cz], [size, 0.32, size], 10))
+    # 4 corner sandstone pillars
+    for sx in (-hs, hs):
+        for sz in (-hs, hs):
+            parts.append(box([cx + sx, y_base + 1.15, cz + sz], [0.22, 1.70, 0.22], 10))
+    # Chajja eaves overhang
+    parts.append(box([cx, y_base + 2.04, cz], [size + 0.55, 0.14, size + 0.55], 10))
+    # Drum + stepped Rajasthani dome + finial kalash
+    parts.append(cyl([cx, y_base + 2.32, cz], size * 0.38, 0.44, 11, 8))
+    parts.append(cyl([cx, y_base + 2.74, cz], size * 0.32, 0.42, 10, 8))
+    parts.append(cyl([cx, y_base + 3.08, cz], size * 0.18, 0.28, 11, 8))
+    parts.append(cyl([cx, y_base + 3.36, cz], 0.07, 0.34, 4, 6))
 
-    # Upper floors windows & balconies
-    nx = max(2, int(w // 2.8))
-    nz = max(1, int(d // 3.2))
-    for f in range(1, floors):
-        ym = plinth_h + f * floor_h + 1.55
-        add_windows_row(parts, w, d, ym, nx, nz)
-        if balcony and w >= 7.0:
-            by = plinth_h + f * floor_h + 0.08
-            bw = w * 0.72
-            parts.append(box([0, by, d * 0.5 + 0.48], [bw, 0.16, 0.92], 7))
-            parts.append(box([0, by + 0.52, d * 0.5 + 0.90], [bw, 0.92, 0.08], 6))
-            parts.append(box([bw * 0.5, by + 0.52, d * 0.5 + 0.46], [0.08, 0.92, 0.90], 6))
-            parts.append(box([-bw * 0.5, by + 0.52, d * 0.5 + 0.46], [0.08, 0.92, 0.90], 6))
 
-    if hotel:
-        # Rooftop illuminated hotel sign
-        parts.append(box([0, roof_y + 1.35, d * 0.5 - 0.18], [w * 0.65, 0.95, 0.20], 4))
+def add_shopfront(parts, w, d, plinth_h, n_bays=2, has_blade=True):
+    """Rich ground-floor Jaipur bazaar shopfront: shutter, recessed dark reveal, awning, lit fascia & blade sign."""
+    bay_w = (w - 1.1) / n_bays
+    for i in range(n_bays):
+        sx = -w * 0.5 + 0.55 + (i + 0.5) * bay_w
+        # Recessed dark shutter + overhead roller box
+        parts.append(box([sx, plinth_h + 1.38, d * 0.5 + 0.05], [bay_w - 0.30, 2.60, 0.12], 2))
+        parts.append(box([sx, plinth_h + 2.76, d * 0.5 + 0.12], [bay_w - 0.18, 0.28, 0.24], 9))
+        # Masonry pier between bays
+        if i < n_bays - 1:
+            px = sx + bay_w * 0.5
+            parts.append(box([px, plinth_h + 1.45, d * 0.5 + 0.12], [0.30, 2.90, 0.24], 10))
+    # Glowing commercial fascia signboard across shopfront
+    parts.append(box([0, plinth_h + 3.16, d * 0.5 + 0.16], [w - 0.5, 0.68, 0.16], 4))
+    # Projecting angled striped tarpaulin awning with iron support rods
+    parts.append(box([0, plinth_h + 2.74, d * 0.5 + 0.72], [w - 0.4, 0.08, 1.25], 3, rot=[0.28, 0, 0]))
+    for rx in (-w * 0.42, w * 0.42):
+        parts.append(box([rx, plinth_h + 2.38, d * 0.5 + 0.55], [0.05, 0.05, 1.05], 9, rot=[-0.38, 0, 0]))
+    # Vertical glowing blade sign projecting from corner
+    if has_blade:
+        parts.append(box([w * 0.5 + 0.34, plinth_h + 3.25, d * 0.5 - 0.25], [0.64, 1.35, 0.10], 4))
+        parts.append(box([w * 0.5 + 0.08, plinth_h + 3.65, d * 0.5 - 0.25], [0.22, 0.06, 0.06], 9))
+        parts.append(box([w * 0.5 + 0.08, plinth_h + 2.85, d * 0.5 - 0.25], [0.22, 0.06, 0.06], 9))
 
-    add_roof_parapet_and_tanks(parts, w, d, roof_y, has_mumty=(floors >= 2), has_ac=(commercial or hotel or floors >= 2))
 
-    return {
+def write_recipe(oid, name, category, parts, variants, tags):
+    bbox = compute_bbox(parts)
+    doc = {
         "id": oid,
-        "label": label,
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23"] + (tags or []),
-        "bbox": compute_bbox(parts),
+        "label": name,
+        "category": category,
+        "author": "part5-w23",
+        "bbox": bbox,
         "materials": make_materials(),
-        "variants": make_variants(palettes),
         "parts": parts,
+        "variants": variants,
+        "tags": tags,
     }
+    (OUT_DIR / f"{oid}.json").write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
+    return oid, bbox, len(parts)
 
 
-def build_rail_yard_shed():
-    """22x7.8x12m Jaipur Railway Station West multi-bay loco/carriage yard shed."""
-    w, d, h = 21.0, 11.4, 6.2
-    parts = []
-    # Concrete yard foundation plinth
-    parts.append(box([0, 0.25, 0], [w + 0.6, 0.50, d + 0.6], 1))
-    # Rear & side enclosed industrial brick/plaster lower walls + corrugated upper bays
-    parts.append(box([0, 0.5 + 2.6, -d * 0.5 + 0.18], [w, 5.2, 0.36], 0))
-    parts.append(box([-w * 0.5 + 0.18, 0.5 + 2.6, 0], [0.36, 5.2, d], 0))
-    parts.append(box([w * 0.5 - 0.18, 0.5 + 2.6, 0], [0.36, 5.2, d], 0))
-    # Front steel columns framing 3 wide locomotive bays
-    for i in range(4):
-        cx = -w * 0.5 + 0.35 + i * ((w - 0.7) / 3.0)
-        parts.append(box([cx, 0.5 + 2.7, d * 0.5 - 0.25], [0.42, 5.4, 0.42], 9))
-    # Front header fascia & glowing yard bay lamps
-    parts.append(box([0, 5.65, d * 0.5 - 0.22], [w, 0.75, 0.36], 12))
-    for i in range(3):
-        bx = -w * 0.5 + (i + 0.5) * (w / 3.0)
-        parts.append(box([bx, 5.05, d * 0.5 - 0.10], [2.4, 0.24, 0.22], 4))
-    # Pitched twin-slope corrugated roof + clerestory ridge
-    parts.append(box([0, 6.45, -d * 0.24], [w + 0.8, 0.18, d * 0.56], 12, rot=[-0.16, 0, 0]))
-    parts.append(box([0, 6.45, d * 0.24], [w + 0.8, 0.18, d * 0.56], 12, rot=[0.16, 0, 0]))
-    parts.append(box([0, 7.25, 0], [w + 0.4, 0.65, 1.8], 12))
-    parts.append(box([0, 7.10, 0.92], [w - 1.0, 0.32, 0.08], 5))
-    parts.append(box([0, 7.10, -0.92], [w - 1.0, 0.32, 0.08], 5))
-    return {
-        "id": "handmade_p5w23.rail.yard_shed_bay",
-        "label": "Jaipur Railway Station West Multi-Bay Yard Shed",
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23", "railway", "hero"],
-        "bbox": compute_bbox(parts),
-        "materials": make_materials(),
-        "variants": make_variants(PAL_RAIL),
-        "parts": parts,
-    }
+# ===================== 18 UPGRADED CORE RECIPES =====================
+
+def build_shophouse(floors, oid, name):
+    w, d = (8.2, 8.2) if floors == 2 else (9.6, 8.8)
+    fh = 3.35
+    plinth_h = 0.55
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.40, plinth_h, d + 0.40], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+    ]
+    # Floor stringcourse bands
+    for f in range(1, floors):
+        parts.append(box([0, plinth_h + f * fh, 0], [w + 0.24, 0.18, d + 0.24], 10))
+    add_shopfront(parts, w, d, plinth_h, n_bays=2 if floors == 2 else 3, has_blade=True)
+    for f in range(1, floors):
+        y_mid = plinth_h + f * fh + 1.65
+        add_windows_row(parts, w, d, y_mid, n_x=3 if floors == 3 else 2, n_z=2, add_ac=(f == 1))
+        add_balcony(parts, w, d, plinth_h + f * fh + 0.08)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=(floors == 3))
+    return write_recipe(oid, name, "handmade_p5w23", parts, make_variants(PAL_URBAN), ["jaipur", "bazaar", "shophouse"])
+
+
+def build_corner_arcade():
+    w, d, fh, floors = 10.6, 9.6, 3.45, 3
+    plinth_h = 0.60
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.48, plinth_h, d + 0.48], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+    ]
+    for f in range(1, floors):
+        parts.append(box([0, plinth_h + f * fh, 0], [w + 0.28, 0.20, d + 0.28], 10))
+    add_shopfront(parts, w, d, plinth_h, n_bays=3, has_blade=True)
+    # Side-street shutter & awning on +X facade
+    parts.append(box([w * 0.5 + 0.05, plinth_h + 1.38, 0], [0.12, 2.60, 4.2], 2))
+    parts.append(box([w * 0.5 + 0.16, plinth_h + 3.16, 0], [0.16, 0.68, 5.2], 4))
+    parts.append(box([w * 0.5 + 0.68, plinth_h + 2.74, 0], [1.18, 0.08, 5.2], 3, rot=[0, 0, -0.28]))
+    for f in range(1, floors):
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.70, n_x=3, n_z=3, add_ac=(f == 1))
+        add_balcony(parts, w, d, plinth_h + f * fh + 0.08)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=True)
+    return write_recipe("handmade_p5w23.bazaar.corner_arcade", "Corner Bazaar Arcade 3F", "handmade_p5w23", parts, make_variants(PAL_URBAN), ["jaipur", "bazaar", "corner"])
+
+
+def build_mohalla_house(floors, oid, name):
+    dims = {1: (6.8, 6.4), 2: (7.8, 7.4), 3: (8.8, 8.2)}[floors]
+    w, d = dims
+    fh = 3.15
+    plinth_h = 0.50
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.34, plinth_h, d + 0.34], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+    ]
+    # Ground door + entry steps + side window
+    parts.append(box([-w * 0.22, plinth_h + 1.15, d * 0.5 + 0.05], [1.25, 2.25, 0.10], 2))
+    parts.append(box([-w * 0.22, plinth_h + 2.38, d * 0.5 + 0.22], [1.65, 0.12, 0.42], 7))
+    parts.append(box([-w * 0.22, plinth_h * 0.45, d * 0.5 + 0.42], [1.60, plinth_h * 0.9, 0.55], 13))
+    parts.append(box([w * 0.22, plinth_h + 1.55, d * 0.5 + 0.05], [1.20, 1.30, 0.08], 5))
+    parts.append(box([w * 0.22, plinth_h + 2.30, d * 0.5 + 0.24], [1.55, 0.10, 0.44], 7))
+    for f in range(1, floors):
+        parts.append(box([0, plinth_h + f * fh, 0], [w + 0.20, 0.16, d + 0.20], 10))
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.55, n_x=2 if floors < 3 else 3, n_z=2, add_ac=(f == 1))
+        if f == 1:
+            add_balcony(parts, w, d, plinth_h + f * fh + 0.08, depth=0.92)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=(floors >= 2), has_chhatri=False)
+    return write_recipe(oid, name, "handmade_p5w23", parts, make_variants(PAL_URBAN), ["jaipur", "mohalla", "residential"])
+
+
+def build_small_kiosk():
+    w, d, h = 4.2, 3.8, 3.1
+    plinth_h = 0.38
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.28, plinth_h, d + 0.28], 1),
+        box([0, plinth_h + h * 0.5, 0], [w, h, d], 0),
+        box([0, plinth_h + 1.25, d * 0.5 + 0.05], [2.4, 2.35, 0.10], 2),
+        box([0, plinth_h + 2.75, d * 0.5 + 0.14], [w - 0.3, 0.58, 0.14], 4),
+        box([0, plinth_h + 2.40, d * 0.5 + 0.65], [w - 0.2, 0.07, 1.15], 3, rot=[0.26, 0, 0]),
+        box([0, plinth_h + h + 0.10, 0], [w + 0.36, 0.18, d + 0.36], 7),
+        cyl([w * 0.26, plinth_h + h + 0.65, -d * 0.22], 0.42, 0.92, 8, 10),
+    ]
+    return write_recipe("handmade_p5w23.mohalla.small_kiosk", "Corner Kirana Kiosk", "handmade_p5w23", parts, make_variants(PAL_URBAN), ["jaipur", "kiosk", "shop"])
+
+
+def build_hotel(floors, oid, name):
+    w, d = (11.5, 9.5) if floors == 3 else (13.6, 10.8)
+    fh = 3.35
+    plinth_h = 0.65
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.54, plinth_h, d + 0.54], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+        # Ground lobby entrance + illuminated hotel canopy
+        box([0, plinth_h + 1.55, d * 0.5 + 0.06], [4.2, 2.95, 0.12], 5),
+        box([-w * 0.33, plinth_h + 1.40, d * 0.5 + 0.06], [2.6, 2.65, 0.12], 2),
+        box([w * 0.33, plinth_h + 1.40, d * 0.5 + 0.06], [2.6, 2.65, 0.12], 2),
+        box([0, plinth_h + 3.15, d * 0.5 + 0.72], [5.4, 0.26, 1.45], 10),
+        box([0, plinth_h + 3.40, d * 0.5 + 1.42], [5.2, 0.55, 0.14], 4),
+    ]
+    for f in range(1, floors):
+        parts.append(box([0, plinth_h + f * fh, 0], [w + 0.28, 0.20, d + 0.28], 10))
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.65, n_x=4, n_z=3, add_ac=(f == 1))
+        add_balcony(parts, w, d, plinth_h + f * fh + 0.08)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    # Lit rooftop hotel crown signboard
+    parts.append(box([0, y_roof + 1.55, d * 0.5 - 0.15], [w * 0.68, 1.15, 0.22], 4))
+    for sx in (-w * 0.28, w * 0.28):
+        parts.append(box([sx, y_roof + 0.70, d * 0.5 - 0.15], [0.14, 1.40, 0.14], 9))
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=True)
+    return write_recipe(oid, name, "handmade_p5w23", parts, make_variants(PAL_URBAN), ["jaipur", "hotel", "station"])
+
+
+def build_yard_shed_bay():
+    w, d, h = 18.0, 10.5, 6.2
+    parts = [
+        box([0, 0.22, 0], [w + 0.6, 0.44, d + 0.6], 13),
+        # Back brick/plaster enclosure wall + side gable walls
+        box([0, 0.44 + h * 0.45, -d * 0.5 + 0.22], [w, h * 0.90, 0.44], 0),
+        box([-w * 0.5 + 0.22, 0.44 + h * 0.42, 0], [0.44, h * 0.84, d], 0),
+        box([w * 0.5 - 0.22, 0.44 + h * 0.42, 0], [0.44, h * 0.84, d], 0),
+        # Corrugated GI pitched roof + clerestory ridge vent
+        box([0, h + 0.55, -d * 0.22], [w + 0.8, 0.18, d * 0.56], 12, rot=[0.18, 0, 0]),
+        box([0, h + 0.55, d * 0.22], [w + 0.8, 0.18, d * 0.56], 12, rot=[-0.18, 0, 0]),
+        box([0, h + 1.15, 0], [w * 0.88, 0.55, 1.8], 12),
+        box([0, h + 0.95, 0.92], [w * 0.82, 0.32, 0.08], 5),
+        # Heavy front steel girder beam
+        box([0, h + 0.10, d * 0.5 - 0.25], [w + 0.4, 0.48, 0.42], 9),
+    ]
+    # 5 structural steel I-columns + knee braces + interior bay tube lights
+    for i in range(5):
+        cx = -w * 0.5 + 0.4 + i * ((w - 0.8) / 4)
+        parts.append(box([cx, 0.44 + h * 0.5, d * 0.5 - 0.25], [0.36, h, 0.36], 9))
+        parts.append(box([cx, 0.70, d * 0.5 - 0.25], [0.62, 0.55, 0.62], 1))
+        if i < 4:
+            bx = cx + (w - 0.8) / 8
+            parts.append(box([bx, h - 0.35, 0.5], [2.6, 0.12, 0.28], 4))
+    return write_recipe("handmade_p5w23.rail.yard_shed_bay", "NWR Multi-Bay Steel Yard Shed", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["rail", "yard", "shed"])
 
 
 def build_platform_canopy():
-    """20x6.2x8.8m Jaipur Junction South platform canopy shed."""
-    w, d = 19.6, 8.4
-    parts = []
-    # Raised Kota stone concrete platform deck
-    parts.append(box([0, 0.45, 0], [w, 0.90, d], 13))
-    # Sandstone platform edge coping
-    parts.append(box([0, 0.92, d * 0.5 - 0.18], [w, 0.08, 0.36], 10))
-    parts.append(box([0, 0.92, -d * 0.5 + 0.18], [w, 0.08, 0.36], 10))
-    # Twin rows of steel columns + cross-beams
-    for i in range(4):
-        cx = -w * 0.42 + i * (w * 0.84 / 3.0)
-        parts.append(box([cx, 0.90 + 2.25, 0], [0.36, 4.5, 0.36], 9))
-        parts.append(box([cx, 5.20, 0], [0.24, 0.28, d * 0.85], 9))
-    # Sloped butterfly/gabled corrugated canopy roof
-    parts.append(box([0, 5.65, -d * 0.24], [w + 0.6, 0.16, d * 0.54], 12, rot=[-0.12, 0, 0]))
-    parts.append(box([0, 5.65, d * 0.24], [w + 0.6, 0.16, d * 0.54], 12, rot=[0.12, 0, 0]))
-    # Overhead glowing platform tube light strips & station fascia sign
-    for i in range(3):
-        lx = -w * 0.32 + i * (w * 0.32)
-        parts.append(box([lx, 5.02, 0], [3.0, 0.14, 0.32], 4))
-    parts.append(box([0, 4.55, d * 0.5 - 0.55], [6.4, 0.82, 0.16], 4))
-    # Platform passenger benches
-    for bx in (-5.5, 0.0, 5.5):
-        parts.append(box([bx, 1.15, 0.95], [2.4, 0.48, 0.65], 10))
-    return {
-        "id": "handmade_p5w23.rail.platform_canopy",
-        "label": "Jaipur Junction South Platform Canopy Shed",
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23", "railway", "hero"],
-        "bbox": compute_bbox(parts),
-        "materials": make_materials(),
-        "variants": make_variants(PAL_RAIL),
-        "parts": parts,
-    }
+    w, d, h = 16.0, 6.2, 4.8
+    parts = [
+        box([0, 0.28, 0], [w, 0.56, d], 13),
+        # Yellow tactile safety edge strip along platform
+        box([0, 0.57, d * 0.5 - 0.35], [w, 0.04, 0.32], 10),
+        # Pitched twin-wing GI steel canopy roof
+        box([0, h + 0.35, -d * 0.24], [w + 0.6, 0.14, d * 0.54], 12, rot=[0.16, 0, 0]),
+        box([0, h + 0.35, d * 0.24], [w + 0.6, 0.14, d * 0.54], 12, rot=[-0.16, 0, 0]),
+        # Longitudinal roof truss beam
+        box([0, h - 0.10, 0], [w, 0.36, 0.36], 9),
+    ]
+    for cx in (-w * 0.38, 0.0, w * 0.38):
+        parts.append(box([cx, 0.56 + (h - 0.56) * 0.5, 0], [0.32, h - 0.56, 0.32], 9))
+        parts.append(box([cx, 0.90, 0], [0.58, 0.68, 0.58], 1))
+        # Diagonal roof struts
+        parts.append(box([cx, h - 0.55, -1.0], [0.14, 0.14, 2.2], 9, rot=[0.35, 0, 0]))
+        parts.append(box([cx, h - 0.55, 1.0], [0.14, 0.14, 2.2], 9, rot=[-0.35, 0, 0]))
+    # Twin glowing Indian Railways station boards + platform benches
+    for sx in (-4.2, 4.2):
+        parts.append(box([sx, h - 0.85, 0.0], [3.6, 0.76, 0.18], 4))
+        parts.append(box([sx, 1.02, -0.85], [2.4, 0.12, 0.55], 10))
+        parts.append(box([sx, 1.32, -1.10], [2.4, 0.45, 0.10], 10))
+    return write_recipe("handmade_p5w23.rail.platform_canopy", "Jaipur Junction Platform Canopy", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["rail", "platform", "canopy"])
 
 
 def build_parcel_godown():
-    """16x6.8x10m Railway parcel office & luggage godown with loading dock."""
-    w, d, h = 15.6, 9.2, 5.2
-    parts = []
-    # Raised concrete loading dock plinth
-    parts.append(box([0, 0.45, 0.6], [w + 0.4, 0.90, d + 1.6], 1))
-    # Enclosed godown hall
-    parts.append(box([0, 0.90 + h * 0.5, -0.2], [w, h, d - 0.4], 0))
-    # 3 wide steel rolling shutters facing loading dock (+z)
-    for i in range(3):
-        sx = -w * 0.33 + i * (w * 0.33)
-        parts.append(box([sx, 0.90 + 1.55, d * 0.5 - 0.36], [3.4, 3.1, 0.12], 2))
-    # Cantilevered corrugated loading dock canopy
-    parts.append(box([0, 4.75, d * 0.5 + 0.55], [w + 0.4, 0.14, 2.2], 12, rot=[0.12, 0, 0]))
-    # Illuminated Parcel Office fascia sign
-    parts.append(box([0, 5.45, d * 0.5 - 0.25], [w * 0.72, 0.85, 0.18], 4))
-    # Clerestory roof & parapet
-    parts.append(box([0, 0.90 + h + 0.12, -0.2], [w + 0.4, 0.24, d], 12))
-    add_windows_row(parts, w, d - 0.4, 4.9, 4, 2, win_w=1.4, win_h=0.75)
-    return {
-        "id": "handmade_p5w23.rail.parcel_godown",
-        "label": "Jaipur Junction South Parcel & Luggage Godown",
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23", "railway", "godown"],
-        "bbox": compute_bbox(parts),
-        "materials": make_materials(),
-        "variants": make_variants(PAL_RAIL),
-        "parts": parts,
-    }
+    w, d, h = 15.0, 9.0, 5.2
+    plinth_h = 0.85
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.8, plinth_h, d + 1.4], 1),
+        box([0, plinth_h + h * 0.5, 0], [w, h, d], 0),
+        # 3 loading bay shutters + projecting GI loading canopy
+        box([-4.2, plinth_h + 1.55, d * 0.5 + 0.06], [3.0, 3.0, 0.12], 2),
+        box([0.0, plinth_h + 1.55, d * 0.5 + 0.06], [3.0, 3.0, 0.12], 2),
+        box([4.2, plinth_h + 1.55, d * 0.5 + 0.06], [3.0, 3.0, 0.12], 2),
+        box([0, plinth_h + 3.45, d * 0.5 + 1.05], [w + 0.2, 0.14, 2.1], 12, rot=[0.18, 0, 0]),
+        box([0, plinth_h + 3.95, d * 0.5 + 0.16], [6.8, 0.68, 0.14], 4),
+    ]
+    # Clerestory windows along top
+    for wx in (-5.0, -1.7, 1.7, 5.0):
+        parts.append(box([wx, plinth_h + h - 0.75, d * 0.5 + 0.05], [2.0, 0.55, 0.08], 5))
+        parts.append(box([wx, plinth_h + h - 0.75, -d * 0.5 - 0.05], [2.0, 0.55, 0.08], 5))
+    add_pilasters_and_cornice(parts, w, d, h, plinth_h)
+    return write_recipe("handmade_p5w23.rail.parcel_godown", "NWR Parcel Godown", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["rail", "godown", "warehouse"])
 
 
 def build_school_block():
-    """15.6x9.2x9.0m Silver Leaf School 2-story academic wing with veranda colonnade."""
-    w, d = 15.2, 8.6
-    parts = []
+    w, d, fh, floors = 15.5, 8.6, 3.55, 2
+    plinth_h = 0.65
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.50, plinth_h, d + 0.50], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+        box([0, plinth_h + fh, 0], [w + 0.30, 0.22, d + 0.30], 10),
+        # Central portico entrance
+        box([0, plinth_h + 1.65, d * 0.5 + 0.65], [4.2, 3.3, 1.3], 10),
+        box([0, plinth_h + 1.35, d * 0.5 + 1.32], [2.4, 2.6, 0.10], 2),
+        box([0, plinth_h + 3.40, d * 0.5 + 1.36], [4.4, 0.65, 0.14], 4),
+    ]
+    for f in range(floors):
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.75, n_x=5, n_z=2, win_w=1.45, win_h=1.45)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    parts.append(box([0, y_roof + 1.35, d * 0.5 - 0.15], [7.8, 0.95, 0.20], 4))
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=True)
+    return write_recipe("handmade_p5w23.civic.school_block", "Silver Leaf School Academic Wing", "handmade_p5w23", parts, make_variants(PAL_CIVIC), ["civic", "school"])
+
+
+def build_office_complex():
+    w, d, fh, floors = 13.8, 10.0, 3.45, 3
+    plinth_h = 0.65
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.5, plinth_h, d + 0.5], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+        box([0, plinth_h + 1.55, d * 0.5 + 0.08], [3.6, 2.95, 0.14], 5),
+        box([0, plinth_h + 3.20, d * 0.5 + 0.72], [4.8, 0.24, 1.4], 10),
+    ]
+    for f in range(floors):
+        if f > 0:
+            parts.append(box([0, plinth_h + f * fh, 0], [w + 0.28, 0.20, d + 0.28], 10))
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.70, n_x=4, n_z=3, win_w=1.38, win_h=1.42, add_ac=(f == 1))
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    parts.append(box([0, y_roof + 1.30, d * 0.5 - 0.15], [6.4, 0.85, 0.18], 4))
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=True)
+    return write_recipe("handmade_p5w23.civic.office_complex", "Jacob Road Civic Office Complex", "handmade_p5w23", parts, make_variants(PAL_CIVIC), ["civic", "office"])
+
+
+def build_railway_quarter():
+    w, d, fh, floors = 12.0, 8.2, 3.25, 2
     plinth_h = 0.55
-    floor_h = 3.55
-    tot_h = 2 * floor_h
-    roof_y = plinth_h + tot_h
-
-    parts.append(box([0, plinth_h * 0.5, 0], [w + 0.6, plinth_h, d + 0.6], 1))
-    # Main classroom block
-    parts.append(box([0, plinth_h + tot_h * 0.5, -0.6], [w, tot_h, d - 1.4], 0))
-    # Front veranda floor slabs + colonnade columns
-    for f in range(2):
-        fy = plinth_h + f * floor_h
-        parts.append(box([0, fy + 0.10, d * 0.5 - 0.65], [w, 0.20, 1.5], 7))
-        for i in range(6):
-            cx = -w * 0.46 + i * (w * 0.92 / 5.0)
-            parts.append(box([cx, fy + floor_h * 0.5, d * 0.5 - 0.18], [0.34, floor_h, 0.34], 10))
-        if f == 1:
-            parts.append(box([0, fy + 0.55, d * 0.5 - 0.12], [w - 0.4, 0.95, 0.12], 6))
-    # Classroom glowing windows on front & back
-    for f in range(2):
-        ym = plinth_h + f * floor_h + 1.75
-        add_windows_row(parts, w, d - 1.4, ym, 5, 2, win_w=1.45, win_h=1.35)
-    # Roof slab, parapet, school crest fascia
-    parts.append(box([0, roof_y + 0.10, 0], [w + 0.4, 0.20, d + 0.4], 7))
-    parts.append(box([0, roof_y + 1.10, d * 0.5 - 0.18], [7.2, 0.95, 0.22], 4))
-    add_roof_parapet_and_tanks(parts, w, d, roof_y, has_mumty=True, has_ac=False)
-    return {
-        "id": "handmade_p5w23.civic.school_block",
-        "label": "Silver Leaf School 2F Academic Wing",
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23", "civic", "school", "hero"],
-        "bbox": compute_bbox(parts),
-        "materials": make_materials(),
-        "variants": make_variants(PAL_CIVIC),
-        "parts": parts,
-    }
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.40, plinth_h, d + 0.40], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+        box([0, plinth_h + fh, 0], [w + 0.24, 0.18, d + 0.24], 10),
+    ]
+    for f in range(floors):
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.60, n_x=4, n_z=2)
+    add_balcony(parts, w, d, plinth_h + fh + 0.08, depth=0.95)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True)
+    return write_recipe("handmade_p5w23.civic.railway_quarter", "NWR Railway Staff Quarter", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["rail", "quarter", "residential"])
 
 
-def build_compound_wall_gate():
-    """10.0x2.8x1.0m Continuous compound wall with masonry gate pillars, iron gate & pillar lamps."""
-    w = 9.8
-    parts = []
-    # Continuous plinth footing
-    parts.append(box([0, 0.20, 0], [w, 0.40, 0.48], 1))
-    # Left & right solid wall wings (leaving 3.2m central gate opening)
-    parts.append(box([-3.25, 1.15, 0], [3.3, 1.90, 0.34], 0))
-    parts.append(box([3.25, 1.15, 0], [3.3, 1.90, 0.34], 0))
-    # Sandstone coping on wall wings
-    parts.append(box([-3.25, 2.16, 0], [3.36, 0.12, 0.42], 10))
-    parts.append(box([3.25, 2.16, 0], [3.36, 0.12, 0.42], 10))
-    # Twin gate pillars + glowing pillar cap lamps
-    for sx in (-1.55, 1.55):
-        parts.append(box([sx, 1.35, 0], [0.58, 2.50, 0.58], 10))
-        parts.append(box([sx, 2.66, 0], [0.68, 0.14, 0.68], 7))
-        parts.append(box([sx, 2.86, 0], [0.28, 0.28, 0.28], 4))
-    # Central iron gate leaves
-    parts.append(box([-0.68, 1.15, 0], [1.28, 1.85, 0.08], 6))
-    parts.append(box([0.68, 1.15, 0], [1.28, 1.85, 0.08], 6))
-    return {
-        "id": "handmade_p5w23.infra.compound_wall_gate",
-        "label": "Continuous Jaipur Compound Wall with Lit Gate Pillars",
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23", "wall", "gate"],
-        "bbox": compute_bbox(parts),
-        "materials": make_materials(),
-        "variants": make_variants(PAL_CIVIC),
-        "parts": parts,
-    }
+def build_bhankrota_villa():
+    w, d, fh, floors = 9.4, 8.4, 3.25, 2
+    plinth_h = 0.55
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.44, plinth_h, d + 0.44], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+        box([0, plinth_h + fh, 0], [w + 0.24, 0.18, d + 0.24], 10),
+        # Porch canopy
+        box([0, plinth_h + 1.15, d * 0.5 + 0.05], [1.4, 2.25, 0.10], 2),
+        box([0, plinth_h + 2.75, d * 0.5 + 0.90], [3.2, 0.18, 1.80], 7),
+        box([-1.4, plinth_h + 1.38, d * 0.5 + 1.65], [0.24, 2.75, 0.24], 10),
+        box([1.4, plinth_h + 1.38, d * 0.5 + 1.65], [0.24, 2.75, 0.24], 10),
+    ]
+    for f in range(floors):
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.60, n_x=3, n_z=2, add_ac=(f == 1))
+    add_balcony(parts, w, d, plinth_h + fh + 0.08, depth=1.05)
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True)
+    return write_recipe("handmade_p5w23.fringe.bhankrota_villa", "Bhankrota Plotted Villa 2F", "handmade_p5w23", parts, make_variants(PAL_URBAN), ["fringe", "villa"])
 
 
 def build_farmhouse_shed():
-    """10.8x4.6x7.2m Bhankrota agricultural warehouse / workshop shed."""
-    w, d, h = 10.4, 7.0, 3.6
-    parts = []
-    parts.append(box([0, 0.22, 0], [w + 0.4, 0.44, d + 0.4], 1))
-    parts.append(box([0, 0.44 + h * 0.5, 0], [w, h, d], 0))
-    parts.append(box([0, 0.44 + 1.45, d * 0.5 + 0.04], [3.2, 2.8, 0.10], 2))
-    parts.append(box([0, 0.44 + h + 0.35, -d * 0.24], [w + 0.6, 0.16, d * 0.55], 12, rot=[-0.16, 0, 0]))
-    parts.append(box([0, 0.44 + h + 0.35, d * 0.24], [w + 0.6, 0.16, d * 0.55], 12, rot=[0.16, 0, 0]))
-    add_windows_row(parts, w, d, 2.45, 2, 2, win_w=1.1, win_h=0.95)
-    return {
-        "id": "handmade_p5w23.fringe.farmhouse_shed",
-        "label": "Bhankrota Agricultural Warehouse & Workshop Shed",
-        "category": "handmade_p5w23",
-        "tags": ["class:detail", "z28", "p5w23", "fringe", "bhankrota"],
-        "bbox": compute_bbox(parts),
-        "materials": make_materials(),
-        "variants": make_variants(PAL_URBAN),
-        "parts": parts,
-    }
+    w, d, h = 10.6, 7.6, 3.6
+    plinth_h = 0.45
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.4, plinth_h, d + 0.4], 1),
+        box([0, plinth_h + h * 0.5, 0], [w, h, d], 0),
+        box([0, plinth_h + h + 0.35, -d * 0.22], [w + 0.6, 0.14, d * 0.56], 12, rot=[0.16, 0, 0]),
+        box([0, plinth_h + h + 0.35, d * 0.22], [w + 0.6, 0.14, d * 0.56], 12, rot=[-0.16, 0, 0]),
+        box([0, plinth_h + 1.35, d * 0.5 + 0.05], [2.4, 2.6, 0.10], 2),
+    ]
+    add_windows_row(parts, w, d, plinth_h + 1.85, n_x=3, n_z=2, win_w=1.05, win_h=1.05)
+    return write_recipe("handmade_p5w23.fringe.farmhouse_shed", "Bhankrota Farmhouse & Shed", "handmade_p5w23", parts, make_variants(PAL_CIVIC), ["fringe", "farmhouse"])
 
 
-recipes = [
-    build_rail_yard_shed(),
-    build_platform_canopy(),
-    build_parcel_godown(),
-    build_multistory("handmade_p5w23.hotel.station_lodge_3f", "Station-South 3F Budget Hotel & Lodge", 11.4, 8.8, 3, commercial=True, hotel=True, tags=["hotel", "station"]),
-    build_multistory("handmade_p5w23.hotel.station_tower_4f", "Station-South 4F Commercial Hotel Complex", 13.4, 9.8, 4, commercial=True, hotel=True, tags=["hotel", "station", "4f"]),
-    build_multistory("handmade_p5w23.bazaar.shophouse_2f", "Sirsi Rd 2F Bazaar Shophouse", 7.0, 6.4, 2, commercial=True, hotel=False, tags=["bazaar", "2f"]),
-    build_multistory("handmade_p5w23.bazaar.shophouse_3f", "Sirsi Rd 3F Commercial Shophouse", 9.0, 7.6, 3, commercial=True, hotel=False, tags=["bazaar", "3f"]),
-    build_multistory("handmade_p5w23.bazaar.corner_arcade", "Kabir Marg Corner Arcade Block", 10.2, 8.8, 3, commercial=True, hotel=True, tags=["bazaar", "arcade"]),
-    build_multistory("handmade_p5w23.mohalla.house_1f", "Khatipura 1F Mohalla House", 6.0, 5.6, 1, commercial=False, hotel=False, balcony=False, tags=["mohalla", "1f"]),
-    build_multistory("handmade_p5w23.mohalla.house_2f", "Khatipura 2F Mohalla Residence", 7.4, 6.6, 2, commercial=False, hotel=False, balcony=True, tags=["mohalla", "2f"]),
-    build_multistory("handmade_p5w23.mohalla.house_3f", "Hasanpura 3F Residential Block", 8.6, 7.4, 3, commercial=False, hotel=False, balcony=True, tags=["mohalla", "3f"]),
-    build_multistory("handmade_p5w23.mohalla.small_kiosk", "Neighborhood Kirana & Guard Kiosk", 4.2, 3.8, 1, commercial=True, hotel=False, balcony=False, tags=["mohalla", "kiosk"]),
-    build_multistory("handmade_p5w23.civic.railway_quarter", "North Western Railway Colony 2F Quarter", 10.8, 7.4, 2, commercial=False, hotel=False, balcony=True, tags=["civic", "railway"], palettes=PAL_RAIL),
-    build_school_block(),
-    build_multistory("handmade_p5w23.civic.office_complex", "Jacob Road 3F Civic Office Complex", 13.4, 9.2, 3, commercial=False, hotel=False, balcony=True, tags=["civic", "office"], palettes=PAL_CIVIC),
-    build_multistory("handmade_p5w23.fringe.bhankrota_villa", "Bhankrota 2F Plotted Colony Villa", 9.0, 7.8, 2, commercial=False, hotel=False, balcony=True, tags=["fringe", "bhankrota"], palettes=PAL_CIVIC),
-    build_farmhouse_shed(),
-    build_compound_wall_gate(),
-]
+def build_compound_wall_gate():
+    w, h = 11.6, 2.15
+    parts = [
+        # Left & right plastered boundary wall wings with coping
+        box([-3.9, h * 0.5, 0], [3.8, h, 0.36], 0),
+        box([3.9, h * 0.5, 0], [3.8, h, 0.36], 0),
+        box([-3.9, h + 0.08, 0], [3.9, 0.16, 0.46], 10),
+        box([3.9, h + 0.08, 0], [3.9, 0.16, 0.46], 10),
+        # 4 sandstone gate/end pillars with pyramid caps & lamp globes
+        box([-5.8, 1.30, 0], [0.58, 2.60, 0.58], 10),
+        box([-1.85, 1.42, 0], [0.66, 2.84, 0.66], 10),
+        box([1.85, 1.42, 0], [0.66, 2.84, 0.66], 10),
+        box([5.8, 1.30, 0], [0.58, 2.60, 0.58], 10),
+        cyl([-1.85, 3.00, 0], 0.18, 0.30, 4, 8),
+        cyl([1.85, 3.00, 0], 0.18, 0.30, 4, 8),
+        # Central wrought-iron double gate
+        box([0, 1.02, 0], [3.1, 1.95, 0.08], 6),
+        box([0, 2.02, 0], [3.1, 0.10, 0.12], 9),
+    ]
+    return write_recipe("handmade_p5w23.infra.compound_wall_gate", "Jaipur Compound Wall & Gate", "handmade_p5w23", parts, make_variants(PAL_CIVIC), ["wall", "gate", "compound"])
 
-for r in recipes:
-    out_path = OUT_DIR / f"{r['id']}.json"
-    out_path.write_text(json.dumps(r, indent=2))
-    print(f"Wrote {r['id']:<42} bbox={r['bbox']} parts={len(r['parts'])}")
 
-print(f"\nTotal bespoke handmade_p5w23 recipes written: {len(recipes)}")
+# ===================== 6 BRAND-NEW HERO SHOWSTOPPER RECIPES =====================
+
+def build_junction_concourse():
+    """Grand Jaipur Junction South Rajasthani Heritage Concourse Facade (5 arched bays + 3 chhatri domes)."""
+    w, d, h = 24.0, 8.4, 8.6
+    plinth_h = 0.85
+    parts = [
+        # Wide Kota-stone platform plinth
+        box([0, plinth_h * 0.5, 0], [w + 1.2, plinth_h, d + 1.8], 13),
+        # Main Jaipur sandstone/pink concourse block
+        box([0, plinth_h + h * 0.5, 0], [w, h, d], 0),
+        # White lime horizontal ornamental cornice bands
+        box([0, plinth_h + 4.2, 0], [w + 0.36, 0.26, d + 0.36], 11),
+        box([0, plinth_h + h - 0.15, 0], [w + 0.52, 0.32, d + 0.52], 11),
+        # Central raised clock/pediment tower
+        box([0, plinth_h + h + 1.65, d * 0.20], [7.2, 3.3, 4.2], 0),
+        box([0, plinth_h + h + 3.40, d * 0.20], [7.6, 0.28, 4.6], 11),
+        # Illuminated central station name fascia + glowing clock dial
+        box([0, plinth_h + h + 0.95, d * 0.5 + 0.18], [11.5, 1.15, 0.22], 4),
+        cyl([0, plinth_h + h + 2.35, d * 0.20 + 2.15], 0.72, 0.18, 4, 12),
+    ]
+    # 5 tall front Rajput arcade bays (sandstone piers + recessed glowing arch portals)
+    for i in range(6):
+        px = -w * 0.5 + 0.6 + i * ((w - 1.2) / 5)
+        parts.append(box([px, plinth_h + 2.2, d * 0.5 + 0.35], [0.75, 4.4, 0.85], 10))
+        if i < 5:
+            bx = px + (w - 1.2) / 10
+            parts.append(box([bx, plinth_h + 1.95, d * 0.5 + 0.06], [3.2, 3.8, 0.14], 5))
+            parts.append(box([bx, plinth_h + 3.95, d * 0.5 + 0.28], [3.6, 0.42, 0.55], 11))
+            # Upper level jharokha windows
+            parts.append(box([bx, plinth_h + 6.25, d * 0.5 + 0.08], [2.1, 2.2, 0.12], 5))
+            parts.append(box([bx, plinth_h + 7.50, d * 0.5 + 0.32], [2.6, 0.16, 0.62], 10))
+    # 3 Rooftop Rajasthani Chhatri Domes (center tall + left & right flanking)
+    add_chhatri_pavilion(parts, 0.0, plinth_h + h + 3.50, d * 0.20, size=3.4)
+    add_chhatri_pavilion(parts, -9.2, plinth_h + h + 0.05, 0.0, size=2.8)
+    add_chhatri_pavilion(parts, 9.2, plinth_h + h + 0.05, 0.0, size=2.8)
+    return write_recipe("handmade_p5w23.rail.junction_concourse", "Jaipur Junction Heritage Concourse", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["rail", "hero", "station", "chhatri"])
+
+
+def build_fob_truss():
+    """Railway Foot-Overbridge Steel Truss Span."""
+    w, d, h = 18.0, 3.4, 7.6
+    deck_y = 5.0
+    parts = [
+        # Twin end steel support pier towers
+        box([-w * 0.46, deck_y * 0.5, -d * 0.42], [0.45, deck_y, 0.45], 9),
+        box([-w * 0.46, deck_y * 0.5, d * 0.42], [0.45, deck_y, 0.45], 9),
+        box([w * 0.46, deck_y * 0.5, -d * 0.42], [0.45, deck_y, 0.45], 9),
+        box([w * 0.46, deck_y * 0.5, d * 0.42], [0.45, deck_y, 0.45], 9),
+        # Concrete pier footings
+        box([-w * 0.46, 0.45, 0], [1.1, 0.9, d + 0.4], 1),
+        box([w * 0.46, 0.45, 0], [1.1, 0.9, d + 0.4], 1),
+        # Walk deck + corrugated canopy roof + interior tube light
+        box([0, deck_y, 0], [w, 0.28, d], 13),
+        box([0, deck_y + 2.55, 0], [w + 0.6, 0.16, d + 0.7], 12),
+        box([0, deck_y + 2.35, 0], [w * 0.75, 0.10, 0.24], 4),
+        # Side truss chords + lattice grille
+        box([0, deck_y + 1.25, d * 0.5 - 0.06], [w, 2.3, 0.08], 6),
+        box([0, deck_y + 1.25, -d * 0.5 + 0.06], [w, 2.3, 0.08], 6),
+        box([0, deck_y + 2.40, d * 0.5 - 0.08], [w, 0.22, 0.22], 9),
+        box([0, deck_y + 2.40, -d * 0.5 + 0.08], [w, 0.22, 0.22], 9),
+    ]
+    return write_recipe("handmade_p5w23.rail.fob_truss", "Railway Foot-Overbridge Truss Span", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["rail", "bridge", "truss"])
+
+
+def build_heritage_palace_hotel():
+    """Station Approach Grand 4F Heritage Transit Hotel with Jharokha bays & twin Chhatris."""
+    w, d, fh, floors = 15.6, 11.4, 3.45, 4
+    plinth_h = 0.72
+    h_body = floors * fh
+    parts = [
+        box([0, plinth_h * 0.5, 0], [w + 0.7, plinth_h, d + 0.7], 1),
+        box([0, plinth_h + h_body * 0.5, 0], [w, h_body, d], 0),
+        # Grand arched portico lobby
+        box([0, plinth_h + 1.80, d * 0.5 + 0.85], [6.4, 3.6, 1.7], 10),
+        box([0, plinth_h + 1.60, d * 0.5 + 1.72], [4.2, 3.0, 0.12], 5),
+        box([0, plinth_h + 3.85, d * 0.5 + 1.76], [6.6, 0.72, 0.16], 4),
+    ]
+    for f in range(1, floors):
+        parts.append(box([0, plinth_h + f * fh, 0], [w + 0.34, 0.22, d + 0.34], 11))
+        add_windows_row(parts, w, d, plinth_h + f * fh + 1.70, n_x=5, n_z=3, add_ac=(f == 1))
+        # Twin projecting Rajasthani jharokha bay windows on upper floors
+        for jx in (-w * 0.32, w * 0.32):
+            parts.append(box([jx, plinth_h + f * fh + 1.65, d * 0.5 + 0.45], [2.4, 2.5, 0.90], 10))
+            parts.append(box([jx, plinth_h + f * fh + 1.65, d * 0.5 + 0.92], [1.6, 1.7, 0.08], 5))
+            parts.append(box([jx, plinth_h + f * fh + 3.00, d * 0.5 + 0.55], [2.8, 0.16, 1.15], 11))
+    y_roof = add_pilasters_and_cornice(parts, w, d, h_body, plinth_h)
+    parts.append(box([0, y_roof + 1.65, d * 0.5 - 0.15], [9.4, 1.25, 0.24], 4))
+    add_chhatri_pavilion(parts, -5.2, y_roof, 0.0, size=2.8)
+    add_chhatri_pavilion(parts, 5.2, y_roof, 0.0, size=2.8)
+    return write_recipe("handmade_p5w23.hotel.heritage_palace_4f", "Station Approach Heritage Hotel 4F", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["hotel", "heritage", "hero"])
+
+
+def build_school_gate_arch():
+    """Silver Leaf School Grand Entrance Archway."""
+    w, h = 10.2, 5.8
+    parts = [
+        # Twin massive sandstone gate piers
+        box([-4.2, 2.4, 0], [1.4, 4.8, 1.4], 10),
+        box([4.2, 2.4, 0], [1.4, 4.8, 1.4], 10),
+        # Overhead bridge arch + glowing school name fascia
+        box([0, 4.65, 0], [9.8, 1.15, 1.2], 0),
+        box([0, 5.32, 0], [10.4, 0.24, 1.5], 11),
+        box([0, 4.65, 0.66], [7.6, 0.82, 0.14], 4),
+        box([0, 4.65, -0.66], [7.6, 0.82, 0.14], 4),
+        # Twin chhatri finials atop piers
+        cyl([-4.2, 5.85, 0], 0.55, 0.65, 10, 8),
+        cyl([4.2, 5.85, 0], 0.55, 0.65, 10, 8),
+        # Open wrought-iron double gates
+        box([-2.4, 1.25, 0.8], [1.9, 2.4, 0.10], 6, rot=[0, 0.6, 0]),
+        box([2.4, 1.25, 0.8], [1.9, 2.4, 0.10], 6, rot=[0, -0.6, 0]),
+    ]
+    return write_recipe("handmade_p5w23.civic.school_gate_arch", "Silver Leaf School Entrance Arch", "handmade_p5w23", parts, make_variants(PAL_CIVIC), ["civic", "school", "gate"])
+
+
+def build_chauraha_pillar():
+    """Jaipur Pink-Sandstone Chauraha Heritage Clock Pillar."""
+    parts = [
+        # 3-tier octagonal Kota & sandstone base
+        cyl([0, 0.25, 0], 2.35, 0.50, 13, 8),
+        cyl([0, 0.72, 0], 1.85, 0.44, 10, 8),
+        # Main pink sandstone shaft
+        box([0, 3.05, 0], [2.1, 4.2, 2.1], 0),
+        box([0, 5.25, 0], [2.45, 0.24, 2.45], 11),
+        # Illuminated 4-sided clock chamber
+        box([0, 6.05, 0], [1.85, 1.4, 1.85], 10),
+        box([0, 6.05, 0.96], [1.15, 1.15, 0.08], 4),
+        box([0, 6.05, -0.96], [1.15, 1.15, 0.08], 4),
+        box([0.96, 6.05, 0], [0.08, 1.15, 1.15], 4),
+        box([-0.96, 6.05, 0], [0.08, 1.15, 1.15], 4),
+    ]
+    add_chhatri_pavilion(parts, 0.0, 6.75, 0.0, size=2.1)
+    return write_recipe("handmade_p5w23.civic.chauraha_pillar", "Jaipur Chauraha Clock Pillar", "handmade_p5w23", parts, make_variants(PAL_RAIL), ["civic", "landmark", "chauraha"])
+
+
+def build_covered_bus_stand():
+    """JCTSL Jaipur Covered Bus & Auto Stand Shelter."""
+    w, d, h = 7.6, 2.8, 3.2
+    parts = [
+        box([0, 0.14, 0], [w + 0.4, 0.28, d + 0.4], 13),
+        box([0, 1.55, -d * 0.5 + 0.14], [w, 2.6, 0.24], 0),
+        box([0, 1.85, -d * 0.5 + 0.30], [3.4, 1.1, 0.12], 4),
+        box([0, h, 0.15], [w + 0.6, 0.16, d + 0.8], 12, rot=[-0.08, 0, 0]),
+        box([-w * 0.44, 1.65, d * 0.35], [0.16, 3.0, 0.16], 9),
+        box([w * 0.44, 1.65, d * 0.35], [0.16, 3.0, 0.16], 9),
+        # Kota stone waiting bench
+        box([0, 0.72, -0.55], [w * 0.76, 0.14, 0.60], 10),
+        box([-2.2, 0.44, -0.55], [0.22, 0.48, 0.50], 1),
+        box([2.2, 0.44, -0.55], [0.22, 0.48, 0.50], 1),
+    ]
+    return write_recipe("handmade_p5w23.infra.covered_bus_stand", "JCTSL Covered Bus & Auto Stand", "handmade_p5w23", parts, make_variants(PAL_URBAN), ["infra", "transit", "shelter"])
+
+
+def main():
+    results = [
+        build_shophouse(2, "handmade_p5w23.bazaar.shophouse_2f", "Jaipur Bazaar Shophouse 2F"),
+        build_shophouse(3, "handmade_p5w23.bazaar.shophouse_3f", "Jaipur Bazaar Shophouse 3F"),
+        build_corner_arcade(),
+        build_mohalla_house(1, "handmade_p5w23.mohalla.house_1f", "Khatipura Mohalla House 1F"),
+        build_mohalla_house(2, "handmade_p5w23.mohalla.house_2f", "Khatipura Mohalla House 2F"),
+        build_mohalla_house(3, "handmade_p5w23.mohalla.house_3f", "Khatipura Mohalla House 3F"),
+        build_small_kiosk(),
+        build_hotel(3, "handmade_p5w23.hotel.station_lodge_3f", "Station Road Lodge 3F"),
+        build_hotel(4, "handmade_p5w23.hotel.station_tower_4f", "Station Road Tower Hotel 4F"),
+        build_yard_shed_bay(),
+        build_platform_canopy(),
+        build_parcel_godown(),
+        build_school_block(),
+        build_office_complex(),
+        build_railway_quarter(),
+        build_bhankrota_villa(),
+        build_farmhouse_shed(),
+        build_compound_wall_gate(),
+        # 6 Brand-New Hero Showstoppers
+        build_junction_concourse(),
+        build_fob_truss(),
+        build_heritage_palace_hotel(),
+        build_school_gate_arch(),
+        build_chauraha_pillar(),
+        build_covered_bus_stand(),
+    ]
+    print(f"Generated {len(results)} GTA-6 architectural recipes in {OUT_DIR}:")
+    for oid, bbox, nparts in results:
+        print(f"  {oid:46s} bbox={bbox} parts={nparts}")
+
+
+if __name__ == "__main__":
+    main()
