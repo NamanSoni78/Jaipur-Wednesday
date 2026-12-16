@@ -88,3 +88,18 @@ No neighbor chunks were modified. Seams documented at `z26` boundaries (`[0, 14,
 
 1. **`jw-grade --zone <id> --fix-preview` in `rust/jw-height`:** Add a zone-filtered grade report mode and optional corner-lift recommendation table matching `jw-height::grade()` exact math. Expected win: 100x faster than Python per-chunk heightmap sampling across 25 parallel agents with zero formula drift.
 2. **Deterministic Chunk-Settle Promise (`window.__jwSky.setCameraPosAsync`) in `src/engine/engine.ts`:** Expose an awaitable settle hook resolving only after target chunk `B`, `Rd`, and `P` layers finish uploading. Expected win: eliminates premature unloaded-day captures (`s02/s03/s08/s10/s12` day) and cuts headless capture wall-time.
+
+
+---
+
+## 7. V2.5 Visual Quality & Vision Checkpoint (HEAD `part5/w21`)
+
+- **V2.5 Opaque Ground-Square Elimination (`fix_v2_5_pools.py`):** Native vision on `s18_c4_15_east_arterial_{day,golden,night}` caught `handmade_p5w21.light.street_pool_warm.a` rendering as opaque floating grey-tan diagonal triangles in day/golden and flat bright yellow squares on sloped terrain at night. Removed all **72** `street_pool_warm.a` placements across 12 chunks (`16,880` total placements). Engine streetlamps, glowing building windows, and park lamps illuminate night scenes cleanly.
+- **V2.5 Verified Ground & QA Gates:**
+  - `qa_zones.py --zone z26`: **16,880 placements — PASS (0 errors, 0 warnings)**, 100.0% building coverage (`2,919/2,919`), 100% road coverage across all 15 chunks.
+  - `grade_z26.py --zone z26`: **0 / 828 (0.00%) bad road slabs** (`[-0.008, +0.176] m`), **36 / 6,383 (0.56%) bad rooted (`0` buried)** — down from `99.96%` bad road slabs and `2.79%` bad rooted (`130` buried) in V0.21 baseline.
+- **Vision Ledger (`fleet/part5/w21/vision-ledger.jsonl`):** **118** 1-to-1 verified entries (`missing=0`), **82 DISTINCT PASS** (`24` day, `29` golden, `29` night), **36 FAIL** (`15` BEFORE baseline + `21` honest Pass-1 catches including `s18` ×3 pools, `i03`/`cu03` camera wall-clips, `sky03` outside-boundary fog, and early unloaded `P0` day frames).
+- **Remaining Work to Close the 150-Vision Gate & Open PR:**
+  1. Complete the remaining **67** `after/` frames (`cu05_night..p4d10` — auto-retrying background capture worker is running on `http://localhost:3121` into `/dev/shm/w21_after`, currently throttled by shared host RAM dipping to ~72 MB).
+  2. Run Pass-2 (`--phase r2`) re-capture for all Pass-1 FAILs (`s02/s03/s08/s10/s12/s15` day, `s18` ×3 post-V2.5, and fixed cameras `i03`/`sky03`/`cu03` ×3) + Pass-2 verification frames to reach `>= 150` DISTINCT PASS (`>= 40` night, `>= 40` golden, all 10 `p4d01..p4d10` PASS, `>= 300` total inspected).
+  3. Open ONE PR (`Part5 W21: Ajmer Road & Science Park West — rebuilt & 150-vision-passed`) once the 150-vision gate passes.
