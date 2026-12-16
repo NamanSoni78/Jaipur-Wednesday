@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("/working_dir/c_4800b8453ef8575f/pw_tools/node_modules/playwright-core");
 
 const ROOT = "/working_dir/c_4800b8453ef8575f/Jaipur-Wednesday";
-const NODE20_BIN = "/tmp/node20/bin";
+const NODE20_BIN = "/tmp/node22/bin";
 
 const HM_BUF = readFileSync(path.join(ROOT, "public/world/heightmap.bin"));
 function elev(x, z) {
@@ -296,7 +296,7 @@ async function main() {
       let settled = false;
       let triCount = 0;
       try {
-        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120000 });
         await page.addStyleTag({
           content: ".jw-root>:not(canvas):not(.jw-grade):not(.jw-perf),nextjs-portal{visibility:hidden!important}",
         });
@@ -324,7 +324,7 @@ async function main() {
         }
         await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
         const outPath = path.join(opts.out, `${job.name}.png`);
-        await page.screenshot({ path: outPath, type: "png", timeout: 60000 });
+        await page.screenshot({ path: outPath, type: "png", timeout: 120000, animations: "disabled" });
         const dt = ((Date.now() - t0) / 1000).toFixed(1);
         console.log(`[${idx + 1}/${pending.length}] ${job.name} (${settled ? "settled" : "timeout"}, ${dt}s, tris=${triCount}, errs=${errors.length})`);
         resultByName.set(job.name, { name: job.name, id: job.id, cat: job.cat, chunk: job.chunk, pos: job.pos, alt: job.alt, heading: job.heading, pitch: job.pitch, tod: job.tod, tag: job.tag, desc: job.desc, settled, sec: Number(dt), tris: triCount, errors: errors.slice(0, 3) });

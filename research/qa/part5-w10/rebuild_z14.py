@@ -302,16 +302,20 @@ def place_hero_landmarks(W):
     W.try_place("lights.festive.fairy.bazaar.a", bm_x, bm_z + 21.5, 0.0, 1.0,
                 None, "new", "Bilal Masjid warm evening festive string lights (c6_9)")
 
-    # --- 2. FIRDAUS MASJID (c5_9, camera at -1745,-80 heading 315 -> mosque NW at -1768,-112) ---
+    # --- 2. FIRDAUS MASJID (c5_9, camera at -1745,-80 heading 315 -> mosque NW at -1768,-112, rotY=45 faces SE!) ---
     fm_x, fm_z = -1768.0, -112.0
-    if W.try_place("handmade_p5w10.landmark.mosque_hall.a", fm_x, fm_z, 315.0, 0.95,
-                   "chuna_cream", "new", "Firdaus Masjid unified prayer hall with carved jali & 3 domes (c5_9)"):
+    if W.try_place("handmade_p5w10.landmark.mosque_hall.a", fm_x, fm_z, 45.0, 0.95,
+                   "chuna_cream", "new", "Firdaus Masjid unified prayer hall with carved jali & 3 domes facing SE (c5_9)"):
         placed += 1
-    for ox, oz, side in ((-9.8, 9.8, "west"), (9.8, -9.8, "east")):
-        W.try_place("heritage.mosque.minaret.full.a", fm_x + ox, fm_z + oz, 315.0, 0.95,
+    for ox, oz, side in ((-2.5, 11.8, "west"), (11.8, -2.5, "east")):
+        W.try_place("heritage.mosque.minaret.full.a", fm_x + ox, fm_z + oz, 45.0, 0.95,
                     None, "new", f"Firdaus Masjid {side} corner minaret (c5_9)")
-    W.try_place("handmade_p5w10.ground.plaza_kota.a", fm_x + 11.2, fm_z + 11.2, 315.0, 1.0,
+    W.try_place("handmade_p5w10.ground.plaza_kota.a", fm_x + 11.5, fm_z + 11.5, 45.0, 1.0,
                 "sandstone_buff", "new", "Firdaus Masjid stone forecourt plaza (c5_9)")
+    W.try_place("handmade_p5w10.wall.compound_pink.a", fm_x + 19.5, fm_z + 3.5, 45.0, 1.0,
+                "pink_canonical", "new", "Firdaus Masjid precinct east compound wall (c5_9)")
+    W.try_place("handmade_p5w10.wall.compound_pink.a", fm_x + 3.5, fm_z + 19.5, 45.0, 1.0,
+                "pink_canonical", "new", "Firdaus Masjid precinct west compound wall (c5_9)")
     for lx, lz in ((fm_x + 16.5, fm_z + 5.5), (fm_x + 5.5, fm_z + 16.5)):
         W.try_place("lights.post.heritage.lantern.double.a", lx, lz, 315.0, 1.0,
                     None, "new", "Firdaus Masjid warm entrance lamp (c5_9)")
@@ -1103,7 +1107,7 @@ def place_lighting_streetlife_and_debt(W):
 
         # 4. Lush Rocky Aravalli Hillside Scatter (c8_9..c9_11 + c7_9) — kills bald mountain look!
         if is_hill:
-            step_g = 24.0 if ci >= 8 else 32.0
+            step_g = 15.5 if ci >= 8 else 22.0
             gx = x0 + 14.0
             while gx < x0 + CHUNK_SIZE - 14.0:
                 gz = z0 + 14.0

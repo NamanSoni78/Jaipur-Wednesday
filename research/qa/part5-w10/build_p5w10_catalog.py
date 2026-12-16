@@ -1124,7 +1124,7 @@ def make_mosque_hall():
         sphere(8.1, 8.95, -5.55, 0.34, 8, 5),
         # Central grand onion dome on octagonal drum + lotus cap + kalash spire
         cyl(0, 7.25, 0, 3.35, 3.50, 1.15, 12, 1),
-        sphere(0, 9.25, 0, 3.25, 16, 0),
+        sphere(0, 9.25, 0, 3.25, 12, 0),
         cyl(0, 12.15, 0, 0.05, 0.24, 0.95, 8, 5),
         # Twin flanking domes + drums + kalash spires
         cyl(-5.4, 7.05, 0, 1.85, 1.95, 0.80, 10, 1),
@@ -1137,6 +1137,19 @@ def make_mosque_hall():
     add_kangura(parts, -7.4, -3.4, 6.95, 5.65, 0.95, 0, "x")
     add_kangura(parts, 3.4, 7.4, 6.95, 5.65, 0.95, 0, "x")
     add_kangura(parts, -2.5, 2.5, 8.48, 5.95, 0.95, 0, "x")
+    # 360-degree carved sandstone arched jali bays on side (-X, +X) and rear (-Z) walls
+    for sx in (-8.38, 8.38):
+        sgn = -1.0 if sx < 0 else 1.0
+        for sz in (-3.2, 0.0, 3.2):
+            parts.append(box(sx, 3.55, sz, 0.22, 3.8, 2.4, 1))
+            parts.append(box(sx + sgn * 0.08, 3.45, sz, 0.12, 3.1, 1.8, 2))
+            parts.append(box(sx + sgn * 0.12, 3.40, sz, 0.05, 2.6, 1.4, 3))
+            parts.append(box(sx + sgn * 0.15, 3.40, sz, 0.06, 2.7, 0.12, 4))
+    for rx in (-5.2, 0.0, 5.2):
+        parts.append(box(rx, 3.55, -5.78, 3.0, 3.9, 0.22, 1))
+        parts.append(box(rx, 3.45, -5.86, 2.3, 3.2, 0.12, 2))
+        parts.append(box(rx, 3.40, -5.90, 1.9, 2.7, 0.05, 3))
+        parts.append(box(rx, 3.40, -5.93, 0.12, 2.8, 0.06, 4))
 
     lod1 = [
         box(0, 3.6, 0, 16.8, 6.8, 11.6, 0),
