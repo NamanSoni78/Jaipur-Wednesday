@@ -4,7 +4,7 @@ Groups cameras spatially and reuses one Chromium page per batch using
 window.__jwSky.setCameraPos(x, y, z, heading, pitch) + window.__jwSky.setTime(h)
 so chunks and WASM stay warm across adjacent cameras.
 """
-import argparse, base64, io, json, os, sys, time
+import argparse, base64, io, json, math, os, sys, time
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -38,7 +38,7 @@ def wait_settled(page, wait_s: int, min_tris: int = 8000):
     last_key = ""
     st = {}
     while time.time() < deadline:
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(1000)
         st = page.evaluate("""() => {
             const e = window.__ENGINE_STATS || {};
             const p = window.__PART2_DEBUG || {};
@@ -65,9 +65,6 @@ def wait_settled(page, wait_s: int, min_tris: int = 8000):
             and st["pBatches"] > 0
             and st["pUqd"] == 0
             and st["pPend"] == 0
-            and st["q"] == 0
-            and st["uqd"] == 0
-            and st["inF"] == 0
             and st["hasSky"]
         )
         if ready and unchanged >= 1:
@@ -97,7 +94,7 @@ def capture_batch(p, batch, out_dir: Path, base_url: str, width: int, height: in
             "--disable-background-timer-throttling",
             "--disable-dev-shm-usage",
             "--disable-gpu-shader-disk-cache",
-            "--js-flags=--max-old-space-size=512",
+            "--js-flags=--max-old-space-size=384",
         ],
     )
     try:
@@ -113,30 +110,47 @@ def capture_batch(p, batch, out_dir: Path, base_url: str, width: int, height: in
         }""")
         first = batch[0]
         first_tod = first["_tods_needed"][0]
-        rd0 = min(int(first.get("rd", 260)), max_rd)
+        rd0 = min(int(first.get("rd", 240)), 240) if first.get("category") in ("skyline", "rooftop") else min(int(first.get("rd", 220)), max_rd)
         url = (
             f"{base_url}/?pos={first['x']},{first['z']}&alt={first['alt']}"
             f"&heading={first['heading']}&pitch={first['pitch']}"
             f"&t={first_tod}&rd={rd0}&pr=1&tier={tier}&auto=1"
         )
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        page.goto(url, wait_until="domcontentloaded", timeout=120000)
         page.add_style_tag(
             content=".jw-root>:not(canvas):not(.jw-grade):not(.jw-perf),nextjs-portal{visibility:hidden!important}"
         )
 
+        prev_cam = None
         for ci, cam in enumerate(batch):
             t0 = time.time()
             tods = cam["_tods_needed"]
+            rd_c = min(int(cam.get("rd", 240)), 240) if cam.get("category") in ("skyline", "rooftop") else min(int(cam.get("rd", 220)), max_rd)
             if ci > 0:
-                wy = float(cam["alt"])
-                page.evaluate(
-                    "([x,y,z,h,p,t]) => { window.__jwSky.setTime(t); window.__jwSky.setCameraPos(x,y,z,h,p); }",
-                    [float(cam["x"]), wy, float(cam["z"]), float(cam["heading"]), float(cam["pitch"]), float(tods[0])],
-                )
-                page.wait_for_timeout(900)
-                settled, st = wait_settled(page, min(wait_s, 18), min_tris=10000)
+                dist = math.hypot(float(cam["x"]) - float(prev_cam["x"]), float(cam["z"]) - float(prev_cam["z"]))
+                has_sky = page.evaluate("() => !!(window.__jwSky && window.__jwSky.setCameraPos)")
+                if dist > 450.0 or not has_sky:
+                    url_c = (
+                        f"{base_url}/?pos={cam['x']},{cam['z']}&alt={cam['alt']}"
+                        f"&heading={cam['heading']}&pitch={cam['pitch']}"
+                        f"&t={tods[0]}&rd={rd_c}&pr=1&tier={tier}&auto=1"
+                    )
+                    page.goto(url_c, wait_until="domcontentloaded", timeout=120000)
+                    page.add_style_tag(
+                        content=".jw-root>:not(canvas):not(.jw-grade):not(.jw-perf),nextjs-portal{visibility:hidden!important}"
+                    )
+                    settled, st = wait_settled(page, wait_s, min_tris=15000)
+                else:
+                    wy = float(cam["alt"])
+                    page.evaluate(
+                        "([x,y,z,h,p,t]) => { window.__jwSky.setTime(t); window.__jwSky.setCameraPos(x,y,z,h,p); }",
+                        [float(cam["x"]), wy, float(cam["z"]), float(cam["heading"]), float(cam["pitch"]), float(tods[0])],
+                    )
+                    page.wait_for_timeout(1200)
+                    settled, st = wait_settled(page, min(wait_s, 35), min_tris=15000)
             else:
-                settled, st = wait_settled(page, wait_s, min_tris=10000)
+                settled, st = wait_settled(page, wait_s, min_tris=15000)
+            prev_cam = cam
 
             if st.get("tris", 0) < 15000:
                 print(f"  SKIP {cam['id']} (tris={st.get('tris',0)} < 15000, settled={settled}) — will retry", flush=True)

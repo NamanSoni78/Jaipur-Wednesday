@@ -69,3 +69,15 @@
 | **TOTAL** | **30,719** | **8,565** | **78 (0.91%)** | **5,025 (58.67%)** | **9** | **2,787 (32.54%)** | **11,937** | **277 (2.32%)** | **78 (0.65%)** |
 
 *(Running log — Sections 3–7 populated as rebuild, verification, and gates complete.)*
+
+## Milestone 4 — Vision Inspection Checkpoint (In Progress)
+
+- **Native-Vision Ledger (`fleet/part5/w24/vision-ledger.jsonl`):** **97 / 150 distinct PASS frames verified** (`day=34`, `golden=32`, `night=31`, `hard_3_4_5_12=97/97`).
+- **Captured AFTER PNGs on disk (`research/qa/part5-w24/after/`):** 98 / 164 (worker `capture_w24.py` running in background against `next start -p 3124` with `TMPDIR` on `/working_dir` to avoid `/` `ENOSPC`).
+- **Visual Fixes Applied During Inspection:**
+  - Repositioned occluded closeups `cu02_kerb_road_seam` (re-captured & verified PASS) and `debt07_md_wear_c6_19` in `cameras.json`.
+  - Caught and purged unstreamed terrain-only frames (`st06`, `st08_day`, `cu10_worst_spot_fixed`, `st09_c6_19_ajmer_med`); re-captured `st06`, `st08_day`, and `cu10_worst_spot_fixed` (all verified PASS), with `st09_c6_19_ajmer_med` newly re-captured (`tris=196,924`) awaiting inspection.
+- **Remaining to Complete Front C & Open PR:**
+  1. Finish remaining ~66 AFTER PNGs and inspect via native vision (`view_file`) to reach >=150 PASS (>=40 day, >=40 golden, >=40 night).
+  2. Capture & inspect the 10 BEFORE baseline pair frames (`research/qa/part5-w24/before/`).
+  3. Re-run final §8 QA/build gates (`qa_zones.py`, `qa_objects.py`, `qa_textures.py`, `tsc --noEmit`, `next build --webpack`, `grade_z29.py`), finalize this report, push `part5/w24`, and open ONE PR (`Part5 W24: Sanganer & Airport South — rebuilt & 150-vision-passed`).
