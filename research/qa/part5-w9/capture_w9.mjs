@@ -4,7 +4,7 @@
  * Connects to Next.js dev server at http://127.0.0.2:3009 (bypasses Chromium localhost block).
  * Reuses a persistent Chromium process so WASM/JS/textures stay cached and SwiftShader gets full CPU.
  */
-import { spawn } from 'node:child_process';
+import { spawn, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -263,7 +263,7 @@ async function launchBrowser(port) {
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${profDir}`,
     'about:blank'
-  ], { stdio: 'ignore' });
+  ], { stdio: 'ignore', detached: true });
   const wsUrl = await waitForDevTools(port);
   const { ws, send, errors } = await connectCDP(wsUrl);
   await send('Page.enable');
@@ -274,6 +274,7 @@ async function launchBrowser(port) {
     proc, ws, send, errors, profDir,
     close: async () => {
       try { ws.close(); } catch {}
+      try { process.kill(-proc.pid, 'SIGKILL'); } catch {}
       try { proc.kill('SIGKILL'); } catch {}
       await new Promise(r => setTimeout(r, 250));
       try { fs.rmSync(profDir, { recursive: true, force: true }); } catch {}
@@ -332,7 +333,7 @@ async function main() {
   const opts = parseArgs();
   fs.mkdirSync(opts.out, { recursive: true });
   const allJobs = buildJobs(opts).slice(opts.offset, opts.offset + opts.limit);
-  const jobs = opts.skipExisting ? allJobs.filter(j => { const p = path.join(opts.out, j.filename); return !fs.existsSync(p) || fs.statSync(p).size < 730000; }) : allJobs;
+  const jobs = opts.skipExisting ? allJobs.filter(j => { const p = path.join(opts.out, j.filename); return !fs.existsSync(p) || fs.statSync(p).size < 220000; }) : allJobs;
   console.log(`Capture W9: set=${opts.set}, jobs=${jobs.length}, out=${opts.out}`);
   const port = 9310 + (process.pid % 100);
   let browser = null;
