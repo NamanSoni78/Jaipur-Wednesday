@@ -273,3 +273,20 @@ Audited and upgraded 11 high-impact skyline, lakefront, fort hero, and surgical-
   - `qa_zones.py --zone z07`: **6,304 placements — PASS (0 errors)**
   - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`**
   - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries (`168/168` AFTER PASS)**.
+
+---
+
+## Pass 9 — Systemic Fort Wall-Gap Sealing & Topkhana Sightline Restoration (`pass9_fort_wall_continuity.py`)
+
+Diagnosed and fixed the root geometric cause of vertical sky slits across Jaigarh Fort (`heritage.fort.wall.section.a`/`.b` are `4.04 m` wide, originally placed at `4.50 m` spacing):
+
+- **Systemic Rampart Continuity (`walls_widened=200`):** Collision-safe widening up to `1.108×` (`4.48 m` wide) closed vertical sky slits cleanly across Jaivana Cannon (`z03_h01`), Dungar Darwaza (`z03_h04`), Topkhana Foundry (`z03_h06`), and adjacent `z03` fort walls with **0 G3a overlap errors**.
+- **Surgical Blocker Removals (-3 placements):**
+  - `z03_h04` (Dungar Darwaza): removed the quartzite boulder sitting on the paved stone courtyard.
+  - `z03_h06` (Topkhana Foundry Exterior): removed the disconnected foreground sandstone wall block and floating white plaster arch, revealing the full sweeping red-sandstone cusped-arch casting gallery colonnade.
+- **Khazana Valley Village & Orchard (+20 placements):** Added sandstone compound boundary walls, woven jute charpai, terracotta water matka, and Mughal flowerbeds across `z07_s05` and `z07_s06`.
+- **Pass 9 Verification Gates:**
+  - `qa_zones.py --zone z03`: **8,843 placements — PASS (0 errors)**
+  - `qa_zones.py --zone z07`: **6,321 placements — PASS (0 errors)**
+  - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`**
+  - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries (`168/168` AFTER PASS)**.
