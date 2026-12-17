@@ -135,7 +135,7 @@ def wait_settled(page, wait_sec: float) -> tuple[str, dict]:
     last_key = ""
     last_state = {}
     while time.time() - t0 < wait_sec:
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(250)
         state = page.evaluate("() => window.__W14_SAMPLE ? window.__W14_SAMPLE() : null")
         if not state or not state.get("st"):
             continue
@@ -165,7 +165,6 @@ def wait_settled(page, wait_sec: float) -> tuple[str, dict]:
 
 
 def cluster_key(cam: dict) -> str:
-    # Group by chunk so nearby cameras share streamed chunks
     ch = cam.get("chunk", "misc")
     if ch == "external":
         return cam["id"]
@@ -176,13 +175,15 @@ def main() -> None:
     root = os.environ.get("BASE", "http://localhost:3114")
     out_dir = Path(os.environ.get("OUT", "research/qa/part5-w14/before"))
     cam_file = Path(os.environ.get("CAMS", "research/qa/part5-w14/cameras.json"))
-    width = int(os.environ.get("WIDTH", "640"))
-    height = int(os.environ.get("HEIGHT", "360"))
+    width = int(os.environ.get("WIDTH", "480"))
+    height = int(os.environ.get("HEIGHT", "270"))
     periods = [p for p in os.environ.get("PERIODS", "day").split(",") if p]
     pick = re.compile(os.environ["PICK"]) if os.environ.get("PICK") else None
     grade_debug = os.environ.get("GRADE_DEBUG", "")
-    tier = os.environ.get("TIER", "high")
-    wait_sec = float(os.environ.get("WAIT", "75"))
+    tier = os.environ.get("TIER", "low")
+    default_rd = int(os.environ.get("RD", "280"))
+    wait_sec = float(os.environ.get("WAIT", "45"))
+    move_wait = float(os.environ.get("MOVE_WAIT", "9"))
     force = bool(os.environ.get("FORCE"))
     inc_sky = bool(os.environ.get("SKYLINES"))
     inc_close = bool(os.environ.get("CLOSEUPS"))
@@ -214,7 +215,7 @@ def main() -> None:
             total_jobs += 1
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"Capturing {total_jobs} shots across {len(grouped)} clusters -> {out_dir} ({width}x{height}, tier={tier})", flush=True)
+    print(f"Capturing {total_jobs} shots across {len(grouped)} clusters -> {out_dir} ({width}x{height}, tier={tier}, rd={default_rd})", flush=True)
     if total_jobs == 0:
         return
 
@@ -240,7 +241,7 @@ def main() -> None:
         for cname, items in grouped.items():
             first_cam, first_period, _ = items[0]
             alt0 = round(elev(first_cam["x"], first_cam["z"]) + first_cam["dy"], 2)
-            rd = max(c.get("rd", 550) for c, _, _ in items)
+            rd = max(c.get("rd", default_rd) for c, _, _ in items)
             params = {
                 "auto": "1",
                 "pos": f"{first_cam['x']},{first_cam['z']}",
@@ -269,26 +270,32 @@ def main() -> None:
 
                 t_load = time.time()
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                status0, _ = wait_settled(page, wait_sec)
-                print(f"Cluster {cname}: loaded {status0} in {time.time()-t_load:.1f}s ({len(items)} shots)", flush=True)
+                status0, sample0 = wait_settled(page, wait_sec)
+                print(f"Cluster {cname}: loaded {status0} in {time.time()-t_load:.1f}s ({len(items)} shots, rd={rd})", flush=True)
 
+                prev_xz = (first_cam["x"], first_cam["z"])
                 for i_shot, (cam, period, name) in enumerate(items):
                     done += 1
                     t_shot = time.time()
                     alt = round(elev(cam["x"], cam["z"]) + cam["dy"], 2)
                     hour = HOURS.get(period, 10.5)
+                    cur_xz = (cam["x"], cam["z"])
                     if i_shot > 0:
                         page.evaluate(
                             "([x,y,z,h,p,t]) => { window.__jwSky.setCameraPos(x,y,z,h,p); window.__jwSky.setTime(t); }",
                             [cam["x"], alt, cam["z"], cam["heading"], cam["pitch"], hour],
                         )
-                        # Wait briefly if moving camera triggered new chunk streaming
-                        status, sample = wait_settled(page, 20.0)
+                        if cur_xz == prev_xz:
+                            page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                            status = status0
+                            sample = page.evaluate("() => window.__W14_SAMPLE ? window.__W14_SAMPLE() : {}")
+                        else:
+                            status, sample = wait_settled(page, move_wait)
                     else:
                         status = status0
-                        sample = page.evaluate("() => window.__W14_SAMPLE ? window.__W14_SAMPLE() : {}")
+                        sample = sample0 or page.evaluate("() => window.__W14_SAMPLE ? window.__W14_SAMPLE() : {}")
+                    prev_xz = cur_xz
 
-                    # Wait 1 rAF for freshly rendered frame
                     page.evaluate("() => new Promise(r => requestAnimationFrame(r))")
                     data_url = page.evaluate(CAPTURE_JS)
                     if not data_url:

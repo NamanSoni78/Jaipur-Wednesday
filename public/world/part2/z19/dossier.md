@@ -528,3 +528,18 @@ Zone `z19` spans 2 km east-to-west from industrial Subhash Nagar and tree-lined 
 - Re-snapped every `roads.seg.*` slab across all 10 chunks (`c5_12`–`c9_13`) to `groundMeshHeightAt(x, z)` (eliminating buried and floating road centers) and re-grounded every building, landmark, lamp, tree, and vehicle root.
 - Authored `groundOverrides` in `zone.json` covering all five hero plazas, Civil Lines estates, and Nahargarh quartzite terraces.
 - Placed and verified `kitchen_bath` (dhaba bhatti stoves, chai tapri kettles, steel washbasins, matka water stands, balti buckets, brass taps) and `micro_details` (bazaar entrance fixtures, gali utility walls, electric meters, India Post red letterboxes, brass door numbers, stormwater drains, leaking ACs) in-situ alongside `market` stalls across `c5_13`, `c6_12`, `c7_13`, `c8_13`, and `c9_13`.
+
+
+---
+
+## Part 5 W14 Rebuild Record (`part5/w14`)
+
+### Look Bible & Material Palette
+- **Civil Lines & Bani Park (`c5_12`, `c5_13`, `c6_12`, `c6_13`):** Cream/sandstone lime-plaster two-story colonial bungalows and kothis with white Tuscan columns, mullioned windows, pitched slate roofs on parish/cottage structures, rooftop mumties & black water tanks, grounded on stepped Kota stone plinths. Ground surface: Kota stone pavers and dressed sandstone walkways (zero dirt-as-default).
+- **Station Road & SSG Pareek PG College (`c7_12`, `c7_13`):** Warm ochre/golden dressed sandstone institutional architecture, rolling-shutter commercial storefronts, striped awnings, and kerbed transit approaches.
+- **Sindhi Camp & Nahargarh Foothills (`c8_12`, `c8_13`):** Deep Jaipur terracotta commercial blocks and the rebuilt Sindhi Camp Interstate Bus Terminal with illuminated marquee, cantilevered LED boarding shelters, textured stone bus-bay medians, and rubble-stone `slope_plinth_base` terracing on all `grad_mag >= 0.085` hillside buildings.
+- **Purani Basti & Gopinath Mandir (`c9_12`, `c9_13`):** Dense walled-city terracotta havelis with white parapet trim, corner finials, jharokha balconies, pink-kerbed rastas, Jaipur pink heritage lantern posts, anchored by Shri Radha Gopinath Ji Mandir's stepped shikhara and crimson jagati plinth.
+
+### Bespoke Catalog (`handmade_p5w14`)
+- **19 recipes + 8 procedural textures** (`public/assets/objects/catalog/handmade_p5w14/`, `public/assets/objects/tex/handmade_p5w14/`), passing `qa_objects.py --category handmade_p5w14` with 0 errors and 0 warnings.
+- **Ground Grade & Vision Proof:** `4,264` roads (`Bmid=0`, `Ball=0`, `Fmid=3 / 0.07%`), `6,793` roots (`rootB=0`, `rootF=2`), `168/168` AFTER frames + `3/3` F4 `GRADE_DEBUG=1` frames natively vision-approved in `fleet/part5/w14/vision-ledger.jsonl`.
