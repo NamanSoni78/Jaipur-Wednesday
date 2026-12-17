@@ -54,6 +54,30 @@ def hide_controls_card(page):
         pass
 
 
+def set_hud_visible(page, visible: bool):
+    try:
+        page.evaluate(
+            """(vis) => {
+                const canvas = document.querySelector('canvas');
+                for (const el of document.querySelectorAll('div, button, nav, aside, header, footer')) {
+                    if (canvas && (el === canvas || el.contains(canvas))) continue;
+                    const st = window.getComputedStyle(el);
+                    if (st.position === 'fixed' || st.position === 'absolute') {
+                        if (!vis) {
+                            if (el.dataset.origVis === undefined) el.dataset.origVis = el.style.visibility || '';
+                            el.style.visibility = 'hidden';
+                        } else if (el.dataset.origVis !== undefined) {
+                            el.style.visibility = el.dataset.origVis;
+                        }
+                    }
+                }
+            }""",
+            visible,
+        )
+    except Exception:
+        pass
+
+
 def wait_settled(page, min_steps=3, max_steps=35, sleep_s=1.5):
     settled = False
     last_g = -1
@@ -107,7 +131,7 @@ def worker_run(worker_cam_jobs):
                 "--disable-background-networking",
                 "--disable-default-apps","--disable-gpu-shader-disk-cache","--disk-cache-size=1","--media-cache-size=1",
                 "--renderer-process-limit=1",
-                "--js-flags=--max-old-space-size=256",
+                "--js-flags=--max-old-space-size=768",
             ],
         )
         page = browser.new_page(viewport=vp)
@@ -144,7 +168,10 @@ def worker_run(worker_cam_jobs):
                     try:
                         page.evaluate("(h) => { window.__jwSky.setTime(h); }", t_val)
                         time.sleep(1.5)
+                        set_hud_visible(page, False)
+                        time.sleep(0.25)
                         res = cdp.send("Page.captureScreenshot", {"format": "png"})
+                        set_hud_visible(page, True)
                         out_path.write_bytes(base64.b64decode(res["data"]))
                         dt = round(time.time() - t0, 1)
                         r = (cam_id, tod, True, dt, settled, len(errors), str(out_path))
@@ -178,18 +205,18 @@ def main():
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip-existing", action="store_true")
-    ap.add_argument("--width", type=int, default=640)
-    ap.add_argument("--height", type=int, default=360)
+    ap.add_argument("--width", type=int, default=960)
+    ap.add_argument("--height", type=int, default=540)
     ap.add_argument("--rd", type=int, default=260)
-    ap.add_argument("--tier", default="low")
+    ap.add_argument("--tier", default="high")
     ap.add_argument("--out-dir", default="")
     args = ap.parse_args()
 
     cfg = json.loads(CAM_FILE.read_text())
     times = cfg["times"]
     vp = {"width": args.width, "height": args.height} if args.width > 0 else cfg["viewport"]
-    rd = min(args.rd, 160) if args.rd > 0 else 160
-    tier = "potato"
+    rd = args.rd if args.rd > 0 else 260
+    tier = args.tier
 
     id_filter = set(x.strip() for x in args.ids.split(",") if x.strip())
     tod_filter = set(x.strip() for x in args.tods.split(",") if x.strip())
@@ -229,7 +256,10 @@ def main():
     if not cam_jobs:
         return
 
-    all_res = worker_run(cam_jobs)
+    all_res = []
+    batch_sz = 3
+    for i in range(0, len(cam_jobs), batch_sz):
+        all_res.extend(worker_run(cam_jobs[i:i+batch_sz]))
     ok = sum(1 for r in all_res if r[2])
     settled = sum(1 for r in all_res if r[4])
     print(f"DONE: {ok}/{len(all_res)} captured (settled={settled})", flush=True)

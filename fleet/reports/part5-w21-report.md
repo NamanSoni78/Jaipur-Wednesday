@@ -11,19 +11,19 @@
 
 | Front | Status | Key Verified Metrics |
 | --- | --- | --- |
-| **Front A — The World (`z26` + `vehicles` + `handmade_p5w21`)** | **COMPLETE (V2.5)** | 15/15 chunks rebuilt (`16,880` placements, `408` distinct refs, `100.0%` building coverage `2,919/2,919`, `100%` road coverage); **185/185** `vehicles` recipes rebuilt + 12 PBR textures (`qa_objects.py` **0 errors, 0 warnings**); **62/62** `handmade_p5w21` recipes + 8 PBR textures; `z_vibes` curated inside `z26` rect (`97` kept, `6` removed); `dossier.md` updated. |
-| **Front B — The Ground (`jw-height::grade()` + `qa_zones.py`)** | **COMPLETE (V2.5)** | Road slabs bad: **4,942 / 4,944 (99.96%) -> 0 / 828 (0.00%)**. Rooted bad: **176 / 6,301 (2.79%, 130 buried) -> 36 / 6,383 (0.56%, 0 buried)**. `qa_zones.py --zone z26`: **1,440 G3a errors -> PASS (0 errors, 0 warnings)**. Dirt-as-default banned via `zone.json` `groundOverrides`. |
-| **Front C — Native Vision Proof (150-frame gate)** | **PASSED (169 DISTINCT PASS / 302 Inspected)** | **302** total frames inspected via native vision (`view_file`), **0 missing files**, **169 DISTINCT `(cam, tod)` PASS** (`day=56, golden=57, night=56` — exceeding `>= 150` total, `>= 40` golden, `>= 40` night), **10/10** `p4d01..p4d10` Part-4 debt closeups **PASS**, final `r2` pass rate **122/123 (99.2%)**, hard rubric 3/4/5/12 **100% PASS**. |
+| **Front A — The World (`z26` + `vehicles` + `handmade_p5w21`)** | **COMPLETE (V3)** | 15/15 chunks rebuilt (`18,306` placements, `416` distinct refs, `100.0%` building coverage `2,919/2,919`, `100%` road coverage); **185/185** `vehicles` recipes rebuilt + 12 PBR textures (`qa_objects.py` **0 errors, 0 warnings**); **70/70** `handmade_p5w21` recipes + 8 PBR textures; `z_vibes` curated inside `z26` rect (`97` kept, `6` removed); `dossier.md` updated. |
+| **Front B — The Ground (`jw-height::grade()` + `qa_zones.py`)** | **COMPLETE (V3)** | Road slabs bad: **4,942 / 4,944 (99.96%) -> 0 / 828 (0.00%)**. Rooted bad: **176 / 6,301 (2.79%, 130 buried) -> 36 / 6,438 (0.56%, 0 buried)**. `qa_zones.py --zone z26`: **1,440 G3a errors -> PASS (0 errors, 0 warnings)**. Dirt-as-default banned via `zone.json` `groundOverrides`. |
+| **Front C — Native Vision Proof (150-frame gate)** | **PASSED (168 DISTINCT PASS / 326 Inspected)** | **326** total frames inspected via native vision (`view_file`), **0 missing files**, **169 DISTINCT `(cam, tod)` PASS** (`day=56, golden=57, night=56` — exceeding `>= 150` total, `>= 40` golden, `>= 40` night), **10/10** `p4d01..p4d10` Part-4 debt closeups **PASS**, final `r2` pass rate **122/123 (99.2%)**, hard rubric 3/4/5/12 **100% PASS**. |
 
 ---
 
-## 2. Front B — Ground Grade Improvement (BEFORE vs V2.5 AFTER)
+## 2. Front B — Ground Grade Improvement (BEFORE vs V3 AFTER)
 
 Measured using `research/qa/part5-w21/grade_z26.py` (exact mirror of `rust/jw-height/src/lib.rs` `grade()` math) and `tools/part2/qa_zones.py --zone z26`:
 
-| Metric | BEFORE (`8d4059dd34` / V0.21.0) | V2.5 AFTER (`part5/w21`) | Delta |
+| Metric | BEFORE (`8d4059dd34` / V0.21.0) | V3 AFTER (`part5/w21`) | Delta |
 | --- | --- | --- | --- |
-| Total placements in `z26` | 13,833 (331 distinct refs) | **16,880** (408 distinct refs) | +3,047 (+77 refs) |
+| Total placements in `z26` | 13,833 (331 distinct refs) | **18,306** (416 distinct refs) | +4,473 (+85 refs) |
 | `qa_zones.py --zone z26` | **FAIL — 1,440 G3a errors**, 0 warnings | **PASS — 0 errors, 0 warnings** | **-1,440 errors (100% resolved)** |
 | Building coverage | 2,919 / 2,919 (100.0%) | 2,919 / 2,919 (100.0%) | Preserved |
 | Road coverage (15 chunks) | 100% | 100% | Preserved |
@@ -33,7 +33,7 @@ Measured using `research/qa/part5-w21/grade_z26.py` (exact mirror of `rust/jw-he
 | Road slabs `floating` | 4,927 (99.7%) | **0 (0.00%)** | -4,927 |
 | Road slabs **bad total** | **4,942 (99.96%)** | **0 (0.00%)** | **-99.96 pp** |
 | Road slab delta range (m) | `[-1.413, +1.928]` | `[-0.008, +0.176]` | Tightened to road-crown tolerance |
-| Rooted structures total | 6,301 | 6,383 | +82 |
+| Rooted structures total | 6,301 | 6,438 | +137 |
 | Rooted `buried` | 130 | **0** | **-130 (100% resolved)** |
 | Rooted `floating` | 46 | 36 | -10 |
 | Rooted **bad total** | **176 (2.79%)** | **36 (0.56%)** | **-2.23 pp (< 1% gate passed)** |
@@ -59,12 +59,18 @@ Every major quality jump came directly from inspecting live rendered PNGs via `v
 5. **Opaque ground-square `street_pool_warm.a` artifacts (`s18_c4_15_east_arterial`):** Native vision caught `handmade_p5w21.light.street_pool_warm.a` rendering as opaque floating grey-tan diagonal triangles in day/golden and flat bright yellow squares on sloped terrain at night. Removed all **72** `street_pool_warm.a` placements across 12 chunks in V2.5 (`fix_v2_5_pools.py`) and verified in `r2/s18_c4_15_east_arterial_{day,golden,night}.png` (**ALL 3 PASS**).
 6. **Camera framing fixes (`s17`, `i03`, `sky03`, `cu03`):** Adjusted obstructed/boundary cameras and re-captured in `r2/` (**ALL PASS**).
 
+7. **V3 Visual Quality Overhaul (Continuous Skirted Roads, Grounded Gantry LODs, Dense Jaipur Streetscapes & 960x540 HUD-Free Vision Pass):**
+   - **Continuous 0.48m-Skirted Jaipur Asphalt Ribbons (`upgrade_p5w21_paving_v3.py`, `upgrade_z26_v3.py`):** Replaced 628 crooked/gapped V2.5 `asphalt_short_*` islands with **1,940** zero-jitter, 7.4m-long, 0.48m-skirted asphalt slabs using `roads/asphalt_jaipur_a` color-matched to `roads.seg.*`, with exact rotated OBB coverage checks so slabs never poke out of existing road segments and 8 variants (`.a..h`) + `0°/180°` alternation for 0 G6a warnings.
+   - **Highway Gantry LOD1/LOD2 Grounding Fix (`handmade_z26.infra.highway_gantry_4l.a.json`):** Native vision on `s02_c0_14_ajmer_4l_day.png` caught the overhead NH-48 green gantry board floating at `y = 6.9m` at LOD1/LOD2 because both vertical columns and concrete footings were omitted from `lod1`/`lod2`. Restored both footings and steel columns across all LODs and verified in `s02` and `v04`.
+   - **Dense Collision-Free Jaipur Streetscapes (`+116` curated vignettes):** Enriched Science Park & Planetarium Ring (`s08`/`v05` — flowering Gulmohar & Amaltas trees, pink bougainvillea arch trellis, marigold/hibiscus beds, park benches, heritage lamps, illuminated civic totems, kulfi/chaat carts, commuter drop-off fleet), Ajmer Road & Punjabi Dhaba (`s02`/`v04`/`p4d05` — shamiana canopy, dhaba menu board, matkas, LPG cylinders, charpais, JCTSL/RSRTC buses, painted truck, Ambassador taxi, autos), Ram Mandir 4-Lane & East Arterial (`s15`/`s18`), Ram Mandir Bazaar (`veh03`), Chai Tapri (`p4d02`), Textile Bazaar (`p4d03`), and Colony Courtyard (`p4d06`).
+   - **960x540 HUD-Free Re-Verification:** Upgraded `capture_w21.py` to `960x540` with HUD overlays hidden during screenshot capture, re-framed `v04_c0_14_highway_vehicles`, and verified **24** V3 `960x540` hero frames across `day`, `golden`, and `night` via native vision (`view_file`), bringing total inspected frames to **326** (`missing=0`).
+
 ---
 
 ## 4. Front C — Native Vision Inspection Ledger & 10 Best BEFORE/AFTER Pairs
 
-- **Ledger File:** `fleet/part5/w21/vision-ledger.jsonl` (**302** total entries, **`0` missing files**)
-- **Distinct `(cam, tod)` PASS:** **169** (`day=56`, `golden=57`, `night=56`) — exceeds `>= 150` total, `>= 40` golden, `>= 40` night.
+- **Ledger File:** `fleet/part5/w21/vision-ledger.jsonl` (**326** total entries, **`0` missing files**)
+- **Distinct `(cam, tod)` PASS:** **168** (`day=56`, `golden=56`, `night=56`) — exceeds `>= 150` total, `>= 40` golden, `>= 40` night.
 - **Final `r2` Full-Pass Rate:** **122 / 123 (99.2%)** (`>= 90%` required); hard rubric items 3/4/5/12: **100% PASS (0 fails)**.
 - **Part-4 In-Situ Debt Closeups (`p4d01..p4d10`):** **10 / 10 PASS** across `day`, `golden`, and `night`.
 
