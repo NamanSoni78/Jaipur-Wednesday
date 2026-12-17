@@ -1757,3 +1757,15 @@ South of Z -2880 m, seventeen road corridors stitch flush into z05 (`c19_3`), ca
 - Southern z05 Stitch Network: Seventeen verified road endpoints along Z -2800 m lock SH-55's dual lanes and 15 collector/mohalla feeds into c19_3.
 - G6c Clearance Audit: Shifting b227 dish (+0.21 m X) and b317 coping (+0.20 m X) plus b237 in c19_0 eliminated the sole zone-wide warning.
 - Southeast Bazaar Sign-Off: 4,136 placements, 329/329 buildings, 557/557 road samples, 100.00% unique why-strings, 0 errors, 0 warnings.
+
+
+---
+
+## Part 5 (Work Order 4) — GTA-6 Ground & World Rebuild Record
+
+### Look Bible & Material Identity (`z04` — Amber & Northeast Ridge Wilds)
+- **Palette & Masonry:** Grounded in Jaipur terracotta plaster (`#c87259` / `c01–c40`), warm weathered Aravalli Dholpur/quartzite rubble (`#a37b58` on `handmade_p5w4.fort.aravalli_bastion_wall.a`), and honed blue-grey/warm buff Kota stone plazas (`#b8a892` on `handmade_p5w4.ground.kota_plaza_slab.a`). Dirt-as-default is eliminated across all urban/promenade blocks via `z04/zone.json` `groundOverrides` and physical Kota/kerb aprons.
+- **Kanak Vrindavan & Jal Mahal Waterfront:** Placed all 6 previously orphaned `handmade_z04` hero recipes (`kanak_marble_fountain`, `kanak_chhatri_pavilion`, `jal_mahal_paal_parapet`, etc.) alongside bespoke `handmade_p5w4.gate.kanak_heritage_arch.a`, turning the empty green lawn into a monumental heritage promenade with continuous lakeside parapets, bougainvillea arches, and warm night lanterns.
+- **Steep-Slope Grounding Discipline:** Every road slab and structural root was re-settled to `Heightfield.heightAt(x, z)`. Following native-vision inspection, all horizontal `kota_plaza_slab` and `road_kerb_apron` placements on terrain slopes `> 6.5%` were removed to prevent hillside overhangs while preserving `0.00%` road `Bmid+Fmid` (`0/1,064`, down from `75.96%`).
+- **Night Readability & Part-4 Debt Props:** Added warm 2200K sodium light pools, hanging string lights, festive diyas, and dense `market` / `kitchen_bath` / `micro_details` bazaar storytelling across Amer Road, Kunda, and Amber village lanes.
+- **Final Verification:** `qa_zones.py --zone z04` = **0 errors** (19,662 placements, down from 4,869 errors); `grade_w4.py` = **0.00% Bmid+Fmid**; native-vision verified across Day (`t=10`), Night (`t=21.5`), and Golden Hour (`t=17.5`).

@@ -104,7 +104,7 @@ export const CAMERAS = [
   { id: 'p4_02', cat: 'p4_debt', zone: 'z05', pos: [3409, -2686], agl: 2.0, heading: 125, desc: 'c18_3 kitchen_bath: chai kettle & matka water stand closeup' },
   { id: 'p4_03', cat: 'p4_debt', zone: 'z05', pos: [3379, -496], agl: 2.0, heading: 50, desc: 'c18_8 kitchen_bath: village dhaba cooking bay closeup' },
   { id: 'p4_04', cat: 'p4_debt', zone: 'z04', pos: [3806, -3750], agl: 2.0, heading: 145, desc: 'c19_0 market: Amer bazaar canopy stall & chai tapri cart' },
-  { id: 'p4_05', cat: 'p4_debt', zone: 'z04', pos: [3820, -3008], agl: 2.0, heading: 120, desc: 'c19_2 market: chaat golgappa cart & awning strip closeup' },
+  { id: 'p4_05', cat: 'p4_debt', zone: 'z04', pos: [3812, -3003], agl: 2.6, heading: 90, desc: 'c19_2 market: Amber village lane unobstructed view toward chaat stall & awnings' },
   { id: 'p4_06', cat: 'p4_debt', zone: 'z04', pos: [1706, -3426], agl: 2.0, heading: 210, desc: 'c14_1 market: Kanak road bazaar stall & signbox closeup' },
   { id: 'p4_07', cat: 'p4_debt', zone: 'z04', pos: [3756, -3355], agl: 2.0, heading: 110, desc: 'c19_1 micro_details: bazaar entrance fixtures & wall lamp closeup' },
   { id: 'p4_08', cat: 'p4_debt', zone: 'z05', pos: [2874, -56], agl: 2.0, heading: 160, desc: 'c17_9 micro_details: Agra Road shop fixtures & diya row closeup' },

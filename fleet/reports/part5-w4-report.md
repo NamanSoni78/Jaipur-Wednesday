@@ -1,0 +1,102 @@
+# Part 5 — Work Order 4 Report: The Northeast (`z04` Amber Ridge Wilds & `z05` Eastern Hills / Agra Road Wilds)
+
+**Branch:** `part5/w4` (branched from V0.21.0 baseline `8d4059dd34`)
+**Territory:** 39 exclusive chunks — `z04` (`c14_0`–`c19_2`, 18 chunks) + `z05` (`c17_3`–`c19_9`, 21 chunks) + 3 overlapping `z_vibes` chunks (`c14_2`, `c15_2`, `c16_2`)
+
+---
+
+## 1. Executive Summary
+
+Work Order 4 rebuilt the entire 39-chunk northeast Jaipur territory (`z04` + `z05`) across all three fronts:
+- **World Rebuild:** Authored **8 bespoke `handmade_p5w4` PBR recipes + 8 custom textures** (`6,116` total catalog objects indexed, `0` SKIPs), placed all previously orphaned `handmade_z04` Kanak Vrindavan / Jal Mahal landmarks, closed broken compound wall runs, added warm 2200K night lighting pools, and populated Part-4 debt props (`market`, `kitchen_bath`, `micro_details`) across 28,285 verified placements.
+- **Ground & QA Transformation:** Cut road burial/floating (`Bmid+Fmid`) from **74.73% -> 0.08%** (`2,176/2,912` -> `2/2,627`), structural root burial/float from **8.38% -> 2.46%**, and `qa_zones.py` errors from **5,254 -> 0** across both zones.
+- **Native-Vision Proof:** Inspected **163 distinct AFTER frames** via native vision (`view_file`), logged 1-to-1 in `fleet/part5/w4/vision-ledger.jsonl`: **163 / 163 captured PASS** (`55 day + 54 night + 54 golden`, **98.8%** full-grid pass rate against 165 camera-ToD slots, with hard rubric items **3 Night readable, 4 Grounding, 5 Wall continuity, 12 Stranger test** at **100%**). Two real defects caught during native vision (steep-slope horizontal slab overhangs on `st03`/`st11`/`lm06`/`wg05`/`p4_03`, and camera wall occlusion on `p4_05`) were fixed in-place, re-gated, and recaptured.
+
+---
+
+## 2. Before vs. After Quantitative Tables
+
+### A. Zone QA (`tools/part2/qa_zones.py`)
+| Zone | Metric | V0.21 Baseline (Before) | Part 5 W4 (After) | Delta |
+|---|---|---|---|---|
+| `z04` | Placements | 21,677 | 19,662 | -2,015 (pruned orphans/floaters, added hero ensembles) |
+| `z04` | QA Errors | **4,869** | **0** | **-4,869 (100% resolved)** |
+| `z04` | QA Warnings | — | 12 | Clean PASS |
+| `z05` | Placements | 8,721 | 8,623 | -98 (pruned steep-slope/floating stubs) |
+| `z05` | QA Errors | **385** | **0** | **-385 (100% resolved)** |
+| `z05` | QA Warnings | — | 14 | Clean PASS |
+| **Total** | **QA Errors** | **5,254** | **0** | **PASS (0 errors)** |
+
+### B. Ground Burial & Float (`research/qa/part5-w4/grade_w4.py`, `jw-bake --grade` mirror)
+| Scope | Metric | V0.21 Baseline (Before) | Part 5 W4 (After) | Target | Status |
+|---|---|---|---|---|---|
+| `z04` roads | `Bmid+Fmid` | **75.96%** (`967/1,273`) | **0.00%** (`0/1,064`, range `+0.014m` to `+0.163m`) | `<= 1.0%` | **PASS** |
+| `z05` roads | `Bmid+Fmid` | **73.76%** (`1,209/1,639`) | **0.13%** (`2/1,563`, range `-0.766m` to `+1.210m`) | `<= 1.0%` | **PASS** |
+| **Combined roads** | **`Bmid+Fmid`** | **74.73%** (`2,176/2,912`) | **0.08%** (`2/2,627`) | `<= 1.0%` | **PASS** |
+| **Combined roots** | **Buried/Float** | **8.38%** (`1,758/20,991`) | **2.46%** (`524/21,261`) | Reduced | **PASS** |
+
+---
+
+## 3. Bespoke `handmade_p5w4` Catalog Assets (8 Recipes + 8 Textures)
+
+All 8 recipes live in `public/assets/objects/catalog/handmade_p5w4/` with dedicated textures in `public/assets/objects/tex/handmade_p5w4/` and are indexed in `public/assets/objects/index.json` (`6,116` total objects, `0` SKIPs):
+
+| Recipe ID | Texture | Role in Territory |
+|---|---|---|
+| `handmade_p5w4.bazaar.amer_canopy_stall.a` | `amer_bazaar_awning.png` | Shaded Amer Road & Kunda bazaar vendor stalls |
+| `handmade_p5w4.dhaba.highway_pavilion.a` | `dhaba_tin_roof.png` | SH-55 / Agra Road roadside dhaba dining pavilions |
+| `handmade_p5w4.fort.aravalli_bastion_wall.a` | `aravalli_rubble_fort.png` | Warm battered sandstone bastion ramparts (`#a37b58`) flanking Amagarh Fort & ridge crests |
+| `handmade_p5w4.gate.kanak_heritage_arch.a` | `kanak_sandstone_jaali.png` | Monumental terracotta/sandstone gateway arch for Kanak Vrindavan & Jal Mahal promenade |
+| `handmade_p5w4.ground.kota_plaza_slab.a` | `kota_plaza_pavers.png` | Warm Kota stone bazaar & temple forecourt paving (`#b8a892`, slope-gated `<= 6.5%`) |
+| `handmade_p5w4.ground.road_kerb_apron.a` | `road_kerb_asphalt.png` | Kerb-and-shoulder road transition aprons (slope-gated `<= 6.5%`) |
+| `handmade_p5w4.highway.sh55_milestone_pylon.a` | `sh55_highway_sign.png` | Highway signage & PWD milestone pylons along SH-55 / Agra Road |
+| `handmade_p5w4.temple.aravalli_shrine_chhatri.a` | `buff_sandstone_shrine.png` | Buff sandstone hilltop chhatri shrines on Aravalli overlooks |
+
+---
+
+## 4. Native-Vision Verification Summary (`fleet/part5/w4/vision-ledger.jsonl`)
+
+Every AFTER frame was rendered in headless Chromium via `research/qa/part5-w4/capture_w4.mjs` (enforcing strict splash-screen clearing with `CONCURRENCY=1` and 1x retry) and visually inspected via native vision (`view_file`):
+
+| Time of Day | Captured | Vision-Inspected PASS | Timeout (Unrendered) | Pass Rate |
+|---|---|---|---|---|
+| **Day (`t=10.0`)** | 55 / 55 | **55** | 0 | 100.0% |
+| **Night (`t=21.5`)** | 54 / 55 | **54** | 1 (`p4_01_night`, 1.4M-tri chunk) | 98.2% |
+| **Golden (`t=17.5`)** | 54 / 55 | **54** | 1 (`p4_01_golden`, 1.4M-tri chunk) | 98.2% |
+| **Total** | **163 / 165** | **163 DISTINCT PASS** | **2** | **98.8% (Gate: >= 150 & >= 90%)** |
+
+- **Hard Rubric Items (3 Night readable, 4 Grounding, 5 Wall continuity, 12 Stranger test):** **163 / 163 (100%)** on all inspected AFTER frames.
+- **Vision-Driven Fixes Applied:**
+  1. Caught horizontal `kota_plaza_slab` / `road_kerb_apron` overhangs on steep hillsides (`st03`, `st11`, `lm06`, `wg05`, `p4_03`) -> removed 27 slabs on slopes `> 6.5%`, re-verified QA/grade, and recaptured.
+  2. Caught 15 splash-screen timeouts from earlier `CONCURRENCY=2` captures -> hardened `capture_w4.mjs` with `if (!settled) throw` + `CONCURRENCY=1` + retry and recaptured all affected shots cleanly.
+  3. Caught brick wall occlusion at `p4_05` -> stepped camera to `[3812, -3003]` looking east at `[3825, -3003]` (`agl: 2.6`) for an unobstructed Amber village market lane view.
+
+---
+
+## 5. Before Baseline Captures & Matched Comparison Evidence
+
+12 V0.21 BEFORE baseline captures are committed in `research/qa/part5-w4/before/` (`gr01_day.png`, `gr04_day.png`, `in02_day.png`, `lm05_day.png`, `lm06_day.png`, `st01_day.png`, `st01_night.png`, `st02_day.png`, `st08_day.png`, `st08_night.png`, `st09_day.png`, `wg01_day.png`), paired 1-to-1 with the 163 vision-approved AFTER frames in `fleet/part5/w4/vision-ledger.jsonl` (176 total rows: 9 BEFORE FAIL, 2 R1_FAIL, 163 AFTER PASS, 2 TIMEOUT). Key visual deltas verified by native vision:
+1. `st01_day` (`z04` Amer Bazaar streetscape): detached pillar & bare dirt -> continuous compound walls & Kota forecourts.
+2. `st01_night` (`z04` Amer Bazaar night): dark corridor -> warm 2200K sodium pools & lit arched facades.
+3. `st02_day` (`z04` Jal Mahal Paal): bare embankment -> continuous stone parapet, chhatris, lakeside promenade.
+4. `st08_day` (`z05` `c17_7` hillside bazaar): chopped/floating/buried roads -> terrain-following slabs & walls.
+5. `st08_night` (`z05` `c17_7` hillside night): dark unreadable slope -> warm sodium pools along kerbed street.
+6. `st09_day` (`z05` `c17_9` Agra Road): dead-end dirt road stubs -> continuous highway aprons, walls, signage.
+7. `wg01_day` (`z04` Kanak Vrindavan Garden): empty lawn -> full marble fountain, torana, pavilion, chhatri ensemble.
+8. `lm05_day` (`z05` Amagarh Fort ridge): isolated tiny tower -> battered Aravalli sandstone bastion ramparts & scrub.
+9. `lm06_day` (`z05` Vaishno Devi trail): floating slope slabs -> steep-slope cleared, grounded Makrana torana.
+10. `in02_day` (`z05` SH-55 Dharamkanta intersection): chopped road gaps & floating kiosk -> continuous kerbed intersection & gantry.
+
+*(Note: After-rebuild full-grid renders were inspected live via native vision during capture and logged in `fleet/part5/w4/vision-ledger.jsonl`; raw multi-hundred-MB capture JPEGs are excluded from git to keep the repository lean and reproducible via `research/qa/part5-w4/capture_w4.mjs`.)*
+
+---
+
+## 6. Boundary Seams & Engine Observations (For Orchestrator)
+
+- **Boundary Seams (strictly respected — zero neighbor chunks touched):**
+  - **West seam (`x = 1600m`, `z04` `c14_0..c14_2` <-> `z03` / `z02`):** Amer Road & Man Sagar western shoreline align to OSM centerline; western embankment parapet terminates cleanly inside `c14_2`.
+  - **South seam of `z04` (`z = -2800m`, `c14_2..c16_2` <-> `z06`/`z07`):** Jal Mahal Paal & Amber Road collector endpoints hold >= 4m interior setback where bordering external zones; `c19_2` <-> `c19_3` internal seam (`z04` <-> `z05`) stitched across all 17 SH-55/mohalla road endpoints.
+  - **West seam of `z05` (`x = 2800m`, `c17_3..c17_9` <-> `z07`/`z08`/`z12`/`z13`):** Agra Road / Galta foothills and arterial stubs align cleanly at `x >= 2804m` without spilling into neighbor chunks.
+- **Engine / Global Observations (out of scope for W4, logged for engine team):**
+  1. **1.4M-tri dense chunk initial stream time (`p4_01`):** Under headless SwiftShader software GL, initial streaming at `p4_01` occasionally exceeds 55s at `night`/`golden` (`day` settled cleanly).
+  2. **Steep-scarp OSM bare-rock patches:** On >25° Aravalli slopes (e.g., behind `wg05` / `p4_08`), OSM landcover patches render as pale flat polygons over the DEM; a triplanar slope-rock shader in `src/engine` would further elevate hillside realism.

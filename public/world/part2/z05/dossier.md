@@ -259,3 +259,15 @@ To elevate Z05 from generic kitbash reuse to signature East Jaipur landmark silh
 All newly authored hero assets and key Z05 vistas were visually rendered and inspected in headless Chromium (`/objectlab` and in-engine HUD captures grounded to exact `Heightfield.heightAt(x, z)` elevations):
 1. **ObjectLab Hero Asset Audit:** Inspected `amagarh_watchtower.ruin.a`, `vaishno_torana.gate.a`, `petrol_canopy.sh55.a`, and `amagarh_reserve.arch.a`. Visual inspection caught outward-tilting knee braces on `amagarh_reserve.arch.a`; corrected their rotation (`rz = -34°` left / `+34°` right) so both braces seat cleanly inward from the piers into the overhead lintel beam, then rebuilt LODs and re-verified zero QA errors.
 2. **In-Engine Multi-Time-of-Day Vista Audit:** Inspected `c18_7` Amagarh Fort watchtowers (day), `c18_6` Amagarh Reserve entrance arch + hillside leopard machan (day), `c19_3` SH-55 petrol canopy, dharamkanta gantry, and dhaba corridor (day & night — confirming warm emissive soffit downlights at night), and `c19_9` Vaishno Devi Mandir torana precinct (day & golden hour — confirming warm sandstone/Makrana lighting, clean terrain grounding, and zero floating geometry).
+
+
+---
+
+## Part 5 (Work Order 4) — GTA-6 Ground & World Rebuild Record
+
+### Look Bible & Material Identity (`z05` — Eastern Hills & Agra Road Wilds)
+- **Corridor & Ridge Contrast:** Contrasts the working-class stone/marble freight and dhaba corridor along SH-55 / Agra Road (`c17_7`–`c17_9`, `c19_3`–`c19_4`) against the rugged Aravalli quartzite ridges of Amagarh Fort (`c18_7`) and the Vaishno Devi pilgrim trail (`c19_8`–`c19_9`).
+- **Bespoke `handmade_p5w4` Deployments:** Added `handmade_p5w4.fort.aravalli_bastion_wall.a` (`#a37b58`) flanking Amagarh watchtowers, `handmade_p5w4.dhaba.highway_pavilion.a` and `handmade_p5w4.highway.sh55_milestone_pylon.a` along Agra Road / SH-55, `handmade_p5w4.temple.aravalli_shrine_chhatri.a` on pilgrim overlooks, and `handmade_p5w4.ground.road_kerb_apron.a` / `kota_plaza_slab.a` on flat urban aprons.
+- **Ground & Slope Repair:** Eliminated chopped/floating/buried road segments across `c17_7`, `c17_8`, `c17_9`, and `c19_3`, driving `z05` road `Bmid+Fmid` from **73.76% (1,209/1,639)** down to **0.13% (2/1,563)**. Removed horizontal plaza/apron slabs on steep hillsides (`> 6.5%` grade) after native-vision inspection caught corner overhangs on `st11`, `lm06`, and `wg05`.
+- **Night Readability:** Warm sodium streetlight pools, illuminated petrol/dhaba canopies, and shrine lamps make both the highway corridor and hillside settlements clearly readable at `t=21.5`.
+- **Final Verification:** `qa_zones.py --zone z05` = **0 errors** (8,623 placements, down from 385 errors); `grade_w4.py` = **0.13% Bmid+Fmid**; native-vision verified across Day (`t=10`), Night (`t=21.5`), and Golden Hour (`t=17.5`).
