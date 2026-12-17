@@ -176,3 +176,30 @@ Triggered by owner quality review after Pass 2. Conducted a 16-camera native-vis
 - `grade_w3.py`: **Bmid = 0, Ball = 0** (0.00% road center/full burial across all 1,721 road slabs; `rootB = 12` in `z03`, `0` in `z07`).
 - `npx tsc --noEmit` & `next build`: **PASS (exit 0)**.
 - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS` + `11 BEFORE` baselines, `18` freshly updated in Pass 3).
+
+
+---
+
+## Pass 4 — Deep Street-Corridor, Courtyard & Aravalli Hillside Craft (Native-Vision Audited)
+
+Following owner feedback, a dedicated **Pass 4 native-vision audit** inspected the remaining 12 untouched hero, landmark, and street cameras across `z03` and `z07`, and rebuilt every visual defect via `research/qa/part5-w3/pass4_gta6_masterpiece.py` (`+176` grounded placements, `-178` clutter/eyesore/occluder removals across runs, 100% idempotent with `[P5W3-P4]` tags):
+
+1. **Subhat Niwas (`c11_1`, `z03_h08`)**: Removed duplicate adjacent red chhatri lamp; added continuous sandstone cliff-edge battlement parapet wall, carved planter & Ashoka tree framing the north dropoff.
+2. **Aram Mandir Charbagh (`c11_1`, `z03_h09`)**: Removed camera-blocking center bougainvillea trellis; symmetrically flanked the Mughal garden with paired trellises, sandstone flowerbeds & Ashoka cypresses, opening an unobstructed postcard view of the central pavilions.
+3. **Awani Darwaza (`c12_0`, `z03_h14`)**: Dressed the bare foreground-right steep slope with grounded Aravalli quartzite boulders, neem/kikar trees, defensive bastion, sandstone chhatri lamp & sleek forged-iron mashaal brazier (zero floating wall or boulder corners).
+4. **Amer Overlook (`c12_0`, `z03_h15`)**: Added Aravalli hillside trees & quartzite outcrops dressing the eastern valley slope alongside the overlook bastion & chhatri.
+5. **Amer Road Ghati Toll Naka (`c13_0`, `z03_s01`)**: Framed the toll plaza with terracotta Jaipur veranda shops, roadside masala chai tapri, fruit cart, Gulmohar/Amaltas shade trees & dense Aravalli forest blanketing the background ridges.
+6. **Amer Road Ghati `c13_1` (`z03_s02`)**: Transformed the completely barren dirt ghati slope (0 prior placements in view) into a dual-sided Jaipur ghati corridor — terracotta/ochre colonnaded veranda shopfronts, double-lantern streetlights & chai/flower carts on the east, stepped sandstone defensive fort walls, round watchtower bastion & lush Aravalli trees/boulders on the west slope, with warm glowing night windows overlooking Man Sagar Lake.
+7. **Khazana Mahal Exterior (`c12_4`, `z07_l01`)**: Sealed perimeter wall gaps with square sandstone bastions, added formal carved red-sandstone Mughal water-channel approach & flowerbeds, and forested the bare hillside behind the palace.
+8. **Khazana Mahal Courtyard (`c12_4`, `z07_l02`)**: Removed awkward indoor clutter scattered on grass (3-panel jaali screen, cane chairs/tables/diwan, plastic bucket & steel basin); dressed an authentic Rajput/Mughal royal courtyard with forged-iron ceremonial brazier, five-tier brass deepstambhs, sandstone flowerbeds & troughs.
+9. **Amer Road Hotels North (`c13_3`, `z07_s01`)**: Removed disconnected mid-road wall slabs, car-clipping shop awning, brick maze walls, and orphaned floating rooftop tank/sign; built a clean dual-sided Amer Road heritage hotel boulevard with colonnaded Jaipur verandas, masala chai tapri, CNG auto, Ambassador cab, golden Amaltas tree & warm night light pools.
+10. **Amer Road Hotels South (`c13_4`, `z07_s02`)**: Removed the road-blocking white compound wall panel dead-center in the boulevard; added sidewalk verandas, chai tapri, jalebi cart, Amaltas tree & sandstone flowerbeds.
+11. **Parasrampuri Marriage Garden (`c13_4`, `z07_s03`)**: Removed overlapping foreground wooden arch & stray wall panels; flanked the grand red gateway symmetrically with continuous pink Jaipur compound walls, Ashoka/Gulmohar/Amaltas trees, crimson-and-gold Rajput wedding mandap canopy inside the court, and Jaipur banquet veranda backdrops (verified day + night).
+12. **Gujarghati Bazaar (`c13_3`, `z07_s04`)**: Removed lone mid-plaza vertical stone slab; framed the intersection with Jaipur arcaded veranda shopfronts, pink bamboo bazaar stall, masala chai tapri, bangle/fruit carts, shade trees & heritage double lanterns.
+
+### Pass 4 Final Gates
+- `qa_zones.py --zone z03`: **8,281 placements — PASS (0 errors)**
+- `qa_zones.py --zone z07`: **5,917 placements — PASS (0 errors)**
+- `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`** (`rootB=14` in `z03`, `0` in `z07`)
+- `next build` (including TypeScript): **PASS (exit 0)**
+- `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS`, 15 Pass-4 frames re-captured & native-vision approved: 12 day + 3 night)
