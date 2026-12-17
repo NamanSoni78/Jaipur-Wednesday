@@ -82,7 +82,7 @@ export const GRID_CAMERAS = [
   { id: 's38_c1_10_v2', chunk: 'c1_10', x: -3241, z: 180, alt: 2.2, h: 122, p: -4, note: 'Bazaar street view #2 in c1_10' },
   { id: 's39_c2_8_v1', chunk: 'c2_8', x: -3197, z: -717, alt: 2.2, h: 7, p: -4, note: 'Bazaar street view #1 in c2_8' },
   { id: 's40_c2_8_v2', chunk: 'c2_8', x: -3129, z: -641, alt: 2.2, h: 246, p: -4, note: 'Bazaar street view #2 in c2_8' },
-  { id: 's41_c2_9_v1', chunk: 'c2_9', x: -3158, z: -220, alt: 2.2, h: 344, p: -4, note: 'Bazaar street view #1 in c2_9' },
+  { id: 's41_c2_9_v1', chunk: 'c2_9', x: -3158, z: -220, alt: 2.2, h: 251, p: -4, note: 'Bazaar street view #1 in c2_9 (aligned down lane)' },
   { id: 's42_c2_9_v2', chunk: 'c2_9', x: -3054, z: -178, alt: 2.2, h: 77, p: -4, note: 'Bazaar street view #2 in c2_9' },
   { id: 's43_c2_10_v1', chunk: 'c2_10', x: -3153, z: 167, alt: 2.2, h: 258, p: -4, note: 'Bazaar street view #1 in c2_10' },
   { id: 's44_c2_10_v2', chunk: 'c2_10', x: -3090, z: 65, alt: 2.2, h: 43, p: -4, note: 'Bazaar street view #2 in c2_10' },
@@ -104,7 +104,7 @@ export const CLOSEUP_CAMERAS = [
   { id: 'cu07_retaining_c48',   chunk: 'c4_8',  x: -2185, z: -644, alt: 1.9, h: 66,  p: -6,  t: 10.0, note: 'Closeup: Bhatta Basti Aravalli rubble retaining wall' },
   { id: 'cu08_fountain_c410',   chunk: 'c4_10', x: -2146, z: 238,  alt: 1.9, h: 180,   p: -4,  t: 17.5, note: 'Closeup: Kanwatia Circle hero sandstone fountain' },
   { id: 'cu09_imperial_night',  chunk: 'c4_10', x: -2195, z: 365,  alt: 2.0, h: 180,   p: -3,  t: 21.5, note: 'Closeup: Imperial Hospital night pharmacy & facade lighting' },
-  { id: 'cu10_power_rooftop',   chunk: 'c3_8',  x: -2453, z: -655, alt: 6.0, h: 180, p: -4,  t: 17.5, note: 'Closeup: Power poles, overhead cables & rooftop tanks' },
+  { id: 'cu10_power_rooftop',   chunk: 'c3_8',  x: -2453, z: -655, alt: 12.0, h: 180, p: -12, t: 17.5, note: 'Closeup: Power poles, overhead cables & rooftop tanks (clear rooftop vantage)' },
 ];
 
 export const SKYLINE_CAMERAS = [

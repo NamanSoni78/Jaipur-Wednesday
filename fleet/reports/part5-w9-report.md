@@ -122,3 +122,25 @@ All `z13` placements stay strictly inside `c0_8..c4_10` (`x ∈ [-4000, -2000]`,
    - **Proposal:** Expose a lightweight `window.__jwMoveCamera(x, y, z, heading, pitch, tod)` debug hook (only under `?auto=1`) that teleports the camera and resolves a Promise once `STREAM 0 UP / 0 Q` settles, without reloading WASM/BC7 assets.
    - **Expected Win:** Cuts 173-frame QA capture time from ~2.5 hours to **< 12 minutes** (~4 s/frame) across all 25 Part-5 workers.
    - **Measurement Plan:** Time 50-frame `grid_day` capture on `z13` before vs. after and verify identical pixel checksums.
+
+
+---
+
+## Pass-5 Visual & Architectural Overhaul (Post-Review Polish)
+
+In response to the owner's quality bar mandate, Pass 5 rebuilt the architectural fidelity, slope grounding, hero landmarks, and bazaar street life across all 15 `z13` chunks:
+
+- **4-Sided Architectural Detail (`handmade_z13`, 24/24 QA PASS):** Upgraded 16 shophouse, mohalla, godown, clinic, and workshop recipes with 4-sided white-framed windows (including warm-emissive night glass), projecting chajjas, wrap-around white chuna cornices, illuminated bazaar signboards, and rooftop Sintex water tanks — eliminating blank side-wall cubes across the entire territory.
+- **Hero Landmark Rebuilds (`handmade_z13` + `handmade_p5w9`, 15/15 QA PASS, 9/9 textures QA PASS):**
+  - **Kanwatia Circle (`c4_10`):** Upgraded `kanwatia_fountain` (3-tier lotus fountain + cast-iron lanterns), encircled by an 8-segment octagonal sandstone bougainvillea planter ring, 8 heritage chhatri perimeter lamps, flowering gulmohar/neem avenue trees, festive marigold arches, chaat/chai/fruit/garland carts, and commuter traffic.
+  - **Sarua Haveli (`c0_10`):** Removed floating rooftop DTH props, upgraded the gatehouse with carved dark-teak double doors, brass molding, arch lintels, and glowing lanterns, and dressed the chowk with sandstone bougainvillea planters, marigold beds, retro Vespa, decorated auto, flower cart, and shade trees.
+  - **Imperial Hospital (`c4_10`):** Removed ground-buried medical signboxes and clipped plaza slabs, added cantilevered ambulance porch canopy + glowing red cross + LED soffit, parked 108 emergency ambulance, freestanding illuminated hospital hoarding, bougainvillea planters, heritage lamps, and CNG auto dropoff.
+- **Slope Foundation Plinths & Street Life (`25,339` placements, 0 QA errors):** Placed **150** ashlar stone slope plinths (`slope_plinth_block/med/tall/wide`) sealing downhill corner overhangs (including `s44_c2_10_v2`), plus **169** curbside Jaipur vehicles, **95** bazaar carts & shop displays, **86** heritage chhatri streetlamps, **47** avenue shade trees, and **15** festive marigold & fairy-light festoons.
+- **Gates & Native Vision Proof:**
+  - `npm run objects:qa -- --category handmade_z13`: **24/24 PASS (0 errors, 0 warnings)**
+  - `npm run objects:qa -- --category handmade_p5w9`: **15/15 PASS (0 errors, 0 warnings)**
+  - `npm run tex:qa -- --category handmade_p5w9`: **9/9 PASS (0 errors, 0 warnings)**
+  - `python3 tools/part2/qa_zones.py --zone z13`: **25,339 placements — PASS (0 errors)**
+  - `grade_z13.py`: **roads=9,407 | Bmid=0 (0.0%) | Fmid=0 (0.0%) | rootB=2 (0.03%) | rootF=27 (0.34%)**
+  - `npx tsc --noEmit && npm run build`: **PASS (exit 0)**
+  - **Native Vision Ledger:** **173 / 173 distinct frames PASS (0 FAILs)** — all 7 prior Pass-4 FAILs resolved and all 10 `before_after/*_AFTER.png` pairs refreshed from live Pass-5 captures.

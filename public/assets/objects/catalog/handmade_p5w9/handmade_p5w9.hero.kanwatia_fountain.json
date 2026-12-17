@@ -1,6 +1,6 @@
 {
   "id": "handmade_p5w9.hero.kanwatia_fountain",
-  "label": "Kanwatia Circle Heritage Sandstone Fountain",
+  "label": "Kanwatia Circle Heritage Lotus Fountain",
   "category": "handmade_p5w9",
   "tags": [
     "handmade_p5w9",
@@ -12,44 +12,66 @@
     "class:hero"
   ],
   "bbox": [
-    9.6,
-    5.1,
-    9.6
+    11.2,
+    5.6,
+    11.2
   ],
   "materials": [
     {
       "tex": "handmade_p5w9/sandstone_plaza_a",
-      "color": "#d89c7c",
-      "roughness": 0.82,
-      "metalness": 0.04
+      "color": "#d88c72",
+      "roughness": 0.8,
+      "metalness": 0.03
     },
     {
-      "color": "#d9a284",
-      "roughness": 0.78,
-      "metalness": 0.04
+      "tex": "handmade_p5w9/jaipur_plinth_stone_a",
+      "color": "#c97a60",
+      "roughness": 0.84,
+      "metalness": 0.02
     },
     {
-      "color": "#3d8aa4",
-      "roughness": 0.12,
-      "metalness": 0.2
+      "color": "#2698b8",
+      "roughness": 0.14,
+      "metalness": 0.15,
+      "emissive": "#1b7898",
+      "emissiveIntensity": 0.55
     },
     {
-      "color": "#c89d4c",
-      "roughness": 0.34,
-      "metalness": 0.82
+      "tex": "handmade_p5w9/bougainvillea_hedge_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
     },
     {
-      "color": "#ffe8b0",
-      "roughness": 0.2,
+      "color": "#2b2f36",
+      "roughness": 0.42,
+      "metalness": 0.72
+    },
+    {
+      "color": "#d8a84e",
+      "roughness": 0.28,
+      "metalness": 0.78
+    },
+    {
+      "color": "#fff2cc",
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#ffba42",
-      "emissiveIntensity": 3.0
+      "emissive": "#ffbe4a",
+      "emissiveIntensity": 3.4
+    },
+    {
+      "color": "#f4ece0",
+      "roughness": 0.82,
+      "metalness": 0.02
     }
   ],
   "variants": [
     {
       "name": "a",
       "partColors": [
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -62,346 +84,413 @@
     {
       "op": "cyl",
       "size": [
-        4.8,
-        4.8,
-        0.35
-      ],
-      "segs": 12,
-      "pos": [
-        0.0,
-        0.175,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        4.2,
-        4.2,
-        0.85
-      ],
-      "segs": 12,
-      "pos": [
-        0.0,
-        0.775,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        3.8,
-        3.8,
-        0.08
-      ],
-      "segs": 12,
-      "pos": [
-        0.0,
-        1.12,
-        0.0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "cyl",
-      "size": [
-        1.1,
-        1.1,
-        1.45
-      ],
-      "segs": 10,
-      "pos": [
-        0.0,
-        1.75,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        2.1,
-        2.1,
+        5.4,
+        5.5,
         0.42
       ],
-      "segs": 10,
       "pos": [
         0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 1,
+      "segs": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        4.9,
+        5.0,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 3,
+      "segs": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        4.1,
+        4.2,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 7,
+      "segs": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        3.85,
+        3.85,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "mat": 2,
+      "segs": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.35,
+        1.55,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        1.45,
+        0.0
+      ],
+      "mat": 0,
+      "segs": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        2.25,
+        1.45,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "mat": 0,
+      "segs": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        2.05,
+        2.05,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.46,
+        0.0
+      ],
+      "mat": 2,
+      "segs": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.68,
+        0.82,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        3.02,
+        0.0
+      ],
+      "mat": 7,
+      "segs": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.28,
+        0.78,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        3.74,
+        0.0
+      ],
+      "mat": 0,
+      "segs": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.1,
+        1.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        3.92,
+        0.0
+      ],
+      "mat": 2,
+      "segs": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.34,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        4.28,
+        0.0
+      ],
+      "mat": 5,
+      "segs": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.34
+      ],
+      "pos": [
+        0.0,
+        4.78,
+        0.0
+      ],
+      "mat": 5,
+      "segs": 10
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.18,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        5.26,
+        0.0
+      ],
+      "mat": 5,
+      "segs": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.22
+      ],
+      "pos": [
+        1.55,
         2.55,
         0.0
       ],
-      "mat": 0
+      "mat": 6,
+      "segs": 6,
+      "mirror": "x"
     },
     {
       "op": "cyl",
       "size": [
-        0.55,
-        0.55,
-        1.35
+        0.14,
+        0.14,
+        0.22
       ],
-      "segs": 8,
       "pos": [
         0.0,
-        3.35,
-        0.0
+        2.55,
+        1.55
       ],
-      "mat": 1
+      "mat": 6,
+      "segs": 6,
+      "mirror": "z"
     },
     {
       "op": "cyl",
       "size": [
-        1.15,
-        1.15,
-        0.32
+        0.08,
+        0.13,
+        2.65
       ],
-      "segs": 8,
       "pos": [
-        0.0,
-        4.05,
-        0.0
+        3.55,
+        2.15,
+        3.55
       ],
-      "mat": 0
+      "mat": 4,
+      "segs": 8,
+      "mirror": "x"
     },
     {
       "op": "cyl",
+      "size": [
+        0.2,
+        0.14,
+        0.42
+      ],
+      "pos": [
+        3.55,
+        3.65,
+        3.55
+      ],
+      "mat": 6,
+      "segs": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
       "size": [
         0.28,
-        0.28,
-        0.75
+        0.24
       ],
+      "pos": [
+        3.55,
+        3.98,
+        3.55
+      ],
+      "mat": 4,
       "segs": 8,
-      "pos": [
-        0.0,
-        4.55,
-        0.0
-      ],
-      "mat": 3
+      "mirror": "x"
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.35,
-        0.25,
-        0.35
+        0.08,
+        0.13,
+        2.65
       ],
       "pos": [
-        0.0,
-        1.28,
-        -3.5
+        3.55,
+        2.15,
+        -3.55
       ],
-      "mat": 4
+      "mat": 4,
+      "segs": 8,
+      "mirror": "x"
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.35,
-        0.25,
-        0.35
+        0.2,
+        0.14,
+        0.42
       ],
       "pos": [
-        0.0,
-        1.28,
-        3.5
+        3.55,
+        3.65,
+        -3.55
       ],
-      "mat": 4
+      "mat": 6,
+      "segs": 8,
+      "mirror": "x"
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.35,
-        0.25,
-        0.35
+        0.28,
+        0.24
       ],
       "pos": [
-        3.5,
-        1.28,
-        0.0
+        3.55,
+        3.98,
+        -3.55
       ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.35,
-        0.25,
-        0.35
-      ],
-      "pos": [
-        -3.5,
-        1.28,
-        0.0
-      ],
-      "mat": 4
+      "mat": 4,
+      "segs": 8,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        4.8,
-        4.8,
-        0.35
+        5.4,
+        5.5,
+        0.9
       ],
-      "segs": 12,
       "pos": [
         0.0,
-        0.175,
+        0.45,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        4.2,
-        4.2,
-        0.85
-      ],
-      "segs": 12,
-      "pos": [
-        0.0,
-        0.775,
-        0.0
-      ],
-      "mat": 0
+      "mat": 1,
+      "segs": 10
     },
     {
       "op": "cyl",
       "size": [
         3.8,
         3.8,
-        0.08
+        0.3
       ],
-      "segs": 12,
       "pos": [
         0.0,
-        1.12,
+        0.95,
         0.0
       ],
-      "mat": 2
+      "mat": 2,
+      "segs": 10
     },
     {
       "op": "cyl",
       "size": [
-        1.1,
-        1.1,
-        1.45
-      ],
-      "segs": 10,
-      "pos": [
-        0.0,
-        1.75,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
+        1.8,
         2.1,
-        2.1,
-        0.42
+        2.6
       ],
-      "segs": 10,
       "pos": [
         0.0,
-        2.55,
+        2.3,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "segs": 8
     },
     {
-      "op": "cyl",
+      "op": "sphere",
       "size": [
-        1.15,
-        1.15,
-        0.32
+        0.45
       ],
-      "segs": 8,
       "pos": [
         0.0,
-        4.05,
+        4.6,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.35,
-        0.25,
-        0.35
-      ],
-      "pos": [
-        0.0,
-        1.28,
-        -3.5
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.35,
-        0.25,
-        0.35
-      ],
-      "pos": [
-        0.0,
-        1.28,
-        3.5
-      ],
-      "mat": 4
+      "mat": 5,
+      "segs": 6
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        4.2,
-        4.2,
-        0.85
+        5.2,
+        5.4,
+        1.0
       ],
-      "segs": 12,
       "pos": [
         0.0,
-        0.775,
+        0.5,
         0.0
       ],
-      "mat": 0
+      "mat": 1,
+      "segs": 8
     },
     {
       "op": "cyl",
       "size": [
-        1.1,
-        1.1,
-        1.45
+        1.6,
+        1.9,
+        3.2
       ],
-      "segs": 10,
       "pos": [
         0.0,
-        1.75,
+        2.6,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        2.1,
-        2.1,
-        0.42
-      ],
-      "segs": 10,
-      "pos": [
-        0.0,
-        2.55,
-        0.0
-      ],
-      "mat": 0
+      "mat": 0,
+      "segs": 6
     }
   ],
-  "notes": "Two-tier carved Jaipur sandstone roundabout fountain with brass kalash finial and four basin uplights for Kanwatia Circle (c4_10)."
+  "notes": "Pass-5 grand heritage lotus fountain with bougainvillea planter ring and 4 cast-iron lanterns for Kanwatia Circle."
 }

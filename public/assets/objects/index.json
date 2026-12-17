@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T08:25:09+00:00",
+  "generatedAt": "2026-12-17T08:55:34+00:00",
   "categories": {
     "decor": {
       "count": 397,
@@ -1243,14 +1243,21 @@
       ]
     },
     "handmade_p5w9": {
-      "count": 8,
+      "count": 15,
       "ids": [
         "handmade_p5w9.bazaar.arcade_canopy_8m",
+        "handmade_p5w9.bazaar.bazaar_arch_festoon",
         "handmade_p5w9.bazaar.dhaba_stall_open",
+        "handmade_p5w9.bazaar.shop_display_cluster",
         "handmade_p5w9.ground.kota_footpath_10m",
         "handmade_p5w9.ground.retaining_wall_10m",
         "handmade_p5w9.ground.sandstone_plaza_12m",
+        "handmade_p5w9.ground.slope_plinth_block",
+        "handmade_p5w9.ground.slope_plinth_med",
+        "handmade_p5w9.ground.slope_plinth_tall",
+        "handmade_p5w9.ground.slope_plinth_wide",
         "handmade_p5w9.hero.kanwatia_fountain",
+        "handmade_p5w9.street.roundabout_planter_arc",
         "handmade_p5w9.wall.bazaar_compound_8m",
         "handmade_p5w9.wall.compound_gate_5m"
       ]
@@ -36591,14 +36598,38 @@
         24
       ]
     },
+    "handmade_p5w9.bazaar.bazaar_arch_festoon": {
+      "id": "handmade_p5w9.bazaar.bazaar_arch_festoon",
+      "category": "handmade_p5w9",
+      "label": "Sikar Road Bazaar Overhead Marigold & Fairy-Light Arch",
+      "bbox": [
+        10.4,
+        5.4,
+        0.8
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "bazaar",
+        "festive",
+        "emissive",
+        "z13",
+        "class:default"
+      ],
+      "variants": 1,
+      "tris": [
+        264,
+        120,
+        12
+      ]
+    },
     "handmade_p5w9.bazaar.dhaba_stall_open": {
       "id": "handmade_p5w9.bazaar.dhaba_stall_open",
       "category": "handmade_p5w9",
-      "label": "Sikar Road Open Dhaba Stall",
+      "label": "Sikar Road Open Dhaba & Chai Stall",
       "bbox": [
-        4.4,
-        2.95,
-        3.0
+        4.6,
+        3.1,
+        3.2
       ],
       "tags": [
         "handmade_p5w9",
@@ -36607,13 +36638,37 @@
         "food",
         "emissive",
         "z13",
+        "class:detail"
+      ],
+      "variants": 2,
+      "tris": [
+        384,
+        96,
+        12
+      ]
+    },
+    "handmade_p5w9.bazaar.shop_display_cluster": {
+      "id": "handmade_p5w9.bazaar.shop_display_cluster",
+      "category": "handmade_p5w9",
+      "label": "Bazaar Sidewalk Merchandise & Textile Display Cluster",
+      "bbox": [
+        3.4,
+        2.1,
+        1.5
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "bazaar",
+        "market",
+        "prop",
+        "z13",
         "class:default"
       ],
       "variants": 2,
       "tris": [
-        216,
-        96,
-        36
+        252,
+        24,
+        12
       ]
     },
     "handmade_p5w9.ground.kota_footpath_10m": {
@@ -36688,14 +36743,110 @@
         12
       ]
     },
+    "handmade_p5w9.ground.slope_plinth_block": {
+      "id": "handmade_p5w9.ground.slope_plinth_block",
+      "category": "handmade_p5w9",
+      "label": "Dressed Jaipur Ashlar Slope Foundation Plinth (6.4m low)",
+      "bbox": [
+        6.4,
+        0.45,
+        5.2
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "ground",
+        "plinth",
+        "foundation",
+        "z13",
+        "class:default"
+      ],
+      "variants": 2,
+      "tris": [
+        24,
+        12,
+        12
+      ]
+    },
+    "handmade_p5w9.ground.slope_plinth_med": {
+      "id": "handmade_p5w9.ground.slope_plinth_med",
+      "category": "handmade_p5w9",
+      "label": "Dressed Jaipur Ashlar Slope Foundation Plinth (6.4m med)",
+      "bbox": [
+        6.4,
+        0.8,
+        5.2
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "ground",
+        "plinth",
+        "foundation",
+        "z13",
+        "class:default"
+      ],
+      "variants": 2,
+      "tris": [
+        24,
+        12,
+        12
+      ]
+    },
+    "handmade_p5w9.ground.slope_plinth_tall": {
+      "id": "handmade_p5w9.ground.slope_plinth_tall",
+      "category": "handmade_p5w9",
+      "label": "Dressed Jaipur Ashlar Slope Foundation Plinth (6.4m tall)",
+      "bbox": [
+        6.4,
+        1.25,
+        5.2
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "ground",
+        "plinth",
+        "foundation",
+        "z13",
+        "class:default"
+      ],
+      "variants": 2,
+      "tris": [
+        24,
+        12,
+        12
+      ]
+    },
+    "handmade_p5w9.ground.slope_plinth_wide": {
+      "id": "handmade_p5w9.ground.slope_plinth_wide",
+      "category": "handmade_p5w9",
+      "label": "Dressed Jaipur Ashlar Wide Slope Foundation Plinth (10.2m med)",
+      "bbox": [
+        10.2,
+        0.8,
+        8.0
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "ground",
+        "plinth",
+        "foundation",
+        "z13",
+        "class:default"
+      ],
+      "variants": 2,
+      "tris": [
+        24,
+        12,
+        12
+      ]
+    },
     "handmade_p5w9.hero.kanwatia_fountain": {
       "id": "handmade_p5w9.hero.kanwatia_fountain",
       "category": "handmade_p5w9",
-      "label": "Kanwatia Circle Heritage Sandstone Fountain",
+      "label": "Kanwatia Circle Heritage Lotus Fountain",
       "bbox": [
-        9.6,
-        5.1,
-        9.6
+        11.2,
+        5.6,
+        11.2
       ],
       "tags": [
         "handmade_p5w9",
@@ -36708,9 +36859,33 @@
       ],
       "variants": 1,
       "tris": [
+        1512,
         432,
-        312,
-        144
+        96
+      ]
+    },
+    "handmade_p5w9.street.roundabout_planter_arc": {
+      "id": "handmade_p5w9.street.roundabout_planter_arc",
+      "category": "handmade_p5w9",
+      "label": "Jaipur Sandstone Kerb Bougainvillea Planter",
+      "bbox": [
+        6.2,
+        1.45,
+        1.6
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "street",
+        "vegetation",
+        "planter",
+        "z13",
+        "class:default"
+      ],
+      "variants": 1,
+      "tris": [
+        72,
+        24,
+        12
       ]
     },
     "handmade_p5w9.wall.bazaar_compound_8m": {
@@ -37605,7 +37780,7 @@
       ],
       "variants": 4,
       "tris": [
-        650,
+        926,
         24,
         24
       ]
@@ -37651,7 +37826,7 @@
       ],
       "variants": 4,
       "tris": [
-        448,
+        676,
         36,
         36
       ]
@@ -37674,7 +37849,7 @@
       ],
       "variants": 4,
       "tris": [
-        206,
+        410,
         24,
         24
       ]
@@ -37720,7 +37895,7 @@
       ],
       "variants": 4,
       "tris": [
-        180,
+        252,
         24,
         24
       ]
@@ -37743,7 +37918,7 @@
       ],
       "variants": 4,
       "tris": [
-        538,
+        814,
         24,
         24
       ]
@@ -37766,7 +37941,7 @@
       ],
       "variants": 5,
       "tris": [
-        554,
+        830,
         24,
         24
       ]
@@ -37789,7 +37964,7 @@
       ],
       "variants": 4,
       "tris": [
-        584,
+        860,
         36,
         36
       ]
@@ -37812,7 +37987,7 @@
       ],
       "variants": 4,
       "tris": [
-        708,
+        1080,
         24,
         24
       ]
@@ -37835,7 +38010,7 @@
       ],
       "variants": 5,
       "tris": [
-        632,
+        1148,
         24,
         24
       ]
@@ -37881,7 +38056,7 @@
       ],
       "variants": 4,
       "tris": [
-        160,
+        364,
         24,
         24
       ]
@@ -37904,7 +38079,7 @@
       ],
       "variants": 2,
       "tris": [
-        386,
+        746,
         12,
         12
       ]
@@ -37950,7 +38125,7 @@
       ],
       "variants": 3,
       "tris": [
-        1074,
+        1386,
         72,
         60
       ]
@@ -38019,7 +38194,7 @@
       ],
       "variants": 4,
       "tris": [
-        126,
+        234,
         24,
         24
       ]
@@ -38042,7 +38217,7 @@
       ],
       "variants": 4,
       "tris": [
-        372,
+        588,
         24,
         24
       ]
@@ -38065,7 +38240,7 @@
       ],
       "variants": 5,
       "tris": [
-        286,
+        358,
         24,
         24
       ]
@@ -38088,7 +38263,7 @@
       ],
       "variants": 4,
       "tris": [
-        532,
+        892,
         24,
         24
       ]
@@ -38111,7 +38286,7 @@
       ],
       "variants": 4,
       "tris": [
-        424,
+        544,
         24,
         24
       ]
@@ -38134,7 +38309,7 @@
       ],
       "variants": 4,
       "tris": [
-        448,
+        712,
         24,
         24
       ]
