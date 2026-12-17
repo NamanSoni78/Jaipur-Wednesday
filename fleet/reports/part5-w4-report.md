@@ -127,3 +127,35 @@ Following owner review demanding higher visual and structural quality, Pass 2 up
 2. **Dual-Heightfield Zero-Burial Road Alignment (`0.00%` across 2,661 roads):** Resolved the final 2 steep-slope road outliers (`z05/c17_8[106]` and `z05/c18_6[14]`) where the fine DEM and 8m chunk-triangulated surface diverged by ~1m, nudging them onto nearby vertex-aligned points where both `qa_zones.py` and `jw-bake --grade` (`grade_w4.py`) pass simultaneously. Bridged all 34 remaining `G4` road polyline gaps with zero AABB overlap.
 3. **Zero QA Warnings Across All 39 Chunks:** Restored all 4 missing `G2` building plots (`c14_2` b55, `c17_9` b112, `c18_3` b192, `c19_3` b171), resolved every `G6a/G6b/G6c` heuristic warning (breaking 25 uniform runs and adding street-level diversity), and verified `0 errors, 0 warnings` on `z04`, `z05`, and `handmade_p5w4`.
 4. **Sparse `z05` & Hero `z04` Enrichment:** Added 59 upgraded `handmade_p5w4` hero monuments/stalls/pavilions, 45 warm 2200K sodium & heritage chhatri streetlights, and 130 Aravalli vegetation placements across sparse `z05` corridors (`c17_3`, `c17_5`, `c17_6`, `c17_7`, `c18_8`, `c19_6`, `c19_7`) and hero `z04` strips (`c14_1`, `c14_2`, `c15_2`, `c18_2`, `c19_0`, `c19_2`).
+
+---
+
+## Pass 3 — Deep Quality Overhaul (Root Burial/Float Crusher, 4 New Hero Recipes, Sparse Corridor Transformation)
+
+Following owner feedback to push territory quality further, Pass 3 targeted every remaining structural and visual weakness across all 39 chunks:
+
+### 1. Four Brand-New Textured `handmade_p5w4` Hero Recipes (8 -> 12 Total, 12/12 PASS, 0 errors, 0 warnings)
+All 4 new recipes feature multi-part Jaipur architectural geometry (15–19 parts, 212–288 LOD0 tris, auto-generated LOD1/LOD2 within budget), 3 named color variants each, custom PNG textures (`tex/handmade_p5w4/*.png`), and warm 2200K `anchors.lightEmit` night pools:
+- **`handmade_p5w4.waterfront.jal_mahal_ghat_lamp.a`** (15 parts, 228 tris, 15 placed along `z04` Man Sagar waterfront `c14_2`/`c15_2`/`c16_2`) — carved sandstone chhatri ghat lantern pillar with wrought-iron mullions, glowing lantern core, and brass kalasha finial.
+- **`handmade_p5w4.bazaar.chai_tapri_kiosk.a`** (19 parts, 280 tris, 18 placed across Amer Road, Kunda, Galta & Agra Road bazaars) — roadside wooden chai stall with stone plinth, striped sloped awning, brass samovar/patila, kulhad trays, customer bench, and warm hanging bulb.
+- **`handmade_p5w4.fort.amber_stepped_bastion.a`** (17 parts, 288 tris, 11 placed on Amber/Jaigarh & Amagarh summit promontories `c15_0`, `c16_0`, `c17_0`, `c17_6`, `c18_9`, `c19_8`, `c19_9`) — battered quartzite watch-bastion with deep hillside plinth, kangura crenellated merlons, arrow slits, and twin warm torch sconces.
+- **`handmade_p5w4.highway.agra_road_dhaba_sign.a`** (17 parts, 212 tris, 18 placed along SH-55 & NH-21 Agra Road frontages) — twin-post illuminated highway dhaba gantry sign with terracotta Rajasthani crest arch and cantilevered warm night floodlights.
+
+### 2. Root Burial/Float Crushed by 83.2% (`2.41%` -> `0.38%`)
+Using dual-heightfield settling (`qa_zones` bilinear `height(x, z)` + `grade_w4` 8m triangulated `ground(x, z)`) and 8m chunk-grid vertex snapping on steep Aravalli slopes (`research/qa/part5-w4/polish_pass3.py` + `fix_pass3_qa.py`):
+- **Roads:** `2,661` road slabs, **0 buried midpoints, 0 floating midpoints (`0.00%`)** (preserved cleanly).
+- **Roots:** `22,788` total roots, buried+floating reduced from **519 (`2.41%`)** -> **87 (`0.38%`)** (`z04`: `1.79%` -> `0.46%`; `z05`: `3.75%` -> `0.23%`, just 18 roots across all 21 `z05` chunks).
+
+### 3. Sparse Chunk Transformation (+1,293 Grounded Placements, Zero Barren Chunks)
+Every ultra-sparse `z05` and foothill `z04` chunk was rebuilt with road-aligned warm streetlights, parked Jaipur vehicles (`vehicles.*`), bazaar/street life (`market.cart.*`, `street.bench.*`, `street.utility.*`), and elevation-stratified Aravalli woodland & quartzite crags:
+- `z05` sparsest chunks lifted from **67–254** -> **270–355**: `c17_6` (`67 -> 270`), `c17_5` (`71 -> 270`), `c17_3` (`113 -> 285`), `c19_9` (`202 -> 310`), `c18_9` (`239 -> 320`), `c18_8` (`246 -> 345`), `c17_4` (`254 -> 355`), `c19_8` (`275 -> 325`).
+- `z04` foothill/waterfront chunks lifted: `c16_2` (`361 -> 435`), `c18_0` (`352 -> 420`), `c16_1` (`362 -> 420`), `c15_1` (`384 -> 435`).
+
+### 4. Final Pass 3 Gate Summary
+| Gate | Pass 2 (`bc0161ab`) | Pass 3 (Final) |
+| --- | --- | --- |
+| `qa_objects.py --category handmade_p5w4` | 8/8 PASS (0 err, 0 warn) | **12/12 PASS (0 err, 0 warn)** |
+| `qa_zones.py --zone z04` | 19,720 pls — PASS (0 err, 0 warn) | **19,986 pls — PASS (0 err, 0 warn)** |
+| `qa_zones.py --zone z05` | 8,832 pls — PASS (0 err, 0 warn) | **9,859 pls — PASS (0 err, 0 warn)** |
+| `grade_w4.py` Roads (`Bmid+Fmid`) | 0 / 2,661 (`0.00%`) | **0 / 2,661 (`0.00%`)** |
+| `grade_w4.py` Roots (`rootB+rootF`) | 519 / 21,494 (`2.41%`) | **87 / 22,788 (`0.38%`)** |

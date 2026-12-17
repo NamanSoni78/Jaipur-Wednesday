@@ -1771,3 +1771,8 @@ South of Z -2880 m, seventeen road corridors stitch flush into z05 (`c19_3`), ca
 - **Final Verification:** `qa_zones.py --zone z04` = **0 errors** (19,662 placements, down from 4,869 errors); `grade_w4.py` = **0.00% Bmid+Fmid**; native-vision verified across Day (`t=10`), Night (`t=21.5`), and Golden Hour (`t=17.5`).
 
 - **Pass 2 Quality Overhaul:** Upgraded all 8 `handmade_p5w4` hero recipes to 120–336 tris (with `anchors.lightEmit` night pools on 6 recipes), restored `c14_2` b55 for 100.0% building coverage, bridged all 23 `G4` road gaps across `c18_2`/`c19_0`/`c19_2`, cleared all `G6a/b/c` warnings, and enriched Amer/Kanak/Kunda hero corridors with warm lighting, heritage arches, and Aravalli greenery. Final Pass-2 gates: `qa_zones.py --zone z04` = **0 errors, 0 warnings** (19,720 placements, 100% buildings, 100% roads); `grade_w4.py` = **0.00% road `Bmid+Fmid`** (`0/1,087`).
+
+### Pass 3 Quality Overhaul Update
+- Deployed 3 new `handmade_p5w4` hero recipes across `z04`: 15 `jal_mahal_ghat_lamp.a` pillars along the `c14_2`/`c15_2`/`c16_2` waterfront promenade, `chai_tapri_kiosk.a` stalls along Amer Road & Kunda foothills, `amber_stepped_bastion.a` watch-bastions on `c15_0`/`c16_0`/`c17_0` high ridges, and `agra_road_dhaba_sign.a` on `c18_0`.
+- Enriched foothill/waterfront chunks (`c16_2` -> 435, `c18_0` -> 420, `c16_1` -> 420, `c15_1` -> 435) with warm corridor lamps, parked vehicles, and elevation-stratified flora (`19,986` total placements, `qa_zones` 0 errors / 0 warnings).
+- Crushed `z04` root burial/float from `1.79%` -> **`0.46%`** while holding road `Bmid+Fmid` at **`0.00%`** (`1,087` roads).
