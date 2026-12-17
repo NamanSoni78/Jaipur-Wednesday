@@ -256,3 +256,20 @@ Audited and upgraded all 10 remaining Part-4 closeup cameras (`z03_d01..d04`, `z
   - `qa_zones.py --zone z07`: **6,262 placements — PASS (0 errors)**
   - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`**
   - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries (`168/168` AFTER PASS)**, all 10 Pass 7 closeups re-captured and native-vision approved.
+
+---
+
+## Pass 8 — Lake North Night Skyline, Man Sagar Waterfront & Fort Hero Courtyards (`pass8_hero_lake_masterpiece.py`)
+
+Audited and upgraded 11 high-impact skyline, lakefront, fort hero, and surgical-polish frames via native vision:
+
+- **Surgical Bug & Clutter Removals (-4 placements):** Removed the park bench sitting on the asphalt carriageway (`z07_l05`), the lone mid-plaza carpet rack (`z07_l06`), the boulder sitting on top of the paved concrete toll plaza tiles (`z03_d02`), and the isolated mid-square electric meter pole (`z07_d06`).
+- **Hero Landmarks, Waterfront Promenade & Night Skyline (+103 collision-free, heightfield-grounded placements):**
+  - `z07_sky02` (Lake North Vista — **day & night verified**): transformed barren left/right lakeside plains into a glowing Jaipur waterfront quarter with terracotta veranda blocks, sandstone chhatris, 12+ warm Jal Mahal heritage streetlamps, and flowering Gulmohar/Amaltas/Neem trees.
+  - `z07_l04`, `z07_l05` & `z07_l06` (Man Sagar North Ghat, Terrace & East Seam): built a cohesive lakeside promenade with marble-bench chhatri, ghat chhatris, Jal Mahal lamps, Mughal flowerbeds, carved stone benches, and chai/fruit carts.
+  - `z03_h01` (Jaivana Plaza perimeter, strictly outside 16 m sacred buffer), `z03_h04` (Dungar Darwaza), `z03_h05` (Diya Burj) & `z03_h10` (Jaigarh Rainwater Tanka): dressed bare stone courtyards with Mughal flowerbeds, cannonball racks, brass deepstambhs, and heritage chhatri lanterns, and forested bare slopes around the Tanka reservoirs.
+- **Pass 8 Verification Gates:**
+  - `qa_zones.py --zone z03`: **8,843 placements — PASS (0 errors)**
+  - `qa_zones.py --zone z07`: **6,304 placements — PASS (0 errors)**
+  - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`**
+  - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries (`168/168` AFTER PASS)**.
