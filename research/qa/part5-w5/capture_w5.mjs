@@ -51,7 +51,7 @@ export const CAMERAS = [
   ["street10_dam_access_road", "street", 2465, -2185, 2.8, 325, -3, 550],
 
   // --- 4 LANDMARK / HERO SETPIECES (12 frames) ---
-  ["hero01_promenade_archway", "landmark", 1658, -2600, 3.2, 90, 2, 550],
+  ["hero01_promenade_archway", "landmark", 1646, -2600, 3.0, 270, 2, 550],
   ["hero02_kiari_baradari", "landmark", 2262, -2155, 4.0, 180, -2, 600],
   ["hero03_dam_sluice_face", "landmark", 2445, -2258, 4.5, 160, -4, 600],
   ["hero04_hillside_shrine_ruin", "landmark", 2545, -2160, 3.5, 72, 0, 550],

@@ -333,3 +333,27 @@ All 45 road sample points across `rd0` and `rd1` remain 100% intact (54 total `r
 - **Primary Architecture:** Red & buff Dholpur sandstone (`c08`, `c11`, `c14`), Jaipur terracotta pink lime plaster (`c01`–`c04`) along Amer Road and garden chhatris, and weathered lime-ashlar masonry (`c18`, `c21`) on the 1610 Man Sagar Dam.
 - **Ground & Promenade Surfaces:** Blue-grey Kota stone slabs (`c28`, `c30`) bordered by pink sandstone kerbs (`c03`) along Amer Road promenade and Kiari Bagh; weathered asphalt (`c32`) on carriageways; bare Aravalli earth restricted strictly to natural foothill slopes (`c16_3`).
 - **Night & Golden-Hour Lighting:** Warm 2700K amber-gold emissive lanterns along the Amer Road overlook, Kiari Bagh nahar axis, north-face Man Sagar Dam sluice bays, and floating lake rowboat bows so every landmark, shoreline, and path reads crisply after dark against Man Sagar Lake reflections.
+
+## Pass-3 Quality Overhaul (Native-Vision Defect Elimination)
+
+Following owner feedback requesting higher visual polish beyond Pass 2, a full native-vision defect audit was performed across all key `z08` cameras and resolved via targeted recipe architecture upgrades and placement rebuilds (`research/qa/part5-w5/pass3_polish.py`):
+
+1. **Raised Retaining-Plinth Slabs (Zero Diagonal Dirt Wedges / Chewed Corners):**
+   - `handmade_p5w5.footpath.kota_promenade_5m.a` & `2m.a`: height raised `0.12 m -> 0.34 m` with a solid red-sandstone retaining plinth beneath the Kota stone slab and yellow tactile strip.
+   - `handmade_p5w5.paving.kota_apron_12m.a`: height raised `0.14 m -> 0.36 m` with solid sandstone retaining edge.
+   - `handmade_z08.charbagh.lawn.panel.a`: height raised `0.14 m -> 0.42 m` Mughal red-sandstone parterre border, eliminating all diagonal terrain-slope bleed in Kiari Bagh (`hero02`, `street09`).
+   - All supported props, kerbs, hedges, palms, and lamps sitting on raised slabs were automatically lifted to exact `slab_top` (`sits_on()` verified, 0 `G3a`/`G3b` errors).
+2. **New 9th `handmade_p5w5` Hero Recipe — Grounded Lakefront Chhatri Pavilion:**
+   - Authored `handmade_p5w5.chhatri.lakefront_pavilion.a` (`bbox: [4.2, 7.05, 4.2]`, solid stepped battered red-sandstone water plinth `y=0..1.40 m`, 4 sandstone columns, chhajja eaves, white marble dome + brass finial, warm 2700K hanging lantern).
+   - Replaced the floating stacked pink ghat chhatri (`c14_4#372` + `#373`) in `street06_west_promenade_walk`.
+3. **Zero-Gap Interlocking Man Sagar Dam Sluice Bays:**
+   - Widened `handmade_z08.dam.sluice.bay.a` (`bbox: [8.5, 7.62, 2.8]`) and normalized `scale=1.0` across all 12 dam bays in `c16_4`, achieving `0.000 m` AABB overlap and eliminating every vertical air gap in `hero03_dam_sluice_face` and `street10_dam_access_road`.
+4. **Waterline & Forecourt Cleanup:**
+   - Removed 74 blocky voxel-like `vegetation.reed.*` cubes along Amer Rd promenade (`c14_3`), west promenade shore (`c14_4`), and Jal Mahal's water plinth (`c14_4`).
+   - Bridged 4 lakeside parapet gaps along `c14_3` with `handmade_p5w5.wall.lakefront_retaining.a`.
+   - Replaced 2 floating-stem `vegetation.bush.lantana.bank` props on the dam access road (`c16_4`) with grounded `vegetation.planter.sandstone_pedestal` planters.
+   - Paved bare-dirt pockets in Kiari Bagh fairground (`c14_4`) and Man Sagar Dam forecourt (`c16_4`) with raised `0.36 m` Kota stone aprons and grounded date palms/planters.
+5. **Camera & Evidence Re-Verification:**
+   - Fixed `hero01_promenade_archway` heading (`90 -> 270`, `pos: 1646, -2600, dy: 3.0`) to frame the symmetrical red-sandstone ghat steps and promenade archway dead-center.
+   - Re-captured **48 fresh Pass-3 frames** (16 impacted cameras × 3 ToDs), refreshed all **10 before/after pairs**, updated `fleet/part5/w5/vision-ledger.jsonl` (156/156 PASS) and `evidence-index.json`, and verified all updated views via native vision.
+   - Final QA: `qa_zones.py --zone z08` **PASS (4,586 placements, 0 errors, 2 warnings)**; `qa_objects.py` **PASS**; `qa_textures.py` **PASS**; `grade_z08.py` **0 buried road segments (`Bmid=0, Ball=0`), 0 legacy footpaths (`fpF=0`)**.
