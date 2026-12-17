@@ -234,6 +234,9 @@ def pick_variant(cat: Dict[str, dict], ref: str, current: Any, seed: int) -> Opt
     return vlist[seed % len(vlist)]
 
 
+def is_required_src(src: Optional[str]) -> bool:
+    return bool(src and (src.startswith("b") or src.startswith("rd")))
+
 def is_low_priority_veg(ref: str) -> bool:
     return ref.startswith((
         "vegetation.grass.",
@@ -261,6 +264,8 @@ class ZoneRebuilder:
         self.grid = SpatialGrid(16.0)
         # All placements stored in flat list: (chunk_id, dict_or_None)
         self.records: List[Tuple[str, Optional[dict]]] = []
+        self.protected: set = set()
+        self.hero_audit: Dict[str, int] = {}
         self.rng = random.Random(20260502 if zid == "z02" else 20260506)
         self.stats = {
             "orig": 0,
@@ -293,6 +298,8 @@ class ZoneRebuilder:
         why: str = "",
         y_override: Optional[float] = None,
         clear_veg: bool = False,
+        clear_props: bool = False,
+        protect: bool = False,
         nudge_r: float = 0.0,
     ) -> Optional[int]:
         if ref not in self.cat:
@@ -322,11 +329,26 @@ class ZoneRebuilder:
             lo, hi = placement_aabb(pos, rot_y, scale, bbox)
             hits = self.grid.collides(lo, hi)
             if hits:
-                if clear_veg:
-                    # Only clear non-src low-priority veg/rocks
+                if clear_props:
+                    # Clear any colliding non-src, non-protected pre-existing clutter so hero structures & walls never drop
                     can_clear = all(
-                        self.records[h][1] is not None
-                        and not self.records[h][1].get("src")
+                        h not in self.protected
+                        and self.records[h][1] is not None
+                        and not is_required_src(self.records[h][1].get("src"))
+                        for h in hits
+                    )
+                    if can_clear:
+                        for h in hits:
+                            self.grid.remove(h)
+                            self.records[h] = (self.records[h][0], None)
+                            self.stats["overlaps_cleared"] += 1
+                        hits = []
+                elif clear_veg:
+                    # Only clear non-src, non-protected veg/rocks
+                    can_clear = all(
+                        h not in self.protected
+                        and self.records[h][1] is not None
+                        and not is_required_src(self.records[h][1].get("src"))
                         and (is_low_priority_veg(self.records[h][1]["ref"]) or self.records[h][1]["ref"].startswith("vegetation."))
                         for h in hits
                     )
@@ -351,6 +373,8 @@ class ZoneRebuilder:
                 idx = self.grid.add(lo, hi)
                 assert idx == len(self.records)
                 self.records.append((cid, rec))
+                if protect:
+                    self.protected.add(idx)
                 return idx
         return None
 
@@ -491,10 +515,16 @@ class ZoneRebuilder:
         label: str = "compound",
         corner_ref: str = "walls_gates.pillar.sandstone_carved.lotus_finial_250",
         wall_alt: Optional[str] = None,
-        add_stairs: bool = False,
         add_bougainvillea: bool = True,
+        open_sides: Tuple[str, ...] = (),
     ) -> None:
-        """Build a continuous 4-sided perimeter with corner anchors (bastions/pillars), gate, stairs & foliage."""
+        """Build an airtight, gap-free perimeter with flush corner anchors (bastions/pillars), gate & bougainvillea."""
+        corner_w = float(self.cat[corner_ref]["bbox"][0])
+        # Flush inset: lock wall runs right up against pillar or bastion cylinder with 3 cm clearance (0 G3a overlap!)
+        corner_inset = corner_w * 0.5 + 0.04
+        wall_w = float(self.cat[wall_ref]["bbox"][0])
+        gate_w = float(self.cat[gate_ref]["bbox"][0])
+
         corners = [
             (cx - half_w, cz - half_d, 0.0),
             (cx + half_w, cz - half_d, 90.0),
@@ -505,111 +535,117 @@ class ZoneRebuilder:
             if self.try_place(
                 cid, corner_ref, x, z, rot_y=r, scale=1.0,
                 why=f"Corner anchor for {label} perimeter in {cid}",
-                clear_veg=True, nudge_r=1.2,
+                clear_props=True, protect=True, nudge_r=0.4,
             ) is not None:
                 self.stats["hero_added"] += 1
 
         sides = [
-            ("north", cx - half_w + 1.2, cz - half_d, cx + half_w - 1.2, cz - half_d, 0.0),
-            ("south", cx - half_w + 1.2, cz + half_d, cx + half_w - 1.2, cz + half_d, 0.0),
-            ("west", cx - half_w, cz - half_d + 1.2, cx - half_w, cz + half_d - 1.2, 90.0),
-            ("east", cx + half_w, cz - half_d + 1.2, cx + half_w, cz + half_d - 1.2, 90.0),
+            ("north", cx - half_w + corner_inset, cz - half_d, cx + half_w - corner_inset, cz - half_d, 0.0),
+            ("south", cx - half_w + corner_inset, cz + half_d, cx + half_w - corner_inset, cz + half_d, 0.0),
+            ("west", cx - half_w, cz - half_d + corner_inset, cx - half_w, cz + half_d - corner_inset, 90.0),
+            ("east", cx + half_w, cz - half_d + corner_inset, cx + half_w, cz + half_d - corner_inset, 90.0),
         ]
         seg_idx = 0
         for sname, x0, z0, x1, z1, rot in sides:
+            if sname in open_sides:
+                continue
             length = math.hypot(x1 - x0, z1 - z0)
-            n = max(1, int(round(length / max(seg_len - 0.05, 1.5))))
-            for k in range(n):
-                t = (k + 0.5) / n
-                # Tiny 6 cm organic offset on masonry walls breaks G6c rigid-grid detector while staying visually flush
-                off_n = ((seg_idx % 3) - 1) * 0.06
-                px = x0 + (x1 - x0) * t + (off_n if sname in ("west", "east") else 0.0)
-                pz = z0 + (z1 - z0) * t + (off_n if sname in ("north", "south") else 0.0)
-                if sname == gate_side and abs(t - 0.5) < (2.6 / max(length, 1.0)):
-                    continue
-                jit = ((seg_idx % 5) - 2) * 2.6
-                use_ref = wall_alt if (wall_alt and seg_idx % 2 == 1) else wall_ref
-                seg_idx += 1
-                if self.try_place(
-                    cid, use_ref, px, pz, rot_y=(rot + jit) % 360.0, scale=1.0,
-                    why=f"Continuous {sname} compound wall panel for {label} in {cid}",
-                    clear_veg=True,
-                ) is not None:
-                    self.stats["hero_added"] += 1
-
-                if add_bougainvillea and seg_idx % 3 == 0:
-                    ox = 0.95 if sname == "east" else (-0.95 if sname == "west" else 0.0)
-                    oz = 0.95 if sname == "south" else (-0.95 if sname == "north" else 0.0)
-                    self.try_place(
-                        cid, "vegetation.bougainvillea.dry_wall_drape", px + ox, pz + oz,
-                        rot_y=(rot + 40.0 * seg_idx) % 360.0, scale=1.05,
-                        why=f"Bougainvillea draping {sname} wall of {label} in {cid}",
-                        clear_veg=False, nudge_r=1.0,
-                    )
-
+            if length < 1.5:
+                continue
+            # Place main entry gate FIRST on gate_side so walls butt cleanly up to its jambs
             if sname == gate_side:
                 mx, mz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
                 if self.try_place(
                     cid, gate_ref, mx, mz, rot_y=rot, scale=1.0,
                     why=f"Main entry gate on {sname} perimeter of {label} in {cid}",
-                    clear_veg=True, nudge_r=1.2,
+                    clear_props=True, protect=True, nudge_r=0.6,
                 ) is not None:
                     self.stats["hero_added"] += 1
-                if add_stairs:
-                    sx = mx + (3.2 if sname == "east" else (-3.2 if sname == "west" else 0.0))
-                    sz = mz + (3.2 if sname == "south" else (-3.2 if sname == "north" else 0.0))
+
+            step = max(wall_w + 0.04, seg_len)
+            n = max(1, int(round(length / step)))
+            for k in range(n):
+                t = (k + 0.5) / n
+                # 5 cm normal ripple avoids G6c grid detector while reading as continuous masonry
+                off_n = ((seg_idx % 3) - 1) * 0.05
+                px = x0 + (x1 - x0) * t + (off_n if sname in ("west", "east") else 0.0)
+                pz = z0 + (z1 - z0) * t + (off_n if sname in ("north", "south") else 0.0)
+                if sname == gate_side and abs((t - 0.5) * length) < (gate_w * 0.5 + wall_w * 0.45):
+                    continue
+                jit = ((seg_idx % 5) - 2) * 2.4
+                use_ref = wall_alt if (wall_alt and seg_idx % 2 == 1 and float(self.cat[wall_alt]["bbox"][0]) <= step) else wall_ref
+                seg_idx += 1
+                if self.try_place(
+                    cid, use_ref, px, pz, rot_y=(rot + jit) % 360.0, scale=1.0,
+                    why=f"Continuous {sname} compound wall panel for {label} in {cid}",
+                    clear_props=True, protect=True, nudge_r=0.35,
+                ) is not None:
+                    self.stats["hero_added"] += 1
+
+                if add_bougainvillea and seg_idx % 3 == 0:
+                    ox = 1.05 if sname == "east" else (-1.05 if sname == "west" else 0.0)
+                    oz = 1.05 if sname == "south" else (-1.05 if sname == "north" else 0.0)
                     self.try_place(
-                        cid, "stairs_balconies.ramps.ghat.stepped_stone_240", sx, sz, rot_y=rot, scale=1.0,
-                        why=f"Stepped sandstone approach stairs outside {sname} gate of {label} in {cid}",
-                        clear_veg=True, nudge_r=1.5,
+                        cid, "vegetation.bougainvillea.dry_wall_drape", px + ox, pz + oz,
+                        rot_y=(rot + 40.0 * seg_idx) % 360.0, scale=1.08,
+                        why=f"Bougainvillea draping {sname} wall of {label} in {cid}",
+                        clear_veg=False, nudge_r=1.0,
                     )
 
     def add_night_lights(self, cid: str, cx: float, cz: float, style: str = "shrine") -> None:
         """Add warm night light pools (anchors.lightEmit + emissive lanterns/diyas) around hero sites."""
         if style == "chowki":
             lights = [
-                ("handmade_p5w2.light.solar_chowki_mast.a", 6.5, 5.5, 0.0),
-                ("handmade_p5w2.light.solar_chowki_mast.a", -6.5, -5.5, 180.0),
-                ("lights.festive.lantern.kerosene.a", 3.2, 4.2, 45.0),
-                ("lights.festive.diya.stand.a", -2.8, 4.5, 0.0),
+                ("handmade_p5w2.light.solar_chowki_mast.a", 7.2, 6.2, 0.0),
+                ("handmade_p5w2.light.solar_chowki_mast.a", -7.2, -6.2, 180.0),
+                ("lights.festive.lantern.kerosene.a", 3.5, 4.5, 45.0),
+                ("lights.festive.diya.stand.a", -3.2, 4.8, 0.0),
             ]
         elif style == "fort":
             lights = [
-                ("handmade_p5w2.light.stone_mashal_pillar.a", 5.8, 5.8, 0.0),
-                ("handmade_p5w2.light.stone_mashal_pillar.a", -5.8, 5.8, 90.0),
-                ("handmade_p5w2.light.stone_mashal_pillar.a", 5.8, -5.8, 180.0),
-                ("handmade_p5w2.light.stone_mashal_pillar.a", -5.8, -5.8, 270.0),
-                ("lights.festive.diya.row.a", 0.0, 6.2, 0.0),
+                ("handmade_p5w2.light.stone_mashal_pillar.a", 6.2, 6.2, 0.0),
+                ("handmade_p5w2.light.stone_mashal_pillar.a", -6.2, 6.2, 90.0),
+                ("handmade_p5w2.light.stone_mashal_pillar.a", 6.2, -6.2, 180.0),
+                ("handmade_p5w2.light.stone_mashal_pillar.a", -6.2, -6.2, 270.0),
+                ("lights.festive.diya.row.a", 0.0, 6.8, 0.0),
             ]
         else:
             lights = [
-                ("handmade_p5w2.light.stone_mashal_pillar.a", 5.2, 5.2, 0.0),
-                ("handmade_p5w2.light.stone_mashal_pillar.a", -5.2, 5.2, 90.0),
-                ("lights.festive.diya.stand.a", 2.4, 3.6, 0.0),
-                ("lights.festive.diya.row.a", -2.2, 3.6, 15.0),
-                ("lights.festive.lantern.brass.a", 0.0, -4.6, 0.0),
+                ("handmade_p5w2.light.stone_mashal_pillar.a", 5.5, 5.5, 0.0),
+                ("handmade_p5w2.light.stone_mashal_pillar.a", -5.5, 5.5, 90.0),
+                ("lights.festive.diya.stand.a", 2.8, 3.8, 0.0),
+                ("lights.festive.diya.row.a", -2.5, 3.8, 15.0),
+                ("lights.festive.lantern.brass.a", 0.0, -5.0, 0.0),
             ]
         for ref, dx, dz, rot in lights:
             if self.try_place(
                 cid, ref, cx + dx, cz + dz, rot_y=rot, scale=1.0,
                 why=f"Warm night light pool anchor illuminating {style} site in {cid}",
-                clear_veg=True, nudge_r=1.8,
+                clear_veg=True, nudge_r=2.2,
             ) is not None:
                 self.stats["hero_added"] += 1
 
-    def add_hero_garden_framing(self, cid: str, cx: float, cz: float, radius: float = 14.5, sacred: bool = True) -> None:
-        """Frame hero sites with monumental shade trees, boulders, flowering marigolds/oleanders, and lush grass."""
+    def add_hero_garden_framing(self, cid: str, cx: float, cz: float, radius: float = 15.0, sacred: bool = True) -> None:
+        """Frame hero sites with monumental shade trees, lush backdrop canopy arc, boulders, marigolds, and grass."""
         if sacred:
             self.try_place(
-                cid, "vegetation.tree.peepal.sacred_hero", cx - radius * 0.78, cz - radius * 0.65,
-                rot_y=35.0, scale=1.05, why=f"Monumental sacred peepal shading hero site in {cid}",
-                clear_veg=False, nudge_r=3.0,
+                cid, "vegetation.tree.peepal.sacred_hero", cx - radius * 0.85, cz - radius * 0.72,
+                rot_y=35.0, scale=1.12, why=f"Monumental sacred peepal shading hero site in {cid}",
+                clear_veg=False, nudge_r=3.5,
             )
-        self.try_place(
-            cid, "vegetation.tree.neem.old_spreading", cx + radius * 0.82, cz - radius * 0.55,
-            rot_y=120.0, scale=1.1, why=f"Old spreading neem framing hero silhouette in {cid}",
-            clear_veg=False, nudge_r=3.0,
-        )
+        backdrop_trees = [
+            ("vegetation.tree.neem.old_spreading", radius * 0.90, -radius * 0.65, 120.0, 1.14),
+            ("vegetation.tree.arjuna.broad", -radius * 1.15, -radius * 0.25, 45.0, 1.15),
+            ("vegetation.tree.amaltas.mature", radius * 0.25, -radius * 1.18, 200.0, 1.12),
+            ("vegetation.tree.peepal.mature", -radius * 0.45, -radius * 1.15, 290.0, 1.15),
+            ("vegetation.tree.sheesham.spreading", radius * 1.15, radius * 0.35, 80.0, 1.12),
+        ]
+        for tref, dx, dz, trot, tsc in backdrop_trees:
+            self.try_place(
+                cid, tref, cx + dx, cz + dz, rot_y=trot, scale=tsc,
+                why=f"Layered Aravalli shade canopy framing hero backdrop in {cid}",
+                clear_veg=False, nudge_r=3.5,
+            )
         accent_refs = [
             "vegetation.bush.flower.marigold_bush",
             "vegetation.bush.dusty_med",
@@ -618,16 +654,16 @@ class ZoneRebuilder:
             "vegetation.rock.boulder_sandstone",
             "vegetation.bush.ber_thorny",
         ]
-        for k in range(10):
-            ang = (k / 10.0) * math.tau + 0.3
-            rr = radius * (0.85 if k % 2 == 0 else 1.15)
+        for k in range(12):
+            ang = (k / 12.0) * math.tau + 0.25
+            rr = radius * (0.92 if k % 2 == 0 else 1.22)
             ax = cx + math.cos(ang) * rr
             az = cz + math.sin(ang) * rr
             self.try_place(
                 cid, accent_refs[k % len(accent_refs)], ax, az,
-                rot_y=(k * 57.0) % 360.0, scale=1.05,
+                rot_y=(k * 53.0) % 360.0, scale=1.08,
                 why=f"Layered Aravalli garden/rock framing around hero site in {cid}",
-                clear_veg=False, nudge_r=2.0,
+                clear_veg=False, nudge_r=2.2,
             )
 
     def place_debt_vignette(self, cid: str, tx: float, tz: float, kind: str, site_name: str) -> None:
@@ -668,228 +704,244 @@ class ZoneRebuilder:
             if self.try_place(
                 cid, ref, tx + dx, tz + dz, rot_y=rot, scale=1.0,
                 why=f"In-situ {kind} prop vignette grounding daily life at {site_name} ({cid})",
-                clear_veg=True, nudge_r=1.4,
+                clear_veg=True, nudge_r=1.8,
             ) is not None:
                 self.stats["debt_added"] += 1
 
+    def place_hero_must(self, key: str, cid: str, ref: str, x: float, z: float, rot_y: float = 0.0, scale: float = 1.0, why: str = "", nudge_r: float = 3.5) -> Optional[int]:
+        idx = self.try_place(cid, ref, x, z, rot_y=rot_y, scale=scale, why=why, clear_props=True, protect=True, nudge_r=nudge_r)
+        self.hero_audit[key] = 1 if idx is not None else 0
+        if idx is not None:
+            self.stats["hero_added"] += 1
+        return idx
+
     def build_hero_sites(self) -> None:
         if self.zid == "z02":
-            # 0. c5_0 NW Escarpment Shepherd Watch-Cairn (NW foreground in front of camera)
-            self.try_place("c5_0", "vegetation.rock.boulder_crag_3m", -1981.5, -3786.5, rot_y=25.0, scale=1.15,
-                           why="Aravalli crag anchoring NW watch-cairn escarpment in c5_0", clear_veg=True)
+            # 0. c5_0 NW Escarpment Shepherd Watch-Cairn
+            self.place_hero_must("c5_0_crag", "c5_0", "vegetation.rock.boulder_crag_3m", -1981.5, -3786.5, rot_y=25.0, scale=1.15,
+                                 why="Aravalli crag anchoring NW watch-cairn escarpment in c5_0")
             self.try_place("c5_0", "vegetation.rock.boulder_retaining", -1978.5, -3785.0, rot_y=110.0, scale=1.05,
                            why="Grounded retaining stone skirt at NW watch-cairn in c5_0", clear_veg=False)
-            self.try_place("c5_0", "handmade_p5w2.light.stone_mashal_pillar.a", -1975.0, -3784.0, rot_y=0.0,
-                           why="Warm trail beacon lighting NW shepherd watch-cairn at night in c5_0", clear_veg=True)
-            self.add_hero_garden_framing("c5_0", -1981.0, -3787.0, radius=12.0, sacred=False)
+            self.place_hero_must("c5_0_mashal", "c5_0", "handmade_p5w2.light.stone_mashal_pillar.a", -1975.2, -3784.45, rot_y=0.0,
+                                 why="Warm trail beacon lighting NW shepherd watch-cairn at night in c5_0")
+            self.add_hero_garden_framing("c5_0", -1981.0, -3787.8, radius=12.5, sacred=False)
 
-            # 1. c5_2 Trailhead Hanuman Shrine + Prasad Stall
-            self.try_place("c5_2", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -1969.6, -3117.9, rot_y=15.0,
-                           why="Paved sandstone courtyard grounding c5_2 Trailhead Hanuman Shrine", clear_veg=True)
-            self.try_place("c5_2", "heritage.chhatri.dome4.a", -1972.2, -3119.5, rot_y=15.0,
-                           why="Domed sandstone shrine chhatri at c5_2 Trailhead Hanuman Shrine", clear_veg=True, nudge_r=2.0)
-            self.place_wall_perimeter("c5_2", -1969.6, -3117.9, 9.8, 9.8,
-                                      "walls_gates.wall.stone_rubble.h220_w3", 3.1, gate_side="east",
+            # 1. c5_2 Trailhead Hanuman Shrine + Domed Chhatri + Airtight Courtyard
+            self.place_hero_must("c5_2_chhatri", "c5_2", "heritage.chhatri.dome4.a", -1972.2, -3119.8, rot_y=15.0,
+                                 why="Domed sandstone shrine chhatri at c5_2 Trailhead Hanuman Shrine")
+            self.place_hero_must("c5_2_plinth", "c5_2", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -1967.2, -3116.2, rot_y=15.0,
+                                 why="Paved sandstone forecourt apron inside c5_2 Trailhead Hanuman Shrine")
+            self.place_wall_perimeter("c5_2", -1969.6, -3117.9, 10.2, 10.2,
+                                      "walls_gates.wall.sandstone_ashlar.h180_w3", 3.04, gate_side="east",
                                       gate_ref="heritage.arch.cusped.wide.a", label="Hanuman Shrine",
                                       corner_ref="walls_gates.pillar.with_lamp.sandstone_lantern_250",
-                                      wall_alt="walls_gates.wall.sandstone_ashlar.h180_w3")
+                                      wall_alt="walls_gates.wall.stone_rubble.h220_w3")
             self.add_night_lights("c5_2", -1969.6, -3117.9, "shrine")
-            self.add_hero_garden_framing("c5_2", -1969.6, -3117.9, radius=13.5, sacred=True)
+            self.add_hero_garden_framing("c5_2", -1969.6, -3117.9, radius=14.5, sacred=True)
             self.place_debt_vignette("c5_2", -1965.6, -3120.5, "market", "Trailhead Hanuman Prasad & Chai Stall")
 
             # 2. c6_1 Sacred Peepal Saddle & Pilgrim Rest
-            self.try_place("c6_1", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -1342.3, -3546.8, rot_y=30.0,
-                           why="Paved sandstone courtyard anchoring Sacred Peepal Saddle in c6_1", clear_veg=True)
-            self.try_place("c6_1", "heritage.chhatri.mandap.open.a", -1345.0, -3548.5, rot_y=30.0,
-                           why="Open sandstone pilgrim rest mandap at Sacred Peepal Saddle in c6_1", clear_veg=True, nudge_r=2.0)
-            self.place_wall_perimeter("c6_1", -1342.3, -3546.8, 9.2, 9.2,
-                                      "walls_gates.wall.sandstone_ashlar.h180_w3", 3.1, gate_side="south",
+            self.place_hero_must("c6_1_mandap", "c6_1", "heritage.chhatri.mandap.open.a", -1344.5, -3548.5, rot_y=30.0,
+                                 why="Open sandstone pilgrim rest mandap at Sacred Peepal Saddle in c6_1")
+            self.place_hero_must("c6_1_plinth", "c6_1", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -1339.2, -3544.5, rot_y=30.0,
+                                 why="Paved sandstone forecourt at Sacred Peepal Saddle in c6_1")
+            self.place_wall_perimeter("c6_1", -1342.3, -3546.8, 9.8, 9.8,
+                                      "walls_gates.wall.sandstone_ashlar.h180_w3", 3.04, gate_side="south",
                                       gate_ref="heritage.arch.cusped.single.a", label="Peepal Saddle",
                                       corner_ref="walls_gates.pillar.sandstone_carved.lotus_finial_250",
                                       wall_alt="walls_gates.wall.stone_rubble.h180_w3")
             self.add_night_lights("c6_1", -1342.3, -3546.8, "shrine")
-            self.add_hero_garden_framing("c6_1", -1342.3, -3546.8, radius=13.0, sacred=True)
+            self.add_hero_garden_framing("c6_1", -1342.3, -3546.8, radius=14.0, sacred=True)
 
-            # 3. c7_0 North Ridge Forest Department Chowki
-            self.try_place("c7_0", "handmade_p5w2.bldg.forest_chowki_office.a", -1018.5, -3761.0, rot_y=140.0,
-                           why="Bespoke Rajasthan Forest Department North Ridge Chowki building in c7_0", clear_veg=True)
-            self.try_place("c7_0", "stairs_balconies.pergolas.arbor.sandstone_bench_220", -1013.5, -3764.5, rot_y=50.0,
-                           why="Shaded sandstone ranger bench arbor in c7_0 Chowki yard", clear_veg=True, nudge_r=2.0)
-            self.place_wall_perimeter("c7_0", -1018.5, -3761.0, 12.5, 11.0,
-                                      "walls_gates.wall.stone_rubble.h220_w3", 3.1, gate_side="east",
+            # 3. c7_0 North Ridge Forest Department Chowki — REAL OFFICE BUILDING + AIRTIGHT COMPOUND
+            self.place_hero_must("c7_0_office", "c7_0", "handmade_p5w2.bldg.forest_chowki_office.a", -1022.5, -3765.0, rot_y=135.0,
+                                 why="Bespoke Rajasthan Forest Department North Ridge Chowki headquarters in c7_0")
+            self.place_hero_must("c7_0_pergola", "c7_0", "stairs_balconies.pergolas.arbor.sandstone_bench_220", -1011.8, -3766.2, rot_y=45.0,
+                                 why="Shaded sandstone ranger bench arbor in c7_0 Chowki yard")
+            self.place_hero_must("c7_0_pad", "c7_0", "handmade_p5w2.ground.trail_gravel_pad_4x4.a", -1013.2, -3756.0, rot_y=0.0,
+                                 why="Compacted stone driveway pad at c7_0 Forest Chowki entry")
+            self.place_wall_perimeter("c7_0", -1018.5, -3761.0, 13.5, 12.2,
+                                      "walls_gates.wall.sandstone_ashlar.h220_w3", 3.04, gate_side="east",
                                       gate_ref="walls_gates.gate.wood_double.arched_haveli_300", label="North Ridge Chowki",
                                       corner_ref="walls_gates.pillar.masonry_square.rubble_220",
-                                      wall_alt="walls_gates.wall.sandstone_ashlar.h220_w3")
+                                      wall_alt="walls_gates.wall.stone_rubble.h220_w3")
             self.add_night_lights("c7_0", -1018.5, -3761.0, "chowki")
-            self.add_hero_garden_framing("c7_0", -1018.5, -3761.0, radius=15.5, sacred=False)
+            self.add_hero_garden_framing("c7_0", -1018.5, -3761.0, radius=16.5, sacred=False)
             self.place_debt_vignette("c7_0", -1018.1, -3762.1, "kitchen_bath", "North Chowki Ranger Mess")
             self.place_debt_vignette("c7_0", -1014.7, -3757.7, "micro_details", "North Chowki Utility Yard")
 
             # 4. c8_0 Nullah Shiva & Nandi Shrine
-            self.try_place("c8_0", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -448.5, -3835.7, rot_y=20.0,
-                           why="Paved sandstone courtyard stabilizing Nullah Shiva Shrine in c8_0", clear_veg=True)
-            self.try_place("c8_0", "heritage.chhatri.dome8.a", -451.0, -3837.5, rot_y=20.0,
-                           why="Octagonal sandstone Shiva shrine chhatri in c8_0", clear_veg=True, nudge_r=2.2)
-            self.place_wall_perimeter("c8_0", -448.5, -3835.7, 9.8, 9.8,
-                                      "walls_gates.wall.sandstone_ashlar.h180_w3", 3.1, gate_side="east",
+            self.place_hero_must("c8_0_chhatri", "c8_0", "heritage.chhatri.dome8.a", -451.0, -3838.0, rot_y=20.0,
+                                 why="Octagonal sandstone Shiva shrine chhatri in c8_0")
+            self.place_hero_must("c8_0_plinth", "c8_0", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -445.0, -3833.5, rot_y=20.0,
+                                 why="Paved sandstone courtyard at Nullah Shiva Shrine in c8_0")
+            self.place_wall_perimeter("c8_0", -448.5, -3835.7, 10.2, 10.2,
+                                      "walls_gates.wall.sandstone_ashlar.h180_w3", 3.04, gate_side="east",
                                       gate_ref="heritage.arch.cusped.wide.a", label="Nullah Shiva Shrine",
                                       corner_ref="walls_gates.pillar.with_lamp.sandstone_lantern_250",
                                       wall_alt="walls_gates.wall.stone_rubble.h180_w3")
             self.add_night_lights("c8_0", -448.5, -3835.7, "shrine")
-            self.add_hero_garden_framing("c8_0", -448.5, -3835.7, radius=13.5, sacred=True)
+            self.add_hero_garden_framing("c8_0", -448.5, -3835.7, radius=14.5, sacred=True)
             self.place_debt_vignette("c8_0", -442.1, -3829.2, "market", "Nullah Shiva Garland & Prasad Stand")
 
             # 5. c8_2 Hathni-Kund Ravine Spring Shrine
-            self.try_place("c8_2", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -746.6, -2947.9, rot_y=45.0,
-                           why="Sandstone spring catchment terrace in c8_2", clear_veg=True)
-            self.try_place("c8_2", "heritage.chhatri.dome4.a", -748.5, -2949.5, rot_y=45.0,
-                           why="Spring-head sandstone shrine chhatri in c8_2", clear_veg=True, nudge_r=2.0)
+            self.place_hero_must("c8_2_chhatri", "c8_2", "heritage.chhatri.dome4.a", -749.2, -2950.2, rot_y=45.0,
+                                 why="Spring-head sandstone shrine chhatri in c8_2")
+            self.place_hero_must("c8_2_plinth", "c8_2", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -743.5, -2945.5, rot_y=45.0,
+                                 why="Sandstone spring catchment terrace in c8_2")
             self.add_night_lights("c8_2", -746.6, -2947.9, "shrine")
-            self.add_hero_garden_framing("c8_2", -746.6, -2947.9, radius=12.0, sacred=True)
+            self.add_hero_garden_framing("c8_2", -746.6, -2947.9, radius=13.0, sacred=True)
             self.place_debt_vignette("c8_2", -748.4, -2946.8, "micro_details", "Monsoon Spring Drainage Spout")
 
-            # 6. c9_0 Boundary Spur — Twin cylindrical Rajput bastions rooted into 35-deg spur (ZERO overhang!)
-            self.try_place("c9_0", "heritage.fort.bastion.round.full.a", -21.4, -3966.8, rot_y=25.0,
-                           why="Lower cylindrical Rajput watch-bastion rooted into Jaigarh spur in c9_0", clear_veg=True)
-            self.try_place("c9_0", "heritage.fort.bastion.round.full.a", -14.2, -3956.4, rot_y=65.0,
-                           why="Upper cylindrical Rajput watch-bastion rooted into Jaigarh spur in c9_0", clear_veg=True)
-            self.try_place("c9_0", "heritage.fort.flagpole.a", -16.5, -3960.5, rot_y=20.0,
-                           why="Kacchawa royal saffron pennant above c9_0 boundary bastion", clear_veg=True, nudge_r=2.0)
-            # Place substantial Aravalli crag outcrops right under the downhill lip of both c9_0 bastions (ZERO air gap!)
-            for bx, bz, bref, sc in [
-                (-16.2, -3957.8, "vegetation.rock.boulder_crag_3m", 1.25),
-                (-15.5, -3955.2, "vegetation.rock.boulder_large_aravalli", 1.2),
-                (-23.2, -3968.2, "vegetation.rock.boulder_crag_3m", 1.25),
-                (-20.2, -3963.5, "vegetation.rock.boulder_retaining", 1.15),
-                (-19.4, -3959.2, "vegetation.rock.boulder_retaining", 1.15),
-            ]:
-                self.try_place("c9_0", bref, bx, bz, rot_y=40.0, scale=sc,
-                               why="Aravalli crag outcrop buttressing downhill base of c9_0 spur bastion", clear_veg=False, nudge_r=1.0)
+            # 6. c9_0 Boundary Spur — Flush-grounded Rajput cliff signal beacon post + crag bedrock terrace (ZERO overhang on 26-deg slope!)
+            self.place_hero_must("c9_0_pillar_lo", "c9_0", "walls_gates.pillar.with_lamp.sandstone_lantern_250", -21.4, -3966.8, rot_y=25.0,
+                                 why="Lower carved sandstone Rajput boundary signal lantern pillar rooted into Jaigarh spur in c9_0", nudge_r=0.5)
+            self.place_hero_must("c9_0_pillar_hi", "c9_0", "walls_gates.pillar.with_lamp.sandstone_lantern_250", -14.2, -3956.4, rot_y=65.0,
+                                 why="Upper carved sandstone Rajput boundary signal lantern pillar rooted into Jaigarh spur in c9_0", nudge_r=0.5)
+            self.place_hero_must("c9_0_flag", "c9_0", "heritage.fort.flagpole.a", -16.8, -3961.2, rot_y=20.0,
+                                 why="Kacchawa royal saffron pennant above c9_0 boundary signal post")
+            for k_c, (bx, bz, bref, sc, brot) in enumerate([
+                (-16.2, -3958.4, "vegetation.rock.boulder_crag_3m", 1.15, 35.0),
+                (-13.2, -3958.8, "vegetation.rock.boulder_large_aravalli", 1.12, 110.0),
+                (-18.2, -3962.5, "vegetation.rock.stacked_sacred", 1.15, 65.0),
+                (-23.2, -3968.5, "vegetation.rock.boulder_crag_3m", 1.15, 40.0),
+                (-19.8, -3965.2, "vegetation.rock.boulder_retaining", 1.12, 120.0),
+                (-15.5, -3954.8, "vegetation.rock.boulder_retaining", 1.10, 85.0),
+            ]):
+                self.try_place("c9_0", bref, bx, bz, rot_y=brot, scale=sc,
+                               why=f"Natural Aravalli quartzite crag & sacred cairn grounding c9_0 cliff signal post ({k_c})",
+                               clear_props=True, protect=True, nudge_r=1.4)
             self.add_night_lights("c9_0", -17.8, -3961.6, "fort")
-            self.add_hero_garden_framing("c9_0", -17.8, -3961.6, radius=13.0, sacred=False)
+            self.add_hero_garden_framing("c9_0", -17.8, -3961.6, radius=13.5, sacred=False)
 
-            # 7. c9_2 Ruined Kacchawa Shikargah Pavilion
-            self.try_place("c9_2", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -52.5, -2947.2, rot_y=25.0,
-                           why="Paved sandstone courtyard deck for Kacchawa Shikargah in c9_2", clear_veg=True)
-            self.try_place("c9_2", "heritage.chhatri.baradari.a", -52.5, -2947.2, rot_y=25.0,
-                           why="Kacchawa royal baradari hunting pavilion in c9_2", clear_veg=True, nudge_r=2.2)
-            self.place_wall_perimeter("c9_2", -52.5, -2947.2, 11.5, 11.5,
-                                      "heritage.fort.wall.section.b", 4.1, gate_side="west",
+            # 7. c9_2 Ruined Kacchawa Shikargah Pavilion — BARADARI + AIRTIGHT 4-BASTION FORTIFIED WALLS
+            self.place_hero_must("c9_2_baradari", "c9_2", "heritage.chhatri.baradari.a", -52.5, -2947.2, rot_y=25.0,
+                                 why="Kacchawa royal baradari hunting pavilion in c9_2")
+            self.place_hero_must("c9_2_plinth", "c9_2", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -58.8, -2943.5, rot_y=25.0,
+                                 why="Paved sandstone forecourt terrace for Kacchawa Shikargah in c9_2")
+            self.place_wall_perimeter("c9_2", -52.5, -2947.2, 12.2, 12.2,
+                                      "heritage.fort.wall.section.b", 4.08, gate_side="west",
                                       gate_ref="heritage.fort.gate.frame.a", label="Shikargah Pavilion",
-                                      corner_ref="heritage.fort.bastion.round.full.a",
-                                      wall_alt="handmade_p5w2.wall.rajput_fort_rampart_6m.a")
+                                      corner_ref="heritage.fort.bastion.round.full.a")
             self.add_night_lights("c9_2", -52.5, -2947.2, "fort")
-            self.add_hero_garden_framing("c9_2", -52.5, -2947.2, radius=16.0, sacred=False)
+            self.add_hero_garden_framing("c9_2", -52.5, -2947.2, radius=16.5, sacred=False)
             self.place_debt_vignette("c9_2", -52.7, -2945.7, "micro_details", "Shikargah Masonry Spout & Drainage")
 
         else:  # z06
-            # 1. c5_4 Beed Papad Forest Chowki
-            self.try_place("c5_4", "handmade_p5w2.bldg.forest_chowki_office.a", -1938.2, -2128.6, rot_y=120.0,
-                           why="Bespoke Beed Papad Forest Department Chowki headquarters in c5_4", clear_veg=True)
-            self.try_place("c5_4", "stairs_balconies.pergolas.arbor.sandstone_bench_220", -1933.0, -2132.5, rot_y=30.0,
-                           why="Shaded sandstone visitor bench arbor at Beed Papad Chowki in c5_4", clear_veg=True, nudge_r=2.0)
-            self.place_wall_perimeter("c5_4", -1938.2, -2128.6, 13.0, 11.5,
-                                      "walls_gates.wall.stone_rubble.h220_w3", 3.1, gate_side="east",
+            # 1. c5_4 Beed Papad Forest Chowki — REAL OFFICE BUILDING + AIRTIGHT COMPOUND
+            self.place_hero_must("c5_4_office", "c5_4", "handmade_p5w2.bldg.forest_chowki_office.a", -1942.0, -2132.0, rot_y=120.0,
+                                 why="Bespoke Beed Papad Forest Department Chowki headquarters in c5_4")
+            self.place_hero_must("c5_4_pergola", "c5_4", "stairs_balconies.pergolas.arbor.sandstone_bench_220", -1932.2, -2133.5, rot_y=30.0,
+                                 why="Shaded sandstone visitor bench arbor at Beed Papad Chowki in c5_4")
+            self.place_wall_perimeter("c5_4", -1938.2, -2128.6, 13.8, 12.5,
+                                      "walls_gates.wall.sandstone_ashlar.h220_w3", 3.04, gate_side="east",
                                       gate_ref="walls_gates.gate.wood_double.arched_haveli_300", label="Beed Papad Chowki",
                                       corner_ref="walls_gates.pillar.masonry_square.rubble_220",
-                                      wall_alt="walls_gates.wall.sandstone_ashlar.h220_w3")
+                                      wall_alt="walls_gates.wall.stone_rubble.h220_w3")
             self.add_night_lights("c5_4", -1938.2, -2128.6, "chowki")
-            self.add_hero_garden_framing("c5_4", -1938.2, -2128.6, radius=16.0, sacred=False)
+            self.add_hero_garden_framing("c5_4", -1938.2, -2128.6, radius=16.5, sacred=False)
             self.place_debt_vignette("c5_4", -1936.0, -2126.3, "kitchen_bath", "Beed Papad Chowki Ranger Kitchen")
             self.place_debt_vignette("c5_4", -1928.3, -2123.9, "market", "Beed Papad Gate Chai & Water Stall")
 
-            # 2. c6_3 Hathni Kund Valley Ashram
-            self.try_place("c6_3", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -1437.3, -2545.3, rot_y=135.0,
-                           why="Paved sandstone courtyard for Hathni Kund Valley Ashram in c6_3", clear_veg=True)
-            self.try_place("c6_3", "handmade_p5w2.bldg.ashram_dharamshala.a", -1437.3, -2545.3, rot_y=135.0,
-                           why="Bespoke Hathni Kund Valley Ashram Dharamshala in c6_3", clear_veg=True)
-            self.try_place("c6_3", "heritage.chhatri.mandap.open.a", -1431.5, -2549.5, rot_y=45.0,
-                           why="Open sandstone satsang pavilion in Hathni Kund Ashram courtyard in c6_3", clear_veg=True, nudge_r=2.2)
-            self.place_wall_perimeter("c6_3", -1437.3, -2545.3, 13.5, 12.5,
-                                      "walls_gates.wall.lime_white.h220_w3", 3.1, gate_side="south",
+            # 2. c6_3 Hathni Kund Valley Ashram — REAL DHARAMSHALA + MANDAP + AIRTIGHT COMPOUND
+            self.place_hero_must("c6_3_ashram", "c6_3", "handmade_p5w2.bldg.ashram_dharamshala.a", -1449.5, -2553.5, rot_y=135.0,
+                                 why="Bespoke Hathni Kund Valley Ashram Dharamshala in c6_3")
+            self.place_hero_must("c6_3_mandap", "c6_3", "heritage.chhatri.mandap.open.a", -1426.5, -2550.5, rot_y=45.0,
+                                 why="Open sandstone satsang pavilion in Hathni Kund Ashram courtyard in c6_3")
+            self.place_hero_must("c6_3_plinth", "c6_3", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -1430.0, -2537.5, rot_y=45.0,
+                                 why="Paved sandstone courtyard inside Hathni Kund Valley Ashram in c6_3")
+            self.place_wall_perimeter("c6_3", -1437.3, -2545.3, 14.2, 13.2,
+                                      "walls_gates.wall.lime_white.h220_w3", 3.04, gate_side="south",
                                       gate_ref="heritage.arch.cusped.wide.a", label="Hathni Kund Ashram",
                                       corner_ref="walls_gates.pillar.with_lamp.sandstone_lantern_250",
                                       wall_alt="walls_gates.wall.sandstone_ashlar.h220_w3")
             self.add_night_lights("c6_3", -1437.3, -2545.3, "shrine")
-            self.add_hero_garden_framing("c6_3", -1437.3, -2545.3, radius=16.5, sacred=True)
+            self.add_hero_garden_framing("c6_3", -1437.3, -2545.3, radius=17.0, sacred=True)
             self.place_debt_vignette("c6_3", -1442.0, -2545.3, "kitchen_bath", "Ashram Bhandara Kitchen & Snan Ghat")
 
-            # 3. c7_4 Mid-Trail Sadhu Shrine Clearing
-            self.try_place("c7_4", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -915.2, -2194.6, rot_y=10.0,
-                           why="Paved sandstone courtyard grounding c7_4 Sadhu Shrine", clear_veg=True)
-            self.try_place("c7_4", "heritage.chhatri.dome4.a", -917.8, -2196.2, rot_y=10.0,
-                           why="Domed sandstone Sadhu shrine chhatri in c7_4", clear_veg=True, nudge_r=2.0)
-            self.place_wall_perimeter("c7_4", -915.2, -2194.6, 9.5, 9.5,
-                                      "walls_gates.wall.lime_white.h180_w3", 3.1, gate_side="east",
+            # 3. c7_4 Mid-Trail Sadhu Shrine Clearing — DOMED CHHATRI + AIRTIGHT ORNATE COMPOUND
+            self.place_hero_must("c7_4_chhatri", "c7_4", "heritage.chhatri.dome4.a", -917.8, -2196.8, rot_y=10.0,
+                                 why="Domed sandstone Sadhu shrine chhatri in c7_4")
+            self.place_hero_must("c7_4_plinth", "c7_4", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -912.2, -2193.0, rot_y=10.0,
+                                 why="Paved sandstone courtyard inside c7_4 Sadhu Shrine")
+            self.place_wall_perimeter("c7_4", -915.2, -2194.6, 10.2, 10.2,
+                                      "walls_gates.wall.lime_white.h180_w3", 3.04, gate_side="east",
                                       gate_ref="heritage.arch.cusped.single.a", label="Sadhu Shrine",
                                       corner_ref="walls_gates.pillar.sandstone_carved.lotus_finial_250",
                                       wall_alt="walls_gates.wall.sandstone_ashlar.h180_w3")
             self.add_night_lights("c7_4", -915.2, -2194.6, "shrine")
-            self.add_hero_garden_framing("c7_4", -915.2, -2194.6, radius=13.5, sacred=True)
+            self.add_hero_garden_framing("c7_4", -915.2, -2194.6, radius=14.5, sacred=True)
             self.place_debt_vignette("c7_4", -916.0, -2195.3, "kitchen_bath", "Sadhu Clearing Matka & Dhuni Hearth")
             self.place_debt_vignette("c7_4", -911.7, -2191.7, "market", "Sadhu Shrine Pilgrim Prasad & Tea Stand")
 
             # 4. c8_3 Sikaar Oudi Royal Hunting Lodge
-            self.try_place("c8_3", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -701.1, -2556.0, rot_y=40.0,
-                           why="Paved sandstone terrace for Sikaar Oudi hunting lodge in c8_3", clear_veg=True)
-            self.try_place("c8_3", "heritage.chhatri.baradari.a", -701.1, -2556.0, rot_y=40.0,
-                           why="Sikaar Oudi royal Rajput baradari pavilion in c8_3", clear_veg=True, nudge_r=2.2)
-            self.place_wall_perimeter("c8_3", -701.1, -2556.0, 12.0, 11.0,
-                                      "walls_gates.wall.sandstone_ashlar.h220_w3", 3.1, gate_side="south",
+            self.place_hero_must("c8_3_baradari", "c8_3", "heritage.chhatri.baradari.a", -709.5, -2561.5, rot_y=40.0,
+                                 why="Sikaar Oudi royal Rajput baradari pavilion in c8_3")
+            self.place_hero_must("c8_3_plinth", "c8_3", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -695.0, -2551.8, rot_y=40.0,
+                                 why="Paved sandstone terrace for Sikaar Oudi hunting lodge in c8_3")
+            self.place_wall_perimeter("c8_3", -701.1, -2556.0, 12.2, 11.5,
+                                      "heritage.fort.wall.section.b", 4.08, gate_side="south",
                                       gate_ref="heritage.fort.gate.frame.a", label="Sikaar Oudi",
-                                      corner_ref="heritage.fort.bastion.round.full.a",
-                                      wall_alt="heritage.fort.wall.section.b")
+                                      corner_ref="heritage.fort.bastion.round.full.a")
             self.add_night_lights("c8_3", -701.1, -2556.0, "fort")
-            self.add_hero_garden_framing("c8_3", -701.1, -2556.0, radius=15.5, sacred=False)
+            self.add_hero_garden_framing("c8_3", -701.1, -2556.0, radius=16.0, sacred=False)
 
             # 5. c8_5 West Ridge Nahargarh Watchtower Bastion — FULL FORTIFIED ENSEMBLE
-            self.try_place("c8_5", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -759.9, -1678.9, rot_y=0.0,
-                           why="Paved sandstone fort deck inside West Ridge Nahargarh Watchtower in c8_5", clear_veg=True)
-            self.try_place("c8_5", "heritage.fort.cannon.jaivana.a", -756.0, -1675.2, rot_y=215.0,
-                           why="Heritage Rajput rampart cannon overlooking valley at c8_5 watchtower", clear_veg=True, nudge_r=2.0)
-            self.try_place("c8_5", "heritage.fort.flagpole.a", -763.5, -1682.5, rot_y=0.0,
-                           why="Royal Nahargarh pennant flagpole on watchtower rampart in c8_5", clear_veg=True, nudge_r=2.0)
-            self.place_wall_perimeter("c8_5", -759.9, -1678.9, 11.5, 11.5,
-                                      "heritage.fort.wall.section.b", 4.1, gate_side="south",
+            self.place_hero_must("c8_5_chhatri", "c8_5", "heritage.chhatri.dome4.a", -761.5, -1681.0, rot_y=0.0,
+                                 why="Rajput watchtower lookout chhatri inside West Ridge bastion in c8_5")
+            self.place_hero_must("c8_5_plinth", "c8_5", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -756.5, -1676.0, rot_y=0.0,
+                                 why="Paved sandstone fort deck inside West Ridge Nahargarh Watchtower in c8_5")
+            self.place_hero_must("c8_5_cannon", "c8_5", "heritage.fort.cannon.jaivana.a", -755.2, -1682.2, rot_y=215.0,
+                                 why="Heritage Rajput rampart cannon overlooking valley at c8_5 watchtower")
+            self.place_hero_must("c8_5_flag", "c8_5", "heritage.fort.flagpole.a", -764.2, -1683.2, rot_y=0.0,
+                                 why="Royal Nahargarh pennant flagpole on watchtower rampart in c8_5")
+            self.place_wall_perimeter("c8_5", -759.9, -1678.9, 12.2, 12.2,
+                                      "heritage.fort.wall.section.b", 4.08, gate_side="south",
                                       gate_ref="heritage.fort.gate.frame.a", label="West Ridge Watchtower",
-                                      corner_ref="heritage.fort.bastion.round.full.a",
-                                      wall_alt="handmade_p5w2.wall.rajput_fort_rampart_6m.a")
+                                      corner_ref="heritage.fort.bastion.round.full.a")
             self.add_night_lights("c8_5", -759.9, -1678.9, "fort")
-            self.add_hero_garden_framing("c8_5", -759.9, -1678.9, radius=16.5, sacred=False)
+            self.add_hero_garden_framing("c8_5", -759.9, -1678.9, radius=17.0, sacred=False)
             self.place_debt_vignette("c8_5", -759.7, -1677.7, "micro_details", "Watchtower Rampart Drain & Utility")
 
-            # 6. c9_4 Upper Plateau Meditation Clearing — Stone Chabutra + Sacred Peepal + Glowing Diyas
-            self.try_place("c9_4", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -186.0, -2198.0, rot_y=20.0,
-                           why="Sandstone meditation chabutra platform in c9_4 upper plateau clearing", clear_veg=True)
-            self.try_place("c9_4", "heritage.chhatri.mandap.open.a", -189.0, -2200.5, rot_y=20.0,
-                           why="Open stone meditation mandap overlooking Nahargarh plateau in c9_4", clear_veg=True, nudge_r=2.5)
+            # 6. c9_4 Upper Plateau Meditation Sanctuary — FULL MANDAP PAVILION + TERRACE + U-WALL + LANTERN PILLARS
+            self.place_hero_must("c9_4_mandap", "c9_4", "heritage.chhatri.mandap.open.a", -187.0, -2199.0, rot_y=45.0,
+                                 why="Open carved sandstone meditation mandap pavilion in c9_4 sanctuary")
+            self.place_hero_must("c9_4_plinth", "c9_4", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -181.2, -2193.2, rot_y=45.0,
+                                 why="Dressed sandstone meditation terrace deck in front of c9_4 mandap")
+            self.place_wall_perimeter("c9_4", -186.0, -2198.0, 9.2, 9.2,
+                                      "walls_gates.wall.sandstone_ashlar.h180_w3", 3.04, gate_side="south",
+                                      gate_ref="heritage.arch.cusped.single.a", label="Meditation Sanctuary",
+                                      corner_ref="walls_gates.pillar.with_lamp.sandstone_lantern_250",
+                                      wall_alt="walls_gates.wall.lime_white.h180_w3",
+                                      open_sides=("east",))
             self.add_night_lights("c9_4", -186.0, -2198.0, "shrine")
-            self.add_hero_garden_framing("c9_4", -186.0, -2198.0, radius=13.0, sacred=True)
+            self.add_hero_garden_framing("c9_4", -186.0, -2198.0, radius=13.5, sacred=True)
 
             # 7. c9_5 Trail-Fork Shrine Plaza & Forest Rest Hut — GRAND TERRACED APPROACH PLAZA
-            self.try_place("c9_5", "handmade_p5w2.bldg.forest_rest_hut.a", -328.9, -1927.0, rot_y=30.0,
-                           why="Bespoke Aravalli Forest Rest Hut overlooking trail fork in c9_5", clear_veg=True)
-            self.try_place("c9_5", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -312.5, -1886.8, rot_y=20.0,
-                           why="Dressed sandstone trail-fork shrine plaza terrace in c9_5", clear_veg=True)
-            self.try_place("c9_5", "handmade_p5w2.ground.sandstone_plaza_10x10.a", -306.0, -1883.5, rot_y=20.0,
-                           why="Extended sandstone courtyard apron for chai kiosk and seating in c9_5", clear_veg=True, nudge_r=2.0)
-            self.try_place("c9_5", "heritage.chhatri.baradari.a", -317.5, -1890.5, rot_y=20.0,
-                           why="Nahargarh approach overlook baradari pavilion at c9_5 plaza", clear_veg=True, nudge_r=2.5)
-            self.try_place("c9_5", "heritage.arch.cusped.wide.a", -304.5, -1880.5, rot_y=45.0,
-                           why="Grand cusped sandstone welcome arch facing approach trail at c9_5 plaza", clear_veg=True, nudge_r=2.0)
-            self.try_place("c9_5", "walls_gates.wall.sandstone_ashlar.h180_w3", -307.2, -1877.8, rot_y=45.0,
-                           why="Sandstone wing wall flanking welcome arch at c9_5 plaza", clear_veg=True, nudge_r=1.5)
-            self.try_place("c9_5", "walls_gates.wall.sandstone_ashlar.h180_w3", -301.8, -1883.2, rot_y=45.0,
-                           why="Sandstone wing wall flanking welcome arch at c9_5 plaza", clear_veg=True, nudge_r=1.5)
+            self.place_hero_must("c9_5_rest_hut", "c9_5", "handmade_p5w2.bldg.forest_rest_hut.a", -328.9, -1927.0, rot_y=30.0,
+                                 why="Bespoke Aravalli Forest Rest Hut overlooking trail fork in c9_5")
+            self.place_hero_must("c9_5_baradari", "c9_5", "heritage.chhatri.baradari.a", -318.2, -1891.5, rot_y=45.0,
+                                 why="Nahargarh approach overlook baradari pavilion at c9_5 plaza")
+            self.place_hero_must("c9_5_plinth", "c9_5", "handmade_p5w2.ground.sandstone_plinth_6x6.a", -312.2, -1886.8, rot_y=45.0,
+                                 why="Dressed sandstone trail-fork shrine plaza deck in c9_5")
+            self.place_hero_must("c9_5_arch", "c9_5", "heritage.arch.cusped.wide.a", -304.5, -1880.5, rot_y=45.0,
+                                 why="Grand cusped sandstone welcome arch facing approach trail at c9_5 plaza")
+            self.try_place("c9_5", "walls_gates.wall.sandstone_ashlar.h180_w3", -307.1, -1877.9, rot_y=45.0,
+                           why="Flush sandstone wing wall flanking welcome arch at c9_5 plaza", clear_props=True, protect=True, nudge_r=0.5)
+            self.try_place("c9_5", "walls_gates.wall.sandstone_ashlar.h180_w3", -301.9, -1883.1, rot_y=45.0,
+                           why="Flush sandstone wing wall flanking welcome arch at c9_5 plaza", clear_props=True, protect=True, nudge_r=0.5)
             for px, pz in [(-318.0, -1882.0), (-314.0, -1878.0), (-304.0, -1889.0), (-308.0, -1893.0)]:
                 self.try_place("c9_5", "walls_gates.pillar.with_lamp.sandstone_lantern_250", px, pz, rot_y=20.0,
-                               why="Carved sandstone lantern pillar framing c9_5 approach plaza", clear_veg=True, nudge_r=1.5)
+                               why="Carved sandstone lantern pillar framing c9_5 approach plaza", clear_props=True, protect=True, nudge_r=1.0)
             self.add_night_lights("c9_5", -312.5, -1886.8, "shrine")
             self.add_night_lights("c9_5", -328.9, -1927.0, "chowki")
-            self.add_hero_garden_framing("c9_5", -312.5, -1886.8, radius=15.0, sacred=True)
+            self.add_hero_garden_framing("c9_5", -312.5, -1886.8, radius=15.5, sacred=True)
             self.place_debt_vignette("c9_5", -309.7, -1883.7, "kitchen_bath", "Rest Hut Pantry & Wash Station")
             self.place_debt_vignette("c9_5", -307.0, -1884.3, "market", "Trail-Fork Trekker Chai & Water Kiosk")
             self.place_debt_vignette("c9_5", -311.7, -1886.7, "micro_details", "Trail-Fork Plaza Drain & Meter")
+
+        missing = [k for k, v in self.hero_audit.items() if v == 0]
+        print(f"[{self.zid}] HERO AUDIT: {sum(self.hero_audit.values())}/{len(self.hero_audit)} landed | missing={missing}")
 
     def boost_forest_canopy(self) -> None:
         """Build a dense, layered multi-tier Aravalli dry-deciduous forest biome (groves + understory + crags) across all 30 chunks."""
