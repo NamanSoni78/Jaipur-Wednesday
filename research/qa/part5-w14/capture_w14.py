@@ -292,6 +292,7 @@ def main() -> None:
                         else:
                             status, sample = wait_settled(page, move_wait)
                     else:
+                        page.wait_for_timeout(2500)
                         status = status0
                         sample = sample0 or page.evaluate("() => window.__W14_SAMPLE ? window.__W14_SAMPLE() : {}")
                     prev_xz = cur_xz

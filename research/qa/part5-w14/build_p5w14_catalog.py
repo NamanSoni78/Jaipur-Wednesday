@@ -153,6 +153,29 @@ def make_textures() -> None:
     dpc.text((256, 88), "BANI PARK  •  JAIPUR  •  ESTD. 1906", fill=(142, 66, 46), font=font_sm, anchor="mm")
     pc.save(TEX_DIR / "pareek_college_sign.png")
 
+    # 9. RSRTC Bus Illuminated Destination Board (256x64)
+    bd = Image.new("RGB", (256, 64), (24, 28, 36))
+    dbd = ImageDraw.Draw(bd)
+    dbd.rectangle([2, 2, 253, 61], outline=(232, 168, 56), width=3)
+    dbd.text((128, 22), "JAIPUR - DELHI", fill=(255, 212, 92), font=font_sm, anchor="mm")
+    dbd.text((128, 46), "RSRTC EXPRESS", fill=(255, 138, 92), font=font_xs, anchor="mm")
+    bd.save(TEX_DIR / "rsrtc_bus_dest.png")
+
+    # 10. Heritage Warm Illuminated Clock Face (256x256)
+    cf = Image.new("RGB", (256, 256), (48, 38, 32))
+    dcf = ImageDraw.Draw(cf)
+    dcf.ellipse([10, 10, 246, 246], fill=(248, 236, 198), outline=(182, 132, 54), width=12)
+    dcf.ellipse([24, 24, 232, 232], outline=(92, 68, 44), width=3)
+    for h in range(12):
+        ang = math.radians(h * 30 - 90)
+        x1, y1 = 128 + int(84 * math.cos(ang)), 128 + int(84 * math.sin(ang))
+        x2, y2 = 128 + int(98 * math.cos(ang)), 128 + int(98 * math.sin(ang))
+        dcf.line([(x1, y1), (x2, y2)], fill=(38, 32, 28), width=5 if h % 3 == 0 else 3)
+    dcf.line([(128, 128), (128, 66)], fill=(28, 24, 22), width=7)
+    dcf.line([(128, 128), (180, 114)], fill=(28, 24, 22), width=5)
+    dcf.ellipse([120, 120, 136, 136], fill=(168, 54, 42))
+    cf.save(TEX_DIR / "clock_face_warm.png")
+
 
 def compute_bbox(parts: list[dict]) -> list[float]:
     mn = [1e9, 1e9, 1e9]
@@ -252,8 +275,11 @@ def box(w: float, h: float, d: float, x: float, y: float, z: float, mat: int, ro
     return p
 
 
-def cyl(rt: float, rb: float, h: float, x: float, y: float, z: float, mat: int, seg: int = 10) -> dict:
-    return {"op": "cyl", "size": [round(rt, 4), round(rb, 4), round(h, 4)], "pos": [round(x, 4), round(y, 4), round(z, 4)], "mat": mat, "seg": seg}
+def cyl(rt: float, rb: float, h: float, x: float, y: float, z: float, mat: int, seg: int = 10, rot=None) -> dict:
+    d: dict = {"op": "cyl", "size": [round(rt, 4), round(rb, 4), round(h, 4)], "pos": [round(x, 4), round(y, 4), round(z, 4)], "mat": mat, "seg": seg}
+    if rot:
+        d["rot"] = rot
+    return d
 
 
 def cone(r: float, h: float, x: float, y: float, z: float, mat: int, seg: int = 8) -> dict:
@@ -620,12 +646,22 @@ def build_all() -> None:
         box(0.18, 2.8, 1.4, 4.85, 4.6, -2.0, 6),
         box(0.18, 2.8, 1.4, -4.85, 4.6, -5.8, 6),
         box(0.18, 2.8, 1.4, 4.85, 4.6, -5.8, 6),
+        # Projecting arched entrance portico with Tuscan columns & slate gable roof
+        cyl(0.20, 0.24, 3.6, -2.0, 2.6, 9.2, 2, seg=8),
+        cyl(0.20, 0.24, 3.6, 2.0, 2.6, 9.2, 2, seg=8),
+        box(4.8, 0.32, 2.2, 0, 4.55, 8.6, 2),
+        box(2.7, 0.22, 2.4, -1.15, 5.15, 8.6, 3, rot=[0, 0, 26]),
+        box(2.7, 0.22, 2.4, 1.15, 5.15, 8.6, 3, rot=[0, 0, -26]),
+        # Louvered belfry openings & illuminated heritage clock face on tower
+        box(1.5, 1.5, 0.16, 0, 9.9, 7.76, 7),
+        box(0.16, 1.4, 1.4, -2.14, 9.9, 5.6, 5),
+        box(0.16, 1.4, 1.4, 2.14, 9.9, 5.6, 5),
     ]
     save_recipe(
         "handmade_p5w14.landmark.colonial_church.main",
         "Civil Lines Colonial Church (Shyam Marg)",
         ["class:hero", "landmark", "church", "civil_lines", "night_lit"],
-        [MAT_PLASTER_CREAM, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_SLATE_ROOF, MAT_BRASS, MAT_WOOD_TEAK, MAT_STAINED_GLASS],
+        [MAT_PLASTER_CREAM, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_SLATE_ROOF, MAT_BRASS, MAT_WOOD_TEAK, MAT_STAINED_GLASS, {"color": "#FFFFFF", "tex": "handmade_p5w14/clock_face_warm", "roughness": 0.45, "metalness": 0.0, "emissive": "#FFD688", "emissiveIntensity": 0.55}],
         parts,
     )
 
@@ -658,12 +694,17 @@ def build_all() -> None:
         box(3.8, 2.4, 0.16, 7.2, 2.1, 2.94, 5),
         # Under-canopy bright fluorescent strip lights
         box(18.0, 0.12, 0.35, 0, 4.94, 4.4, 6),
+        # Central RSRTC Clock Tower rising above the illuminated marquee
+        box(4.2, 3.6, 3.6, 0, 8.6, 0.6, 0),
+        box(4.6, 0.28, 4.0, 0, 10.5, 0.6, 2),
+        cone(2.2, 1.6, 0, 11.45, 0.6, 0, seg=8),
+        box(1.75, 1.75, 0.16, 0, 9.1, 2.46, 7),
     ]
     save_recipe(
         "handmade_p5w14.landmark.sindhi_terminal.main",
         "Sindhi Camp RSRTC Interstate Bus Terminal",
         ["class:hero", "landmark", "transit", "sindhi_camp", "night_lit"],
-        [MAT_JAIPUR_PINK, MAT_KOTA_STONE, MAT_CHUNA_WHITE, MAT_SANDSTONE_BUFF, MAT_FASCIA_SINDHI, MAT_WIN_MULLION, MAT_TUBE_GLOW],
+        [MAT_JAIPUR_PINK, MAT_KOTA_STONE, MAT_CHUNA_WHITE, MAT_SANDSTONE_BUFF, MAT_FASCIA_SINDHI, MAT_WIN_MULLION, MAT_TUBE_GLOW, {"color": "#FFFFFF", "tex": "handmade_p5w14/clock_face_warm", "roughness": 0.45, "metalness": 0.0, "emissive": "#FFD688", "emissiveIntensity": 0.60}],
         parts,
     )
 
@@ -722,12 +763,23 @@ def build_all() -> None:
         box(1.8, 1.6, 0.14, 2.8, 6.2, 3.74, 4),
         box(1.8, 1.6, 0.14, 6.2, 6.2, 3.74, 4),
         box(2.2, 2.0, 0.16, 0, 6.1, 5.04, 4),
+        # Grand recessed teak college portal + warm transom + entrance staircase
+        box(2.8, 3.4, 0.22, 0, 2.35, 5.04, 6),
+        box(3.3, 0.28, 0.32, 0, 4.18, 5.06, 3),
+        box(4.4, 0.35, 0.65, 0, 0.175, 4.82, 1),
+        box(3.6, 0.28, 0.45, 0, 0.48, 4.78, 1),
+        # Continuous colonnade verandah slab & upper balustrade
+        box(19.2, 0.28, 1.5, 0, 4.35, 4.15, 3),
+        box(19.2, 0.72, 0.18, 0, 4.82, 4.82, 2),
+        # Illuminated clock medallion above central portico
+        box(1.15, 1.15, 0.16, 0, 9.95, 5.02, 7),
+        box(2.4, 1.35, 1.4, 0, 9.95, 4.2, 2),
     ]
     save_recipe(
         "handmade_p5w14.landmark.pareek_college.main",
         "SSG Pareek PG College Institutional Block",
         ["class:hero", "landmark", "institutional", "night_lit"],
-        [MAT_SANDSTONE_BUFF, MAT_PLINTH_STONE, MAT_PLASTER_CREAM, MAT_CHUNA_WHITE, MAT_WIN_MULLION, MAT_PAREEK_SIGN],
+        [MAT_SANDSTONE_BUFF, MAT_PLINTH_STONE, MAT_PLASTER_CREAM, MAT_CHUNA_WHITE, MAT_WIN_MULLION, MAT_PAREEK_SIGN, MAT_WOOD_TEAK, {"color": "#FFFFFF", "tex": "handmade_p5w14/clock_face_warm", "roughness": 0.45, "metalness": 0.0, "emissive": "#FFD688", "emissiveIntensity": 0.55}],
         parts,
     )
 
@@ -763,12 +815,20 @@ def build_all() -> None:
         cyl(0.05, 0.05, 2.2, 0.55, 13.0, -1.6, 3, seg=6),
         # Warm glowing arched sanctum doorway
         box(1.9, 2.8, 0.18, 0, 2.6, 1.24, 4),
+        # Fluttering saffron dhwaja (temple banner) on spire flagpole
+        box(0.95, 0.52, 0.06, 1.05, 13.75, -1.6, 5),
+        # Sculpted red-sandstone Torana entrance gateway framing front steps
+        cyl(0.22, 0.26, 3.8, -2.1, 2.1, 6.2, 1, seg=8),
+        cyl(0.22, 0.26, 3.8, 2.1, 2.1, 6.2, 1, seg=8),
+        box(5.0, 0.42, 0.55, 0, 4.15, 6.2, 0),
+        box(3.8, 0.34, 0.45, 0, 4.55, 6.2, 2),
+        cone(0.42, 0.72, 0, 5.08, 6.2, 3, seg=8),
     ]
     save_recipe(
         "handmade_p5w14.landmark.gopinath_mandir.main",
         "Shri Radha Gopinath Ji Mandir (Purani Basti)",
         ["class:hero", "landmark", "temple", "purani_basti", "night_lit"],
-        [MAT_JAIPUR_PINK, MAT_SANDSTONE_RED, MAT_SANDSTONE_BUFF, MAT_BRASS, MAT_JAALI_ARCH],
+        [MAT_JAIPUR_PINK, MAT_SANDSTONE_RED, MAT_SANDSTONE_BUFF, MAT_BRASS, MAT_JAALI_ARCH, {"color": "#F28B28", "roughness": 0.65, "metalness": 0.0, "emissive": "#E86A14", "emissiveIntensity": 0.22}],
         parts,
     )
 
@@ -776,9 +836,11 @@ def build_all() -> None:
     # 13. HERO: Headgevar Circle Octagonal Sandstone Chhatri Pavilion (c6_12)
     # =========================================================================
     parts = [
-        # Stepped circular sandstone plinth & landscaped garden ring
-        cyl(4.4, 4.6, 0.36, 0, 0.18, 0, 1, seg=16),
-        cyl(3.85, 3.95, 0.32, 0, 0.52, 0, 4, seg=16),
+        # Circular sandstone coping & lush green garden ring + 4 radial walkways (fits r=4.6m)
+        cyl(4.4, 4.6, 0.32, 0, 0.16, 0, 1, seg=20),
+        cyl(4.0, 4.1, 0.26, 0, 0.42, 0, 4, seg=20),
+        box(8.8, 0.12, 1.2, 0, 0.50, 0, 1),
+        box(1.2, 0.12, 8.8, 0, 0.50, 0, 1),
         cyl(2.45, 2.65, 0.52, 0, 0.94, 0, 0, seg=12),
         # 8 octagonal sandstone Chhatri columns
         *[
@@ -955,7 +1017,122 @@ def build_all() -> None:
         sp_parts,
     )
 
-    print("Authored 19 upgraded handmade_p5w14 recipes + 8 procedural textures successfully.")
+    # =========================================================================
+    # 20. VEHICLE: Authentic RSRTC Rajasthan State Interstate Bus (2.55 x 3.25 x 11.2 m)
+    # =========================================================================
+    MAT_BUS_RED = {"color": "#B82924", "roughness": 0.42, "metalness": 0.15}
+    MAT_BUS_CREAM = {"color": "#F2E9D6", "roughness": 0.48, "metalness": 0.08}
+    MAT_BUS_GLASS = {"color": "#1E3042", "roughness": 0.18, "metalness": 0.35}
+    MAT_BUS_TIRE = {"color": "#1F2124", "roughness": 0.90, "metalness": 0.02}
+    MAT_BUS_HEAD = {"color": "#FFF6D6", "roughness": 0.25, "metalness": 0.0, "emissive": "#FFE69C", "emissiveIntensity": 0.95}
+    MAT_BUS_TAIL = {"color": "#D92620", "roughness": 0.35, "metalness": 0.0, "emissive": "#FF2E24", "emissiveIntensity": 0.85}
+    MAT_BUS_DEST = {"color": "#FFFFFF", "tex": "handmade_p5w14/rsrtc_bus_dest", "roughness": 0.35, "metalness": 0.0, "emissive": "#FFC866", "emissiveIntensity": 0.72}
+    bus_parts = [
+        # Lower crimson RSRTC chassis + upper cream window band + roof deck
+        box(2.50, 1.15, 10.8, 0, 1.18, 0, 0),
+        box(2.48, 1.15, 10.6, 0, 2.32, 0, 1),
+        box(2.42, 0.22, 10.5, 0, 3.00, 0, 1),
+        # Roof luggage carrier rails
+        box(2.10, 0.16, 6.2, 0, 3.18, -1.2, 2),
+        # Panoramic front windshield + rear glass + side passenger window strips
+        box(2.26, 0.98, 0.10, 0, 2.25, 5.33, 2),
+        box(2.20, 0.85, 0.10, 0, 2.30, -5.33, 2),
+        box(0.08, 0.86, 8.8, -1.26, 2.32, -0.2, 2),
+        box(0.08, 0.86, 8.8, 1.26, 2.32, -0.2, 2),
+        # Illuminated JAIPUR-DELHI destination board + headlights + taillights + bumpers
+        box(1.65, 0.34, 0.10, 0, 2.86, 5.34, 6),
+        box(0.42, 0.24, 0.10, -0.82, 0.95, 5.42, 4),
+        box(0.42, 0.24, 0.10, 0.82, 0.95, 5.42, 4),
+        box(0.38, 0.22, 0.10, -0.86, 1.02, -5.42, 5),
+        box(0.38, 0.22, 0.10, 0.86, 1.02, -5.42, 5),
+        box(2.55, 0.26, 0.22, 0, 0.58, 5.46, 3),
+        box(2.55, 0.26, 0.22, 0, 0.58, -5.46, 3),
+        # 4 heavy bus wheels
+        cyl(0.52, 0.52, 0.34, -1.14, 0.52, 3.2, 3, rot=[0, 0, 90], seg=10),
+        cyl(0.52, 0.52, 0.34, 1.14, 0.52, 3.2, 3, rot=[0, 0, 90], seg=10),
+        cyl(0.52, 0.52, 0.34, -1.14, 0.52, -3.1, 3, rot=[0, 0, 90], seg=10),
+        cyl(0.52, 0.52, 0.34, 1.14, 0.52, -3.1, 3, rot=[0, 0, 90], seg=10),
+    ]
+    save_recipe(
+        "handmade_p5w14.vehicle.rsrtc_bus.a",
+        "RSRTC Rajasthan State Interstate Bus",
+        ["class:default", "vehicle", "transit", "sindhi_camp", "night_lit"],
+        [MAT_BUS_RED, MAT_BUS_CREAM, MAT_BUS_GLASS, MAT_BUS_TIRE, MAT_BUS_HEAD, MAT_BUS_TAIL, MAT_BUS_DEST],
+        bus_parts,
+        variants=[
+            {"name": "rsrtc_express", "partColors": ["#B82924", "#F2E9D6", None, None, None, None, None]},
+            {"name": "rsrtc_deluxe_blue", "partColors": ["#2C5684", "#EFECE4", None, None, None, None, None]},
+            {"name": "rsrtc_volvo_gold", "partColors": ["#C68E36", "#F4EFE6", None, None, None, None, None]},
+        ],
+    )
+
+    # =========================================================================
+    # 21. PROP: Raised Green Garden Lawn & Marigold Planter Bed (6.0 x 0.72 x 3.0 m)
+    # =========================================================================
+    MAT_MARIGOLD = {"color": "#E89824", "roughness": 0.78, "metalness": 0.0}
+    MAT_BOUGAIN = {"color": "#C4346C", "roughness": 0.76, "metalness": 0.0}
+    lawn_parts = [
+        box(6.0, 0.28, 3.0, 0, 0.14, 0, 0),
+        box(5.55, 0.22, 2.55, 0, 0.32, 0, 1),
+        # Flowering shrub clusters along bed
+        {"op": "sphere", "size": [0.42], "pos": [-1.8, 0.54, 0.0], "mat": 2, "seg": 6},
+        {"op": "sphere", "size": [0.46], "pos": [0.0, 0.56, 0.2], "mat": 3, "seg": 6},
+        {"op": "sphere", "size": [0.42], "pos": [1.8, 0.54, -0.1], "mat": 2, "seg": 6},
+    ]
+    save_recipe(
+        "handmade_p5w14.prop.garden_lawn_bed.a",
+        "Civil Lines Landscaped Garden Bed",
+        ["class:default", "prop", "vegetation", "civil_lines"],
+        [MAT_SANDSTONE_BUFF, MAT_GARDEN_TURF, MAT_MARIGOLD, MAT_BOUGAIN],
+        lawn_parts,
+    )
+
+    # =========================================================================
+    # 22. PROP: Jaipur Roadside Chai & Namkeen Stall with Striped Canopy (3.2 x 2.7 x 2.0 m)
+    # =========================================================================
+    MAT_CANOPY_RED = {"color": "#C43A2E", "roughness": 0.80, "metalness": 0.0}
+    stall_parts = [
+        # Wooden counter base + tabletop + side display shelves
+        box(2.8, 0.95, 1.25, 0, 0.475, 0, 0),
+        box(3.0, 0.10, 1.45, 0, 0.98, 0.05, 1),
+        # 4 bamboo/steel canopy posts + sloped striped cloth canopy
+        cyl(0.05, 0.05, 2.45, -1.35, 1.225, -0.55, 2, seg=6),
+        cyl(0.05, 0.05, 2.45, 1.35, 1.225, -0.55, 2, seg=6),
+        cyl(0.05, 0.05, 2.25, -1.35, 1.125, 0.62, 2, seg=6),
+        cyl(0.05, 0.05, 2.25, 1.35, 1.125, 0.62, 2, seg=6),
+        box(3.2, 0.12, 1.85, 0, 2.42, 0.08, 3, rot=[10, 0, 0]),
+        box(3.22, 0.24, 0.08, 0, 2.22, 0.96, 1),
+        # Brass chai boiler pot + warm hanging bulb
+        cyl(0.24, 0.26, 0.42, -0.65, 1.24, 0.0, 4, seg=8),
+        {"op": "sphere", "size": [0.14], "pos": [0.0, 2.15, 0.25], "mat": 5, "seg": 6},
+    ]
+    save_recipe(
+        "handmade_p5w14.prop.bazaar_chai_stall.a",
+        "Jaipur Roadside Chai & Namkeen Stall",
+        ["class:default", "prop", "market", "night_lit"],
+        [MAT_WOOD_TEAK, MAT_CHUNA_WHITE, MAT_METAL_DARK, MAT_CANOPY_RED, MAT_BRASS, MAT_TUBE_GLOW],
+        stall_parts,
+    )
+
+    # =========================================================================
+    # 23. PROP: Jaipur Festive Golden String-Light Arch (7.2 x 4.6 x 0.6 m)
+    # =========================================================================
+    arch_parts = [
+        cyl(0.08, 0.10, 4.4, -3.4, 2.2, 0, 0, seg=6),
+        cyl(0.08, 0.10, 4.4, 3.4, 2.2, 0, 0, seg=6),
+        box(6.9, 0.12, 0.12, 0, 4.35, 0, 0),
+        # Warm glowing golden string-light festoon bulbs across span
+        *[box(0.22, 0.24, 0.22, round(-2.8 + i * 0.7, 2), round(4.12 - 0.32 * math.sin(i * math.pi / 8.0), 2), 0, 1) for i in range(9)],
+    ]
+    save_recipe(
+        "handmade_p5w14.prop.festive_string_arch.a",
+        "Jaipur Festive Golden String-Light Arch",
+        ["class:default", "prop", "lighting", "night_lit"],
+        [MAT_JAIPUR_PINK, MAT_TUBE_GLOW],
+        arch_parts,
+    )
+
+    print("Authored 23 upgraded Pass-3 handmade_p5w14 recipes + 10 procedural textures successfully.")
 
 
 if __name__ == "__main__":
