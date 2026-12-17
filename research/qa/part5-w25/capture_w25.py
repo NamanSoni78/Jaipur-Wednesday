@@ -33,9 +33,9 @@ BEFORE_PAIRS = [
 ]
 
 TOD_MAP = [
-    ("day", 10.0),
     ("golden", 17.5),
     ("night", 21.5),
+    ("day", 10.0),
 ]
 
 INIT_SCRIPT = """
@@ -131,8 +131,16 @@ def grab_canvas_png(page, out_path: Path) -> int:
         raise RuntimeError("Empty canvas dataURL")
     raw = base64.b64decode(data_url.split(",", 1)[1])
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_bytes(raw)
-    return len(raw)
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        im = im.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+        im.save(out_path, format="PNG", optimize=True)
+        return out_path.stat().st_size
+    except Exception:
+        out_path.write_bytes(raw)
+        return len(raw)
 
 
 def capture_batch(jobs, base_url, tier, rd, width, height, settle_s, restart_every=36, force=False):
@@ -173,7 +181,7 @@ def capture_batch(jobs, base_url, tier, rd, width, height, settle_s, restart_eve
             if not wait_engine_ready(page, max_wait_s=45.0):
                 raise RuntimeError("Engine did not become ready")
             # Extra settle on initial boot for WASM + initial chunks
-            wait_frames_and_stream(page, wait_s=max(settle_s, 4.0), raf_count=3)
+            wait_frames_and_stream(page, wait_s=max(settle_s, 5.0), raf_count=4)
             booted = True
             last_cam_name = first_cam["name"]
 
@@ -208,9 +216,9 @@ def capture_batch(jobs, base_url, tier, rd, width, height, settle_s, restart_eve
                             [cam["x"], y, cam["z"], cam["heading"], cam["pitch"], t_hour],
                         )
                         if same_cam:
-                            wait_frames_and_stream(page, wait_s=0.4, raf_count=2)
+                            wait_frames_and_stream(page, wait_s=0.6, raf_count=2)
                         else:
-                            wait_frames_and_stream(page, wait_s=settle_s, raf_count=2)
+                            wait_frames_and_stream(page, wait_s=settle_s, raf_count=4)
                         last_cam_name = cam["name"]
 
                     sz = grab_canvas_png(page, out_path)
