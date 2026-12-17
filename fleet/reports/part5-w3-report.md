@@ -237,3 +237,22 @@ A sixth native-vision audit inspected the remaining rampart, mountain highway, a
 - `qa_zones.py --zone z07`: **6,187 placements — PASS (0 errors)**
 - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`** (`rootB=25` on steep slopes in `z03`, `1` in `z07`)
 - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS`, all 6 Pass-6 frames re-captured & native-vision verified)
+
+---
+
+## Pass 7 — Final Closeup, Courtyard & Micro-Detail Overhaul (`pass7_closeups_micro_polish.py`)
+
+Audited and upgraded all 10 remaining Part-4 closeup cameras (`z03_d01..d04`, `z07_d01..d06`) via native vision, completing full 56/56 camera visual coverage across `z03` + `z07`:
+
+- **Surgical Clutter Removal (-12 placements):** Removed the modern porcelain bathroom pedestal sink & wash bowl sitting on the Subhat Niwas grass (`z03_d03`), the lone disconnected pink wall panel in the middle of the Amer Road market square (`z07_d02`), scattered indoor furniture & floating fixture bundles on the Khazana Mahal lawn (`z07_d04`, `z07_d05`), and the floating striped awning & mid-plaza drip pole on Amer Road (`z07_d06`).
+- **Closeup Architecture, Ramparts & Grove Upgrades (+164 collision-free, heightfield-grounded placements):**
+  - `z03_d01` (Dungar Ridge Market) & `z03_d02` (Amer Rd Ghati Toll): framed with terracotta Jaipur veranda shopfronts, umbrella fruit cart, sandstone heritage lanterns, and Aravalli woodland blanketing the bald hills.
+  - `z03_d03` (Subhat Niwas) & `z03_d04` (Topkhana Foundry): enclosed open cliff/horizon voids with continuous battlemented Jaigarh sandstone ramparts, symmetrical Mughal flowerbeds, cannonball ordnance racks, braziers, and heritage lanterns.
+  - `z07_d01` (Indrapuri Chai Chowk), `z07_d02` (Amer Rd Market Square) & `z07_d06` (Amer Rd Shopfront): transformed empty paved squares into cohesive Jaipur bazaar chowks wrapped in multi-storey terracotta veranda shopfronts, bamboo stalls, chai/fruit carts, lanterns, and flowering trees.
+  - `z07_d03` (c10_4 Hilltop Shrine): transformed a barren grey dirt plateau into an Aravalli sandstone baradari chhatri terrace with brass deepstambh, heritage lantern, battlemented ridge parapet, and flowering Gulmohar & Neem grove.
+  - `z07_d04` & `z07_d05` (Khazana Mahal Courtyard): cleaned up courtyard lawn and framed with carved stone bench, Mughal flowerbeds, and perimeter flowering trees.
+- **Pass 7 Verification Gates:**
+  - `qa_zones.py --zone z03`: **8,786 placements — PASS (0 errors)**
+  - `qa_zones.py --zone z07`: **6,262 placements — PASS (0 errors)**
+  - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`**
+  - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries (`168/168` AFTER PASS)**, all 10 Pass 7 closeups re-captured and native-vision approved.
