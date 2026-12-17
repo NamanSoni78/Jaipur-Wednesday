@@ -252,7 +252,21 @@ def load_poses():
     return poses
 
 
-def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_PAD, allow_nudge=True):
+def corner_slope(hf, px, pz, rotY, sc_t, bbox):
+    hw = 0.5 * bbox[0] * sc_t[0]
+    hd = 0.5 * bbox[2] * sc_t[2]
+    rad = math.radians(rotY)
+    c, s = math.cos(rad), math.sin(rad)
+    hs = []
+    for sx in (-hw, hw):
+        for sz in (-hd, hd):
+            wx = px + sx * c + sz * s
+            wz = pz - sx * s + sz * c
+            hs.append(hf.heightAt(wx, wz))
+    return max(hs) - min(hs)
+
+
+def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_PAD, allow_nudge=True, max_slope=None):
     bbox = cat.bbox(ref)
     if bbox is None:
         return False
@@ -265,13 +279,26 @@ def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_P
             for ang in range(0, 360, 45):
                 rad = math.radians(ang)
                 offsets.append((r * math.cos(rad), r * math.sin(rad)))
+
+    is_apron = "concrete_apron" in ref
+    soft_slope = 0.25 if is_apron else 0.40
+    hard_slope = max_slope if max_slope is not None else (0.38 if is_apron else None)
+
+    candidates = []
     for dx, dz in offsets:
         px, pz = x + dx, z + dz
         if not (x0 - 15.0 <= px <= x1 + 15.0 and z0 - 15.0 <= pz <= z1 + 15.0):
             continue
+        sl = corner_slope(hf, px, pz, rotY, sc_t, bbox)
+        if hard_slope is not None and sl > hard_slope:
+            continue
+        dist = math.hypot(dx, dz)
+        candidates.append((1 if sl > soft_slope else 0, round(sl, 2), round(dist, 2), px, pz))
+
+    candidates.sort(key=lambda t: (t[0], t[1], t[2]))
+    for _, _, _, px, pz in candidates:
         py = settle_y(hf, px, pz, is_road)
         box = placement_aabb((px, py, pz), rotY, sc_t, bbox)
-        # Pad XZ slightly for non-road clearance
         check_box = (
             (box[0][0] - pad, box[0][1], box[0][2] - pad),
             (box[1][0] + pad, box[1][1], box[1][2] + pad),
@@ -303,6 +330,11 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
         def pt(dist, side=0.0):
             return cx + fx * dist + rx * side, cz + fz * dist + rz * side
 
+        # Exact Three.js rotY conventions (local +Z faces (sin(rotY), cos(rotY))):
+        face_cam = (-hdg) % 360.0
+        left_face_in = (90.0 - hdg) % 360.0
+        right_face_in = (270.0 - hdg) % 360.0
+
         # === PART-4 DEBT CLOSEUP POSES (placed dead-center 4.5-5.5m along camera sightline) ===
         if pid.startswith("p4_"):
             tx, tz = pt(4.8, 0.0)
@@ -323,9 +355,9 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
             }
             if pid in mapping:
                 prop_ref, bg_ref, why = mapping[pid]
-                if try_add(grid, placements, hf, cat, cid, prop_ref, tx, tz, (hdg + 180) % 360, 1.0, why, pad=0.05, allow_nudge=True):
+                if try_add(grid, placements, hf, cat, cid, prop_ref, tx, tz, face_cam, 1.0, why, pad=0.05, allow_nudge=True):
                     added += 1
-                if try_add(grid, placements, hf, cat, cid, bg_ref, bx, bz, (hdg + 90) % 360, 1.0, f"Architectural backdrop behind {pid} Part-4 closeup", pad=0.08, allow_nudge=True):
+                if try_add(grid, placements, hf, cat, cid, bg_ref, bx, bz, face_cam, 1.0, f"Architectural backdrop behind {pid} Part-4 closeup", pad=0.08, allow_nudge=True):
                     added += 1
                 if zone == "z09":
                     if try_add(grid, placements, hf, cat, cid, "handmade_p5w1.lights.sodium_floodmast.a", lx, lz, hdg, 1.0, f"Sodium floodlight mast illuminating {pid} at night", pad=0.08, allow_nudge=True):
@@ -341,7 +373,7 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
         if zone == "z01":
             if pid == "z01_c4_4_papad_hanuman_trail":
                 specs = [
-                    ("handmade_p5w1.wilds.papad_plinth.a", 18, 0, hdg, 1.05, "Dressed sandstone courtyard plinth for Papad ke Hanumanji trailhead"),
+                    ("handmade_p5w1.wilds.papad_plinth.a", 18, 0, face_cam, 1.05, "Dressed sandstone courtyard plinth for Papad ke Hanumanji trailhead"),
                     ("handmade_p5w1.wilds.retaining_wall.a", 12, -9, hdg, 1.0, "Battered dry-stone retaining wall holding Papad Hanuman approach slope"),
                     ("handmade_p5w1.wilds.retaining_wall.a", 24, 10, (hdg + 180) % 360, 1.0, "Battered sandstone retaining wall framing eastern temple terrace"),
                     ("lights.festive.diya.row.a", 10, -2.5, hdg, 1.0, "Sacred clay diya row lining Papad ke Hanumanji steps for warm night glow"),
@@ -351,7 +383,7 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
                 ]
             elif pid == "z01_c4_0_mayla_bagh_chowki":
                 specs = [
-                    ("handmade_p5w1.wilds.forest_chowki.a", 18, 4, (hdg + 165) % 360, 1.04, "Naka Mayla Bagh Forest Beat Chowki sandstone guardhouse"),
+                    ("handmade_p5w1.wilds.forest_chowki.a", 18, 4, (face_cam - 15) % 360, 1.04, "Naka Mayla Bagh Forest Beat Chowki sandstone guardhouse"),
                     ("handmade_p5w1.wilds.solar_post.a", 12, -3, hdg, 1.0, "Off-grid solar LED beacon illuminating Naka Mayla Bagh forest beat"),
                     ("handmade_p5w1.wilds.solar_post.a", 22, 9, hdg + 90, 1.0, "Secondary off-grid solar post at Mayla Bagh chowki yard"),
                     ("vehicles.car.jeep.thar.open.a", 14, -5.5, (hdg + 25) % 360, 1.0, "Forest Department open-top patrol jeep parked at Mayla Bagh chowki"),
@@ -361,8 +393,8 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
                 ]
             elif pid == "z01_c0_4_beed_papad_gate":
                 specs = [
-                    ("handmade_p5w1.wilds.safari_gate_arch.a", 16, 0, hdg, 1.05, "Beed Papad Safari West Gate stone arch & timber barrier"),
-                    ("handmade_p5w1.wilds.forest_chowki.a", 22, 10, (hdg + 200) % 360, 1.0, "Beed Papad west entry forest ranger ticket chowki"),
+                    ("handmade_p5w1.wilds.safari_gate_arch.a", 16, 0, face_cam, 1.05, "Beed Papad Safari West Gate stone arch & timber barrier"),
+                    ("handmade_p5w1.wilds.forest_chowki.a", 22, 10, right_face_in, 1.0, "Beed Papad west entry forest ranger ticket chowki"),
                     ("handmade_p5w1.wilds.solar_post.a", 11, -5, hdg, 1.0, "Off-grid solar post marking Beed Papad safari gate after dusk"),
                     ("vehicles.car.jeep.thar.open.a", 24, -6, (hdg + 15) % 360, 1.0, "Leopard safari open jeep staged inside Beed Papad west gate"),
                     ("handmade_p5w1.wilds.retaining_wall.a", 15, -10, hdg, 1.0, "Stone embankment retaining wall framing Beed Papad approach"),
@@ -396,12 +428,11 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
             if cid == "c4_7":
                 # Dense G+1 Worker Colony Streetscape
                 specs = [
-                    ("handmade_p5w1.industrial.worker_rowshop.a", 16, -10.5, (hdg + 90) % 360, 1.02, "G+1 worker colony corner rowshop with shutter & awning on c4_7 lane"),
-                    ("handmade_p5w1.industrial.worker_house_g2.a", 28, -11.5, (hdg + 90) % 360, 1.04, "G+1 pucca worker colony house with parapet & balcony on c4_7 street"),
-                    ("handmade_p5w1.industrial.worker_house_g2.a", 18, 11.0, (hdg - 90) % 360, 1.0, "G+1 pucca worker colony house framing opposite side of c4_7 lane"),
-                    ("handmade_p5w1.industrial.worker_rowshop.a", 30, 11.0, (hdg - 90) % 360, 1.03, "Worker colony kirana & repair rowshop along c4_7 corridor"),
+                    ("handmade_p5w1.industrial.worker_rowshop.a", 16, -10.5, left_face_in, 1.02, "G+1 worker colony corner rowshop with shutter & awning on c4_7 lane"),
+                    ("handmade_p5w1.industrial.worker_house_g2.a", 28, -11.5, left_face_in, 1.04, "G+1 pucca worker colony house with parapet & balcony on c4_7 street"),
+                    ("handmade_p5w1.industrial.worker_house_g2.a", 18, 11.0, right_face_in, 1.0, "G+1 pucca worker colony house framing opposite side of c4_7 lane"),
+                    ("handmade_p5w1.industrial.worker_rowshop.a", 30, 11.0, right_face_in, 1.03, "Worker colony kirana & repair rowshop along c4_7 corridor"),
                     ("handmade_p5w1.ground.concrete_apron.a", 22, 0, hdg, 1.0, "Poured concrete street forecourt eliminating bare dirt in c4_7 colony"),
-                    ("handmade_p5w1.ground.road_kerb_shoulder.a", 12, -5.5, hdg, 1.0, "Painted concrete kerb & drain shoulder along c4_7 colony street"),
                     ("handmade_p5w1.lights.sodium_floodmast.a", 14, 6.5, hdg, 1.0, "Warm sodium street mast illuminating c4_7 worker colony at night"),
                     ("handmade_p5w1.lights.sodium_floodmast.a", 34, -7.0, hdg, 1.0, "Mid-block sodium mast providing continuous night light pool in c4_7"),
                     ("vehicles.ace.box.a", 15, -5.0, hdg + 5, 1.0, "Mini delivery truck parked outside c4_7 worker colony kirana"),
@@ -409,9 +440,9 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
             elif cid == "c2_6":
                 # Weighbridge & Truck Depot Yard
                 specs = [
-                    ("handmade_p5w1.industrial.weighbridge_canopy.a", 18, 0, hdg, 1.05, "Sikar Rd 40-ton truck weighbridge steel canopy in c2_6 depot"),
-                    ("handmade_p5w1.industrial.transport_office.a", 28, -13, (hdg + 90) % 360, 1.04, "2-story transport dispatch office overlooking c2_6 weighbridge"),
-                    ("handmade_p5w1.industrial.godown_shed.a", 32, 15, (hdg - 90) % 360, 1.05, "Full-walled corrugated steel godown shed in c2_6 logistics yard"),
+                    ("handmade_p5w1.industrial.weighbridge_canopy.a", 18, 0, face_cam, 1.05, "Sikar Rd 40-ton truck weighbridge steel canopy in c2_6 depot"),
+                    ("handmade_p5w1.industrial.transport_office.a", 28, -13, left_face_in, 1.04, "2-story transport dispatch office overlooking c2_6 weighbridge"),
+                    ("handmade_p5w1.industrial.godown_shed.a", 32, 15, right_face_in, 1.05, "Full-walled corrugated steel godown shed in c2_6 logistics yard"),
                     ("handmade_p5w1.ground.concrete_apron.a", 20, -10, hdg, 1.05, "Heavy-duty poured concrete truck apron in c2_6 weighbridge yard"),
                     ("handmade_p5w1.ground.compound_wall.a", 12, -13, hdg, 1.0, "Masonry perimeter compound wall enclosing c2_6 weighbridge yard"),
                     ("handmade_p5w1.ground.depot_gate_pier.a", 12, 8.5, hdg, 1.0, "Red-brick depot gate piers at c2_6 truck entrance"),
@@ -421,15 +452,14 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
             else:
                 # Full-walled Industrial Corridors, Depots, Factory Lanes & Sikar Arterial
                 specs = [
-                    ("handmade_p5w1.industrial.godown_shed.a", 22, -14.5, (hdg + 90) % 360, 1.05, f"Full-walled industrial godown shed anchoring {cid} west frontage"),
-                    ("handmade_p5w1.industrial.factory_bay.a", 26, 15.5, (hdg - 90) % 360, 1.04, f"2-bay sawtooth roof factory building anchoring {cid} east frontage"),
-                    ("handmade_p5w1.industrial.transport_office.a", 38, -13.0, (hdg + 90) % 360, 1.02, f"2-story transport & logistics office on {cid} industrial lane"),
-                    ("handmade_p5w1.industrial.workshop_bay.a", 14, 11.5, (hdg - 90) % 360, 1.0, f"Auto & steel fabrication workshop bay fronting {cid} corridor"),
+                    ("handmade_p5w1.industrial.godown_shed.a", 22, -14.5, left_face_in, 1.05, f"Full-walled industrial godown shed anchoring {cid} west frontage"),
+                    ("handmade_p5w1.industrial.factory_bay.a", 26, 15.5, right_face_in, 1.04, f"2-bay sawtooth roof factory building anchoring {cid} east frontage"),
+                    ("handmade_p5w1.industrial.transport_office.a", 38, -13.0, left_face_in, 1.02, f"2-story transport & logistics office on {cid} industrial lane"),
+                    ("handmade_p5w1.industrial.workshop_bay.a", 14, 11.5, right_face_in, 1.0, f"Auto & steel fabrication workshop bay fronting {cid} corridor"),
                     ("handmade_p5w1.ground.concrete_apron.a", 18, -3.5, hdg, 1.05, f"Poured concrete industrial yard apron replacing bare dirt in {cid}"),
                     ("handmade_p5w1.ground.concrete_apron.a", 32, 3.5, hdg, 1.05, f"Continuous concrete depot forecourt apron in {cid}"),
                     ("handmade_p5w1.ground.compound_wall.a", 12, -10.5, hdg, 1.0, f"Plastered brick compound wall with barbed-wire top in {cid}"),
                     ("handmade_p5w1.ground.depot_gate_pier.a", 16, 8.5, hdg, 1.0, f"Brick industrial depot gate piers framing {cid} factory entrance"),
-                    ("handmade_p5w1.ground.road_kerb_shoulder.a", 11, -5.5, hdg, 1.0, f"Concrete road kerb & drain shoulder lining {cid} arterial"),
                     ("handmade_p5w1.lights.sodium_floodmast.a", 15, -7.5, hdg, 1.0, f"11.5m twin-head sodium floodlight mast for {cid} night illumination"),
                     ("handmade_p5w1.lights.sodium_floodmast.a", 34, 8.5, hdg, 1.0, f"Secondary sodium yard floodmast creating warm light pools in {cid}"),
                     ("handmade_p5w1.industrial.cargo_pallet_stack.a", 14, -7.0, hdg + 20, 1.0, f"Wrapped industrial cargo pallet stack in {cid} loading bay"),

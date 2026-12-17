@@ -111,9 +111,9 @@ def make_textures():
                 strata = math.sin((y + 6 * math.sin(x * 0.08)) * 0.24)
                 crack = -26 if abs(math.sin((x * 0.14 + y * 0.09))) > 0.96 else 0
                 n = rng.randint(-10, 10)
-                r = 138 + 22 * strata + crack + n
-                g = 118 + 18 * strata + crack + n
-                b = 102 + 14 * strata + crack + n
+                r = 186 + 18 * strata + crack // 2 + n
+                g = 160 + 15 * strata + crack // 2 + n
+                b = 130 + 12 * strata + crack // 2 + n
                 px[x, y] = (clamp(r), clamp(g), clamp(b))
 
     # 7. sandstone_courtyard.png
@@ -450,6 +450,21 @@ def make_recipes():
             box([2.2, 1.25, 0.18], [0.0, 5.0, 3.5], 5),
             box([2.2, 1.25, 0.18], [2.5, 5.0, 3.5], 5),
             box([9.6, 0.22, 0.72], [0, 5.82, 3.72], 0),
+            # Side & rear windows + chajjas + pilasters so ALL 4 facades look richly detailed
+            box([2.2, 1.25, 0.18], [-2.5, 5.0, -3.82], 5),
+            box([2.2, 1.25, 0.18], [2.5, 5.0, -3.82], 5),
+            box([3.2, 2.4, 0.2], [0.0, 1.72, -3.82], 2),
+            box([9.6, 0.22, 0.55], [0, 5.82, -4.0], 0),
+            box([0.18, 1.25, 2.2], [4.76, 5.0, -1.5], 5),
+            box([0.18, 1.25, 2.2], [4.76, 5.0, 1.5], 5),
+            box([0.18, 1.25, 2.2], [-4.76, 5.0, -1.5], 5),
+            box([0.18, 1.25, 2.2], [-4.76, 5.0, 1.5], 5),
+            box([0.18, 1.25, 2.2], [4.76, 2.15, 0.0], 2),
+            box([0.18, 1.25, 2.2], [-4.76, 2.15, 0.0], 2),
+            box([0.45, 6.2, 0.45], [-4.65, 3.6, 3.4], 0),
+            box([0.45, 6.2, 0.45], [4.65, 3.6, 3.4], 0),
+            box([0.45, 6.2, 0.45], [-4.65, 3.6, -3.7], 0),
+            box([0.45, 6.2, 0.45], [4.65, 3.6, -3.7], 0),
             # Rooftop water tank
             cyl(0.62, 0.65, 1.15, [2.8, 6.62, -1.6], 4, 12),
         ],
@@ -784,15 +799,15 @@ def make_recipes():
             {"tex": T + "aravalli_quartzite", "color": "#827264", "roughness": 0.96, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "aravalli_pink_gneiss", "partColors": ["#9e8672", "#827264"]},
-            {"name": "nahargarh_ochre_crag", "partColors": ["#a88e70", "#7c6e60"]},
+            {"name": "aravalli_pink_gneiss", "partColors": ["#cbb49a", "#ad9880"]},
+            {"name": "nahargarh_ochre_crag", "partColors": ["#d4bc96", "#b29c7e"]},
         ],
         "parts": [
-            box([6.8, 2.6, 4.8], [-0.4, 1.15, 0.0], 0, [0.06, 0.18, -0.08]),
-            box([4.8, 3.6, 3.4], [1.4, 1.7, -0.6], 1, [-0.08, -0.22, 0.1]),
-            box([4.2, 1.9, 3.6], [-2.4, 0.85, 1.1], 1, [0.1, 0.35, -0.06]),
-            box([3.2, 2.2, 2.4], [2.8, 0.95, 1.2], 0, [-0.05, -0.4, 0.12]),
-            box([2.6, 3.9, 2.2], [0.2, 1.95, -0.9], 0, [0.08, 0.12, -0.1]),
+            cyl(1.4, 3.2, 2.8, [-0.3, 1.4, 0.0], 0, 7),
+            cyl(0.85, 2.2, 3.6, [1.2, 1.8, -0.5], 1, 6),
+            cyl(1.1, 2.3, 1.9, [-2.1, 0.95, 0.9], 1, 7),
+            cyl(0.65, 1.7, 2.2, [2.4, 1.1, 0.9], 0, 6),
+            cyl(0.55, 1.5, 3.9, [0.1, 1.95, -0.7], 0, 6),
         ],
         "anchors": {"center": [0, 0, 0]},
         "notes": "Layered Aravalli pink-grey quartzite rock outcrop breaking up bare hillsides across Nahargarh West Wilds.",
@@ -810,14 +825,14 @@ def make_recipes():
             {"tex": T + "aravalli_quartzite", "color": "#7b6c5e", "roughness": 0.96, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "scree_warm_quartzite", "partColors": ["#96816e", "#7b6c5e"]},
+            {"name": "scree_warm_quartzite", "partColors": ["#c8b298", "#a8947c"]},
         ],
         "parts": [
-            box([2.6, 1.3, 2.0], [-1.4, 0.55, 0.4], 0, [0.12, 0.3, -0.1]),
-            box([2.2, 1.1, 1.8], [1.2, 0.45, -0.6], 1, [-0.1, 0.7, 0.08]),
-            box([1.8, 0.85, 1.5], [0.1, 0.35, 1.2], 0, [0.06, -0.4, 0.14]),
-            box([1.5, 0.72, 1.3], [2.2, 0.3, 0.9], 1, [-0.08, 0.2, -0.12]),
-            box([1.4, 0.68, 1.2], [-2.2, 0.28, -1.1], 1, [0.1, -0.5, 0.06]),
+            cyl(0.65, 1.35, 1.15, [-1.3, 0.575, 0.4], 0, 7),
+            cyl(0.55, 1.15, 0.95, [1.1, 0.475, -0.5], 1, 6),
+            cyl(0.45, 0.95, 0.78, [0.1, 0.39, 1.1], 0, 6),
+            cyl(0.38, 0.82, 0.65, [2.0, 0.325, 0.8], 1, 6),
+            cyl(0.35, 0.78, 0.62, [-2.0, 0.31, -0.9], 1, 6),
         ],
         "anchors": {"center": [0, 0, 0]},
         "notes": "Angular Aravalli scree talus boulder cluster for trail margins and road cut-slopes.",
@@ -831,11 +846,11 @@ def make_recipes():
         "tags": ["wilds", "retaining_wall", "road", "aravalli", "exterior"],
         "bbox": [10.0, 2.8, 1.4],
         "materials": [
-            {"tex": T + "aravalli_quartzite", "color": "#94806e", "roughness": 0.94, "metalness": 0.0},
+            {"tex": T + "aravalli_quartzite", "color": "#c2ac92", "roughness": 0.94, "metalness": 0.0},
             {"tex": T + "sandstone_courtyard", "color": "#b49b7e", "roughness": 0.9, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "dry_stone_aravalli", "partColors": ["#94806e", "#b49b7e"]},
+            {"name": "dry_stone_aravalli", "partColors": ["#c2ac92", "#b49b7e"]},
         ],
         "parts": [
             box([10.0, 0.95, 1.35], [0, 0.475, 0], 0),
@@ -885,6 +900,18 @@ def make_recipes():
             cyl(0.18, 0.12, 0.22, [2.8, 1.74, 6.4], 2, 10),
             cyl(0.18, 0.12, 0.22, [-7.4, 1.74, 6.4], 2, 10),
             cyl(0.18, 0.12, 0.22, [7.4, 1.74, 6.4], 2, 10),
+            # Sculpted Papad ke Hanumanji sandstone chhatri shrine pavilion on rear terrace
+            box([4.8, 0.36, 4.8], [0, 0.66, -2.8], 0),
+            box([0.42, 2.8, 0.42], [-1.8, 2.24, -4.6], 0),
+            box([0.42, 2.8, 0.42], [1.8, 2.24, -4.6], 0),
+            box([0.42, 2.8, 0.42], [-1.8, 2.24, -1.0], 0),
+            box([0.42, 2.8, 0.42], [1.8, 2.24, -1.0], 0),
+            box([4.6, 0.42, 4.6], [0, 3.85, -2.8], 1),
+            cyl(1.45, 2.15, 1.35, [0, 4.72, -2.8], 0, 8),
+            cyl(0.35, 1.45, 1.05, [0, 5.9, -2.8], 1, 8),
+            cyl(0.12, 0.28, 0.55, [0, 6.7, -2.8], 2, 8),
+            # Warm glowing sanctum alcove inside chhatri
+            box([1.3, 1.65, 1.1], [0, 1.66, -3.5], 2),
         ],
         "anchors": {"frontSteps": [0, 0, 7.2], "lightEmit": [0, 1.75, 6.4]},
         "notes": "Dressed sandstone courtyard terrace for Papad ke Hanumanji (c4_4) with saffron parapet, approach steps, and glowing evening shrine diyas.",
@@ -898,14 +925,14 @@ def make_recipes():
         "tags": ["wilds", "safari", "gate", "nahargarh", "hero", "exterior", "class:hero"],
         "bbox": [11.5, 6.2, 3.2],
         "materials": [
-            {"tex": T + "aravalli_quartzite", "color": "#94826e", "roughness": 0.92, "metalness": 0.0},
+            {"tex": T + "aravalli_quartzite", "color": "#c2ac92", "roughness": 0.92, "metalness": 0.0},
             {"tex": T + "sandstone_courtyard", "color": "#c6ab88", "roughness": 0.86, "metalness": 0.0},
             {"color": "#2b6648", "roughness": 0.55, "metalness": 0.1},
             {"color": "#5d4029", "roughness": 0.78, "metalness": 0.0},
             {"color": "#ffcf76", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffaa44", "emissiveIntensity": 2.8},
         ],
         "variants": [
-            {"name": "beed_papad_forest_emerald", "partColors": ["#94826e", "#c6ab88", "#2b6648", "#5d4029", None]},
+            {"name": "beed_papad_forest_emerald", "partColors": ["#c2ac92", "#c6ab88", "#2b6648", "#5d4029", None]},
         ],
         "parts": [
             # Battered stone pylons + wing walls
