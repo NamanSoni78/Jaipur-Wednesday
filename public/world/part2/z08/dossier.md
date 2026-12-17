@@ -357,3 +357,15 @@ Following owner feedback requesting higher visual polish beyond Pass 2, a full n
    - Fixed `hero01_promenade_archway` heading (`90 -> 270`, `pos: 1646, -2600, dy: 3.0`) to frame the symmetrical red-sandstone ghat steps and promenade archway dead-center.
    - Re-captured **48 fresh Pass-3 frames** (16 impacted cameras × 3 ToDs), refreshed all **10 before/after pairs**, updated `fleet/part5/w5/vision-ledger.jsonl` (156/156 PASS) and `evidence-index.json`, and verified all updated views via native vision.
    - Final QA: `qa_zones.py --zone z08` **PASS (4,586 placements, 0 errors, 2 warnings)**; `qa_objects.py` **PASS**; `qa_textures.py` **PASS**; `grade_z08.py` **0 buried road segments (`Bmid=0, Ball=0`), 0 legacy footpaths (`fpF=0`)**.
+
+## Pass 4 — GTA-6 Architectural & Street-Life Overhaul
+
+Following owner quality review, Pass 4 upgraded `z08` across all 5 active chunks (`c14_3`, `c14_4`, `c15_4`, `c16_3`, `c16_4`) to 4,612 placements and 11 custom `handmade_p5w5` recipes:
+
+- **2 New Custom `handmade_p5w5` Hero Recipes (`qa_objects.py` 11/11 OK, 0 errors/warnings):**
+  - `handmade_p5w5.balustrade.jaipur_promenade_10m.a` — continuous carved red-sandstone lakefront balustrade with recessed panels, stepped masonry piers, and warm glowing amber pier lanterns (`lightEmit`).
+  - `handmade_p5w5.arcade.promenade_colonnade.a` — airy open-sided 3-bay Jaipur Baradari pavilion on a carved sandstone plinth with 8 octagonal pillars, deep chhajja eave, 3 white marble domes with brass finials, and dual glowing lanterns (`lightEmit`).
+- **165 Blocky Reeds Purged:** Removed all 165 remaining low-poly blocky `vegetation.reed.*` cubes across `c14_4` (14), `c15_4` (95), `c16_3` (41), and `c16_4` (15), opening clean stepped sandstone ghats and lake reflections.
+- **Corridor Clearance & Street-Life Composition:** Removed 5 mid-corridor wall stubs in `c14_3` (`street02`), installed 41 continuous lakefront balustrades, 64 raised Kota stone aprons/plazas (SW promenade, Kiari Bagh charbagh, Man Sagar Dam forecourt), dry-land open-sided Baradari pavilions, blooming Amaltas trees, palms, black heritage streetlamps, market shamianas, and parked Jaipur CNG autos / Ambassador taxis.
+- **Native Vision Verification:** Re-captured and visually approved 30 updated frames across 10 key cameras (`skyline01`, `street01`, `street02`, `street04`, `street05`, `street06`, `street07`, `street08`, `street10`, `ground02`). Native vision caught and resolved an early solid-wall water-placement bug on the colonnade before finalizing the dry-land open-sided Baradari layout.
+- **Gates:** `qa_objects.py --category handmade_p5w5` PASS (11/11, 0 errors, 0 warnings); `qa_zones.py --zone z08` PASS (4,612 placements, 0 errors, 3 warnings); `grade_z08.py` `Bmid=0, Ball=0, fpF=0, fpB=0`.

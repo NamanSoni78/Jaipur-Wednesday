@@ -89,7 +89,7 @@ export const CAMERAS = [
   ["debt12_detail_street_lamp_pool", "debt", 1622, -2265, 2.8, 185, -10, 520],
 
   // --- 4 SKYLINE FRAMES FROM OUTSIDE z08 RECT LOOKING IN (12 frames) ---
-  ["skyline01_west_looking_in", "skyline", 1545, -2305, 16.0, 90, -4, 800],
+  ["skyline01_west_looking_in", "skyline", 1545, -2305, 16.0, 90, -4, 650],
   ["skyline02_south_looking_in", "skyline", 1975, -1935, 18.0, 0, -4, 800],
   ["skyline03_north_looking_in", "skyline", 2120, -2855, 22.0, 195, -5, 800],
   ["skyline04_east_looking_in", "skyline", 2855, -2220, 26.0, 268, -6, 800],
