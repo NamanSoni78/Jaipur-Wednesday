@@ -61,7 +61,22 @@ Measured using bit-exact `jw-height` bilinear terrain evaluation (`research/qa/p
 
 ## 4. Vision Gate Summary (Front C)
 
-_Final tallies to be updated upon completion of `debt`, `grid_golden`, and `grid_night` native-vision inspections. Full 1-to-1 ledger: `fleet/part5/w9/vision-ledger.jsonl`. Evidence index & 10 before/after pairs: `fleet/part5/w9/evidence-index.md`._
+All **173 distinct final Pass-4 frames** were inspected with native vision (`view_file`) and logged 1-to-1 in `fleet/part5/w9/vision-ledger.jsonl` (192 total ledger rows including earlier Pass-1/Pass-3 diagnostic frames). Evidence index & 10 paired before/after comparisons: `fleet/part5/w9/evidence-index.md` and `research/qa/part5-w9/before_after/` (20 PNGs).
+
+| Capture Set | Time of Day | Inspected | PASS | Honest FAIL | Pass Rate | Gate Target |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `grid_day` (`s01..s50`) | Day (`10:00`) | 50 | **48** | 2 (`s41`, `s44`) | **96.0%** | `>= 90%` |
+| `grid_golden` (`s01..s50`) | Golden (`17:30`) | 50 | **48** | 2 (`s41`, `s44`) | **96.0%** | `>= 40 PASS` |
+| `grid_night` (`s01..s50`) | Night (`21:30`) | 50 | **48** | 2 (`s41`, `s44`) | **96.0%** | `>= 40 PASS` |
+| `closeups` (`cu01..cu10`) | Day / Night | 10 | **9** | 1 (`cu10`) | **90.0%** | Contact & hero |
+| `skylines` (`sky01..sky03`) | Golden / Night | 3 | **3** | 0 | **100.0%** | External views |
+| `debt` (`debt01..debt10`) | Day | 10 | **10** | 0 | **100.0%** | Part-4 debt |
+| **TOTAL FINAL PASS-4** | **All ToDs** | **173** | **166** | **7** | **96.0%** | **`>= 150 PASS`** |
+
+**Honest FAIL Notes (7 of 173):**
+- `s41_c2_9_v1_{day,golden,night}.png` (3 frames): Camera sits immediately beside a sloped-lot building corner in `c2_9`, exposing a slight plinth-corner gap over the sloped paver surface.
+- `s44_c2_10_v2_{day,golden,night}.png` (3 frames): Large hall footprint on a sloped lot in `c2_10` has its downhill left corner visibly elevated above the sloped paved apron (flat-bottom catalog building footprint on sloped DEM — addressed engine-side by our Rust plinth-skirt/terrain-conform proposal in §7).
+- `cu10_power_rooftop.png` (1 frame): Rooftop-level camera positioned too close to a neighboring parapet wall, partially occluding the foreground.
 
 ---
 
