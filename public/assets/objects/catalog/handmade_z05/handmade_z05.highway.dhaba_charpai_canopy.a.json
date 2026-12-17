@@ -20,13 +20,15 @@
       "color": "#c95a2b",
       "roughness": 0.78,
       "metalness": 0.02,
-      "tex": "windows/terracotta_pot_a"
+      "tex": "windows/terracotta_pot_a",
+      "map": "tex/handmade_p5w4/painted_dhaba_signage.png"
     },
     {
       "color": "#2c5e8a",
       "roughness": 0.75,
       "metalness": 0.05,
-      "tex": "windows/metal_painted_worn_a"
+      "tex": "windows/metal_painted_worn_a",
+      "map": "tex/handmade_p5w4/dhaba_tin_roof.png"
     },
     {
       "color": "#5a5e63",
@@ -571,5 +573,47 @@
         0
       ]
     }
-  ]
+  ],
+  "variants": [
+    {
+      "name": "jaipur_default",
+      "partColors": [
+        "#c95a2b",
+        "#2c5e8a",
+        "#5a5e63",
+        "#7c5634",
+        "#c9b078",
+        null
+      ]
+    },
+    {
+      "name": "amber_ochre",
+      "partColors": [
+        "#C99A63",
+        "#2c5e8a",
+        "#5a5e63",
+        "#7c5634",
+        "#c9b078",
+        null
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        "#C77D68",
+        "#2c5e8a",
+        "#5a5e63",
+        "#7c5634",
+        "#c9b078",
+        null
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.8,
+      0.0
+    ]
+  }
 }

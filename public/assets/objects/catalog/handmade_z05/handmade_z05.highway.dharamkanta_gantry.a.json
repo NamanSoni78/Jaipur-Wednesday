@@ -20,13 +20,15 @@
       "color": "#274d7a",
       "roughness": 0.55,
       "metalness": 0.55,
-      "tex": "windows/metal_painted_worn_a"
+      "tex": "windows/metal_painted_worn_a",
+      "map": "tex/handmade_p5w4/corrugated_industrial_tin.png"
     },
     {
       "color": "#e6b422",
       "roughness": 0.5,
       "metalness": 0.25,
-      "tex": "windows/metal_painted_worn_a"
+      "tex": "windows/metal_painted_worn_a",
+      "map": "tex/handmade_p5w4/sh55_highway_sign.png"
     },
     {
       "color": "#6c6b68",
@@ -331,5 +333,44 @@
       ],
       "mat": 3
     }
-  ]
+  ],
+  "variants": [
+    {
+      "name": "jaipur_default",
+      "partColors": [
+        "#274d7a",
+        "#e6b422",
+        "#6c6b68",
+        "#d8ccb8",
+        "#2a2e33"
+      ]
+    },
+    {
+      "name": "amber_ochre",
+      "partColors": [
+        "#C99A63",
+        "#e6b422",
+        "#6c6b68",
+        "#d8ccb8",
+        "#2a2e33"
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        "#C77D68",
+        "#e6b422",
+        "#6c6b68",
+        "#d8ccb8",
+        "#2a2e33"
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      5.01,
+      0.0
+    ]
+  }
 }

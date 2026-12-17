@@ -159,3 +159,41 @@ Every ultra-sparse `z05` and foothill `z04` chunk was rebuilt with road-aligned 
 | `qa_zones.py --zone z05` | 8,832 pls — PASS (0 err, 0 warn) | **9,859 pls — PASS (0 err, 0 warn)** |
 | `grade_w4.py` Roads (`Bmid+Fmid`) | 0 / 2,661 (`0.00%`) | **0 / 2,661 (`0.00%`)** |
 | `grade_w4.py` Roots (`rootB+rootF`) | 519 / 21,494 (`2.41%`) | **87 / 22,788 (`0.38%`)** |
+
+---
+
+## Pass 4 — Mastercraft Upgrade (6 Bespoke PBR Textures, 16 Legacy Recipe Overhauls, 4 New Hero Landmarks)
+
+Following continued owner quality review, Pass 4 upgraded every custom asset in W4 from flat vertex colors to textured, multi-variant, night-lit Jaipur architecture and deployed 56 additional terrain-safe landmarks across steep Aravalli slopes and corridors:
+
+### 1. Six New Bespoke 256×256 Procedural PBR Textures (`tex/handmade_p5w4/`, 8 -> 14 Total)
+Generated via `research/qa/part5-w4/build_pass4_assets.py`:
+- `jaipur_pink_plaster.png` — lime-washed Jaipur pink terracotta plaster with subtle stucco weathering and lime-line trim
+- `makrana_marble_veined.png` — honed white Makrana marble with diagonal pale-grey mineral veining
+- `corrugated_industrial_tin.png` — weathered galvanized industrial tin roofing for stone gangsaw sheds & SH-55 highway structures
+- `amagarh_quartzite_ruin.png` — coursed Aravalli quartzite rubble masonry with weathered lime mortar joints
+- `painted_dhaba_signage.png` — hand-painted Rajasthani highway dhaba signboard motif with terracotta border
+- `carved_ghat_sandstone.png` — carved Dholpur buff sandstone ashlar with relief bands for ghats, baoris, and chabutras
+
+### 2. Full Overhaul of All 16 Legacy Zone Recipes (`handmade_z04`: 6/6, `handmade_z05`: 10/10) + 4 Pass-3 Recipes
+- Upgraded **all 6 `handmade_z04` recipes** and **all 10 `handmade_z05` recipes** (previously untextured, and `handmade_z05` had 0 color variants and 0 `lightEmit` anchors) with dedicated `tex/handmade_p5w4/*.png` PBR `map` textures, 3 named `variants` each, and warm 2200K `anchors.lightEmit` night pools.
+- Upgraded the 4 Pass-3 `handmade_p5w4` recipes (`chai_tapri_kiosk`, `amber_stepped_bastion`, `agra_road_dhaba_sign`, `jal_mahal_ghat_lamp`) to bind the new dedicated Pass-4 textures.
+
+### 3. Four Brand-New `handmade_p5w4` Hero Recipes (12 -> 16 Total; 32 Custom W4 Recipes Overall)
+- **`handmade_p5w4.heritage.amber_baori_pavilion.a`** (232/48/24 tris, `lightEmit`, 8 placed) — stepped baori chhatri pavilion with carved sandstone base and glowing lantern core.
+- **`handmade_p5w4.street.jaipur_auto_stand_shelter.a`** (168/36/12 tris, `lightEmit`, 11 placed) — Jaipur auto-rickshaw / JCTSL transit shelter with painted tin canopy, seating bench, and warm night soffit light.
+- **`handmade_p5w4.wall.aravalli_retaining_parapet.a`** (120/24/12 tris, 25 placed) — battered Aravalli quartzite retaining parapet stabilizing steep hillside road cuts (`slope >= 7%`).
+- **`handmade_p5w4.garden.kanak_mughal_chabutra.a`** (204/48/24 tris, `lightEmit`, 12 placed) — raised Makrana marble & sandstone Mughal garden chabutra with corner brass lantern.
+
+### 4. Dual-Gate Safe Grounding & Final Pass 4 Gate Summary
+- `polish_pass4.py` placed all **56 new Pass-4 hero landmarks** (`src="new"`) inside the exact intersection of `qa_zones.py` `G3b` and `grade_w4.py` with 3D AABB clearance (`+0.6m` XY padding), snapped 3 remaining unstacked root outliers (`87 -> 84`, `0.37%` across 22,844 roots; the remaining 64 stacked roots sit intentionally on counters/plinths and are preserved to avoid `G3a` overlap), and confirmed `0` buried props across `z_vibes/{c14_2,c15_2,c16_2}`.
+
+| Gate | Pass 3 (`0b959edc`) | Pass 4 (Final) |
+| --- | --- | --- |
+| `qa_objects.py --category handmade_p5w4` | 12/12 PASS (0 err, 0 warn) | **16/16 PASS (0 err, 0 warn)** |
+| `qa_objects.py --category handmade_z04` | 6/6 PASS (untextured) | **6/6 PASS (textured + 3 variants + `lightEmit`, 0 err, 0 warn)** |
+| `qa_objects.py --category handmade_z05` | 10/10 PASS (untextured, no variants/`lightEmit`) | **10/10 PASS (textured + 3 variants + `lightEmit`, 0 err, 0 warn)** |
+| `qa_zones.py --zone z04` | 19,986 pls — PASS (0 err, 0 warn) | **20,012 pls — PASS (0 err, 0 warn)** |
+| `qa_zones.py --zone z05` | 9,859 pls — PASS (0 err, 0 warn) | **9,889 pls — PASS (0 err, 0 warn)** |
+| `grade_w4.py` Roads (`Bmid+Fmid`) | 0 / 2,661 (`0.00%`) | **0 / 2,661 (`0.00%`)** |
+| `grade_w4.py` Roots (`rootB+rootF`) | 87 / 22,788 (`0.38%`) | **84 / 22,844 (`0.37%`)** |
