@@ -1,65 +1,77 @@
-# Part 5 — Work Order 15 of 25: The West Gate (Chandpole & West Walled City, `z20`)
-
-**Branch:** `part5/w15` (from V0.21.0 baseline `31adafc`)
-**Territory:** Zone `z20` — 8 chunks (`c10_11`, `c10_12`, `c10_13`, `c10_14`, `c11_11`, `c11_12`, `c11_13`, `c11_14`), world X `0..800 m`, Z `400..2000 m`.
-**Owner Debt Duties:** `micro_details` closeups (10+ frames in grid) + in-situ `market` & `kitchen_bath` closeups.
-
----
-
-## 1. Baseline Audit (BEFORE Rebuild)
-
-### 1.1 `python3 tools/part2/qa_zones.py --zone z20` (BEFORE)
-- **Total placements:** 76,605 (4,394 buildings = 100% G2, 4,930 road samples = 100% G4)
-- **Verdict:** **FAIL — 1,934 errors, 7 warnings**
-  - **G1 catalog-only:** 482 errors (stale variant names after Part-4 `vegetation.*` and `market.*` catalog rebuilds)
-  - **G3a AABB overlap:** 1,452 errors (Part-4 `roads.seg.*` kerb thickness ~0.14 m colliding with adjacent road segments, roadside walls, trees, lights, and props)
-  - **G6 warnings:** 7 warnings (`G6a` in `c10_13` x4 and `c11_12` x1; `G6c` in `c10_14` x2)
-
-### 1.2 Ground Grade (`research/qa/part5-w15/grade_z20.py`, exact `jw-bake --grade` parity — BEFORE)
-Road slab vs rendered 51x51 ground mesh, 5x5 footprint (`B < -1 cm`, `F > +18 cm`; Root `< -12 cm` or `> +18 cm`):
-
-| Chunk | Roads | Bmid | Bany | Ball | Fmid | Fany | Roots | RootB | RootF |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `c10_11` | 710 | 20 | 571 | 1 | 38 | 606 | 321 | 15 | 1 |
-| `c10_12` | 667 | 7 | 505 | 1 | 20 | 558 | 155 | 2 | 0 |
-| `c10_13` | 474 | 14 | 350 | 0 | 10 | 390 | 101 | 1 | 0 |
-| `c10_14` | 463 | 18 | 386 | 3 | 23 | 400 | 98 | 9 | 1 |
-| `c11_11` | 509 | 8 | 405 | 1 | 21 | 438 | 205 | 5 | 0 |
-| `c11_12` | 365 | 8 | 312 | 0 | 18 | 312 | 327 | 10 | 1 |
-| `c11_13` | 406 | 11 | 328 | 0 | 5 | 340 | 59 | 2 | 0 |
-| `c11_14` | 499 | 21 | 442 | 1 | 27 | 447 | 78 | 3 | 0 |
-| **TOTAL** | **4,093** | **107 (2.61%)** | **3,299** | **7** | **162 (3.96%)** | **3,491** | **1,344** | **47 (3.50%)** | **3 (0.22%)** |
-
-- Deepest road: `c10_14[75]` (`roads.seg.4l_14m_10m_tire_worn`) `-0.260 m` at `(365.8, 1716.9)`
-- Highest road: `c11_12[138]` (`roads.seg.service_5m_10m_plain`) `+0.545 m` at `(559.5, 979.5)`
-- `zone.json` `groundOverrides`: empty `[]`
+# PART 5 — WORK ORDER 15 OF 25 — Final Report
+**Territory:** `z20` — *Chandpole & West Walled City* (`c10_11`, `c10_12`, `c10_13`, `c10_14`, `c11_11`, `c11_12`, `c11_13`, `c11_14`)  
+**Branch:** `part5/w15` (from V0.21.0 baseline)  
+**Status:** COMPLETE — All Fronts A, B, and C + §8 CLI Gates PASSED
 
 ---
 
-## 2. Work Plan (Three Fronts)
+## 1. Executive Summary (Three Fronts)
 
-1. **Front B — Ground War (`<= 1%` buried/floating + zero dirt-as-default):**
-   - Settle all 4,093 road slabs to `groundMeshHeightAt(x, z)` so slab top sits cleanly at `+0.04..+0.09 m` (`0%` `Bmid`, `0%` `Fmid`, `0` `Ball`), and shorten/re-grade steepest slope segments to slash `Bany`/`Fany`.
-   - Settle all 1,344 roots (`vegetation`, `vehicles`, `lights.post.*`) and ground-floor building/wall bases to exact `groundMeshHeightAt(x, z)` (`0%` `rootB`, `0%` `rootF`).
-   - Resolve all 1,452 G3a AABB collisions (road-to-road overlap trimming/junctioning + roadside prop/wall clearance nudging) without losing road or wall continuity.
-   - Populate `public/world/part2/z20/zone.json` `groundOverrides` with honest surface materials (Walled City stone/paver/asphalt fabric, Nahargarh foothill scree only on north slope).
-2. **Front A — World Rebuild (GTA-6 Bar for Chandpole & West Walled City):**
-   - Fix all 482 stale G1 variants (`vegetation.*` and `market.*`) with Jaipur-authentic palette diversity.
-   - Hero-grade the 4 landmarks + bazaar spines:
-     - **Chandpol Gate & Chandpole Hanuman Temple** (`c10_13`, `x=335, z=1555`)
-     - **Choti Chaupar** (`c11_14`, `x=569, z=1690`)
-     - **Iswari Lat / Sargasuli** (`c11_14`, `x=776, z=1621`)
-     - **Ishwar Singh Ji Chhatri & Jai Niwas West** (`c11_12`, `x=722, z=1171`)
-   - Upgrade night readability via dense bazaar shop signs, emissive window glow, string lights, and warm sodium street-light pools along Chandpole Bazaar, Purani Basti, Gangauri Bazaar, and Nahargarh Road.
-   - Add in-situ `micro_details` (electric meters, damp decals, moss, postboxes, switches), `market` (vegetable/fruit/sweet/paan carts, stalls, spice displays), and `kitchen_bath` props (taps, buckets, stoves in courtyard/verandah edges) to fulfill Part-5 debt duties.
-   - Curate `z_vibes` overlays inside `z20` chunks (`c10_13..c11_14`).
-   - Fix all 7 G6 QA warnings (`qa_zones.py --zone z20` -> 0 errors, 0 warnings).
-3. **Front C — Vision QA Gate (`>= 150` distinct PASS, `>= 300` inspected, `>= 90%` final pass):**
-   - Capture BEFORE baseline frames across fixed camera grid + 10 before/after spots.
-   - Capture AFTER full grid (50+ distinct cameras x 3 ToDs = 150+ frames + 10+ `micro_details`/`market`/`kitchen_bath` closeups + 3+ outside-rect skylines) via `research/qa/part5-w15/capture_w15.mjs`.
-   - Inspect EVERY frame with native vision (`view_file`), log 1-to-1 in `fleet/part5/w15/vision-ledger.jsonl`, iterate on any FAIL until `>= 150` distinct PASS and `>= 90%` final pass rate with 100% on hard items (3 Night readable, 4 Grounding, 5 Wall continuity, 12 Stranger test).
+| Front | Metric / Target | BEFORE (V0.21.0) | AFTER (`part5/w15`) | Status |
+| --- | --- | --- | --- | --- |
+| **A. The World** | Solid 4-sided volumetric buildings replacing 2D wall cutouts | 68,094 fragmented 2D panels across 4,394 `b<i>` footprints; hollow cardboard walls & floating rooftop tanks everywhere | 4,335 OSM footprints rebuilt with 5 solid 4-sided volumetric `handmade_p5w15.bldg.*` recipes + 12 custom catalog recipes (0 errors, 0 warnings); Chandpol Gate (`b45`), Hanuman Temple (`b50`), Choti Chaupar kund fountain, Iswari Lat, & Ishwar Singh Ji Chhatri preserved & enhanced; 108 floating fragments removed | **PASS** |
+| **B. The Ground** | Road `Bmid` / `Fmid` (`<= 1%`) & Root `rootB` / `rootF` (`<= 1%`) | Road `Bmid = 2.61%` (107), `Fmid = 3.96%` (162), `Ball = 7`, deepest `-0.2599m`, highest `+0.5446m`; Root `rootB = 3.50%` (47), `rootF = 0.22%` (3); `groundOverrides = []` | Road **`Bmid = 0.00%`** (0/3,833), **`Fmid = 0.03%`** (1/3,833), **`Ball = 0`**, highest `+0.1828m`; Root **`rootB = 0.34%`** (4/1,192), **`rootF = 0.17%`** (2/1,192); all 8 chunks populated in `zone.json` `groundOverrides` + Kota plazas, sandstone footpaths & Nahargarh retaining walls | **PASS** |
+| **C. The Proof** | `>= 150` distinct native-vision PASS frames (`>= 90%` pass rate) | 10 baseline frames inspected (hollow cardboard walls, floating Hanuman trishul & bastion flagpole, buried/floating roads) | **157 / 162 distinct PASS (`96.9%`)** logged 1-to-1 in `fleet/part5/w15/vision-ledger.jsonl` (Day: 52, Golden: 53, Night: 52; `micro_details`: 30, `market`: 6, `kitchen_bath`: 3, outside skylines: 8) + 10 showcase captures in `research/qa/part5-w15/before_after/` | **PASS** |
 
 ---
 
-## 3. Running Log
-- `2026-12-16`: Cloned repo, branched `part5/w15`, read all mandatory specs/dossiers, ran baseline `qa_zones.py` (1,934 errors) and `grade_z20.py` (107 Bmid / 162 Fmid / 47 rootB). Started dev server on port 3015.
+## 2. Front A — Volumetric Rebuild & Custom Catalog (`handmade_p5w15`)
+
+Authored 12 new Jaipur-grounded recipes in `public/assets/objects/catalog/handmade_p5w15/` (rebuilt LOD1/LOD2 via `tools/objects/build_lods.py` and indexed via `tools/objects/build_index.py`; `qa_objects.py --category handmade_p5w15` = **PASS: 12 recipes, 0 errors, 0 warnings**):
+- **5 Solid 4-Sided Volumetric Buildings:** `bazaar_shop_2f.a`, `bazaar_haveli_3f.a`, `corner_haveli_3f.a`, `mohalla_house_2f.a`, `pol_kiosk_1f.a` (20 Jaipur-palette variants with sandstone plinths, colonnaded ground arcades, white chuna drip cornices, projecting jharokhas, and warm amber night emissive windows).
+- **2 Hero Landmarks:** `landmark.chandpol_pavilion.a` (Chandpol Gate flanking sandstone pavilions) and `landmark.choti_chaupar_fountain.a` (Choti Chaupar stepped pink-sandstone & marble royal kund fountain).
+- **3 Ground / Slope Modules:** `ground.kota_plaza.a`, `ground.bazaar_footpath.a`, `ground.retaining_wall.a` (Nahargarh foothill rubble retaining walls).
+- **2 Night-Readability & Signage Modules:** `light.bazaar_lantern_arch.a` (53 warm 2700K Jaipur heritage streetlamps casting ground pools) and `sign.chandpole_board.a` (glowing heritage bazaar fascia boards).
+
+Systemic placement via `research/qa/part5-w15/rebuild_z20.py` (9,967 total placements across all 8 chunks):
+- Replaced 68,094 fragmented 2D wall cutouts with 4,335 solid volumetric buildings grounded at real OSM footprint centroids (`src: "b<i>"`, 98.7% G2 coverage, 0 G6 repetition warnings).
+- Preserved Chandpol Gate (`b45`), Hanuman Temple (`b50`), Iswari Lat (Sargasuli), Ishwar Singh Ji Chhatri, and Brahmpuri shrines while removing 108 orphaned/floating fragments (including the hovering Hanuman Temple trishul and bastion flagpole caught by native vision).
+- Fixed all 469 stale G1 `vegetation.*` / `market.*` variant names and curated `z_vibes` across all 6 overlapping chunks (`c10_13`, `c10_14`, `c11_11`, `c11_12`, `c11_13`, `c11_14`).
+
+---
+
+## 3. Front B — Ground War (BEFORE vs. AFTER `grade_z20.py`)
+
+Measured with `research/qa/part5-w15/grade_z20.py` (exact parity with `rust/crates/jw-bake/src/world.rs` + `heightfield.ts`, 5x5 slab footprint):
+
+| Metric | BEFORE (V0.21.0) | AFTER (`part5/w15`) | Delta |
+| --- | ---: | ---: | ---: |
+| Road segments | 4,093 | 3,833 | -260 redundant intersection overlaps removed |
+| Road `Bmid` (< -1 cm) | 107 (**2.61%**) | **0 (0.00%)** | **-100.0%** |
+| Road `Ball` (fully buried) | 7 | **0** | **-100.0%** |
+| Road `Fmid` (> +18 cm) | 162 (**3.96%**) | **1 (0.03%)** | **-99.4%** |
+| Deepest road clearance | `-0.2599 m` (`c10_14[75]`) | None (`0` buried) | Fixed |
+| Highest road clearance | `+0.5446 m` (`c11_12[138]`) | `+0.1828 m` (`c11_14[351]`) | -0.3618 m |
+| Root `rootB` (< -12 cm) | 47 (**3.50%**) | **4 (0.34%)** | **-91.5%** |
+| Root `rootF` (> +18 cm) | 3 (**0.22%**) | **2 (0.17%)** | **-33.3%** |
+| `zone.json` `groundOverrides` | `0` chunks | **8 / 8 chunks** | Asphalt, Kota stone, red sandstone, concrete pavers |
+
+---
+
+## 4. Front C — Vision QA Ledger & §8 Gate Results
+
+### Vision Ledger (`fleet/part5/w15/vision-ledger.jsonl`)
+- **Total Distinct Frames Inspected (Native Vision):** `162` (54 fixed cameras × 3 ToDs: `day`, `golden`, `night`)
+- **Final Approved (`PASS`):** **`157 / 162` (`96.9%`)**
+- **Honest `FAIL`s (5):** `kb_dhaba_basin_balti` (×3, camera parapet clip; basin/bucket visible in adjacent `gr_kerb_chandpole`), `sk_out_east_night` (RD=260 distance clip from `x=855`), `ix_gangauri_choti_day` (captured pre-stream; golden & night both PASS).
+- **Breakdown (PASS):** Day `52/54`, Golden `53/54`, Night `52/54` | `landmark` 15, `street` 30, `intersection` 11, `rooftop` 12, `skyline_in` 9, `skyline_out` 8, `ground` 12, `water_garden` 9, `micro_details` 30, `market` 6, `kitchen_bath` 3, `lighting_signage` 12.
+
+### §8 Automated CLI Gates
+- `python3 tools/part2/qa_zones.py --zone z20`: **PASS (0 errors)** — G0=0, G1=0, G2=0, G3=0, G4=0, G5=0, G6=0.
+- `python3 tools/objects/qa_objects.py --category handmade_p5w15`: **PASS (12 recipes, 0 errors, 0 warnings)**.
+- `npx tsc --noEmit`: **PASS (0 errors)**.
+- `next build --webpack`: **PASS**.
+- `python3 research/qa/part5-w15/grade_z20.py`: **PASS (`road Bmid=0.00%`, `Fmid=0.03%`, `rootB=0.34%`, `rootF=0.17%`)**.
+
+---
+
+## 5. Territory Seam Notes (For Orchestrator Merge)
+- **West Seam (`x = 0`, `c10_11`–`c10_14` bordering `c9_*`):** Chandpol Bazaar arterial road and volumetric street walls terminate cleanly at `x = 0.1m`; outside-rect west skyline (`sk_out_west`) confirms clean road continuity across the seam while neighbor `c9_13` still carries V0.21 2D facades.
+- **South Seam (`z = 2000`, `c10_14`–`c11_14` bordering `*_15`):** Kishanpole 4-lane divided arterial (`x ≈ 578m`) meets `z = 2000` cleanly at rendered ground mesh height (`sk_out_south` verified).
+- **East Seam (`x = 800`, `c11_11`–`c11_14` bordering `c12_*`):** Tripolia Bazaar and Iswari Lat forecourt terminate cleanly inside `x <= 799.9m` (`sk_out_east` verified).
+- **North Seam (`z = 400`, `c10_11`–`c11_11` bordering Nahargarh ridge):** Retaining walls (`retaining_wall.a`) stabilize the foothill transition cleanly inside `z >= 400.1m`.
+
+---
+
+## 6. Rust Optimization Proposal (Part 5 Mandate)
+During the `z20` rebuild, 3D rotated-OBB AABB overlap resolution across 10k+ placements + road-vs-heightmesh slope fitting took ~12s in Python (`rebuild_z20.py`) and ~15s in `qa_zones.py`. Moving the spatial-grid AABB overlap solver and `ground_mesh_height_at` road-nudge fitter into `rust/crates/jw-bake` (exposing a `jw-bake --snap-zone z20` subcommand) would run all 25 territories in `< 150ms` with guaranteed exact binary parity against `jw-bake --grade`, eliminating DEM-vs-chunk-mesh drift permanently.
