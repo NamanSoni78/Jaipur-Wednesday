@@ -74,3 +74,21 @@ Zone `z28` (Jaipur Junction South, Khatipura, Railway Colony, Hasanpura, Sirsi R
 1. **`jw-geo` Slope-Aware Road Slab Subdivision (`subdivide_road_by_slope`)**: Automatically split any `roads.seg.*` slab whose `heightmap.bin` gradient exceeds 3.5% into 8 m sub-segments with per-endpoint pitch/roll fitting. Expected win: eliminates >95% of remaining corner burial/float city-wide (112k slabs) without manual per-zone Python scripts; measurable via `npm run grade -- --json`.
 2. **`jw-chunk` Camera-Ready Streaming Barrier (`window.__JW_STREAM_IDLE__`)**: Expose a deterministic promise/counter in the WASM chunk loader that resolves only after all chunks within `renderDist` finish geometry upload and BC7 decode. Expected win: cuts headless Playwright QA capture time by ~40% and eliminates `unsettled_stream` false negatives on teleport.
 3. **`jw-bake` Multi-Zone Legacy Viaduct Masking**: Support a `suppressLegacyDeck: true` flag in `zone.json` so Part-5 rebuilt rail zones can cleanly replace untextured Part-1 concrete yard slabs in `c4_18` without editing shared engine code.
+
+
+## Pass 4 — Zero-Float Solid Architectural LODs & Radian Rotation Cleanup
+
+- **Fixed 9 remaining radian rotations** in `research/qa/part5-w23/build_catalog_p5w23.py` (converted to exact degrees).
+- **Upgraded `build_smart_lod(parts, tri_cap, oid)`** with:
+  - Strict ground-connected AABB pruning (`tol=0.24m`) at the end of both `lod1` and `lod2` generation, eliminating orphaned rooftop parapet rails, coping sticks, detached mumty doors, floating station chhatri dome slices, and floating clocktower finials.
+  - Structural pillar & plinth priority for open-frame/civic structures (`civic.chauraha_pillar`, `rail.junction_concourse`, `rail.platform_canopy`, `rail.yard_shed_bay`, `rail.fob_truss`, `infra.covered_bus_stand`).
+  - Ground-floor door/shutter (`mat=2`), fascia sign (`mat=4`), and striped awning (`mat=3`) priority ahead of upper duplicate windows, plus 4-face round-robin window selection.
+- **Automated Verification**:
+  - `python3 tools/objects/qa_objects.py --category handmade_p5w23`: **24/24 recipes PASS — 0 errors, 0 warnings**.
+  - Graph connectivity audit across all 24 recipes × 2 LODs (**48 meshes**): **`floating=0`** on all 48 LOD meshes (0 disconnected parts).
+- **Native Vision Audit (`research/qa/part5-w23/pass4/`)**:
+  - Captured **24 fresh Pass 4 showcase frames** (8 cameras × day/golden/night, 0 capture failures) and inspected **10 key frames** directly via native vision (`view_file`): **9 PASS, 1 FAIL**.
+  - Verified fixes visually: no floating brown rooftop U-rails (`p4_roof_03_day`, `p4_street_05_day`, `p4_street_06_day`), no detached chhatri dome slices above station concourse (`p4_hero_02_day`), no floating sky kalash finial above clocktower (`p4_hero_05_day`), solid twin shutters + shopfront glass + glowing fascia signs (`p4_inter_01_golden`, `p4_inter_01_night`, `p4_street_04_day`).
+  - Honest remaining world-level note: raised kerb bars crossing inside the foreground intersection in `p4_street_08_day` (FAIL — placement-level fix queued) and short foreground road slab gap noted in `p4_street_05_day`.
+- **Updated Vision Ledger Totals (`fleet/part5/w23/vision-ledger.jsonl`)**:
+  - **255 total entries**: `15 BEFORE FAIL`, **`217 AFTER PASS`** (`day=75`, `golden=70`, `night=72`), `23 AFTER FAIL` (**90.4%** AFTER pass rate).

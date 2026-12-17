@@ -129,3 +129,21 @@ Jacob Road civic compounds and the Sirsi–Hasanpura arterial junction, blending
 - **6 Bespoke 128×128 Jaipur Textures (`public/assets/objects/tex/handmade_p5w23/`)**: `jaipur_plaster_ornate_a`, `jaipur_sandstone_jali_a`, `jaipur_awning_festive_a`, `jaipur_sign_bazaar_a`, `jaipur_sign_station_a`, and `jaipur_shutter_painted_a`.
 - **4-Face Smart Architectural LOD1/LOD2**: Replaced flat-box LODs with round-robin 4-face (`+Z`, `-Z`, `+X`, `-X`) window/pilaster selection so every multi-story building preserves 2–5 windows per side even in `lod2`, completely eliminating blank side/back walls.
 - **Denser Streetscape & Verified Quality**: Rebuilt all 15 chunks to **11,042 placements** (`qa_objects.py`: **0 errors, 0 warnings**; `qa_zones.py`: **0 errors**; `grade_z28.py`: **0.07%** road buried/float, **0.00%** root buried) and verified **48/48 Pass 3 showcase frames** via native vision (**208 total distinct AFTER PASS**, **90.4%** pass rate).
+
+
+## Pass 4 — Zero-Float Solid Architectural LODs & Radian Rotation Cleanup
+
+- **Fixed 9 remaining radian rotations** in `research/qa/part5-w23/build_catalog_p5w23.py` (converted to exact degrees).
+- **Upgraded `build_smart_lod(parts, tri_cap, oid)`** with:
+  - Strict ground-connected AABB pruning (`tol=0.24m`) at the end of both `lod1` and `lod2` generation, eliminating orphaned rooftop parapet rails, coping sticks, detached mumty doors, floating station chhatri dome slices, and floating clocktower finials.
+  - Structural pillar & plinth priority for open-frame/civic structures (`civic.chauraha_pillar`, `rail.junction_concourse`, `rail.platform_canopy`, `rail.yard_shed_bay`, `rail.fob_truss`, `infra.covered_bus_stand`).
+  - Ground-floor door/shutter (`mat=2`), fascia sign (`mat=4`), and striped awning (`mat=3`) priority ahead of upper duplicate windows, plus 4-face round-robin window selection.
+- **Automated Verification**:
+  - `python3 tools/objects/qa_objects.py --category handmade_p5w23`: **24/24 recipes PASS — 0 errors, 0 warnings**.
+  - Graph connectivity audit across all 24 recipes × 2 LODs (**48 meshes**): **`floating=0`** on all 48 LOD meshes (0 disconnected parts).
+- **Native Vision Audit (`research/qa/part5-w23/pass4/`)**:
+  - Captured **24 fresh Pass 4 showcase frames** (8 cameras × day/golden/night, 0 capture failures) and inspected **10 key frames** directly via native vision (`view_file`): **9 PASS, 1 FAIL**.
+  - Verified fixes visually: no floating brown rooftop U-rails (`p4_roof_03_day`, `p4_street_05_day`, `p4_street_06_day`), no detached chhatri dome slices above station concourse (`p4_hero_02_day`), no floating sky kalash finial above clocktower (`p4_hero_05_day`), solid twin shutters + shopfront glass + glowing fascia signs (`p4_inter_01_golden`, `p4_inter_01_night`, `p4_street_04_day`).
+  - Honest remaining world-level note: raised kerb bars crossing inside the foreground intersection in `p4_street_08_day` (FAIL — placement-level fix queued) and short foreground road slab gap noted in `p4_street_05_day`.
+- **Updated Vision Ledger Totals (`fleet/part5/w23/vision-ledger.jsonl`)**:
+  - **255 total entries**: `15 BEFORE FAIL`, **`217 AFTER PASS`** (`day=75`, `golden=70`, `night=72`), `23 AFTER FAIL` (**90.4%** AFTER pass rate).

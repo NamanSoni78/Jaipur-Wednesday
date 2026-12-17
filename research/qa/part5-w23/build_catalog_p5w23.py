@@ -279,9 +279,11 @@ def add_shopfront(parts, w, d, plinth_h, n_bays=2, has_blade=True):
 
 
 
-def build_smart_lod(parts, tri_cap):
-    """Select visually iconic architectural parts up to tri_cap with 4-face round-robin
-    so LOD1 and LOD2 keep main body/plinth + windows/shutters/awnings/signs on ALL 4 walls."""
+def build_smart_lod(parts, tri_cap, oid=""):
+    """Select visually iconic, structurally grounded parts up to tri_cap.
+    - Guarantees ZERO floating rooftop rails, parapet coping sticks, mumty doors, or chhatri slices.
+    - Guarantees ground-floor doors/shutters + 4-face round-robin windows on every multi-story building.
+    """
     def part_vol(part):
         s = part.get("size", [1, 1, 1])
         return abs(s[0] * s[1] * s[2]) if len(s) >= 3 else 1.0
@@ -292,34 +294,94 @@ def build_smart_lod(parts, tri_cap):
             return "+Z" if z >= 0 else "-Z"
         return "+X" if x >= 0 else "-X"
 
+    is_lod2 = tri_cap <= 420
+    is_hero_non_bldg = any(k in oid for k in ("fob_truss", "platform_canopy", "yard_shed_bay", "school_gate_arch", "compound_wall_gate", "covered_bus_stand", "chauraha_pillar"))
+
     mat0_idx = max([i for i, pt in enumerate(parts) if pt.get("mat") == 0], key=lambda i: part_vol(parts[i]), default=-1)
     mat1_idx = max([i for i, pt in enumerate(parts) if pt.get("mat") == 1], key=lambda i: part_vol(parts[i]), default=-1)
+
+    body_top = 999.0
+    body_h = 0.0
+    if mat0_idx >= 0 and not is_hero_non_bldg:
+        bp = parts[mat0_idx]
+        body_h = bp["size"][1]
+        body_top = bp["pos"][1] + body_h * 0.5
+
+    # Track solid structural masses (walls/shafts) so thin trims aren't orphaned above roof
+    def is_rooftop_fragile(idx, pt):
+        if is_hero_non_bldg or mat0_idx < 0:
+            return False
+        s = pt.get("size", [1, 1, 1])
+        y_lo = pt["pos"][1] - s[1] * 0.5
+        if y_lo >= body_top - 0.12:
+            # Allow only the main horizontal roof cornice slab resting directly on body_top
+            if pt.get("mat") in (7, 10, 11) and y_lo <= body_top + 0.30 and s[0] > 4.0 and s[2] > 4.0:
+                return False
+            # On LOD2, prune all fragile rooftop sticks/parapet coping/mumty doors/chhatri slices
+            if is_lod2:
+                return True
+            # On LOD1, also prune ultra-thin coping rails, merlons, finials, DTH dishes, kalash dots
+            if min(s[0], s[1], s[2]) <= 0.35 and pt.get("mat") in (4, 9, 10, 11):
+                return True
+        return False
 
     face_counts = {"+Z": 0, "-Z": 0, "+X": 0, "-X": 0}
     win_rank = {}
     for idx, part in enumerate(parts):
-        if part.get("mat") in (2, 3, 4, 5):
+        if part.get("mat") == 5 and not is_rooftop_fragile(idx, part):
             f = face_of(part)
             win_rank[idx] = face_counts[f]
             face_counts[f] += 1
 
+    # Also keep ground-floor doors/shutters prioritized ahead of upper duplicate windows
+    ground_doors = [
+        i for i, pt in enumerate(parts)
+        if pt.get("mat") == 2 and not is_rooftop_fragile(i, pt) and pt["pos"][1] < 3.6
+    ]
+    ground_door_set = set(ground_doors[:3])
+
     mat_prio = {
-        12: 92, 4: 90, 3: 88, 2: 86, 5: 85,
-        10: 76, 7: 72, 0: 66, 1: 64, 13: 62,
-        11: 58, 6: 54, 8: 50, 9: 45,
+        12: 92, 4: 90, 3: 88, 2: 84, 5: 86,
+        10: 68, 7: 65, 0: 62, 1: 60, 13: 58,
+        11: 54, 6: 50, 8: 46, 9: 40,
     }
     scored = []
     for idx, part in enumerate(parts):
+        if is_rooftop_fragile(idx, part):
+            continue
         tc = _geom.part_tri_count(part)
         vol = part_vol(part)
+        s = part.get("size", [1, 1, 1])
+        y_lo = part["pos"][1] - abs(s[1]) * 0.5
+        is_ground_plinth = y_lo <= 0.15 and abs(s[0]) >= 1.5 and abs(s[2]) >= 1.5
+        is_pillar = is_hero_non_bldg and abs(s[1]) >= 2.0 and max(abs(s[0]), abs(s[2])) <= 1.2
         if idx == mat0_idx:
             score = 200.0
-        elif idx == mat1_idx:
-            score = 190.0
+        elif idx == mat1_idx or ("junction_concourse" in oid and is_ground_plinth):
+            score = 195.0
+        elif is_pillar:
+            score = 192.0 - idx * 0.01
+        elif "chauraha_pillar" in oid and (is_ground_plinth or (part.get("mat") == 10 and part["pos"][1] > 4.5 and abs(s[0]) >= 1.5)):
+            score = 191.0 - idx * 0.01
+        elif idx in ground_door_set:
+            # Always keep ground-floor entrance doors & shop shutters
+            score = 180.0 - idx * 0.01
+        elif part.get("mat") == 4 and not is_rooftop_fragile(idx, part) and part["pos"][1] < body_top + 0.2:
+            # Keep ground-floor backlit bazaar/station fascia signs
+            score = 172.0 - idx * 0.01
+        elif part.get("mat") == 3 and part["pos"][1] < body_top + 0.2:
+            # Keep striped bazaar awnings
+            score = 165.0 - idx * 0.01
+        elif part.get("mat") == 10 and body_h > 3.0 and abs(s[1] - body_h) < 0.5:
+            # Corner sandstone pilasters (full height, grounded on plinth)
+            score = 155.0
+        elif part.get("mat") in (7, 10, 11) and abs(part["pos"][1] - body_top) <= 0.35 and s[0] > 4.0 and s[2] > 4.0:
+            # Solid roof cornice cap sitting directly on top of body
+            score = 148.0
         else:
             mp = mat_prio.get(part.get("mat", 0), 30)
-            rr_pen = win_rank.get(idx, 0) * 3.0 if idx in win_rank else 0.0
-            score = mp + min(vol * 0.015, 6.0) - rr_pen
+            rr_pen = win_rank.get(idx, 0) * 4.0 if idx in win_rank else 0.0
+            score = mp + min(vol * 0.015, 5.0) - rr_pen
         scored.append((score, idx, tc, part))
     scored.sort(key=lambda x: (-x[0], x[1]))
 
@@ -333,9 +395,44 @@ def build_smart_lod(parts, tri_cap):
         if used + tc <= tri_cap:
             kept.append((idx, p_copy))
             used += tc
-    kept.sort(key=lambda x: x[0])
-    return [p for _, p in kept]
+    # Strict ground-connected pruning: drop any part disconnected from the base
+    # (prevents orphaned rooftop chhatri slices, parapet caps, finials, or floating clock faces).
+    def _boxes_touch(a, b, tol=0.24):
+        pa, sa = a.get("pos", [0, 0, 0]), a.get("size", [0, 0, 0])
+        pb, sb = b.get("pos", [0, 0, 0]), b.get("size", [0, 0, 0])
+        if len(pa) < 3 or len(pb) < 3 or len(sa) < 3 or len(sb) < 3:
+            return True
+        # Note: treat cyl/cone/etc. generously by using size as bounding box
+        for i in range(3):
+            if abs(pa[i] - pb[i]) > (abs(sa[i]) + abs(sb[i])) * 0.5 + tol:
+                return False
+        return True
 
+    kept.sort(key=lambda x: x[0])
+    kparts = [p for _, p in kept]
+    if len(kparts) > 1:
+        def _ylo(pt):
+            p, s = pt.get("pos", [0, 0, 0]), pt.get("size", [0, 0, 0])
+            return p[1] - abs(s[1]) * 0.5
+        base_y = min(_ylo(pt) for pt in kparts)
+        n = len(kparts)
+        adj = [[] for _ in range(n)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                if _boxes_touch(kparts[i], kparts[j], tol=0.24):
+                    adj[i].append(j)
+                    adj[j].append(i)
+        roots = [i for i in range(n) if _ylo(kparts[i]) <= base_y + 0.30]
+        visited = set(roots)
+        stack = list(roots)
+        while stack:
+            u = stack.pop()
+            for v in adj[u]:
+                if v not in visited:
+                    visited.add(v)
+                    stack.append(v)
+        kparts = [kparts[i] for i in range(n) if i in visited]
+    return kparts
 
 def write_recipe(oid, name, category, parts, variants, tags):
     bbox = compute_bbox(parts)
@@ -351,8 +448,8 @@ def write_recipe(oid, name, category, parts, variants, tags):
         if t.startswith("class:"):
             klass = t.split(":", 1)[1]
     _, cap1, cap2 = _geom.BUDGETS[klass]
-    lod1 = build_smart_lod(parts, cap1)
-    lod2 = build_smart_lod(parts, cap2)
+    lod1 = build_smart_lod(parts, cap1, oid)
+    lod2 = build_smart_lod(parts, cap2, oid)
     is_rail = ("rail" in tags) or (".rail." in oid)
     doc = {
         "id": oid,
@@ -409,7 +506,7 @@ def build_corner_arcade():
     # Side-street shutter & awning on +X facade
     parts.append(box([w * 0.5 + 0.05, plinth_h + 1.38, 0], [0.12, 2.60, 4.2], 2))
     parts.append(box([w * 0.5 + 0.16, plinth_h + 3.16, 0], [0.16, 0.68, 5.2], 4))
-    parts.append(box([w * 0.5 + 0.68, plinth_h + 2.74, 0], [1.18, 0.08, 5.2], 3, rot=[0, 0, -0.28]))
+    parts.append(box([w * 0.5 + 0.68, plinth_h + 2.74, 0], [1.18, 0.08, 5.2], 3, rot=[0, 0, -16.0]))
     for f in range(1, floors):
         add_windows_row(parts, w, d, plinth_h + f * fh + 1.70, n_x=3, n_z=3, add_ac=(f == 1))
         add_balcony(parts, w, d, plinth_h + f * fh + 0.08)
@@ -452,7 +549,7 @@ def build_small_kiosk():
         box([0, plinth_h + h * 0.5, 0], [w, h, d], 0),
         box([0, plinth_h + 1.25, d * 0.5 + 0.05], [2.4, 2.35, 0.10], 2),
         box([0, plinth_h + 2.75, d * 0.5 + 0.14], [w - 0.3, 0.58, 0.14], 4),
-        box([0, plinth_h + 2.40, d * 0.5 + 0.65], [w - 0.2, 0.07, 1.15], 3, rot=[0.26, 0, 0]),
+        box([0, plinth_h + 2.40, d * 0.5 + 0.65], [w - 0.2, 0.07, 1.15], 3, rot=[15.0, 0, 0]),
         box([0, plinth_h + h + 0.10, 0], [w + 0.36, 0.18, d + 0.36], 7),
         cyl([w * 0.26, plinth_h + h + 0.65, -d * 0.22], 0.42, 0.92, 8, 10),
     ]
@@ -496,8 +593,8 @@ def build_yard_shed_bay():
         box([-w * 0.5 + 0.22, 0.44 + h * 0.42, 0], [0.44, h * 0.84, d], 0),
         box([w * 0.5 - 0.22, 0.44 + h * 0.42, 0], [0.44, h * 0.84, d], 0),
         # Corrugated GI pitched roof + clerestory ridge vent
-        box([0, h + 0.55, -d * 0.22], [w + 0.8, 0.18, d * 0.56], 12, rot=[0.18, 0, 0]),
-        box([0, h + 0.55, d * 0.22], [w + 0.8, 0.18, d * 0.56], 12, rot=[-0.18, 0, 0]),
+        box([0, h + 0.55, -d * 0.22], [w + 0.8, 0.18, d * 0.56], 12, rot=[10.0, 0, 0]),
+        box([0, h + 0.55, d * 0.22], [w + 0.8, 0.18, d * 0.56], 12, rot=[-10.0, 0, 0]),
         box([0, h + 1.15, 0], [w * 0.88, 0.55, 1.8], 12),
         box([0, h + 0.95, 0.92], [w * 0.82, 0.32, 0.08], 5),
         # Heavy front steel girder beam
@@ -521,8 +618,8 @@ def build_platform_canopy():
         # Yellow tactile safety edge strip along platform
         box([0, 0.57, d * 0.5 - 0.35], [w, 0.04, 0.32], 10),
         # Pitched twin-wing GI steel canopy roof
-        box([0, h + 0.35, -d * 0.24], [w + 0.6, 0.14, d * 0.54], 12, rot=[0.16, 0, 0]),
-        box([0, h + 0.35, d * 0.24], [w + 0.6, 0.14, d * 0.54], 12, rot=[-0.16, 0, 0]),
+        box([0, h + 0.35, -d * 0.24], [w + 0.6, 0.14, d * 0.54], 12, rot=[9.0, 0, 0]),
+        box([0, h + 0.35, d * 0.24], [w + 0.6, 0.14, d * 0.54], 12, rot=[-9.0, 0, 0]),
         # Longitudinal roof truss beam
         box([0, h - 0.10, 0], [w, 0.36, 0.36], 9),
     ]
@@ -530,8 +627,8 @@ def build_platform_canopy():
         parts.append(box([cx, 0.56 + (h - 0.56) * 0.5, 0], [0.32, h - 0.56, 0.32], 9))
         parts.append(box([cx, 0.90, 0], [0.58, 0.68, 0.58], 1))
         # Diagonal roof struts
-        parts.append(box([cx, h - 0.55, -1.0], [0.14, 0.14, 2.2], 9, rot=[0.35, 0, 0]))
-        parts.append(box([cx, h - 0.55, 1.0], [0.14, 0.14, 2.2], 9, rot=[-0.35, 0, 0]))
+        parts.append(box([cx, h - 0.55, -1.0], [0.14, 0.14, 2.2], 9, rot=[20.0, 0, 0]))
+        parts.append(box([cx, h - 0.55, 1.0], [0.14, 0.14, 2.2], 9, rot=[-20.0, 0, 0]))
     # Twin glowing Indian Railways station boards + platform benches
     for sx in (-4.2, 4.2):
         parts.append(box([sx, h - 0.85, 0.0], [3.6, 0.76, 0.18], 4))
@@ -550,7 +647,7 @@ def build_parcel_godown():
         box([-4.2, plinth_h + 1.55, d * 0.5 + 0.06], [3.0, 3.0, 0.12], 2),
         box([0.0, plinth_h + 1.55, d * 0.5 + 0.06], [3.0, 3.0, 0.12], 2),
         box([4.2, plinth_h + 1.55, d * 0.5 + 0.06], [3.0, 3.0, 0.12], 2),
-        box([0, plinth_h + 3.45, d * 0.5 + 1.05], [w + 0.2, 0.14, 2.1], 12, rot=[0.18, 0, 0]),
+        box([0, plinth_h + 3.45, d * 0.5 + 1.05], [w + 0.2, 0.14, 2.1], 12, rot=[10.0, 0, 0]),
         box([0, plinth_h + 3.95, d * 0.5 + 0.16], [6.8, 0.68, 0.14], 4),
     ]
     # Clerestory windows along top
@@ -647,8 +744,8 @@ def build_farmhouse_shed():
     parts = [
         box([0, plinth_h * 0.5, 0], [w + 0.4, plinth_h, d + 0.4], 1),
         box([0, plinth_h + h * 0.5, 0], [w, h, d], 0),
-        box([0, plinth_h + h + 0.35, -d * 0.22], [w + 0.6, 0.14, d * 0.56], 12, rot=[0.16, 0, 0]),
-        box([0, plinth_h + h + 0.35, d * 0.22], [w + 0.6, 0.14, d * 0.56], 12, rot=[-0.16, 0, 0]),
+        box([0, plinth_h + h + 0.35, -d * 0.22], [w + 0.6, 0.14, d * 0.56], 12, rot=[9.0, 0, 0]),
+        box([0, plinth_h + h + 0.35, d * 0.22], [w + 0.6, 0.14, d * 0.56], 12, rot=[-9.0, 0, 0]),
         box([0, plinth_h + 1.35, d * 0.5 + 0.05], [2.4, 2.6, 0.10], 2),
     ]
     add_windows_row(parts, w, d, plinth_h + 1.85, n_x=3, n_z=2, win_w=1.05, win_h=1.05)
