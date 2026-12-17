@@ -60,3 +60,10 @@ Every AFTER frame was inspected directly with native vision (`view_file`) with 1
 
 1. **Dual-Heightfield Intersection Grounder (`jw-height::ground_intersect`)**: Implement a Rust helper in `jw-height` that computes the exact valid `[y_min, y_max]` overlap between bilinear heightmap sampling and 51x51 chunk triangle interpolation. Expected win: eliminates ~100% of cross-validator grounding drift in `< 2 ms` per 30-chunk territory vs. ~1.4 s in Python.
 2. **Slope-Aware Stepped Slab & Retaining Wall Generator (`jw-bake::stepped_trail`)**: Move steep-slope road segmentation (`slope > 8 deg`) into `jw-bake` so stepped sandstone slabs, guard stones, and downhill retaining aprons are baked deterministically across all 25 territories without per-zone Python scripts.
+
+### Pass 5 Polish — Floodlit Fortresses, Class-Detail Chowki & Rocky Ridge Density
+- Upgraded `handmade_p5w2.bldg.forest_chowki_office.a` to `class:detail` (`1,112/60/36` tris, `0` QA errors/warnings): overhanging Karauli red sandstone chhajja eaves with 8 corbel brackets, tapered veranda columns with lotus capitals, 4 rooftop Rajput corner finial turrets, official Forest Department green signboard, glowing front & side amber windows + doorway transom, and rooftop solar/VHF mast.
+- Unified fortress gate palettes (`gate_var="buff_sandstone"` on `heritage.fort.gate.frame.a`) and alternating `buff_sandstone` / `aged_ochre` corner bastions on `c9_2`, `c8_3`, and `c8_5` (`0` G6b warnings).
+- Added exterior floodlit fortress night beacons (`handmade_p5w2.light.stone_mashal_pillar.a` + `lights.festive.diya.stand.a`) outside front bastions and flanking fort gates, plus an exterior gate solar mast at chowki compounds.
+- Added 10 mid-ground rocky Aravalli ridge outcrops (`36 m–68 m` arc) behind every hero site for rugged skyline density.
+- Restored pretty-printed `public/assets/objects/index.json` formatting from `origin/main` so the catalog diff is clean and surgical.

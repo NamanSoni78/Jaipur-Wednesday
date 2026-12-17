@@ -109,3 +109,10 @@
 - **West (`x = -2000`)**: Foothill chowki approach (`c5_4`) and western valley slopes (`c5_3..c5_5`) grounded at terrain edge.
 - **East (`x = 0`, Nahargarh Fort seam)**: Approach plaza (`c9_5`) and stepped sandstone approach road align directly with Nahargarh Fort gate terrace.
 - **South (`z = -1600`)**: Steep southern escarpment (`c5_5..c9_5`) slopes down cleanly into the Old City foothill seam.
+
+### Pass 5 Polish — Floodlit Fortresses, Class-Detail Chowki & Rocky Ridge Density
+- Upgraded `handmade_p5w2.bldg.forest_chowki_office.a` to `class:detail` (`1,112/60/36` tris, `0` QA errors/warnings): overhanging Karauli red sandstone chhajja eaves with 8 corbel brackets, tapered veranda columns with lotus capitals, 4 rooftop Rajput corner finial turrets, official Forest Department green signboard, glowing front & side amber windows + doorway transom, and rooftop solar/VHF mast.
+- Unified fortress gate palettes (`gate_var="buff_sandstone"` on `heritage.fort.gate.frame.a`) and alternating `buff_sandstone` / `aged_ochre` corner bastions on `c9_2`, `c8_3`, and `c8_5` (`0` G6b warnings).
+- Added exterior floodlit fortress night beacons (`handmade_p5w2.light.stone_mashal_pillar.a` + `lights.festive.diya.stand.a`) outside front bastions and flanking fort gates, plus an exterior gate solar mast at chowki compounds.
+- Added 10 mid-ground rocky Aravalli ridge outcrops (`36 m–68 m` arc) behind every hero site for rugged skyline density.
+- Restored pretty-printed `public/assets/objects/index.json` formatting from `origin/main` so the catalog diff is clean and surgical.

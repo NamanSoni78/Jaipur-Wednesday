@@ -520,6 +520,7 @@ class ZoneRebuilder:
         corner_var: Optional[str] = None,
         wall_var: Optional[str] = None,
         wall_alt_var: Optional[str] = None,
+        gate_var: Optional[str] = None,
     ) -> None:
         """Build an airtight, palette-cohesive perimeter with flush corner anchors & exact-fit wall bays (ZERO gaps)."""
         corner_w = float(self.cat[corner_ref]["bbox"][0])
@@ -540,9 +541,10 @@ class ZoneRebuilder:
             (cx + half_w, cz + half_d, 180.0),
             (cx - half_w, cz + half_d, 270.0),
         ]
-        for x, z, r in corners:
+        for ci_c, (x, z, r) in enumerate(corners):
+            c_var = ["buff_sandstone", "aged_ochre"][ci_c % 2] if corner_var == "buff_sandstone" else corner_var
             if self.try_place(
-                cid, corner_ref, x, z, rot_y=r, scale=1.0, variant=corner_var,
+                cid, corner_ref, x, z, rot_y=r, scale=1.0, variant=c_var,
                 why=f"Corner anchor for {label} perimeter in {cid}",
                 clear_props=True, protect=True, nudge_r=0.35,
             ) is not None:
@@ -562,7 +564,7 @@ class ZoneRebuilder:
             if sname == gate_side:
                 mx, mz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
                 if self.try_place(
-                    cid, gate_ref, mx, mz, rot_y=rot, scale=1.0,
+                    cid, gate_ref, mx, mz, rot_y=rot, scale=1.0, variant=gate_var,
                     why=f"Main entry gate on {sname} perimeter of {label} in {cid}",
                     clear_props=True, protect=True, nudge_r=0.45,
                 ) is not None:
@@ -598,12 +600,13 @@ class ZoneRebuilder:
                         clear_veg=False, nudge_r=1.0,
                     )
 
-    def add_night_lights(self, cid: str, cx: float, cz: float, style: str = "shrine") -> None:
+    def add_night_lights(self, cid: str, cx: float, cz: float, style: str = "shrine", gate_side: str = "south") -> None:
         """Add warm night light pools (anchors.lightEmit + emissive lanterns/diyas) around hero sites."""
         if style == "chowki":
             lights = [
                 ("handmade_p5w2.light.solar_chowki_mast.a", 7.2, 6.2, 0.0),
                 ("handmade_p5w2.light.solar_chowki_mast.a", -7.2, -6.2, 180.0),
+                ("handmade_p5w2.light.solar_chowki_mast.a", 15.2, 2.8, 90.0),
                 ("lights.festive.lantern.kerosene.a", 3.5, 4.5, 45.0),
                 ("lights.festive.diya.stand.a", -3.2, 4.8, 0.0),
             ]
@@ -615,6 +618,26 @@ class ZoneRebuilder:
                 ("handmade_p5w2.light.stone_mashal_pillar.a", -6.2, -6.2, 270.0),
                 ("lights.festive.diya.row.a", 0.0, 6.8, 0.0),
             ]
+            if gate_side == "west":
+                lights += [
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -15.2, -3.6, 90.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -15.2, 3.6, 90.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -15.4, 13.8, 45.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -15.4, -13.8, 135.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -4.5, 15.2, 0.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", 4.5, 15.2, 0.0),
+                    ("lights.festive.diya.stand.a", -14.8, 0.0, 90.0),
+                ]
+            elif gate_side == "south":
+                lights += [
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -3.6, 15.2, 0.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", 3.6, 15.2, 0.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", -14.8, 14.8, 315.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", 14.8, 14.8, 45.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", 15.2, 4.2, 270.0),
+                    ("handmade_p5w2.light.stone_mashal_pillar.a", 15.2, -4.2, 270.0),
+                    ("lights.festive.diya.stand.a", 0.0, 14.8, 0.0),
+                ]
         else:
             lights = [
                 ("handmade_p5w2.light.stone_mashal_pillar.a", 5.5, 5.5, 0.0),
@@ -692,6 +715,26 @@ class ZoneRebuilder:
                 cid, wood_trees[w % len(wood_trees)], wx, wz,
                 rot_y=(w * 47.0) % 360.0, scale=1.12 + (w % 3) * 0.015,
                 why=f"Dense Aravalli sightline woodland belt framing {cid} hero horizon",
+                clear_veg=False, nudge_r=2.5,
+            )
+        # Mid-ground rocky Aravalli ridge crests & crags (36m-68m arc) for rugged hillside silhouette
+        ridge_rocks = [
+            "vegetation.rock.boulder_crag_3m",
+            "vegetation.rock.boulder_hillock",
+            "vegetation.rock.boulder_large_aravalli",
+            "vegetation.rock.boulder_sandstone",
+        ]
+        for rk in range(10):
+            rang = (rk / 10.0) * math.tau + 0.32
+            rr = 36.0 + (rk % 4) * 9.5
+            rx = cx + math.cos(rang) * rr
+            rz = cz + math.sin(rang) * rr
+            if not self.hf.has_dual_ground(rx, rz):
+                continue
+            self.try_place(
+                cid, ridge_rocks[rk % len(ridge_rocks)], rx, rz,
+                rot_y=(rk * 61.0) % 360.0, scale=1.12,
+                why=f"Mid-ground Aravalli rocky ridge outcrop framing {cid} hillside",
                 clear_veg=False, nudge_r=2.5,
             )
 
@@ -840,7 +883,7 @@ class ZoneRebuilder:
                 self.try_place("c9_0", bref, bx, bz, rot_y=brot, scale=sc,
                                why=f"Natural Aravalli quartzite crag & sacred cairn grounding c9_0 cliff signal post ({k_c})",
                                clear_props=True, protect=True, nudge_r=1.4)
-            self.add_night_lights("c9_0", -17.8, -3961.6, "fort")
+            self.add_night_lights("c9_0", -17.8, -3961.6, "fort", gate_side="none")
             self.add_hero_garden_framing("c9_0", -17.8, -3961.6, radius=13.5, sacred=False)
 
             # 7. c9_2 Ruined Kacchawa Shikargah Pavilion — BARADARI + AIRTIGHT 4-BASTION FORTIFIED WALLS
@@ -851,8 +894,10 @@ class ZoneRebuilder:
             self.place_wall_perimeter("c9_2", -52.5, -2947.2, 12.2, 12.2,
                                       "heritage.fort.wall.section.b", 4.08, gate_side="west",
                                       gate_ref="heritage.fort.gate.frame.a", label="Shikargah Pavilion",
-                                      corner_ref="heritage.fort.bastion.round.full.a", corner_var="buff_sandstone", wall_var="aged_ochre")
-            self.add_night_lights("c9_2", -52.5, -2947.2, "fort")
+                                      corner_ref="heritage.fort.bastion.round.full.a", corner_var="buff_sandstone", wall_var="aged_ochre", gate_var="buff_sandstone")
+            self.try_place("c9_2", "vegetation.rock.boulder_retaining", -67.8, -2943.5, rot_y=15.0, scale=1.08,
+                           why="Retaining boulder anchoring c9_2 Shikargah gate terrace flank", clear_veg=False, nudge_r=1.2)
+            self.add_night_lights("c9_2", -52.5, -2947.2, "fort", gate_side="west")
             self.add_hero_garden_framing("c9_2", -52.5, -2947.2, radius=16.5, sacred=False)
             self.place_debt_vignette("c9_2", -52.7, -2945.7, "micro_details", "Shikargah Masonry Spout & Drainage")
 
@@ -911,8 +956,8 @@ class ZoneRebuilder:
             self.place_wall_perimeter("c8_3", -701.1, -2556.0, 12.2, 11.5,
                                       "heritage.fort.wall.section.b", 4.08, gate_side="south",
                                       gate_ref="heritage.fort.gate.frame.a", label="Sikaar Oudi",
-                                      corner_ref="heritage.fort.bastion.round.full.a", corner_var="buff_sandstone", wall_var="aged_ochre")
-            self.add_night_lights("c8_3", -701.1, -2556.0, "fort")
+                                      corner_ref="heritage.fort.bastion.round.full.a", corner_var="buff_sandstone", wall_var="aged_ochre", gate_var="buff_sandstone")
+            self.add_night_lights("c8_3", -701.1, -2556.0, "fort", gate_side="south")
             self.add_hero_garden_framing("c8_3", -701.1, -2556.0, radius=16.0, sacred=False)
 
             # 5. c8_5 West Ridge Nahargarh Watchtower Bastion — FULL FORTIFIED ENSEMBLE
@@ -927,8 +972,10 @@ class ZoneRebuilder:
             self.place_wall_perimeter("c8_5", -759.9, -1678.9, 12.2, 12.2,
                                       "heritage.fort.wall.section.b", 4.08, gate_side="south",
                                       gate_ref="heritage.fort.gate.frame.a", label="West Ridge Watchtower",
-                                      corner_ref="heritage.fort.bastion.round.full.a", corner_var="buff_sandstone", wall_var="aged_ochre")
-            self.add_night_lights("c8_5", -759.9, -1678.9, "fort")
+                                      corner_ref="heritage.fort.bastion.round.full.a", corner_var="buff_sandstone", wall_var="aged_ochre", gate_var="buff_sandstone")
+            self.try_place("c8_5", "vegetation.rock.boulder_retaining", -755.8, -1663.2, rot_y=35.0, scale=1.08,
+                           why="Retaining boulder anchoring c8_5 Watchtower gate terrace flank", clear_veg=False, nudge_r=1.2)
+            self.add_night_lights("c8_5", -759.9, -1678.9, "fort", gate_side="south")
             self.add_hero_garden_framing("c8_5", -759.9, -1678.9, radius=17.0, sacred=False)
             self.place_debt_vignette("c8_5", -759.7, -1677.7, "micro_details", "Watchtower Rampart Drain & Utility")
 
