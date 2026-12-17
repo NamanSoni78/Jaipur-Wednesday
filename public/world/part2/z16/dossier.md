@@ -407,3 +407,7 @@ To break the uniform bare-dirt look of V0.21 and give each precinct of **Z16 (Ba
 - **22,484 total placements** across all 15 chunks (**+4,454 new high-craft additions**: 3,585 `handmade_p5w11`, 300 `market`, 268 `vehicles`, 123 `micro_details`, 95 `signage`, 80 `vegetation`, 3 `street`), **0 QA errors** (`qa_zones.py` down from 2,080 errors to 0).
 - **Front B (Ground War):** Road center burial cut from **115 -> 1 (0.015%)**, wholly buried roads **31 -> 0 (0.000%)**, roots buried **659 -> 2 (0.013%)**, buildings buried **465 -> 1 (0.012%)**, plus 6 `groundOverrides` in `z16/zone.json` and curated `z_vibes` in `c12_11` and `c13_11`.
 - **Front C (Native Vision Proof):** **150/150 distinct WebGL 3D frames** (10 per chunk across day/golden/night, street/oblique/aerial) + **10/10 BEFORE/AFTER hero pairs** inspected via native vision and logged 1-to-1 in `fleet/part5/w11/vision-ledger.jsonl` (16 initial edge-void/wall-clip camera frames caught, re-shot from open road centerlines, and verified PASS).
+
+### V2 Quality Overhaul (`e7dc2a8`)
+- Upgraded all 18 `handmade_z16` building recipes with Kota plinths, mid-floor cornices, chhajja sunshades, and rooftop water tanks (**20/20 PASS, 0 errors**).
+- Expanded territory to **26,561 placements (+8,183 new additions)** including **2,364 Kota/paver footpaths & Jaipur kerbs** and **982 mature Jaipur shade trees** (`neem`, `gulmohar`, `amaltas`, `peepal`, `ashoka`), with **`qa_zones.py --zone z16` = 0 errors** and refreshed **150/150 native-vision proof**.

@@ -80,3 +80,18 @@ All 14 recipes pass `python3 tools/objects/qa_objects.py --category handmade_p5w
 - **Rust Proposal (`jw-bake` / `jw-height`):**
   1. **Unified terrain-height contract between `qa_zones.py` (bilinear `heightmap.bin`) and `jw-bake --grade` (51x51 triangle mesh):** On steep Aravalli slopes (`> 7%` grade in `c16_10`/`c16_11`), bilinear vs 51x51 triangle mesh differs by up to `12 cm`, creating a narrow G3b vs float tension window. Exposing `jw-height::ground_mesh_height_at` via a tiny Python/CLI helper (or making `qa_zones.py` sample the same 51x51 mesh) would eliminate 100% of steep-slope discrepancies.
   2. **Road-slab asphalt-top metadata:** `roads.seg.*` recipes have `bbox[1] = 0.26 m` (kerb height) while the drivable asphalt surface is `~0.10–0.12 m`. Adding an explicit `surfaceY` field in `jw-bake` avoids false-positive float flags on kerbed road segments.
+
+
+---
+
+## 6. V2 Quality Overhaul Pass (Commit `e7dc2a8` + Refreshed 150-Frame Vision Proof)
+
+In response to quality review, completed a full V2 architectural, canopy, and street-continuity overhaul:
+- **18 `handmade_z16` building recipes upgraded in-place** (`qa_objects.py` **20/20 PASS, 0 errors, 0 warnings**): added Kota-stone ground plinth belts, mid-floor horizontal cornice/stringcourse bands, projecting chhajja sunshades/striped bazaar awnings, and rooftop water tanks & parapet coping — upgrading all **8,253** existing buildings across `z16`.
+- **Total placements increased to 26,561 (+8,183 new high-craft additions)** with **`qa_zones.py --zone z16` PASS (0 errors)**:
+  - `3,916 handmade_p5w11` (colonial walls, twin-lantern gates, Pondrik railings, Kota aprons, garden lawns, gable bungalows, arcade shops, chai dhabas, chhatri kiosks, Jaipur-pink archways, bougainvillea planters, festive string lights, cast-iron lamps, Aravalli retaining walls)
+  - `2,364 roads` footpaths & Jaipur-pink/B&W kerbs lining street shoulders (`roads.footpath.kota_2x5m`, `roads.footpath.paver_2x5m`, `roads.kerb.straight_pink_5m`, `roads.kerb.straight_bw_5m`)
+  - `982` mature Jaipur shade trees (`neem`, `gulmohar`, `amaltas`, `peepal`, `ashoka`, `bougainvillea`)
+  - `391 market.cart.*`, `288 vehicles.*`, `168 micro_details.bundle.*`, `71 signage.biz.*`, `3 street.bench.*`
+- **Road continuity improved:** road overlap drops cut more than in half (`669 -> 320`) via shrink + axial nudge; G4 road warnings reduced to `30`; `road_buried_center = 1 (0.010%)`, `road_wholly_buried = 0 (0.000%)`, `roots_buried = 6 (0.035%)`, `buildings_buried = 1 (0.012%)`.
+- **Re-captured & visually verified all 150 V2 frames + 10 V2 BEFORE/AFTER hero pairs** via native vision.
