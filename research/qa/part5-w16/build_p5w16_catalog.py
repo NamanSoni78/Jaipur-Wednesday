@@ -230,13 +230,18 @@ MAT_BRASS = {"tex": "heritage/brass_gilded_a", "color": "#e0b048", "roughness": 
 MAT_WOOD = {"tex": "heritage/wood_carved_haveli_a", "color": "#754a30", "roughness": 0.76, "metalness": 0.0}
 MAT_SHUTTER = {"tex": "walls_gates/shutter_slats_a", "color": "#647886", "roughness": 0.54, "metalness": 0.42}
 MAT_DARK_RECESS = {"tex": "heritage/jaali_rajput_cutout", "color": "#2f1e1b", "roughness": 0.90, "metalness": 0.0}
-MAT_WIN_WARM = {"tex": "heritage/jaali_rajput_cutout", "color": "#452d22", "roughness": 0.36, "metalness": 0.06, "emissive": "#ffb454", "emissiveIntensity": 0.88}
-MAT_SHOP_GLOW = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f7ebd2", "roughness": 0.38, "metalness": 0.0, "emissive": "#ffdc8c", "emissiveIntensity": 1.30}
+MAT_WIN_WARM = {"tex": "windows/interior_curtain_warm_a", "color": "#8f7058", "roughness": 0.76, "metalness": 0.0, "emissive": "#ffb454", "emissiveIntensity": 0.90}
+MAT_JAALI_GLASS = {"tex": "windows/jaali_colored_glass_inlay_a", "color": "#d8c2a6", "roughness": 0.62, "metalness": 0.0, "emissive": "#ffba60", "emissiveIntensity": 0.85}
+MAT_DOOR_BRASS = {"tex": "heritage/door_ornate_brass_a", "color": "#b58b68", "roughness": 0.68, "metalness": 0.22}
+MAT_JAIPUR_BAND = {"tex": "heritage/wall_band_jaipur_a", "color": "#f0c8ba", "roughness": 0.84, "metalness": 0.0}
+MAT_SHOP_SIGN_JEWEL = {"tex": "signage/hoard_jewellery_a", "color": "#f4ece0", "roughness": 0.48, "metalness": 0.0, "emissive": "#ffe0a0", "emissiveIntensity": 0.55}
+MAT_SHOP_SIGN_SAREE = {"tex": "signage/hoard_saree_a", "color": "#f4ece0", "roughness": 0.48, "metalness": 0.0, "emissive": "#ffe0a0", "emissiveIntensity": 0.55}
+MAT_SHOP_GLOW = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f7ebd2", "roughness": 0.52, "metalness": 0.0, "emissive": "#ffdc8c", "emissiveIntensity": 1.25}
 MAT_SAFFRON = {"tex": "heritage/fabric_saffron_a", "color": "#e57b30", "roughness": 0.84, "metalness": 0.0}
 MAT_AWNING_RED = {"tex": "heritage/fabric_saffron_a", "color": "#c95b48", "roughness": 0.86, "metalness": 0.0}
-MAT_ASPHALT = {"tex": "roads/asphalt_jaipur_a", "color": "#5c6066", "roughness": 0.90, "metalness": 0.0}
+MAT_ASPHALT = {"tex": "roads/asphalt_jaipur_a", "color": "#72777e", "roughness": 0.92, "metalness": 0.0}
 MAT_PLINTH = {"tex": "heritage/stepwell_stone_a", "color": "#b09d89", "roughness": 0.88, "metalness": 0.0}
-MAT_LAWN = {"tex": "heritage/tile_court_a", "color": "#5f8f4c", "roughness": 0.92, "metalness": 0.0}
+MAT_LAWN = {"tex": "vegetation/hedge_dense_a", "color": "#689852", "roughness": 0.94, "metalness": 0.0}
 MAT_WATER = {"tex": "heritage/marble_makrana_a", "color": "#3ca2ad", "roughness": 0.14, "metalness": 0.15}
 
 
@@ -411,12 +416,12 @@ def build_mubarak_mahal():
         for k in xs:
             parts.append({"op": "box", "size": [0.68, 4.4, 0.68], "pos": [k, 3.4, side], "mat": 0, "_prio": 2})
         for i in range(len(xs) - 1):
-            add_cusped_arch_span(parts, xs[i], xs[i + 1], side, 5.6, 0.56, 0, axis="x", prio=2)
+            add_cusped_arch_span(parts, xs[i], xs[i + 1], side, 5.6, 0.56, 0, axis="x", prio=4)
     for side in (-8.8, 8.8):
         for k in xs[1:-1]:
-            parts.append({"op": "box", "size": [0.68, 4.4, 0.68], "pos": [side, 3.4, k], "mat": 0, "_prio": 2})
+            parts.append({"op": "box", "size": [0.68, 4.4, 0.68], "pos": [side, 3.4, k], "mat": 0, "_prio": 3})
         for i in range(len(xs) - 1):
-            add_cusped_arch_span(parts, xs[i], xs[i + 1], side, 5.6, 0.56, 0, axis="z", prio=2)
+            add_cusped_arch_span(parts, xs[i], xs[i + 1], side, 5.6, 0.56, 0, axis="z", prio=4)
 
     # Deep projecting sandstone chhajja eave + red sandstone frieze between floors
     parts.append({"op": "box", "size": [21.2, 0.36, 21.2], "pos": [0.0, 5.75, 0.0], "mat": 0, "_prio": 2})
@@ -444,11 +449,11 @@ def build_mubarak_mahal():
     parts.append({"op": "box", "size": [20.2, 0.42, 20.2], "pos": [0.0, 10.8, 0.0], "mat": 0, "_prio": 2})
     parts.append({"op": "box", "size": [18.8, 0.95, 18.8], "pos": [0.0, 11.45, 0.0], "mat": 1, "_prio": 2})
 
-    # 4 corner chhatris + grand central lantern dome (square pillars = NEVER float at LOD1!)
+    # 4 corner chhatris (prio=3) + grand central lantern dome (prio=2) so ALL 2nd-floor windows fit inside LOD1!
     for sx in (-7.2, 7.2):
         for sz in (-7.2, 7.2):
-            add_chhatri(parts, sx, 11.9, sz, r=1.15, h=2.5, mat_col=1, mat_dome=4, mat_brass=5, prio=2)
-    add_chhatri(parts, 0.0, 11.9, 0.0, r=2.1, h=3.2, mat_col=2, mat_dome=4, mat_brass=5, prio=2)
+            add_chhatri(parts, sx, 11.9, sz, r=1.15, h=2.5, mat_col=1, mat_dome=4, mat_brass=5, prio=3)
+    add_chhatri(parts, 0.0, 11.9, 0.0, r=2.1, h=3.2, mat_col=1, mat_dome=4, mat_brass=5, prio=2)
 
     return save_recipe(
         "handmade_p5w16.landmark.mubarak_mahal.a",
@@ -715,7 +720,8 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
             {"name": "jaipur_buff", "partColors": ["#ead2b0", None, "#885d40"]},
         ]
 
-    mats = [m_wall, m_trim, m_accent, MAT_WIN_WARM, MAT_SHOP_GLOW, MAT_PLINTH, MAT_SHUTTER, MAT_DOME, MAT_BRASS, MAT_AWNING_RED]
+    m_sign = MAT_SHOP_SIGN_SAREE if corner else MAT_SHOP_SIGN_JEWEL
+    mats = [m_wall, m_trim, m_accent, MAT_WIN_WARM, MAT_SHOP_GLOW, MAT_PLINTH, MAT_SHUTTER, MAT_DOME, MAT_BRASS, MAT_AWNING_RED, MAT_JAALI_GLASS, MAT_DOOR_BRASS, m_sign]
     parts = []
     W, D = 8.0, 8.0
     fh = 3.4
@@ -749,7 +755,7 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
         parts.append({"op": "box", "size": [W, fh, D], "pos": [0.0, 0.42 + fh * 0.5, 0.0], "mat": 0, "_prio": 1})
         # Carved wooden haveli portal with chuna arch frame
         parts.append({"op": "box", "size": [2.2, 2.75, 0.26], "pos": [0.0, 0.42 + 1.38, D * 0.5 + 0.06], "mat": 1, "_prio": 2})
-        parts.append({"op": "box", "size": [1.65, 2.35, 0.28], "pos": [0.0, 0.42 + 1.18, D * 0.5 + 0.10], "mat": 2, "_prio": 2})
+        parts.append({"op": "box", "size": [1.65, 2.35, 0.28], "pos": [0.0, 0.42 + 1.18, D * 0.5 + 0.10], "mat": 11, "_prio": 2})
         add_framed_window(parts, -2.5, 0.42 + 1.75, D * 0.5, 1.15, 1.4, 2, 3, 1, "+z", prio=3, mirror="x")
         # Rear & side framed ground windows so NO side is blank!
         add_framed_window(parts, -2.1, 0.42 + 1.75, -D * 0.5, 1.15, 1.4, 2, 3, 1, "-z", prio=5, mirror="x")
@@ -760,8 +766,8 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
             parts.append({"op": "box", "size": [0.24, total_h, 0.24], "pos": [sx * (W * 0.5 + 0.02), 0.42 + total_h * 0.5, sz * (D * 0.5 + 0.02)], "mat": 2, "_prio": 4})
     # Jaipur uniform heritage shop fascia signboard on bazaar arcades
     if style == "bazaar_pink":
-        parts.append({"op": "box", "size": [6.8, 0.62, 0.14], "pos": [0.0, 0.42 + fh + 0.38, D * 0.5 + 0.10], "mat": 2, "_prio": 3})
-        parts.append({"op": "box", "size": [6.4, 0.44, 0.16], "pos": [0.0, 0.42 + fh + 0.38, D * 0.5 + 0.12], "mat": 1, "_prio": 4})
+        parts.append({"op": "box", "size": [6.8, 0.72, 0.14], "pos": [0.0, 0.42 + fh + 0.40, D * 0.5 + 0.10], "mat": 2, "_prio": 2})
+        parts.append({"op": "box", "size": [6.4, 0.54, 0.16], "pos": [0.0, 0.42 + fh + 0.40, D * 0.5 + 0.12], "mat": 12, "_prio": 2})
 
     # Upper storeys: overhanging chhajja eaves + jharokha + framed glowing windows on ALL 4 faces!
     for fi in range(1, floors):
@@ -773,7 +779,7 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
 
         # Projecting central Rajput jharokha on +Z front
         parts.append({"op": "box", "size": [2.45, 2.25, 0.78], "pos": [0.0, yb + fh * 0.48, D * 0.5 + 0.36], "mat": 2, "_prio": 2})
-        parts.append({"op": "box", "size": [1.60, 1.40, 0.22], "pos": [0.0, yb + fh * 0.50, D * 0.5 + 0.70], "mat": 3, "_prio": 2})
+        parts.append({"op": "box", "size": [1.60, 1.40, 0.22], "pos": [0.0, yb + fh * 0.50, D * 0.5 + 0.70], "mat": 10, "_prio": 2})
         parts.append({"op": "box", "size": [2.85, 0.24, 1.02], "pos": [0.0, yb + fh * 0.85, D * 0.5 + 0.40], "mat": 1, "_prio": 3})
 
         # Framed glowing windows on +Z, -Z, +X, and -X (NO bare Minecraft walls from any angle!)
@@ -879,7 +885,7 @@ def build_walls_and_ground():
             [MAT_ASPHALT],
             [{"name": "jaipur_asphalt", "partColors": []}],
             [
-                {"op": "box", "size": [10.0, 0.36, 10.0], "pos": [0.0, 0.18, 0.0], "mat": 0, "uv": {"scale": [3, 3]}, "_prio": 1},
+                {"op": "box", "size": [10.0, 0.14, 10.0], "pos": [0.0, 0.07, 0.0], "mat": 0, "uv": {"scale": [4, 4]}, "_prio": 1},
             ],
         )
 
@@ -892,8 +898,8 @@ def build_walls_and_ground():
             [MAT_LAWN, MAT_BUFF],
             [{"name": "emerald_charbagh", "partColors": []}, {"name": "sunlit_lawn", "partColors": ["#58894c"]}],
             [
-                {"op": "box", "size": [10.0, 0.34, 10.0], "pos": [0.0, 0.17, 0.0], "mat": 1, "_prio": 1},
-                {"op": "box", "size": [9.2, 0.06, 9.2], "pos": [0.0, 0.37, 0.0], "mat": 0, "uv": {"scale": [3, 3]}, "_prio": 2},
+                {"op": "box", "size": [10.0, 0.12, 10.0], "pos": [0.0, 0.06, 0.0], "mat": 1, "_prio": 1},
+                {"op": "box", "size": [9.5, 0.04, 9.5], "pos": [0.0, 0.13, 0.0], "mat": 0, "uv": {"scale": [4, 4]}, "_prio": 2},
             ],
         )
 
@@ -922,7 +928,7 @@ def build_walls_and_ground():
             [MAT_ASPHALT],
             [{"name": "jaipur_asphalt", "partColors": []}],
             [
-                {"op": "box", "size": [5.0, 0.36, 5.0], "pos": [0.0, 0.18, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 1},
+                {"op": "box", "size": [5.0, 0.14, 5.0], "pos": [0.0, 0.07, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 1},
             ],
         )
 
@@ -934,8 +940,8 @@ def build_walls_and_ground():
             [MAT_LAWN, MAT_BUFF],
             [{"name": "emerald_charbagh", "partColors": []}, {"name": "sunlit_lawn", "partColors": ["#6ba055"]}],
             [
-                {"op": "box", "size": [5.0, 0.36, 5.0], "pos": [0.0, 0.18, 0.0], "mat": 1, "_prio": 1},
-                {"op": "box", "size": [4.5, 0.06, 4.5], "pos": [0.0, 0.39, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 2},
+                {"op": "box", "size": [5.0, 0.12, 5.0], "pos": [0.0, 0.06, 0.0], "mat": 1, "_prio": 1},
+                {"op": "box", "size": [4.6, 0.04, 4.6], "pos": [0.0, 0.13, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 2},
             ],
         )
 

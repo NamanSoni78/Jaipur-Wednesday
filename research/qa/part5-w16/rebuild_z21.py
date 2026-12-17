@@ -757,8 +757,7 @@ def main() -> None:
     # Badi Chaupar & Sireh Deori asphalt plaza plates
     plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.asphalt_plaza.a", 1378, 1448, 1532, 1602, 8.5, "Badi Chaupar asphalt chowk plaza paving")
     plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.asphalt_plaza.a", 1386, 1414, 1340, 1525, 8.5, "Sireh Deori Bazaar asphalt carriageway fronting Hawa Mahal")
-    # Tripolia Gate approach asphalt plaza
-    plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.asphalt_plaza.a", 960, 1020, 1618, 1656, 8.5, "Tripolia Bazaar asphalt approach before Tripolia Gate")
+    # Tripolia Gate forecourt kept clean of raised asphalt slabs (curated boulevard trees & lamps added in Layer 6c)
     print(f"Layer 4 (Ground Plates): {plate_cnt} placed")
 
     # =========================================================================
@@ -816,7 +815,7 @@ def main() -> None:
             in_open_court = any(x0 <= cx <= x1 and z0 <= cz <= z1 for x0, x1, z0, z1 in OPEN_COURTYARDS)
             if in_open_court:
                 # Keep sightline 100% open; satisfy G2 coverage with a low stone bollard/planter
-                for tr in ("vegetation.planter.sandstone_pedestal", "vegetation.flowerbed.marigold_circle", "heritage.chhatri.garden.bench.a"):
+                for tr in ("vegetation.flowerbed.marigold_circle", "heritage.chhatri.garden.bench.a", "street.bench.castiron.garden.a"):
                     if cat.has(tr) and world.try_add(cid, tr, cx, cz, ang, scale=(0.9, 0.9, 0.9), src=f"b{i}", why=f"Open royal courtyard sightline preserved for OSM footprint b{i}", jitter_g6c=True, check_g6a=True):
                         bldg_fallback_cnt += 1
                         break
@@ -1091,6 +1090,34 @@ def main() -> None:
         ("c12_14", "lights.festive.arch.gate.a", 988.0, 1632.0, 90.0, "Tripolia Bazaar festive illuminated arch near Tripolia Gate"),
         ("c12_14", "vehicles.auto.cng.dusty.a", 955.0, 1634.0, 90.0, "Tripolia Bazaar auto-rickshaw"),
         ("c12_14", "vehicles.scooter.chetak.vintage.a", 972.0, 1624.0, 180.0, "Tripolia Bazaar vintage scooter"),
+        # V3 Badi Chaupar royal chowk perimeter life (bougainvillea, amaltas, autos, vendor carts)
+        ("c13_13", "vegetation.bougainvillea.standard_tree", 1392.0, 1545.0, 30.0, "Badi Chaupar NW bougainvillea tree"),
+        ("c13_13", "vegetation.bougainvillea.standard_tree", 1432.0, 1545.0, 120.0, "Badi Chaupar NE bougainvillea tree"),
+        ("c13_13", "vegetation.bougainvillea.standard_tree", 1392.0, 1585.0, 210.0, "Badi Chaupar SW bougainvillea tree"),
+        ("c13_13", "vegetation.bougainvillea.standard_tree", 1432.0, 1585.0, 300.0, "Badi Chaupar SE bougainvillea tree"),
+        ("c13_13", "vehicles.auto.cng.closed.a", 1425.0, 1555.0, 135.0, "Badi Chaupar roundabout CNG auto-rickshaw"),
+        ("c13_13", "market.cart.chaat.golgappa.a", 1386.0, 1565.0, 90.0, "Badi Chaupar west chaat cart"),
+        ("c13_13", "market.cart.bangle.a", 1438.0, 1565.0, 270.0, "Badi Chaupar east lac bangle cart"),
+        # V3 Tripolia Gate & Tripolia Bazaar boulevard trees, benches & street life
+        ("c12_14", "vegetation.tree.amaltas.boulevard", 968.0, 1618.0, 45.0, "Tripolia Gate west boulevard amaltas tree"),
+        ("c12_14", "vegetation.tree.amaltas.boulevard", 1012.0, 1618.0, 135.0, "Tripolia Gate east boulevard amaltas tree"),
+        ("c12_14", "vegetation.bougainvillea.standard_tree", 942.0, 1622.0, 90.0, "Tripolia Bazaar north bougainvillea tree"),
+        ("c12_14", "vegetation.bougainvillea.standard_tree", 1038.0, 1622.0, 270.0, "Tripolia Bazaar east bougainvillea tree"),
+        ("c12_14", "heritage.chhatri.garden.bench.a", 974.0, 1618.0, 180.0, "Tripolia Gate forecourt sandstone bench west"),
+        ("c12_14", "heritage.chhatri.garden.bench.a", 1004.0, 1618.0, 180.0, "Tripolia Gate forecourt sandstone bench east"),
+        ("c12_14", "market.cart.bicycle.fruit.a", 948.0, 1626.0, 90.0, "Tripolia Bazaar fruit vendor cart"),
+        # V3 Johari Bazaar boulevard trees & rich vendor life
+        ("c13_14", "vegetation.tree.amaltas.boulevard", 1442.0, 1685.0, 20.0, "Johari Bazaar west amaltas tree"),
+        ("c13_14", "vegetation.tree.amaltas.boulevard", 1444.0, 1790.0, 110.0, "Johari Bazaar mid-west amaltas tree"),
+        ("c13_14", "vegetation.bougainvillea.standard_tree", 1474.0, 1730.0, 200.0, "Johari Bazaar east bougainvillea tree"),
+        ("c13_14", "vehicles.auto.cng.dusty.a", 1458.0, 1810.0, 0.0, "Johari Bazaar northbound CNG auto-rickshaw"),
+        # V3 Jai Niwas Mughal Charbagh lush garden trees & flowerbeds
+        ("c12_12", "vegetation.tree.amaltas.park", 896.0, 976.0, 45.0, "Jai Niwas NW amaltas tree"),
+        ("c12_12", "vegetation.tree.amaltas.park", 944.0, 976.0, 135.0, "Jai Niwas NE amaltas tree"),
+        ("c12_12", "vegetation.bougainvillea.standard_tree", 904.0, 1034.0, 60.0, "Jai Niwas SW bougainvillea tree"),
+        ("c12_12", "vegetation.bougainvillea.standard_tree", 936.0, 1034.0, 150.0, "Jai Niwas SE bougainvillea tree"),
+        ("c12_12", "vegetation.flowerbed.marigold_circle", 910.0, 992.0, 0.0, "Jai Niwas charbagh marigold parterre NW"),
+        ("c12_12", "vegetation.flowerbed.marigold_circle", 930.0, 992.0, 90.0, "Jai Niwas charbagh marigold parterre NE"),
     ]
     life_ok = 0
     for cid, ref, x, z, rot, why in curated_royal_life:
