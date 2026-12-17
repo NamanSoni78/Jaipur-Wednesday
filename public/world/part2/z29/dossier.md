@@ -586,3 +586,14 @@ Following owner feedback demanding higher architectural density and visual clean
 4. **Full Fresh Re-Capture & Native-Vision Audit:**
    - Re-captured all 72 cameras (**164 / 164** fresh Pass 5 PNGs, including reframed unobstructed hero angles for `lm03_sagar_lake_ghat` and `lm06_full_gospel_church`, plus re-captures of any initially unsettled frames `debt02`, `debt04`, `st08_day`, `cu10`).
    - All **164 / 164** distinct frames inspected via native vision and verified **PASS** in `fleet/part5/w24/vision-ledger.jsonl`.
+
+---
+
+## Pass 6 Architectural & Streetscape Upgrade (Part 5 W24)
+
+In Pass 6, Zone `z29` underwent a targeted visual-craft and architectural elevation across all 15 chunks (`28,700` total placements, `qa_zones.py` **0 errors**, `qa_objects.py` **33/33 `handmade_z29` + 6/6 `handmade_p5w24` PASS, 0 errors, 0 warnings**):
+
+- **4-Sided Architectural Detail Upgrade (`24` `handmade_z29` recipes):** Added sandstone corner pilasters, mid-floor cornice bands, roofline *chhajja* overhangs, side and rear windows with warm interior night emissives, bazaar shop awnings, haveli projecting *jharokhas* and parapet finials, and industrial godown buttresses/clerestories across residential, bazaar, and Sanganer craft kits, rebuilding `lod1`/`lod2` and `public/assets/objects/index.json`.
+- **Visual Clutter & Defect Elimination:** Removed `1,090` floating rooftop fixtures whose base building `bbox[1]` sat above the main terrace slab, `596` orphan `signage.shop.*` boards lying on bare pavement, `227` isolated lone `walls_gates.wall.*` stubs, the Amrapali Museum entrance blocking truck (`c8_18`), and snapped the `c8_19` marigold bed flush to terrain.
+- **Collision-Safe Collinear Road Welding:** Welded `2,676` collinear `roads.seg.*` segments within `scale <= 1.14` using exact global 3D rotated-AABB non-overlap checking across all 15 chunks.
+- **Hero Plaza & Avenue Dressing (`+99` curated placements):** Dressed Ahinsa Circle (`lm08`), Prithviraj–Subhash Junction (`ix05`), Amrapali Museum Forecourt (`wy02`), Sanganer Karkhana Courtyard (`wy03`, featuring custom `handmade_p5w24.craft.*` blockprint tables, indigo dye vats, and Kagzi paper drying racks), Sarojini Marg (`st18`), and major street corridors with flowering gulmohar/amaltas/neem canopies, heritage globe/chhatri lamps, bougainvillea planters, benches, and Jaipur streetlife.
