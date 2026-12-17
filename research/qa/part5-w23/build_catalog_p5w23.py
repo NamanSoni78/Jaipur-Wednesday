@@ -11,9 +11,12 @@ Every building features:
   - Rooftop mumty stairwells, Sintex water tanks, DTH dish antennas, split-AC condensers
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools" / "objects"))
+import _geom
 OUT_DIR = ROOT / "public/assets/objects/catalog/handmade_p5w23"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -31,42 +34,44 @@ def cyl(pos, r, h, mat, seg=12):
         "pos": [round(v, 3) for v in pos],
         "size": [round(r, 3), round(r, 3), round(h, 3)],
         "mat": mat,
-        "segs": seg,
+        "seg": seg,
     }
 
 
 def compute_bbox(parts):
-    min_x = min_y = min_z = 1e9
-    max_x = max_y = max_z = -1e9
+    max_abs_x = 0.1
+    max_abs_z = 0.1
+    max_y = 0.1
+    min_y = 0.0
     for p in parts:
-        px, py, pz = p["pos"]
-        sx, sy, sz = p["size"]
-        if p["op"] == "box":
-            hx, hy, hz = sx * 0.5, sy * 0.5, sz * 0.5
-        else:
-            hx, hy, hz = sx, sz * 0.5, sy
-        min_x = min(min_x, px - hx)
-        max_x = max(max_x, px + hx)
-        min_y = min(min_y, py - hy)
-        max_y = max(max_y, py + hy)
-        min_z = min(min_z, pz - hz)
-        max_z = max(max_z, pz + hz)
-    return [round(max_x - min_x, 2), round(max_y - min_y, 2), round(max_z - min_z, 2)]
+        aabb = _geom.part_aabb(p)
+        if aabb is None or not aabb.valid():
+            continue
+        max_abs_x = max(max_abs_x, abs(aabb.lo[0]), abs(aabb.hi[0]))
+        max_abs_z = max(max_abs_z, abs(aabb.lo[2]), abs(aabb.hi[2]))
+        max_y = max(max_y, aabb.hi[1])
+        min_y = min(min_y, aabb.lo[1])
+    if min_y < -0.015:
+        shift = -min_y + 0.01
+        for p in parts:
+            p["pos"][1] = round(p["pos"][1] + shift, 3)
+        max_y += shift
+    return [round(2.0 * max_abs_x + 0.02, 2), round(max_y + 0.02, 2), round(2.0 * max_abs_z + 0.02, 2)]
 
 
-def make_materials():
+def make_materials(station_sign=False):
     """Shared 14-material Jaipur-physical palette for z28."""
     return [
         # 0: main plaster wall
-        {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e4d4be", "roughness": 0.88, "metalness": 0.0},
+        {"tex": "handmade_p5w23/jaipur_plaster_ornate_a", "color": "#d9826c", "roughness": 0.86, "metalness": 0.0},
         # 1: plinth / seepage base concrete
         {"tex": "walls_gates/concrete_seepage_base_a", "color": "#bfb5a6", "roughness": 0.92, "metalness": 0.0},
         # 2: shop shutter / metal door
-        {"tex": "walls_gates/shutter_slats_a", "color": "#3d5e7a", "roughness": 0.55, "metalness": 0.55},
+        {"tex": "handmade_p5w23/jaipur_shutter_painted_a", "color": "#325878", "roughness": 0.52, "metalness": 0.55},
         # 3: striped shop awning
-        {"tex": "market/awning_stripe_a", "color": "#ffffff", "roughness": 0.85, "metalness": 0.0, "side": "double"},
+        {"tex": "handmade_p5w23/jaipur_awning_festive_a", "color": "#ffffff", "roughness": 0.84, "metalness": 0.0, "side": "double"},
         # 4: glowing backlit commercial / station signboard
-        {"tex": "signage/biz_acrylic_a", "color": "#ffffff", "roughness": 0.40, "metalness": 0.05, "emissive": "#ffe2a8", "emissiveIntensity": 1.45},
+        {"tex": "handmade_p5w23/jaipur_sign_station_a" if station_sign else "handmade_p5w23/jaipur_sign_bazaar_a", "color": "#ffffff", "roughness": 0.38, "metalness": 0.05, "emissive": "#ffd88a", "emissiveIntensity": 1.65},
         # 5: warm glowing residential / hotel glass window
         {"tex": "windows/glass_tinted_dusty_a", "color": "#9ec0d4", "roughness": 0.20, "metalness": 0.18, "emissive": "#ffd080", "emissiveIntensity": 0.62},
         # 6: balcony iron grille cutout
@@ -78,7 +83,7 @@ def make_materials():
         # 9: forged iron / steel columns & trusses
         {"tex": "stairs_balconies/iron_forged_a", "color": "#353f49", "roughness": 0.50, "metalness": 0.72},
         # 10: sandstone / trim / Jaipur accent band / chhatri dome
-        {"tex": "walls_gates/sandstone_buff_a", "color": "#d6a47c", "roughness": 0.82, "metalness": 0.0},
+        {"tex": "handmade_p5w23/jaipur_sandstone_jali_a", "color": "#d4986a", "roughness": 0.80, "metalness": 0.0},
         # 11: AC casing / white lime plaster ornament
         {"tex": "windows/ac_casing_aged_a", "color": "#ece7dc", "roughness": 0.65, "metalness": 0.20},
         # 12: corrugated GI roof sheet
@@ -91,33 +96,34 @@ def make_materials():
 def make_variants(palettes):
     out = []
     for name, wall, shutter, trim in palettes:
-        cols = ["#ffffff"] * 14
+        cols = [None] * 14
         cols[0] = wall
         cols[2] = shutter
         cols[10] = trim
-        out.append({"label": name, "partColors": cols})
+        out.append({"name": name, "partColors": cols})
     return out
 
 
 PAL_URBAN = [
-    ("jaipur_terracotta", "#d88774", "#355878", "#eee0cb"),
-    ("sandstone_cream", "#e5d5bc", "#466862", "#c8745c"),
-    ("warm_ochre", "#d8ad6e", "#6b3832", "#f0e5d2"),
-    ("soft_sage_plaster", "#ccd7cb", "#38526c", "#d2966e"),
+    ("jaipur_pink_terracotta", "#d26e5a", "#264e70", "#f4e8d4"),
+    ("jaisalmer_warm_ochre", "#dca65c", "#6e2e2a", "#f2e4cc"),
+    ("heritage_dusty_rose", "#c8726e", "#2d5a58", "#f0e2ce"),
+    ("old_city_sandstone_ivory", "#e8d6b8", "#34546e", "#c4624c"),
+    ("jodhpur_sage_plaster", "#b8cbb8", "#304d66", "#c87654"),
 ]
 
 PAL_RAIL = [
-    ("nwr_heritage_pink", "#cf7b6a", "#314962", "#f2e7d6"),
-    ("nwr_sandstone_buff", "#dbc4a2", "#44535e", "#b56552"),
-    ("yard_industrial_grey", "#c6c2ba", "#3a4f60", "#9c584a"),
-    ("station_ochre_wash", "#d8b076", "#2c475a", "#e8dac4"),
+    ("nwr_heritage_pink", "#cc6b5c", "#26425e", "#f6ebda"),
+    ("nwr_sandstone_buff", "#d8b88a", "#384c5c", "#b85846"),
+    ("station_ochre_wash", "#d8a45c", "#284458", "#efe2cc"),
+    ("heritage_crimson_trim", "#d48272", "#2d4c64", "#f2e6d4"),
 ]
 
 PAL_CIVIC = [
-    ("civic_cream_red", "#e8dac4", "#32526c", "#b8614e"),
-    ("institutional_ochre", "#debe8a", "#3a5a54", "#d4866c"),
-    ("colony_pink_trim", "#d99282", "#3b5066", "#f0e4d2"),
-    ("limestone_white", "#e2ddd2", "#485866", "#c69068"),
+    ("civic_jaipur_pink", "#d47866", "#2a4c68", "#f4e8d6"),
+    ("institutional_ochre", "#deb26e", "#2e5850", "#c4664e"),
+    ("colony_rose_plaster", "#cf8478", "#324c66", "#f2e6d4"),
+    ("heritage_ivory_red", "#e6d8be", "#365066", "#b85644"),
 ]
 
 
@@ -174,6 +180,21 @@ def add_windows_row(parts, w, d, y_mid, n_x, n_z, win_w=1.22, win_h=1.35, add_ac
             parts.append(box([x_face + sign * 0.04, y_mid, wz], [0.08, win_h, win_w], 5))
 
 
+def add_jharokha_bay(parts, cx, y_mid, cz, face_z=1):
+    """Add a projecting carved Rajasthani sandstone jharokha bay window."""
+    # Corbelled stone bracket base
+    parts.append(box([cx, y_mid - 0.82, cz + face_z * 0.24], [1.45, 0.24, 0.48], 10))
+    parts.append(box([cx, y_mid - 1.02, cz + face_z * 0.14], [1.10, 0.20, 0.28], 10))
+    # Side jali jamb columns
+    for dx in (-0.64, 0.64):
+        parts.append(box([cx + dx, y_mid, cz + face_z * 0.36], [0.18, 1.40, 0.34], 10))
+    # Glowing recessed arched glass bay
+    parts.append(box([cx, y_mid, cz + face_z * 0.26], [1.08, 1.24, 0.14], 5))
+    # Projecting sloped sandstone chhajja eave + mini kalash crest
+    parts.append(box([cx, y_mid + 0.78, cz + face_z * 0.44], [1.72, 0.16, 0.68], 10))
+    parts.append(box([cx, y_mid + 0.96, cz + face_z * 0.32], [1.15, 0.22, 0.38], 11))
+
+
 def add_balcony(parts, w, d, y_floor, depth=1.05):
     """Front projecting balcony with corbel brackets, iron grille, handrail, and corner pillars."""
     bw = w * 0.80
@@ -209,7 +230,7 @@ def add_rooftop_clutter(parts, w, d, y_roof, has_mumty=True, has_chhatri=False):
     # DTH satellite dish pole on parapet corner
     dx, dz = w * 0.38, d * 0.28
     parts.append(cyl([dx, y_roof + 0.65, dz], 0.04, 1.30, 9, 6))
-    parts.append(box([dx, y_roof + 1.25, dz + 0.12], [0.65, 0.65, 0.08], 11, rot=[0.45, 0.0, 0.0]))
+    parts.append(box([dx, y_roof + 1.25, dz + 0.12], [0.65, 0.65, 0.08], 11, rot=[26.0, 0.0, 0.0]))
     if has_chhatri:
         add_chhatri_pavilion(parts, 0.0, y_roof, d * 0.22, size=2.4)
 
@@ -247,9 +268,9 @@ def add_shopfront(parts, w, d, plinth_h, n_bays=2, has_blade=True):
     # Glowing commercial fascia signboard across shopfront
     parts.append(box([0, plinth_h + 3.16, d * 0.5 + 0.16], [w - 0.5, 0.68, 0.16], 4))
     # Projecting angled striped tarpaulin awning with iron support rods
-    parts.append(box([0, plinth_h + 2.74, d * 0.5 + 0.72], [w - 0.4, 0.08, 1.25], 3, rot=[0.28, 0, 0]))
+    parts.append(box([0, plinth_h + 2.74, d * 0.5 + 0.72], [w - 0.4, 0.08, 1.25], 3, rot=[16.0, 0, 0]))
     for rx in (-w * 0.42, w * 0.42):
-        parts.append(box([rx, plinth_h + 2.38, d * 0.5 + 0.55], [0.05, 0.05, 1.05], 9, rot=[-0.38, 0, 0]))
+        parts.append(box([rx, plinth_h + 2.38, d * 0.5 + 0.55], [0.05, 0.05, 1.05], 9, rot=[-22.0, 0, 0]))
     # Vertical glowing blade sign projecting from corner
     if has_blade:
         parts.append(box([w * 0.5 + 0.34, plinth_h + 3.25, d * 0.5 - 0.25], [0.64, 1.35, 0.10], 4))
@@ -257,16 +278,92 @@ def add_shopfront(parts, w, d, plinth_h, n_bays=2, has_blade=True):
         parts.append(box([w * 0.5 + 0.08, plinth_h + 2.85, d * 0.5 - 0.25], [0.22, 0.06, 0.06], 9))
 
 
+
+def build_smart_lod(parts, tri_cap):
+    """Select visually iconic architectural parts up to tri_cap with 4-face round-robin
+    so LOD1 and LOD2 keep main body/plinth + windows/shutters/awnings/signs on ALL 4 walls."""
+    def part_vol(part):
+        s = part.get("size", [1, 1, 1])
+        return abs(s[0] * s[1] * s[2]) if len(s) >= 3 else 1.0
+
+    def face_of(part):
+        x, y, z = part.get("pos", [0, 0, 0])
+        if abs(z) >= abs(x):
+            return "+Z" if z >= 0 else "-Z"
+        return "+X" if x >= 0 else "-X"
+
+    mat0_idx = max([i for i, pt in enumerate(parts) if pt.get("mat") == 0], key=lambda i: part_vol(parts[i]), default=-1)
+    mat1_idx = max([i for i, pt in enumerate(parts) if pt.get("mat") == 1], key=lambda i: part_vol(parts[i]), default=-1)
+
+    face_counts = {"+Z": 0, "-Z": 0, "+X": 0, "-X": 0}
+    win_rank = {}
+    for idx, part in enumerate(parts):
+        if part.get("mat") in (2, 3, 4, 5):
+            f = face_of(part)
+            win_rank[idx] = face_counts[f]
+            face_counts[f] += 1
+
+    mat_prio = {
+        12: 92, 4: 90, 3: 88, 2: 86, 5: 85,
+        10: 76, 7: 72, 0: 66, 1: 64, 13: 62,
+        11: 58, 6: 54, 8: 50, 9: 45,
+    }
+    scored = []
+    for idx, part in enumerate(parts):
+        tc = _geom.part_tri_count(part)
+        vol = part_vol(part)
+        if idx == mat0_idx:
+            score = 200.0
+        elif idx == mat1_idx:
+            score = 190.0
+        else:
+            mp = mat_prio.get(part.get("mat", 0), 30)
+            rr_pen = win_rank.get(idx, 0) * 3.0 if idx in win_rank else 0.0
+            score = mp + min(vol * 0.015, 6.0) - rr_pen
+        scored.append((score, idx, tc, part))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+
+    kept = []
+    used = 0
+    for score, idx, tc, part in scored:
+        p_copy = dict(part)
+        if p_copy.get("op") == "cyl" and p_copy.get("seg", 12) > 6:
+            p_copy["seg"] = 6
+            tc = _geom.part_tri_count(p_copy)
+        if used + tc <= tri_cap:
+            kept.append((idx, p_copy))
+            used += tc
+    kept.sort(key=lambda x: x[0])
+    return [p for _, p in kept]
+
+
 def write_recipe(oid, name, category, parts, variants, tags):
     bbox = compute_bbox(parts)
+    tris = sum(_geom.part_tri_count(p) for p in parts)
+    tags = list(tags)
+    if not any(t.startswith("class:") for t in tags):
+        if tris > 1200:
+            tags.append("class:hero")
+        elif tris > 350:
+            tags.append("class:detail")
+    klass = "default"
+    for t in tags:
+        if t.startswith("class:"):
+            klass = t.split(":", 1)[1]
+    _, cap1, cap2 = _geom.BUDGETS[klass]
+    lod1 = build_smart_lod(parts, cap1)
+    lod2 = build_smart_lod(parts, cap2)
+    is_rail = ("rail" in tags) or (".rail." in oid)
     doc = {
         "id": oid,
         "label": name,
         "category": category,
         "author": "part5-w23",
         "bbox": bbox,
-        "materials": make_materials(),
+        "materials": make_materials(station_sign=is_rail),
         "parts": parts,
+        "lod1": lod1,
+        "lod2": lod2,
         "variants": variants,
         "tags": tags,
     }
@@ -689,8 +786,8 @@ def build_school_gate_arch():
         cyl([-4.2, 5.85, 0], 0.55, 0.65, 10, 8),
         cyl([4.2, 5.85, 0], 0.55, 0.65, 10, 8),
         # Open wrought-iron double gates
-        box([-2.4, 1.25, 0.8], [1.9, 2.4, 0.10], 6, rot=[0, 0.6, 0]),
-        box([2.4, 1.25, 0.8], [1.9, 2.4, 0.10], 6, rot=[0, -0.6, 0]),
+        box([-2.4, 1.25, 0.8], [1.9, 2.4, 0.10], 6, rot=[0, 34.0, 0]),
+        box([2.4, 1.25, 0.8], [1.9, 2.4, 0.10], 6, rot=[0, -34.0, 0]),
     ]
     return write_recipe("handmade_p5w23.civic.school_gate_arch", "Silver Leaf School Entrance Arch", "handmade_p5w23", parts, make_variants(PAL_CIVIC), ["civic", "school", "gate"])
 
@@ -722,7 +819,7 @@ def build_covered_bus_stand():
         box([0, 0.14, 0], [w + 0.4, 0.28, d + 0.4], 13),
         box([0, 1.55, -d * 0.5 + 0.14], [w, 2.6, 0.24], 0),
         box([0, 1.85, -d * 0.5 + 0.30], [3.4, 1.1, 0.12], 4),
-        box([0, h, 0.15], [w + 0.6, 0.16, d + 0.8], 12, rot=[-0.08, 0, 0]),
+        box([0, h, 0.15], [w + 0.6, 0.16, d + 0.8], 12, rot=[-5.0, 0, 0]),
         box([-w * 0.44, 1.65, d * 0.35], [0.16, 3.0, 0.16], 9),
         box([w * 0.44, 1.65, d * 0.35], [0.16, 3.0, 0.16], 9),
         # Kota stone waiting bench

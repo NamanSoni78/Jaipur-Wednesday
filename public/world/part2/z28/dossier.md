@@ -122,3 +122,10 @@ Jacob Road civic compounds and the Sirsi–Hasanpura arterial junction, blending
 - **East seam (`x = -2000`, adjacent to `z27`)**: `Kabir Marg`, `Kailash Marg`, `Station Approach`, `Hasanpura Road`, and `Jacob Road` terminate cleanly at `x <= -2002` with matched Kota footpaths; no placements spill into `z27`.
 - **West & South perimeter (`x = -4000`, `z = 4000`)**: Bhankrota plotted fringe (`c0_17..c0_19`) and Khatipura South (`c1_19..c2_19`) transition cleanly with compound walls and scrub vegetation inside chunk bounds.
 
+
+## Part 5 W23 — Pass 3 GTA-6 Visual Quality Overhaul
+
+- **5-Color Jaipur Plaster Palettes**: Fixed variant slot resolution (`"name"` + 14-slot `cols` array) across all 2,741 `handmade_p5w23` buildings so facades render authentic terracotta pink, warm ochre, dusty rose, sage plaster, and sandstone ivory (zero monochrome fallbacks).
+- **6 Bespoke 128×128 Jaipur Textures (`public/assets/objects/tex/handmade_p5w23/`)**: `jaipur_plaster_ornate_a`, `jaipur_sandstone_jali_a`, `jaipur_awning_festive_a`, `jaipur_sign_bazaar_a`, `jaipur_sign_station_a`, and `jaipur_shutter_painted_a`.
+- **4-Face Smart Architectural LOD1/LOD2**: Replaced flat-box LODs with round-robin 4-face (`+Z`, `-Z`, `+X`, `-X`) window/pilaster selection so every multi-story building preserves 2–5 windows per side even in `lod2`, completely eliminating blank side/back walls.
+- **Denser Streetscape & Verified Quality**: Rebuilt all 15 chunks to **11,042 placements** (`qa_objects.py`: **0 errors, 0 warnings**; `qa_zones.py`: **0 errors**; `grade_z28.py`: **0.07%** road buried/float, **0.00%** root buried) and verified **48/48 Pass 3 showcase frames** via native vision (**208 total distinct AFTER PASS**, **90.4%** pass rate).

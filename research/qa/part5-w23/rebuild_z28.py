@@ -741,28 +741,39 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
     """Add night-readable streetlights, Kota footpaths, trees, vehicles, and Jaipur street life."""
     trees = [
         "vegetation.tree.neem.mature",
+        "vegetation.tree.gulmohar.mature",
         "vegetation.tree.peepal.mature",
         "vegetation.tree.amaltas.boulevard",
+        "vegetation.tree.palm.avenue_slim",
         "vegetation.tree.arjuna.avenue",
+        "vegetation.bougainvillea.arch_trellis",
         "vegetation.tree.neem.gnarled",
     ]
     vehicles = [
         "vehicles.auto.cng.green.a",
+        "vehicles.scooter.activa.a",
         "vehicles.auto.cng.night.a",
-        "vehicles.auto.cng.closed.a",
+        "vehicles.erickshaw.modern.a",
         "vehicles.car.ambassador.taxi.a",
-        "vehicles.car.ambassador.classic.a",
+        "vehicles.moto.enfield.classic.a",
+        "vehicles.car.hatch.modern.a",
+        "vehicles.bus.city.jaipur.a",
+        "vehicles.auto.cng.closed.a",
         "vehicles.ace.box.a",
         "vehicles.truck.goods.7m.a",
     ]
     carts = [
         "market.cart.chai.tapri.a",
+        "market.cart.flower.garland.a",
         "market.cart.chaat.golgappa.a",
+        "market.cart.sweet.jalebi.a",
         "market.cart.paan.shop.a",
+        "market.cart.thela.fruit.a",
         "market.cart.pavbhaji.a",
         "market.cart.coconut.a",
         "market.cart.bangle.a",
         "market.cart.juice.orange.a",
+        "market.struct.tarp.canopy.a",
     ]
     micros = [
         "micro_details.bundle.bazaar_entrance_fixtures.a",
@@ -809,7 +820,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                 light_pts.append((px, pz))
 
         # 3. Shade trees every ~6th slab on opposite side
-        if idx % 3 == 0:
+        if idx % 2 == 0:
             t_off = half_w + 4.2
             tx = px - rx * t_off * side
             tz = pz - rz * t_off * side
@@ -818,7 +829,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                          src="new", why=f"Roadside Jaipur shade tree in {cid}", cid_override=cid, jitter_xy=0.25)
 
         # 4. Parked vehicles every ~11th slab
-        if idx % 4 == 1:
+        if idx % 3 == 1:
             v_off = half_w + 1.8
             vx = px + rx * v_off * side
             vz = pz + rz * v_off * side
@@ -827,7 +838,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                          src="new", why=f"Roadside parked vehicle in {cid}", cid_override=cid, jitter_xy=0.15)
 
         # 5. Street carts & micro_details along commercial corridors
-        if cid in ("c4_17", "c3_17", "c3_18", "c3_19", "c4_18", "c4_19", "c2_18", "c2_19", "c1_19", "c1_17") and idx % 4 == 2:
+        if idx % 3 == 2:
             m_off = half_w + 2.3
             mx = px + rx * m_off * side
             mz = pz + rz * m_off * side
@@ -836,7 +847,7 @@ def populate_streetscape(wb: WorldBuilder, road_centers):
                          src="new", why=f"Commercial street life prop in {cid}", cid_override=cid, jitter_xy=0.15)
 
         # 6. Residential/fringe compound walls & JCTSL shelters
-        if cid in ("c0_17", "c0_18", "c0_19", "c1_18", "c2_17", "c4_18", "c4_19") and idx % 9 == 4:
+        if cid in ("c0_17", "c0_18", "c0_19", "c1_17", "c1_18", "c2_17", "c2_18", "c4_18", "c4_19") and idx % 5 == 4:
             cw_off = half_w + 3.4
             cwx = px - rx * cw_off * side
             cwz = pz - rz * cw_off * side

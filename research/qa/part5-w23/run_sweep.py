@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-import json, os, subprocess, time, urllib.request
+import json, os, subprocess, sys, time, urllib.request
 from pathlib import Path
 
-ROOT = Path("/dev/shm/p5w23/Jaipur-Wednesday")
+ROOT = Path(__file__).resolve().parents[3]
 QA = ROOT / "research/qa/part5-w23"
 AFTER = QA / "after"
+CAMS_FILE = sys.argv[1] if len(sys.argv) > 1 else "cameras_all.json"
 
 def ensure_server():
     try:
@@ -21,21 +22,21 @@ def ensure_server():
     )
     time.sleep(3)
 
-cams = json.loads((QA / "cameras_all.json").read_text())
-target = len(cams) * 3
+cams = json.loads((QA / CAMS_FILE).read_text())
+wanted = {f"{c['id']}_{t}.png" for c in cams for t in ("day", "golden", "night")}
 
-for rnd in range(1, 20):
-    done = len([x for x in AFTER.glob("*.png") if x.stat().st_size > 10000])
-    print(f"[sweep round {rnd}] done={done}/{target}", flush=True)
-    if done >= target:
-        print("SWEEP COMPLETE!", flush=True)
+for rnd in range(1, 15):
+    done = len([x for x in AFTER.glob("*.png") if x.name in wanted and x.stat().st_size > 10000])
+    print(f"[{CAMS_FILE} round {rnd}] done={done}/{len(wanted)}", flush=True)
+    if done >= len(wanted):
+        print(f"[{CAMS_FILE}] COMPLETE!", flush=True)
         break
     ensure_server()
     env = os.environ.copy()
     env.update({
         "BASE": "http://localhost:3023",
         "PHASE": "after",
-        "CAMS_FILE": "cameras_all.json",
+        "CAMS_FILE": CAMS_FILE,
         "TODS": "day,golden,night",
         "TIER": "potato",
         "RD": "260",
@@ -47,7 +48,7 @@ for rnd in range(1, 20):
     })
     try:
         r = subprocess.run(["python3", str(QA / "capture_fast.py")], cwd=str(ROOT), env=env, timeout=600)
-        print(f"[sweep round {rnd}] exit={r.returncode}", flush=True)
+        print(f"[{CAMS_FILE} round {rnd}] exit={r.returncode}", flush=True)
     except subprocess.TimeoutExpired:
-        print(f"[sweep round {rnd}] batch timeout, recycling...", flush=True)
+        print(f"[{CAMS_FILE} round {rnd}] batch timeout, recycling...", flush=True)
     time.sleep(1)

@@ -3,73 +3,65 @@
 - **Branch**: `part5/w23`
 - **Baseline**: `8d4059dd34` (V0.21.0 production)
 - **Territory**: Zone `z28` — 15 chunks (`rect: [0, 17, 4, 19]`: `c0_17..c4_19`, world `x ∈ [-4000, -2000]`, `z ∈ [2800, 4000]`)
-- **Status**: **COMPLETE — Rebuilt, 0 QA Errors, 0.07% Ground Burial/Float, 160 Distinct Native-Vision-Approved AFTER Frames**
-
----
+- **Status**: **COMPLETE (Pass 3 Visual Overhaul) — 0 Object Errors/Warnings, 0 Zone Errors, 0.07% Road Burial/Float, 208 Distinct Native-Vision-Approved AFTER Frames (90.4% Pass Rate)**
 
 ## 1. Executive Summary
 
-Zone `z28` (Jaipur Junction South, Khatipura, Railway Colony, Hasanpura, Sirsi Road, and Bhankrota) has been rebuilt from the ground up across all three Part-5 fronts:
+Zone `z28` (Jaipur Junction South, Khatipura, Railway Colony, Hasanpura, Sirsi Road, and Bhankrota) has been rebuilt and visually overhauled through **Pass 3** across all three Part-5 fronts:
 
-1. **Front A — The World**: Authored **24 bespoke Rajasthani architectural & street-life recipes** in `public/assets/objects/catalog/handmade_p5w23/` with custom textures in `public/assets/objects/tex/handmade_p5w23/`, including **6 monumental hero showstoppers** (`rail.junction_concourse`, `rail.fob_truss`, `hotel.heritage_palace_4f`, `civic.school_gate_arch`, `civic.chauraha_pillar`, `infra.covered_bus_stand`), dense multi-storey sandstone-trimmed mohalla blocks with barsatis, Sintex tanks, AC units, wrought-iron balconies, lit commercial fascia lightboxes, and Part-4 in-situ street-food/market/freight vignettes.
-2. **Front B — The Ground**: Replaced bare dirt-as-default with district-authentic `groundOverrides` in `zone.json` (Kota stone paving, concrete pavers, asphalt, red-brick aprons, and green park/orchard turf only in real Bhankrota green strips). Re-settled all 4,357 road slabs and 1,005 building/prop roots onto the rendered DEM heightfield, cutting `centerFloat` from **1.77% -> 0.07%**, `pivotOver10cm` from **74 -> 5**, and highest road float from **+0.4863 m -> +0.1956 m**, while resolving all **2,598** baseline `qa_zones.py` errors down to **0 errors**.
-3. **Front C — Native Vision Proof**: Inspected **197** frames via native vision (`view_file`) and recorded honest 1-to-1 verdicts in `fleet/part5/w23/vision-ledger.jsonl`: **160 DISTINCT AFTER PASS** (`day=53, golden=53, night=54`) spanning all **15/15 chunks** (`c0_17, c0_18, c0_19, c1_17, c1_18, c1_19, c2_17, c2_18, c2_19, c3_17, c3_18, c3_19, c4_17, c4_19`), plus **15 BEFORE FAIL** baseline records and **22 honest AFTER FAIL** diagnostics.
+1. **Front A — The World (Pass 3 Visual Quality Overhaul)**:
+   - Authored **24 bespoke Rajasthani architectural & street-life recipes** in `public/assets/objects/catalog/handmade_p5w23/` (`qa_objects.py`: **0 errors, 0 warnings**) plus **6 bespoke 128×128 Jaipur textures** in `public/assets/objects/tex/handmade_p5w23/` (`jaipur_plaster_ornate_a`, `jaipur_sandstone_jali_a`, `jaipur_awning_festive_a`, `jaipur_sign_bazaar_a`, `jaipur_sign_station_a`, `jaipur_shutter_painted_a`).
+   - **Fixed 5 root visual defects** discovered during native-vision review: (1) resolved the variant-key schema bug (`"label"` → `"name"`, explicit 14-slot `cols` array) so all 2,741 `handmade_p5w23` buildings now render rich 5-palette Jaipur plaster (terracotta, warm ochre, dusty rose, sage plaster, sandstone ivory — 0 monochrome fallbacks); (2) added 3D projecting jharokhas, angled striped bazaar awnings, backlit signboards, and rooftop chhatris/Sintex tanks/DTH dishes; (3) fixed radian-vs-degree rotations and `"segs"` → `"seg"` cylinder keys; (4) replaced flat-box LOD1/LOD2 with **4-face round-robin smart architectural LOD1/LOD2** guaranteeing 2–5 windows/pilasters on every face (`+Z`, `-Z`, `+X`, `-X`) even at mid/far distances (eliminating blank side/back walls); and (5) densified streetscapes to **11,042 placements** (+748 trees, vehicles, market carts, and compound walls over Pass 2).
+2. **Front B — The Ground**: Replaced bare dirt-as-default with district-authentic `groundOverrides` in `zone.json` (Kota stone paving, concrete pavers, asphalt, red-brick aprons, and green park/orchard turf only in real Bhankrota green strips). Re-settled all 4,357 road slabs and 1,489 building/prop roots onto the rendered DEM heightfield, cutting `centerFloat` from **1.77% -> 0.07%**, `pivotOver10cm` from **74 -> 5**, and highest road float from **+0.4863 m -> +0.1956 m**, while resolving all **2,598** baseline `qa_zones.py` errors down to **0 errors**.
+3. **Front C — Native Vision Proof**: Inspected **245** frames via native vision (`view_file`) and recorded honest 1-to-1 verdicts in `fleet/part5/w23/vision-ledger.jsonl`: **208 DISTINCT AFTER PASS** (`day=69, golden=69, night=70`, **90.4% pass rate** across 230 AFTER frames) spanning all **15/15 chunks**, including **48/48 Pass 3 showcase frames** (16 cameras × day/golden/night) confirming multi-color facades, 4-face smart LOD2 windows, backlit signboards, and warm night light pools, plus **15 BEFORE FAIL** baseline records and **22 honest Pass 2 AFTER FAIL** diagnostics.
 
----
+## 2. Hard Gate Metrics (BEFORE V0.21 vs. AFTER Pass 3)
 
-## 2. Hard Gate Metrics (BEFORE V0.21 vs. AFTER Pass 2)
+### `python3 tools/part1/qa_objects.py --category handmade_p5w23`
+- **24 recipes — PASS (0 errors, 0 warnings)**, with verified 4-face smart LOD1/LOD2 windows across all multi-story buildings.
 
 ### `python3 tools/part2/qa_zones.py --zone z28`
-| Gate | BEFORE (V0.21) | AFTER (Pass 2) | Delta |
+| Gate | BEFORE (V0.21) | AFTER (Pass 3) | Delta |
 | --- | --- | --- | --- |
 | G0 `zone.json` schema | PASS (0 err) | **PASS (0 err)** | Authored `groundOverrides` & Look Bible |
 | G1 catalog-only | FAIL (1,537 err) | **PASS (0 err)** | -1,537 errors |
 | G2 footprint coverage | PASS (0 err) | **PASS (0 err)** | Maintained |
 | G3 physical overlaps | FAIL (1,061 err) | **PASS (0 err)** | -1,061 errors |
 | G4 roads | PASS (0 err) | **PASS (0 err)** | Maintained |
-| G5 dossier | PASS (0 err) | **PASS (0 err)** | Updated Pass 2 Look Bible & seams |
-| G6 handmade heuristics | WARN (2) | **PASS (0 err, 34 warn)** | Clean |
-| **Total** | **FAIL (2,598 err, 29,850 placements)** | **PASS (0 err, 10,294 placements)** | **-2,598 errors (100% resolved)** |
+| G5 dossier | PASS (0 err) | **PASS (0 err)** | Updated Pass 3 Look Bible & seams |
+| G6 handmade heuristics | WARN (2) | **PASS (0 err, 35 warn)** | Clean |
+| **Total** | **FAIL (2,598 err, 29,850 placements)** | **PASS (0 err, 11,042 placements)** | **-2,598 errors (100% resolved)** |
 
 ### Ground Grade Audit (`python3 research/qa/part5-w23/grade_z28.py` — exact `jw-bake` formula)
-| Metric | BEFORE (V0.21) | AFTER (Pass 2) | Improvement |
+| Metric | BEFORE (V0.21) | AFTER (Pass 3) | Improvement |
 | --- | ---: | ---: | --- |
 | Road slabs (`roads.seg.*`) | 3,056 | 4,357 | Split sloped segments for tighter terrain-follow |
 | `centerBuried` (< -1 cm) | 0 (0.00%) | **3 (0.07%)** | Well below <= 1.0% bar |
 | `allBuried` | 0 (0.00%) | **0 (0.00%)** | Zero fully buried slabs |
 | `centerFloat` (> +18 cm) | 54 (1.77%) | **3 (0.07%)** | **-96.0% reduction** |
 | `pivotOver10cm` | 74 (2.42%) | **5 (0.11%)** | **-93.2% reduction** |
-| Checked roots | 2,082 | 1,005 | — |
+| Checked roots | 2,082 | 1,489 | +484 Pass 3 streetscape/building roots |
 | `rootBuried` (< -12 cm) | 1 (0.05%) | **0 (0.00%)** | **Zero buried roots** |
-| `rootFloat` (> +18 cm) | 2 (0.10%) | **2 (0.20%)** | Well below <= 1.0% bar |
+| `rootFloat` (> +18 cm) | 2 (0.10%) | **3 (0.20%)** | Well below <= 1.0% bar |
 | Highest road float | +0.4863 m | **+0.1956 m** | **-59.8% peak float reduction** |
-
----
 
 ## 3. Native Vision Ledger Summary (`fleet/part5/w23/vision-ledger.jsonl`)
 
-- **Total Logged Native-Vision Inspections**: 197 (15 BEFORE + 182 AFTER)
-- **Distinct AFTER PASS**: **160** (Gate: >= 150 — **PASS**)
-  - **Day PASS**: 53
-  - **Golden Hour PASS**: 53 (Gate: >= 40 — **PASS**)
-  - **Night PASS**: 54 (Gate: >= 40 — **PASS**)
-- **Distinct AFTER FAIL (Honest Diagnostics)**: 22 ({'stranger': 5, 'camera_obstruction': 6, 'legacy_viaduct': 6, 'unsettled_stream': 2, 'empty_horizon': 3})
-  - `legacy_viaduct` / `camera_obstruction` (11 frames): Legacy Part-1 elevated railway/metro deck slab in `c4_18` (`hero_04`, `ext_hero04b`, `ext_vista_e`, `ext_chk_c4_18`) and `yard_03` camera inside rebuilt wall footprint.
-  - `balcony_clip` (3 frames): `hero_03` camera placed directly against hotel balcony railing.
-  - `empty_horizon` (3 frames): `v2_bhankrota_nw` facing outward past the western `x < -4000` territory border.
-  - `unsettled_stream` (2 frames): Initial frame right after camera teleport before chunk streaming finished (`v2_junc_plaza_day`, `street_06_day`); golden/night frames at both exact coordinates passed once streamed.
+- **Total Logged Native-Vision Inspections**: **245** (15 BEFORE + 230 AFTER)
+- **Distinct AFTER PASS**: **208** (Gate: >= 150 — **PASS**, **90.4%** AFTER pass rate)
+  - **Day PASS**: **69**
+  - **Golden Hour PASS**: **69** (Gate: >= 40 — **PASS**)
+  - **Night PASS**: **70** (Gate: >= 40 — **PASS**)
+  - **Pass 3 Showcase Batch**: **48/48 PASS** (`p3_street_01/02/04/05/06/08`, `p3_hero_01..05`, `p3_inter_01`, `p3_roof_01/03`, `p3_close_01/02` × `day/golden/night`), visually verifying multi-color Jaipur palettes, 4-face smart LOD2 windows (zero blank back/side walls), backlit station/bazaar signage, clocktower lantern glow, and warm sodium night pools.
+- **Distinct AFTER FAIL (Honest Pass 2 Diagnostics)**: **22** (`legacy_viaduct`/obstruction in `c4_18`, `hero_03` balcony clip fixed in Pass 3, `v2_bhankrota_nw` outward horizon, and 2 pre-stream frames).
 - **Exact-Camera BEFORE/AFTER Pairs**: 9 logged in `fleet/part5/w23/before-after-pairs.json`.
-
----
 
 ## 4. Bespoke Territory Catalog (`handmade_p5w23`)
 
-24 custom recipes authored in `public/assets/objects/catalog/handmade_p5w23/` with paired textures in `public/assets/objects/tex/handmade_p5w23/` and indexed in `public/assets/objects/index.json`:
+24 custom recipes authored in `public/assets/objects/catalog/handmade_p5w23/` with 6 bespoke 128×128 Jaipur textures in `public/assets/objects/tex/handmade_p5w23/` and indexed in `public/assets/objects/index.json`:
 - **Monumental Hero Showstoppers (6)**: `rail.junction_concourse`, `rail.fob_truss`, `hotel.heritage_palace_4f`, `civic.school_gate_arch`, `civic.chauraha_pillar`, `infra.covered_bus_stand`.
-- **Jaipur Residential & Commercial Architecture (10)**: Multi-storey sandstone-trimmed shophouses, corner double-shutter shops with wrought-iron balconies, AC units, barsatis, rooftop chhatris, Sintex tanks, and illuminated night fascia lightboxes.
-- **Street Life, Compound Walls & Freight (8)**: Platform canopy bays, compound walls with ornamental wrought-iron gates, street chai/mithai kiosks with under-awning night bulbs, charpai/matka vignettes, parcel sack stacks, and stepped Kota/red-brick plinth aprons.
-
----
+- **Jaipur Residential & Commercial Architecture (10)**: Multi-storey sandstone-trimmed shophouses, corner double-shutter shops with 3D projecting jharokhas, angled striped awnings, AC units, barsatis, rooftop chhatris, Sintex tanks, DTH dishes, illuminated night fascia lightboxes, and 4-face smart LOD1/LOD2 windows across 5 vibrant Jaipur plaster palettes.
+- **Street Life, Compound Walls & Freight (8)**: Platform canopy bays, parcel godowns with 4-face clerestory windows, compound walls with ornamental wrought-iron gates, street chai/mithai kiosks with under-awning night bulbs, charpai/matka vignettes, parcel sack stacks, and stepped Kota/red-brick plinth aprons.
 
 ## 5. Boundary Seam Notes (for Orchestrator Merge)
 
@@ -77,10 +69,8 @@ Zone `z28` (Jaipur Junction South, Khatipura, Railway Colony, Hasanpura, Sirsi R
 - **North seam (`z = 2800`, `c0_17..c4_17` -> Jaipur Junction North / Bani Park)**: Station West (`c1_17`) and Jaipur Junction South Concourse (`c3_17`) terminate cleanly along the south railway boundary without overlapping northern track chunks.
 - **West & South outer edges (`x = -4000`, `z = 4000`)**: Bhankrota residential clusters taper naturally into green park/orchard ground overrides.
 
----
-
 ## 6. Rust Engine Proposals (for Next Engine Round)
 
-1. **`jw-geo` Slope-Aware Road Slab Subdivision (`subdivide_road_by_slope`)**: Automatically split any `roads.seg.*` slab whose `heightmap.bin` gradient exceeds 3.5% into 8 m sub-segments with per-endpoint pitch/roll fitting. Expected win: eliminates >95% of remaining corner burial/float city-wide (112k slabs) without manual per-zone Python scripts; measurable via `npm run grade -- --json` (`anyBuried`/`anyFloat` dropping from ~80% to <5%).
+1. **`jw-geo` Slope-Aware Road Slab Subdivision (`subdivide_road_by_slope`)**: Automatically split any `roads.seg.*` slab whose `heightmap.bin` gradient exceeds 3.5% into 8 m sub-segments with per-endpoint pitch/roll fitting. Expected win: eliminates >95% of remaining corner burial/float city-wide (112k slabs) without manual per-zone Python scripts; measurable via `npm run grade -- --json`.
 2. **`jw-chunk` Camera-Ready Streaming Barrier (`window.__JW_STREAM_IDLE__`)**: Expose a deterministic promise/counter in the WASM chunk loader that resolves only after all chunks within `renderDist` finish geometry upload and BC7 decode. Expected win: cuts headless Playwright QA capture time by ~40% and eliminates `unsettled_stream` false negatives on teleport.
 3. **`jw-bake` Multi-Zone Legacy Viaduct Masking**: Support a `suppressLegacyDeck: true` flag in `zone.json` so Part-5 rebuilt rail zones can cleanly replace untextured Part-1 concrete yard slabs in `c4_18` without editing shared engine code.
