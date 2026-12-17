@@ -266,7 +266,7 @@ def corner_slope(hf, px, pz, rotY, sc_t, bbox):
     return max(hs) - min(hs)
 
 
-def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_PAD, allow_nudge=True, max_slope=None):
+def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_PAD, allow_nudge=True, max_slope=None, cam_pos=None, min_cam_dist=0.0):
     bbox = cat.bbox(ref)
     if bbox is None:
         return False
@@ -289,6 +289,9 @@ def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_P
         px, pz = x + dx, z + dz
         if not (x0 - 15.0 <= px <= x1 + 15.0 and z0 - 15.0 <= pz <= z1 + 15.0):
             continue
+        if cam_pos is not None and min_cam_dist > 0.0:
+            if math.hypot(px - cam_pos[0], pz - cam_pos[1]) < min_cam_dist:
+                continue
         sl = corner_slope(hf, px, pz, rotY, sc_t, bbox)
         if hard_slope is not None and sl > hard_slope:
             continue
@@ -420,7 +423,7 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
                     specs.append(("handmade_p5w1.wilds.dhani_hut_compound.a", 26, -14, hdg + 120, 1.0, f"Foothill dhani pastoral hut compound in {cid} transition zone"))
             for ref, dist, side, rot, sc, why in specs:
                 px, pz = pt(dist, side)
-                if try_add(grid, placements, hf, cat, cid, ref, px, pz, rot, sc, why, pad=0.06, allow_nudge=True):
+                if try_add(grid, placements, hf, cat, cid, ref, px, pz, rot, sc, why, pad=0.06, allow_nudge=True, cam_pos=(cx, cz), min_cam_dist=11.5):
                     added += 1
 
         # === z09 INDUSTRIAL & WORKER COLONY ENSEMBLES ===
@@ -467,7 +470,7 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
                 ]
             for ref, dist, side, rot, sc, why in specs:
                 px, pz = pt(dist, side)
-                if try_add(grid, placements, hf, cat, cid, ref, px, pz, rot, sc, why, pad=0.06, allow_nudge=True):
+                if try_add(grid, placements, hf, cat, cid, ref, px, pz, rot, sc, why, pad=0.06, allow_nudge=True, cam_pos=(cx, cz), min_cam_dist=11.5):
                     added += 1
     return added
 
