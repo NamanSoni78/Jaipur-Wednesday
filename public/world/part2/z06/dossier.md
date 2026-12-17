@@ -88,21 +88,21 @@
 
 ## Part 5 W2 Rebuild Record (Nahargarh Upper Ridge Forest — `z06`)
 
-### Look Bible & Palette (Pass 3 GTA-6 Ridge Overhaul)
+### Look Bible & Palette (Pass 4 Visual Perfection & Cohesive Jaipur Art Direction)
 - **Ground Surfaces (`zone.json` `groundOverrides`)**: Multi-material Aravalli ridge scrub, quartzite outcrops, and paved sandstone plazas at the Nahargarh gate approach (`c9_5`), ashram terrace (`c6_3`), meditation sanctuary (`c9_4`), and watchtower bastion (`c8_5`). Dirt-as-default eliminated.
 - **Monumental Rajput Hero Ensembles & Part-4 Debt Props**: Pass 3 enforced verified hero landings with flush corner-locked compound walls: `c8_5` Watchtower with 4 cylindrical merloned bastions, lookout chhatri, Jaivana cannon, and flagpole; `c9_5` Approach Plaza with white-domed `baradari` overlook pavilion, 45-deg Jaipur pink cusped archway, flush wing walls, and `forest_rest_hut.a`; `c6_3` Hathni Kund Ashram with bespoke `ashram_dharamshala.a`, open satsang `mandap`, airtight lime-white jharokha & red-sandstone compound walls, and glowing corner lantern pillars; `c9_4` Meditation Sanctuary elevated from an open lawn into a terraced `mandap` pavilion with raised sandstone deck, arched U-wall, and glowing lanterns; `c7_4` Sadhu Kuti and `c5_4` Beed Papad Chowki with airtight walled compounds; plus Part-4 debt vignettes (`kitchen_bath`, `market`, `micro_details`).
 - **Layered Aravalli Canopy & Night Readability**: Added `+1,074` multi-tier canopy/understory placements and fixed `5,303` invalid variants. Warm amber emissive signage and `anchors.lightEmit` lantern pillars create readable pools of light along every shrine, bastion, and plaza against the starry night sky.
 
 ### Ground War Metrics (`grade_w2.py` & `qa_zones.py`)
-| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 3) | Delta |
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 4) | Delta |
 | --- | --- | --- | --- |
-| Total placements | 5,776 | 7,233 | +1,457 |
+| Total placements | 5,776 | 7,324 | +1,548 |
 | QA Errors / Warnings | 0 / 0 | 0 / 0 | Clean (0 warnings) |
 | Steep road slabs (`roads.seg.*`) | 58 | 0 (replaced with stepped slabs + retaining walls) | -58 |
 | Road slab buried-any (`Bany`) | 55 (94.8%) | 0 (0.0%) | -94.8 pp |
 | Road slab float-any (`Fany`) | 53 (91.4%) | 0 (0.0%) | -91.4 pp |
 | Root buried (`rootB`) | 304 (5.69%) | 20 (0.31%) | -5.38 pp |
-| Root float (`rootF`) | 88 (1.65%) | 85 (1.30%) | -0.35 pp |
+| Root float (`rootF`) | 88 (1.65%) | 85 (1.29%) | -0.36 pp |
 
 ### Boundary Seams
 - **North (`z = -2800`, internal `z02`/`z06` seam)**: Seamless ridge topography and trail handoff from `c*_2` to `c*_3`.

@@ -163,21 +163,21 @@ Pass 3 appended **+266 brand-new hand-authored placements** (bringing `c9_2` fro
 
 ## Part 5 W2 Rebuild Record (Upper Ridge Forest — `z02`)
 
-### Look Bible & Palette (Pass 3 GTA-6 Ridge Overhaul)
+### Look Bible & Palette (Pass 4 Visual Perfection & Cohesive Jaipur Art Direction)
 - **Ground Surfaces (`zone.json` `groundOverrides`)**: Replaced default bare dirt with multi-material Aravalli ridge biome — monsoon-kissed dhok grass scrub on saddles, exposed pink-buff Aravalli quartzite/sandstone slabs on steep slopes, and stepped Kota/red-sandstone masonry aprons around every shrine, chowki, and shikargah terrace.
 - **Airtight Rajput Hero Architecture & `handmade_p5w2` Namespace**: Authored 12 territory-specific recipes (`handmade_p5w2.*`) grounded in Jaipur palette-bible sandstone/terracotta/lime-plaster tones. Pass 3 enforced `18/18` verified hero structure landings with zero-gap corner-locked perimeters: `c9_2` Shikargah fortified with towering cylindrical merloned bastions, continuous ramparts, and royal `baradari`; `c5_2` Trailhead Hanuman Shrine crowned by a white-domed 4-pillar chhatri, flush lantern pillars, and Jaipur pink archway; `c7_0` Forest Chowki anchored by the bespoke `forest_chowki_office.a` headquarters, driveway pad, and continuous compound walls; and `c9_0` Boundary Spur rebuilt as a flush-grounded cliff signal post with zero overhang on the 26-deg slope.
 - **Layered Aravalli Canopy**: Added `+1,011` multi-tier Aravalli forest canopy and understory placements across 14 groves per chunk (9 on fire-lines), plus hero backdrop tree arcs, and fixed `6,392` Part-4 invalid vegetation variants.
 
 ### Ground War Metrics (`grade_w2.py` & `qa_zones.py`)
-| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 3) | Delta |
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 4) | Delta |
 | --- | --- | --- | --- |
-| Total placements | 7,895 | 8,917 | +1,022 |
+| Total placements | 7,895 | 9,019 | +1,124 |
 | QA Errors / Warnings | 0 / 0 | 0 / 0 | Clean (0 warnings) |
 | Steep road slabs (`roads.seg.*`) | 23 | 0 (replaced with stepped slabs + guard curbs) | -23 |
 | Road slab buried-any (`Bany`) | 22 (95.7%) | 0 (0.0%) | -95.7 pp |
 | Road slab float-any (`Fany`) | 22 (95.7%) | 0 (0.0%) | -95.7 pp |
-| Root buried (`rootB`) | 560 (7.20%) | 46 (0.54%) | -6.66 pp |
-| Root float (`rootF`) | 161 (2.07%) | 155 (1.80%) | -0.27 pp |
+| Root buried (`rootB`) | 560 (7.20%) | 47 (0.54%) | -6.66 pp |
+| Root float (`rootF`) | 161 (2.07%) | 155 (1.78%) | -0.29 pp |
 
 ### Boundary Seams
 - **North (`z = -4000`)**: Ridge escarpment and cliff signal post terminate cleanly at chunk north edge (`c5_0..c9_0`).

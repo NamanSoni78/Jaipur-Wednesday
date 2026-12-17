@@ -2,33 +2,33 @@
 
 - **Branch**: `part5/w2` (branched from V0.21.0 production baseline `31adafc`)
 - **Territory**: 30 chunks — `z02` (`c5_0..c9_2`, 15 chunks) and `z06` (`c5_3..c9_5`, 15 chunks)
-- **Status**: COMPLETE (Pass 3 GTA-6 Masterpiece Overhaul) — Front A (World), Front B (Ground), Front C (**161/161 = 100.0% Native Vision PASS**, **0 QA errors**, **0 QA warnings**)
+- **Status**: COMPLETE (Pass 4 Visual Perfection & Cohesive Jaipur Art Direction) — Front A (World), Front B (Ground), Front C (**161/161 = 100.0% Native Vision PASS**, **0 QA errors**, **0 QA warnings**)
 
 ## 1. Front B — Ground War (BEFORE vs AFTER `grade_w2.py`)
 
 Dual-validator heightfield grounding intersected `qa_zones.py` bilinear `sample(x,z)` with `grade_w2.py` 51x51 triangle mesh `ground(x,z)`, eliminating all steep-slope road slab burial/float (`0.0%` across both zones), removing sloped floating litter discs, ungrounded stepped-stone ramps, high-pivot shrubs, and cliff overhangs, and cutting root burial by >92%.
 
 ### Zone `z02` (Upper Ridge Forest)
-| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 3) | Improvement |
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 4) | Improvement |
 | --- | --- | --- | --- |
-| Total placements | 7,895 | 8,917 | +1,022 |
+| Total placements | 7,895 | 9,019 | +1,124 |
 | QA Errors / Warnings (`qa_zones.py`) | 0 / 0 | 0 / 0 | Clean (0 warnings) |
 | Road slabs (`roads.seg.*`) | 23 | 0 (stepped slabs + guard curbs) | -23 |
 | Road slab `Bmid` / `Bany` | 2 (8.7%) / 22 (95.7%) | 0 (0.0%) / 0 (0.0%) | -95.7 pp |
 | Road slab `Fmid` / `Fany` | 0 (0.0%) / 22 (95.7%) | 0 (0.0%) / 0 (0.0%) | -95.7 pp |
-| Root buried (`rootB`) | 560 (7.20%) | 46 (0.54%) | -6.66 pp |
-| Root float (`rootF`) | 161 (2.07%) | 155 (1.80%) | -0.27 pp |
+| Root buried (`rootB`) | 560 (7.20%) | 47 (0.54%) | -6.66 pp |
+| Root float (`rootF`) | 161 (2.07%) | 155 (1.78%) | -0.29 pp |
 
 ### Zone `z06` (Nahargarh Upper Ridge Forest)
-| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 3) | Improvement |
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 4) | Improvement |
 | --- | --- | --- | --- |
-| Total placements | 5,776 | 7,233 | +1,457 |
+| Total placements | 5,776 | 7,324 | +1,548 |
 | QA Errors / Warnings (`qa_zones.py`) | 0 / 0 | 0 / 0 | Clean (0 warnings) |
 | Road slabs (`roads.seg.*`) | 58 | 0 (stepped slabs + retaining walls) | -58 |
 | Road slab `Bmid` / `Bany` | 5 (8.6%) / 55 (94.8%) | 0 (0.0%) / 0 (0.0%) | -94.8 pp |
 | Road slab `Fmid` / `Fany` | 1 (1.7%) / 53 (91.4%) | 0 (0.0%) / 0 (0.0%) | -91.4 pp |
 | Root buried (`rootB`) | 304 (5.69%) | 20 (0.31%) | -5.38 pp |
-| Root float (`rootF`) | 88 (1.65%) | 85 (1.30%) | -0.35 pp |
+| Root float (`rootF`) | 88 (1.65%) | 85 (1.29%) | -0.36 pp |
 
 ## 2. Front A — World Rebuild, Pass 3 GTA-6 Overhaul & Bespoke Catalog (`handmade_p5w2`)
 
