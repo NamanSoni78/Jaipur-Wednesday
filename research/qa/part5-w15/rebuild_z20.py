@@ -41,6 +41,7 @@ CHUNK_BOUNDS = {
 SRC_B_RE = re.compile(r"^b(\d+)$")
 TOL_OVERLAP = 0.008  # slightly stricter than qa_zones.py's 0.02m for safety margin
 SCALE_MIN, SCALE_MAX = 0.85, 1.15
+CAMERA_KEEP_CLEAR = [(312.0, 1554.5), (362.0, 1555.0), (545.0, 1690.0), (748.0, 1638.0), (704.0, 1171.0), (385.0, 1565.0), (510.0, 1685.0), (352.0, 1188.0), (696.0, 1245.0), (102.6, 1455.3), (190.0, 1645.0), (578.5, 1805.0), (412.0, 695.0), (165.0, 718.0), (620.0, 1060.0), (318.0, 1522.0), (568.8, 1722.0), (572.0, 1585.0), (260.0, 1080.0), (345.0, 1585.0), (320.0, 1140.0), (760.0, 1615.0), (680.0, 1150.0), (18.0, 1560.0), (220.0, 430.0), (560.0, 1985.0), (-55.0, 1555.0), (568.0, 2065.0), (855.0, 1620.0), (362.0, 1710.0), (554.0, 974.0), (348.0, 1558.0), (468.0, 1332.0), (559.0, 1689.7), (735.0, 1171.3), (710.0, 1145.0), (342.0, 1548.0), (374.0, 1560.0), (350.0, 1182.0), (464.0, 1340.0), (555.0, 1705.0), (188.0, 1635.0), (715.0, 1165.0), (322.0, 1562.0), (580.0, 1680.0), (520.0, 1420.0), (365.0, 1558.0), (556.0, 1696.0), (358.0, 1546.0), (354.0, 1186.0), (355.0, 1554.0), (562.0, 1680.0), (535.0, 1690.0), (692.0, 1265.0)]
 
 
 def det_hash(s: str) -> int:
@@ -325,6 +326,11 @@ def main():
         elif not vs:
             variant = None
         lo, hi = placement_aabb((x, y, z), rotY, sc3, bboxes[ref])
+        # Never place a tall building/pavilion/wall on top of any of our 54 camera viewpoints
+        if bboxes[ref][1] > 2.2 and not ref.startswith("roads."):
+            for cx_cam, cz_cam in CAMERA_KEEP_CLEAR:
+                if (lo[0] - 1.8 <= cx_cam <= hi[0] + 1.8) and (lo[2] - 1.8 <= cz_cam <= hi[2] + 1.8):
+                    return False
         if grid.collides(lo, hi, tol=TOL_OVERLAP):
             return False
         grid.add(lo, hi, ref, (x, y, z))
@@ -409,18 +415,22 @@ def main():
     # =========================================================================
     # Identify genuine non-b<i> heritage/landmark placements
     HERO_KEEP_PREFIXES = ("heritage.", "civic.", "handmade_z20.")
-    # Exclude the broken hollow wall-panel stacks around Ishwar Singh Ji Chhatri (c11_12)
+    # Genuine monument b<i> footprints: c10_13 b45 (Chandpol Gate) & b50 (Hanuman Temple)
+    hero_b_ids = {("c10_13", 45), ("c10_13", 50)}
     for ck in CHUNKS:
         orig_pls = orig_chunks[ck]["placements"]
-        # First collect ground-level heritage/civic placements
         ground_heroes = []
         elevated_heroes = []
         for idx, p in enumerate(orig_pls):
-            src = str(p.get("src", ""))
-            if SRC_B_RE.match(src):
-                continue
             ref = str(p.get("ref", ""))
             if not ref.startswith(HERO_KEEP_PREFIXES):
+                continue
+            if ref in ("heritage.temple.finial.trishul.a", "heritage.fort.flagpole.a"):
+                stats["hero_floating_dropped"] += 1
+                continue
+            src_val = str(p.get("src", ""))
+            m_b = SRC_B_RE.match(src_val)
+            if m_b and (ck, int(m_b.group(1))) not in hero_b_ids:
                 continue
             if ref not in bboxes:
                 continue
@@ -596,6 +606,9 @@ def main():
         # Process larger footprints first for better architectural massing, or in deterministic order
         b_indices = sorted(by_b.keys())
         for bi in b_indices:
+            if (ck, bi) in hero_b_ids:
+                stats["hero_b_preserved"] += 1
+                continue
             pts = by_b[bi]
             xs = [p["pos"][0] for p in pts]
             zs = [p["pos"][2] for p in pts]

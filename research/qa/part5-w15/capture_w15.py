@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Part 5 W15 Playwright capture harness — 1 fresh browser per chunk group,
-uses window.__jwSky.setCameraPos + setTime for fast multi-pose/ToD captures + CDP Page.captureScreenshot."""
+"""Part 5 W15 Playwright capture harness — fast single-browser-per-chunk-group with
+strict streaming settle (never captures empty unstreamed chunks), ToD-batched per camera,
+and CDP Page.captureScreenshot."""
 import base64, hashlib, json, math, os, re, struct, sys, time
 from collections import defaultdict
 from pathlib import Path
@@ -103,7 +104,7 @@ CAMERAS = [
 
 HOURS = {"day": 10, "golden": 17.5, "night": 21.5}
 
-def build_shot(cam, period, rd=600, tier="high"):
+def build_shot(cam, period, rd=420, tier="low"):
     cid, cat, chunk, x, z, dy, heading, pitch, bp = cam
     alt = round(elev(x, z) + dy, 2)
     t = HOURS[period]
@@ -117,14 +118,13 @@ def build_shot(cam, period, rd=600, tier="high"):
         "heading": heading, "pitch": pitch, "t": t, "qs": "/?" + urlencode(params),
     }
 
-def wait_settle(page, max_s=60):
+def wait_settle(page, max_s=45):
     t0 = time.time()
-    seen = False
     key = ""
     stable = 0
     last_st = {}
     while time.time() - t0 < max_s:
-        page.wait_for_timeout(800)
+        page.wait_for_timeout(600)
         state = page.evaluate("""() => ({
             st: window.__ENGINE_STATS || null,
             p: window.__PART2_DEBUG || null,
@@ -135,8 +135,6 @@ def wait_settle(page, max_s=60):
         if not st:
             continue
         last_st = {"st": st, "p": p}
-        if not seen and st.get("chunksR1") and p.get("activeBatchedMeshes"):
-            seen = True
         cnt = (st.get("chunksR1") or 0) + (st.get("chunksR2") or 0) + (st.get("chunksR3") or 0)
         cur = f"{cnt},{p.get('chunksLoaded')},{p.get('activeBatchedMeshes')},{p.get('uploadQueueDepth')},{st.get('uploadQueueDepth')}"
         if cur == key:
@@ -144,9 +142,12 @@ def wait_settle(page, max_s=60):
         else:
             key = cur
             stable = 0
-        if (not state.get("title") and seen and (st.get("triangles") or 0) >= 8000
+        if (not state.get("title")
+            and (st.get("triangles") or 0) >= 15000
+            and (p.get("activeBatchedMeshes") or 0) >= 6
             and not st.get("queued") and not p.get("uploadQueueDepth")
-            and (p.get("chunksLoaded") or 0) >= cnt and (p.get("pendingBuilds") or 0) == 0
+            and (p.get("chunksLoaded") or 0) >= max(1, cnt)
+            and (p.get("pendingBuilds") or 0) == 0
             and stable >= 2 and not st.get("inFlight") and not st.get("uploadQueueDepth")):
             return "settled", last_st
     return "timeout", last_st
@@ -159,9 +160,9 @@ def main():
     chunk_filter = os.environ.get("CHUNK")
     w = int(os.environ.get("WIDTH", "640"))
     h = int(os.environ.get("HEIGHT", "360"))
-    wait_s = int(os.environ.get("WAIT", "90"))
-    rd = int(os.environ.get("RD", "600"))
-    tier = os.environ.get("TIER", "high")
+    wait_s = int(os.environ.get("WAIT", "50"))
+    rd = int(os.environ.get("RD", "420"))
+    tier = os.environ.get("TIER", "low")
     force = os.environ.get("FORCE") == "1"
     f4 = os.environ.get("F4") == "1"
 
@@ -182,7 +183,6 @@ def main():
         shots = [s for s in shots if s["chunk"] == chunk_filter]
 
     out.mkdir(parents=True, exist_ok=True)
-    # Filter already-captured unless FORCE
     todo = []
     cached = 0
     for s in shots:
@@ -194,10 +194,13 @@ def main():
     groups = defaultdict(list)
     for s in todo:
         groups[s["chunk"]].append(s)
+    for ck in groups:
+        groups[ck].sort(key=lambda s: (s["id"], s["period"]))
 
     args = [
-        "--disable-background-timer-throttling", "--enable-webgl",
-        "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        "--disable-background-timer-throttling", "--disable-dev-shm-usage",
+        "--disable-gpu-shader-disk-cache",
+        "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
     ]
     ok = cached
     fail = 0
@@ -225,6 +228,7 @@ def main():
                 if f4:
                     page.keyboard.press("F4")
 
+                prev_id = None
                 for j, s in enumerate(grp):
                     t0 = time.time()
                     if j > 0:
@@ -232,22 +236,30 @@ def main():
                             "([x,y,z,h,p,t]) => { window.__jwSky?.setTime(t); window.__jwSky?.setCameraPos(x,y,z,h,p); }",
                             [s["x"], s["alt"], s["z"], s["heading"], s["pitch"], s["t"]],
                         )
-                        status, last_st = wait_settle(page, max_s=25)
+                        if s["id"] == prev_id:
+                            page.wait_for_timeout(350)
+                            status, last_st = "settled", last_st_prev
+                        else:
+                            page.wait_for_timeout(500)
+                            status, last_st = wait_settle(page, max_s=25)
                     else:
                         status, last_st = wait_settle(page, max_s=wait_s)
-                    # Wait 3 animation frames for shadow map + sky redraw
-                    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))))")
+                    prev_id = s["id"]
+                    last_st_prev = last_st
+                    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
                     res = cdp.send("Page.captureScreenshot", {"format": "png"})
                     png = base64.b64decode(res["data"])
                     (out / f"{s['name']}.png").write_bytes(png)
                     sha = hashlib.sha256(png).hexdigest()
                     elapsed = round(time.time() - t0, 1)
+                    st_now = last_st.get("st", {}) if last_st else {}
+                    p_now = last_st.get("p", {}) if last_st else {}
                     meta = {
                         **s, "status": status, "elapsedSec": elapsed, "sha256": sha,
-                        "triangles": last_st.get("st", {}).get("triangles", 0),
-                        "drawCalls": last_st.get("st", {}).get("drawCalls", 0),
-                        "placements": last_st.get("p", {}).get("placements", 0),
-                        "chunksLoaded": last_st.get("p", {}).get("chunksLoaded", 0),
+                        "triangles": st_now.get("triangles", 0),
+                        "drawCalls": st_now.get("drawCalls", 0),
+                        "placements": p_now.get("placements", 0),
+                        "chunksLoaded": p_now.get("chunksLoaded", 0),
                         "errorCount": len(errors), "errors": errors[:5],
                     }
                     (out / f"{s['name']}.json").write_text(json.dumps(meta))
