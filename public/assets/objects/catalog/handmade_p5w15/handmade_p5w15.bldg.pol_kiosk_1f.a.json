@@ -1,267 +1,547 @@
 {
   "id": "handmade_p5w15.bldg.pol_kiosk_1f.a",
-  "label": "Walled City Compact 1-Storey Volumetric Pol Shop",
   "category": "handmade_p5w15",
+  "label": "Jaipur Gali Corner Shop Kiosk",
   "tags": [
-    "handmade_p5w15",
     "building",
-    "pol",
     "shop",
     "jaipur",
-    "exterior",
-    "class:structure"
+    "p5w15",
+    "class:detail"
   ],
-  "anchors": {
-    "lightEmit": [
-      0.0,
-      2.9,
-      1.85
-    ]
-  },
   "materials": [
     {
-      "tex": "walls_gates/plaster_pink_fresh_a",
-      "color": "#c97e6d",
-      "roughness": 0.89,
-      "metalness": 0.0
-    },
-    {
-      "tex": "heritage/sandstone_red_a",
-      "color": "#a25140",
-      "roughness": 0.87,
-      "metalness": 0.0
-    },
-    {
-      "tex": "walls_gates/plaster_chuna_white_a",
-      "color": "#f2e9dc",
+      "name": "wall",
+      "color": "#d27664",
+      "tex": "handmade_p5w15/jaipur_pink_plaster",
       "roughness": 0.86,
       "metalness": 0.0
     },
     {
-      "tex": "heritage/wood_carved_haveli_a",
-      "color": "#613d28",
+      "name": "plinth",
+      "color": "#8c4a3c",
+      "tex": "handmade_p5w15/jaipur_carved_plinth",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "name": "trim",
+      "color": "#f3ece0",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
-      "tex": "lights/led_matrix_warm_a",
-      "color": "#ffe9b5",
-      "roughness": 0.25,
+      "name": "jaali",
+      "color": "#e4ccb0",
+      "tex": "handmade_p5w15/jaipur_jaali_screen",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "name": "awning",
+      "color": "#ffffff",
+      "tex": "handmade_p5w15/jaipur_awning_stripe",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "name": "fascia",
+      "color": "#ffffff",
+      "tex": "handmade_p5w15/jaipur_sign_fascia",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "emissive": "#ffcc7a",
-      "emissiveIntensity": 1.55
+      "emissive": "#ffb470",
+      "emissiveIntensity": 0.28
+    },
+    {
+      "name": "dark_shop",
+      "color": "#261b18",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "name": "glow_win",
+      "color": "#ffd898",
+      "roughness": 0.35,
+      "metalness": 0.0,
+      "emissive": "#ffae4c",
+      "emissiveIntensity": 0.95
+    },
+    {
+      "name": "marble",
+      "color": "#f4efe6",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "name": "brass",
+      "color": "#d8a842",
+      "roughness": 0.35,
+      "metalness": 0.7
     }
   ],
   "variants": [
     {
       "name": "gali_pink",
       "partColors": [
-        "#c97e6d",
-        "#a25140",
-        "#f2e9dc",
-        "#613d28",
-        "#ffe9b5"
+        "#d47664",
+        "#8c4a3c",
+        "#f3ece0",
+        "#e4ccb0",
+        "#ffffff",
+        "#ffffff",
+        "#261b18",
+        "#ffd898",
+        "#f4efe6",
+        "#d8a842"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
-        "#e3d9c8",
-        "#9d5a46",
-        "#f5ede0",
-        "#5b3925",
-        "#ffe9b5"
+        "#e4d2b6",
+        "#8c4a3c",
+        "#f3ece0",
+        "#e4ccb0",
+        "#ffffff",
+        "#ffffff",
+        "#261b18",
+        "#ffd898",
+        "#f4efe6",
+        "#d8a842"
       ]
     },
     {
       "name": "sandstone_ochre",
       "partColors": [
-        "#cfa173",
-        "#9b603f",
-        "#f0e6d8",
-        "#5f3b26",
-        "#ffe9b5"
+        "#d2965e",
+        "#8c4a3c",
+        "#f3ece0",
+        "#e4ccb0",
+        "#ffffff",
+        "#ffffff",
+        "#261b18",
+        "#ffd898",
+        "#f4efe6",
+        "#d8a842"
       ]
     },
     {
       "name": "geru_rust",
       "partColors": [
-        "#b46250",
-        "#8a4233",
-        "#ebe1d3",
-        "#523220",
-        "#ffe9b5"
+        "#b85a48",
+        "#8c4a3c",
+        "#f3ece0",
+        "#e4ccb0",
+        "#ffffff",
+        "#ffffff",
+        "#261b18",
+        "#ffd898",
+        "#f4efe6",
+        "#d8a842"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        3.8,
-        0.55,
-        3.6
-      ],
+      "name": "plinth",
       "pos": [
-        0.0,
-        0.275,
-        0.0
+        0,
+        0.26,
+        0
+      ],
+      "size": [
+        3.9,
+        0.52,
+        3.7
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        3.65,
-        2.95,
-        3.45
-      ],
+      "name": "body",
       "pos": [
-        0.0,
-        1.95,
-        0.0
+        0,
+        1.98,
+        0
+      ],
+      "size": [
+        3.76,
+        2.92,
+        3.56
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        3.76,
-        0.16,
-        3.56
-      ],
+      "name": "roof",
       "pos": [
-        0.0,
-        3.48,
-        0.0
+        0,
+        3.5,
+        0
+      ],
+      "size": [
+        3.72,
+        0.14,
+        3.52
       ],
       "mat": 2
     },
     {
       "op": "box",
-      "size": [
-        3.8,
-        0.12,
-        0.55
-      ],
-      "pos": [
-        0.0,
-        3.32,
-        1.92
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        1.45,
-        2.05,
-        0.14
-      ],
+      "name": "shutter_glow",
       "pos": [
         -0.55,
-        1.55,
-        1.74
+        1.62,
+        1.78
       ],
-      "mat": 4
+      "size": [
+        1.52,
+        2.12,
+        0.12
+      ],
+      "mat": 7
     },
     {
       "op": "box",
-      "size": [
-        0.95,
-        1.35,
-        0.14
-      ],
+      "name": "side_jaali",
       "pos": [
-        0.95,
-        1.9,
-        1.74
+        1.02,
+        1.82,
+        1.8
+      ],
+      "size": [
+        0.84,
+        1.06,
+        0.08
       ],
       "mat": 3
     },
     {
       "op": "box",
-      "size": [
-        3.68,
-        0.52,
-        0.2
-      ],
+      "name": "awning",
       "pos": [
-        0.0,
+        0,
+        2.86,
+        2.16
+      ],
+      "size": [
+        3.4,
+        0.08,
+        0.88
+      ],
+      "mat": 4,
+      "rot": [
+        0.3,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "name": "fascia",
+      "pos": [
+        0,
+        3.24,
+        1.84
+      ],
+      "size": [
+        3.1,
+        0.54,
+        0.12
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "name": "chhajja",
+      "pos": [
+        0,
+        3.44,
+        2.02
+      ],
+      "size": [
+        3.94,
+        0.1,
+        0.42
+      ],
+      "mat": 2,
+      "rot": [
+        0.2,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "name": "para_f",
+      "pos": [
+        0,
         3.82,
+        1.66
+      ],
+      "size": [
+        3.8,
+        0.64,
+        0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "para_b",
+      "pos": [
+        0,
+        3.82,
+        -1.66
+      ],
+      "size": [
+        3.8,
+        0.64,
+        0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "para_l",
+      "pos": [
+        -1.76,
+        3.82,
+        0
+      ],
+      "size": [
+        0.28,
+        0.64,
+        3.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "para_r",
+      "pos": [
+        1.76,
+        3.82,
+        0
+      ],
+      "size": [
+        0.28,
+        0.64,
+        3.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "para_cap_f",
+      "pos": [
+        0,
+        4.17,
+        1.68
+      ],
+      "size": [
+        3.88,
+        0.08,
+        0.32
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "para_cap_b",
+      "pos": [
+        0,
+        4.17,
+        -1.68
+      ],
+      "size": [
+        3.88,
+        0.08,
+        0.32
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "merlon_0",
+      "pos": [
+        -1.45,
+        4.36,
+        1.68
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "merlon_tip_0",
+      "pos": [
+        -1.45,
+        4.54,
+        1.68
+      ],
+      "size": [
+        0.24,
+        0.08,
+        0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "merlon_1",
+      "pos": [
+        -0.483,
+        4.36,
+        1.68
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "merlon_tip_1",
+      "pos": [
+        -0.483,
+        4.54,
+        1.68
+      ],
+      "size": [
+        0.24,
+        0.08,
+        0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "merlon_2",
+      "pos": [
+        0.483,
+        4.36,
+        1.68
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "merlon_tip_2",
+      "pos": [
+        0.483,
+        4.54,
+        1.68
+      ],
+      "size": [
+        0.24,
+        0.08,
+        0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "merlon_3",
+      "pos": [
+        1.45,
+        4.36,
+        1.68
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "merlon_tip_3",
+      "pos": [
+        1.45,
+        4.54,
+        1.68
+      ],
+      "size": [
+        0.24,
+        0.08,
+        0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "finial_0",
+      "pos": [
+        -1.72,
+        4.46,
         1.64
       ],
-      "mat": 0
+      "size": [
+        0.14,
+        0.42
+      ],
+      "seg": 6,
+      "mat": 2
     },
     {
-      "op": "box",
-      "size": [
-        3.68,
-        0.52,
-        0.2
-      ],
+      "op": "cone",
+      "name": "finial_1",
       "pos": [
-        0.0,
-        3.82,
-        -1.64
+        1.72,
+        4.46,
+        1.64
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        0.2,
-        0.52,
-        3.08
+        0.14,
+        0.42
       ],
-      "pos": [
-        -1.74,
-        3.82,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.2,
-        0.52,
-        3.08
-      ],
-      "pos": [
-        1.74,
-        3.82,
-        0.0
-      ],
-      "mat": 0
+      "seg": 6,
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        3.8,
-        0.55,
-        3.6
-      ],
+      "name": "plinth",
       "pos": [
-        0.0,
-        0.275,
-        0.0
+        0,
+        0.26,
+        0
+      ],
+      "size": [
+        3.9,
+        0.52,
+        3.7
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        3.65,
-        2.95,
-        3.45
-      ],
+      "name": "body",
       "pos": [
-        0.0,
-        1.95,
-        0.0
+        0,
+        1.98,
+        0
+      ],
+      "size": [
+        3.76,
+        2.92,
+        3.56
       ],
       "mat": 0
     }
@@ -269,36 +549,38 @@
   "lod2": [
     {
       "op": "box",
-      "size": [
-        3.8,
-        0.55,
-        3.6
-      ],
+      "name": "plinth",
       "pos": [
-        0.0,
-        0.275,
-        0.0
+        0,
+        0.26,
+        0
+      ],
+      "size": [
+        3.9,
+        0.52,
+        3.7
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        3.65,
-        2.95,
-        3.45
-      ],
+      "name": "body",
       "pos": [
-        0.0,
-        1.95,
-        0.0
+        0,
+        1.98,
+        0
+      ],
+      "size": [
+        3.76,
+        2.92,
+        3.56
       ],
       "mat": 0
     }
   ],
   "bbox": [
-    3.8,
-    4.08,
-    4.39
+    3.94,
+    4.67,
+    5.2
   ]
 }

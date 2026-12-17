@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T08:48:39+00:00",
+  "generatedAt": "2026-12-17T09:33:06+00:00",
   "categories": {
     "decor": {
       "count": 397,
@@ -1243,9 +1243,10 @@
       ]
     },
     "handmade_p5w15": {
-      "count": 12,
+      "count": 14,
       "ids": [
         "handmade_p5w15.bldg.bazaar_haveli_3f.a",
+        "handmade_p5w15.bldg.bazaar_row_wide.a",
         "handmade_p5w15.bldg.bazaar_shop_2f.a",
         "handmade_p5w15.bldg.corner_haveli_3f.a",
         "handmade_p5w15.bldg.mohalla_house_2f.a",
@@ -1256,6 +1257,7 @@
         "handmade_p5w15.landmark.chandpol_pavilion.a",
         "handmade_p5w15.landmark.choti_chaupar_fountain.a",
         "handmade_p5w15.light.bazaar_lantern_arch.a",
+        "handmade_p5w15.prop.bazaar_canopy_stall.a",
         "handmade_p5w15.sign.chandpole_board.a"
       ]
     },
@@ -36573,24 +36575,46 @@
     "handmade_p5w15.bldg.bazaar_haveli_3f.a": {
       "id": "handmade_p5w15.bldg.bazaar_haveli_3f.a",
       "category": "handmade_p5w15",
-      "label": "Choti Chaupar 3-Storey Volumetric Merchant Haveli",
+      "label": "Chandpole Grand 3-Storey Bazaar Haveli",
       "bbox": [
-        7.5,
-        10.81,
-        7.25
+        7.58,
+        13.563,
+        7.66
       ],
       "tags": [
-        "handmade_p5w15",
         "building",
         "haveli",
         "bazaar",
         "jaipur",
-        "exterior",
-        "class:structure"
+        "p5w15",
+        "class:hero"
       ],
       "variants": 4,
       "tris": [
-        336,
+        1092,
+        48,
+        48
+      ]
+    },
+    "handmade_p5w15.bldg.bazaar_row_wide.a": {
+      "id": "handmade_p5w15.bldg.bazaar_row_wide.a",
+      "category": "handmade_p5w15",
+      "label": "Chandpole Continuous 5-Bay Bazaar Colonnade",
+      "bbox": [
+        10.88,
+        8.23,
+        7.22
+      ],
+      "tags": [
+        "building",
+        "bazaar",
+        "jaipur",
+        "p5w15",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        828,
         36,
         36
       ]
@@ -36598,24 +36622,22 @@
     "handmade_p5w15.bldg.bazaar_shop_2f.a": {
       "id": "handmade_p5w15.bldg.bazaar_shop_2f.a",
       "category": "handmade_p5w15",
-      "label": "Chandpole Bazaar 2-Storey Volumetric Arcade Shop",
+      "label": "Chandpole Bazaar 2-Storey Arcade Shop",
       "bbox": [
-        6.1,
-        7.51,
-        6.05
+        6.08,
+        8.43,
+        7.0
       ],
       "tags": [
-        "handmade_p5w15",
         "building",
         "bazaar",
         "jaipur",
-        "arcade",
-        "exterior",
-        "class:structure"
+        "p5w15",
+        "class:detail"
       ],
       "variants": 4,
       "tris": [
-        288,
+        672,
         36,
         36
       ]
@@ -36623,74 +36645,68 @@
     "handmade_p5w15.bldg.corner_haveli_3f.a": {
       "id": "handmade_p5w15.bldg.corner_haveli_3f.a",
       "category": "handmade_p5w15",
-      "label": "Walled City 3-Storey Volumetric Corner Haveli",
+      "label": "Purani Basti 3-Storey Corner Haveli with Chhatri",
       "bbox": [
-        5.6,
-        9.56,
-        6.46
+        7.16,
+        12.711,
+        7.2
       ],
       "tags": [
-        "handmade_p5w15",
         "building",
         "haveli",
-        "corner",
         "jaipur",
-        "exterior",
-        "class:structure"
+        "p5w15",
+        "class:hero"
       ],
       "variants": 4,
       "tris": [
-        216,
-        24,
-        24
+        900,
+        64,
+        48
       ]
     },
     "handmade_p5w15.bldg.mohalla_house_2f.a": {
       "id": "handmade_p5w15.bldg.mohalla_house_2f.a",
       "category": "handmade_p5w15",
-      "label": "Purani Basti 2-Storey Volumetric Mohalla House",
+      "label": "Purani Basti 2-Storey Mohalla Pol-House",
       "bbox": [
-        5.1,
-        6.61,
-        4.7
+        5.3,
+        7.43,
+        5.92
       ],
       "tags": [
-        "handmade_p5w15",
         "building",
-        "mohalla",
         "residential",
         "jaipur",
-        "exterior",
-        "class:structure"
+        "p5w15",
+        "class:detail"
       ],
       "variants": 4,
       "tris": [
-        144,
-        24,
-        24
+        560,
+        36,
+        36
       ]
     },
     "handmade_p5w15.bldg.pol_kiosk_1f.a": {
       "id": "handmade_p5w15.bldg.pol_kiosk_1f.a",
       "category": "handmade_p5w15",
-      "label": "Walled City Compact 1-Storey Volumetric Pol Shop",
+      "label": "Jaipur Gali Corner Shop Kiosk",
       "bbox": [
-        3.8,
-        4.08,
-        4.39
+        3.94,
+        4.67,
+        5.2
       ],
       "tags": [
-        "handmade_p5w15",
         "building",
-        "pol",
         "shop",
         "jaipur",
-        "exterior",
-        "class:structure"
+        "p5w15",
+        "class:detail"
       ],
       "variants": 4,
       "tris": [
-        120,
+        288,
         24,
         24
       ]
@@ -36698,49 +36714,45 @@
     "handmade_p5w15.ground.bazaar_footpath.a": {
       "id": "handmade_p5w15.ground.bazaar_footpath.a",
       "category": "handmade_p5w15",
-      "label": "Kerbed Jaipur Bazaar Sandstone Footpath Apron",
+      "label": "Jaipur Bazaar Raised Sandstone Footpath & Pink Kerb",
       "bbox": [
         8.0,
         0.16,
-        2.4
+        2.44
       ],
       "tags": [
-        "handmade_p5w15",
         "ground",
         "footpath",
-        "kerb",
-        "bazaar",
-        "exterior",
-        "class:ground"
+        "jaipur",
+        "p5w15",
+        "class:default"
       ],
       "variants": 2,
       "tris": [
-        24,
-        24,
+        36,
+        36,
         12
       ]
     },
     "handmade_p5w15.ground.kota_plaza.a": {
       "id": "handmade_p5w15.ground.kota_plaza.a",
       "category": "handmade_p5w15",
-      "label": "Jaipur Kota-Stone & Red Sandstone Plaza Paver",
+      "label": "Jaipur Kota & Red Sandstone Chowk Plaza Slab",
       "bbox": [
         10.0,
         0.12,
         10.0
       ],
       "tags": [
-        "handmade_p5w15",
         "ground",
         "plaza",
-        "paver",
-        "kota",
-        "exterior",
-        "class:ground"
+        "jaipur",
+        "p5w15",
+        "class:default"
       ],
       "variants": 3,
       "tris": [
-        36,
+        60,
         12,
         12
       ]
@@ -36748,125 +36760,141 @@
     "handmade_p5w15.ground.retaining_wall.a": {
       "id": "handmade_p5w15.ground.retaining_wall.a",
       "category": "handmade_p5w15",
-      "label": "Nahargarh Foothill Rubble-Stone Retaining Wall",
+      "label": "Nahargarh Foothill Dressed Rubble Retaining Wall",
       "bbox": [
         8.1,
-        1.55,
-        1.05
+        1.53,
+        1.08
       ],
       "tags": [
-        "handmade_p5w15",
         "ground",
-        "wall",
         "retaining",
-        "slope",
-        "exterior",
-        "class:structure"
+        "jaipur",
+        "p5w15",
+        "class:default"
       ],
       "variants": 2,
       "tris": [
-        48,
-        48,
-        12
+        36,
+        36,
+        24
       ]
     },
     "handmade_p5w15.landmark.chandpol_pavilion.a": {
       "id": "handmade_p5w15.landmark.chandpol_pavilion.a",
       "category": "handmade_p5w15",
-      "label": "Chandpol Gate Monumental Fortified Arch Pavilion",
+      "label": "Chandpol Gate Flanking Bastion & Triple Chhatri Pavilion",
       "bbox": [
-        9.4,
-        11.275,
-        5.9
+        10.8,
+        10.974,
+        7.0
       ],
       "tags": [
-        "handmade_p5w15",
         "landmark",
-        "gate",
-        "chandpol",
         "heritage",
-        "exterior",
+        "jaipur",
+        "p5w15",
         "class:hero"
       ],
       "variants": 2,
       "tris": [
-        592,
-        72,
-        36
+        1192,
+        104,
+        60
       ]
     },
     "handmade_p5w15.landmark.choti_chaupar_fountain.a": {
       "id": "handmade_p5w15.landmark.choti_chaupar_fountain.a",
       "category": "handmade_p5w15",
-      "label": "Choti Chaupar Royal Sandstone & Marble Kund Fountain",
+      "label": "Choti Chaupar Royal Kund & 4-Chhatri Marble Fountain",
       "bbox": [
-        7.6,
-        3.52,
-        7.6
+        8.7,
+        4.305,
+        8.7
       ],
       "tags": [
-        "handmade_p5w15",
         "landmark",
         "fountain",
-        "chaupar",
         "heritage",
-        "exterior",
+        "jaipur",
+        "p5w15",
         "class:hero"
       ],
       "variants": 1,
       "tris": [
-        396,
-        52,
-        24
+        1440,
+        96,
+        56
       ]
     },
     "handmade_p5w15.light.bazaar_lantern_arch.a": {
       "id": "handmade_p5w15.light.bazaar_lantern_arch.a",
       "category": "handmade_p5w15",
-      "label": "Chandpole Heritage Pink & Brass Bazaar Lamp Post",
+      "label": "Jaipur Heritage Pink Bazaar Sodium Streetlamp",
       "bbox": [
-        0.58,
+        0.56,
         4.9,
-        0.58
+        0.56
       ],
       "tags": [
-        "handmade_p5w15",
         "light",
-        "lamp",
-        "bazaar",
-        "heritage",
-        "exterior",
-        "class:light"
+        "street",
+        "jaipur",
+        "p5w15",
+        "class:default"
       ],
       "variants": 2,
       "tris": [
-        100,
+        112,
         68,
-        40
+        36
+      ]
+    },
+    "handmade_p5w15.prop.bazaar_canopy_stall.a": {
+      "id": "handmade_p5w15.prop.bazaar_canopy_stall.a",
+      "category": "handmade_p5w15",
+      "label": "Chandpole Street Bazaar Striped Canopy Stall",
+      "bbox": [
+        2.76,
+        2.56,
+        1.88
+      ],
+      "tags": [
+        "market",
+        "prop",
+        "bazaar",
+        "jaipur",
+        "p5w15",
+        "class:detail"
+      ],
+      "variants": 2,
+      "tris": [
+        252,
+        36,
+        12
       ]
     },
     "handmade_p5w15.sign.chandpole_board.a": {
       "id": "handmade_p5w15.sign.chandpole_board.a",
       "category": "handmade_p5w15",
-      "label": "Chandpole Bazaar Heritage Pink-and-White Shop Fascia Board",
+      "label": "Chandpole Heritage Pink-and-White Illuminated Shop Sign",
       "bbox": [
         3.2,
-        0.94,
-        0.26
+        3.43,
+        0.22
       ],
       "tags": [
-        "handmade_p5w15",
         "signage",
         "bazaar",
         "jaipur",
-        "exterior",
+        "p5w15",
         "class:detail"
       ],
       "variants": 3,
       "tris": [
-        48,
-        48,
-        36
+        84,
+        52,
+        20
       ]
     },
     "handmade_z04.biopark.entry_arch.a": {

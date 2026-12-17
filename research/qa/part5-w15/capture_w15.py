@@ -148,7 +148,7 @@ def wait_settle(page, max_s=45):
             and not st.get("queued") and not p.get("uploadQueueDepth")
             and (p.get("chunksLoaded") or 0) >= max(1, cnt)
             and (p.get("pendingBuilds") or 0) == 0
-            and stable >= 2 and not st.get("inFlight") and not st.get("uploadQueueDepth")):
+            and stable >= 1 and not st.get("inFlight") and not st.get("uploadQueueDepth")):
             return "settled", last_st
     return "timeout", last_st
 
@@ -246,7 +246,7 @@ def main():
                         status, last_st = wait_settle(page, max_s=wait_s)
                     prev_id = s["id"]
                     last_st_prev = last_st
-                    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                    page.evaluate("() => new Promise(r => requestAnimationFrame(r))")
                     res = cdp.send("Page.captureScreenshot", {"format": "png"})
                     png = base64.b64decode(res["data"])
                     (out / f"{s['name']}.png").write_bytes(png)

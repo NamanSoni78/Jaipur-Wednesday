@@ -1,259 +1,268 @@
 {
   "id": "handmade_p5w15.light.bazaar_lantern_arch.a",
-  "label": "Chandpole Heritage Pink & Brass Bazaar Lamp Post",
   "category": "handmade_p5w15",
+  "label": "Jaipur Heritage Pink Bazaar Sodium Streetlamp",
   "tags": [
-    "handmade_p5w15",
     "light",
-    "lamp",
-    "bazaar",
-    "heritage",
-    "exterior",
-    "class:light"
+    "street",
+    "jaipur",
+    "p5w15",
+    "class:default"
   ],
-  "anchors": {
-    "lightEmit": [
-      0.0,
-      4.35,
-      0.0
-    ]
-  },
   "materials": [
     {
-      "tex": "walls_gates/plaster_pink_fresh_a",
-      "color": "#c97a68",
-      "roughness": 0.78,
-      "metalness": 0.0
+      "name": "post",
+      "color": "#c86254",
+      "tex": "handmade_p5w15/jaipur_pink_plaster",
+      "roughness": 0.72,
+      "metalness": 0.15
     },
     {
-      "tex": "heritage/brass_gilded_a",
-      "color": "#d4a43a",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "name": "brass",
+      "color": "#d4a444",
+      "roughness": 0.35,
+      "metalness": 0.75
     },
     {
-      "tex": "lights/led_matrix_warm_a",
-      "color": "#fff2d0",
-      "roughness": 0.18,
+      "name": "lantern_glow",
+      "color": "#ffdf9e",
+      "roughness": 0.25,
       "metalness": 0.0,
-      "emissive": "#ffd480",
-      "emissiveIntensity": 2.8
+      "emissive": "#ffb040",
+      "emissiveIntensity": 2.4
     }
   ],
   "variants": [
     {
       "name": "jaipur_pink_sodium",
       "partColors": [
-        "#c97a68",
-        "#d4a43a",
-        "#fff2d0"
+        "#c86254",
+        "#d4a444",
+        "#ffdf9e"
       ]
     },
     {
       "name": "chaupar_brass_warm",
       "partColors": [
-        "#b56756",
-        "#e0b246",
-        "#fff2d0"
+        "#a45042",
+        "#d4a444",
+        "#ffdf9e"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.58,
-        0.52,
-        0.58
-      ],
+      "name": "plinth",
       "pos": [
-        0.0,
-        0.26,
-        0.0
+        0,
+        0.28,
+        0
+      ],
+      "size": [
+        0.56,
+        0.56,
+        0.56
       ],
       "mat": 0
     },
     {
       "op": "cyl",
+      "name": "shaft",
+      "pos": [
+        0,
+        2.26,
+        0
+      ],
       "size": [
-        0.1,
+        0.08,
         0.14,
-        3.45
+        3.4
       ],
-      "pos": [
-        0.0,
-        2.24,
-        0.0
-      ],
-      "mat": 0,
-      "seg": 8
-    },
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.1,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        3.98,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.52,
-        0.36
-      ],
-      "pos": [
-        0.0,
-        4.29,
-        0.0
-      ],
-      "mat": 2
+      "seg": 8,
+      "mat": 0
     },
     {
       "op": "cyl",
-      "size": [
-        0.04,
-        0.28,
-        0.36
-      ],
+      "name": "collar",
       "pos": [
-        0.0,
-        4.72,
-        0.0
+        0,
+        4.02,
+        0
       ],
-      "mat": 0,
-      "seg": 8
+      "size": [
+        0.22,
+        0.14,
+        0.16
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "glass_lantern",
+      "pos": [
+        0,
+        4.34,
+        0
+      ],
+      "size": [
+        0.2,
+        0.17,
+        0.52
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "chhatri_cap",
+      "pos": [
+        0,
+        4.74,
+        0
+      ],
+      "size": [
+        0.28,
+        0.32
+      ],
+      "seg": 6,
+      "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.58,
-        0.52,
-        0.58
-      ],
+      "name": "plinth",
       "pos": [
-        0.0,
-        0.26,
-        0.0
+        0,
+        0.28,
+        0
+      ],
+      "size": [
+        0.56,
+        0.56,
+        0.56
       ],
       "mat": 0
     },
     {
       "op": "cyl",
+      "name": "shaft",
+      "pos": [
+        0,
+        2.26,
+        0
+      ],
       "size": [
-        0.1,
+        0.08,
         0.14,
-        3.45
+        3.4
       ],
-      "pos": [
-        0.0,
-        2.24,
-        0.0
-      ],
-      "mat": 0,
-      "seg": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.1,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        3.98,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.52,
-        0.36
-      ],
-      "pos": [
-        0.0,
-        4.29,
-        0.0
-      ],
-      "mat": 2
+      "seg": 4,
+      "mat": 0
     },
     {
       "op": "cyl",
-      "size": [
-        0.04,
-        0.28,
-        0.36
-      ],
+      "name": "collar",
       "pos": [
-        0.0,
-        4.72,
-        0.0
+        0,
+        4.02,
+        0
       ],
-      "mat": 0,
-      "seg": 4
+      "size": [
+        0.22,
+        0.14,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "glass_lantern",
+      "pos": [
+        0,
+        4.34,
+        0
+      ],
+      "size": [
+        0.2,
+        0.17,
+        0.52
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "chhatri_cap",
+      "pos": [
+        0,
+        4.74,
+        0
+      ],
+      "size": [
+        0.28,
+        0.32
+      ],
+      "seg": 4,
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.58,
-        0.52,
-        0.58
-      ],
+      "name": "plinth",
       "pos": [
-        0.0,
-        0.26,
-        0.0
+        0,
+        0.28,
+        0
+      ],
+      "size": [
+        0.56,
+        0.56,
+        0.56
       ],
       "mat": 0
     },
     {
       "op": "cyl",
-      "size": [
-        0.1,
-        0.14,
-        3.45
-      ],
+      "name": "shaft",
       "pos": [
-        0.0,
-        2.24,
-        0.0
+        0,
+        2.26,
+        0
       ],
-      "mat": 0,
-      "seg": 4
+      "size": [
+        0.08,
+        0.14,
+        3.4
+      ],
+      "seg": 4,
+      "mat": 0
     },
     {
-      "op": "box",
-      "size": [
-        0.36,
-        0.52,
-        0.36
-      ],
+      "op": "cyl",
+      "name": "glass_lantern",
       "pos": [
-        0.0,
-        4.29,
-        0.0
+        0,
+        4.34,
+        0
       ],
-      "mat": 2
+      "size": [
+        0.2,
+        0.17,
+        0.52
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
     }
   ],
   "bbox": [
-    0.58,
+    0.56,
     4.9,
-    0.58
+    0.56
   ]
 }

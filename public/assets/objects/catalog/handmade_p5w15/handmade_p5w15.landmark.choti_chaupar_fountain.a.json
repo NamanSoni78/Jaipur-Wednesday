@@ -1,355 +1,1037 @@
 {
   "id": "handmade_p5w15.landmark.choti_chaupar_fountain.a",
-  "label": "Choti Chaupar Royal Sandstone & Marble Kund Fountain",
   "category": "handmade_p5w15",
+  "label": "Choti Chaupar Royal Kund & 4-Chhatri Marble Fountain",
   "tags": [
-    "handmade_p5w15",
     "landmark",
     "fountain",
-    "chaupar",
     "heritage",
-    "exterior",
+    "jaipur",
+    "p5w15",
     "class:hero"
   ],
-  "anchors": {
-    "lightEmit": [
-      0.0,
-      2.2,
-      0.0
-    ]
-  },
   "materials": [
     {
-      "tex": "heritage/sandstone_red_a",
-      "color": "#ab5442",
-      "roughness": 0.84,
+      "name": "kota_base",
+      "color": "#c8c2b6",
+      "tex": "handmade_p5w15/jaipur_kota_paver",
+      "roughness": 0.82,
       "metalness": 0.0
     },
     {
-      "tex": "walls_gates/plaster_chuna_white_a",
-      "color": "#f4ede2",
+      "name": "pink_stone",
+      "color": "#d87a6a",
+      "tex": "handmade_p5w15/jaipur_pink_plaster",
       "roughness": 0.8,
       "metalness": 0.0
     },
     {
-      "tex": "heritage/tile_court_a",
-      "color": "#3d8f96",
-      "roughness": 0.18,
-      "metalness": 0.1,
-      "emissive": "#1e5c64",
-      "emissiveIntensity": 0.75
+      "name": "marble",
+      "color": "#f6f2ea",
+      "roughness": 0.35,
+      "metalness": 0.0
     },
     {
-      "tex": "lights/led_matrix_warm_a",
-      "color": "#ffefc0",
-      "roughness": 0.2,
-      "metalness": 0.0,
-      "emissive": "#ffd480",
-      "emissiveIntensity": 2.4
+      "name": "water",
+      "color": "#ffffff",
+      "tex": "handmade_p5w15/jaipur_kund_water",
+      "roughness": 0.14,
+      "metalness": 0.15,
+      "emissive": "#1c8da6",
+      "emissiveIntensity": 0.25
+    },
+    {
+      "name": "gold_uplight",
+      "color": "#ffd88a",
+      "roughness": 0.3,
+      "metalness": 0.4,
+      "emissive": "#ffb444",
+      "emissiveIntensity": 1.1
+    },
+    {
+      "name": "carved_red",
+      "color": "#a85242",
+      "tex": "handmade_p5w15/jaipur_carved_plinth",
+      "roughness": 0.86,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "chaupar_royal_kund",
       "partColors": [
-        "#ab5442",
-        "#f4ede2",
-        "#3d8f96",
-        "#ffefc0"
+        "#c8c2b6",
+        "#d87a6a",
+        "#f6f2ea",
+        "#ffffff",
+        "#ffd88a",
+        "#a85242"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
-      "size": [
-        7.6,
-        0.45,
-        7.6
-      ],
+      "op": "cyl",
+      "name": "step_1",
       "pos": [
-        0.0,
-        0.225,
-        0.0
+        0,
+        0.14,
+        0
       ],
+      "size": [
+        4.2,
+        4.35,
+        0.28
+      ],
+      "seg": 8,
       "mat": 0
     },
     {
-      "op": "box",
-      "size": [
-        6.8,
-        0.52,
-        6.8
-      ],
+      "op": "cyl",
+      "name": "step_2",
       "pos": [
-        0.0,
-        0.71,
-        0.0
+        0,
+        0.38,
+        0
       ],
-      "mat": 1
+      "size": [
+        3.72,
+        3.88,
+        0.24
+      ],
+      "seg": 8,
+      "mat": 5
     },
     {
-      "op": "box",
-      "size": [
-        5.8,
-        0.16,
-        5.8
-      ],
+      "op": "cyl",
+      "name": "basin_rim",
       "pos": [
-        0.0,
-        0.95,
-        0.0
+        0,
+        0.62,
+        0
       ],
+      "size": [
+        3.35,
+        3.42,
+        0.36
+      ],
+      "seg": 8,
       "mat": 2
     },
     {
       "op": "cyl",
-      "size": [
-        1.05,
-        1.35,
-        1.1
-      ],
+      "name": "water_pool",
       "pos": [
-        0.0,
-        1.5,
-        0.0
+        0,
+        0.78,
+        0
       ],
-      "mat": 0,
-      "seg": 8
+      "size": [
+        3.05,
+        3.05,
+        0.12
+      ],
+      "seg": 8,
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.55,
-        0.85,
-        0.85
-      ],
+      "name": "tier_1",
       "pos": [
-        0.0,
-        2.45,
-        0.0
+        0,
+        1.08,
+        0
       ],
-      "mat": 1,
-      "seg": 8
+      "size": [
+        1.55,
+        1.75,
+        0.62
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "tier_1_cap",
+      "pos": [
+        0,
+        1.44,
+        0
+      ],
+      "size": [
+        1.68,
+        1.6,
+        0.12
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "name": "tier_2",
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "size": [
+        0.96,
+        1.15,
+        0.72
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "lotus_bowl",
+      "pos": [
+        0,
+        2.32,
+        0
+      ],
+      "size": [
+        1.12,
+        0.56,
+        0.3
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "name": "upper_stem",
+      "pos": [
+        0,
+        2.74,
+        0
+      ],
+      "size": [
+        0.3,
+        0.42,
+        0.6
+      ],
+      "seg": 8,
+      "mat": 2
     },
     {
       "op": "sphere",
-      "size": [
-        0.42
-      ],
+      "name": "lotus_finial",
       "pos": [
-        0.0,
-        3.1,
-        0.0
+        0,
+        3.16,
+        0
       ],
-      "mat": 3,
-      "seg": 10
-    },
-    {
-      "op": "box",
       "size": [
-        0.36,
-        0.9,
-        0.36
-      ],
-      "pos": [
-        -3.2,
-        1.4,
-        -3.2
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.9,
-        0.36
-      ],
-      "pos": [
-        3.2,
-        1.4,
-        -3.2
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.9,
-        0.36
-      ],
-      "pos": [
-        -3.2,
-        1.4,
-        3.2
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.9,
-        0.36
-      ],
-      "pos": [
-        3.2,
-        1.4,
-        3.2
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.28,
-        0.34,
         0.28
       ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cone",
+      "name": "water_jet",
       "pos": [
-        -3.2,
-        2.02,
-        -3.2
+        0,
+        3.78,
+        0
       ],
+      "size": [
+        0.22,
+        1.05
+      ],
+      "seg": 8,
       "mat": 3
     },
     {
       "op": "box",
-      "size": [
-        0.28,
-        0.34,
-        0.28
-      ],
+      "name": "kund_ch_0_plinth",
       "pos": [
-        3.2,
-        2.02,
-        -3.2
+        -2.55,
+        0.64,
+        -2.55
       ],
-      "mat": 3
+      "size": [
+        1.16,
+        0.28,
+        1.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_0_col_0",
+      "pos": [
+        -2.968,
+        1.46,
+        -2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_0_col_1",
+      "pos": [
+        -2.132,
+        1.46,
+        -2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_0_col_2",
+      "pos": [
+        -2.968,
+        1.46,
+        -2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_0_col_3",
+      "pos": [
+        -2.132,
+        1.46,
+        -2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        0.28,
-        0.34,
-        0.28
-      ],
+      "name": "kund_ch_0_eave",
       "pos": [
-        -3.2,
-        2.02,
-        3.2
+        -2.55,
+        2.18,
+        -2.55
       ],
-      "mat": 3
+      "size": [
+        1.363,
+        0.14,
+        1.363
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_0_drum",
+      "pos": [
+        -2.55,
+        2.38,
+        -2.55
+      ],
+      "size": [
+        0.452,
+        0.487,
+        0.3
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "name": "kund_ch_0_dome",
+      "pos": [
+        -2.55,
+        2.76,
+        -2.55
+      ],
+      "size": [
+        0.452
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "kund_ch_0_kalash",
+      "pos": [
+        -2.55,
+        3.392,
+        -2.55
+      ],
+      "size": [
+        0.09,
+        0.36
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "name": "uplight_0",
+      "pos": [
+        -1.989,
+        0.88,
+        -1.989
+      ],
+      "size": [
+        0.12,
+        0.14,
+        0.24
+      ],
+      "seg": 6,
+      "mat": 4
     },
     {
       "op": "box",
-      "size": [
-        0.28,
-        0.34,
-        0.28
-      ],
+      "name": "kund_ch_1_plinth",
       "pos": [
-        3.2,
-        2.02,
-        3.2
+        2.55,
+        0.64,
+        -2.55
       ],
-      "mat": 3
+      "size": [
+        1.16,
+        0.28,
+        1.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_1_col_0",
+      "pos": [
+        2.132,
+        1.46,
+        -2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_1_col_1",
+      "pos": [
+        2.968,
+        1.46,
+        -2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_1_col_2",
+      "pos": [
+        2.132,
+        1.46,
+        -2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_1_col_3",
+      "pos": [
+        2.968,
+        1.46,
+        -2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "kund_ch_1_eave",
+      "pos": [
+        2.55,
+        2.18,
+        -2.55
+      ],
+      "size": [
+        1.363,
+        0.14,
+        1.363
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_1_drum",
+      "pos": [
+        2.55,
+        2.38,
+        -2.55
+      ],
+      "size": [
+        0.452,
+        0.487,
+        0.3
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "name": "kund_ch_1_dome",
+      "pos": [
+        2.55,
+        2.76,
+        -2.55
+      ],
+      "size": [
+        0.452
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "kund_ch_1_kalash",
+      "pos": [
+        2.55,
+        3.392,
+        -2.55
+      ],
+      "size": [
+        0.09,
+        0.36
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "name": "uplight_1",
+      "pos": [
+        1.989,
+        0.88,
+        -1.989
+      ],
+      "size": [
+        0.12,
+        0.14,
+        0.24
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "name": "kund_ch_2_plinth",
+      "pos": [
+        -2.55,
+        0.64,
+        2.55
+      ],
+      "size": [
+        1.16,
+        0.28,
+        1.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_2_col_0",
+      "pos": [
+        -2.968,
+        1.46,
+        2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_2_col_1",
+      "pos": [
+        -2.132,
+        1.46,
+        2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_2_col_2",
+      "pos": [
+        -2.968,
+        1.46,
+        2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_2_col_3",
+      "pos": [
+        -2.132,
+        1.46,
+        2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "kund_ch_2_eave",
+      "pos": [
+        -2.55,
+        2.18,
+        2.55
+      ],
+      "size": [
+        1.363,
+        0.14,
+        1.363
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_2_drum",
+      "pos": [
+        -2.55,
+        2.38,
+        2.55
+      ],
+      "size": [
+        0.452,
+        0.487,
+        0.3
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "name": "kund_ch_2_dome",
+      "pos": [
+        -2.55,
+        2.76,
+        2.55
+      ],
+      "size": [
+        0.452
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "kund_ch_2_kalash",
+      "pos": [
+        -2.55,
+        3.392,
+        2.55
+      ],
+      "size": [
+        0.09,
+        0.36
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "name": "uplight_2",
+      "pos": [
+        -1.989,
+        0.88,
+        1.989
+      ],
+      "size": [
+        0.12,
+        0.14,
+        0.24
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "name": "kund_ch_3_plinth",
+      "pos": [
+        2.55,
+        0.64,
+        2.55
+      ],
+      "size": [
+        1.16,
+        0.28,
+        1.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_3_col_0",
+      "pos": [
+        2.132,
+        1.46,
+        2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_3_col_1",
+      "pos": [
+        2.968,
+        1.46,
+        2.132
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_3_col_2",
+      "pos": [
+        2.132,
+        1.46,
+        2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_3_col_3",
+      "pos": [
+        2.968,
+        1.46,
+        2.968
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.36
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "kund_ch_3_eave",
+      "pos": [
+        2.55,
+        2.18,
+        2.55
+      ],
+      "size": [
+        1.363,
+        0.14,
+        1.363
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "kund_ch_3_drum",
+      "pos": [
+        2.55,
+        2.38,
+        2.55
+      ],
+      "size": [
+        0.452,
+        0.487,
+        0.3
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "name": "kund_ch_3_dome",
+      "pos": [
+        2.55,
+        2.76,
+        2.55
+      ],
+      "size": [
+        0.452
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "name": "kund_ch_3_kalash",
+      "pos": [
+        2.55,
+        3.392,
+        2.55
+      ],
+      "size": [
+        0.09,
+        0.36
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "name": "uplight_3",
+      "pos": [
+        1.989,
+        0.88,
+        1.989
+      ],
+      "size": [
+        0.12,
+        0.14,
+        0.24
+      ],
+      "seg": 6,
+      "mat": 4
     }
   ],
   "lod1": [
     {
-      "op": "box",
-      "size": [
-        7.6,
-        0.45,
-        7.6
-      ],
+      "op": "cyl",
+      "name": "step_1",
       "pos": [
-        0.0,
-        0.225,
-        0.0
+        0,
+        0.14,
+        0
       ],
+      "size": [
+        4.2,
+        4.35,
+        0.28
+      ],
+      "seg": 4,
       "mat": 0
     },
     {
-      "op": "box",
-      "size": [
-        6.8,
-        0.52,
-        6.8
-      ],
+      "op": "cyl",
+      "name": "step_2",
       "pos": [
-        0.0,
-        0.71,
-        0.0
+        0,
+        0.38,
+        0
       ],
-      "mat": 1
+      "size": [
+        3.72,
+        3.88,
+        0.24
+      ],
+      "seg": 4,
+      "mat": 5
     },
     {
-      "op": "box",
-      "size": [
-        5.8,
-        0.16,
-        5.8
-      ],
+      "op": "cyl",
+      "name": "basin_rim",
       "pos": [
-        0.0,
-        0.95,
-        0.0
+        0,
+        0.62,
+        0
       ],
+      "size": [
+        3.35,
+        3.42,
+        0.36
+      ],
+      "seg": 4,
       "mat": 2
     },
     {
       "op": "cyl",
-      "size": [
-        1.05,
-        1.35,
-        1.1
-      ],
+      "name": "water_pool",
       "pos": [
-        0.0,
-        1.5,
-        0.0
+        0,
+        0.78,
+        0
       ],
-      "mat": 0,
-      "seg": 4
+      "size": [
+        3.05,
+        3.05,
+        0.12
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "name": "tier_1",
+      "pos": [
+        0,
+        1.08,
+        0
+      ],
+      "size": [
+        1.55,
+        1.75,
+        0.62
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "tier_2",
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "size": [
+        0.96,
+        1.15,
+        0.72
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
-      "op": "box",
-      "size": [
-        7.6,
-        0.45,
-        7.6
-      ],
+      "op": "cyl",
+      "name": "step_1",
       "pos": [
-        0.0,
-        0.225,
-        0.0
+        0,
+        0.14,
+        0
       ],
+      "size": [
+        4.2,
+        4.35,
+        0.28
+      ],
+      "seg": 4,
       "mat": 0
     },
     {
-      "op": "box",
-      "size": [
-        6.8,
-        0.52,
-        6.8
-      ],
+      "op": "cyl",
+      "name": "step_2",
       "pos": [
-        0.0,
-        0.71,
-        0.0
+        0,
+        0.38,
+        0
       ],
-      "mat": 1
+      "size": [
+        3.72,
+        3.88,
+        0.24
+      ],
+      "seg": 4,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "name": "basin_rim",
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "size": [
+        3.35,
+        3.42,
+        0.36
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "name": "tier_1",
+      "pos": [
+        0,
+        1.08,
+        0
+      ],
+      "size": [
+        1.55,
+        1.75,
+        0.62
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     }
   ],
   "bbox": [
-    7.6,
-    3.52,
-    7.6
+    8.7,
+    4.305,
+    8.7
   ]
 }

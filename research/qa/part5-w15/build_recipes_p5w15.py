@@ -1,471 +1,693 @@
 #!/usr/bin/env python3
-"""Generate 10 high-craft volumetric Jaipur Walled City recipes in handmade_p5w15."""
+"""Author 14 architecturally rich, textured Jaipur Old City recipes in
+public/assets/objects/catalog/handmade_p5w15/ for Part 5 Work Order 15.
+
+Uses custom 512x512 procedural textures in public/assets/objects/tex/handmade_p5w15/
+with authentic Jaipur Pink City details: bazaar veranda arcades, striped canvas awnings,
+carved sandstone chhajjas, projecting jharokha balconies, perforated jaali screens,
+crenellated kangura parapets, rooftop marble chhatri domes, Jaipur pink-and-white
+bazaar fascia signboards, and warm amber night emissive windows/lanterns.
+"""
 import json
 from pathlib import Path
 
 OUT = Path("/tmp/jw15/public/assets/objects/catalog/handmade_p5w15")
 OUT.mkdir(parents=True, exist_ok=True)
 
-def save(rec):
-    # Auto-compute exact symmetric-X/Z bbox from parts so qa_objects.py bbox check is 100% exact
-    minx = miny = minz = 1e9
-    maxx = maxy = maxz = -1e9
-    for p in rec["parts"]:
+
+def box(name, pos, size, mat, rot=None):
+    p = {"op": "box", "name": name, "pos": [round(v, 3) for v in pos], "size": [round(v, 3) for v in size], "mat": mat}
+    if rot:
+        p["rot"] = [round(v, 3) for v in rot]
+    return p
+
+
+def cyl(name, pos, r_top, r_bot, h, segs, mat, rot=None):
+    p = {
+        "op": "cyl", "name": name, "pos": [round(v, 3) for v in pos],
+        "size": [round(r_top, 3), round(r_bot, 3), round(h, 3)],
+        "seg": int(segs), "mat": mat,
+    }
+    if rot:
+        p["rot"] = [round(v, 3) for v in rot]
+    return p
+
+
+def cone(name, pos, r, h, segs, mat):
+    return {"op": "cone", "name": name, "pos": [round(v, 3) for v in pos], "size": [round(r, 3), round(h, 3)], "seg": int(segs), "mat": mat}
+
+
+def sphere(name, pos, r, mat, segs=6):
+    return {"op": "sphere", "name": name, "pos": [round(v, 3) for v in pos], "size": [round(r, 3)], "seg": int(segs), "mat": mat}
+
+
+def compute_bbox(parts):
+    xs, ys, zs = [], [], []
+    for p in parts:
+        cx, cy, cz = p["pos"]
         op = p["op"]
-        px, py, pz = p["pos"]
         sz = p["size"]
         if op == "box":
-            hx, hy, hz = sz[0] * 0.5, sz[1] * 0.5, sz[2] * 0.5
+            w, h, d = sz
+            xs += [cx - w / 2, cx + w / 2]
+            ys += [cy - h / 2, cy + h / 2]
+            zs += [cz - d / 2, cz + d / 2]
         elif op == "cyl":
             r = max(sz[0], sz[1])
-            hx, hy, hz = r, sz[2] * 0.5, r
+            h = sz[2]
+            xs += [cx - r, cx + r]
+            ys += [cy - h / 2, cy + h / 2]
+            zs += [cz - r, cz + r]
+        elif op == "cone":
+            r, h = sz[0], sz[1]
+            xs += [cx - r, cx + r]
+            ys += [cy - h / 2, cy + h / 2]
+            zs += [cz - r, cz + r]
         elif op == "sphere":
             r = sz[0]
-            hx = hy = hz = r
-        else:
-            hx = hy = hz = sz[0] * 0.5
-        minx = min(minx, px - hx); maxx = max(maxx, px + hx)
-        miny = min(miny, py - hy); maxy = max(maxy, py + hy)
-        minz = min(minz, pz - hz); maxz = max(maxz, pz + hz)
-    bx = round(2.0 * max(abs(minx), abs(maxx)), 3)
-    by = round(maxy - min(0.0, miny), 3)
-    bz = round(2.0 * max(abs(minz), abs(maxz)), 3)
-    rec["bbox"] = [bx, by, bz]
-    fp = OUT / f"{rec['id']}.json"
-    fp.write_text(json.dumps(rec, indent=2) + "\n")
-    print(f"Wrote {fp.name}: parts={len(rec['parts'])}, bbox={rec['bbox']}")
+            xs += [cx - r, cx + r]
+            ys += [cy - r, cy + r]
+            zs += [cz - r, cz + r]
+    w = round(2.0 * max(abs(x) for x in xs), 3)
+    h = round(max(ys) - min(0.0, min(ys)), 3)
+    d = round(2.0 * max(abs(z) for z in zs), 3)
+    return [w, h, d]
 
-# 1. SOLID 2-STOREY JAIPUR BAZAAR ARCADE BUILDING
-def make_bazaar_shop_2f():
-    parts = [
-        {"op": "box", "size": [6.0, 0.45, 5.2], "pos": [0.0, 0.225, 0.0], "mat": 1},
-        {"op": "box", "size": [5.8, 3.1, 3.9], "pos": [0.0, 1.95, -0.55], "mat": 0},
-        {"op": "box", "size": [0.46, 3.0, 0.46], "pos": [-2.65, 1.9, 2.25], "mat": 0},
-        {"op": "box", "size": [0.46, 3.0, 0.46], "pos": [-0.90, 1.9, 2.25], "mat": 0},
-        {"op": "box", "size": [0.46, 3.0, 0.46], "pos": [0.90, 1.9, 2.25], "mat": 0},
-        {"op": "box", "size": [0.46, 3.0, 0.46], "pos": [2.65, 1.9, 2.25], "mat": 0},
-        {"op": "box", "size": [6.0, 0.55, 0.52], "pos": [0.0, 3.35, 2.25], "mat": 0},
-        {"op": "box", "size": [6.04, 0.14, 5.24], "pos": [0.0, 3.62, 0.0], "mat": 2},
-        {"op": "box", "size": [6.1, 0.12, 0.75], "pos": [0.0, 3.55, 2.65], "mat": 1},
-        {"op": "box", "size": [5.9, 3.0, 5.0], "pos": [0.0, 5.15, 0.0], "mat": 0},
-        {"op": "box", "size": [1.05, 1.55, 0.12], "pos": [-1.85, 5.15, 2.52], "mat": 2},
-        {"op": "box", "size": [0.78, 1.30, 0.14], "pos": [-1.85, 5.12, 2.54], "mat": 4},
-        {"op": "box", "size": [1.05, 1.55, 0.12], "pos": [0.0, 5.15, 2.52], "mat": 2},
-        {"op": "box", "size": [0.78, 1.30, 0.14], "pos": [0.0, 5.12, 2.54], "mat": 4},
-        {"op": "box", "size": [1.05, 1.55, 0.12], "pos": [1.85, 5.15, 2.52], "mat": 2},
-        {"op": "box", "size": [0.78, 1.30, 0.14], "pos": [1.85, 5.12, 2.54], "mat": 4},
-        {"op": "box", "size": [1.3, 2.1, 0.14], "pos": [-1.75, 1.5, 1.42], "mat": 3},
-        {"op": "box", "size": [1.3, 2.1, 0.14], "pos": [0.0, 1.5, 1.42], "mat": 4},
-        {"op": "box", "size": [1.3, 2.1, 0.14], "pos": [1.75, 1.5, 1.42], "mat": 3},
-        {"op": "box", "size": [6.06, 0.22, 5.26], "pos": [0.0, 6.72, 0.0], "mat": 2},
-        {"op": "box", "size": [6.0, 0.72, 0.24], "pos": [0.0, 7.15, 2.48], "mat": 0},
-        {"op": "box", "size": [6.0, 0.58, 0.24], "pos": [0.0, 7.08, -2.48], "mat": 0},
-        {"op": "box", "size": [0.24, 0.58, 4.72], "pos": [-2.88, 7.08, 0.0], "mat": 0},
-        {"op": "box", "size": [0.24, 0.58, 4.72], "pos": [2.88, 7.08, 0.0], "mat": 0},
+
+def add_kangura_parapet(parts, w, d, y_base, n_front, mat_wall, mat_trim):
+    """Add Jaipur crenellated parapet wall + rhythmic kangura merlons + corner finials."""
+    # Solid parapet perimeter
+    parts.append(box("para_f", [0, y_base + 0.32, d / 2 - 0.14], [w, 0.64, 0.28], mat_wall))
+    parts.append(box("para_b", [0, y_base + 0.32, -d / 2 + 0.14], [w, 0.64, 0.28], mat_wall))
+    parts.append(box("para_l", [-w / 2 + 0.14, y_base + 0.32, 0], [0.28, 0.64, d - 0.56], mat_wall))
+    parts.append(box("para_r", [w / 2 - 0.14, y_base + 0.32, 0], [0.28, 0.64, d - 0.56], mat_wall))
+    # Crisp white chuna parapet coping
+    parts.append(box("para_cap_f", [0, y_base + 0.67, d / 2 - 0.12], [w + 0.08, 0.08, 0.32], mat_trim))
+    parts.append(box("para_cap_b", [0, y_base + 0.67, -d / 2 + 0.12], [w + 0.08, 0.08, 0.32], mat_trim))
+    # Rhythmic crenellated kangura merlons along street front
+    span = w - 0.9
+    for i in range(n_front):
+        x = -span / 2 + (span * i / max(1, n_front - 1))
+        parts.append(box(f"merlon_{i}", [x, y_base + 0.86, d / 2 - 0.12], [0.42, 0.32, 0.18], mat_wall))
+        parts.append(box(f"merlon_tip_{i}", [x, y_base + 1.04, d / 2 - 0.12], [0.24, 0.08, 0.14], mat_trim))
+    # Corner sandstone kalash finials
+    for si, sx in enumerate((-w / 2 + 0.18, w / 2 - 0.18)):
+        parts.append(cone(f"finial_{si}", [sx, y_base + 0.96, d / 2 - 0.16], 0.14, 0.42, 6, mat_trim))
+
+
+def add_jharokha(parts, name, x, y_base, z_face, mat_wall, mat_trim, mat_jaali, mat_glow):
+    """Add a sculpted projecting Rajasthani jharokha balcony with brackets, jaali, pillars & hood."""
+    # Carved corbel base slab
+    parts.append(box(f"{name}_base", [x, y_base, z_face + 0.24], [1.45, 0.18, 0.52], mat_trim))
+    parts.append(box(f"{name}_br1", [x - 0.52, y_base - 0.16, z_face + 0.18], [0.16, 0.22, 0.36], mat_wall))
+    parts.append(box(f"{name}_br2", [x + 0.52, y_base - 0.16, z_face + 0.18], [0.16, 0.22, 0.36], mat_wall))
+    # Jaali balustrade + recessed warm glowing interior + carved screen
+    parts.append(box(f"{name}_rail", [x, y_base + 0.34, z_face + 0.44], [1.38, 0.50, 0.12], mat_jaali))
+    parts.append(box(f"{name}_glow", [x, y_base + 0.96, z_face + 0.14], [1.14, 0.92, 0.14], mat_glow))
+    parts.append(box(f"{name}_jaali", [x, y_base + 0.96, z_face + 0.42], [1.18, 0.88, 0.08], mat_jaali))
+    # Twin slender jharokha pillars
+    parts.append(box(f"{name}_p1", [x - 0.62, y_base + 0.92, z_face + 0.42], [0.12, 1.32, 0.14], mat_trim))
+    parts.append(box(f"{name}_p2", [x + 0.62, y_base + 0.92, z_face + 0.42], [0.12, 1.32, 0.14], mat_trim))
+    # Curved bangaldar overhanging roof hood
+    parts.append(box(f"{name}_hood", [x, y_base + 1.62, z_face + 0.28], [1.62, 0.14, 0.68], mat_wall, rot=[0.18, 0, 0]))
+    parts.append(box(f"{name}_crest", [x, y_base + 1.76, z_face + 0.22], [1.22, 0.16, 0.40], mat_trim))
+
+
+def add_chhatri_cupola(parts, name, x, y_base, z, r, mat_stone, mat_dome, mat_gold):
+    """Add a 4-pillar Rajasthani domed chhatri pavilion."""
+    parts.append(box(f"{name}_plinth", [x, y_base + 0.14, z], [r * 2.0, 0.28, r * 2.0], mat_stone))
+    off = r * 0.72
+    for i, (dx, dz) in enumerate([(-off, -off), (off, -off), (-off, off), (off, off)]):
+        parts.append(cyl(f"{name}_col_{i}", [x + dx, y_base + 0.96, z + dz], 0.08, 0.10, 1.36, 6, mat_stone))
+    parts.append(box(f"{name}_eave", [x, y_base + 1.68, z], [r * 2.35, 0.14, r * 2.35], mat_stone))
+    parts.append(cyl(f"{name}_drum", [x, y_base + 1.88, z], r * 0.78, r * 0.84, 0.30, 6, mat_stone))
+    parts.append(sphere(f"{name}_dome", [x, y_base + 2.26, z], r * 0.78, mat_dome, segs=6))
+    parts.append(cone(f"{name}_kalash", [x, y_base + 2.26 + r * 0.78 + 0.18, z], 0.09, 0.36, 6, mat_gold))
+
+
+def std_bldg_mats(wall_hex="#d47664", wall_tex="handmade_p5w15/jaipur_pink_plaster", trim_hex="#f3ece0"):
+    return [
+        {"name": "wall", "color": wall_hex, "tex": wall_tex, "roughness": 0.86, "metalness": 0.0},
+        {"name": "plinth", "color": "#8c4a3c", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.90, "metalness": 0.0},
+        {"name": "trim", "color": trim_hex, "roughness": 0.78, "metalness": 0.0},
+        {"name": "jaali", "color": "#e4ccb0", "tex": "handmade_p5w15/jaipur_jaali_screen", "roughness": 0.82, "metalness": 0.0},
+        {"name": "awning", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_awning_stripe", "roughness": 0.88, "metalness": 0.0},
+        {"name": "fascia", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_sign_fascia", "roughness": 0.65, "metalness": 0.0, "emissive": "#ffb470", "emissiveIntensity": 0.28},
+        {"name": "dark_shop", "color": "#261b18", "roughness": 0.92, "metalness": 0.0},
+        {"name": "glow_win", "color": "#ffd898", "roughness": 0.35, "metalness": 0.0, "emissive": "#ffae4c", "emissiveIntensity": 0.95},
+        {"name": "marble", "color": "#f4efe6", "roughness": 0.45, "metalness": 0.0},
+        {"name": "brass", "color": "#d8a842", "roughness": 0.35, "metalness": 0.7},
     ]
-    save({
+
+
+def write_recipe(rec):
+    base_colors = [m["color"] for m in rec["materials"]]
+    fixed_vars = []
+    for v in rec.get("variants", []):
+        pc = list(base_colors)
+        for idx, ov in v.get("matOverrides", {}).items():
+            if isinstance(ov, dict) and "color" in ov:
+                pc[int(idx)] = ov["color"]
+        fixed_vars.append({"name": v["name"], "partColors": pc})
+    rec["variants"] = fixed_vars
+    rec["bbox"] = compute_bbox(rec["parts"])
+    out_p = OUT / f"{rec['id']}.json"
+    out_p.write_text(json.dumps(rec, separators=(",", ":")))
+    print(f"  wrote {rec['id']} (parts={len(rec['parts'])}, bbox={rec['bbox']})")
+
+
+def build_all():
+    # =========================================================================
+    # 1. bazaar_shop_2f.a — 2-storey Jaipur Bazaar arcade shop with awning, fascia & jharokha
+    # =========================================================================
+    parts = [
+        box("plinth", [0, 0.32, 0], [6.0, 0.64, 5.2], 1),
+        box("body_1f", [0, 2.10, -0.25], [5.84, 2.92, 4.50], 0),
+        box("body_2f", [0, 5.18, 0], [5.88, 3.24, 5.04], 0),
+        box("roof_slab", [0, 6.86, 0], [5.80, 0.16, 4.96], 2),
+        # Ground-floor 3-bay bazaar colonnade veranda
+        box("veranda_floor", [0, 0.56, 2.18], [5.92, 0.16, 0.84], 1),
+        box("shop_recess_l", [-1.65, 1.88, 2.02], [1.45, 2.24, 0.16], 6),
+        box("shop_recess_c", [0.0, 1.88, 2.02], [1.55, 2.24, 0.16], 7),  # warm lit open shop bay
+        box("shop_recess_r", [1.65, 1.88, 2.02], [1.45, 2.24, 0.16], 6),
+        box("pil_1", [-2.72, 1.98, 2.42], [0.34, 2.68, 0.34], 0),
+        box("pil_2", [-0.90, 1.98, 2.42], [0.32, 2.68, 0.32], 0),
+        box("pil_3", [0.90, 1.98, 2.42], [0.32, 2.68, 0.32], 0),
+        box("pil_4", [2.72, 1.98, 2.42], [0.34, 2.68, 0.34], 0),
+        box("arcade_beam", [0, 3.44, 2.38], [5.96, 0.36, 0.44], 0),
+        box("chuna_band_1", [0, 3.66, 2.54], [6.04, 0.10, 0.14], 2),
+        # Sloped striped bazaar canvas awning projecting over street
+        box("awning", [0, 3.12, 2.94], [5.30, 0.08, 1.12], 4, rot=[0.32, 0, 0]),
+        # Iconic Jaipur pink-and-white bazaar fascia signboard
+        box("fascia_sign", [0, 4.02, 2.58], [4.40, 0.72, 0.14], 5),
+        # Carved sandstone chhajja eave above 2nd floor
+        box("chhajja_top", [0, 6.66, 2.68], [6.08, 0.10, 0.56], 2, rot=[0.22, 0, 0]),
+        # 2nd floor side carved jaali windows + warm night glow backing
+        box("win_l_glow", [-1.92, 5.42, 2.48], [0.92, 1.18, 0.10], 7),
+        box("win_l_jaali", [-1.92, 5.42, 2.55], [0.98, 1.24, 0.06], 3),
+        box("win_r_glow", [1.92, 5.42, 2.48], [0.92, 1.18, 0.10], 7),
+        box("win_r_jaali", [1.92, 5.42, 2.55], [0.98, 1.24, 0.06], 3),
+        # Side & rear windows so all 4 sides look architectural
+        box("win_side_l", [-2.96, 5.35, 0.0], [0.08, 1.10, 1.05], 3),
+        box("win_side_r", [2.96, 5.35, 0.0], [0.08, 1.10, 1.05], 3),
+        box("win_back", [0.0, 5.35, -2.54], [1.15, 1.10, 0.08], 3),
+        # Rooftop staircase mumty
+        box("mumty", [-1.35, 7.62, -1.10], [1.90, 1.45, 1.70], 0),
+        box("mumty_cap", [-1.35, 8.38, -1.10], [2.04, 0.10, 1.84], 2),
+    ]
+    add_jharokha(parts, "jhar_c", 0.0, 4.72, 2.52, 0, 2, 3, 7)
+    add_kangura_parapet(parts, 5.92, 5.08, 6.86, 6, 0, 2)
+    write_recipe({
         "id": "handmade_p5w15.bldg.bazaar_shop_2f.a",
-        "label": "Chandpole Bazaar 2-Storey Volumetric Arcade Shop",
         "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "building", "bazaar", "jaipur", "arcade", "exterior", "class:structure"],
-        "anchors": {"lightEmit": [0.0, 3.1, 2.1]},
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#cf8674", "roughness": 0.88, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a85644", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f4ece0", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "heritage/wood_carved_haveli_a", "color": "#6a442d", "roughness": 0.76, "metalness": 0.0},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffebb8", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffcf82", "emissiveIntensity": 1.6},
-        ],
+        "label": "Chandpole Bazaar 2-Storey Arcade Shop",
+        "tags": ["building", "bazaar", "jaipur", "p5w15", "class:detail"],
+        "materials": std_bldg_mats("#d27462", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "jaipur_pink_fresh", "partColors": ["#cf8674", "#a85644", "#f4ece0", "#6a442d", "#ffebb8"]},
-            {"name": "jaipur_pink_aged", "partColors": ["#be7a6a", "#9c5242", "#e8dfd2", "#5c3b28", "#ffebb8"]},
-            {"name": "geru_terracotta", "partColors": ["#b8634f", "#8f4536", "#efe5d8", "#543422", "#ffebb8"]},
-            {"name": "ochre_sandstone", "partColors": ["#cfa074", "#a46a46", "#f2e8da", "#603f2b", "#ffebb8"]},
+            {"name": "jaipur_pink_fresh", "matOverrides": {0: {"color": "#d67866"}}},
+            {"name": "jaipur_pink_aged", "matOverrides": {0: {"color": "#c06858"}}},
+            {"name": "geru_terracotta", "matOverrides": {0: {"color": "#b85c48"}}},
+            {"name": "ochre_sandstone", "matOverrides": {0: {"color": "#d49860", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
         ],
         "parts": parts,
     })
 
-# 2. SOLID 3-STOREY CHANDPOLE / CHOTI CHAUPAR MERCHANT HAVELI
-def make_bazaar_haveli_3f():
+    # =========================================================================
+    # 2. bazaar_haveli_3f.a — Grand 3-storey Jaipur Bazaar Haveli with chhatri cupola
+    # =========================================================================
     parts = [
-        {"op": "box", "size": [7.4, 0.5, 5.8], "pos": [0.0, 0.25, 0.0], "mat": 1},
-        {"op": "box", "size": [7.2, 3.2, 4.3], "pos": [0.0, 2.05, -0.65], "mat": 0},
-        {"op": "box", "size": [0.5, 3.2, 0.5], "pos": [-3.35, 2.05, 2.55], "mat": 0},
-        {"op": "box", "size": [0.5, 3.2, 0.5], "pos": [-1.12, 2.05, 2.55], "mat": 0},
-        {"op": "box", "size": [0.5, 3.2, 0.5], "pos": [1.12, 2.05, 2.55], "mat": 0},
-        {"op": "box", "size": [0.5, 3.2, 0.5], "pos": [3.35, 2.05, 2.55], "mat": 0},
-        {"op": "box", "size": [7.4, 0.55, 0.56], "pos": [0.0, 3.55, 2.55], "mat": 0},
-        {"op": "box", "size": [7.5, 0.14, 0.85], "pos": [0.0, 3.72, 2.95], "mat": 1},
-        {"op": "box", "size": [7.3, 6.1, 5.6], "pos": [0.0, 6.85, 0.0], "mat": 0},
-        {"op": "box", "size": [7.42, 0.15, 5.72], "pos": [0.0, 3.85, 0.0], "mat": 2},
-        {"op": "box", "size": [7.42, 0.15, 5.72], "pos": [0.0, 6.85, 0.0], "mat": 2},
-        {"op": "box", "size": [7.46, 0.20, 5.78], "pos": [0.0, 9.95, 0.0], "mat": 2},
-        {"op": "box", "size": [2.2, 0.25, 0.9], "pos": [0.0, 4.15, 3.15], "mat": 1},
-        {"op": "box", "size": [2.0, 1.9, 0.72], "pos": [0.0, 5.2, 3.05], "mat": 2},
-        {"op": "box", "size": [1.2, 1.2, 0.14], "pos": [0.0, 5.25, 3.40], "mat": 4},
-        {"op": "box", "size": [2.3, 0.16, 0.95], "pos": [0.0, 6.22, 3.15], "mat": 1},
-        {"op": "box", "size": [1.0, 1.5, 0.14], "pos": [-2.35, 5.3, 2.82], "mat": 4},
-        {"op": "box", "size": [1.0, 1.5, 0.14], "pos": [2.35, 5.3, 2.82], "mat": 4},
-        {"op": "box", "size": [1.0, 1.45, 0.14], "pos": [-2.35, 8.35, 2.82], "mat": 4},
-        {"op": "box", "size": [1.0, 1.45, 0.14], "pos": [0.0, 8.35, 2.82], "mat": 4},
-        {"op": "box", "size": [1.0, 1.45, 0.14], "pos": [2.35, 8.35, 2.82], "mat": 4},
-        {"op": "box", "size": [1.5, 2.2, 0.14], "pos": [-2.2, 1.6, 1.52], "mat": 4},
-        {"op": "box", "size": [1.5, 2.2, 0.14], "pos": [0.0, 1.6, 1.52], "mat": 3},
-        {"op": "box", "size": [1.5, 2.2, 0.14], "pos": [2.2, 1.6, 1.52], "mat": 4},
-        {"op": "box", "size": [7.36, 0.78, 0.24], "pos": [0.0, 10.42, 2.74], "mat": 0},
-        {"op": "box", "size": [7.36, 0.65, 0.24], "pos": [0.0, 10.35, -2.74], "mat": 0},
-        {"op": "box", "size": [0.24, 0.65, 5.24], "pos": [-3.56, 10.35, 0.0], "mat": 0},
-        {"op": "box", "size": [0.24, 0.65, 5.24], "pos": [3.56, 10.35, 0.0], "mat": 0},
+        box("plinth", [0, 0.36, 0], [7.5, 0.72, 5.8], 1),
+        box("body_1f", [0, 2.24, -0.28], [7.34, 3.04, 5.04], 0),
+        box("body_2f", [0, 5.44, 0], [7.38, 3.36, 5.64], 0),
+        box("body_3f", [0, 8.64, 0], [7.30, 3.04, 5.56], 0),
+        box("roof_slab", [0, 10.22, 0], [7.24, 0.16, 5.48], 2),
+        # Ground-floor 4-pillar bazaar veranda
+        box("veranda_floor", [0, 0.62, 2.44], [7.42, 0.18, 0.92], 1),
+        box("shop_l", [-2.15, 2.02, 2.26], [1.75, 2.38, 0.16], 7),
+        box("shop_c", [0.0, 2.02, 2.26], [1.85, 2.38, 0.16], 6),
+        box("shop_r", [2.15, 2.02, 2.26], [1.75, 2.38, 0.16], 7),
+        box("pil_1", [-3.38, 2.12, 2.70], [0.38, 2.86, 0.38], 0),
+        box("pil_2", [-1.14, 2.12, 2.70], [0.36, 2.86, 0.36], 0),
+        box("pil_3", [1.14, 2.12, 2.70], [0.36, 2.86, 0.36], 0),
+        box("pil_4", [3.38, 2.12, 2.70], [0.38, 2.86, 0.38], 0),
+        box("arcade_beam", [0, 3.68, 2.66], [7.48, 0.38, 0.46], 0),
+        box("chuna_1", [0, 3.92, 2.84], [7.56, 0.10, 0.14], 2),
+        # Striped canvas awning + Jaipur fascia board
+        box("awning", [0, 3.30, 3.24], [6.60, 0.08, 1.18], 4, rot=[0.30, 0, 0]),
+        box("fascia", [0, 4.30, 2.86], [5.40, 0.78, 0.14], 5),
+        # Floor stringcourses & chhajjas
+        box("chuna_2", [0, 7.12, 2.86], [7.54, 0.12, 0.16], 2),
+        box("chhajja_3f", [0, 10.02, 2.98], [7.58, 0.12, 0.62], 2, rot=[0.22, 0, 0]),
+        # 3rd floor arched jaali windows with warm night glow
+        box("w3_l_g", [-2.25, 8.68, 2.74], [1.06, 1.32, 0.10], 7),
+        box("w3_l_j", [-2.25, 8.68, 2.81], [1.12, 1.38, 0.06], 3),
+        box("w3_c_g", [0.0, 8.68, 2.74], [1.14, 1.32, 0.10], 7),
+        box("w3_c_j", [0.0, 8.68, 2.81], [1.20, 1.38, 0.06], 3),
+        box("w3_r_g", [2.25, 8.68, 2.74], [1.06, 1.32, 0.10], 7),
+        box("w3_r_j", [2.25, 8.68, 2.81], [1.12, 1.38, 0.06], 3),
+        # Side & rear windows
+        box("ws_l1", [-3.70, 5.55, 0.0], [0.08, 1.20, 1.15], 3),
+        box("ws_l2", [-3.70, 8.65, 0.0], [0.08, 1.20, 1.15], 7),
+        box("ws_r1", [3.70, 5.55, 0.0], [0.08, 1.20, 1.15], 3),
+        box("ws_r2", [3.70, 8.65, 0.0], [0.08, 1.20, 1.15], 7),
+        box("wb_1", [0.0, 8.65, -2.80], [1.40, 1.20, 0.08], 3),
     ]
-    save({
+    # Twin 2nd-floor projecting jharokhas!
+    add_jharokha(parts, "jhar_l", -1.95, 5.00, 2.82, 0, 2, 3, 7)
+    add_jharokha(parts, "jhar_r", 1.95, 5.00, 2.82, 0, 2, 3, 7)
+    add_kangura_parapet(parts, 7.36, 5.62, 10.22, 7, 0, 2)
+    # Corner rooftop marble-domed chhatri!
+    add_chhatri_cupola(parts, "roof_chhatri", 2.15, 10.28, 1.35, 0.85, 0, 8, 9)
+    write_recipe({
         "id": "handmade_p5w15.bldg.bazaar_haveli_3f.a",
-        "label": "Choti Chaupar 3-Storey Volumetric Merchant Haveli",
         "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "building", "haveli", "bazaar", "jaipur", "exterior", "class:structure"],
-        "anchors": {"lightEmit": [0.0, 3.2, 2.4]},
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#cc816f", "roughness": 0.87, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a45141", "roughness": 0.85, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f5ede1", "roughness": 0.85, "metalness": 0.0},
-            {"tex": "heritage/wood_carved_haveli_a", "color": "#643e29", "roughness": 0.75, "metalness": 0.0},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffe9b2", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffcc7a", "emissiveIntensity": 1.65},
-        ],
+        "label": "Chandpole Grand 3-Storey Bazaar Haveli",
+        "tags": ["building", "haveli", "bazaar", "jaipur", "p5w15", "class:hero"],
+        "materials": std_bldg_mats("#d47462", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "chaupar_pink", "partColors": ["#cc816f", "#a45141", "#f5ede1", "#643e29", "#ffe9b2"]},
-            {"name": "heritage_terracotta", "partColors": ["#b96754", "#924637", "#ede2d4", "#593623", "#ffe9b2"]},
-            {"name": "haveli_buff", "partColors": ["#d1a980", "#a66c49", "#f4eadc", "#623d28", "#ffe9b2"]},
-            {"name": "monsoon_pink", "partColors": ["#b57263", "#8a483b", "#e3d9cb", "#523221", "#ffe9b2"]},
+            {"name": "chaupar_pink", "matOverrides": {0: {"color": "#d67664"}}},
+            {"name": "heritage_terracotta", "matOverrides": {0: {"color": "#be624e"}}},
+            {"name": "haveli_buff", "matOverrides": {0: {"color": "#d8a268", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "monsoon_pink", "matOverrides": {0: {"color": "#c67066"}}},
         ],
         "parts": parts,
     })
 
-# 3. SOLID 2-STOREY MOHALLA HOUSE WITH STEPPED FOUNDATION
-def make_mohalla_house_2f():
+    # =========================================================================
+    # 3. bazaar_row_wide.a (NEW!) — Continuous 5-bay 10.8m Jaipur Bazaar Colonnade Row
+    # =========================================================================
     parts = [
-        {"op": "box", "size": [5.1, 0.7, 4.7], "pos": [0.0, 0.35, 0.0], "mat": 1},
-        {"op": "box", "size": [4.9, 5.2, 4.5], "pos": [0.0, 3.25, 0.0], "mat": 0},
-        {"op": "box", "size": [5.02, 0.14, 4.62], "pos": [0.0, 3.35, 0.0], "mat": 2},
-        {"op": "box", "size": [5.06, 0.18, 4.66], "pos": [0.0, 5.92, 0.0], "mat": 2},
-        {"op": "box", "size": [1.2, 2.1, 0.16], "pos": [-1.0, 1.75, 2.26], "mat": 3},
-        {"op": "box", "size": [0.95, 1.25, 0.14], "pos": [1.15, 2.0, 2.26], "mat": 4},
-        {"op": "box", "size": [0.95, 1.35, 0.14], "pos": [-1.15, 4.65, 2.26], "mat": 4},
-        {"op": "box", "size": [0.95, 1.35, 0.14], "pos": [1.15, 4.65, 2.26], "mat": 4},
-        {"op": "box", "size": [4.94, 0.62, 0.22], "pos": [0.0, 6.3, 2.15], "mat": 0},
-        {"op": "box", "size": [4.94, 0.62, 0.22], "pos": [0.0, 6.3, -2.15], "mat": 0},
-        {"op": "box", "size": [0.22, 0.62, 4.1], "pos": [-2.36, 6.3, 0.0], "mat": 0},
-        {"op": "box", "size": [0.22, 0.62, 4.1], "pos": [2.36, 6.3, 0.0], "mat": 0},
+        box("plinth", [0, 0.34, 0], [10.8, 0.68, 5.4], 1),
+        box("body_1f", [0, 2.18, -0.26], [10.64, 3.00, 4.68], 0),
+        box("body_2f", [0, 5.34, 0], [10.68, 3.32, 5.24], 0),
+        box("roof_slab", [0, 7.06, 0], [10.60, 0.16, 5.16], 2),
+        box("veranda_floor", [0, 0.58, 2.26], [10.72, 0.18, 0.88], 1),
+        # 5 recessed bazaar shop bays (alternating warm lit & shadowed)
+        box("bay_1", [-3.85, 1.96, 2.08], [1.65, 2.34, 0.16], 7),
+        box("bay_2", [-1.92, 1.96, 2.08], [1.65, 2.34, 0.16], 6),
+        box("bay_3", [0.0, 1.96, 2.08], [1.65, 2.34, 0.16], 7),
+        box("bay_4", [1.92, 1.96, 2.08], [1.65, 2.34, 0.16], 6),
+        box("bay_5", [3.85, 1.96, 2.08], [1.65, 2.34, 0.16], 7),
+        # 6 rhythmic arcade pillars
+        *[box(f"pil_{i}", [-4.95 + i * 1.98, 2.06, 2.52], [0.34, 2.80, 0.34], 0) for i in range(6)],
+        box("arcade_beam", [0, 3.58, 2.48], [10.76, 0.36, 0.46], 0),
+        box("chuna_1", [0, 3.82, 2.66], [10.84, 0.10, 0.14], 2),
+        # Twin striped awnings + twin Jaipur bazaar fascia boards
+        box("awning_l", [-2.65, 3.22, 3.04], [4.75, 0.08, 1.14], 4, rot=[0.30, 0, 0]),
+        box("awning_r", [2.65, 3.22, 3.04], [4.75, 0.08, 1.14], 4, rot=[0.30, 0, 0]),
+        box("fascia_l", [-2.70, 4.18, 2.68], [4.20, 0.72, 0.14], 5),
+        box("fascia_r", [2.70, 4.18, 2.68], [4.20, 0.72, 0.14], 5),
+        # Top chhajja eave
+        box("chhajja_top", [0, 6.84, 2.80], [10.88, 0.12, 0.60], 2, rot=[0.22, 0, 0]),
+        # Upper floor jaali windows flanking central jharokha
+        *[box(f"w_g_{i}", [x, 5.56, 2.58], [0.96, 1.24, 0.10], 7) for i, x in enumerate([-4.15, -2.25, 2.25, 4.15])],
+        *[box(f"w_j_{i}", [x, 5.56, 2.65], [1.02, 1.30, 0.06], 3) for i, x in enumerate([-4.15, -2.25, 2.25, 4.15])],
+        box("ws_l", [-5.36, 5.50, 0.0], [0.08, 1.15, 1.10], 3),
+        box("ws_r", [5.36, 5.50, 0.0], [0.08, 1.15, 1.10], 3),
     ]
-    save({
-        "id": "handmade_p5w15.bldg.mohalla_house_2f.a",
-        "label": "Purani Basti 2-Storey Volumetric Mohalla House",
+    add_jharokha(parts, "jhar_c", 0.0, 4.86, 2.62, 0, 2, 3, 7)
+    add_kangura_parapet(parts, 10.72, 5.28, 7.06, 9, 0, 2)
+    write_recipe({
+        "id": "handmade_p5w15.bldg.bazaar_row_wide.a",
         "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "building", "mohalla", "residential", "jaipur", "exterior", "class:structure"],
-        "materials": [
-            {"tex": "walls_gates/brick_painted_worn_a", "color": "#c98574", "roughness": 0.9, "metalness": 0.0},
-            {"tex": "heritage/fort_rubble_a", "color": "#9a7d66", "roughness": 0.92, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f0e7da", "roughness": 0.88, "metalness": 0.0},
-            {"tex": "heritage/wood_carved_haveli_a", "color": "#5f3d28", "roughness": 0.78, "metalness": 0.0},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffe8b4", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffc875", "emissiveIntensity": 1.4},
-        ],
+        "label": "Chandpole Continuous 5-Bay Bazaar Colonnade",
+        "tags": ["building", "bazaar", "jaipur", "p5w15", "class:hero"],
+        "materials": std_bldg_mats("#d47462", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "pink_plaster", "partColors": ["#c98574", "#9a7d66", "#f0e7da", "#5f3d28", "#ffe8b4"]},
-            {"name": "chuna_lime", "partColors": ["#e5dccb", "#967b65", "#f6efe4", "#5c3b26", "#ffe8b4"]},
-            {"name": "sandstone_buff", "partColors": ["#cfa67c", "#95765c", "#f0e6d8", "#5e3d28", "#ffe8b4"]},
-            {"name": "geru_aged", "partColors": ["#b56756", "#8c705b", "#e8dfd2", "#523322", "#ffe8b4"]},
+            {"name": "chandpole_pink", "matOverrides": {0: {"color": "#d67664"}}},
+            {"name": "tripolia_terracotta", "matOverrides": {0: {"color": "#c26452"}}},
+            {"name": "gangauri_ochre", "matOverrides": {0: {"color": "#d69c64", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
         ],
         "parts": parts,
     })
 
-# 4. HERO CHANDPOL GATE FORTIFIED ARCH & CHHATRI PAVILION
-def make_chandpol_pavilion():
+    # =========================================================================
+    # 4. corner_haveli_3f.a — 3-storey corner haveli with octagonal turret & marble chhatri
+    # =========================================================================
     parts = [
-        {"op": "box", "size": [2.5, 6.2, 5.0], "pos": [-3.35, 3.1, 0.0], "mat": 0},
-        {"op": "box", "size": [2.5, 6.2, 5.0], "pos": [3.35, 3.1, 0.0], "mat": 0},
-        {"op": "box", "size": [2.7, 0.65, 5.2], "pos": [-3.35, 0.325, 0.0], "mat": 1},
-        {"op": "box", "size": [2.7, 0.65, 5.2], "pos": [3.35, 0.325, 0.0], "mat": 1},
-        {"op": "box", "size": [9.2, 2.1, 4.8], "pos": [0.0, 6.85, 0.0], "mat": 0},
-        {"op": "box", "size": [9.35, 0.18, 5.0], "pos": [0.0, 7.95, 0.0], "mat": 2},
-        {"op": "box", "size": [9.4, 0.14, 0.6], "pos": [0.0, 5.85, 2.65], "mat": 1},
-        {"op": "box", "size": [9.4, 0.14, 0.6], "pos": [0.0, 5.85, -2.65], "mat": 1},
-        {"op": "box", "size": [9.2, 0.72, 0.28], "pos": [0.0, 8.38, 2.3], "mat": 0},
-        {"op": "box", "size": [9.2, 0.72, 0.28], "pos": [0.0, 8.38, -2.3], "mat": 0},
-        {"op": "cyl", "size": [0.14, 0.14, 1.3], "pos": [-0.85, 8.65, 0.0], "mat": 2, "seg": 8},
-        {"op": "cyl", "size": [0.14, 0.14, 1.3], "pos": [0.85, 8.65, 0.0], "mat": 2, "seg": 8},
-        {"op": "cyl", "size": [0.14, 0.14, 1.3], "pos": [0.0, 8.65, 0.85], "mat": 2, "seg": 8},
-        {"op": "cyl", "size": [0.14, 0.14, 1.3], "pos": [0.0, 8.65, -0.85], "mat": 2, "seg": 8},
-        {"op": "sphere", "size": [1.15], "pos": [0.0, 9.65, 0.0], "mat": 3, "seg": 12},
-        {"op": "cyl", "size": [0.08, 0.18, 0.65], "pos": [0.0, 10.95, 0.0], "mat": 4, "seg": 8},
-        {"op": "box", "size": [0.35, 0.55, 0.35], "pos": [-2.0, 4.4, 2.2], "mat": 5},
-        {"op": "box", "size": [0.35, 0.55, 0.35], "pos": [2.0, 4.4, 2.2], "mat": 5},
+        box("plinth", [0, 0.34, 0], [5.8, 0.68, 5.6], 1),
+        box("body_1f", [0, 2.14, 0], [5.64, 2.92, 5.44], 0),
+        box("body_2f", [0, 5.14, 0], [5.68, 3.08, 5.48], 0),
+        box("body_3f", [0, 8.04, 0], [5.60, 2.72, 5.40], 0),
+        box("roof_slab", [0, 9.46, 0], [5.52, 0.16, 5.32], 2),
+        # Ground-floor arched entry pol + shop window
+        box("pol_frame", [0, 1.88, 2.74], [1.96, 2.48, 0.22], 2),
+        box("pol_door", [0, 1.78, 2.78], [1.52, 2.24, 0.14], 6),
+        box("awning_f", [0, 3.24, 3.12], [4.60, 0.08, 0.96], 4, rot=[0.30, 0, 0]),
+        box("chuna_1", [0, 3.64, 0], [5.84, 0.12, 5.64], 2),
+        box("chuna_2", [0, 6.72, 0], [5.84, 0.12, 5.64], 2),
+        box("chhajja_f", [0, 9.28, 2.92], [5.92, 0.10, 0.54], 2, rot=[0.22, 0, 0]),
+        box("chhajja_r", [2.98, 9.28, 0], [0.54, 0.10, 5.72], 2, rot=[0, 0, -0.22]),
+        # Dual street-facing carved jaali windows + warm night glow
+        box("wf2_g", [-1.42, 5.18, 2.70], [0.96, 1.22, 0.10], 7),
+        box("wf2_j", [-1.42, 5.18, 2.77], [1.02, 1.28, 0.06], 3),
+        box("wf3_g", [-1.42, 8.06, 2.66], [0.96, 1.18, 0.10], 7),
+        box("wf3_j", [-1.42, 8.06, 2.73], [1.02, 1.24, 0.06], 3),
+        box("wr2_g", [2.80, 5.18, -0.95], [0.10, 1.22, 0.96], 7),
+        box("wr2_j", [2.86, 5.18, -0.95], [0.06, 1.28, 1.02], 3),
+        box("wr3_g", [2.76, 8.06, -0.95], [0.10, 1.18, 0.96], 7),
+        box("wr3_j", [2.83, 8.06, -0.95], [0.06, 1.24, 1.02], 3),
+        # Corner octagonal projecting turret
+        cyl("turret_body", [2.42, 6.50, 2.34], 0.92, 0.92, 5.60, 8, 0),
+        cyl("turret_band", [2.42, 6.72, 2.34], 0.98, 0.98, 0.14, 8, 2),
+        cyl("turret_eave", [2.42, 9.34, 2.34], 1.16, 1.04, 0.16, 8, 2),
     ]
-    save({
-        "id": "handmade_p5w15.landmark.chandpol_pavilion.a",
-        "label": "Chandpol Gate Monumental Fortified Arch Pavilion",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "landmark", "gate", "chandpol", "heritage", "exterior", "class:hero"],
-        "anchors": {"lightEmit": [0.0, 5.2, 0.0]},
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#c97b68", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a24f3e", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f5ede1", "roughness": 0.84, "metalness": 0.0},
-            {"tex": "heritage/dome_plaster_fluted_a", "color": "#f2ece2", "roughness": 0.72, "metalness": 0.0},
-            {"tex": "heritage/brass_gilded_a", "color": "#d4a43a", "roughness": 0.3, "metalness": 0.88},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffefc2", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffd486", "emissiveIntensity": 2.4},
-        ],
-        "variants": [
-            {"name": "chandpol_1727_pink", "partColors": ["#c97b68", "#a24f3e", "#f5ede1", "#f2ece2", "#d4a43a", "#ffefc2"]},
-            {"name": "chandpol_weathered", "partColors": ["#b86e5c", "#924637", "#e8dfd2", "#e8e2d6", "#c49632", "#ffefc2"]},
-        ],
-        "parts": parts,
-    })
-
-# 5. GROUNDED KOTA-STONE / RED SANDSTONE PLAZA PAVING SLAB
-def make_kota_plaza():
-    save({
-        "id": "handmade_p5w15.ground.kota_plaza.a",
-        "label": "Jaipur Kota-Stone & Red Sandstone Plaza Paver",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "ground", "plaza", "paver", "kota", "exterior", "class:ground"],
-        "materials": [
-            {"tex": "heritage/tile_court_a", "color": "#d2c4b0", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#b26352", "roughness": 0.88, "metalness": 0.0},
-        ],
-        "variants": [
-            {"name": "kota_sandstone_plaza", "partColors": ["#d2c4b0", "#b26352"]},
-            {"name": "red_sandstone_chowk", "partColors": ["#c68974", "#9e5141"]},
-            {"name": "marble_charbagh", "partColors": ["#dfd9ce", "#b8745e"]},
-        ],
-        "parts": [
-            {"op": "box", "size": [10.0, 0.10, 10.0], "pos": [0.0, 0.05, 0.0], "mat": 0},
-            {"op": "box", "size": [10.0, 0.12, 0.45], "pos": [0.0, 0.06, 4.775], "mat": 1},
-            {"op": "box", "size": [10.0, 0.12, 0.45], "pos": [0.0, 0.06, -4.775], "mat": 1},
-        ],
-    })
-
-# 6. KERBED RED-SANDSTONE BAZAAR FOOTPATH APRON
-def make_bazaar_footpath():
-    save({
-        "id": "handmade_p5w15.ground.bazaar_footpath.a",
-        "label": "Kerbed Jaipur Bazaar Sandstone Footpath Apron",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "ground", "footpath", "kerb", "bazaar", "exterior", "class:ground"],
-        "materials": [
-            {"tex": "heritage/sandstone_buff_a", "color": "#ccb698", "roughness": 0.88, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a85444", "roughness": 0.86, "metalness": 0.0},
-        ],
-        "variants": [
-            {"name": "sandstone_kerb_buff", "partColors": ["#ccb698", "#a85444"]},
-            {"name": "kota_grey_kerb", "partColors": ["#bab8b2", "#9e4f40"]},
-        ],
-        "parts": [
-            {"op": "box", "size": [8.0, 0.14, 2.1], "pos": [0.0, 0.07, -0.15], "mat": 0},
-            {"op": "box", "size": [8.0, 0.16, 0.30], "pos": [0.0, 0.08, 1.05], "mat": 1},
-        ],
-    })
-
-# 7. JAIPUR HERITAGE BAZAAR LAMP POST WITH WARM NIGHT POOL
-def make_bazaar_lantern():
-    save({
-        "id": "handmade_p5w15.light.bazaar_lantern_arch.a",
-        "label": "Chandpole Heritage Pink & Brass Bazaar Lamp Post",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "light", "lamp", "bazaar", "heritage", "exterior", "class:light"],
-        "anchors": {"lightEmit": [0.0, 4.35, 0.0]},
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#c97a68", "roughness": 0.78, "metalness": 0.0},
-            {"tex": "heritage/brass_gilded_a", "color": "#d4a43a", "roughness": 0.32, "metalness": 0.85},
-            {"tex": "lights/led_matrix_warm_a", "color": "#fff2d0", "roughness": 0.18, "metalness": 0.0, "emissive": "#ffd480", "emissiveIntensity": 2.8},
-        ],
-        "variants": [
-            {"name": "jaipur_pink_sodium", "partColors": ["#c97a68", "#d4a43a", "#fff2d0"]},
-            {"name": "chaupar_brass_warm", "partColors": ["#b56756", "#e0b246", "#fff2d0"]},
-        ],
-        "parts": [
-            {"op": "box", "size": [0.58, 0.52, 0.58], "pos": [0.0, 0.26, 0.0], "mat": 0},
-            {"op": "cyl", "size": [0.10, 0.14, 3.45], "pos": [0.0, 2.24, 0.0], "mat": 0, "seg": 8},
-            {"op": "box", "size": [0.46, 0.10, 0.46], "pos": [0.0, 3.98, 0.0], "mat": 1},
-            {"op": "box", "size": [0.36, 0.52, 0.36], "pos": [0.0, 4.29, 0.0], "mat": 2},
-            {"op": "cyl", "size": [0.04, 0.28, 0.36], "pos": [0.0, 4.72, 0.0], "mat": 0, "seg": 8},
-        ],
-    })
-
-# 8. JAIPUR WALLED CITY HERITAGE SHOP FASCIA SIGN BOARD
-def make_chandpole_board():
-    save({
-        "id": "handmade_p5w15.sign.chandpole_board.a",
-        "label": "Chandpole Bazaar Heritage Pink-and-White Shop Fascia Board",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "signage", "bazaar", "jaipur", "exterior", "class:detail"],
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#c87462", "roughness": 0.65, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#faf4ea", "roughness": 0.6, "metalness": 0.0},
-            {"tex": "lights/led_matrix_warm_a", "color": "#fff0c8", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffd88a", "emissiveIntensity": 1.8},
-        ],
-        "variants": [
-            {"name": "chandpole_marble_mart", "partColors": ["#c87462", "#faf4ea", "#fff0c8"]},
-            {"name": "chaupar_sweets_glow", "partColors": ["#b95f4e", "#faf4ea", "#fff0c8"]},
-            {"name": "gangauri_textiles", "partColors": ["#c66d5a", "#f5ede0", "#fff0c8"]},
-        ],
-        "parts": [
-            {"op": "box", "size": [3.2, 0.92, 0.14], "pos": [0.0, 0.46, 0.0], "mat": 0},
-            {"op": "box", "size": [3.04, 0.76, 0.16], "pos": [0.0, 0.46, 0.01], "mat": 1},
-            {"op": "box", "size": [2.90, 0.62, 0.17], "pos": [0.0, 0.46, 0.015], "mat": 0},
-            {"op": "box", "size": [3.10, 0.08, 0.18], "pos": [0.0, 0.90, 0.04], "mat": 2},
-        ],
-    })
-
-# 9. STEPPED JAIPUR STONE RETAINING WALL FOR NAHARGARH / KACHHI BASTI SLOPES
-def make_retaining_wall():
-    save({
-        "id": "handmade_p5w15.ground.retaining_wall.a",
-        "label": "Nahargarh Foothill Rubble-Stone Retaining Wall",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "ground", "wall", "retaining", "slope", "exterior", "class:structure"],
-        "materials": [
-            {"tex": "heritage/fort_rubble_a", "color": "#9b7e64", "roughness": 0.92, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a85644", "roughness": 0.86, "metalness": 0.0},
-        ],
-        "variants": [
-            {"name": "nahargarh_rubble", "partColors": ["#9b7e64", "#a85644"]},
-            {"name": "weathered_quartzite", "partColors": ["#8d7660", "#995140"]},
-        ],
-        "parts": [
-            {"op": "box", "size": [8.0, 1.35, 0.90], "pos": [0.0, 0.675, 0.0], "mat": 0},
-            {"op": "box", "size": [8.1, 0.18, 0.98], "pos": [0.0, 1.44, 0.0], "mat": 1},
-            {"op": "box", "size": [0.65, 1.55, 1.05], "pos": [-3.7, 0.775, 0.0], "mat": 0},
-            {"op": "box", "size": [0.65, 1.55, 1.05], "pos": [3.7, 0.775, 0.0], "mat": 0},
-        ],
-    })
-
-# 10. CHOTI CHAUPAR ROYAL KUND / FOUNTAIN CENTERPIECE
-def make_choti_chaupar_fountain():
-    save({
-        "id": "handmade_p5w15.landmark.choti_chaupar_fountain.a",
-        "label": "Choti Chaupar Royal Sandstone & Marble Kund Fountain",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "landmark", "fountain", "chaupar", "heritage", "exterior", "class:hero"],
-        "anchors": {"lightEmit": [0.0, 2.2, 0.0]},
-        "materials": [
-            {"tex": "heritage/sandstone_red_a", "color": "#ab5442", "roughness": 0.84, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f4ede2", "roughness": 0.80, "metalness": 0.0},
-            {"tex": "heritage/tile_court_a", "color": "#3d8f96", "roughness": 0.18, "metalness": 0.1, "emissive": "#1e5c64", "emissiveIntensity": 0.75},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffefc0", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffd480", "emissiveIntensity": 2.4},
-        ],
-        "variants": [
-            {"name": "chaupar_royal_kund", "partColors": ["#ab5442", "#f4ede2", "#3d8f96", "#ffefc0"]},
-        ],
-        "parts": [
-            {"op": "box", "size": [7.6, 0.45, 7.6], "pos": [0.0, 0.225, 0.0], "mat": 0},
-            {"op": "box", "size": [6.8, 0.52, 6.8], "pos": [0.0, 0.71, 0.0], "mat": 1},
-            {"op": "box", "size": [5.8, 0.16, 5.8], "pos": [0.0, 0.95, 0.0], "mat": 2},
-            {"op": "cyl", "size": [1.05, 1.35, 1.1], "pos": [0.0, 1.5, 0.0], "mat": 0, "seg": 8},
-            {"op": "cyl", "size": [0.55, 0.85, 0.85], "pos": [0.0, 2.45, 0.0], "mat": 1, "seg": 8},
-            {"op": "sphere", "size": [0.42], "pos": [0.0, 3.1, 0.0], "mat": 3, "seg": 10},
-            {"op": "box", "size": [0.36, 0.9, 0.36], "pos": [-3.2, 1.4, -3.2], "mat": 0},
-            {"op": "box", "size": [0.36, 0.9, 0.36], "pos": [3.2, 1.4, -3.2], "mat": 0},
-            {"op": "box", "size": [0.36, 0.9, 0.36], "pos": [-3.2, 1.4, 3.2], "mat": 0},
-            {"op": "box", "size": [0.36, 0.9, 0.36], "pos": [3.2, 1.4, 3.2], "mat": 0},
-            {"op": "box", "size": [0.28, 0.34, 0.28], "pos": [-3.2, 2.02, -3.2], "mat": 3},
-            {"op": "box", "size": [0.28, 0.34, 0.28], "pos": [3.2, 2.02, -3.2], "mat": 3},
-            {"op": "box", "size": [0.28, 0.34, 0.28], "pos": [-3.2, 2.02, 3.2], "mat": 3},
-            {"op": "box", "size": [0.28, 0.34, 0.28], "pos": [3.2, 2.02, 3.2], "mat": 3},
-        ],
-    })
-
-
-# 11. COMPACT 1-STOREY POL HOUSE / GALI SHOP (3.8 x 4.1 x 3.6 m)
-def make_pol_kiosk_1f():
-    parts = [
-        {"op": "box", "size": [3.8, 0.55, 3.6], "pos": [0.0, 0.275, 0.0], "mat": 1},
-        {"op": "box", "size": [3.65, 2.95, 3.45], "pos": [0.0, 1.95, 0.0], "mat": 0},
-        {"op": "box", "size": [3.76, 0.16, 3.56], "pos": [0.0, 3.48, 0.0], "mat": 2},
-        {"op": "box", "size": [3.8, 0.12, 0.55], "pos": [0.0, 3.32, 1.92], "mat": 1},
-        {"op": "box", "size": [1.45, 2.05, 0.14], "pos": [-0.55, 1.55, 1.74], "mat": 4},
-        {"op": "box", "size": [0.95, 1.35, 0.14], "pos": [0.95, 1.9, 1.74], "mat": 3},
-        {"op": "box", "size": [3.68, 0.52, 0.20], "pos": [0.0, 3.82, 1.64], "mat": 0},
-        {"op": "box", "size": [3.68, 0.52, 0.20], "pos": [0.0, 3.82, -1.64], "mat": 0},
-        {"op": "box", "size": [0.20, 0.52, 3.08], "pos": [-1.74, 3.82, 0.0], "mat": 0},
-        {"op": "box", "size": [0.20, 0.52, 3.08], "pos": [1.74, 3.82, 0.0], "mat": 0},
-    ]
-    save({
-        "id": "handmade_p5w15.bldg.pol_kiosk_1f.a",
-        "label": "Walled City Compact 1-Storey Volumetric Pol Shop",
-        "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "building", "pol", "shop", "jaipur", "exterior", "class:structure"],
-        "anchors": {"lightEmit": [0.0, 2.9, 1.85]},
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#c97e6d", "roughness": 0.89, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a25140", "roughness": 0.87, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f2e9dc", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "heritage/wood_carved_haveli_a", "color": "#613d28", "roughness": 0.78, "metalness": 0.0},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffe9b5", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffcc7a", "emissiveIntensity": 1.55},
-        ],
-        "variants": [
-            {"name": "gali_pink", "partColors": ["#c97e6d", "#a25140", "#f2e9dc", "#613d28", "#ffe9b5"]},
-            {"name": "chuna_cream", "partColors": ["#e3d9c8", "#9d5a46", "#f5ede0", "#5b3925", "#ffe9b5"]},
-            {"name": "sandstone_ochre", "partColors": ["#cfa173", "#9b603f", "#f0e6d8", "#5f3b26", "#ffe9b5"]},
-            {"name": "geru_rust", "partColors": ["#b46250", "#8a4233", "#ebe1d3", "#523220", "#ffe9b5"]},
-        ],
-        "parts": parts,
-    })
-
-# 12. 3-STOREY JAIPUR CORNER HAVELI WITH DUAL-FACE WINDOWS & JHAROKHA (5.6 x 9.6 x 5.4 m)
-def make_corner_haveli_3f():
-    parts = [
-        {"op": "box", "size": [5.6, 0.55, 5.4], "pos": [0.0, 0.275, 0.0], "mat": 1},
-        {"op": "box", "size": [5.4, 8.2, 5.2], "pos": [0.0, 4.6, 0.0], "mat": 0},
-        {"op": "box", "size": [5.52, 0.14, 5.32], "pos": [0.0, 3.4, 0.0], "mat": 2},
-        {"op": "box", "size": [5.52, 0.14, 5.32], "pos": [0.0, 6.1, 0.0], "mat": 2},
-        {"op": "box", "size": [5.56, 0.18, 5.36], "pos": [0.0, 8.75, 0.0], "mat": 2},
-        # Front projecting jharokha + 1F/3F lit windows
-        {"op": "box", "size": [1.85, 1.85, 0.65], "pos": [0.0, 4.75, 2.85], "mat": 2},
-        {"op": "box", "size": [1.05, 1.15, 0.14], "pos": [0.0, 4.78, 3.16], "mat": 4},
-        {"op": "box", "size": [1.4, 2.1, 0.14], "pos": [-1.2, 1.6, 2.62], "mat": 4},
-        {"op": "box", "size": [1.4, 2.1, 0.14], "pos": [1.2, 1.6, 2.62], "mat": 3},
-        {"op": "box", "size": [0.95, 1.35, 0.14], "pos": [-1.45, 7.4, 2.62], "mat": 4},
-        {"op": "box", "size": [0.95, 1.35, 0.14], "pos": [1.45, 7.4, 2.62], "mat": 4},
-        # Side face windows so corner views read richly from 360 degrees
-        {"op": "box", "size": [0.14, 1.35, 0.95], "pos": [2.72, 4.75, -1.1], "mat": 4},
-        {"op": "box", "size": [0.14, 1.35, 0.95], "pos": [2.72, 4.75, 1.1], "mat": 4},
-        {"op": "box", "size": [0.14, 1.35, 0.95], "pos": [2.72, 7.4, 0.0], "mat": 4},
-        # 4-sided parapet
-        {"op": "box", "size": [5.46, 0.72, 0.22], "pos": [0.0, 9.2, 2.52], "mat": 0},
-        {"op": "box", "size": [5.46, 0.62, 0.22], "pos": [0.0, 9.15, -2.52], "mat": 0},
-        {"op": "box", "size": [0.22, 0.62, 4.82], "pos": [-2.62, 9.15, 0.0], "mat": 0},
-        {"op": "box", "size": [0.22, 0.62, 4.82], "pos": [2.62, 9.15, 0.0], "mat": 0},
-    ]
-    save({
+    add_jharokha(parts, "jhar_f", 0.55, 4.76, 2.74, 0, 2, 3, 7)
+    add_kangura_parapet(parts, 5.64, 5.44, 9.46, 5, 0, 2)
+    add_chhatri_cupola(parts, "corner_chhatri", 2.42, 9.42, 2.34, 0.86, 0, 8, 9)
+    write_recipe({
         "id": "handmade_p5w15.bldg.corner_haveli_3f.a",
-        "label": "Walled City 3-Storey Volumetric Corner Haveli",
         "category": "handmade_p5w15",
-        "tags": ["handmade_p5w15", "building", "haveli", "corner", "jaipur", "exterior", "class:structure"],
-        "anchors": {"lightEmit": [0.0, 3.0, 2.6]},
-        "materials": [
-            {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#cc8270", "roughness": 0.87, "metalness": 0.0},
-            {"tex": "heritage/sandstone_red_a", "color": "#a65342", "roughness": 0.86, "metalness": 0.0},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f4ece0", "roughness": 0.85, "metalness": 0.0},
-            {"tex": "heritage/wood_carved_haveli_a", "color": "#643f2a", "roughness": 0.76, "metalness": 0.0},
-            {"tex": "lights/led_matrix_warm_a", "color": "#ffebb8", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffcf80", "emissiveIntensity": 1.65},
-        ],
+        "label": "Purani Basti 3-Storey Corner Haveli with Chhatri",
+        "tags": ["building", "haveli", "jaipur", "p5w15", "class:hero"],
+        "materials": std_bldg_mats("#d69a62", "handmade_p5w15/jaipur_ochre_haveli"),
         "variants": [
-            {"name": "haveli_pink", "partColors": ["#cc8270", "#a65342", "#f4ece0", "#643f2a", "#ffebb8"]},
-            {"name": "haveli_ochre", "partColors": ["#d1a578", "#a46845", "#f3e9db", "#623d28", "#ffebb8"]},
-            {"name": "haveli_terracotta", "partColors": ["#b86653", "#904637", "#ede2d4", "#583523", "#ffebb8"]},
-            {"name": "haveli_chuna", "partColors": ["#e4dac9", "#9e5c48", "#f6efe3", "#5b3926", "#ffebb8"]},
+            {"name": "haveli_pink", "matOverrides": {0: {"color": "#d47666", "tex": "handmade_p5w15/jaipur_pink_plaster"}}},
+            {"name": "haveli_ochre", "matOverrides": {0: {"color": "#d69c64"}}},
+            {"name": "haveli_terracotta", "matOverrides": {0: {"color": "#ba5e4a", "tex": "handmade_p5w15/jaipur_pink_plaster"}}},
+            {"name": "haveli_chuna", "matOverrides": {0: {"color": "#e2ccb0"}}},
         ],
         "parts": parts,
     })
+
+    # =========================================================================
+    # 5. mohalla_house_2f.a — Authentic Purani Basti 2-storey residential pol-house
+    # =========================================================================
+    parts = [
+        box("plinth", [0, 0.30, 0], [5.2, 0.60, 4.8], 1),
+        box("chabutra_step", [0, 0.20, 2.66], [2.40, 0.40, 0.56], 1),
+        box("body_1f", [0, 1.98, 0], [5.06, 2.76, 4.64], 0),
+        box("body_2f", [0, 4.78, 0], [5.10, 2.84, 4.68], 0),
+        box("roof_slab", [0, 6.26, 0], [5.02, 0.14, 4.60], 2),
+        # Ground floor carved timber door + side jaali window
+        box("door_frame", [-0.85, 1.66, 2.34], [1.26, 2.16, 0.16], 2),
+        box("door_leaf", [-0.85, 1.62, 2.38], [1.02, 2.02, 0.12], 6),
+        box("g_win_g", [1.25, 1.88, 2.30], [0.96, 1.12, 0.10], 7),
+        box("g_win_j", [1.25, 1.88, 2.36], [1.02, 1.18, 0.06], 3),
+        # Chuna floor band & chhajja overhang
+        box("chuna_1", [0, 3.38, 0], [5.24, 0.10, 4.82], 2),
+        box("chhajja_1", [0, 3.24, 2.58], [5.28, 0.10, 0.48], 2, rot=[0.22, 0, 0]),
+        box("chhajja_2", [0, 6.10, 2.60], [5.30, 0.10, 0.50], 2, rot=[0.22, 0, 0]),
+        # Upper floor jaali windows + warm night glow
+        box("u_win_r_g", [1.45, 4.86, 2.32], [0.92, 1.16, 0.10], 7),
+        box("u_win_r_j", [1.45, 4.86, 2.38], [0.98, 1.22, 0.06], 3),
+        box("ws_l", [-2.56, 4.80, 0], [0.08, 1.10, 0.96], 3),
+        box("ws_r", [2.56, 4.80, 0], [0.08, 1.10, 0.96], 3),
+        # Rooftop water tank (grounded ON roof_slab!)
+        cyl("roof_tank", [-1.35, 6.76, -1.25], 0.44, 0.44, 0.88, 8, 6),
+    ]
+    add_jharokha(parts, "balc", -0.82, 4.24, 2.34, 0, 2, 3, 7)
+    add_kangura_parapet(parts, 5.12, 4.70, 6.26, 5, 0, 2)
+    write_recipe({
+        "id": "handmade_p5w15.bldg.mohalla_house_2f.a",
+        "category": "handmade_p5w15",
+        "label": "Purani Basti 2-Storey Mohalla Pol-House",
+        "tags": ["building", "residential", "jaipur", "p5w15", "class:detail"],
+        "materials": std_bldg_mats("#cc7060", "handmade_p5w15/jaipur_pink_plaster"),
+        "variants": [
+            {"name": "pink_plaster", "matOverrides": {0: {"color": "#d07262"}}},
+            {"name": "chuna_lime", "matOverrides": {0: {"color": "#e4d2b8", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "sandstone_buff", "matOverrides": {0: {"color": "#d49c68", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "geru_aged", "matOverrides": {0: {"color": "#b45c4c"}}},
+        ],
+        "parts": parts,
+    })
+
+    # =========================================================================
+    # 6. pol_kiosk_1f.a — 1-storey Jaipur gali shop kiosk with striped awning & fascia
+    # =========================================================================
+    parts = [
+        box("plinth", [0, 0.26, 0], [3.9, 0.52, 3.7], 1),
+        box("body", [0, 1.98, 0], [3.76, 2.92, 3.56], 0),
+        box("roof", [0, 3.50, 0], [3.72, 0.14, 3.52], 2),
+        box("shutter_glow", [-0.55, 1.62, 1.78], [1.52, 2.12, 0.12], 7),
+        box("side_jaali", [1.02, 1.82, 1.80], [0.84, 1.06, 0.08], 3),
+        box("awning", [0, 2.86, 2.16], [3.40, 0.08, 0.88], 4, rot=[0.30, 0, 0]),
+        box("fascia", [0, 3.24, 1.84], [3.10, 0.54, 0.12], 5),
+        box("chhajja", [0, 3.44, 2.02], [3.94, 0.10, 0.42], 2, rot=[0.20, 0, 0]),
+    ]
+    add_kangura_parapet(parts, 3.80, 3.60, 3.50, 4, 0, 2)
+    write_recipe({
+        "id": "handmade_p5w15.bldg.pol_kiosk_1f.a",
+        "category": "handmade_p5w15",
+        "label": "Jaipur Gali Corner Shop Kiosk",
+        "tags": ["building", "shop", "jaipur", "p5w15", "class:detail"],
+        "materials": std_bldg_mats("#d27664", "handmade_p5w15/jaipur_pink_plaster"),
+        "variants": [
+            {"name": "gali_pink", "matOverrides": {0: {"color": "#d47664"}}},
+            {"name": "chuna_cream", "matOverrides": {0: {"color": "#e4d2b6", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "sandstone_ochre", "matOverrides": {0: {"color": "#d2965e", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "geru_rust", "matOverrides": {0: {"color": "#b85a48"}}},
+        ],
+        "parts": parts,
+    })
+
+    # =========================================================================
+    # 7. landmark.chandpol_pavilion.a — Monumental Chandpol Gate Flanking Bastion Pavilion
+    # =========================================================================
+    parts = [
+        box("plinth", [0, 0.44, 0], [9.4, 0.88, 5.9], 1),
+        # Left & right fortress piers framing a deep arched gateway portal
+        box("pier_l", [-3.05, 4.10, 0], [3.10, 6.44, 5.50], 0),
+        box("pier_r", [3.05, 4.10, 0], [3.10, 6.44, 5.50], 0),
+        box("arch_bridge", [0, 6.42, 0], [3.30, 1.80, 5.30], 0),
+        box("portal_recess", [0, 3.10, 0], [2.90, 4.84, 5.00], 6),
+        box("arch_trim_f", [0, 5.62, 2.70], [3.24, 0.22, 0.20], 2),
+        box("chuna_mid", [0, 5.84, 0], [9.48, 0.14, 5.72], 2),
+        box("chhajja_f", [0, 7.26, 3.04], [9.62, 0.14, 0.68], 2, rot=[0.22, 0, 0]),
+        box("roof_deck", [0, 7.40, 0], [9.24, 0.18, 5.54], 2),
+        # Flanking octagonal corner bastions (burj)
+        cyl("burj_l", [-4.25, 4.12, 2.35], 1.05, 1.15, 6.56, 8, 0),
+        cyl("burj_r", [4.25, 4.12, 2.35], 1.05, 1.15, 6.56, 8, 0),
+        # Carved jaali alcoves on piers
+        box("alc_l_g", [-3.05, 4.65, 2.72], [1.10, 1.38, 0.10], 7),
+        box("alc_l_j", [-3.05, 4.65, 2.79], [1.16, 1.44, 0.06], 3),
+        box("alc_r_g", [3.05, 4.65, 2.72], [1.10, 1.38, 0.10], 7),
+        box("alc_r_j", [3.05, 4.65, 2.79], [1.16, 1.44, 0.06], 3),
+    ]
+    add_kangura_parapet(parts, 9.28, 5.58, 7.40, 8, 0, 2)
+    # Triple rooftop Rajasthani marble-domed chhatris!
+    add_chhatri_cupola(parts, "ch_c", 0.0, 7.48, 0.0, 1.12, 0, 8, 9)
+    add_chhatri_cupola(parts, "ch_l", -3.15, 7.48, 0.0, 0.82, 0, 8, 9)
+    add_chhatri_cupola(parts, "ch_r", 3.15, 7.48, 0.0, 0.82, 0, 8, 9)
+    write_recipe({
+        "id": "handmade_p5w15.landmark.chandpol_pavilion.a",
+        "category": "handmade_p5w15",
+        "label": "Chandpol Gate Flanking Bastion & Triple Chhatri Pavilion",
+        "tags": ["landmark", "heritage", "jaipur", "p5w15", "class:hero"],
+        "materials": std_bldg_mats("#cf6e5c", "handmade_p5w15/jaipur_pink_plaster"),
+        "variants": [
+            {"name": "chandpol_1727_pink", "matOverrides": {0: {"color": "#d47260"}}},
+            {"name": "chandpol_weathered", "matOverrides": {0: {"color": "#bc6254"}}},
+        ],
+        "parts": parts,
+    })
+
+    # =========================================================================
+    # 8. landmark.choti_chaupar_fountain.a — HERO Choti Chaupar Royal Kund Fountain
+    # =========================================================================
+    f_mats = [
+        {"name": "kota_base", "color": "#c8c2b6", "tex": "handmade_p5w15/jaipur_kota_paver", "roughness": 0.82, "metalness": 0.0},
+        {"name": "pink_stone", "color": "#d87a6a", "tex": "handmade_p5w15/jaipur_pink_plaster", "roughness": 0.80, "metalness": 0.0},
+        {"name": "marble", "color": "#f6f2ea", "roughness": 0.35, "metalness": 0.0},
+        {"name": "water", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_kund_water", "roughness": 0.14, "metalness": 0.15, "emissive": "#1c8da6", "emissiveIntensity": 0.25},
+        {"name": "gold_uplight", "color": "#ffd88a", "roughness": 0.30, "metalness": 0.4, "emissive": "#ffb444", "emissiveIntensity": 1.1},
+        {"name": "carved_red", "color": "#a85242", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.86, "metalness": 0.0},
+    ]
+    parts = [
+        # Wide stepped octagonal Kota & red-sandstone royal kund terrace
+        cyl("step_1", [0, 0.14, 0], 4.20, 4.35, 0.28, 8, 0),
+        cyl("step_2", [0, 0.38, 0], 3.72, 3.88, 0.24, 8, 5),
+        # Outer white-marble coping rim around turquoise water pool
+        cyl("basin_rim", [0, 0.62, 0], 3.35, 3.42, 0.36, 8, 2),
+        # Shimmering turquoise octagonal water pool!
+        cyl("water_pool", [0, 0.78, 0], 3.05, 3.05, 0.12, 8, 3),
+        # Central tiered pink-sandstone & Makrana marble fountain pedestal
+        cyl("tier_1", [0, 1.08, 0], 1.55, 1.75, 0.62, 8, 1),
+        cyl("tier_1_cap", [0, 1.44, 0], 1.68, 1.60, 0.12, 8, 2),
+        cyl("tier_2", [0, 1.84, 0], 0.96, 1.15, 0.72, 8, 1),
+        cyl("lotus_bowl", [0, 2.32, 0], 1.12, 0.56, 0.30, 8, 2),
+        cyl("upper_stem", [0, 2.74, 0], 0.30, 0.42, 0.60, 8, 2),
+        sphere("lotus_finial", [0, 3.16, 0], 0.28, 4, segs=8),
+        # Sparkling turquoise-white fountain jet plume
+        cone("water_jet", [0, 3.78, 0], 0.22, 1.05, 8, 3),
+    ]
+    # 4 corner carved sandstone & marble miniature chhatri kiosks on the terrace!
+    for i, (dx, dz) in enumerate([(-2.55, -2.55), (2.55, -2.55), (-2.55, 2.55), (2.55, 2.55)]):
+        add_chhatri_cupola(parts, f"kund_ch_{i}", dx, 0.50, dz, 0.58, 1, 2, 4)
+        # Warm night uplight lantern collar
+        parts.append(cyl(f"uplight_{i}", [dx * 0.78, 0.88, dz * 0.78], 0.12, 0.14, 0.24, 6, 4))
+    write_recipe({
+        "id": "handmade_p5w15.landmark.choti_chaupar_fountain.a",
+        "category": "handmade_p5w15",
+        "label": "Choti Chaupar Royal Kund & 4-Chhatri Marble Fountain",
+        "tags": ["landmark", "fountain", "heritage", "jaipur", "p5w15", "class:hero"],
+        "materials": f_mats,
+        "variants": [
+            {"name": "chaupar_royal_kund", "matOverrides": {}},
+        ],
+        "parts": parts,
+    })
+
+    # =========================================================================
+    # 9. prop.bazaar_canopy_stall.a (NEW!) — Street-side Jaipur Bazaar Canopy Stall
+    # =========================================================================
+    parts = [
+        box("counter_base", [0, 0.42, 0], [2.40, 0.84, 1.32], 1),
+        box("counter_top", [0, 0.88, 0], [2.56, 0.08, 1.46], 2),
+        # 4 bamboo/wood canopy poles
+        box("p1", [-1.18, 1.32, -0.64], [0.08, 2.48, 0.08], 1),
+        box("p2", [1.18, 1.32, -0.64], [0.08, 2.48, 0.08], 1),
+        box("p3", [-1.18, 1.22, 0.64], [0.08, 2.28, 0.08], 1),
+        box("p4", [1.18, 1.22, 0.64], [0.08, 2.28, 0.08], 1),
+        # Sloped striped cotton canopy
+        box("canopy", [0, 2.44, 0.0], [2.76, 0.08, 1.88], 4, rot=[0.16, 0, 0]),
+        # Goods baskets (marigold / spices / textiles) + warm hanging night bulb!
+        cyl("basket_1", [-0.68, 1.06, 0.12], 0.30, 0.22, 0.28, 8, 9),
+        cyl("basket_2", [0.02, 1.06, 0.12], 0.30, 0.22, 0.28, 8, 0),
+        cyl("basket_3", [0.72, 1.06, 0.12], 0.30, 0.22, 0.28, 8, 2),
+        sphere("hanging_bulb", [0.0, 2.16, 0.25], 0.10, 7, segs=6),
+    ]
+    write_recipe({
+        "id": "handmade_p5w15.prop.bazaar_canopy_stall.a",
+        "category": "handmade_p5w15",
+        "label": "Chandpole Street Bazaar Striped Canopy Stall",
+        "tags": ["market", "prop", "bazaar", "jaipur", "p5w15", "class:detail"],
+        "materials": std_bldg_mats("#d27462", "handmade_p5w15/jaipur_pink_plaster"),
+        "variants": [
+            {"name": "textile_saffron", "matOverrides": {}},
+            {"name": "spice_terracotta", "matOverrides": {9: {"color": "#d65a2a"}}},
+        ],
+        "parts": parts,
+    })
+
+    # =========================================================================
+    # 10. ground.kota_plaza.a — Honed Kota stone & red sandstone plaza apron
+    # =========================================================================
+    write_recipe({
+        "id": "handmade_p5w15.ground.kota_plaza.a",
+        "category": "handmade_p5w15",
+        "label": "Jaipur Kota & Red Sandstone Chowk Plaza Slab",
+        "tags": ["ground", "plaza", "jaipur", "p5w15", "class:default"],
+        "materials": [
+            {"name": "kota", "color": "#d4d0c6", "tex": "handmade_p5w15/jaipur_kota_paver", "roughness": 0.84, "metalness": 0.0},
+            {"name": "border", "color": "#b85c4a", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.88, "metalness": 0.0},
+        ],
+        "variants": [
+            {"name": "kota_sandstone_plaza", "matOverrides": {}},
+            {"name": "red_sandstone_chowk", "matOverrides": {0: {"color": "#c87864"}}},
+            {"name": "marble_charbagh", "matOverrides": {0: {"color": "#ebe4d8"}}},
+        ],
+        "parts": [
+            box("slab", [0, 0.05, 0], [9.6, 0.10, 9.6], 0),
+            box("trim_n", [0, 0.06, -4.85], [10.0, 0.12, 0.30], 1),
+            box("trim_s", [0, 0.06, 4.85], [10.0, 0.12, 0.30], 1),
+            box("trim_w", [-4.85, 0.06, 0], [0.30, 0.12, 9.4], 1),
+            box("trim_e", [4.85, 0.06, 0], [0.30, 0.12, 9.4], 1),
+        ],
+    })
+
+    # =========================================================================
+    # 11. ground.bazaar_footpath.a — Raised sandstone bazaar footpath + Jaipur pink kerb
+    # =========================================================================
+    write_recipe({
+        "id": "handmade_p5w15.ground.bazaar_footpath.a",
+        "category": "handmade_p5w15",
+        "label": "Jaipur Bazaar Raised Sandstone Footpath & Pink Kerb",
+        "tags": ["ground", "footpath", "jaipur", "p5w15", "class:default"],
+        "materials": [
+            {"name": "paver", "color": "#d6ccbc", "tex": "handmade_p5w15/jaipur_kota_paver", "roughness": 0.85, "metalness": 0.0},
+            {"name": "kerb", "color": "#cc6e5e", "tex": "handmade_p5w15/jaipur_pink_plaster", "roughness": 0.86, "metalness": 0.0},
+        ],
+        "variants": [
+            {"name": "sandstone_kerb_buff", "matOverrides": {}},
+            {"name": "kota_grey_kerb", "matOverrides": {0: {"color": "#b8c0bc"}}},
+        ],
+        "parts": [
+            box("walkway", [0, 0.07, 0], [8.0, 0.14, 2.12], 0),
+            box("kerb_front", [0, 0.08, 1.13], [8.0, 0.16, 0.18], 1),
+            box("kerb_back", [0, 0.08, -1.13], [8.0, 0.16, 0.18], 1),
+        ],
+    })
+
+    # =========================================================================
+    # 12. ground.retaining_wall.a — Nahargarh foothill rubble retaining wall
+    # =========================================================================
+    write_recipe({
+        "id": "handmade_p5w15.ground.retaining_wall.a",
+        "category": "handmade_p5w15",
+        "label": "Nahargarh Foothill Dressed Rubble Retaining Wall",
+        "tags": ["ground", "retaining", "jaipur", "p5w15", "class:default"],
+        "materials": [
+            {"name": "rubble", "color": "#a8765c", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.92, "metalness": 0.0},
+            {"name": "cap", "color": "#d8c2a2", "roughness": 0.86, "metalness": 0.0},
+        ],
+        "variants": [
+            {"name": "nahargarh_rubble", "matOverrides": {}},
+            {"name": "weathered_quartzite", "matOverrides": {0: {"color": "#948474"}}},
+        ],
+        "parts": [
+            box("wall_base", [0, 0.40, 0], [8.0, 0.80, 1.04], 0),
+            box("wall_upper", [0, 1.08, -0.06], [7.9, 0.64, 0.84], 0),
+            box("coping", [0, 1.46, -0.06], [8.1, 0.14, 0.96], 1),
+        ],
+    })
+
+    # =========================================================================
+    # 13. light.bazaar_lantern_arch.a — Ornate Jaipur Pink Heritage Bazaar Streetlamp
+    # =========================================================================
+    write_recipe({
+        "id": "handmade_p5w15.light.bazaar_lantern_arch.a",
+        "category": "handmade_p5w15",
+        "label": "Jaipur Heritage Pink Bazaar Sodium Streetlamp",
+        "tags": ["light", "street", "jaipur", "p5w15", "class:default"],
+        "materials": [
+            {"name": "post", "color": "#c86254", "tex": "handmade_p5w15/jaipur_pink_plaster", "roughness": 0.72, "metalness": 0.15},
+            {"name": "brass", "color": "#d4a444", "roughness": 0.35, "metalness": 0.75},
+            {"name": "lantern_glow", "color": "#ffdf9e", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffb040", "emissiveIntensity": 2.4},
+        ],
+        "variants": [
+            {"name": "jaipur_pink_sodium", "matOverrides": {}},
+            {"name": "chaupar_brass_warm", "matOverrides": {0: {"color": "#a45042"}}},
+        ],
+        "parts": [
+            box("plinth", [0, 0.28, 0], [0.56, 0.56, 0.56], 0),
+            cyl("shaft", [0, 2.26, 0], 0.08, 0.14, 3.40, 8, 0),
+            cyl("collar", [0, 4.02, 0], 0.22, 0.14, 0.16, 8, 1),
+            cyl("glass_lantern", [0, 4.34, 0], 0.20, 0.17, 0.52, 6, 2),
+            cone("chhatri_cap", [0, 4.74, 0], 0.28, 0.32, 6, 0),
+        ],
+    })
+
+    # =========================================================================
+    # 14. sign.chandpole_board.a — Iconic Jaipur Pink-Ground Illuminated Bazaar Signboard
+    # =========================================================================
+    write_recipe({
+        "id": "handmade_p5w15.sign.chandpole_board.a",
+        "category": "handmade_p5w15",
+        "label": "Chandpole Heritage Pink-and-White Illuminated Shop Sign",
+        "tags": ["signage", "bazaar", "jaipur", "p5w15", "class:detail"],
+        "materials": [
+            {"name": "frame", "color": "#b85448", "roughness": 0.75, "metalness": 0.1},
+            {"name": "face", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_sign_fascia", "roughness": 0.55, "metalness": 0.0, "emissive": "#ffba78", "emissiveIntensity": 1.8},
+            {"name": "post", "color": "#483834", "roughness": 0.70, "metalness": 0.5},
+        ],
+        "variants": [
+            {"name": "chandpole_marble_mart", "matOverrides": {}},
+            {"name": "chaupar_sweets_glow", "matOverrides": {1: {"emissive": "#ffc868"}}},
+            {"name": "gangauri_textiles", "matOverrides": {0: {"color": "#a84c42"}}},
+        ],
+        "parts": [
+            cyl("leg_l", [-1.25, 1.30, 0], 0.05, 0.06, 2.60, 6, 2),
+            cyl("leg_r", [1.25, 1.30, 0], 0.05, 0.06, 2.60, 6, 2),
+            box("board_frame", [0, 2.95, 0], [3.20, 0.96, 0.16], 0),
+            box("board_face_f", [0, 2.95, 0.09], [3.04, 0.82, 0.04], 1),
+            box("board_face_b", [0, 2.95, -0.09], [3.04, 0.82, 0.04], 1),
+        ],
+    })
+
 
 if __name__ == "__main__":
-    make_bazaar_shop_2f()
-    make_bazaar_haveli_3f()
-    make_mohalla_house_2f()
-    make_chandpol_pavilion()
-    make_kota_plaza()
-    make_bazaar_footpath()
-    make_bazaar_lantern()
-    make_chandpole_board()
-    make_retaining_wall()
-    make_choti_chaupar_fountain()
-    make_pol_kiosk_1f()
-    make_corner_haveli_3f()
+    print("Building 14 upgraded Jaipur architectural recipes in handmade_p5w15/ ...")
+    build_all()
+    print("DONE building 14 recipes.")

@@ -220,3 +220,27 @@ Chunk `c11_14` (`x = 400..800 m`, `z = 1600..2000 m`) anchors Jaipur's western w
   - Primary facades: Jaipur Terracotta Pink (`c01`/`c02`), Aged Geru Ochre (`c05`), Warm Chuna Buff (`c08`), and Monsoon-Weathered Sandstone (`c12`), paired with crisp white lime-plaster (`chuna`) drip bands and dark maroon/sandstone plinths.
   - Night palette: Warm 2700K sodium-amber heritage streetlamps (`bazaar_lantern_arch.a`) casting ground pools, paired with warm amber interior window emissives across 2- and 3-storey facades.
   - Street-life debt duties: In-situ `micro_details.bundle.*`, `market.cart.*`, and `kitchen_bath.bath.*` ensembles grounded along Chandpole Bazaar, Purani Basti, Choti Chaupar, and Gangauri Bazaar.
+
+## Round 2 Quality Overhaul (Textures, Architecture, Street Life & 100% Vision PASS)
+
+Following the owner's quality review of Round 1, Round 2 overhauled all `handmade_p5w15` architectural recipes, textures, street density, and remaining visual defects:
+
+1. **8 Custom 512×512 Jaipur PBR Textures (`public/assets/objects/tex/handmade_p5w15/*.png`):**
+   - `jaipur_pink_plaster.png` (authentic lime-plaster stucco with subtle masonry courses)
+   - `jaipur_ochre_haveli.png` (warm sandstone-ochre haveli facade plaster)
+   - `jaipur_jaali_screen.png` (perforated Rajasthani carved sandstone lattice)
+   - `jaipur_awning_stripe.png` (Jaipur bazaar striped canvas awning)
+   - `jaipur_sign_fascia.png` (iconic pink-and-white Jaipur bazaar fascia signboard)
+   - `jaipur_carved_plinth.png` (dressed red sandstone ashlar plinth)
+   - `jaipur_kund_water.png` (shimmering turquoise-blue stepped kund water)
+   - `jaipur_kota_paver.png` (honed Kota stone courtyard & plaza flagstones)
+2. **14 Upgraded Volumetric Jaipur Architectural Recipes (`handmade_p5w15`, 0 errors / 0 warnings in `qa_objects.py`):**
+   - Upgraded all 12 Round-1 recipes with PBR textures, arched veranda colonnades, striped canvas awnings, pink-and-white fascia signboards, carved sandstone chhajjas, projecting bangaldar jharokha balconies, perforated jaali screens, crenellated kangura merlon parapets with white chuna coping, and marble-domed rooftop chhatri cupolas.
+   - Added 2 new recipes: `handmade_p5w15.bldg.bazaar_row_wide.a` (10.8m 5-bay continuous bazaar colonnade row closing street-wall gaps on wide footprints) and `handmade_p5w15.prop.bazaar_canopy_stall.a` (lively striped-canopy street stalls).
+   - Replaced the legacy roundabout island at Choti Chaupar (`c11_14`) with `handmade_p5w15.landmark.choti_chaupar_fountain.a` (stepped Kota plinth, Makrana marble coping, shimmering turquoise kund water, and red-sandstone lotus centerpiece).
+3. **Improved Ground & Road Continuity (`9,956` placements, `qa_zones.py` 0 errors):**
+   - Grounded road segments increased to **4,045** (`3,603` kept + `442` gently nudged; `roads_dropped_overlap` reduced from `260` -> `163`, G4 coverage 99–100%).
+   - `grade_z20.py`: **road `Bmid=0.00%` (0/3,930), `Fmid=0.03%` (1/3,930), root `B=0.26%` (3/1,164), root `F=0.17%` (2/1,164)**.
+4. **Native Vision Re-Verification (`162/162` PASS = `100.0%`):**
+   - Re-captured all 10 `640×360` `TIER=low` `RD=420` before/after showcase frames plus all 5 Round-1 failed views (`kb_dhaba_basin_balti` ×3, `ix_gangauri_choti_day`, `sk_out_east_night`) and 3 additional street/market/water closeups, inspecting every PNG with native vision (`view_file`).
+   - All 5 Round-1 defects are resolved; `fleet/part5/w15/vision-ledger.jsonl` now stands at **162/162 PASS (100.0%)**.

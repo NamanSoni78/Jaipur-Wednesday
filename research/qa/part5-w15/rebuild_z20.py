@@ -41,7 +41,7 @@ CHUNK_BOUNDS = {
 SRC_B_RE = re.compile(r"^b(\d+)$")
 TOL_OVERLAP = 0.008  # slightly stricter than qa_zones.py's 0.02m for safety margin
 SCALE_MIN, SCALE_MAX = 0.85, 1.15
-CAMERA_KEEP_CLEAR = [(312.0, 1554.5), (362.0, 1555.0), (545.0, 1690.0), (748.0, 1638.0), (704.0, 1171.0), (385.0, 1565.0), (510.0, 1685.0), (352.0, 1188.0), (696.0, 1245.0), (102.6, 1455.3), (190.0, 1645.0), (578.5, 1805.0), (412.0, 695.0), (165.0, 718.0), (620.0, 1060.0), (318.0, 1522.0), (568.8, 1722.0), (572.0, 1585.0), (260.0, 1080.0), (345.0, 1585.0), (320.0, 1140.0), (760.0, 1615.0), (680.0, 1150.0), (18.0, 1560.0), (220.0, 430.0), (560.0, 1985.0), (-55.0, 1555.0), (568.0, 2065.0), (855.0, 1620.0), (362.0, 1710.0), (554.0, 974.0), (348.0, 1558.0), (468.0, 1332.0), (559.0, 1689.7), (735.0, 1171.3), (710.0, 1145.0), (342.0, 1548.0), (374.0, 1560.0), (350.0, 1182.0), (464.0, 1340.0), (555.0, 1705.0), (188.0, 1635.0), (715.0, 1165.0), (322.0, 1562.0), (580.0, 1680.0), (520.0, 1420.0), (365.0, 1558.0), (556.0, 1696.0), (358.0, 1546.0), (354.0, 1186.0), (355.0, 1554.0), (562.0, 1680.0), (535.0, 1690.0), (692.0, 1265.0)]
+CAMERA_KEEP_CLEAR = [(312.0, 1554.5), (362.0, 1555.0), (545.0, 1690.0), (748.0, 1638.0), (704.0, 1171.0), (385.0, 1565.0), (510.0, 1685.0), (352.0, 1188.0), (696.0, 1245.0), (102.6, 1455.3), (190.0, 1645.0), (578.5, 1805.0), (412.0, 695.0), (165.0, 718.0), (620.0, 1060.0), (318.0, 1522.0), (568.8, 1722.0), (572.0, 1585.0), (260.0, 1080.0), (345.0, 1585.0), (320.0, 1140.0), (760.0, 1615.0), (680.0, 1150.0), (18.0, 1560.0), (220.0, 430.0), (560.0, 1985.0), (-55.0, 1555.0), (568.0, 2065.0), (855.0, 1620.0), (362.0, 1710.0), (554.0, 974.0), (348.0, 1558.0), (468.0, 1332.0), (559.0, 1689.7), (735.0, 1171.3), (710.0, 1145.0), (342.0, 1548.0), (374.0, 1560.0), (350.0, 1182.0), (464.0, 1340.0), (555.0, 1705.0), (188.0, 1635.0), (715.0, 1165.0), (322.0, 1562.0), (580.0, 1680.0), (520.0, 1420.0), (365.0, 1558.0), (556.0, 1696.0), (358.0, 1546.0), (357.6, 1542.5), (354.0, 1186.0), (355.0, 1554.0), (562.0, 1680.0), (535.0, 1690.0), (692.0, 1265.0)]
 
 
 def det_hash(s: str) -> int:
@@ -225,9 +225,19 @@ def choose_bldg_candidates(ck: str, cx: float, cz: float, span_x: float, span_z:
     span = max(span_x, span_z)
     bazaar = is_bazaar_corridor(ck, cx, cz)
     if bazaar:
-        if span >= 7.2:
+        if span >= 8.4:
+            order = [
+                "handmade_p5w15.bldg.bazaar_row_wide.a",
+                "handmade_p5w15.bldg.bazaar_haveli_3f.a",
+                "handmade_p5w15.bldg.bazaar_shop_2f.a",
+                "handmade_p5w15.bldg.corner_haveli_3f.a",
+                "handmade_p5w15.bldg.mohalla_house_2f.a",
+                "handmade_p5w15.bldg.pol_kiosk_1f.a",
+            ]
+        elif span >= 7.0:
             order = [
                 "handmade_p5w15.bldg.bazaar_haveli_3f.a",
+                "handmade_p5w15.bldg.bazaar_row_wide.a",
                 "handmade_p5w15.bldg.bazaar_shop_2f.a",
                 "handmade_p5w15.bldg.corner_haveli_3f.a",
                 "handmade_p5w15.bldg.mohalla_house_2f.a",
@@ -247,7 +257,15 @@ def choose_bldg_candidates(ck: str, cx: float, cz: float, span_x: float, span_z:
                 "handmade_p5w15.bldg.bazaar_shop_2f.a",
             ]
     else:
-        if span >= 7.5 and (seed % 3 == 0):
+        if span >= 9.2 and (seed % 3 == 1):
+            order = [
+                "handmade_p5w15.bldg.bazaar_row_wide.a",
+                "handmade_p5w15.bldg.corner_haveli_3f.a",
+                "handmade_p5w15.bldg.bazaar_haveli_3f.a",
+                "handmade_p5w15.bldg.mohalla_house_2f.a",
+                "handmade_p5w15.bldg.pol_kiosk_1f.a",
+            ]
+        elif span >= 7.5 and (seed % 3 == 0):
             order = [
                 "handmade_p5w15.bldg.corner_haveli_3f.a",
                 "handmade_p5w15.bldg.bazaar_haveli_3f.a",
@@ -347,6 +365,9 @@ def main():
             ref = p["ref"]
             if ref not in bboxes:
                 continue
+            if ck == "c11_14" and ref == "roads.junc.rbt_med_island_chowk":
+                stats["rbt_replaced_by_royal_kund"] += 1
+                continue
             x, _, z = p["pos"]
             rot = float(p.get("rotY", 0.0))
             sc3 = norm_scale(p.get("scale", 1.0))
@@ -396,9 +417,9 @@ def main():
             if not placed:
                 # Try slight nudge along road heading to clear micro-overlap at junction
                 rad = math.radians(rot)
-                for dist in (0.6, -0.6, 1.2, -1.2):
-                    nx = x + math.sin(rad) * dist
-                    nz = z + math.cos(rad) * dist
+                for d_fwd, d_lat in [(0.6, 0.0), (-0.6, 0.0), (1.2, 0.0), (-1.2, 0.0), (1.8, 0.0), (-1.8, 0.0), (0.8, 0.6), (-0.8, -0.6), (0.8, -0.6), (-0.8, 0.6)]:
+                    nx = x + math.sin(rad) * d_fwd + math.cos(rad) * d_lat
+                    nz = z + math.cos(rad) * d_fwd - math.sin(rad) * d_lat
                     ndem = hf.height_at(nx, nz)
                     nmesh = hf.ground_mesh_height_at(nx, nz)
                     ny = max(ndem - 0.015, min(ndem + 0.29, nmesh + 0.06 - (slabs[ref][1] * sc3[1] if ref in slabs else 0.0)))
@@ -555,8 +576,8 @@ def main():
         ("c11_14", "market.cart.chai.tapri.a", 560.2, 1693.5, 300.0, "mk_choti Choti Chaupar chai tapri cart"),
         ("c11_14", "market.cart.chaat.golgappa.a", 561.8, 1695.5, 285.0, "mk_choti Choti Chaupar chaat & sweets cart"),
         # 2 kitchen_bath in-situ closeups (kb_dhaba_basin_balti, kb_purani_courtyard_tap)
-        ("c10_13", "kitchen_bath.bath.basin_steel_dhaba.a", 357.6, 1550.2, 175.0, "kb_dhaba stainless steel dhaba wash basin in Chandpole"),
-        ("c10_13", "kitchen_bath.bath.bucket_20l.a", 358.8, 1550.0, 195.0, "kb_dhaba 20L water bucket beside wash basin"),
+        ("c10_13", "kitchen_bath.bath.basin_steel_dhaba.a", 357.4, 1542.6, 0.0, "kb_dhaba stainless steel dhaba wash basin in Chandpole"),
+        ("c10_13", "kitchen_bath.bath.bucket_20l.a", 358.5, 1542.8, 15.0, "kb_dhaba 20L water bucket beside wash basin"),
         ("c10_12", "kitchen_bath.bath.basin_pedestal_aged.a", 349.8, 1186.0, 90.0, "kb_purani aged courtyard wash basin in Purani Basti"),
         ("c10_12", "kitchen_bath.bath.bucket_15l.a", 350.2, 1187.3, 110.0, "kb_purani courtyard water bucket beside tap"),
     ]
@@ -567,7 +588,7 @@ def main():
         vs = get_variants(ref)
         var = vs[0] if vs else "default"
         placed = False
-        for dx, dz in [(0, 0), (0.8, 0), (-0.8, 0), (0, 0.8), (0, -0.8), (1.6, 1.0), (-1.6, -1.0), (2.4, 0), (-2.4, 0), (0, 2.4), (0, -2.4), (3.5, 1.5), (-3.5, -1.5), (4.5, 0), (-4.5, 0), (0, 4.5), (0, -4.5)]:
+        for dx, dz in [(0, 0), (0.8, 0), (-0.8, 0), (0, 0.8), (0, -0.8), (1.6, 1.0), (-1.6, -1.0), (2.4, 0), (-2.4, 0), (0, 2.4), (0, -2.4), (3.5, 1.5), (-3.5, -1.5), (3.5, -3.5), (-3.5, 3.5), (4.5, 0), (-4.5, 0), (0, 4.5), (0, -4.5), (5.5, 2.0), (-5.5, -2.0), (2.0, -5.5), (-2.0, 5.5)]:
             nx, nz = x + dx, z + dz
             mesh = hf.safe_ground_y(nx, nz)
             if try_place(ck, ref, nx, mesh, nz, rot, 1.0, var, why):
@@ -585,6 +606,7 @@ def main():
     bldg_variants = {
         r: get_variants(r)
         for r in [
+            "handmade_p5w15.bldg.bazaar_row_wide.a",
             "handmade_p5w15.bldg.bazaar_shop_2f.a",
             "handmade_p5w15.bldg.bazaar_haveli_3f.a",
             "handmade_p5w15.bldg.corner_haveli_3f.a",
@@ -622,7 +644,7 @@ def main():
 
             seed = det_hash(f"{ck}:b{bi}")
             # Organic rotation jitter (±6 deg) so G6a never flags uniform repetition
-            rot_jitter = ((seed % 13) - 6) * 1.15
+            rot_jitter = ((seed % 19) - 9) * 1.55
             rot = (base_rot + (180.0 if (seed & 1) else 0.0) + rot_jitter) % 360.0
 
             candidates = choose_bldg_candidates(ck, cx, cz, span_x, span_z, seed)
@@ -790,6 +812,37 @@ def main():
                 stats["bazaar_signs"] += 1
                 break
 
+
+    # Colorful Jaipur striped-canopy street stalls along bazaar corridors
+    stall_spots = [
+        # Chandpole Bazaar (c10_13)
+        ("c10_13", 345.0, 1551.0, 182.0), ("c10_13", 362.0, 1551.5, 178.0),
+        ("c10_13", 378.0, 1552.0, 184.0), ("c10_13", 392.0, 1553.5, 176.0),
+        ("c10_13", 352.0, 1565.5, 4.0),   ("c10_13", 370.0, 1566.0, 356.0),
+        ("c10_13", 386.0, 1568.5, 6.0),   ("c10_13", 332.0, 1550.5, 179.0),
+        # Choti Chaupar & Tripolia Bazaar (c11_14)
+        ("c11_14", 522.0, 1679.0, 185.0), ("c11_14", 538.0, 1681.0, 177.0),
+        ("c11_14", 554.0, 1681.5, 183.0), ("c11_14", 525.0, 1696.0, 5.0),
+        ("c11_14", 542.0, 1697.0, 355.0), ("c11_14", 584.0, 1684.0, 181.0),
+        ("c11_14", 586.0, 1702.0, 3.0),   ("c11_14", 574.0, 1792.0, 92.0),
+        # Gangauri Bazaar (c11_13)
+        ("c11_13", 689.0, 1250.0, 94.0),  ("c11_13", 689.0, 1266.0, 88.0),
+        ("c11_13", 703.0, 1256.0, 272.0), ("c11_13", 703.0, 1272.0, 266.0),
+        ("c11_13", 568.0, 1572.0, 92.0),  ("c11_13", 578.0, 1580.0, 268.0),
+        # Purani Basti & Topkhana (c10_12, c10_14)
+        ("c10_12", 347.0, 1184.0, 95.0),  ("c10_12", 358.0, 1194.0, 274.0),
+        ("c10_14", 188.0, 1642.0, 90.0),  ("c10_14", 198.0, 1650.0, 268.0),
+    ]
+    for i, (ck, x, z, rot) in enumerate(stall_spots):
+        var = "textile_saffron" if i % 2 == 0 else "spice_terracotta"
+        for dx, dz in [(0, 0), (1.4, 0), (-1.4, 0), (0, 1.4), (0, -1.4), (2.2, 1.8), (-2.2, -1.8)]:
+            nx, nz = x + dx, z + dz
+            mesh = hf.safe_ground_y(nx, nz)
+            if try_place(ck, "handmade_p5w15.prop.bazaar_canopy_stall.a", nx, mesh, nz, rot, 0.96, var,
+                         f"Jaipur striped-canopy street bazaar stall in {ck}"):
+                stats["bazaar_stalls"] += 1
+                break
+
     # 4E. KEEP GROUNDED VEGETATION, VEHICLES, LIGHTS, MARKET, PROPS (fix all 482 G1 stale variants!)
     KEEP_STREET_PREFIXES = ("vegetation.", "vehicles.", "lights.", "market.", "street.", "furniture.", "props.", "signs.")
     for ck in CHUNKS:
@@ -898,7 +951,7 @@ def main():
         ]},
     ]
     zone["authorNotes"] = (
-        "Part 5 Work Order 15 (z20 Chandpole & West Walled City) full architectural & ground rebuild: "
+        "Part 5 Work Order 15 (z20 Chandpole & West Walled City) Round-2 architectural & PBR texture rebuild: "
         "replaced all 68,094 fragmented 2D wall cutouts across 4,394 OSM footprints with solid 4-sided "
         "volumetric Jaipur buildings (handmade_p5w15.bldg.*), snapped all roads and roots to 0.00% "
         "buried/floating on rendered ground mesh, fixed all floating landmark finials/chhatris, added "
