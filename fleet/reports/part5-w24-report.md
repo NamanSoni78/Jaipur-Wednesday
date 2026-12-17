@@ -115,3 +115,29 @@ All `10` BEFORE pairs (`30` PNGs under `research/qa/part5-w24/before/`) were cap
 - `node node_modules/typescript/bin/tsc --noEmit` -> **PASS (0 errors)**.
 - `python3 research/qa/part5-w24/grade_z29.py` -> **PASS**: `BurC 8/7716 (0.10%)`, `FltC 77/7716 (1.00%)`, `RtBur 4/14289 (0.03%)`, `RtFlt 68/14289 (0.48%)`.
 - `node node_modules/next/dist/bin/next build --webpack` -> **PASS**.
+
+---
+
+## 9. Pass 5 Quality Overhaul (Owner Feedback Response)
+
+In response to owner feedback rejecting prior visual quality, Pass 5 overhauled the `handmade_z29` building library, cleaned all 15 chunks of floating/orphan clutter, refined sub-chunk ground materials, and re-captured & natively vision-verified every single frame (**164 / 164 PASS**):
+
+### What Changed in Pass 5
+- **33 / 33 `handmade_z29` Recipes Upgraded:** Preserved full `lod1`/`lod2` architectural geometry (window frames, cornices, plinths, parapets, night window emissives) within 95% of spec triangle caps; rebuilt `handmade_z29.craft.cargo_godown_sm` (`lod0`: 48 -> 264 tris with warm night clerestory glow); removed 16 orphan roof chhatri pillars from `handmade_z29.hero.amrapali_museum` `lod1`/`lod2`; rebuilt `public/assets/objects/index.json`.
+- **15-Chunk Clutter & Sightline Cleanup:** Removed **104** unsupported/floating rooftop props (including the floating drum in `c5_17` visible on `st01`), removed **103** lonely wall stubs, cleared 2 intrusive road slabs at Amrapali Museum and 3 foreground sightline blockers, and added 9 grounded forecourt planters, marigold beds, and lanterns.
+- **Ground Surface Variety (`zone.json`):** Refined `groundOverrides` across sub-chunks with dressed Jaipur sandstone, Kota stone, urban asphalt, interlocking concrete pavers, and park turf around Sagar Lake ghat.
+- **Camera Reframing & 164/164 Fresh Captures:** Reframed `lm03_sagar_lake_ghat` (west-side hero view, 0 blockers) and `lm06_full_gospel_church` (sandstone toran arch + church facade); re-captured all 72 cameras (**164 / 164** fresh PNGs, re-capturing `debt02`, `debt04`, `st08_day`, and `cu10` until fully settled); natively inspected and approved **164 / 164** frames in `fleet/part5/w24/vision-ledger.jsonl`.
+
+### Final Pass 5 §8 Gate Verification
+- `python3 tools/part2/qa_zones.py --zone z29` -> **30,515 placements — PASS (0 errors)**, 148 warnings (G0: 0, G1: 0, G2: 0 err / 102 warn, G3: 0, G4: 0 err / 42 warn, G5: 0, G6: 0).
+- `python3 tools/objects/qa_objects.py --category handmade_z29` -> **33 recipes — PASS (0 errors, 0 warnings)**.
+- `python3 tools/objects/qa_objects.py --category handmade_p5w24` -> **6 recipes — PASS (0 errors, 0 warnings)**.
+- `python3 research/qa/part5-w24/grade_z29.py` -> **PASS**:
+  - Total placements: `30,515` (`7,714` road slabs, `14,141` roots)
+  - Slab `buried_center`: **8 / 7,714 (0.10%)**
+  - Slab `floating_center`: **77 / 7,714 (1.00%)**
+  - Root `buried` (`<-12cm`): **4 / 14,141 (0.03%)**
+  - Root `floating` (`>+18cm`): **68 / 14,141 (0.48%)**
+- `npx tsc --noEmit` -> **PASS (0 errors)**.
+- `npx next build --webpack` -> **PASS** (compiled cleanly + TypeScript passed).
+- Native Vision Ledger (`fleet/part5/w24/vision-ledger.jsonl`) -> **164 / 164 distinct Pass 5 frames PASS**.

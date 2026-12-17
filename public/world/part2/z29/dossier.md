@@ -570,3 +570,19 @@ Following the V0.21 engine rollout (WASM geometry core, BC7 textures, multi-mate
    - Resolved all `3,414` Part-4 AABB overlap errors (`G3a -> 0`) and `1,971` outdated V0.20 variant errors (`G1 -> 0`) while preserving `97.2%` G2 building coverage, `100%` G4 interior road coverage, and `0` G6 heuristic warnings (`qa_zones.py --zone z29`: **30,774 placements — PASS, 0 errors**).
 3. **Lived-In Micro-Detail & Part-4 Debt Deployment:**
    - Deployed `212` grounded `micro_details` bundles across all 15 chunks (up from `0` in V0.21: shopfront wear, gali utility walls, jugaad electrical corners, pavement drain grates, monsoon downpipe aprons, leaking AC units, and chulha walls) alongside `189` `handmade_p5w24` craft and airport placements, plus verified foreground ensembles for `kitchen_bath`, `micro_details`, and `market` closeups.
+
+### Pass 5 Quality Overhaul (Architecture, Grounding & 164/164 Vision Re-Verification)
+Following owner feedback demanding higher architectural density and visual cleanliness across `z29`, a full Pass 5 rebuild was executed:
+1. **All 33 `handmade_z29` Recipes Upgraded (`qa_objects.py`: 33/33 PASS, 0 errors, 0 warnings):**
+   - Preserved full architectural `lod1`/`lod2` detail (window frames, cornices, plinths, roof parapets, chhajjas, balconies, and night window emissives) up to 95% of `BUDGETS` caps so mid- and far-distance buildings no longer collapse into blank boxes.
+   - Rebuilt `handmade_z29.craft.cargo_godown_sm` `lod0` from 48 -> 264 triangles with warm night clerestory glow, structural bays, and rolling cargo shutters.
+   - Removed 16 orphan roof chhatri pillars from `handmade_z29.hero.amrapali_museum` `lod1`/`lod2` that were detaching at distance.
+2. **15-Chunk Physical & Sightline Polish (`qa_zones.py`: 30,515 placements — PASS, 0 errors):**
+   - Removed **104** unsupported/floating rooftop props across all 15 chunks (including the floating drum in `c5_17` visible on Station Road `st01`).
+   - Removed **103** isolated/lonely wall stubs that fragmented streetscapes.
+   - Cleared 2 intrusive road slabs encroaching on the Amrapali Museum forecourt (`c8_18`) and 3 foreground sightline blockers, adding 9 grounded forecourt planters, marigold beds, and twin globe lanterns.
+3. **Sub-Chunk Surface Material Refinement (`zone.json`):**
+   - Refined `groundOverrides` into varied sub-chunk Jaipur surfaces (`sandstone_dressed`, `kota_stone`, `asphalt_urban`, `concrete_paver`, and lush park turf around Sagar Lake ghat).
+4. **Full Fresh Re-Capture & Native-Vision Audit:**
+   - Re-captured all 72 cameras (**164 / 164** fresh Pass 5 PNGs, including reframed unobstructed hero angles for `lm03_sagar_lake_ghat` and `lm06_full_gospel_church`, plus re-captures of any initially unsettled frames `debt02`, `debt04`, `st08_day`, `cu10`).
+   - All **164 / 164** distinct frames inspected via native vision and verified **PASS** in `fleet/part5/w24/vision-ledger.jsonl`.
