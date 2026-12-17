@@ -1,13 +1,28 @@
 {
   "id": "z18",
   "name": "Science Park & Railway North Yards",
-  "rect": [0, 11, 4, 13],
+  "rect": [
+    0,
+    11,
+    4,
+    13
+  ],
   "chunks": [
-    "c0_11", "c0_12", "c0_13",
-    "c1_11", "c1_12", "c1_13",
-    "c2_11", "c2_12", "c2_13",
-    "c3_11", "c3_12", "c3_13",
-    "c4_11", "c4_12", "c4_13"
+    "c0_11",
+    "c0_12",
+    "c0_13",
+    "c1_11",
+    "c1_12",
+    "c1_13",
+    "c2_11",
+    "c2_12",
+    "c2_13",
+    "c3_11",
+    "c3_12",
+    "c3_13",
+    "c4_11",
+    "c4_12",
+    "c4_13"
   ],
   "replaces": {
     "buildings": true,
@@ -15,6 +30,157 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handcrafted 1:1 remake of Jaipur Zone Z18 spanning the Regional Science Centre and Science Park (c4_11), Dravyavati Bird Park and historic Amanishah Waterworks wetland corridor (c2_13, c1_13), Elwood International School (c2_13), the North Western Railway north yards and RIICO industrial sheds (c0_11-c3_12), and the Shastri Nagar / Subhash Nagar / Indra Colony / Ambabari residential-civic corridors along RPA Road, Meera Marg, Sikar Road, Jhotwara Road flyover, and the Jaipur Metro Orange Line (u/c). Built catalog-first following the GTA-6 theme bible (District 3 Civil Lines cream/mint-sage/Kota + District 4 industrial RCC/brick/corrugated GI/rust)."
+  "groundOverrides": [
+    {
+      "chunk": "c0_11",
+      "patches": [
+        {
+          "surface": "crushed_granite_ballast",
+          "coverage": "zone_default",
+          "note": "P5W13 crushed_granite_ballast ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c0_12",
+      "patches": [
+        {
+          "surface": "crushed_granite_ballast",
+          "coverage": "zone_default",
+          "note": "P5W13 crushed_granite_ballast ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c0_13",
+      "patches": [
+        {
+          "surface": "wetland_silt",
+          "coverage": "zone_default",
+          "note": "P5W13 wetland_silt ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c1_11",
+      "patches": [
+        {
+          "surface": "interlocking_concrete_paver",
+          "coverage": "zone_default",
+          "note": "P5W13 interlocking_concrete_paver ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c1_12",
+      "patches": [
+        {
+          "surface": "crushed_granite_ballast",
+          "coverage": "zone_default",
+          "note": "P5W13 crushed_granite_ballast ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c1_13",
+      "patches": [
+        {
+          "surface": "wetland_silt",
+          "coverage": "zone_default",
+          "note": "P5W13 wetland_silt ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c2_11",
+      "patches": [
+        {
+          "surface": "crushed_granite_ballast",
+          "coverage": "zone_default",
+          "note": "P5W13 crushed_granite_ballast ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c2_12",
+      "patches": [
+        {
+          "surface": "crushed_granite_ballast",
+          "coverage": "zone_default",
+          "note": "P5W13 crushed_granite_ballast ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c2_13",
+      "patches": [
+        {
+          "surface": "kota_stone_paver",
+          "coverage": "zone_default",
+          "note": "P5W13 kota_stone_paver ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c3_11",
+      "patches": [
+        {
+          "surface": "crushed_granite_ballast",
+          "coverage": "zone_default",
+          "note": "P5W13 crushed_granite_ballast ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c3_12",
+      "patches": [
+        {
+          "surface": "asphalt_road",
+          "coverage": "zone_default",
+          "note": "P5W13 asphalt_road ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c3_13",
+      "patches": [
+        {
+          "surface": "interlocking_concrete_paver",
+          "coverage": "zone_default",
+          "note": "P5W13 interlocking_concrete_paver ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c4_11",
+      "patches": [
+        {
+          "surface": "kota_stone_paver",
+          "coverage": "zone_default",
+          "note": "P5W13 kota_stone_paver ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c4_12",
+      "patches": [
+        {
+          "surface": "interlocking_concrete_paver",
+          "coverage": "zone_default",
+          "note": "P5W13 interlocking_concrete_paver ground surface"
+        }
+      ]
+    },
+    {
+      "chunk": "c4_13",
+      "patches": [
+        {
+          "surface": "sandstone_plinth",
+          "coverage": "zone_default",
+          "note": "P5W13 sandstone_plinth ground surface"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W13 full rebuild of Jaipur Zone Z18 (Science Park & Railway North Yards): fixed 317 G1 variant errors and 1,028 G3a AABB overlaps; settled all roads and roots via dual-gate terrain-follow (Bmid 0.24% / Fmid 0.33%); cleared intruding houses around NWR Goods Shed & Bird Park Eco-Cafe; filled continuous 3.5 km NWR rail corridor with crushed-granite ballast pads, 18 yard floodlight towers, and 12m masonry perimeter walls; added Science Park gate arch & Kota plazas, Elwood School Kota courtyard & compound walls, Eco-Cafe paver terrace & Dravyavati retaining walls, Sikar Rd paver aprons & 2 sign gantries, c4_13 slope retaining walls, dense warm night lighting, and 10 in-situ Part-4 verification debt ensembles."
 }

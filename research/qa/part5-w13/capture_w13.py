@@ -200,9 +200,11 @@ def run_capture(shots, target_dir: Path):
                 cdp = ctx.new_cdp_session(page)
                 since_reset = 0
             abs_y = round(hm.heightAt(x, z) + alt, 2)
+            rd_val = 750 if (name.startswith("sky_") or name.startswith("g_ov_")) else 280
+            fog_qs = "&fog=10" if (name.startswith("sky_") or name.startswith("g_ov_")) else ""
             url = (
                 f"{BASE_URL}?pos={x},{z}&alt={abs_y}&heading={hdg}&pitch={pitch}"
-                f"&t={hr}&tier=high&ao=0&shadows=0&rd=280&auto=1&pr=0.75"
+                f"&t={hr}&tier=high&ao=0&shadows=0&rd={rd_val}{fog_qs}&auto=1&pr=0.75"
             )
             for attempt in range(2):
                 try:
