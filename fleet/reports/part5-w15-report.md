@@ -114,3 +114,16 @@ Following Round 2 vision inspection and owner feedback, Round 3 resolved two fun
    - Added 25 grounded street-life elements (decorated & CNG auto-rickshaws, scooters, cycle rickshaws, flower/jalebi/bangle/fruit/chai carts, neem & gulmohar trees, and festive fairy-light arches) across Chandpole Bazaar, Choti Chaupar, Iswari Lat, Gangauri Bazaar, and Purani Basti.
 4. **Native Vision Re-Verification (`162/162` PASS = `100.0%`):**
    - Re-captured and visually verified all 10 `640×360` `TIER=low` `RD=420` showcase frames plus `wg_choti_fountain_day`, `st_chandpole_bazaar_w_day`, and `sk_out_east_night` (`246k` tris), updating `research/qa/part5-w15/before_after/` and `fleet/part5/w15/vision-ledger.jsonl`.
+
+## Round-4 Quality Overhaul (4-Sided Ground-to-Roof Craft, Tripolia Colonnade & Dense Street Life)
+
+- **15th Custom Recipe (`handmade_p5w15.bldg.tripolia_arcade_3f.a`):** Grand 12.4m 3-storey 5-bay royal Jaipur bazaar colonnade (`2424/952/316` tris; variants `tripolia_pink`, `chandpole_rose`, `sargasuli_buff`) with twin rooftop marble-domed chhatris, 3 projecting jharokhas, 5 striped shop awnings, fascia signboard, and kangura parapet — **170 placements** across Chandpole, Choti Chaupar, Tripolia/Iswari Lat, and Gangauri Bazaar.
+- **4-Sided Ground-to-Roof Architectural Craft:** Upgraded all core `handmade_p5w15.bldg.*` recipes with ground-floor carved side/back wooden doors, white sandstone frames, projecting chhajjas, warm terracotta/Kota terrace roofs (`#d8be9e`), and rooftop stairhead mumty cabins (`0` errors, `0` warnings across all 15 recipes in `qa_objects.py`).
+- **Curated Bazaar Street-Wall Infill & Street-Life Enrichment (`rebuild_z20.py`):**
+  - Expanded road overlap recovery (`roads_dropped_overlap` reduced from `163` -> `113`; **3,980** grounded roads at `Bmid=0.00%`, `Ball=0`, `Fmid=0.05%`).
+  - Added royal colonnade infill framing Iswari Lat / Sargasuli, Choti Chaupar, Chandpole Bazaar, and Gangauri Bazaar, plus continuous sandstone footpaths (**28** runs), Kota stone plazas (**13**), striped canopy stalls (**20**), glowing heritage signboards (**6**), warm streetlamps (**50**), and **61** grounded street-life elements (marigold bunting, festive fairy-light arches, auto-rickshaws, cycle rickshaws, scooters, flower/sweet/bangle/chai/chaat/coconut/corn carts, cast-iron garden benches, and neem/gulmohar shade trees).
+- **Verified Round-4 Gate Results:**
+  - `tools/objects/qa_objects.py --category handmade_p5w15`: **15 recipes — PASS (0 errors, 0 warnings)**
+  - `tools/part2/qa_zones.py --zone z20`: **10,055 placements — PASS (0 errors, 0 G6 warnings)**
+  - `grade_z20.py`: **3,980 roads (`Bmid=0.00%`, `Ball=0`, `Fmid=0.05%`), 1,178 roots (`rootB=0.25%`, `rootF=0.17%`)**
+  - `fleet/part5/w15/vision-ledger.jsonl`: **162 / 162 PASS (`100.0%`)**, with all 10 `research/qa/part5-w15/before_after/after_*.png` showcase frames re-captured full-frame (zero HUD/minimap) and native-vision verified.

@@ -214,7 +214,7 @@ def chunk_of(x: float, z: float):
 def is_bazaar_corridor(ck: str, x: float, z: float) -> bool:
     if ck == "c10_13" and 1500.0 <= z <= 1600.0 and x >= 240.0:
         return True
-    if ck == "c11_14" and (1640.0 <= z <= 1740.0 or 540.0 <= x <= 620.0):
+    if ck == "c11_14" and (1605.0 <= z <= 1745.0 or 540.0 <= x <= 620.0):
         return True
     if ck == "c11_13" and (650.0 <= x <= 740.0 or 540.0 <= x <= 610.0):
         return True
@@ -225,9 +225,20 @@ def choose_bldg_candidates(ck: str, cx: float, cz: float, span_x: float, span_z:
     span = max(span_x, span_z)
     bazaar = is_bazaar_corridor(ck, cx, cz)
     if bazaar:
-        if span >= 8.4:
+        if span >= 10.5:
+            order = [
+                "handmade_p5w15.bldg.tripolia_arcade_3f.a",
+            "handmade_p5w15.bldg.bazaar_row_wide.a",
+                "handmade_p5w15.bldg.bazaar_haveli_3f.a",
+                "handmade_p5w15.bldg.bazaar_shop_2f.a",
+                "handmade_p5w15.bldg.corner_haveli_3f.a",
+                "handmade_p5w15.bldg.mohalla_house_2f.a",
+                "handmade_p5w15.bldg.pol_kiosk_1f.a",
+            ]
+        elif span >= 8.4:
             order = [
                 "handmade_p5w15.bldg.bazaar_row_wide.a",
+                "handmade_p5w15.bldg.tripolia_arcade_3f.a",
                 "handmade_p5w15.bldg.bazaar_haveli_3f.a",
                 "handmade_p5w15.bldg.bazaar_shop_2f.a",
                 "handmade_p5w15.bldg.corner_haveli_3f.a",
@@ -417,7 +428,7 @@ def main():
             if not placed:
                 # Try slight nudge along road heading to clear micro-overlap at junction
                 rad = math.radians(rot)
-                for d_fwd, d_lat in [(0.6, 0.0), (-0.6, 0.0), (1.2, 0.0), (-1.2, 0.0), (1.8, 0.0), (-1.8, 0.0), (0.8, 0.6), (-0.8, -0.6), (0.8, -0.6), (-0.8, 0.6)]:
+                for d_fwd, d_lat in [(0.6, 0.0), (-0.6, 0.0), (1.2, 0.0), (-1.2, 0.0), (1.8, 0.0), (-1.8, 0.0), (2.4, 0.0), (-2.4, 0.0), (0.8, 0.6), (-0.8, -0.6), (0.8, -0.6), (-0.8, 0.6), (1.4, 0.8), (-1.4, -0.8), (1.4, -0.8), (-1.4, 0.8)]:
                     nx = x + math.sin(rad) * d_fwd + math.cos(rad) * d_lat
                     nz = z + math.cos(rad) * d_fwd - math.sin(rad) * d_lat
                     ndem = hf.height_at(nx, nz)
@@ -543,6 +554,15 @@ def main():
          "Ishwar Singh Ji Chhatri east garden walkway"),
         ("c11_12", "handmade_p5w15.ground.kota_plaza.a", 712.0, 1158.0, 183.0, 0.95, "red_sandstone_chowk",
          "Jai Niwas west garden sandstone court"),
+        # Round-4 additional paved plazas around Choti Chaupar, Chandpole Bazaar & Iswari Lat
+        ("c11_14", "handmade_p5w15.ground.kota_plaza.a", 554.0, 1678.0, 12.0, 0.90, "kota_sandstone_plaza",
+         "Choti Chaupar northwest pedestrian plaza"),
+        ("c11_14", "handmade_p5w15.ground.kota_plaza.a", 582.0, 1678.0, 102.0, 0.90, "red_sandstone_chowk",
+         "Choti Chaupar northeast pedestrian plaza"),
+        ("c11_14", "handmade_p5w15.ground.kota_plaza.a", 740.0, 1644.0, 18.0, 0.92, "red_sandstone_chowk",
+         "Iswari Lat west Tripolia sandstone court"),
+        ("c10_13", "handmade_p5w15.ground.kota_plaza.a", 372.0, 1558.0, 92.0, 0.90, "kota_sandstone_plaza",
+         "Chandpole Bazaar central paved pedestrian apron"),
     ]
     for ck, ref, x, z, rot, sc, var, why in hero_additions:
         placed = False
@@ -606,6 +626,7 @@ def main():
     bldg_variants = {
         r: get_variants(r)
         for r in [
+            "handmade_p5w15.bldg.tripolia_arcade_3f.a",
             "handmade_p5w15.bldg.bazaar_row_wide.a",
             "handmade_p5w15.bldg.bazaar_shop_2f.a",
             "handmade_p5w15.bldg.bazaar_haveli_3f.a",
@@ -644,7 +665,7 @@ def main():
 
             seed = det_hash(f"{ck}:b{bi}")
             # Organic rotation jitter (±6 deg) so G6a never flags uniform repetition
-            rot_jitter = ((seed % 19) - 9) * 1.55
+            rot_jitter = ((seed % 23) - 11) * 1.85
             rot = (base_rot + (180.0 if (seed & 1) else 0.0) + rot_jitter) % 360.0
 
             candidates = choose_bldg_candidates(ck, cx, cz, span_x, span_z, seed)
@@ -705,6 +726,70 @@ def main():
                 stats["bldg_unplaced"] += 1
 
     # =========================================================================
+    # PASS 3B: ROUND-4 CURATED BAZAAR STREET-WALL INFILL (Tripolia, Iswari Lat, Chandpole, Choti Chaupar, Gangauri)
+    # =========================================================================
+    bazaar_infill = [
+        # Iswari Lat / Sargasuli & Tripolia Bazaar (c11_14) — frame Sargasuli with royal pink arcades
+        ("c11_14", 734.0, 1624.0, 182.0, "tripolia_pink"),
+        ("c11_14", 752.0, 1622.0, 178.0, "sargasuli_buff"),
+        ("c11_14", 772.0, 1624.0, 184.0, "chandpole_rose"),
+        ("c11_14", 788.0, 1630.0, 268.0, "tripolia_pink"),
+        ("c11_14", 788.0, 1650.0, 272.0, "sargasuli_buff"),
+        ("c11_14", 774.0, 1668.0, 4.0,   "tripolia_pink"),
+        ("c11_14", 754.0, 1670.0, 356.0, "chandpole_rose"),
+        ("c11_14", 734.0, 1666.0, 6.0,   "sargasuli_buff"),
+        # Choti Chaupar perimeter royal arcades (c11_14)
+        ("c11_14", 536.0, 1670.0, 182.0, "tripolia_pink"),
+        ("c11_14", 552.0, 1668.0, 178.0, "chandpole_rose"),
+        ("c11_14", 584.0, 1668.0, 183.0, "tripolia_pink"),
+        ("c11_14", 598.0, 1672.0, 176.0, "sargasuli_buff"),
+        ("c11_14", 534.0, 1710.0, 4.0,   "chandpole_rose"),
+        ("c11_14", 550.0, 1712.0, 357.0, "tripolia_pink"),
+        ("c11_14", 586.0, 1712.0, 5.0,   "tripolia_pink"),
+        ("c11_14", 600.0, 1708.0, 355.0, "sargasuli_buff"),
+        # Chandpole Bazaar north & south street-wall closure (c10_13)
+        ("c10_13", 342.0, 1540.0, 182.0, "chandpole_rose"),
+        ("c10_13", 358.0, 1541.0, 178.0, "tripolia_pink"),
+        ("c10_13", 374.0, 1542.0, 183.0, "sargasuli_buff"),
+        ("c10_13", 390.0, 1544.0, 177.0, "tripolia_pink"),
+        ("c10_13", 344.0, 1574.0, 3.0,   "tripolia_pink"),
+        ("c10_13", 362.0, 1575.0, 357.0, "chandpole_rose"),
+        ("c10_13", 378.0, 1577.0, 4.0,   "tripolia_pink"),
+        ("c10_13", 392.0, 1579.0, 356.0, "sargasuli_buff"),
+        # Gangauri Bazaar street-wall closure (c11_13)
+        ("c11_13", 680.0, 1244.0, 92.0,  "tripolia_pink"),
+        ("c11_13", 680.0, 1264.0, 88.0,  "chandpole_rose"),
+        ("c11_13", 680.0, 1284.0, 94.0,  "sargasuli_buff"),
+        ("c11_13", 712.0, 1248.0, 272.0, "chandpole_rose"),
+        ("c11_13", 712.0, 1268.0, 268.0, "tripolia_pink"),
+        ("c11_13", 558.0, 1564.0, 92.0,  "tripolia_pink"),
+        ("c11_13", 588.0, 1568.0, 268.0, "chandpole_rose"),
+    ]
+    infill_fallbacks = [
+        ("handmade_p5w15.bldg.tripolia_arcade_3f.a", 0.96),
+        ("handmade_p5w15.bldg.bazaar_row_wide.a", 0.96),
+        ("handmade_p5w15.bldg.bazaar_shop_2f.a", 0.98),
+    ]
+    for i, (ck, x, z, rot, pref_var) in enumerate(bazaar_infill):
+        placed = False
+        for ref, sc in infill_fallbacks:
+            vs = bldg_variants[ref]
+            var = pref_var if pref_var in vs else vs[i % len(vs)]
+            if var == last_var[ck]:
+                var = vs[(vs.index(var) + 1) % len(vs)]
+            for dx, dz in [(0, 0), (1.8, 0), (-1.8, 0), (0, 1.8), (0, -1.8), (3.0, 2.0), (-3.0, -2.0), (3.5, -2.0), (-3.5, 2.0)]:
+                nx, nz = x + dx, z + dz
+                mesh = hf.safe_ground_y(nx, nz)
+                if try_place(ck, ref, nx, mesh, nz, rot, sc, var,
+                             f"Round-4 royal Jaipur bazaar colonnade infill closing street wall in {ck}"):
+                    last_var[ck] = var
+                    stats["r4_bazaar_infill"] += 1
+                    placed = True
+                    break
+            if placed:
+                break
+
+    # =========================================================================
     # PASS 4: CURATED STREETSCAPE, RETAINING WALLS, FOOTPATHS, LIGHTING & DEBT DUTIES
     # =========================================================================
     # 4A. Retaining walls along northern foothill slopes (c10_11, c10_12, c11_11)
@@ -745,6 +830,16 @@ def main():
         ("c10_12", 346.0, 1188.0, 12.0), ("c10_12", 358.0, 1192.0, 188.0),
         # Worst ground spots gr_worst_c10_14_75 & gr_worst_c11_12_138
         ("c10_14", 364.0, 1714.0, 34.0), ("c11_12", 557.0, 978.0, 48.0),
+        # Round-4 continuous footpath runs along Chandpole, Choti Chaupar, Iswari Lat & Gangauri
+        ("c10_13", 336.0, 1551.5, 91.0), ("c10_13", 354.0, 1552.0, 89.0), ("c10_13", 367.0, 1552.8, 92.0),
+        ("c10_13", 381.0, 1554.0, 88.0), ("c10_13", 336.0, 1563.5, 271.0), ("c10_13", 356.0, 1564.2, 269.0),
+        ("c10_13", 372.0, 1565.2, 272.0), ("c10_13", 386.0, 1567.0, 269.0),
+        ("c11_14", 560.0, 1681.0, 91.0), ("c11_14", 576.0, 1681.5, 89.0), ("c11_14", 590.0, 1683.0, 93.0),
+        ("c11_14", 560.0, 1698.0, 271.0), ("c11_14", 576.0, 1698.5, 269.0), ("c11_14", 592.0, 1700.0, 273.0),
+        ("c11_14", 744.0, 1634.0, 92.0), ("c11_14", 758.0, 1634.0, 88.0), ("c11_14", 772.0, 1636.0, 94.0),
+        ("c11_14", 744.0, 1656.0, 272.0), ("c11_14", 760.0, 1658.0, 268.0), ("c11_14", 774.0, 1656.0, 274.0),
+        ("c11_13", 690.0, 1242.0, 4.0), ("c11_13", 690.0, 1284.0, 178.0),
+        ("c11_13", 564.0, 1566.0, 6.0), ("c11_13", 580.0, 1568.0, 184.0),
     ]
     for i, (ck, x, z, rot) in enumerate(footpath_spots):
         var = "sandstone_kerb_buff" if i % 2 == 0 else "kota_grey_kerb"
@@ -802,6 +897,15 @@ def main():
         ("c11_14", 552.0, 1682.0, 8.0, "chandpole_marble_mart"),
         ("c11_13", 695.0, 1260.0, 266.0, "gangauri_textiles"),
         ("c10_12", 354.0, 1196.0, 192.0, "chandpole_marble_mart"),
+        # Round-4 glowing heritage signboards across Iswari Lat, Choti Chaupar, Chandpole & Gangauri
+        ("c10_13", 342.0, 1548.0, 178.0, "gangauri_textiles"),
+        ("c10_13", 376.0, 1568.0, 6.0,   "chandpole_marble_mart"),
+        ("c11_14", 562.0, 1679.0, 182.0, "chaupar_sweets_glow"),
+        ("c11_14", 580.0, 1700.0, 4.0,   "gangauri_textiles"),
+        ("c11_14", 748.0, 1632.0, 180.0, "chandpole_marble_mart"),
+        ("c11_14", 768.0, 1656.0, 6.0,   "chaupar_sweets_glow"),
+        ("c11_13", 692.0, 1278.0, 88.0,  "gangauri_textiles"),
+        ("c11_13", 570.0, 1576.0, 94.0,  "chaupar_sweets_glow"),
     ]
     for ck, x, z, rot, var in sign_spots:
         for dx, dz in [(0, 0), (1.5, 0), (-1.5, 0), (0, 1.5), (0, -1.5), (2.5, -2.5)]:
@@ -832,6 +936,14 @@ def main():
         # Purani Basti & Topkhana (c10_12, c10_14)
         ("c10_12", 347.0, 1184.0, 95.0),  ("c10_12", 358.0, 1194.0, 274.0),
         ("c10_14", 188.0, 1642.0, 90.0),  ("c10_14", 198.0, 1650.0, 268.0),
+        # Round-4 dense striped stalls at Iswari Lat, Choti Chaupar, Chandpole & Gangauri
+        ("c11_14", 742.0, 1632.0, 182.0), ("c11_14", 756.0, 1630.0, 178.0),
+        ("c11_14", 770.0, 1632.0, 184.0), ("c11_14", 746.0, 1658.0, 4.0),
+        ("c11_14", 762.0, 1660.0, 356.0), ("c11_14", 776.0, 1652.0, 272.0),
+        ("c11_14", 558.0, 1676.0, 180.0), ("c11_14", 574.0, 1676.0, 184.0),
+        ("c11_14", 558.0, 1702.0, 2.0),   ("c11_14", 574.0, 1702.0, 358.0),
+        ("c10_13", 338.0, 1564.0, 5.0),   ("c10_13", 356.0, 1550.0, 181.0),
+        ("c10_13", 374.0, 1551.0, 177.0), ("c11_13", 696.0, 1280.0, 270.0),
     ]
     for i, (ck, x, z, rot) in enumerate(stall_spots):
         var = "textile_saffron" if i % 2 == 0 else "spice_terracotta"
@@ -889,6 +1001,67 @@ def main():
         ("c10_12", "vehicles.scooter.activa.a", 352.0, 1180.0, 15.0),
         ("c10_12", "market.cart.chai.tapri.a", 346.0, 1192.0, 95.0),
         ("c10_12", "vegetation.tree.neem.mature", 362.0, 1176.0, 235.0),
+        # Round-4 dense Jaipur street life: marigold bunting, festive fairy arches, benches, carts, vehicles & shade trees
+        # Chandpole Gate & Bazaar (c10_13)
+        ("c10_13", "soft_cloth.bunting.marigold_combo.a", 334.0, 1554.0, 90.0),
+        ("c10_13", "soft_cloth.bunting.fairy_light_cloth.a", 348.0, 1556.0, 92.0),
+        ("c10_13", "soft_cloth.bunting.marigold_combo.a", 366.0, 1558.0, 88.0),
+        ("c10_13", "soft_cloth.bunting.fairy_light_cloth.a", 384.0, 1560.0, 94.0),
+        ("c10_13", "lights.festive.fairy.double.a", 344.0, 1555.0, 89.0),
+        ("c10_13", "lights.festive.fairy.bazaar.a", 370.0, 1559.0, 91.0),
+        ("c10_13", "vehicles.auto.decorated.a", 364.0, 1557.0, 88.0),
+        ("c10_13", "vehicles.auto.cng.closed.a", 380.0, 1562.0, 266.0),
+        ("c10_13", "vehicles.scooter.activa.a", 356.0, 1563.0, 12.0),
+        ("c10_13", "vehicles.cyclerickshaw.hood.a", 338.0, 1559.0, 95.0),
+        ("c10_13", "market.cart.coconut.a", 344.0, 1564.0, 8.0),
+        ("c10_13", "market.cart.corn.bhutta.a", 366.0, 1550.0, 176.0),
+        ("c10_13", "market.cart.chaat.golgappa.a", 382.0, 1552.0, 182.0),
+        ("c10_13", "street.bench.castiron.garden.a", 322.0, 1544.0, 178.0),
+        ("c10_13", "street.bench.castiron.garden.a", 322.0, 1566.0, 4.0),
+        ("c10_13", "vegetation.tree.neem.mature", 312.0, 1568.0, 45.0),
+        ("c10_13", "vegetation.tree.gulmohar.mature", 394.0, 1546.0, 120.0),
+        # Choti Chaupar Royal Kund & Bazaar (c11_14)
+        ("c11_14", "soft_cloth.bunting.marigold_combo.a", 554.0, 1684.0, 85.0),
+        ("c11_14", "soft_cloth.bunting.marigold_combo.a", 582.0, 1684.0, 95.0),
+        ("c11_14", "soft_cloth.bunting.fairy_light_cloth.a", 554.0, 1696.0, 88.0),
+        ("c11_14", "soft_cloth.bunting.fairy_light_cloth.a", 582.0, 1696.0, 92.0),
+        ("c11_14", "lights.festive.fairy.double.a", 568.0, 1676.0, 0.0),
+        ("c11_14", "lights.festive.fairy.double.a", 568.0, 1704.0, 0.0),
+        ("c11_14", "street.bench.castiron.garden.a", 556.0, 1696.0, 45.0),
+        ("c11_14", "street.bench.castiron.garden.a", 580.0, 1696.0, 315.0),
+        ("c11_14", "street.bench.castiron.garden.a", 556.0, 1682.0, 135.0),
+        ("c11_14", "street.bench.castiron.garden.a", 580.0, 1682.0, 225.0),
+        ("c11_14", "market.cart.coconut.a", 548.0, 1692.0, 90.0),
+        ("c11_14", "market.cart.bangle.a", 588.0, 1686.0, 270.0),
+        ("c11_14", "market.cart.corn.bhutta.a", 564.0, 1674.0, 180.0),
+        ("c11_14", "vehicles.auto.decorated.a", 544.0, 1690.0, 84.0),
+        ("c11_14", "vehicles.cyclerickshaw.hood.a", 590.0, 1690.0, 265.0),
+        ("c11_14", "vehicles.scooter.activa.a", 576.0, 1704.0, 15.0),
+        ("c11_14", "vegetation.tree.neem.mature", 542.0, 1672.0, 75.0),
+        ("c11_14", "vegetation.tree.gulmohar.mature", 594.0, 1674.0, 160.0),
+        # Iswari Lat / Sargasuli & Tripolia Bazaar (c11_14)
+        ("c11_14", "soft_cloth.bunting.marigold_combo.a", 748.0, 1642.0, 92.0),
+        ("c11_14", "soft_cloth.bunting.fairy_light_cloth.a", 764.0, 1644.0, 88.0),
+        ("c11_14", "lights.festive.fairy.bazaar.a", 756.0, 1638.0, 90.0),
+        ("c11_14", "lights.festive.fairy.double.a", 756.0, 1654.0, 90.0),
+        ("c11_14", "vehicles.auto.decorated.a", 744.0, 1646.0, 78.0),
+        ("c11_14", "vehicles.cyclerickshaw.hood.a", 766.0, 1648.0, 255.0),
+        ("c11_14", "vehicles.scooter.activa.a", 754.0, 1632.0, 182.0),
+        ("c11_14", "market.cart.flower.garland.a", 746.0, 1636.0, 175.0),
+        ("c11_14", "market.cart.sweet.jalebi.a", 764.0, 1636.0, 185.0),
+        ("c11_14", "market.cart.thela.fruit.a", 768.0, 1656.0, 5.0),
+        ("c11_14", "street.bench.castiron.garden.a", 752.0, 1652.0, 12.0),
+        ("c11_14", "street.bench.castiron.garden.a", 762.0, 1652.0, 348.0),
+        ("c11_14", "vegetation.tree.gulmohar.mature", 738.0, 1654.0, 35.0),
+        ("c11_14", "vegetation.tree.neem.mature", 778.0, 1638.0, 140.0),
+        # Gangauri Bazaar, Ishwar Singh Chhatri & Purani Basti (c11_13, c11_12, c10_12)
+        ("c11_13", "soft_cloth.bunting.marigold_combo.a", 696.0, 1252.0, 2.0),
+        ("c11_13", "soft_cloth.bunting.fairy_light_cloth.a", 696.0, 1270.0, 178.0),
+        ("c11_13", "vehicles.auto.cng.closed.a", 694.0, 1262.0, 4.0),
+        ("c11_13", "market.cart.sweet.jalebi.a", 690.0, 1276.0, 90.0),
+        ("c11_12", "street.bench.castiron.garden.a", 716.0, 1164.0, 90.0),
+        ("c11_12", "street.bench.castiron.garden.a", 726.0, 1178.0, 270.0),
+        ("c10_12", "soft_cloth.bunting.marigold_combo.a", 352.0, 1188.0, 15.0),
     ]
     for i, (ck, ref, x, z, rot) in enumerate(street_life):
         if ref not in bboxes:
@@ -1010,7 +1183,7 @@ def main():
         ]},
     ]
     zone["authorNotes"] = (
-        "Part 5 Work Order 15 (z20 Chandpole & West Walled City) Round-2 architectural & PBR texture rebuild: "
+        "Part 5 Work Order 15 (z20 Chandpole & West Walled City) Round-4 GTA-6 architectural, 4-sided craft, Tripolia colonnade & street-life rebuild: "
         "replaced all 68,094 fragmented 2D wall cutouts across 4,394 OSM footprints with solid 4-sided "
         "volumetric Jaipur buildings (handmade_p5w15.bldg.*), snapped all roads and roots to 0.00% "
         "buried/floating on rendered ground mesh, fixed all floating landmark finials/chhatris, added "

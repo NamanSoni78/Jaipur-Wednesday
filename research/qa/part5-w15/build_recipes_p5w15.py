@@ -126,8 +126,17 @@ def add_chhatri_cupola(parts, name, x, y_base, z, r, mat_stone, mat_dome, mat_go
 
 
 
-def add_side_back_windows(parts, w, d, y_floors, mat_jaali, mat_trim, mat_glow):
-    """Ensure NO side or back wall is ever a blank box — add jaali windows, sills & chuna bands on all 4 sides."""
+def add_side_back_windows(parts, w, d, y_floors, mat_jaali, mat_trim, mat_glow, mat_wall=0, mat_dark=6, y_roof=None):
+    """Ensure NO side or back wall is ever a blank box — ground-floor doors/pilasters + upper jaali windows + rooftop mumty."""
+    # Ground-floor side arched doors/windows + projecting sandstone chhajjas (eliminates blank lower side/back walls!)
+    for si, sx in enumerate((-w / 2 - 0.04, w / 2 + 0.04)):
+        parts.append(box(f"gf_sdoor_{si}", [sx, 1.85, 0.0], [0.10, 2.05, 1.12], mat_dark))
+        parts.append(box(f"gf_sframe_{si}", [sx * 0.992, 1.88, 0.0], [0.08, 2.18, 1.28], mat_trim))
+        parts.append(box(f"gf_schaj_{si}", [sx * 1.025, 3.04, 0.0], [0.34, 0.10, 1.65], mat_trim))
+    # Back wall ground-floor doorway + jaali vent + chhajja
+    parts.append(box("gf_bdoor", [0.0, 1.85, -d / 2 - 0.04], [1.22, 2.05, 0.10], mat_dark))
+    parts.append(box("gf_bframe", [0.0, 1.88, -d / 2 - 0.02], [1.38, 2.18, 0.08], mat_trim))
+    parts.append(box("gf_bchaj", [0.0, 3.04, -d / 2 - 0.14], [1.80, 0.10, 0.34], mat_trim))
     for fi, yf in enumerate(y_floors):
         # Wrap crisp white chuna string course around all 4 sides
         parts.append(box(f"band_f{fi}", [0, yf - 1.18, 0], [w + 0.14, 0.12, d + 0.14], mat_trim))
@@ -142,6 +151,12 @@ def add_side_back_windows(parts, w, d, y_floors, mat_jaali, mat_trim, mat_glow):
             parts.append(box(f"bw_glow_{fi}_{xi}", [bx, yf, -d / 2 - 0.02], [0.86, 0.96, 0.08], mat_glow))
             parts.append(box(f"bw_jaali_{fi}_{xi}", [bx, yf, -d / 2 - 0.04], [0.94, 1.04, 0.08], mat_jaali))
             parts.append(box(f"bw_sill_{fi}_{xi}", [bx, yf - 0.56, -d / 2 - 0.08], [1.10, 0.10, 0.18], mat_trim))
+    # Rooftop stairhead mumty cabin for authentic lived-in Jaipur Old City skyline!
+    if y_roof is not None:
+        mx, mz = -w * 0.24, -d * 0.18
+        parts.append(box("mumty_body", [mx, y_roof + 0.92, mz], [1.55, 1.72, 1.45], mat_wall))
+        parts.append(box("mumty_cap", [mx, y_roof + 1.84, mz], [1.72, 0.14, 1.62], mat_trim))
+        parts.append(box("mumty_door", [mx, y_roof + 0.72, mz + 0.74], [0.68, 1.32, 0.06], mat_dark))
 
 def std_bldg_mats(wall_hex="#e69e8c", wall_tex="handmade_p5w15/jaipur_pink_plaster", trim_hex="#f8f2e8"):
     return [
@@ -155,6 +170,7 @@ def std_bldg_mats(wall_hex="#e69e8c", wall_tex="handmade_p5w15/jaipur_pink_plast
         {"name": "glow_win", "color": "#ffe2a8", "roughness": 0.32, "metalness": 0.0, "emissive": "#ffba58", "emissiveIntensity": 1.45},
         {"name": "marble", "color": "#f8f4ec", "roughness": 0.42, "metalness": 0.0},
         {"name": "brass", "color": "#e2b24a", "roughness": 0.32, "metalness": 0.7},
+        {"name": "terrace", "color": "#d8be9e", "tex": "handmade_p5w15/jaipur_kota_paver", "roughness": 0.90, "metalness": 0.0},
     ]
 
 
@@ -190,7 +206,7 @@ def _part_priority(p):
     else:
         vol = 0.5
     boost = 1.0
-    if any(k in n for k in ("water", "jet", "lotus", "dome", "chhatri", "kund_ch_", "plinth", "body", "awning", "fascia", "jharokha", "jh_", "para_f", "merlon_", "sign", "lantern", "globe", "canopy")):
+    if any(k in n for k in ("water", "jet", "lotus", "dome", "chhatri", "kund_ch_", "plinth", "body", "awning", "fascia", "jharokha", "jh_", "para_f", "merlon_", "sign", "lantern", "globe", "canopy", "mumty", "gf_sdoor", "gf_bdoor", "sw_jaali", "bw_jaali")):
         boost = 6.0
     if any(k in n for k in ("tip", "br1", "br2", "rail", "uplight", "finial")):
         boost = 0.4
@@ -254,7 +270,7 @@ def build_all():
         box("plinth", [0, 0.32, 0], [6.0, 0.64, 5.2], 1),
         box("body_1f", [0, 2.10, -0.25], [5.84, 2.92, 4.50], 0),
         box("body_2f", [0, 5.18, 0], [5.88, 3.24, 5.04], 0),
-        box("roof_slab", [0, 6.86, 0], [5.80, 0.16, 4.96], 2),
+        box("roof_slab", [0, 6.86, 0], [5.80, 0.16, 4.96], 10),
         # Ground-floor 3-bay bazaar colonnade veranda
         box("veranda_floor", [0, 0.56, 2.18], [5.92, 0.16, 0.84], 1),
         box("shop_recess_l", [-1.65, 1.88, 2.02], [1.45, 2.24, 0.16], 6),
@@ -347,7 +363,7 @@ def build_all():
     add_jharokha(parts, "jhar_r", 1.95, 5.00, 2.82, 0, 2, 3, 7)
     add_kangura_parapet(parts, 7.36, 5.62, 10.22, 7, 0, 2)
     # Corner rooftop marble-domed chhatri!
-    add_side_back_windows(parts, 7.64, 6.24, [5.25, 8.35], 3, 2, 7)
+    add_side_back_windows(parts, 7.64, 6.24, [5.25, 8.35], 3, 2, 7, y_roof=10.28)
     add_chhatri_cupola(parts, "roof_chhatri", 2.15, 10.28, 1.35, 0.85, 0, 8, 9)
     write_recipe({
         "id": "handmade_p5w15.bldg.bazaar_haveli_3f.a",
@@ -445,7 +461,7 @@ def build_all():
     ]
     add_jharokha(parts, "jhar_f", 0.55, 4.76, 2.74, 0, 2, 3, 7)
     add_kangura_parapet(parts, 5.64, 5.44, 9.46, 5, 0, 2)
-    add_side_back_windows(parts, 6.32, 6.12, [4.85, 7.75], 3, 2, 7)
+    add_side_back_windows(parts, 6.32, 6.12, [4.85, 7.75], 3, 2, 7, y_roof=9.42)
     add_chhatri_cupola(parts, "corner_chhatri", 2.42, 9.42, 2.34, 0.86, 0, 8, 9)
     write_recipe({
         "id": "handmade_p5w15.bldg.corner_haveli_3f.a",
@@ -778,6 +794,51 @@ def build_all():
         ],
     })
 
+
+    # =========================================================================
+    # 15. bldg.tripolia_arcade_3f.a — Grand 12.4m 3-Storey Royal Jaipur Bazaar Colonnade
+    # =========================================================================
+    parts = [
+        box("plinth", [0, 0.34, 0], [12.40, 0.68, 6.00], 1),
+        box("body_1f", [0, 2.24, -0.35], [12.20, 3.12, 5.10], 0),
+        box("body_2f", [0, 5.44, 0.0], [12.28, 3.28, 5.84], 0),
+        box("body_3f", [0, 8.64, -0.10], [12.20, 3.12, 5.64], 0),
+        box("roof_slab", [0, 10.28, -0.10], [12.10, 0.16, 5.56], 10),
+        # Ground-floor continuous 5-bay royal veranda colonnade
+        box("veranda_floor", [0, 0.60, 2.55], [12.32, 0.18, 0.90], 1),
+        box("fascia_board", [0, 3.68, 2.94], [11.90, 0.56, 0.12], 5),
+        box("chhajja_main", [0, 3.98, 3.24], [12.40, 0.12, 0.68], 2, rot=[0.16, 0, 0]),
+    ]
+    for i, px in enumerate([-5.85, -3.51, -1.17, 1.17, 3.51, 5.85]):
+        parts.append(box(f"pier_{i}", [px, 2.15, 2.76], [0.46, 3.04, 0.46], 0))
+        parts.append(box(f"pier_cap_{i}", [px, 3.42, 2.76], [0.56, 0.16, 0.56], 2))
+    for i, bx in enumerate([-4.68, -2.34, 0.0, 2.34, 4.68]):
+        parts.append(box(f"shop_{i}", [bx, 1.88, 2.18], [1.78, 2.32, 0.16], 6 if i % 2 == 0 else 7))
+        parts.append(box(f"awning_{i}", [bx, 3.08, 3.30], [2.10, 0.10, 0.96], 4, rot=[0.24, 0, 0]))
+        parts.append(box(f"win2_g_{i}", [bx, 5.45, 2.86], [0.98, 1.18, 0.08], 7))
+        parts.append(box(f"win2_j_{i}", [bx, 5.45, 2.94], [1.06, 1.26, 0.08], 3))
+        parts.append(box(f"win3_g_{i}", [bx, 8.60, 2.68], [0.92, 1.12, 0.08], 7))
+        parts.append(box(f"win3_j_{i}", [bx, 8.60, 2.74], [1.00, 1.20, 0.08], 3))
+    add_jharokha(parts, "jh_l", -3.51, 4.78, 2.92, 0, 2, 3, 7)
+    add_jharokha(parts, "jh_c", 0.0, 7.92, 2.72, 0, 2, 3, 7)
+    add_jharokha(parts, "jh_r", 3.51, 4.78, 2.92, 0, 2, 3, 7)
+    add_side_back_windows(parts, 12.28, 5.84, [5.45, 8.60], 3, 2, 7, y_roof=10.36)
+    add_kangura_parapet(parts, 12.20, 5.64, 10.36, 13, 0, 2)
+    add_chhatri_cupola(parts, "ch_l", -4.40, 10.36, 1.65, 0.88, 0, 8, 9)
+    add_chhatri_cupola(parts, "ch_r", 4.40, 10.36, 1.65, 0.88, 0, 8, 9)
+    write_recipe({
+        "id": "handmade_p5w15.bldg.tripolia_arcade_3f.a",
+        "category": "handmade_p5w15",
+        "label": "Tripolia & Chandpole Grand 3-Storey 5-Bay Royal Bazaar Colonnade",
+        "tags": ["building", "bazaar", "arcade", "heritage", "jaipur", "p5w15", "class:hero"],
+        "materials": std_bldg_mats("#e69c8a", "handmade_p5w15/jaipur_pink_plaster"),
+        "variants": [
+            {"name": "tripolia_pink", "matOverrides": {0: {"color": "#e89e8c"}}},
+            {"name": "chandpole_rose", "matOverrides": {0: {"color": "#dc9080"}}},
+            {"name": "sargasuli_buff", "matOverrides": {0: {"color": "#e8c494"}}},
+        ],
+        "parts": parts,
+    })
 
 if __name__ == "__main__":
     print("Building 14 upgraded Jaipur architectural recipes in handmade_p5w15/ ...")
