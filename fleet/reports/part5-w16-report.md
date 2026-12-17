@@ -104,3 +104,14 @@ Following the owner's quality review, a full V2 visual & geometric polish pass w
 - **Authentic Jaipur PBR Textures**: Replaced generic placeholders with real project textures across `handmade_p5w16` — `windows/interior_curtain_warm_a` (curtained heritage windows), `windows/jaali_colored_glass_inlay_a` (stained-glass jharokhas), `heritage/door_ornate_brass_a` (brass-studded haveli doors), `signage/hoard_jewellery_a` & `signage/hoard_saree_a` (Johari/Tripolia illuminated bazaar signboards), and `vegetation/hedge_dense_a` (lush organic Mughal lawn replacing the Jai Niwas chessboard).
 - **Mubarak Mahal LOD1 Architectural Gallery**: Rebalanced LOD1 priorities so Mubarak Mahal's 2nd-floor carved Rajput windows, central sandstone jharokha, and full 5-pillar ground colonnade render cleanly even at `TIER=low`.
 - **Lived-In Jaipur Streetscape**: Removed stray Tripolia sidewalk asphalt slab, matched Badi Chaupar asphalt albedo & lowered slab thickness to `0.14m` flush, replaced lone open-street terracotta pots with marigold parterres/benches, and added 16+ curated boulevard trees (golden amaltas, blooming bougainvillea), CNG auto-rickshaws, vendor carts, and sandstone benches (`6,600` total placements, `0` errors, `8` warnings, `Bmid=0.10%`, `Fmid=0.00%`, `Ball=0`, `159/162 = 98.1%` DISTINCT PASS).
+
+## V4 Architectural Density & Archetype Overhaul (37 Recipes, 1,801 Solid 3D Buildings)
+
+- **4 New Parametric Building Archetypes (`handmade_p5w16`)**:
+  - `bldg.bazaar_arcade_wide.a` (`13.8m x 8.4m`, 3F 5-bay continuous Pink City bazaar arcade)
+  - `bldg.haveli_courtyard_wide.a` (`12.4m x 9.6m`, 3F grand Rajput merchant haveli)
+  - `bldg.narrow_shophouse.a` (`5.0m x 5.6m`, 2F compact old-city shop-house — replaced 205+ tiny 2m rooftop fallback stubs with real 2-storey Jaipur buildings)
+  - `bldg.haveli_tower_4f.a` (`7.6m x 7.6m`, 4F stepped skyline haveli for vertical silhouette diversity)
+- **Tripolia Gate Monument Polish**: Added `prio=1` stained-glass Rajput jharokhas (`windows/jaali_colored_glass_inlay_a`), `heritage/wall_band_jaipur_a` painted frieze, sculpted cusped arch spandrels, and clean cast-iron/wood forecourt benches.
+- **Clean Badi Chaupar Plaza**: Removed patchy dark asphalt squares around the roundabout so the central monument, auto-rickshaws, heritage lamps, and continuous wide Pink City arcades read cleanly.
+- **Verified V4 Gates**: `37` recipes (`0` errors, `0` warnings), `6,469` placements (`1,801` full solid 3D buildings, `99.9%` coverage, `0` errors, `8` warnings, `0` G6 warnings), `Bmid=0.10%` / `Fmid=0.00%` / `Ball=0`, and `159/162 (98.1%)` DISTINCT native-vision PASS.

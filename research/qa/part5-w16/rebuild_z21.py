@@ -754,8 +754,7 @@ def main() -> None:
     # Hawa Mahal flanking sandstone aprons (north & south of Hero GLB)
     plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.courtyard_sandstone.a", 1352, 1384, 1418, 1453, 8.5, "Hawa Mahal north sandstone promenade")
     plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.courtyard_sandstone.a", 1352, 1384, 1500, 1532, 8.5, "Hawa Mahal south sandstone promenade")
-    # Badi Chaupar & Sireh Deori asphalt plaza plates
-    plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.asphalt_plaza.a", 1378, 1448, 1532, 1602, 8.5, "Badi Chaupar asphalt chowk plaza paving")
+    # Badi Chaupar plaza framed by continuous wide arcades & corner chhatris (no patchy dark squares!)
     plate_cnt += place_ground_grid(world, "handmade_p5w16.ground.asphalt_plaza.a", 1386, 1414, 1340, 1525, 8.5, "Sireh Deori Bazaar asphalt carriageway fronting Hawa Mahal")
     # Tripolia Gate forecourt kept clean of raised asphalt slabs (curated boulevard trees & lamps added in Layer 6c)
     print(f"Layer 4 (Ground Plates): {plate_cnt} placed")
@@ -848,9 +847,25 @@ def main() -> None:
                     ["handmade_p5w16.bldg.galli_house_2f.a", "handmade_p5w16.bldg.haveli_2f.a", "handmade_p5w16.bldg.bazaar_2f_pink.a"]
                 )
 
+            # Add 4F skyline tower variation on taller/accent plots
+            if floors >= 4 or (floors == 3 and det_hash(f"t4:{cid}:{i}") % 5 == 0):
+                pool = pool + ["handmade_p5w16.bldg.haveli_tower_4f.a"]
+
             # Rotate pool deterministically by building index so neighbors vary naturally
             shift = det_hash(f"pool:{cid}:{i}") % len(pool)
             ordered_pool = pool[shift:] + pool[:shift]
+
+            # Wide footprints (>=12.2m) try 14m wide bazaar arcade / 12.4m wide merchant haveli FIRST to eliminate street gaps!
+            if max(w, d) >= 12.2:
+                wide_ref = (
+                    "handmade_p5w16.bldg.bazaar_arcade_wide.a"
+                    if (cid in ("c13_14", "c12_14", "c13_13") and (cx > 1360 or cz > 1580))
+                    else "handmade_p5w16.bldg.haveli_courtyard_wide.a"
+                )
+                ordered_pool = [wide_ref] + ordered_pool
+
+            # Always try compact 5.0m x 5.6m 2F Jaipur shop-house BEFORE falling back to tiny 2m rooftop stubs!
+            ordered_pool = ordered_pool + ["handmade_p5w16.bldg.narrow_shophouse.a"]
 
             # Fit scale within [0.85, 1.15]
             sx = max(SCALE_MIN, min(SCALE_MAX, w / 8.5))
@@ -1091,6 +1106,10 @@ def main() -> None:
         ("c12_14", "vehicles.auto.cng.dusty.a", 955.0, 1634.0, 90.0, "Tripolia Bazaar auto-rickshaw"),
         ("c12_14", "vehicles.scooter.chetak.vintage.a", 972.0, 1624.0, 180.0, "Tripolia Bazaar vintage scooter"),
         # V3 Badi Chaupar royal chowk perimeter life (bougainvillea, amaltas, autos, vendor carts)
+        ("c13_13", "heritage.chhatri.sandstone_square.a", 1388.0, 1542.0, 45.0, "Badi Chaupar NW corner sandstone chhatri pavilion"),
+        ("c13_13", "heritage.chhatri.sandstone_square.a", 1436.0, 1542.0, 135.0, "Badi Chaupar NE corner sandstone chhatri pavilion"),
+        ("c13_13", "heritage.chhatri.sandstone_square.a", 1388.0, 1588.0, 225.0, "Badi Chaupar SW corner sandstone chhatri pavilion"),
+        ("c13_13", "heritage.chhatri.sandstone_square.a", 1436.0, 1588.0, 315.0, "Badi Chaupar SE corner sandstone chhatri pavilion"),
         ("c13_13", "vegetation.bougainvillea.standard_tree", 1392.0, 1545.0, 30.0, "Badi Chaupar NW bougainvillea tree"),
         ("c13_13", "vegetation.bougainvillea.standard_tree", 1432.0, 1545.0, 120.0, "Badi Chaupar NE bougainvillea tree"),
         ("c13_13", "vegetation.bougainvillea.standard_tree", 1392.0, 1585.0, 210.0, "Badi Chaupar SW bougainvillea tree"),
@@ -1103,8 +1122,8 @@ def main() -> None:
         ("c12_14", "vegetation.tree.amaltas.boulevard", 1012.0, 1618.0, 135.0, "Tripolia Gate east boulevard amaltas tree"),
         ("c12_14", "vegetation.bougainvillea.standard_tree", 942.0, 1622.0, 90.0, "Tripolia Bazaar north bougainvillea tree"),
         ("c12_14", "vegetation.bougainvillea.standard_tree", 1038.0, 1622.0, 270.0, "Tripolia Bazaar east bougainvillea tree"),
-        ("c12_14", "heritage.chhatri.garden.bench.a", 974.0, 1618.0, 180.0, "Tripolia Gate forecourt sandstone bench west"),
-        ("c12_14", "heritage.chhatri.garden.bench.a", 1004.0, 1618.0, 180.0, "Tripolia Gate forecourt sandstone bench east"),
+        ("c12_14", "street.bench.castiron.garden.a", 974.0, 1618.0, 180.0, "Tripolia Gate forecourt sandstone bench west"),
+        ("c12_14", "street.bench.castiron.garden.a", 1004.0, 1618.0, 180.0, "Tripolia Gate forecourt sandstone bench east"),
         ("c12_14", "market.cart.bicycle.fruit.a", 948.0, 1626.0, 90.0, "Tripolia Bazaar fruit vendor cart"),
         # V3 Johari Bazaar boulevard trees & rich vendor life
         ("c13_14", "vegetation.tree.amaltas.boulevard", 1442.0, 1685.0, 20.0, "Johari Bazaar west amaltas tree"),

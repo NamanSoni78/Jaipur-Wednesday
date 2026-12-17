@@ -592,32 +592,33 @@ def build_ram_yantra():
 # 6) TRIPOLIA GATE — Sculpted Triple-Arched Ceremonial Royal Portal (c12_14)
 # ==============================================================================
 def build_tripolia_gate():
-    mats = [MAT_PINK, MAT_CHUNA, MAT_PINK_DEEP, MAT_WIN_WARM, MAT_DOME, MAT_BRASS, MAT_PLINTH, MAT_SHOP_GLOW]
+    mats = [MAT_PINK, MAT_CHUNA, MAT_PINK_DEEP, MAT_JAALI_GLASS, MAT_DOME, MAT_BRASS, MAT_PLINTH, MAT_JAIPUR_BAND]
     parts = []
     piers = [-10.8, -4.4, 4.4, 10.8]
     for px in piers:
         parts.append({"op": "box", "size": [3.5, 1.3, 7.2], "pos": [px, 0.05, 0.0], "mat": 6, "_prio": 1})
         parts.append({"op": "box", "size": [3.2, 5.5, 6.6], "pos": [px, 3.4, 0.0], "mat": 0, "_prio": 1})
         parts.append({"op": "box", "size": [3.4, 0.28, 6.8], "pos": [px, 6.15, 0.0], "mat": 1, "_prio": 2})
-    # Sculpted cusped arch spandrels over ALL 3 road portals
+    # Sculpted cusped arch spandrels over ALL 3 road portals (prio=1 so arches ALWAYS show in LOD1!)
     for i in range(len(piers) - 1):
-        add_cusped_arch_span(parts, piers[i] + 1.5, piers[i + 1] - 1.5, 0.0, 6.15, 6.2, 2, axis="x", prio=2)
-    # Upper gallery entablature + chuna cornices
+        add_cusped_arch_span(parts, piers[i] + 1.5, piers[i + 1] - 1.5, 0.0, 6.15, 6.2, 2, axis="x", prio=1)
+    # Upper gallery entablature + Jaipur painted frieze + chuna cornices
     parts.append({"op": "box", "size": [25.2, 4.0, 6.4], "pos": [0.0, 8.25, 0.0], "mat": 0, "_prio": 1})
+    parts.append({"op": "box", "size": [25.5, 0.85, 6.55], "pos": [0.0, 9.8, 0.0], "mat": 7, "uv": {"scale": [6, 1]}, "_prio": 2})
     parts.append({"op": "box", "size": [26.0, 0.34, 7.0], "pos": [0.0, 6.25, 0.0], "mat": 1, "_prio": 2})
     parts.append({"op": "box", "size": [26.0, 0.38, 7.0], "pos": [0.0, 10.4, 0.0], "mat": 1, "_prio": 2})
     # Central triumphal crown projection
     parts.append({"op": "box", "size": [7.4, 5.4, 7.0], "pos": [0.0, 9.0, 0.0], "mat": 2, "_prio": 1})
     parts.append({"op": "box", "size": [7.8, 0.36, 7.5], "pos": [0.0, 11.85, 0.0], "mat": 1, "_prio": 2})
-    # Projecting glowing jharokhas on BOTH bazaar (+Z) and palace (-Z) faces
+    # Projecting stained-glass Rajput jharokhas on BOTH bazaar (+Z) and palace (-Z) faces
     for sgn in (-1, 1):
         for jx in (-7.6, 0.0, 7.6):
-            parts.append({"op": "box", "size": [2.7, 2.6, 1.15], "pos": [jx, 8.3, sgn * 3.55], "mat": 2, "_prio": 3})
-            parts.append({"op": "box", "size": [1.85, 1.65, 0.22], "pos": [jx, 8.3, sgn * 4.10], "mat": 3, "_prio": 3})
-            parts.append({"op": "box", "size": [3.0, 0.24, 1.4], "pos": [jx, 9.7, sgn * 3.6], "mat": 1, "_prio": 4})
-    # 3 seated royal chhatris
-    add_chhatri(parts, 0.0, 12.0, 0.0, r=1.55, h=3.2, mat_col=0, mat_dome=4, mat_brass=5, prio=3)
-    add_chhatri(parts, 9.2, 10.55, 0.0, r=1.15, h=2.4, mat_col=0, mat_dome=4, mat_brass=5, mirror="x", prio=4)
+            parts.append({"op": "box", "size": [2.7, 2.6, 1.15], "pos": [jx, 8.3, sgn * 3.55], "mat": 2, "_prio": 1})
+            parts.append({"op": "box", "size": [1.85, 1.65, 0.24], "pos": [jx, 8.3, sgn * 4.10], "mat": 3, "_prio": 1})
+            parts.append({"op": "box", "size": [3.0, 0.24, 1.4], "pos": [jx, 9.7, sgn * 3.6], "mat": 1, "_prio": 1})
+    # 3 seated royal chhatris (ALL prio=2 so all 3 domes crown Tripolia Gate at LOD1!)
+    add_chhatri(parts, 0.0, 12.0, 0.0, r=1.55, h=3.2, mat_col=0, mat_dome=4, mat_brass=5, prio=2)
+    add_chhatri(parts, 9.2, 10.55, 0.0, r=1.15, h=2.4, mat_col=0, mat_dome=4, mat_brass=5, mirror="x", prio=2)
     return save_recipe(
         "handmade_p5w16.landmark.tripolia_gate.a",
         "Tripolia Gate Ceremonial Royal Portal",
@@ -681,7 +682,7 @@ def build_govind_dev_ji():
 #    Relief, chuna pilasters, overhanging chhajja eaves, framed arched windows,
 #    cusped verandah arches, bazaar awnings & crenellated merlons on ALL sides!
 # ==============================================================================
-def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=False, corner=False):
+def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=False, corner=False, W=8.0, D=8.0):
     if style == "bazaar_pink":
         m_wall, m_trim, m_accent = MAT_PINK, MAT_CHUNA, MAT_PINK_DEEP
         variants = [
@@ -723,7 +724,7 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
     m_sign = MAT_SHOP_SIGN_SAREE if corner else MAT_SHOP_SIGN_JEWEL
     mats = [m_wall, m_trim, m_accent, MAT_WIN_WARM, MAT_SHOP_GLOW, MAT_PLINTH, MAT_SHUTTER, MAT_DOME, MAT_BRASS, MAT_AWNING_RED, MAT_JAALI_GLASS, MAT_DOOR_BRASS, m_sign]
     parts = []
-    W, D = 8.0, 8.0
+    # Parametric footprint W x D (supports 5m narrow shophouses up to 14m wide bazaar arcades!)
     fh = 3.4
     total_h = floors * fh
 
@@ -735,18 +736,19 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
         # Solid 4-wall recessed shop core
         parts.append({"op": "box", "size": [W, fh, D - 1.3], "pos": [0.0, 0.42 + fh * 0.5, -0.65], "mat": 0, "_prio": 1})
         # Ground-floor verandah arcade pillars + sculpted cusped arches on +Z
-        pxs = [-3.65, -1.22, 1.22, 3.65]
+        nbays = 5 if W >= 12.0 else (2 if W <= 5.5 else 3)
+        pxs = [-(W * 0.5 - 0.35) + k * ((W - 0.70) / nbays) for k in range(nbays + 1)]
         for px in pxs:
-            parts.append({"op": "box", "size": [0.54, fh, 0.54], "pos": [px, 0.42 + fh * 0.5, D * 0.5 - 0.27], "mat": 0, "_prio": 2})
+            parts.append({"op": "box", "size": [0.52, fh, 0.52], "pos": [px, 0.42 + fh * 0.5, D * 0.5 - 0.26], "mat": 0, "_prio": 2})
         for i in range(len(pxs) - 1):
             add_cusped_arch_span(parts, pxs[i], pxs[i + 1], D * 0.5 - 0.27, 0.42 + fh, 0.52, 2, axis="x", prio=2)
         # Chuna cornice & shop fascia band
         parts.append({"op": "box", "size": [W + 0.35, 0.24, 1.55], "pos": [0.0, 0.42 + fh - 0.08, D * 0.5 - 0.65], "mat": 1, "_prio": 2})
         # Glowing bazaar shop interior + shutter + striped red awning
-        parts.append({"op": "box", "size": [2.25, 2.25, 0.2], "pos": [-1.8, 0.42 + 1.2, D * 0.5 - 1.25], "mat": 4, "_prio": 2})
-        parts.append({"op": "box", "size": [2.25, 2.25, 0.2], "pos": [1.8, 0.42 + 1.2, D * 0.5 - 1.25], "mat": 6, "_prio": 3})
+        parts.append({"op": "box", "size": [min(2.6, W * 0.30), 2.25, 0.2], "pos": [-W * 0.23, 0.42 + 1.2, D * 0.5 - 1.25], "mat": 4, "_prio": 2})
+        parts.append({"op": "box", "size": [min(2.6, W * 0.30), 2.25, 0.2], "pos": [W * 0.23, 0.42 + 1.2, D * 0.5 - 1.25], "mat": 6, "_prio": 3})
         if style == "bazaar_pink":
-            parts.append({"op": "box", "size": [5.2, 0.18, 1.05], "pos": [0.0, 0.42 + 2.55, D * 0.5 + 0.35], "rot": [16, 0, 0], "mat": 9, "_prio": 4})
+            parts.append({"op": "box", "size": [W * 0.72, 0.18, 1.05], "pos": [0.0, 0.42 + 2.55, D * 0.5 + 0.35], "rot": [16, 0, 0], "mat": 9, "_prio": 3})
         if corner:
             parts.append({"op": "box", "size": [0.54, fh, 0.54], "pos": [W * 0.5 - 0.27, 0.42 + fh * 0.5, 1.2], "mat": 0, "_prio": 2})
             parts.append({"op": "box", "size": [0.54, fh, 0.54], "pos": [W * 0.5 - 0.27, 0.42 + fh * 0.5, -1.6], "mat": 0, "_prio": 2})
@@ -756,9 +758,9 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
         # Carved wooden haveli portal with chuna arch frame
         parts.append({"op": "box", "size": [2.2, 2.75, 0.26], "pos": [0.0, 0.42 + 1.38, D * 0.5 + 0.06], "mat": 1, "_prio": 2})
         parts.append({"op": "box", "size": [1.65, 2.35, 0.28], "pos": [0.0, 0.42 + 1.18, D * 0.5 + 0.10], "mat": 11, "_prio": 2})
-        add_framed_window(parts, -2.5, 0.42 + 1.75, D * 0.5, 1.15, 1.4, 2, 3, 1, "+z", prio=3, mirror="x")
+        add_framed_window(parts, -W * 0.31, 0.42 + 1.75, D * 0.5, min(1.15, W * 0.16), 1.4, 2, 3, 1, "+z", prio=3, mirror="x")
         # Rear & side framed ground windows so NO side is blank!
-        add_framed_window(parts, -2.1, 0.42 + 1.75, -D * 0.5, 1.15, 1.4, 2, 3, 1, "-z", prio=5, mirror="x")
+        add_framed_window(parts, -W * 0.27, 0.42 + 1.75, -D * 0.5, min(1.15, W * 0.16), 1.4, 2, 3, 1, "-z", prio=5, mirror="x")
 
     # Subtle stone corner quoins (breaks boxy silhouette without harsh white vertical stripes!)
     for sx in (-1, 1):
@@ -766,8 +768,8 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
             parts.append({"op": "box", "size": [0.24, total_h, 0.24], "pos": [sx * (W * 0.5 + 0.02), 0.42 + total_h * 0.5, sz * (D * 0.5 + 0.02)], "mat": 2, "_prio": 4})
     # Jaipur uniform heritage shop fascia signboard on bazaar arcades
     if style == "bazaar_pink":
-        parts.append({"op": "box", "size": [6.8, 0.72, 0.14], "pos": [0.0, 0.42 + fh + 0.40, D * 0.5 + 0.10], "mat": 2, "_prio": 2})
-        parts.append({"op": "box", "size": [6.4, 0.54, 0.16], "pos": [0.0, 0.42 + fh + 0.40, D * 0.5 + 0.12], "mat": 12, "_prio": 2})
+        parts.append({"op": "box", "size": [W * 0.85, 0.72, 0.14], "pos": [0.0, 0.42 + fh + 0.40, D * 0.5 + 0.10], "mat": 2, "_prio": 2})
+        parts.append({"op": "box", "size": [W * 0.80, 0.54, 0.16], "pos": [0.0, 0.42 + fh + 0.40, D * 0.5 + 0.12], "mat": 12, "_prio": 2})
 
     # Upper storeys: overhanging chhajja eaves + jharokha + framed glowing windows on ALL 4 faces!
     for fi in range(1, floors):
@@ -783,10 +785,10 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
         parts.append({"op": "box", "size": [2.85, 0.24, 1.02], "pos": [0.0, yb + fh * 0.85, D * 0.5 + 0.40], "mat": 1, "_prio": 3})
 
         # Framed glowing windows on +Z, -Z, +X, and -X (NO bare Minecraft walls from any angle!)
-        add_framed_window(parts, 2.55, yb + fh * 0.50, D * 0.5, 1.12, 1.55, 2, 3, 1, "+z", prio=3, mirror="x")
-        add_framed_window(parts, 2.15, yb + fh * 0.50, -D * 0.5, 1.12, 1.55, 2, 3, 1, "-z", prio=4, mirror="x")
-        add_framed_window(parts, W * 0.5, yb + fh * 0.50, 1.85, 1.10, 1.48, 2, 3, 1, "+x", prio=4, mirror="x")
-        add_framed_window(parts, W * 0.5, yb + fh * 0.50, -1.85, 1.10, 1.48, 2, 3, 1, "+x", prio=5, mirror="x")
+        add_framed_window(parts, W * 0.32, yb + fh * 0.50, D * 0.5, min(1.15, W * 0.16), 1.55, 2, 3, 1, "+z", prio=3, mirror="x")
+        add_framed_window(parts, W * 0.27, yb + fh * 0.50, -D * 0.5, min(1.15, W * 0.16), 1.55, 2, 3, 1, "-z", prio=4, mirror="x")
+        add_framed_window(parts, W * 0.5, yb + fh * 0.50, D * 0.23, min(1.10, D * 0.16), 1.48, 2, 3, 1, "+x", prio=4, mirror="x")
+        add_framed_window(parts, W * 0.5, yb + fh * 0.50, -D * 0.23, min(1.10, D * 0.16), 1.48, 2, 3, 1, "+x", prio=5, mirror="x")
 
     # Flat terrace roof + 4-sided chuna parapet + crenellated Rajput merlons + stair mumty
     ry = 0.42 + total_h
@@ -795,11 +797,11 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
     parts.append({"op": "box", "size": [W + 0.20, 0.92, 0.36], "pos": [0.0, ry + 0.66, -D * 0.5 + 0.12], "mat": 0, "_prio": 3})
     parts.append({"op": "box", "size": [0.36, 0.92, D], "pos": [W * 0.5 - 0.12, ry + 0.66, 0.0], "mat": 0, "_prio": 3, "mirror": "x"})
     # Scalloped front merlons
-    for mx in (-3.0, -1.5, 0.0, 1.5, 3.0):
+    for mx in [-(W * 0.38) + k * (W * 0.19) for k in range(5)]:
         parts.append({"op": "box", "size": [0.75, 0.42, 0.34], "pos": [mx, ry + 1.32, D * 0.5 - 0.12], "mat": 0, "_prio": 6})
     # Stair mumty
-    parts.append({"op": "box", "size": [2.4, 2.0, 2.2], "pos": [-1.8, ry + 1.18, -1.8], "mat": 0, "_prio": 3})
-    parts.append({"op": "box", "size": [2.7, 0.22, 2.5], "pos": [-1.8, ry + 2.26, -1.8], "mat": 1, "_prio": 4})
+    parts.append({"op": "box", "size": [min(2.4, W * 0.32), 2.0, min(2.2, D * 0.30)], "pos": [-W * 0.22, ry + 1.18, -D * 0.22], "mat": 0, "_prio": 3})
+    parts.append({"op": "box", "size": [min(2.7, W * 0.36), 0.22, min(2.5, D * 0.34)], "pos": [-W * 0.22, ry + 2.26, -D * 0.22], "mat": 1, "_prio": 4})
 
     if has_chhatri:
         add_chhatri(parts, 2.1 if corner else 0.0, ry + 0.26, 1.9 if corner else 1.7, r=1.0, h=2.1, mat_col=0, mat_dome=7, mat_brass=8, prio=4)
@@ -985,6 +987,11 @@ def main():
     created.append(build_bldg_module("handmade_p5w16.bldg.galli_house_2f.a", "Old City Galli Residence 2F", floors=2, style="galli_house"))
     created.append(build_bldg_module("handmade_p5w16.bldg.palace_wing.a", "City Palace Courtyard Wing 2F", floors=2, style="palace_wing", has_chhatri=True))
     created.append(build_bldg_module("handmade_p5w16.bldg.white_haveli.a", "White Makrana Rajput Haveli 3F", floors=3, style="white_haveli", has_chhatri=True))
+    # V4 Architectural Diversity & Urban Density Archetypes:
+    created.append(build_bldg_module("handmade_p5w16.bldg.bazaar_arcade_wide.a", "Jaipur Wide 5-Bay Pink Bazaar Arcade 3F", floors=3, style="bazaar_pink", has_chhatri=True, W=13.8, D=8.4))
+    created.append(build_bldg_module("handmade_p5w16.bldg.haveli_courtyard_wide.a", "Grand Rajput Merchant Haveli 3F Wide", floors=3, style="haveli_weathered", has_chhatri=True, W=12.4, D=9.6))
+    created.append(build_bldg_module("handmade_p5w16.bldg.narrow_shophouse.a", "Old City Compact Jaipur Shop-House 2F", floors=2, style="bazaar_pink", has_chhatri=False, W=5.0, D=5.6))
+    created.append(build_bldg_module("handmade_p5w16.bldg.haveli_tower_4f.a", "Skyline Rajput Haveli Tower 4F", floors=4, style="haveli_weathered", has_chhatri=True, W=7.6, D=7.6))
     build_walls_and_ground()
     print(f"Created {len(created) + 6} GTA-6 handmade_p5w16 recipes in {CAT_DIR}")
 
