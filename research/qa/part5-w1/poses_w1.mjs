@@ -18,7 +18,7 @@ export const BASE_POSES = [
   { id: "z01_c1_4_foothill_scrub", zone: "z01", chunk: "c1_4", x: -3528, z: -2330, alt: 6.0, heading: 70, pitch: -10, note: "c1_4 foothill transition toward Sikar Rd" },
   { id: "z01_c2_1_sheesham_ridge", zone: "z01", chunk: "c2_1", x: -3185, z: -3515, alt: 10.0, heading: 95, pitch: -12, note: "c2_1 sheesham ridge looking east" },
   { id: "z01_c2_2_mid_wilds_road", zone: "z01", chunk: "c2_2", x: -3115, z: -2855, alt: 4.0, heading: 45, pitch: -8, note: "c2_2 mid-wilds gravel road" },
-  { id: "z01_c2_3_scree_corridor", zone: "z01", chunk: "c2_3", x: -2950, z: -2590, alt: 4.0, heading: 50, pitch: -8, note: "c2_3 scree corridor road" },
+  { id: "z01_c2_3_scree_corridor", zone: "z01", chunk: "c2_3", x: -2950, z: -2590, alt: 8.5, heading: 50, pitch: -4, note: "c2_3 scree corridor road" },
   { id: "z01_c2_4_south_wilds_lane", zone: "z01", chunk: "c2_4", x: -2815, z: -2065, alt: 4.0, heading: 55, pitch: -8, note: "c2_4 southern wilds lane approaching z09" },
   { id: "z01_c3_0_north_pass", zone: "z01", chunk: "c3_0", x: -2465, z: -3818, alt: 5.0, heading: 55, pitch: -8, note: "c3_0 high ridge road pass" },
   { id: "z01_c3_1_fort_approach_west", zone: "z01", chunk: "c3_1", x: -2575, z: -3452, alt: 6.0, heading: 60, pitch: -9, note: "c3_1 Nahargarh western fort approach" },
@@ -35,7 +35,7 @@ export const BASE_POSES = [
   { id: "z09_c3_7_walled_industrial", zone: "z09", chunk: "c3_7", x: -2505, z: -1155, alt: 4.2, heading: 50, pitch: -7, before: true, note: "c3_7 walled 4m drain lane & factory blocks" },
   { id: "z09_c4_7_worker_colony_street", zone: "z09", chunk: "c4_7", x: -2198, z: -856, alt: 4.2, heading: 45, pitch: -7, before: true, note: "c4_7 worker colony pucca houses & street corridor" },
 
-  { id: "z09_c0_5_north_industrial_edge", zone: "z09", chunk: "c0_5", x: -3975, z: -1865, alt: 5.0, heading: 120, pitch: -9, note: "c0_5 industrial transition from Beed Papad" },
+  { id: "z09_c0_5_north_industrial_edge", zone: "z09", chunk: "c0_5", x: -3975.0, z: -1865.0, alt: 10.0, heading: 120, pitch: -10, note: "c0_5 industrial transition from Beed Papad" },
   { id: "z09_c0_6_elevated_yards", zone: "z09", chunk: "c0_6", x: -3780, z: -1460, alt: 18.0, heading: 50, pitch: -18, note: "c0_6 elevated overview of godown yards & roofs" },
   { id: "z09_c0_7_south_depot_gate", zone: "z09", chunk: "c0_7", x: -3680, z: -990, alt: 4.0, heading: 300, pitch: -6, note: "c0_7 depot gate piers & compound wall" },
   { id: "z09_c1_5_north_workshops", zone: "z09", chunk: "c1_5", x: -3405, z: -1728, alt: 4.5, heading: 45, pitch: -8, note: "c1_5 northern workshop bays" },
@@ -53,16 +53,16 @@ export const BASE_POSES = [
   { id: "z09_c4_7_colony_seam_east", zone: "z09", chunk: "c4_7", x: -2060, z: -920, alt: 5.0, heading: 300, pitch: -8, note: "c4_7 eastern colony houses near z10 seam" },
 
   // === Part-4 Under-Verified Category In-Situ Closeups (10 poses) ===
-  { id: "p4_c4_4_matka_pyau", zone: "z01", chunk: "c4_4", x: -2188, z: -2206, alt: 2.2, heading: 55, pitch: -14, note: "Part-4 debt closeup: kitchen_bath matka stand at Papad Hanuman" },
+  { id: "p4_c4_4_matka_pyau", zone: "z01", chunk: "c4_4", x: -2186.0, z: -2209.5, alt: 2.2, heading: 55, pitch: -14, note: "Part-4 debt closeup: kitchen_bath matka stand at Papad Hanuman" },
   { id: "p4_c4_4_prasad_thela", zone: "z01", chunk: "c4_4", x: -2183, z: -2190, alt: 2.2, heading: 120, pitch: -14, note: "Part-4 debt closeup: market fruit thela at Papad Hanuman" },
   { id: "p4_c4_4_gali_utility", zone: "z01", chunk: "c4_4", x: -2218, z: -2188, alt: 2.2, heading: 40, pitch: -12, note: "Part-4 debt closeup: micro_details gali utility wall" },
-  { id: "p4_c0_6_bori_stack", zone: "z09", chunk: "c0_6", x: -3736, z: -1398, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: market bori sack stack in depot" },
-  { id: "p4_c0_7_jugaad_electric", zone: "z09", chunk: "c0_7", x: -3718, z: -1042, alt: 2.4, heading: 215, pitch: -12, note: "Part-4 debt closeup: micro_details jugaad electric corner" },
-  { id: "p4_c1_6_chai_tapri", zone: "z09", chunk: "c1_6", x: -3470, z: -1500, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri at Sikar Rd chowk" },
+  { id: "p4_c0_6_bori_stack", zone: "z09", chunk: "c0_6", x: -3732.0, z: -1404.9, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: market bori sack stack in depot" },
+  { id: "p4_c0_7_jugaad_electric", zone: "z09", chunk: "c0_7", x: -3733.0, z: -1047.5, alt: 2.4, heading: 215, pitch: -12, note: "Part-4 debt closeup: micro_details jugaad electric corner" },
+  { id: "p4_c1_6_chai_tapri", zone: "z09", chunk: "c1_6", x: -3472.1, z: -1511.8, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri at Sikar Rd chowk" },
   { id: "p4_c1_7_dhaba_bhatti", zone: "z09", chunk: "c1_7", x: -3396, z: -1005, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: kitchen_bath commercial gas bhatti" },
   { id: "p4_c2_6_depot_matka", zone: "z09", chunk: "c2_6", x: -2908, z: -1272, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: kitchen_bath depot water matka" },
-  { id: "p4_c3_7_drain_decay", zone: "z09", chunk: "c3_7", x: -2482, z: -1132, alt: 2.2, heading: 210, pitch: -15, note: "Part-4 debt closeup: micro_details pavement drain decay" },
-  { id: "p4_c4_7_colony_tapri", zone: "z09", chunk: "c4_7", x: -2176, z: -834, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri in worker colony" },
+  { id: "p4_c3_7_drain_decay", zone: "z09", chunk: "c3_7", x: -2489.5, z: -1134.7, alt: 2.2, heading: 210, pitch: -15, note: "Part-4 debt closeup: micro_details pavement drain decay" },
+  { id: "p4_c4_7_colony_tapri", zone: "z09", chunk: "c4_7", x: -2182.9, z: -794.6, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri in worker colony" },
 ];
 
 export const TODS = [

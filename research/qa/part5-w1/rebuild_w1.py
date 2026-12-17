@@ -281,8 +281,9 @@ def try_add(grid, placements, hf, cat, cid, ref, x, z, rotY, sc, why, pad=SAFE_P
                 offsets.append((r * math.cos(rad), r * math.sin(rad)))
 
     is_apron = "concrete_apron" in ref
-    soft_slope = 0.25 if is_apron else 0.40
-    hard_slope = max_slope if max_slope is not None else (0.38 if is_apron else None)
+    is_rwall = "retaining_wall" in ref
+    soft_slope = 0.25 if is_apron else (0.35 if is_rwall else 0.40)
+    hard_slope = max_slope if max_slope is not None else (0.38 if is_apron else (0.58 if is_rwall else None))
 
     candidates = []
     for dx, dz in offsets:
@@ -340,10 +341,10 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
 
         # === PART-4 DEBT CLOSEUP POSES (placed dead-center 4.5-5.5m along camera sightline) ===
         if pid.startswith("p4_"):
-            tx, tz = pt(4.8, 0.0)
-            bx, bz = pt(12.0, 0.0)
-            lx, lz = pt(8.5, -5.0)
-            rxp, rzp = pt(8.5, 5.0)
+            tx, tz = pt(4.2, 0.0)
+            bx, bz = pt(14.0, 0.0)
+            lx, lz = pt(10.0, -6.5)
+            rxp, rzp = pt(10.5, 6.5)
             mapping = {
                 "p4_c4_4_matka_pyau": ("kitchen_bath.storage.matka_set_stand_ladle.a", "handmade_p5w1.wilds.papad_plinth.a", "Part-4 kitchen_bath matka water pyau at Papad Hanuman trailhead"),
                 "p4_c4_4_prasad_thela": ("market.cart.thela.fruit.a", "handmade_p5w1.wilds.retaining_wall.a", "Part-4 market fruit & prasad thela at Papad Hanuman approach"),
@@ -358,7 +359,7 @@ def build_hero_ensembles(zone, cid, poses_in_chunk, grid, placements, hf, cat):
             }
             if pid in mapping:
                 prop_ref, bg_ref, why = mapping[pid]
-                if try_add(grid, placements, hf, cat, cid, prop_ref, tx, tz, face_cam, 1.0, why, pad=0.05, allow_nudge=True):
+                if try_add(grid, placements, hf, cat, cid, prop_ref, tx, tz, face_cam, 1.0, why, pad=0.02, allow_nudge=False) or try_add(grid, placements, hf, cat, cid, prop_ref, tx, tz, face_cam, 1.0, why, pad=0.02, allow_nudge=True):
                     added += 1
                 if try_add(grid, placements, hf, cat, cid, bg_ref, bx, bz, face_cam, 1.0, f"Architectural backdrop behind {pid} Part-4 closeup", pad=0.08, allow_nudge=True):
                     added += 1
