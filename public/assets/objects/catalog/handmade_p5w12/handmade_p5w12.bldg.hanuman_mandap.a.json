@@ -15,14 +15,14 @@
   ],
   "materials": [
     {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#ffffff",
+      "roughness": 0.78
+    },
+    {
       "tex": "heritage/stepwell_stone_a",
       "color": "#a87958",
       "roughness": 0.85
-    },
-    {
-      "tex": "heritage/sandstone_pink_a",
-      "color": "#c98f66",
-      "roughness": 0.78
     },
     {
       "tex": "heritage/sandstone_buff_a",
@@ -53,27 +53,27 @@
   ],
   "variants": [
     {
-      "name": "karauli_red",
+      "name": "vermilion_pink",
       "partColors": [
-        "#a87958",
-        "#b9674f",
-        "#c97d63",
-        "#e8dfd2",
-        "#d4a638",
-        "#b87a52",
-        "#e8541e"
+        "#cf7d65",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "dholpur_ochre",
+      "name": "sandstone_ochre",
       "partColors": [
-        "#a87958",
-        "#cfa274",
-        "#deb88d",
-        "#efe6d8",
-        "#d4a638",
-        "#b87a52",
-        "#e8541e"
+        "#d8b07e",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -90,7 +90,7 @@
         0.36,
         5.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -104,6 +104,36 @@
         0.32,
         4.6
       ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -1.7,
+        2.05,
+        -1.7
+      ],
+      "size": [
+        0.16,
+        0.2,
+        2.74
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        1.7,
+        2.05,
+        -1.7
+      ],
+      "size": [
+        0.16,
+        0.2,
+        2.74
+      ],
+      "seg": 8,
       "mat": 0
     },
     {
@@ -111,36 +141,6 @@
       "pos": [
         -1.7,
         2.05,
-        -1.7
-      ],
-      "size": [
-        0.16,
-        0.2,
-        2.74
-      ],
-      "seg": 8,
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        1.7,
-        2.05,
-        -1.7
-      ],
-      "size": [
-        0.16,
-        0.2,
-        2.74
-      ],
-      "seg": 8,
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        -1.7,
-        2.05,
         1.7
       ],
       "size": [
@@ -149,7 +149,7 @@
         2.74
       ],
       "seg": 8,
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "cyl",
@@ -164,7 +164,7 @@
         2.74
       ],
       "seg": 8,
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -278,7 +278,7 @@
         0.36,
         5.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -292,7 +292,7 @@
         0.32,
         4.6
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -376,7 +376,7 @@
         0.36,
         5.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -390,7 +390,7 @@
         0.32,
         4.6
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",

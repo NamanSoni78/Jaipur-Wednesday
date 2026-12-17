@@ -15,14 +15,14 @@
   ],
   "materials": [
     {
+      "tex": "walls_gates/brick_painted_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.88
+    },
+    {
       "tex": "walls_gates/concrete_precast_a",
       "color": "#8e8c87",
       "roughness": 0.9
-    },
-    {
-      "tex": "walls_gates/brick_painted_worn_a",
-      "color": "#c9b38f",
-      "roughness": 0.88
     },
     {
       "color": "#5d6870",
@@ -38,7 +38,7 @@
       "color": "#d84c2e",
       "roughness": 0.45,
       "emissive": "#ff7b3b",
-      "emissiveIntensity": 0.45
+      "emissiveIntensity": 0.55
     },
     {
       "color": "#ffe9b8",
@@ -51,23 +51,45 @@
     {
       "name": "industrial_ochre",
       "partColors": [
-        "#8e8c87",
-        "#c9b38f",
-        "#5d6870",
-        "#384754",
-        "#d84c2e",
-        "#ffe9b8"
+        "#cfb48c",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "weathered_grey",
       "partColors": [
-        "#8e8c87",
         "#b8b5ae",
-        "#5d6870",
-        "#3f4a56",
-        "#2c6ea3",
-        "#ffe9b8"
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_terracotta",
+      "partColors": [
+        "#c68874",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "steel_blue_wash",
+      "partColors": [
+        "#aebec9",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -84,7 +106,7 @@
         0.28,
         6.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -98,7 +120,7 @@
         3.54,
         5.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -126,7 +148,7 @@
         0.52,
         0.18
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -199,7 +221,7 @@
         0.28,
         6.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -213,7 +235,7 @@
         3.54,
         5.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -243,7 +265,7 @@
         0.28,
         6.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -257,7 +279,7 @@
         3.54,
         5.0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "anchors": {

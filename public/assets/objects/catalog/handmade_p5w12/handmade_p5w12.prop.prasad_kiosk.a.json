@@ -14,14 +14,14 @@
   ],
   "materials": [
     {
+      "tex": "heritage/fabric_saffron_a",
+      "color": "#ffffff",
+      "roughness": 0.75
+    },
+    {
       "tex": "doors/teak_weathered_a",
       "color": "#6e472b",
       "roughness": 0.78
-    },
-    {
-      "tex": "heritage/fabric_saffron_a",
-      "color": "#e87e24",
-      "roughness": 0.75
     },
     {
       "tex": "soft_cloth/marigold_garland_a",
@@ -39,10 +39,28 @@
     {
       "name": "saffron_prasad",
       "partColors": [
-        "#6e472b",
         "#e87e24",
-        "#ff9e1a",
-        "#ffe1a6"
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "crimson_bangle",
+      "partColors": [
+        "#c94238",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold_chai",
+      "partColors": [
+        "#e6a524",
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -59,67 +77,63 @@
         0.9,
         1.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
       "pos": [
         -1.05,
         1.35,
         -0.55
       ],
       "size": [
-        0.05,
-        0.05,
-        1.8
+        0.14,
+        1.8,
+        0.14
       ],
-      "seg": 6,
-      "mat": 0
+      "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
       "pos": [
         1.05,
         1.35,
         -0.55
       ],
       "size": [
-        0.05,
-        0.05,
-        1.8
+        0.14,
+        1.8,
+        0.14
       ],
-      "seg": 6,
-      "mat": 0
+      "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
       "pos": [
         -1.05,
         1.35,
         0.55
       ],
       "size": [
-        0.05,
-        0.05,
-        1.8
+        0.14,
+        1.8,
+        0.14
       ],
-      "seg": 6,
-      "mat": 0
+      "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
       "pos": [
         1.05,
         1.35,
         0.55
       ],
       "size": [
-        0.05,
-        0.05,
-        1.8
+        0.14,
+        1.8,
+        0.14
       ],
-      "seg": 6,
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -133,7 +147,7 @@
         0.16,
         1.8
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -178,7 +192,7 @@
         0.9,
         1.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -192,7 +206,7 @@
         0.16,
         1.8
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod2": [
@@ -208,7 +222,7 @@
         0.9,
         1.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -222,7 +236,7 @@
         0.16,
         1.8
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "anchors": {

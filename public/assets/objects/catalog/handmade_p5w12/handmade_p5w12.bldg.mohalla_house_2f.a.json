@@ -14,18 +14,18 @@
   ],
   "materials": [
     {
-      "tex": "heritage/fort_rubble_a",
-      "color": "#948270",
-      "roughness": 0.9
-    },
-    {
-      "tex": "walls_gates/plaster_pink_weathered_a",
-      "color": "#cf8c7a",
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffffff",
       "roughness": 0.88
     },
     {
+      "tex": "heritage/fort_rubble_a",
+      "color": "#8a7b6a",
+      "roughness": 0.9
+    },
+    {
       "tex": "walls_gates/plaster_chuna_white_a",
-      "color": "#e4d8c4",
+      "color": "#e8decb",
       "roughness": 0.85
     },
     {
@@ -43,52 +43,74 @@
       "color": "#ffd28c",
       "roughness": 0.35,
       "emissive": "#ffaa44",
-      "emissiveIntensity": 0.7
+      "emissiveIntensity": 0.72
     }
   ],
   "variants": [
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#948270",
-        "#cf8c7a",
-        "#e4d8c4",
-        "#d6be9c",
-        "#6e4b34",
-        "#ffd28c"
+        "#d68d7b",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
-        "#948270",
-        "#dfd8c8",
-        "#ece6d8",
-        "#cbb898",
-        "#6e4b34",
-        "#ffd28c"
+        "#e5dcc9",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "kiln_brick",
+      "name": "sandstone_ochre",
       "partColors": [
-        "#948270",
-        "#b2634f",
-        "#d8bca4",
-        "#c8b090",
-        "#6e4b34",
-        "#ffd28c"
+        "#d6a974",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "stone_rubble",
+      "name": "jaipur_blue",
       "partColors": [
-        "#8a7b68",
-        "#a49480",
-        "#d0c2ac",
-        "#bca88e",
-        "#6e4b34",
-        "#ffd28c"
+        "#b5c8d6",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#c2715e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mint_plaster",
+      "partColors": [
+        "#c5d4c2",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -105,7 +127,7 @@
         0.36,
         5.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -119,7 +141,7 @@
         2.78,
         5.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -129,9 +151,9 @@
         0
       ],
       "size": [
-        5.9,
+        6.0,
         0.18,
-        5.2
+        5.3
       ],
       "mat": 3
     },
@@ -157,9 +179,9 @@
         0
       ],
       "size": [
-        5.7,
+        5.8,
         0.16,
-        5.0
+        5.1
       ],
       "mat": 3
     },
@@ -175,7 +197,7 @@
         0.6,
         0.16
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -189,7 +211,7 @@
         0.6,
         0.16
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -203,7 +225,7 @@
         0.6,
         4.68
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -217,7 +239,7 @@
         0.6,
         4.68
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -246,6 +268,20 @@
         0.12
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        2.56,
+        2.62
+      ],
+      "size": [
+        1.5,
+        0.12,
+        0.34
+      ],
+      "mat": 3
     },
     {
       "op": "box",
@@ -317,7 +353,7 @@
         0.36,
         5.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -331,7 +367,7 @@
         2.78,
         5.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -361,7 +397,7 @@
         0.36,
         5.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -375,7 +411,7 @@
         2.78,
         5.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",

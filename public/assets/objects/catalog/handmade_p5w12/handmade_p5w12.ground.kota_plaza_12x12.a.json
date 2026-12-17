@@ -9,27 +9,34 @@
   ],
   "bbox": [
     12.2,
-    0.35,
+    0.22,
     12.2
   ],
   "materials": [
     {
+      "tex": "roads/kota_slab_a",
+      "color": "#ffffff",
+      "roughness": 0.78
+    },
+    {
       "tex": "heritage/sandstone_buff_a",
       "color": "#c29268",
       "roughness": 0.82
-    },
-    {
-      "tex": "roads/kota_slab_a",
-      "color": "#747d7a",
-      "roughness": 0.78
     }
   ],
   "variants": [
     {
+      "name": "kota_green",
+      "partColors": [
+        "#7b8780",
+        null
+      ]
+    },
+    {
       "name": "kota_sandstone",
       "partColors": [
-        "#c29268",
-        "#747d7a"
+        "#b89a7a",
+        null
       ]
     }
   ],
@@ -38,29 +45,29 @@
       "op": "box",
       "pos": [
         0,
-        0.08,
+        0.05,
         0
       ],
       "size": [
         12.0,
-        0.16,
+        0.1,
         12.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "pos": [
         0,
-        0.12,
+        0.11,
         0
       ],
       "size": [
         11.2,
-        0.16,
+        0.08,
         11.2
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod1": [
@@ -68,29 +75,29 @@
       "op": "box",
       "pos": [
         0,
-        0.08,
+        0.05,
         0
       ],
       "size": [
         12.0,
-        0.16,
+        0.1,
         12.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "pos": [
         0,
-        0.12,
+        0.11,
         0
       ],
       "size": [
         11.2,
-        0.16,
+        0.08,
         11.2
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod2": [
@@ -98,29 +105,29 @@
       "op": "box",
       "pos": [
         0,
-        0.08,
+        0.05,
         0
       ],
       "size": [
         12.0,
-        0.16,
+        0.1,
         12.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "pos": [
         0,
-        0.12,
+        0.11,
         0
       ],
       "size": [
         11.2,
-        0.16,
+        0.08,
         11.2
       ],
-      "mat": 1
+      "mat": 0
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "handmade_p5w12.bldg.mohalla_shop_1f.a",
-  "label": "Agra Road Shop & Workshop 1F",
+  "label": "Agra Road Shop & Bazaar 1F",
   "category": "handmade_p5w12",
   "tags": [
     "exterior",
@@ -10,18 +10,18 @@
   "bbox": [
     6.2,
     4.0,
-    5.2
+    5.6
   ],
   "materials": [
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffffff",
+      "roughness": 0.87
+    },
     {
       "tex": "roads/concrete_kerb_a",
       "color": "#8c8278",
       "roughness": 0.9
-    },
-    {
-      "tex": "walls_gates/plaster_pink_weathered_a",
-      "color": "#cc8672",
-      "roughness": 0.87
     },
     {
       "tex": "heritage/sandstone_buff_a",
@@ -30,7 +30,7 @@
     },
     {
       "tex": "market/shutter_slats_a",
-      "color": "#6c7680",
+      "color": "#5e6a74",
       "roughness": 0.48,
       "metalness": 0.65
     },
@@ -38,38 +38,68 @@
       "color": "#f0c878",
       "roughness": 0.45,
       "emissive": "#ffb84d",
-      "emissiveIntensity": 0.75
+      "emissiveIntensity": 0.8
+    },
+    {
+      "tex": "heritage/fabric_saffron_a",
+      "color": "#d87030",
+      "roughness": 0.78
     }
   ],
   "variants": [
     {
       "name": "kirana_pink",
       "partColors": [
-        "#8c8278",
-        "#cc8672",
-        "#cfbeaa",
-        "#6c7680",
-        "#f0c878"
+        "#d48a78",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "workshop_grey",
       "partColors": [
-        "#8c8278",
-        "#9e9890",
-        "#bcb6ae",
-        "#5b6770",
-        "#7ab8e8"
+        "#b8b3aa",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "lodge_ochre",
       "partColors": [
-        "#8c8278",
-        "#cfa470",
-        "#dfd0b8",
-        "#6c7680",
-        "#eb9558"
+        "#d6a974",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "bazaar_cream",
+      "partColors": [
+        "#e6dcc8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_shop",
+      "partColors": [
+        "#aec4d4",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -86,7 +116,7 @@
         0.3,
         5.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -100,7 +130,7 @@
         2.84,
         4.7
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -110,9 +140,9 @@
         0
       ],
       "size": [
-        6.0,
+        6.1,
         0.2,
-        4.9
+        5.0
       ],
       "mat": 2
     },
@@ -128,7 +158,7 @@
         0.45,
         0.14
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -157,6 +187,20 @@
         0.12
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        2.52,
+        2.58
+      ],
+      "size": [
+        4.6,
+        0.12,
+        0.42
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -172,7 +216,7 @@
         0.3,
         5.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -186,7 +230,7 @@
         2.84,
         4.7
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod2": [
@@ -202,7 +246,7 @@
         0.3,
         5.0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -216,7 +260,7 @@
         2.84,
         4.7
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "anchors": {

@@ -15,23 +15,23 @@
   ],
   "materials": [
     {
-      "tex": "heritage/stepwell_stone_a",
-      "color": "#9c8772",
-      "roughness": 0.9
-    },
-    {
-      "tex": "walls_gates/plaster_pink_weathered_a",
-      "color": "#d4907e",
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffffff",
       "roughness": 0.86
     },
     {
+      "tex": "heritage/stepwell_stone_a",
+      "color": "#8a7a68",
+      "roughness": 0.9
+    },
+    {
       "tex": "walls_gates/plaster_chuna_white_a",
-      "color": "#e5d5be",
+      "color": "#ebe0cc",
       "roughness": 0.85
     },
     {
       "tex": "heritage/sandstone_buff_a",
-      "color": "#d4b48c",
+      "color": "#d6b68e",
       "roughness": 0.8
     },
     {
@@ -54,59 +54,96 @@
     {
       "color": "#26282a",
       "roughness": 0.45
+    },
+    {
+      "tex": "heritage/fabric_saffron_a",
+      "color": "#d46a34",
+      "roughness": 0.78
     }
   ],
   "variants": [
     {
-      "name": "pink_weathered",
+      "name": "jaipur_pink",
       "partColors": [
-        "#9c8772",
-        "#d4907e",
-        "#e5d5be",
-        "#d4b48c",
-        "#7a5238",
-        "#ffd28a",
-        "#3d3f42",
-        "#26282a"
+        "#d98d7a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "sandstone_ochre",
       "partColors": [
-        "#9c8772",
-        "#cfa270",
-        "#ead6b8",
-        "#d4b48c",
-        "#7a5238",
-        "#ffd28a",
-        "#3d3f42",
-        "#26282a"
+        "#d8ae78",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "lime_cream",
+      "name": "chuna_cream",
       "partColors": [
-        "#9c8772",
-        "#dcd2be",
-        "#ede6d6",
-        "#cbb898",
-        "#7a5238",
-        "#ffd28a",
-        "#3d3f42",
-        "#26282a"
+        "#e6dbc6",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "terracotta_pink",
+      "name": "terracotta_rose",
       "partColors": [
-        "#9c8772",
-        "#bf7260",
-        "#dfb7a2",
-        "#d4b48c",
-        "#7a5238",
-        "#ffd28a",
-        "#3d3f42",
-        "#26282a"
+        "#c47462",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_blue_wash",
+      "partColors": [
+        "#b4cad8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mint_lime",
+      "partColors": [
+        "#c2d4c2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -123,7 +160,7 @@
         0.44,
         6.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -137,7 +174,7 @@
         3.02,
         5.8
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -147,9 +184,9 @@
         0
       ],
       "size": [
-        7.9,
+        8.0,
         0.22,
-        6.2
+        6.3
       ],
       "mat": 3
     },
@@ -175,9 +212,9 @@
         0
       ],
       "size": [
-        7.7,
+        7.8,
         0.18,
-        5.9
+        6.0
       ],
       "mat": 3
     },
@@ -193,7 +230,7 @@
         0.7,
         0.18
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -207,7 +244,7 @@
         0.7,
         0.18
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -221,7 +258,7 @@
         0.7,
         5.52
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -235,7 +272,7 @@
         0.7,
         5.52
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -279,6 +316,20 @@
         0.14
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        2.82,
+        3.12
+      ],
+      "size": [
+        4.6,
+        0.14,
+        0.54
+      ],
+      "mat": 8
     },
     {
       "op": "box",
@@ -392,7 +443,7 @@
         0.44,
         6.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -406,7 +457,7 @@
         3.02,
         5.8
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -416,9 +467,9 @@
         0
       ],
       "size": [
-        7.9,
+        8.0,
         0.22,
-        6.2
+        6.3
       ],
       "mat": 3
     },
@@ -450,7 +501,7 @@
         0.44,
         6.4
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
@@ -464,7 +515,7 @@
         3.02,
         5.8
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build handmade_p5w12 catalog recipes and texture for Galtaji South & Agra Road (z17)."""
+"""Build handmade_p5w12 catalog recipes and texture for Galtaji South & Agra Road (z17).
+Note: Engine per-instance variant tinting applies to materials[0]. Every multi-variant
+building places its primary facade masonry at materials[0] with neutral plaster texture
+and color #ffffff so all 6 Jaipur palette variants render distinctly across the city."""
 import json
 import math
 import struct
@@ -65,27 +68,31 @@ def save_recipe(ref: str, recipe: dict):
 
 
 def build_recipes():
-    # 1. Pilgrim Lodge 2-Storey (8.0 x 7.8 x 6.6 m)
+    # 1. Pilgrim Lodge 2-Storey (8.0 x 7.8 x 6.8 m)
+    # mat 0 = primary facade wall (variant-tinted!), mat 1 = basalt plinth, mat 2 = upper chuna cream,
+    # mat 3 = sandstone cornice/chhajja, mat 4 = carved wood door, mat 5 = warm night window,
+    # mat 6 = iron railing, mat 7 = Sintex tank, mat 8 = bazaar awning cloth
     lodge_parts = [
-        box([0, 0.22, 0], [8.0, 0.44, 6.4], 0),             # 0 stone plinth
-        box([0, 1.95, 0], [7.6, 3.02, 5.8], 1),             # 1 ground floor
-        box([0, 3.55, 0], [7.9, 0.22, 6.2], 3),             # 2 mid cornice
-        box([0, 5.05, 0], [7.4, 2.78, 5.6], 2),             # 3 upper floor
-        box([0, 6.52, 0], [7.7, 0.18, 5.9], 3),             # 4 roof slab
-        box([0, 6.95, 2.85], [7.6, 0.70, 0.18], 1),         # 5 front parapet
-        box([0, 6.95, -2.85], [7.6, 0.70, 0.18], 1),        # 6 back parapet
-        box([-3.71, 6.95, 0], [0.18, 0.70, 5.52], 1),       # 7 left parapet
-        box([3.71, 6.95, 0], [0.18, 0.70, 5.52], 1),        # 8 right parapet
-        box([-2.2, 7.05, -1.5], [1.8, 1.10, 1.8], 2),       # 9 mumty
-        cyl([2.4, 7.10, -1.6], 0.55, 0.55, 1.0, 7, 10),     # 10 Sintex tank
-        box([0, 1.55, 2.94], [1.5, 2.20, 0.14], 4),         # 11 door
-        box([-2.2, 1.90, 2.94], [1.2, 1.10, 0.12], 5),      # 12 win L1
-        box([2.2, 1.90, 2.94], [1.2, 1.10, 0.12], 5),       # 13 win R1
-        box([-2.1, 5.00, 2.84], [1.1, 1.05, 0.12], 5),      # 14 win L2
-        box([0.0, 5.00, 2.84], [1.1, 1.05, 0.12], 5),       # 15 win C2
-        box([2.1, 5.00, 2.84], [1.1, 1.05, 0.12], 5),       # 16 win R2
-        box([0, 3.68, 3.12], [3.6, 0.14, 0.56], 3),         # 17 balcony slab
-        box([0, 4.18, 3.36], [3.6, 0.86, 0.08], 6),         # 18 balcony rail
+        box([0, 0.22, 0], [8.0, 0.44, 6.4], 1),             # stone plinth
+        box([0, 1.95, 0], [7.6, 3.02, 5.8], 0),             # ground floor (mat 0 tinted)
+        box([0, 3.55, 0], [8.0, 0.22, 6.3], 3),             # mid cornice + chhajja overhang
+        box([0, 5.05, 0], [7.4, 2.78, 5.6], 2),             # upper floor
+        box([0, 6.52, 0], [7.8, 0.18, 6.0], 3),             # roof slab + chhajja
+        box([0, 6.95, 2.85], [7.6, 0.70, 0.18], 0),         # front parapet (mat 0 tinted)
+        box([0, 6.95, -2.85], [7.6, 0.70, 0.18], 0),        # back parapet
+        box([-3.71, 6.95, 0], [0.18, 0.70, 5.52], 0),       # left parapet
+        box([3.71, 6.95, 0], [0.18, 0.70, 5.52], 0),        # right parapet
+        box([-2.2, 7.05, -1.5], [1.8, 1.10, 1.8], 2),       # mumty
+        cyl([2.4, 7.10, -1.6], 0.55, 0.55, 1.0, 7, 10),     # Sintex tank
+        box([0, 1.55, 2.94], [1.5, 2.20, 0.14], 4),         # carved door
+        box([0, 2.82, 3.12], [4.6, 0.14, 0.54], 8),         # ground shop awning
+        box([-2.2, 1.90, 2.94], [1.2, 1.10, 0.12], 5),      # win L1
+        box([2.2, 1.90, 2.94], [1.2, 1.10, 0.12], 5),       # win R1
+        box([-2.1, 5.00, 2.84], [1.1, 1.05, 0.12], 5),      # win L2
+        box([0.0, 5.00, 2.84], [1.1, 1.05, 0.12], 5),       # win C2
+        box([2.1, 5.00, 2.84], [1.1, 1.05, 0.12], 5),       # win R2
+        box([0, 3.68, 3.12], [3.6, 0.14, 0.56], 3),         # balcony slab
+        box([0, 4.18, 3.36], [3.6, 0.86, 0.08], 6),         # balcony rail
     ]
     save_recipe("handmade_p5w12.bldg.pilgrim_lodge_2f.a", {
         "id": "handmade_p5w12.bldg.pilgrim_lodge_2f.a",
@@ -94,20 +101,23 @@ def build_recipes():
         "tags": ["exterior", "building", "pilgrim", "class:detail"],
         "bbox": [8.2, 7.8, 6.8],
         "materials": [
-            {"tex": "heritage/stepwell_stone_a", "color": "#9c8772", "roughness": 0.90},
-            {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#d4907e", "roughness": 0.86},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e5d5be", "roughness": 0.85},
-            {"tex": "heritage/sandstone_buff_a", "color": "#d4b48c", "roughness": 0.80},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ffffff", "roughness": 0.86},
+            {"tex": "heritage/stepwell_stone_a", "color": "#8a7a68", "roughness": 0.90},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ebe0cc", "roughness": 0.85},
+            {"tex": "heritage/sandstone_buff_a", "color": "#d6b68e", "roughness": 0.80},
             {"tex": "doors/wood_carved_a", "color": "#7a5238", "roughness": 0.72},
             {"tex": "windows/interior_curtain_warm_a", "color": "#ffd28a", "roughness": 0.35, "emissive": "#ffab44", "emissiveIntensity": 0.85},
             {"color": "#3d3f42", "roughness": 0.55, "metalness": 0.65},
             {"color": "#26282a", "roughness": 0.45},
+            {"tex": "heritage/fabric_saffron_a", "color": "#d46a34", "roughness": 0.78},
         ],
         "variants": [
-            {"name": "pink_weathered", "partColors": ["#9c8772", "#d4907e", "#e5d5be", "#d4b48c", "#7a5238", "#ffd28a", "#3d3f42", "#26282a"]},
-            {"name": "sandstone_ochre", "partColors": ["#9c8772", "#cfa270", "#ead6b8", "#d4b48c", "#7a5238", "#ffd28a", "#3d3f42", "#26282a"]},
-            {"name": "lime_cream", "partColors": ["#9c8772", "#dcd2be", "#ede6d6", "#cbb898", "#7a5238", "#ffd28a", "#3d3f42", "#26282a"]},
-            {"name": "terracotta_pink", "partColors": ["#9c8772", "#bf7260", "#dfb7a2", "#d4b48c", "#7a5238", "#ffd28a", "#3d3f42", "#26282a"]},
+            {"name": "jaipur_pink", "partColors": ["#d98d7a", None, None, None, None, None, None, None, None]},
+            {"name": "sandstone_ochre", "partColors": ["#d8ae78", None, None, None, None, None, None, None, None]},
+            {"name": "chuna_cream", "partColors": ["#e6dbc6", None, None, None, None, None, None, None, None]},
+            {"name": "terracotta_rose", "partColors": ["#c47462", None, None, None, None, None, None, None, None]},
+            {"name": "jaipur_blue_wash", "partColors": ["#b4cad8", None, None, None, None, None, None, None, None]},
+            {"name": "mint_lime", "partColors": ["#c2d4c2", None, None, None, None, None, None, None, None]},
         ],
         "parts": lodge_parts,
         "anchors": {"lightEmit": [0, 3.1, 3.2]},
@@ -116,21 +126,22 @@ def build_recipes():
 
     # 2. Mohalla House 2-Storey (6.2 x 7.0 x 5.6 m)
     house_parts = [
-        box([0, 0.18, 0], [6.0, 0.36, 5.4], 0),
-        box([0, 1.75, 0], [5.7, 2.78, 5.0], 1),
-        box([0, 3.22, 0], [5.9, 0.18, 5.2], 3),
-        box([0, 4.55, 0], [5.5, 2.48, 4.8], 2),
-        box([0, 5.88, 0], [5.7, 0.16, 5.0], 3),
-        box([0, 6.26, 2.42], [5.6, 0.60, 0.16], 1),
-        box([0, 6.26, -2.42], [5.6, 0.60, 0.16], 1),
-        box([-2.72, 6.26, 0], [0.16, 0.60, 4.68], 1),
-        box([2.72, 6.26, 0], [0.16, 0.60, 4.68], 1),
-        box([1.4, 6.36, -1.2], [1.4, 0.88, 1.4], 2),
-        box([0, 1.40, 2.54], [1.1, 2.05, 0.12], 4),
-        box([-1.7, 1.75, 2.54], [0.95, 0.95, 0.10], 5),
-        box([1.7, 1.75, 2.54], [0.95, 0.95, 0.10], 5),
-        box([-1.4, 4.55, 2.44], [0.95, 0.95, 0.10], 5),
-        box([1.4, 4.55, 2.44], [0.95, 0.95, 0.10], 5),
+        box([0, 0.18, 0], [6.0, 0.36, 5.4], 1),             # plinth
+        box([0, 1.75, 0], [5.7, 2.78, 5.0], 0),             # ground floor (mat 0 tinted)
+        box([0, 3.22, 0], [6.0, 0.18, 5.3], 3),             # mid cornice + chhajja
+        box([0, 4.55, 0], [5.5, 2.48, 4.8], 2),             # upper floor
+        box([0, 5.88, 0], [5.8, 0.16, 5.1], 3),             # roof slab
+        box([0, 6.26, 2.42], [5.6, 0.60, 0.16], 0),         # front parapet (mat 0 tinted)
+        box([0, 6.26, -2.42], [5.6, 0.60, 0.16], 0),        # back parapet
+        box([-2.72, 6.26, 0], [0.16, 0.60, 4.68], 0),       # left parapet
+        box([2.72, 6.26, 0], [0.16, 0.60, 4.68], 0),        # right parapet
+        box([1.4, 6.36, -1.2], [1.4, 0.88, 1.4], 2),        # mumty
+        box([0, 1.40, 2.54], [1.1, 2.05, 0.12], 4),         # wood door
+        box([0, 2.56, 2.62], [1.5, 0.12, 0.34], 3),         # door chhajja
+        box([-1.7, 1.75, 2.54], [0.95, 0.95, 0.10], 5),     # win L1
+        box([1.7, 1.75, 2.54], [0.95, 0.95, 0.10], 5),      # win R1
+        box([-1.4, 4.55, 2.44], [0.95, 0.95, 0.10], 5),     # win L2
+        box([1.4, 4.55, 2.44], [0.95, 0.95, 0.10], 5),      # win R2
     ]
     save_recipe("handmade_p5w12.bldg.mohalla_house_2f.a", {
         "id": "handmade_p5w12.bldg.mohalla_house_2f.a",
@@ -139,55 +150,61 @@ def build_recipes():
         "tags": ["exterior", "building", "residential"],
         "bbox": [6.2, 7.0, 5.6],
         "materials": [
-            {"tex": "heritage/fort_rubble_a", "color": "#948270", "roughness": 0.90},
-            {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#cf8c7a", "roughness": 0.88},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e4d8c4", "roughness": 0.85},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ffffff", "roughness": 0.88},
+            {"tex": "heritage/fort_rubble_a", "color": "#8a7b6a", "roughness": 0.90},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e8decb", "roughness": 0.85},
             {"tex": "heritage/sandstone_buff_a", "color": "#d6be9c", "roughness": 0.82},
             {"tex": "doors/teak_weathered_a", "color": "#6e4b34", "roughness": 0.72},
-            {"tex": "windows/interior_curtain_warm_a", "color": "#ffd28c", "roughness": 0.35, "emissive": "#ffaa44", "emissiveIntensity": 0.70},
+            {"tex": "windows/interior_curtain_warm_a", "color": "#ffd28c", "roughness": 0.35, "emissive": "#ffaa44", "emissiveIntensity": 0.72},
         ],
         "variants": [
-            {"name": "jaipur_pink", "partColors": ["#948270", "#cf8c7a", "#e4d8c4", "#d6be9c", "#6e4b34", "#ffd28c"]},
-            {"name": "chuna_white", "partColors": ["#948270", "#dfd8c8", "#ece6d8", "#cbb898", "#6e4b34", "#ffd28c"]},
-            {"name": "kiln_brick", "partColors": ["#948270", "#b2634f", "#d8bca4", "#c8b090", "#6e4b34", "#ffd28c"]},
-            {"name": "stone_rubble", "partColors": ["#8a7b68", "#a49480", "#d0c2ac", "#bca88e", "#6e4b34", "#ffd28c"]},
+            {"name": "jaipur_pink", "partColors": ["#d68d7b", None, None, None, None, None]},
+            {"name": "chuna_white", "partColors": ["#e5dcc9", None, None, None, None, None]},
+            {"name": "sandstone_ochre", "partColors": ["#d6a974", None, None, None, None, None]},
+            {"name": "jaipur_blue", "partColors": ["#b5c8d6", None, None, None, None, None]},
+            {"name": "terracotta_warm", "partColors": ["#c2715e", None, None, None, None, None]},
+            {"name": "mint_plaster", "partColors": ["#c5d4c2", None, None, None, None, None]},
         ],
         "parts": house_parts,
         "anchors": {"lightEmit": [0, 2.8, 2.8]},
     })
 
-    # 3. Mohalla Shop / Auto Workshop 1-Storey (6.2 x 4.0 x 5.2 m)
+    # 3. Mohalla Shop / Bazaar 1-Storey (6.2 x 4.0 x 5.2 m)
     shop_parts = [
-        box([0, 0.15, 0], [6.0, 0.30, 5.0], 0),
-        box([0, 1.72, 0], [5.8, 2.84, 4.7], 1),
-        box([0, 3.24, 0], [6.0, 0.20, 4.9], 2),
-        box([0, 3.55, 2.38], [5.9, 0.45, 0.14], 1),
-        box([0, 1.45, 2.40], [3.6, 2.25, 0.10], 3),
-        box([0, 2.90, 2.44], [4.4, 0.55, 0.12], 4),
+        box([0, 0.15, 0], [6.0, 0.30, 5.0], 1),             # plinth
+        box([0, 1.72, 0], [5.8, 2.84, 4.7], 0),             # shop box (mat 0 tinted)
+        box([0, 3.24, 0], [6.1, 0.20, 5.0], 2),             # roof slab + chhajja
+        box([0, 3.55, 2.38], [5.9, 0.45, 0.14], 0),         # parapet
+        box([0, 1.45, 2.40], [3.6, 2.25, 0.10], 3),         # rolling shutter
+        box([0, 2.90, 2.44], [4.4, 0.55, 0.12], 4),         # illuminated signboard
+        box([0, 2.52, 2.58], [4.6, 0.12, 0.42], 5),         # striped awning
     ]
     save_recipe("handmade_p5w12.bldg.mohalla_shop_1f.a", {
         "id": "handmade_p5w12.bldg.mohalla_shop_1f.a",
-        "label": "Agra Road Shop & Workshop 1F",
+        "label": "Agra Road Shop & Bazaar 1F",
         "category": "handmade_p5w12",
         "tags": ["exterior", "building", "commercial"],
-        "bbox": [6.2, 4.0, 5.2],
+        "bbox": [6.2, 4.0, 5.6],
         "materials": [
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ffffff", "roughness": 0.87},
             {"tex": "roads/concrete_kerb_a", "color": "#8c8278", "roughness": 0.90},
-            {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#cc8672", "roughness": 0.87},
             {"tex": "heritage/sandstone_buff_a", "color": "#cfbeaa", "roughness": 0.82},
-            {"tex": "market/shutter_slats_a", "color": "#6c7680", "roughness": 0.48, "metalness": 0.65},
-            {"color": "#f0c878", "roughness": 0.45, "emissive": "#ffb84d", "emissiveIntensity": 0.75},
+            {"tex": "market/shutter_slats_a", "color": "#5e6a74", "roughness": 0.48, "metalness": 0.65},
+            {"color": "#f0c878", "roughness": 0.45, "emissive": "#ffb84d", "emissiveIntensity": 0.80},
+            {"tex": "heritage/fabric_saffron_a", "color": "#d87030", "roughness": 0.78},
         ],
         "variants": [
-            {"name": "kirana_pink", "partColors": ["#8c8278", "#cc8672", "#cfbeaa", "#6c7680", "#f0c878"]},
-            {"name": "workshop_grey", "partColors": ["#8c8278", "#9e9890", "#bcb6ae", "#5b6770", "#7ab8e8"]},
-            {"name": "lodge_ochre", "partColors": ["#8c8278", "#cfa470", "#dfd0b8", "#6c7680", "#eb9558"]},
+            {"name": "kirana_pink", "partColors": ["#d48a78", None, None, None, None, None]},
+            {"name": "workshop_grey", "partColors": ["#b8b3aa", None, None, None, None, None]},
+            {"name": "lodge_ochre", "partColors": ["#d6a974", None, None, None, None, None]},
+            {"name": "bazaar_cream", "partColors": ["#e6dcc8", None, None, None, None, None]},
+            {"name": "blue_shop", "partColors": ["#aec4d4", None, None, None, None, None]},
         ],
         "parts": shop_parts,
         "anchors": {"lightEmit": [0, 2.9, 2.5]},
     })
 
-    # 4. Hanuman Mandap Shrine (5.6 x 6.4 x 5.6 m) - lathe dome keeps tris low!
+    # 4. Hanuman Mandap Shrine (5.6 x 6.4 x 5.6 m)
     mandap_dome_profile = [
         [1.75, 0.0],
         [1.70, 0.25],
@@ -198,17 +215,17 @@ def build_recipes():
         [0.02, 1.45],
     ]
     mandap_parts = [
-        box([0, 0.18, 0], [5.4, 0.36, 5.4], 0),             # plinth 1
-        box([0, 0.52, 0], [4.6, 0.32, 4.6], 0),             # plinth 2
-        cyl([-1.7, 2.05, -1.7], 0.16, 0.20, 2.74, 1, 8),    # 4 pillars
-        cyl([1.7, 2.05, -1.7], 0.16, 0.20, 2.74, 1, 8),
-        cyl([-1.7, 2.05, 1.7], 0.16, 0.20, 2.74, 1, 8),
-        cyl([1.7, 2.05, 1.7], 0.16, 0.20, 2.74, 1, 8),
+        box([0, 0.18, 0], [5.4, 0.36, 5.4], 1),             # plinth 1
+        box([0, 0.52, 0], [4.6, 0.32, 4.6], 1),             # plinth 2
+        cyl([-1.7, 2.05, -1.7], 0.16, 0.20, 2.74, 0, 8),    # 4 pillars (mat 0 tinted)
+        cyl([1.7, 2.05, -1.7], 0.16, 0.20, 2.74, 0, 8),
+        cyl([-1.7, 2.05, 1.7], 0.16, 0.20, 2.74, 0, 8),
+        cyl([1.7, 2.05, 1.7], 0.16, 0.20, 2.74, 0, 8),
         box([0, 3.55, 0], [4.4, 0.28, 4.4], 2),             # chhajja / roof slab
         lathe([0, 3.69, 0], mandap_dome_profile, 3, 12),    # dome
         cyl([0, 5.42, 0], 0.05, 0.16, 0.52, 4, 8),          # kalash spire
         box([0, 1.30, 0], [1.2, 1.25, 1.2], 5),             # garbhagriha altar
-        cyl([0, 2.12, 0], 0.22, 0.34, 0.42, 6, 8),          # vermilion murti/shrine idol
+        cyl([0, 2.12, 0], 0.22, 0.34, 0.42, 6, 8),          # vermilion murti
     ]
     save_recipe("handmade_p5w12.bldg.hanuman_mandap.a", {
         "id": "handmade_p5w12.bldg.hanuman_mandap.a",
@@ -217,8 +234,8 @@ def build_recipes():
         "tags": ["exterior", "heritage", "temple", "class:detail"],
         "bbox": [5.6, 6.4, 5.6],
         "materials": [
+            {"tex": "heritage/sandstone_buff_a", "color": "#ffffff", "roughness": 0.78},
             {"tex": "heritage/stepwell_stone_a", "color": "#a87958", "roughness": 0.85},
-            {"tex": "heritage/sandstone_pink_a", "color": "#c98f66", "roughness": 0.78},
             {"tex": "heritage/sandstone_buff_a", "color": "#d6a477", "roughness": 0.75},
             {"tex": "heritage/dome_plaster_fluted_a", "color": "#e8dfd2", "roughness": 0.70},
             {"color": "#d4a638", "roughness": 0.25, "metalness": 0.85},
@@ -226,8 +243,8 @@ def build_recipes():
             {"color": "#e8541e", "roughness": 0.55, "emissive": "#ff621f", "emissiveIntensity": 0.45},
         ],
         "variants": [
-            {"name": "karauli_red", "partColors": ["#a87958", "#b9674f", "#c97d63", "#e8dfd2", "#d4a638", "#b87a52", "#e8541e"]},
-            {"name": "dholpur_ochre", "partColors": ["#a87958", "#cfa274", "#deb88d", "#efe6d8", "#d4a638", "#b87a52", "#e8541e"]},
+            {"name": "vermilion_pink", "partColors": ["#cf7d65", None, None, None, None, None, None]},
+            {"name": "sandstone_ochre", "partColors": ["#d8b07e", None, None, None, None, None, None]},
         ],
         "parts": mandap_parts,
         "anchors": {"lightEmit": [0, 3.2, 0]},
@@ -240,15 +257,39 @@ def build_recipes():
         "label": "Kota Stone & Sandstone Courtyard 12m",
         "category": "handmade_p5w12",
         "tags": ["exterior", "ground", "paving"],
-        "bbox": [12.2, 0.35, 12.2],
+        "bbox": [12.2, 0.22, 12.2],
         "materials": [
+            {"tex": "roads/kota_slab_a", "color": "#ffffff", "roughness": 0.78},
             {"tex": "heritage/sandstone_buff_a", "color": "#c29268", "roughness": 0.82},
-            {"tex": "roads/kota_slab_a", "color": "#747d7a", "roughness": 0.78},
         ],
-        "variants": [{"name": "kota_sandstone", "partColors": ["#c29268", "#747d7a"]}],
+        "variants": [
+            {"name": "kota_green", "partColors": ["#7b8780", None]},
+            {"name": "kota_sandstone", "partColors": ["#b89a7a", None]},
+        ],
         "parts": [
-            box([0, 0.08, 0], [12.0, 0.16, 12.0], 0),
-            box([0, 0.12, 0], [11.2, 0.16, 11.2], 1),
+            box([0, 0.05, 0], [12.0, 0.10, 12.0], 1),
+            box([0, 0.11, 0], [11.2, 0.08, 11.2], 0),
+        ],
+    })
+
+    # 5b. Slope-Hugging Kota Stone Plaza Tile 6x6 m
+    save_recipe("handmade_p5w12.ground.kota_plaza_6x6.a", {
+        "id": "handmade_p5w12.ground.kota_plaza_6x6.a",
+        "label": "Kota Stone Slope-Hugging Plaza Tile 6m",
+        "category": "handmade_p5w12",
+        "tags": ["exterior", "ground", "paving"],
+        "bbox": [6.1, 0.14, 6.1],
+        "materials": [
+            {"tex": "roads/kota_slab_a", "color": "#ffffff", "roughness": 0.78},
+            {"tex": "heritage/sandstone_buff_a", "color": "#c29268", "roughness": 0.82},
+        ],
+        "variants": [
+            {"name": "kota_sandstone", "partColors": ["#7d8882", None]},
+            {"name": "kota_green", "partColors": ["#6f7f78", None]},
+        ],
+        "parts": [
+            box([0, 0.04, 0], [6.0, 0.08, 6.0], 1),
+            box([0, 0.09, 0], [5.5, 0.06, 5.5], 0),
         ],
     })
 
@@ -263,7 +304,7 @@ def build_recipes():
             {"tex": "heritage/stepwell_stone_a", "color": "#c5986e", "roughness": 0.82},
             {"tex": "handmade_p5w12/kund_water_sacred", "color": "#459c88", "roughness": 0.15, "metalness": 0.15},
         ],
-        "variants": [{"name": "galta_kund", "partColors": ["#c5986e", "#459c88"]}],
+        "variants": [{"name": "galta_kund", "partColors": ["#c5986e", None]}],
         "parts": [
             box([0, 0.15, 0], [10.0, 0.30, 10.0], 0),
             box([0, 0.34, 0], [8.8, 0.12, 8.8], 1),
@@ -285,7 +326,7 @@ def build_recipes():
             {"tex": "heritage/stepwell_stone_a", "color": "#c29268", "roughness": 0.84},
             {"color": "#45494e", "roughness": 0.50, "metalness": 0.70},
         ],
-        "variants": [{"name": "sandstone_ghat", "partColors": ["#c29268", "#45494e"]}],
+        "variants": [{"name": "sandstone_ghat", "partColors": ["#c29268", None]}],
         "parts": [
             box([0, 0.14, 1.5], [6.0, 0.28, 1.0], 0),
             box([0, 0.28, 0.5], [6.0, 0.56, 1.0], 0),
@@ -304,10 +345,14 @@ def build_recipes():
         "tags": ["exterior", "wall", "terrain"],
         "bbox": [6.2, 2.2, 1.0],
         "materials": [
-            {"tex": "heritage/fort_rubble_a", "color": "#8c7b68", "roughness": 0.92},
+            {"tex": "heritage/fort_rubble_a", "color": "#ffffff", "roughness": 0.92},
             {"tex": "heritage/sandstone_buff_a", "color": "#c49468", "roughness": 0.80},
         ],
-        "variants": [{"name": "aravalli_rubble", "partColors": ["#8c7b68", "#c49468"]}],
+        "variants": [
+            {"name": "aravalli_rubble", "partColors": ["#948270", None]},
+            {"name": "quartzite_grey", "partColors": ["#8a8b88", None]},
+            {"name": "sandstone_warm", "partColors": ["#b59472", None]},
+        ],
         "parts": [
             box([0, 0.90, 0], [6.0, 1.80, 0.85], 0),
             box([0, 1.90, 0], [6.1, 0.20, 0.92], 1),
@@ -322,19 +367,23 @@ def build_recipes():
         "tags": ["exterior", "market", "temple"],
         "bbox": [2.8, 2.8, 2.0],
         "materials": [
+            {"tex": "heritage/fabric_saffron_a", "color": "#ffffff", "roughness": 0.75},
             {"tex": "doors/teak_weathered_a", "color": "#6e472b", "roughness": 0.78},
-            {"tex": "heritage/fabric_saffron_a", "color": "#e87e24", "roughness": 0.75},
             {"tex": "soft_cloth/marigold_garland_a", "color": "#ff9e1a", "roughness": 0.65},
             {"color": "#ffe1a6", "roughness": 0.30, "emissive": "#ffaa33", "emissiveIntensity": 0.95},
         ],
-        "variants": [{"name": "saffron_prasad", "partColors": ["#6e472b", "#e87e24", "#ff9e1a", "#ffe1a6"]}],
+        "variants": [
+            {"name": "saffron_prasad", "partColors": ["#e87e24", None, None, None]},
+            {"name": "crimson_bangle", "partColors": ["#c94238", None, None, None]},
+            {"name": "marigold_chai", "partColors": ["#e6a524", None, None, None]},
+        ],
         "parts": [
-            box([0, 0.45, 0], [2.4, 0.90, 1.4], 0),
-            cyl([-1.05, 1.35, -0.55], 0.05, 0.05, 1.80, 0, 6),
-            cyl([1.05, 1.35, -0.55], 0.05, 0.05, 1.80, 0, 6),
-            cyl([-1.05, 1.35, 0.55], 0.05, 0.05, 1.80, 0, 6),
-            cyl([1.05, 1.35, 0.55], 0.05, 0.05, 1.80, 0, 6),
-            box([0, 2.35, 0], [2.7, 0.16, 1.8], 1),
+            box([0, 0.45, 0], [2.4, 0.90, 1.4], 1),
+            box([-1.05, 1.35, -0.55], [0.14, 1.80, 0.14], 1),
+            box([1.05, 1.35, -0.55], [0.14, 1.80, 0.14], 1),
+            box([-1.05, 1.35, 0.55], [0.14, 1.80, 0.14], 1),
+            box([1.05, 1.35, 0.55], [0.14, 1.80, 0.14], 1),
+            box([0, 2.35, 0], [2.7, 0.16, 1.8], 0),
             box([0, 0.98, 0.50], [2.0, 0.18, 0.25], 2),
             cyl([0, 2.15, 0.30], 0.12, 0.12, 0.18, 3, 8),
         ],
@@ -360,7 +409,7 @@ def build_recipes():
             {"tex": "heritage/sandstone_buff_a", "color": "#e5d7c3", "roughness": 0.78},
             {"color": "#d4a638", "roughness": 0.30, "metalness": 0.80},
         ],
-        "variants": [{"name": "jaipur_pink_torana", "partColors": ["#c97e6b", "#e5d7c3", "#d4a638"]}],
+        "variants": [{"name": "jaipur_pink_torana", "partColors": ["#c97e6b", None, None]}],
         "parts": [
             box([-2.4, 2.0, 0], [1.2, 4.0, 1.2], 0),
             box([2.4, 2.0, 0], [1.2, 4.0, 1.2], 0),
@@ -373,24 +422,23 @@ def build_recipes():
         ],
     })
 
-
-
-    # 11. Dharamshala 3-Storey (10.4 x 10.6 x 7.2 m)
+    # 11. Dharamshala 3-Storey (10.4 x 11.2 x 7.8 m)
     dharam_parts = [
-        box([0, 0.24, 0], [10.2, 0.48, 7.0], 0),            # stone plinth
-        box([0, 1.95, 0], [9.8, 2.94, 6.4], 1),             # ground floor
-        box([0, 3.52, 0], [10.1, 0.22, 6.8], 3),            # 1st cornice
+        box([0, 0.24, 0], [10.2, 0.48, 7.0], 1),            # stone plinth
+        box([0, 1.95, 0], [9.8, 2.94, 6.4], 0),             # ground floor (mat 0 tinted)
+        box([0, 3.52, 0], [10.2, 0.22, 6.9], 3),            # 1st cornice
         box([0, 5.05, 0], [9.6, 2.84, 6.2], 2),             # 2nd floor
-        box([0, 6.58, 0], [9.9, 0.22, 6.6], 3),             # 2nd cornice
+        box([0, 6.58, 0], [10.0, 0.22, 6.7], 3),            # 2nd cornice
         box([0, 7.95, -0.3], [9.0, 2.52, 5.4], 2),          # 3rd floor recessed
-        box([0, 9.30, -0.3], [9.3, 0.18, 5.7], 3),          # roof slab
-        box([0, 9.72, 2.46], [9.2, 0.66, 0.18], 1),         # front parapet
-        box([0, 9.72, -3.06], [9.2, 0.66, 0.18], 1),        # back parapet
-        box([-4.51, 9.72, -0.3], [0.18, 0.66, 5.34], 1),    # left parapet
-        box([4.51, 9.72, -0.3], [0.18, 0.66, 5.34], 1),     # right parapet
+        box([0, 9.30, -0.3], [9.4, 0.18, 5.8], 3),          # roof slab
+        box([0, 9.72, 2.46], [9.2, 0.66, 0.18], 0),         # front parapet
+        box([0, 9.72, -3.06], [9.2, 0.66, 0.18], 0),        # back parapet
+        box([-4.51, 9.72, -0.3], [0.18, 0.66, 5.34], 0),    # left parapet
+        box([4.51, 9.72, -0.3], [0.18, 0.66, 5.34], 0),     # right parapet
         box([-3.2, 9.95, 1.5], [1.4, 1.1, 1.4], 3),         # corner chhatri base
         lathe([-3.2, 10.50, 1.5], chhatri_dome, 3, 10),     # corner chhatri dome
         box([0, 1.65, 3.24], [1.8, 2.40, 0.14], 4),         # main arched gate door
+        box([0, 2.95, 3.52], [6.2, 0.14, 0.72], 7),         # ground awning
         box([-3.0, 1.95, 3.24], [1.4, 1.25, 0.12], 5),      # win G-L
         box([3.0, 1.95, 3.24], [1.4, 1.25, 0.12], 5),       # win G-R
         box([0, 3.68, 3.45], [5.4, 0.14, 0.65], 3),         # 2F balcony slab
@@ -408,29 +456,32 @@ def build_recipes():
         "tags": ["exterior", "building", "pilgrim", "class:detail"],
         "bbox": [10.4, 11.2, 7.8],
         "materials": [
-            {"tex": "heritage/stepwell_stone_a", "color": "#9c8772", "roughness": 0.90},
-            {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#d18472", "roughness": 0.85},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#eadbc5", "roughness": 0.84},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ffffff", "roughness": 0.85},
+            {"tex": "heritage/stepwell_stone_a", "color": "#8c7a66", "roughness": 0.90},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#eee1cb", "roughness": 0.84},
             {"tex": "heritage/sandstone_buff_a", "color": "#d6b389", "roughness": 0.80},
             {"tex": "doors/wood_carved_a", "color": "#6e472b", "roughness": 0.72},
             {"tex": "windows/interior_curtain_warm_a", "color": "#ffd28a", "roughness": 0.35, "emissive": "#ffaa40", "emissiveIntensity": 0.88},
             {"color": "#3d3f42", "roughness": 0.55, "metalness": 0.65},
+            {"tex": "heritage/fabric_saffron_a", "color": "#cc5a2c", "roughness": 0.78},
         ],
         "variants": [
-            {"name": "pink_sandstone", "partColors": ["#9c8772", "#d18472", "#eadbc5", "#d6b389", "#6e472b", "#ffd28a", "#3d3f42"]},
-            {"name": "ochre_lime", "partColors": ["#9c8772", "#cf9d66", "#efe1c9", "#d6b389", "#6e472b", "#ffd28a", "#3d3f42"]},
-            {"name": "terracotta_chuna", "partColors": ["#9c8772", "#bc6d5b", "#e3c5b4", "#d6b389", "#6e472b", "#ffd28a", "#3d3f42"]},
+            {"name": "pink_sandstone", "partColors": ["#d68674", None, None, None, None, None, None, None]},
+            {"name": "ochre_lime", "partColors": ["#d6a66e", None, None, None, None, None, None, None]},
+            {"name": "chuna_ivory", "partColors": ["#e8dec8", None, None, None, None, None, None, None]},
+            {"name": "terracotta_chuna", "partColors": ["#bf705e", None, None, None, None, None, None, None]},
+            {"name": "blue_haveli", "partColors": ["#b4c9d6", None, None, None, None, None, None, None]},
         ],
         "parts": dharam_parts,
         "anchors": {"lightEmit": [0, 3.2, 3.6]},
     })
 
-    # 12. Auto Workshop Bay (8.4 x 4.6 x 6.0 m)
+    # 12. Auto Workshop Bay (8.6 x 4.8 x 6.8 m)
     workshop_parts = [
-        box([0, 0.14, 0], [8.4, 0.28, 6.0], 0),             # concrete apron plinth
-        box([0, 2.05, -0.3], [8.0, 3.54, 5.0], 1),          # brick/concrete bay box
+        box([0, 0.14, 0], [8.4, 0.28, 6.0], 1),             # concrete apron plinth
+        box([0, 2.05, -0.3], [8.0, 3.54, 5.0], 0),          # masonry bay box (mat 0 tinted)
         box([0, 3.92, 0.2], [8.3, 0.24, 6.2], 2),           # roof slab + front overhang
-        box([0, 4.30, -2.7], [8.2, 0.52, 0.18], 1),         # back parapet
+        box([0, 4.30, -2.7], [8.2, 0.52, 0.18], 0),         # back parapet
         box([-2.2, 1.55, 2.24], [2.6, 2.60, 0.14], 3),      # left steel shutter
         box([2.2, 1.55, 2.24], [2.6, 2.60, 0.14], 3),       # right steel shutter
         box([0, 3.35, 2.32], [7.2, 0.55, 0.14], 4),         # illuminated workshop signboard
@@ -443,33 +494,35 @@ def build_recipes():
         "tags": ["exterior", "building", "workshop", "class:detail"],
         "bbox": [8.6, 4.8, 6.8],
         "materials": [
+            {"tex": "walls_gates/brick_painted_worn_a", "color": "#ffffff", "roughness": 0.88},
             {"tex": "walls_gates/concrete_precast_a", "color": "#8e8c87", "roughness": 0.90},
-            {"tex": "walls_gates/brick_painted_worn_a", "color": "#c9b38f", "roughness": 0.88},
             {"color": "#5d6870", "roughness": 0.65, "metalness": 0.45},
             {"color": "#384754", "roughness": 0.55, "metalness": 0.65},
-            {"color": "#d84c2e", "roughness": 0.45, "emissive": "#ff7b3b", "emissiveIntensity": 0.45},
+            {"color": "#d84c2e", "roughness": 0.45, "emissive": "#ff7b3b", "emissiveIntensity": 0.55},
             {"color": "#ffe9b8", "roughness": 0.25, "emissive": "#ffc566", "emissiveIntensity": 0.95},
         ],
         "variants": [
-            {"name": "industrial_ochre", "partColors": ["#8e8c87", "#c9b38f", "#5d6870", "#384754", "#d84c2e", "#ffe9b8"]},
-            {"name": "weathered_grey", "partColors": ["#8e8c87", "#b8b5ae", "#5d6870", "#3f4a56", "#2c6ea3", "#ffe9b8"]},
+            {"name": "industrial_ochre", "partColors": ["#cfb48c", None, None, None, None, None]},
+            {"name": "weathered_grey", "partColors": ["#b8b5ae", None, None, None, None, None]},
+            {"name": "kiln_terracotta", "partColors": ["#c68874", None, None, None, None, None]},
+            {"name": "steel_blue_wash", "partColors": ["#aebec9", None, None, None, None, None]},
         ],
         "parts": workshop_parts,
         "anchors": {"lightEmit": [0, 3.5, 2.9]},
     })
 
-    # 13. Mohalla House 1-Storey (5.0 x 4.2 x 4.4 m)
+    # 13. Mohalla House 1-Storey (5.2 x 4.4 x 4.6 m)
     house1_parts = [
-        box([0, 0.16, 0], [5.0, 0.32, 4.4], 0),
-        box([0, 1.72, 0], [4.7, 2.80, 4.0], 1),
-        box([0, 3.20, 0], [4.95, 0.18, 4.25], 2),
-        box([0, 3.58, 2.02], [4.85, 0.58, 0.16], 1),
-        box([0, 3.58, -2.02], [4.85, 0.58, 0.16], 1),
-        box([-2.34, 3.58, 0], [0.16, 0.58, 3.88], 1),
-        box([2.34, 3.58, 0], [0.16, 0.58, 3.88], 1),
-        box([-0.9, 1.42, 2.04], [1.1, 2.00, 0.12], 3),
-        box([1.1, 1.72, 2.04], [1.0, 1.00, 0.12], 4),
-        cyl([1.4, 3.72, -1.1], 0.42, 0.42, 0.85, 5, 8),
+        box([0, 0.16, 0], [5.0, 0.32, 4.4], 1),             # plinth
+        box([0, 1.72, 0], [4.7, 2.80, 4.0], 0),             # walls (mat 0 tinted)
+        box([0, 3.20, 0], [5.0, 0.18, 4.3], 2),             # roof slab + chhajja
+        box([0, 3.58, 2.02], [4.85, 0.58, 0.16], 0),        # front parapet
+        box([0, 3.58, -2.02], [4.85, 0.58, 0.16], 0),       # back parapet
+        box([-2.34, 3.58, 0], [0.16, 0.58, 3.88], 0),       # left parapet
+        box([2.34, 3.58, 0], [0.16, 0.58, 3.88], 0),        # right parapet
+        box([-0.9, 1.42, 2.04], [1.1, 2.00, 0.12], 3),      # door
+        box([1.1, 1.72, 2.04], [1.0, 1.00, 0.12], 4),       # window
+        cyl([1.4, 3.72, -1.1], 0.42, 0.42, 0.85, 5, 8),     # water tank
     ]
     save_recipe("handmade_p5w12.bldg.mohalla_house_1f.a", {
         "id": "handmade_p5w12.bldg.mohalla_house_1f.a",
@@ -478,24 +531,26 @@ def build_recipes():
         "tags": ["exterior", "building", "residential", "class:detail"],
         "bbox": [5.2, 4.4, 4.6],
         "materials": [
-            {"tex": "heritage/stepwell_stone_a", "color": "#96826d", "roughness": 0.90},
-            {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#d69280", "roughness": 0.87},
+            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ffffff", "roughness": 0.87},
+            {"tex": "heritage/stepwell_stone_a", "color": "#8c7a66", "roughness": 0.90},
             {"tex": "heritage/sandstone_buff_a", "color": "#d4b48c", "roughness": 0.82},
             {"tex": "doors/wood_carved_a", "color": "#734b30", "roughness": 0.74},
             {"tex": "windows/interior_curtain_warm_a", "color": "#ffd28a", "roughness": 0.35, "emissive": "#ffaa44", "emissiveIntensity": 0.75},
             {"color": "#26282a", "roughness": 0.45},
         ],
         "variants": [
-            {"name": "pink_chuna", "partColors": ["#96826d", "#d69280", "#d4b48c", "#734b30", "#ffd28a", "#26282a"]},
-            {"name": "cream_lime", "partColors": ["#96826d", "#e4d8c2", "#c8b290", "#734b30", "#ffd28a", "#26282a"]},
-            {"name": "ochre_plaster", "partColors": ["#96826d", "#cfa06e", "#d4b48c", "#734b30", "#ffd28a", "#26282a"]},
-            {"name": "brick_lime", "partColors": ["#96826d", "#be6e59", "#d4b48c", "#734b30", "#ffd28a", "#26282a"]},
+            {"name": "pink_chuna", "partColors": ["#d89280", None, None, None, None, None]},
+            {"name": "cream_lime", "partColors": ["#e6dbc6", None, None, None, None, None]},
+            {"name": "ochre_plaster", "partColors": ["#d6a672", None, None, None, None, None]},
+            {"name": "brick_lime", "partColors": ["#c27460", None, None, None, None, None]},
+            {"name": "jaipur_blue", "partColors": ["#b4c9d6", None, None, None, None, None]},
+            {"name": "mint_wash", "partColors": ["#c2d4c0", None, None, None, None, None]},
         ],
         "parts": house1_parts,
         "anchors": {"lightEmit": [0, 2.8, 2.2]},
     })
 
-    # 14. Galta Gate Archway (12.0 x 9.2 x 4.2 m)
+    # 14. Galta Gate Archway (12.2 x 9.2 x 4.2 m)
     gate_parts = [
         box([-4.3, 3.0, 0], [3.2, 6.0, 3.8], 0),             # left bastion
         box([4.3, 3.0, 0], [3.2, 6.0, 3.8], 0),              # right bastion
@@ -523,7 +578,7 @@ def build_recipes():
             {"color": "#d4a638", "roughness": 0.30, "metalness": 0.80},
             {"color": "#ffe1a6", "roughness": 0.25, "emissive": "#ffaa33", "emissiveIntensity": 0.95},
         ],
-        "variants": [{"name": "pink_sandstone", "partColors": ["#cd7c69", "#e5d5bf", "#d4a638", "#ffe1a6"]}],
+        "variants": [{"name": "jaipur_pink_gate", "partColors": ["#cd7c69", None, None, None]}],
         "parts": gate_parts,
         "anchors": {"lightEmit": [0, 5.1, 1.9]},
     })
@@ -532,4 +587,4 @@ def build_recipes():
 if __name__ == "__main__":
     make_kund_water_texture()
     build_recipes()
-    print("Built handmade_p5w12 texture and 14 catalog recipes.")
+    print("Built handmade_p5w12 texture and 15 catalog recipes.")
