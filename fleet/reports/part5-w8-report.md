@@ -87,3 +87,16 @@ Full 1-to-1 ledger: `fleet/part5/w8/vision-ledger.jsonl`
 - `debt_kb_03_{day,golden,night}`: Crisp Gaitor Makrana marble chhatri steps and columns on red-sandstone chabutra.
 - `debt_micro_02_{day,golden,night}`: Removed floating wall fixtures; iron storm-drain grate flush in sandstone pavers beside solid terracotta-pink compound wall plinth.
 - `z15_c10_9_terrace`, `z15_c11_8_mangala`, `z15_c11_9_core`, `z15_c11_9_murtikar`, `z15_c11_10_bazaar`, `z15_c11_10_ground` (`day/golden/night`): Removed diagonal terrain-clipping slabs on sloped streets and dressed plazas with flowering gulmohar, peepal, and neem trees, auto-rickshaws, coconut/bangle/chaat/fruit carts, cast-iron benches, marigold planters, and night diyas.
+
+---
+
+## 6. Quality Pass 3 Visual Polish (Iteration 4 — 16 Additional Native-Vision Re-Inspections)
+
+Following a full side-by-side audit of the `before_after/` comparison pairs, Quality Pass 3 resolved every remaining slope-clipping and visual-composition issue across `z11` and `z15`:
+
+- **Gaitor Ki Chhatriyan (`gaitor_01`, `gaitor_03`):** Removed all 25 sloped 10×10 m flat `courtyard_flagstone` slabs that had clipped diagonally into the royal garden lawns, replacing them with flush `groundOverrides` sandstone paving, lush Mughal garden trees, cast-iron benches, and festive diya rangolis.
+- **Gaitor East Ceremonial Gateway (`gaitor_05`):** Replaced the blank eastern perimeter wall section facing `gaitor_05` with a grand crimson-pink Jaipur ceremonial Pol gateway (`heritage.haveli.doorway.pol.a`), twin heritage chhatri lamps, marigold planters, and framing neem/gulmohar trees opening toward the Makrana marble cenotaphs.
+- **Garh Ganesh Pilgrim Ridge (`z11_c11_7_steps`):** Removed the diagonal-clipping red slab/wall wedge on the steep hillside and framed the open Aravalli vista with three pink heritage chhatri lamps, a cast-iron pilgrim bench, bougainvillea, and the Makrana marble chhatri dome peeking over the terrace.
+- **Nahargarh Road North Crest (`z11_c11_5_road`):** Sunk roadside retaining walls to realistic parapet height and opened the left-side valley overlook with flowering gulmohar trees.
+- **South Brahmapuri Heritage Bazaar (`z15_c11_10_bazaar`):** Enriched the central chowk with a parked Activa scooter, central peepal & neem canopy, chai tapri, chaat & bangle carts, and diya rangoli.
+- **Updated Totals:** `205` total native-vision inspections logged (`156/156` distinct PASS = `100.0%`), `z15` floating roots reduced further to `28 (1.54%)`, `z11` = `5,159` placements (`0` errors), `z15` = `52,798` placements (`0` errors), `tsc --noEmit` + `npm run build` green.
