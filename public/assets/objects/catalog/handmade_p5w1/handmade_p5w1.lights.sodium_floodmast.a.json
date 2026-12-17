@@ -1,0 +1,309 @@
+{
+  "id": "handmade_p5w1.lights.sodium_floodmast.a",
+  "label": "Sikar Road Industrial High-Mast Sodium Floodlight Tower (11.5m)",
+  "category": "handmade_p5w1",
+  "tags": [
+    "lights",
+    "industrial",
+    "night",
+    "sikar_road",
+    "exterior"
+  ],
+  "bbox": [
+    1.6,
+    11.5,
+    1.6
+  ],
+  "materials": [
+    {
+      "tex": "handmade_p5w1/rcc_plaster_worn",
+      "color": "#a8a298",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#55606a",
+      "roughness": 0.48,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ffcf76",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ffaa38",
+      "emissiveIntensity": 3.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "sodium_amber_2200k",
+      "partColors": [
+        "#a8a298",
+        "#55606a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.85,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.24,
+        10.2
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        5.9,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.18,
+        0.45
+      ],
+      "pos": [
+        0,
+        11.05,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.28,
+        0.38
+      ],
+      "pos": [
+        -0.46,
+        11.2,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.28,
+        0.38
+      ],
+      "pos": [
+        0.46,
+        11.2,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.2,
+        0.12
+      ],
+      "pos": [
+        -0.46,
+        11.12,
+        0.28
+      ],
+      "mat": 2,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.2,
+        0.12
+      ],
+      "pos": [
+        0.46,
+        11.12,
+        0.28
+      ],
+      "mat": 2,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      11.0,
+      0.3
+    ]
+  },
+  "notes": "11.5m industrial sodium floodlight mast providing warm golden night light pools across Sikar Road depots and arterial yards.",
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.24,
+        10.2
+      ],
+      "seg": 6,
+      "pos": [
+        0,
+        5.9,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.85,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.18,
+        0.45
+      ],
+      "pos": [
+        0,
+        11.05,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.28,
+        0.38
+      ],
+      "pos": [
+        -0.46,
+        11.2,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.28,
+        0.38
+      ],
+      "pos": [
+        0.46,
+        11.2,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.2,
+        0.12
+      ],
+      "pos": [
+        -0.46,
+        11.12,
+        0.28
+      ],
+      "mat": 2,
+      "rot": [
+        0.35,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.24,
+        10.2
+      ],
+      "seg": 6,
+      "pos": [
+        0,
+        5.9,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.85,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    }
+  ]
+}

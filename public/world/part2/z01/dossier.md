@@ -388,3 +388,8 @@ Column 4 forms the dramatic eastern flank of **Zone Z01 (Nahargarh West Wilds)**
 - **G3 Physical:** 0 AABB overlaps (>0.02 m) across all Column 4 placements and across the Column 3 border (`c3_0`–`c3_4`); 100% exact bilinear `heightmap.bin` ground snapping (`0.00 m` offset).
 - **G4 Roads:** 100% road coverage across all 5 chunks (`50/50`, `36/36`, `30/30`, `51/51`, `51/51`) with all border stitches to `z02`, `z06`, and `z09` untouched.
 - **G5 Dossier & G6 Handmade Heuristics:** 0 errors, 0 warnings; 2,684 / 2,684 unique, non-templated `why` strings.
+## Part 5 W1 Rebuild & Look Bible
+- **Rebuilt by**: Part 5 Work Order 1 (`part5/w1`)
+- **Look Bible (Nahargarh West Wilds)**: Aravalli quartzite ochre-rust cliffs (`handmade_p5w1.wilds.quartzite_outcrop.a`), loose talus scree (`scree_talus.a`), battered dry-stone retaining walls (`retaining_wall.a`), dressed buff-red sandstone courtyard plinth at Papad ke Hanumanji (`c4_4`), Beed Papad Safari West Gate timber-and-stone arch (`c0_4`), Naka Mayla Bagh Forest Beat Chowki (`c4_0`), and Nahargarh West Watch-Bastion (`c2_0`).
+- **Dark-Sky Discipline**: All stray urban streetlights outside `c4_0`, `c0_4`, and `c4_4` removed; night light strictly limited to off-grid solar posts at the two forest gates and sacred clay/brass diyas at Papad Hanuman.
+- **Ground & QA**: Dual-constraint settling (`jw-height` 400m/51-grid + bilinear `heightAt`), 100% G1 variant repair, zero G3a overlaps, and Part-4 debt props (`kitchen_bath`, `market`, `micro_details`) placed in-situ at `c4_4`.

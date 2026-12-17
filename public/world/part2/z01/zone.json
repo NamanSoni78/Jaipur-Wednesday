@@ -40,6 +40,43 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Pass 3 GTA-6 1:1 Master Edition for Zone Z01 (Nahargarh West Wilds, 25 chunks c0_0..c4_4, 4.0 km2, 13,159 hand-authored placements, 380 distinct catalog refs across 19 categories, 100.0% unique non-templated per-placement reasoning). Grounded in real Nahargarh Wildlife Sanctuary (Beed Papad - Maila Bagh Leopard Safari & Papad ke Hanumanji - Hathni Kund Aravalli corridor), District 5 Aravalli Dust/Earth palette, and zero urban light pollution beyond off-grid dhani/checkpost solar fixtures and shrine diyas. Features 6-layer elevation/slope-stratified Aravalli dry-deciduous ecosystems (canopy, deadwood/fallen logs/eroded roots, thorny scrub & dry bamboo ravines, thor cactus/agave, savanna grass/silt/pebbles, gneiss escarpment crags), stepping-stone trekking trails, 100% replacement of all 7 procedural footprints plus full multi-piece GTA-6 hero setpieces (Beed Papad Leopard Safari West Gate, West Safari Leopard Waterhole & Machan, Nahargarh West Outer Ruined Watch-Bastions & Ridge Chhatris, Pastoral Gochar & Watering Baoli, 100+ piece Beed Papad & Maila Bagh Dhani compounds with mud-straw courtyards, Mandana art, chulha cookware, bonga fodder stacks & vehicles, historic Shikar Oudi 18th-century royal hunting lodge, Naka Mayla Bagh Forest Beat Chowki & Fire Watchtower, and Papad ke Hanumanji Trailhead Temple & Hathni Kund Trek Start), and 100% G4 road coverage (756/756 samples) with 0.00 m edge gaps at all 7 neighbor border crossings (z02, z06, z09)."
+  "groundOverrides": [
+    {
+      "chunk": "c4_4",
+      "patches": [
+        {
+          "material": "dressed_sandstone_plaza",
+          "note": "Papad ke Hanumanji sandstone courtyard plinth & retaining walls"
+        }
+      ]
+    },
+    {
+      "chunk": "c4_0",
+      "patches": [
+        {
+          "material": "compacted_quartzite_gravel",
+          "note": "Naka Mayla Bagh forest beat chowki gravel yard & retaining wall"
+        }
+      ]
+    },
+    {
+      "chunk": "c0_4",
+      "patches": [
+        {
+          "material": "compacted_quartzite_gravel",
+          "note": "Beed Papad Safari West Gate stone embankment & gravel approach"
+        }
+      ]
+    },
+    {
+      "chunk": "c3_2",
+      "patches": [
+        {
+          "material": "aravalli_scree_retaining",
+          "note": "Escarpment road battered dry-stone retaining walls & scree talus"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "P5W1 GTA-6 rebuild: dual-constraint terrain settling across all 25 wilds chunks, Aravalli quartzite outcrops, scree talus, battered dry-stone retaining walls, Papad Hanuman dressed sandstone plinth, Beed Papad Safari West Gate, Naka Mayla Bagh Forest Chowki, Nahargarh West Watch-Bastion, strict dark-sky discipline (off-grid solar only at c4_0/c0_4 and diyas at c4_4), and Part-4 debt props in-situ."
 }
