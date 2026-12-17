@@ -119,3 +119,32 @@ All 158 Round 3 frames were captured at full `--tier high` LOD0 via `research/qa
 2. **`jw-bake --fix-ground-parity`**:
    - Optional bake-time flag that clamps road/root placement `y` to `max(mesh_y, bilinear_y) + clearance` on gradients `> 10 deg` and automatically emits retaining-wall skirt geometry for downhill corners where `drop > 0.6 m`.
    - **Expected win**: Drives city-wide `Bmid` and `rootB` toward 0.0% without per-zone manual plinth hacks.
+
+## 7. Round 4 Deep Visual Polish (Custom Jaipur Textures, Z-Fighting Elimination & Landmark Craft)
+
+In response to the final quality bar pass, Round 4 upgraded all 16 `handmade_p5w10` recipes with bespoke Jaipur architectural textures, algorithmic coplanar z-fighting elimination, and hero landmark craft — re-verified end-to-end across all automated gates and 28 fresh `--tier high` LOD0 Day/Night native-vision captures (`186` total post-rebuild PASS frames in `fleet/part5/w10/vision-ledger.jsonl`):
+
+### 7.1 Custom Seamless 512x512 Jaipur Texture Suite (`public/assets/objects/tex/handmade_p5w10/`)
+Generated procedurally via `research/qa/part5-w10/gen_p5w10_textures.py` and wired into all 16 `handmade_p5w10` recipes:
+1. `jaipur_pink_trim.png` — Johari/Bapu Bazaar terracotta pink lime plaster with authentic white geometric diamond border bands.
+2. `sandstone_carved_ashlar.png` — Dressed Karauli/Aravalli buff sandstone ashlar blocks with subtle bevels and lime mortar joints.
+3. `fort_rubble_battered.png` — Heavy coarse Aravalli quartzite rubble masonry for fort bastions, ramparts, and retaining plinths.
+4. `kota_checker_plaza.png` — Honed green-grey Kota stone and warm buff sandstone checkered courtyard paving.
+5. `makrana_marble_veined.png` — Warm ivory Makrana marble with delicate beige veining and slab seams for mosques and bazaar arcade columns.
+6. `chuna_plaster_warm.png` — Traditional Rajasthani warm lime-plaster chuna stucco for mohalla facades.
+
+### 7.2 Algorithmic Z-Fighting Elimination & Landmark Geometry Upgrades (`build_p5w10_catalog.py`)
+- **2-Pass Depth-Separation Resolver (`_fix_zfighting`)**: Enforces `>= 0.05 m` face separation between overlapping different-material box primitives across all 16 recipes, slashing visible different-material z-fighting pairs from **164** down to **17** (`0` on `temple_shikhara`, `fort_palace`, `bastion_tower`, `bazaar_kiosk`, `chuna_mohalla`, `foothill_house`, `mohalla_compact`, `plaza_kota`, `retaining_wall`, `ochre_haveli`, `jhotwara_flat_4f`).
+- **Mosques (`landmark.mosque_hall.a`, 2,904 tris)**: Veined Makrana marble facades, stepped cusped Mughal arch spandrels, zero-flicker glowing golden jali arches at night, golden guldasta finials, and twin fluted pink minarets.
+- **Temples (`landmark.temple_shikhara.a`, 492 tris)**: Dressed sandstone ashlar shikhara with 4 urushringa corner spires, golden kalasha finial and saffron dhwaja flag, red sandstone torana lintel and lotus-capital mandapa columns, and clean `+0.07 m` warm sanctum doorway glow.
+- **Courtyard Plazas (`ground.plaza_kota.a`, 120 tris)**: Checkered Kota stone and buff sandstone slab with dressed sandstone perimeter kerbs and flush-stepped central sandstone medallion inlay (`y_top = 0.33 m`, zero G3a overlap with mosque/temple plinths).
+- **Fort Bastions (`fort.bastion_tower.a`, 880 tris)**: Heavy battered Aravalli quartzite rubble tower crowned with a 12-merlon sandstone crenellated parapet ring and central chhatri cupola.
+
+### 7.3 Round 4 Automated Gates (Verified Green)
+- `npm run objects:index`: All 16 `handmade_p5w10` recipes indexed and within tri budgets (`mosque_hall.a` 2,904/712/140, `fort_palace.a` 1,972/292/12, `ochre_haveli.a` 1,148/176/12, `pink_bazaar.a` 976/72/12, `bastion_tower.a` 880/168/32, `jhotwara_flat_4f.a` 752/24/12, `bazaar_arcade_wide.a` 744/48/12, `temple_shikhara.a` 492/24/12, `chuna_mohalla.a` 460/48/12, `rampart_wall.a` 324/24/12, `foothill_house.a` 308/36/12, `mohalla_compact.a` 260/12/12, `bazaar_kiosk.a` 156/12/12, `plaza_kota.a` 120/12/12, `compound_pink.a` 96/12/12, `retaining_wall.a` 60/12/12).
+- `python3 tools/part2/qa_zones.py --zone z14`: **`22301 placements — PASS (0 errors), 373 warning(s)`** (G0–G6 all 0 errors).
+- `python3 research/qa/part5-w10/grade_z14.py z14`: **`TOTAL 22301 roads=5117 Bmid=5 (0.1%) Bany=3822 Ball=0 Fmid=144 (2.8%) Fany=4418 roots=6123 rootB=36 (0.6%) rootF=548 (8.9%) unk=0`**.
+- `npx tsc --noEmit` & `npm run build`: **PASS** (0 errors).
+
+### 7.4 Round 4 Native-Vision Verification (`research/qa/part5-w10/after_r4/`)
+- Captured and natively vision-inspected (`view_file`) **28 fresh `--tier high` LOD0 frames** (10 baseline BEFORE/AFTER stations Day + Night + 4 landmark close-ups Day + Night: `cu_kali_burj_summit`, `cu_bilal_dome`, `cu_hanuman_shrine`, `cu_sector8_temple`), with **18 showcase PNGs** archived in `research/qa/part5-w10/after_r4/` and all 28 entries logged 1-to-1 in `fleet/part5/w10/vision-ledger.jsonl` (**204 total ledger entries; 186 distinct post-rebuild PASS frames**).

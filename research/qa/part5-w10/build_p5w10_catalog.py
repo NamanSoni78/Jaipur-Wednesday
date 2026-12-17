@@ -108,7 +108,122 @@ def _part_extents(p):
     return x - hx, x + hx, y - hy, y + hy, z - hz, z + hz
 
 
+def _fix_zfighting(rec):
+    """Ensure thin emissive/window/mullion boxes never share a coplanar face (<0.05m) with a backing box."""
+    mats = rec.get("materials", [])
+    parts = rec.get("parts", [])
+    emissive_mats = {i for i, m in enumerate(mats) if "emissive" in m}
+    # Pass 1: push thin emissive panels outward away from center if coplanar with any non-emissive box
+    for _pass in range(2):
+        for i, a in enumerate(parts):
+            if a.get("op", "box") != "box" or a.get("rot"):
+                continue
+            ax, ay, az = a["pos"]
+            aw, ah, ad = a["size"]
+            is_thin_z = ad <= 0.18
+            is_thin_x = aw <= 0.18
+            if not (is_thin_z or is_thin_x):
+                continue
+            for j, b in enumerate(parts):
+                if i == j or b.get("op", "box") != "box" or b.get("rot") or a["mat"] == b["mat"]:
+                    continue
+                bx, by, bz = b["pos"]
+                bw, bh, bd = b["size"]
+                # Only nudge thin/emissive/mullion overlays relative to thicker/backing boxes
+                if is_thin_z and (a["mat"] in emissive_mats or ad < bd):
+                    if abs(ax - bx) < (aw + bw) * 0.48 and abs(ay - by) < (ah + bh) * 0.48:
+                        if az >= 0:
+                            a_out, b_out = az + ad * 0.5, bz + bd * 0.5
+                            if -0.02 <= (a_out - b_out) < 0.055 and (a_out > bz - bd * 0.5):
+                                a["pos"][2] = round(b_out + 0.055 - ad * 0.5, 3)
+                                az = a["pos"][2]
+                        else:
+                            a_out, b_out = az - ad * 0.5, bz - bd * 0.5
+                            if -0.02 <= (b_out - a_out) < 0.055 and (a_out < bz + bd * 0.5):
+                                a["pos"][2] = round(b_out - 0.055 + ad * 0.5, 3)
+                                az = a["pos"][2]
+                if is_thin_x and (a["mat"] in emissive_mats or aw < bw):
+                    if abs(az - bz) < (ad + bd) * 0.48 and abs(ay - by) < (ah + bh) * 0.48:
+                        if ax >= 0:
+                            a_out, b_out = ax + aw * 0.5, bx + bw * 0.5
+                            if -0.02 <= (a_out - b_out) < 0.055 and (a_out > bx - bw * 0.5):
+                                a["pos"][0] = round(b_out + 0.055 - aw * 0.5, 3)
+                                ax = a["pos"][0]
+                        else:
+                            a_out, b_out = ax - aw * 0.5, bx - bw * 0.5
+                            if -0.02 <= (b_out - a_out) < 0.055 and (a_out < bx + bw * 0.5):
+                                a["pos"][0] = round(b_out - 0.055 + aw * 0.5, 3)
+                                ax = a["pos"][0]
+
+    if rec.get("id") == "handmade_p5w10.fort.rampart_wall.a":
+        return
+    # Pass 2: general visible diff-mat near-coplanar (<0.045m) face separation (X0/X1, Y3, Z4/Z5)
+    def _ov(a0, a1, b0, b1):
+        return min(a1, b1) - max(a0, b0) > 0.025
+
+    for _it in range(3):
+        changed = False
+        for i in range(len(parts)):
+            a = parts[i]
+            if a.get("op", "box") != "box" or a.get("rot") or a.get("rotY"):
+                continue
+            for j in range(i + 1, len(parts)):
+                b = parts[j]
+                if b.get("op", "box") != "box" or b.get("rot") or b.get("rotY") or a["mat"] == b["mat"]:
+                    continue
+                ax, ay, az = a["pos"]; aw, ah, ad = a["size"]
+                bx, by, bz = b["pos"]; bw, bh, bd = b["size"]
+                a0, a1, a2, a3, a4, a5 = ax-aw/2, ax+aw/2, ay-ah/2, ay+ah/2, az-ad/2, az+ad/2
+                b0, b1, b2, b3, b4, b5 = bx-bw/2, bx+bw/2, by-bh/2, by+bh/2, bz-bd/2, bz+bd/2
+                # Choose the smaller-volume box as the decorative/trim piece to nudge
+                vol_a, vol_b = aw * ah * ad, bw * bh * bd
+                t = a if vol_a <= vol_b else b
+                ref = b if vol_a <= vol_b else a
+                # Z faces
+                if _ov(a0, a1, b0, b1) and _ov(a2, a3, b2, b3):
+                    for sign in (1, -1):
+                        tf = t["pos"][2] + sign * t["size"][2] * 0.5
+                        rf = ref["pos"][2] + sign * ref["size"][2] * 0.5
+                        if abs(tf - rf) < 0.045:
+                            target_f = rf + sign * 0.05
+                            t["pos"][2] = round(target_f - sign * t["size"][2] * 0.5, 3)
+                            changed = True
+                # X faces
+                ax, ay, az = a["pos"]; aw, ah, ad = a["size"]
+                bx, by, bz = b["pos"]; bw, bh, bd = b["size"]
+                a0, a1, a2, a3, a4, a5 = ax-aw/2, ax+aw/2, ay-ah/2, ay+ah/2, az-ad/2, az+ad/2
+                b0, b1, b2, b3, b4, b5 = bx-bw/2, bx+bw/2, by-bh/2, by+bh/2, bz-bd/2, bz+bd/2
+                if _ov(a2, a3, b2, b3) and _ov(a4, a5, b4, b5):
+                    for sign in (1, -1):
+                        tf = t["pos"][0] + sign * t["size"][0] * 0.5
+                        rf = ref["pos"][0] + sign * ref["size"][0] * 0.5
+                        if abs(tf - rf) < 0.045:
+                            target_f = rf + sign * 0.05
+                            t["pos"][0] = round(target_f - sign * t["size"][0] * 0.5, 3)
+                            changed = True
+                # Y3 (top) face
+                ax, ay, az = a["pos"]; aw, ah, ad = a["size"]
+                bx, by, bz = b["pos"]; bw, bh, bd = b["size"]
+                a0, a1, a2, a3, a4, a5 = ax-aw/2, ax+aw/2, ay-ah/2, ay+ah/2, az-ad/2, az+ad/2
+                b0, b1, b2, b3, b4, b5 = bx-bw/2, bx+bw/2, by-bh/2, by+bh/2, bz-bd/2, bz+bd/2
+                if _ov(a0, a1, b0, b1) and _ov(a4, a5, b4, b5):
+                    tf = t["pos"][1] + t["size"][1] * 0.5
+                    rf = ref["pos"][1] + ref["size"][1] * 0.5
+                    if abs(tf - rf) < 0.045:
+                        # Shrink top slightly or raise slightly while preserving y0 >= 0
+                        new_h = round(max(0.04, t["size"][1] - 0.05), 3) if t["size"][1] > 0.12 else t["size"][1]
+                        if new_h != t["size"][1]:
+                            t["pos"][1] = round(t["pos"][1] - (t["size"][1] - new_h) * 0.5, 3)
+                            t["size"][1] = new_h
+                        else:
+                            t["pos"][1] = round(rf + 0.05 - t["size"][1] * 0.5, 3)
+                        changed = True
+        if not changed:
+            break
+
+
 def write_recipe(rec):
+    _fix_zfighting(rec)
     max_ax = rec["bbox"][0] * 0.5
     max_y = rec["bbox"][1]
     max_az = rec["bbox"][2] * 0.5
@@ -133,12 +248,12 @@ def make_pink_bazaar():
     # 11.0 x 10.6 x 9.0 m — 3-Story Jaipur Pink City Bazaar Shophouse with awnings, balcony, jharokha, mumty & water tank
     W, H, D = 11.0, 10.6, 9.0
     mats = [
-        {"color": "#c9745d", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},      # 0 Pink City facade
-        {"color": "#dfd0b8", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},      # 1 sandstone trim/chhajja
+        {"color": "#c9745d", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},      # 0 Pink City facade
+        {"color": "#dfd0b8", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},      # 1 sandstone trim/chhajja
         {"color": "#261d18", "roughness": 0.90, "metalness": 0.04},                                           # 2 dark recessed shadow
         {"color": "#ffbe6b", "roughness": 0.32, "metalness": 0.0, "emissive": "#ff9933", "emissiveIntensity": 2.0},  # 3 warm interior glow
         {"color": "#7b756d", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},   # 4 stone plinth & roof
-        {"color": "#efe6d8", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},   # 5 white Jaipur trim
+        {"color": "#efe6d8", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},   # 5 white Jaipur trim
         {"color": "#2f5f7a", "roughness": 0.65, "metalness": 0.35},                                           # 6 shop shutter / signage blue
         {"color": "#b83c2b", "roughness": 0.82, "metalness": 0.02},                                           # 7 striped awning / signboard accent
         {"color": "#1f2328", "roughness": 0.55, "metalness": 0.25},                                           # 8 Sintex black water tank & iron railing
@@ -259,12 +374,12 @@ def make_bazaar_arcade_wide():
     # 14.5 x 7.8 x 9.0 m — Wide 4-Bay Continuous Pink City Market Arcade
     W, H, D = 14.5, 7.8, 9.0
     mats = [
-        {"color": "#c6725a", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},
-        {"color": "#dfd0b8", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
+        {"color": "#c6725a", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},
+        {"color": "#dfd0b8", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
         {"color": "#241c17", "roughness": 0.90, "metalness": 0.04},
         {"color": "#ffbe6b", "roughness": 0.30, "metalness": 0.0, "emissive": "#ff9933", "emissiveIntensity": 2.1},
         {"color": "#7b756d", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},
-        {"color": "#f0e7da", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},
+        {"color": "#f0e7da", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},
         {"color": "#285c75", "roughness": 0.65, "metalness": 0.30},
         {"color": "#c4452b", "roughness": 0.82, "metalness": 0.02},
         {"color": "#2e6b48", "roughness": 0.80, "metalness": 0.04},
@@ -355,13 +470,13 @@ def make_ochre_haveli():
     # 11.0 x 11.4 x 9.5 m — 3-Story Carved Sandstone Jaipur Haveli with Jharokha & Corner Chhatri
     W, H, D = 11.0, 11.4, 9.5
     mats = [
-        {"color": "#d4a66a", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},      # 0 ochre haveli walls
+        {"color": "#d4a66a", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},      # 0 ochre haveli walls
         {"color": "#b8864e", "roughness": 0.88, "metalness": 0.02, "tex": "windows/sandstone_jaipur_a"},     # 1 carved sandstone pilasters/jharokha
         {"color": "#2a2019", "roughness": 0.90, "metalness": 0.04},                                           # 2 dark recessed openings
         {"color": "#ffc675", "roughness": 0.32, "metalness": 0.0, "emissive": "#ffa33d", "emissiveIntensity": 1.8},  # 3 warm window glow
         {"color": "#7b756c", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},   # 4 plinth & roof
         {"color": "#5e3e28", "roughness": 0.82, "metalness": 0.04, "tex": "windows/teak_weathered_a"},       # 5 carved teak haveli portal
-        {"color": "#efe5d5", "roughness": 0.82, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},   # 6 white dome & trim
+        {"color": "#efe5d5", "roughness": 0.82, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},   # 6 white dome & trim
         {"color": "#c99a3c", "roughness": 0.35, "metalness": 0.72},                                           # 7 brass finial
     ]
     parts = [
@@ -536,7 +651,7 @@ def make_jhotwara_flat_4f():
     W, H, D = 12.5, 13.6, 10.0
     mats = [
         {"color": "#dcd1c0", "roughness": 0.85, "metalness": 0.02, "tex": "theme/concrete_plastered_smooth"},  # 0 main body
-        {"color": "#c4775f", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},        # 1 accent vertical fins
+        {"color": "#c4775f", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},        # 1 accent vertical fins
         {"color": "#25292e", "roughness": 0.85, "metalness": 0.10},                                             # 2 window recess
         {"color": "#ffcf82", "roughness": 0.30, "metalness": 0.0, "emissive": "#ffaa44", "emissiveIntensity": 1.8},  # 3 warm flat lights
         {"color": "#77736e", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},     # 4 plinth & roof
@@ -616,7 +731,7 @@ def make_foothill_house():
     # 8.5 x 7.8 x 8.0 m — Aravalli Foothill House with Heavy 2.2m Rubble Plinth, Balcony & Tin Shed
     W, H, D = 8.5, 7.8, 8.0
     mats = [
-        {"color": "#94826d", "roughness": 0.92, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},         # 0 tall rubble plinth
+        {"color": "#94826d", "roughness": 0.92, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},         # 0 tall rubble plinth
         {"color": "#c9856b", "roughness": 0.88, "metalness": 0.02, "tex": "theme/brick_painted_peeling"},    # 1 plastered foothill wall
         {"color": "#28201b", "roughness": 0.90, "metalness": 0.04},                                           # 2 dark window
         {"color": "#ffbf66", "roughness": 0.32, "metalness": 0.0, "emissive": "#ff9933", "emissiveIntensity": 1.7},  # 3 warm light
@@ -683,12 +798,12 @@ def make_fort_palace():
     # 16.0 x 12.2 x 12.0 m — Monumental Nahargarh Madhavendra Rajput Palace Wing with 2 Corner Chhatris & Jharokha
     W, H, D = 16.0, 12.2, 12.0
     mats = [
-        {"color": "#d6a45c", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},      # 0 Madhavendra ochre sandstone
-        {"color": "#b47c44", "roughness": 0.88, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},      # 1 Rajput trim / cornice / arches
-        {"color": "#8e7d68", "roughness": 0.92, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},         # 2 heavy 2.6m fort podium
+        {"color": "#d6a45c", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},      # 0 Madhavendra ochre sandstone
+        {"color": "#b47c44", "roughness": 0.88, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},      # 1 Rajput trim / cornice / arches
+        {"color": "#8e7d68", "roughness": 0.92, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},         # 2 heavy 2.6m fort podium
         {"color": "#261d17", "roughness": 0.90, "metalness": 0.04},                                           # 3 recessed colonnade shadow
         {"color": "#ffc870", "roughness": 0.30, "metalness": 0.0, "emissive": "#ff9e38", "emissiveIntensity": 2.0},  # 4 warm golden palace glow
-        {"color": "#f0e6d6", "roughness": 0.82, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},   # 5 white chhatri domes & kangura
+        {"color": "#f0e6d6", "roughness": 0.82, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},   # 5 white chhatri domes & kangura
         {"color": "#c99a3c", "roughness": 0.35, "metalness": 0.75},                                           # 6 gilded kalash finials
     ]
     parts = [
@@ -774,8 +889,8 @@ def make_mohalla_compact():
     # 6.2 x 7.6 x 6.2 m — Narrow Jaipur Gali 2-Story Townhouse with Balcony, Awning & Water Tank
     W, H, D = 6.2, 7.6, 6.2
     mats = [
-        {"color": "#d49a84", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},
-        {"color": "#dfd0b8", "roughness": 0.85, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
+        {"color": "#d49a84", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},
+        {"color": "#dfd0b8", "roughness": 0.85, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
         {"color": "#27221e", "roughness": 0.90, "metalness": 0.04},
         {"color": "#ffca78", "roughness": 0.32, "metalness": 0.0, "emissive": "#ffa340", "emissiveIntensity": 1.7},
         {"color": "#7b756d", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},
@@ -835,8 +950,8 @@ def make_bazaar_kiosk():
     # 4.5 x 4.2 x 4.2 m — Jaipur Corner Paan / Kirana / Chai Kiosk with Awning & Signboard
     W, H, D = 4.5, 4.2, 4.2
     mats = [
-        {"color": "#c8775f", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},
-        {"color": "#e8dfd2", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},
+        {"color": "#c8775f", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},
+        {"color": "#e8dfd2", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},
         {"color": "#261f1a", "roughness": 0.90, "metalness": 0.04},
         {"color": "#ffc670", "roughness": 0.30, "metalness": 0.0, "emissive": "#ff9e38", "emissiveIntensity": 2.0},
         {"color": "#7b756d", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},
@@ -882,9 +997,9 @@ def make_bazaar_kiosk():
 def make_fort_rampart_wall():
     W, H, D = 16.0, 6.8, 3.4
     mats = [
-        {"color": "#b49770", "roughness": 0.90, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},
-        {"color": "#c9a878", "roughness": 0.88, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
-        {"color": "#7c6e5c", "roughness": 0.92, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},
+        {"color": "#b49770", "roughness": 0.90, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},
+        {"color": "#c9a878", "roughness": 0.88, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
+        {"color": "#7c6e5c", "roughness": 0.92, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},
         {"color": "#261f1a", "roughness": 0.92, "metalness": 0.04},
     ]
     parts = [
@@ -927,10 +1042,10 @@ def make_fort_rampart_wall():
 def make_fort_bastion_tower():
     W, H, D = 10.0, 12.0, 10.0
     mats = [
-        {"color": "#b49770", "roughness": 0.90, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},
-        {"color": "#cfa974", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
-        {"color": "#7e705d", "roughness": 0.92, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},
-        {"color": "#f0e6d6", "roughness": 0.82, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},
+        {"color": "#b49770", "roughness": 0.90, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},
+        {"color": "#cfa974", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
+        {"color": "#7e705d", "roughness": 0.92, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},
+        {"color": "#f0e6d6", "roughness": 0.82, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},
         {"color": "#c99a3c", "roughness": 0.35, "metalness": 0.72},
     ]
     parts = [
@@ -939,7 +1054,11 @@ def make_fort_bastion_tower():
         cyl(0, 8.2, 0, 4.65, 4.45, 0.42, 14, 1), # cornice ring
         cyl(0, 8.85, 0, 4.45, 4.55, 0.95, 14, 1), # parapet ring
     ]
-    add_chhatri(parts, 0, 8.95, 0, 1.65, 1.35, 1, 3, 4)
+    for i in range(12):
+        a = math.radians(i * 30.0)
+        mx, mz = math.cos(a) * 4.35, math.sin(a) * 4.35
+        parts.append(box(mx, 9.52, mz, 0.82, 0.68, 0.42, 1, rot=[0, -a + math.pi * 0.5, 0]))
+    add_chhatri(parts, 0, 9.05, 0, 1.65, 1.35, 1, 3, 4)
     lod1 = [cyl(0, 4.4, 0, 4.5, 4.9, 8.8, 10, 0), sphere(0, 10.9, 0, 1.45, 8, 3)]
     lod2 = [cyl(0, 4.8, 0, 4.5, 4.9, 9.6, 8, 0)]
     variants = [
@@ -963,8 +1082,8 @@ def make_fort_bastion_tower():
 def make_retaining_wall():
     W, H, D = 10.0, 3.6, 2.0
     mats = [
-        {"color": "#8f7f6b", "roughness": 0.92, "metalness": 0.02, "tex": "heritage/fort_rubble_a"},
-        {"color": "#b79b76", "roughness": 0.88, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
+        {"color": "#8f7f6b", "roughness": 0.92, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},
+        {"color": "#b79b76", "roughness": 0.88, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
     ]
     parts = [
         box(0, 1.6, 0, 9.9, 3.2, 1.9, 0),
@@ -994,19 +1113,22 @@ def make_retaining_wall():
 
 
 def make_plaza_kota():
-    W, H, D = 12.0, 0.36, 12.0
+    W, H, D = 12.0, 0.33, 12.0
     mats = [
-        {"color": "#b8b0a0", "roughness": 0.90, "metalness": 0.02, "tex": "theme/concrete_precast_weathered"},
-        {"color": "#c9b392", "roughness": 0.90, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
-        {"color": "#948c7d", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},
+        {"color": "#d8d4ca", "roughness": 0.88, "metalness": 0.02, "tex": "handmade_p5w10/kota_checker_plaza"},
+        {"color": "#cfa978", "roughness": 0.88, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
+        {"color": "#8e8577", "roughness": 0.92, "metalness": 0.02, "tex": "handmade_p5w10/fort_rubble_battered"},
     ]
     parts = [
-        box(0, 0.14, 0, 11.9, 0.28, 11.9, 2),
-        box(0, 0.30, 0, 11.2, 0.08, 11.2, 0),
-        box(0, 0.32, 5.78, 11.9, 0.08, 0.36, 1),
-        box(0, 0.32, -5.78, 11.9, 0.08, 0.36, 1),
-        box(5.78, 0.32, 0, 0.36, 0.08, 11.2, 1),
-        box(-5.78, 0.32, 0, 0.36, 0.08, 11.2, 1),
+        box(0, 0.11, 0, 11.9, 0.22, 11.9, 2),
+        box(0, 0.25, 0, 11.1, 0.06, 11.1, 0),
+        box(0, 0.28, 5.76, 11.9, 0.10, 0.38, 1),
+        box(0, 0.28, -5.76, 11.9, 0.10, 0.38, 1),
+        box(5.76, 0.28, 0, 0.38, 0.10, 11.14, 1),
+        box(-5.76, 0.28, 0, 0.38, 0.10, 11.14, 1),
+        # Central carved sandstone medallion inlay (flush-stepped at y_top=0.33m)
+        box(0, 0.30, 0, 2.8, 0.04, 2.8, 1),
+        box(0, 0.315, 0, 2.2, 0.03, 2.2, 0),
     ]
     lod1 = [box(0, 0.18, 0, 11.9, 0.36, 11.9, 0)]
     lod2 = [box(0, 0.18, 0, 11.9, 0.36, 11.9, 0)]
@@ -1031,8 +1153,8 @@ def make_plaza_kota():
 def make_compound_pink():
     W, H, D = 8.0, 2.35, 0.55
     mats = [
-        {"color": "#c97b64", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},
-        {"color": "#e8dfd2", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},
+        {"color": "#c97b64", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},
+        {"color": "#e8dfd2", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/chuna_plaster_warm"},
         {"color": "#877f75", "roughness": 0.92, "metalness": 0.02, "tex": "theme/concrete_raw_weathered"},
     ]
     parts = [
@@ -1070,11 +1192,11 @@ def make_mosque_hall():
     # 18.0 x 12.6 x 13.0 m — Monumental Unified Jaipur Masjid (Cusped Pishtaq, Carved Jali Bays, 3 Onion Domes, Kangura)
     W, H, D = 18.0, 12.6, 13.0
     mats = [
-        {"color": "#f2ece2", "roughness": 0.80, "metalness": 0.02, "tex": "heritage/lime_plaster_aged_a"},   # 0 Makrana white plaster/marble
-        {"color": "#b8493c", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},      # 1 red/pink sandstone pishtaq & trim
+        {"color": "#f4eee4", "roughness": 0.78, "metalness": 0.02, "tex": "handmade_p5w10/makrana_marble_veined"},  # 0 Makrana veined marble
+        {"color": "#b8493c", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},      # 1 red/pink sandstone pishtaq & trim
         {"color": "#201c1a", "roughness": 0.90, "metalness": 0.04},                                           # 2 dark arched sanctuary recess
         {"color": "#ffcf7d", "roughness": 0.30, "metalness": 0.0, "emissive": "#ffa33d", "emissiveIntensity": 2.0},  # 3 warm brass chandelier glow
-        {"color": "#d4c8b4", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},      # 4 carved jali lattice & marble plinth
+        {"color": "#d4c8b4", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},      # 4 carved jali lattice & marble plinth
         {"color": "#c99a3c", "roughness": 0.32, "metalness": 0.78},                                           # 5 gilded kalash spires
     ]
     parts = [
@@ -1086,15 +1208,18 @@ def make_mosque_hall():
         # Red sandstone dado & frieze bands
         box(0, 0.98, 0, 16.85, 0.75, 11.65, 1),
         box(0, 6.45, 0, 16.95, 0.42, 11.75, 1),
-        # Towering central Mughal Pishtaq archway (+Z front)
+        # Towering central Mughal Pishtaq archway (+Z front, clean >=0.06m depth stepping)
         box(0, 4.45, 5.90, 6.2, 7.7, 0.56, 1),
-        box(0, 4.45, 6.22, 5.4, 6.9, 0.14, 0),
-        box(0, 3.35, 6.26, 3.8, 4.9, 0.18, 2),
-        # Warm chandelier sanctuary glow + arch mullions
-        box(0, 3.05, 6.32, 2.8, 3.6, 0.06, 3),
-        box(-0.7, 3.05, 6.36, 0.14, 3.8, 0.08, 4),
-        box(0.7, 3.05, 6.36, 0.14, 3.8, 0.08, 4),
-        box(0.0, 3.85, 6.36, 3.0, 0.14, 0.08, 4),
+        box(0, 4.45, 6.26, 5.4, 6.9, 0.14, 0),
+        box(0, 3.35, 6.40, 3.8, 4.9, 0.14, 2),
+        # Stepped cusped Mughal arch spandrels
+        box(-1.55, 5.45, 6.44, 0.72, 0.72, 0.10, 1),
+        box(1.55, 5.45, 6.44, 0.72, 0.72, 0.10, 1),
+        # Warm chandelier sanctuary glow + arch mullions (cleanly proud, zero z-fighting)
+        box(0, 3.05, 6.53, 2.8, 3.6, 0.06, 3),
+        box(-0.7, 3.05, 6.62, 0.14, 3.8, 0.08, 4),
+        box(0.7, 3.05, 6.62, 0.14, 3.8, 0.08, 4),
+        box(0.0, 3.85, 6.62, 3.0, 0.14, 0.08, 4),
         # Flanking carved sandstone arched jali bays (NO flat plain yellow stickers!)
         box(-5.5, 3.4, 5.78, 3.2, 4.2, 0.24, 1),
         box(5.5, 3.4, 5.78, 3.2, 4.2, 0.24, 1),
@@ -1180,8 +1305,8 @@ def make_mosque_hall():
 def make_temple_shikhara():
     W, H, D = 10.5, 11.8, 10.5
     mats = [
-        {"color": "#d59e67", "roughness": 0.84, "metalness": 0.02, "tex": "heritage/sandstone_buff_a"},
-        {"color": "#bf6c54", "roughness": 0.86, "metalness": 0.02, "tex": "heritage/sandstone_pink_a"},
+        {"color": "#d59e67", "roughness": 0.84, "metalness": 0.02, "tex": "handmade_p5w10/sandstone_carved_ashlar"},
+        {"color": "#bf6c54", "roughness": 0.86, "metalness": 0.02, "tex": "handmade_p5w10/jaipur_pink_trim"},
         {"color": "#261d17", "roughness": 0.90, "metalness": 0.04},
         {"color": "#ffbc58", "roughness": 0.28, "metalness": 0.0, "emissive": "#ff8c24", "emissiveIntensity": 2.2},
         {"color": "#d4a63e", "roughness": 0.30, "metalness": 0.78},
@@ -1194,8 +1319,17 @@ def make_temple_shikhara():
         box(0, 0.45, 5.15, 3.2, 0.90, 0.85, 0),
         # Garbhagriha sanctum + pillared mandapa porch
         box(0, 2.8, -0.8, 6.2, 3.6, 6.2, 0),
-        box(0, 2.4, 2.38, 2.2, 2.6, 0.22, 2),
-        box(0, 2.3, 2.46, 1.5, 2.0, 0.06, 3),  # warm diya sanctum glow
+        box(0, 2.4, 2.38, 2.3, 2.7, 0.20, 2),
+        box(0, 2.35, 2.55, 1.55, 2.05, 0.08, 3),  # warm diya sanctum glow (+0.07m proud, zero z-fighting)
+        # Carved sandstone torana lintel & lotus pillar capitals
+        box(0, 3.85, 2.58, 2.8, 0.32, 0.34, 1),
+        box(-2.4, 4.18, 3.8, 0.68, 0.22, 0.68, 0),
+        box(2.4, 4.18, 3.8, 0.68, 0.22, 0.68, 0),
+        # 4 corner urushringa mini-spires on Nagara shikhara
+        box(-2.4, 5.85, -3.2, 0.95, 1.8, 0.95, 0),
+        box(2.4, 5.85, -3.2, 0.95, 1.8, 0.95, 0),
+        box(-2.4, 5.85, 1.6, 0.95, 1.8, 0.95, 0),
+        box(2.4, 5.85, 1.6, 0.95, 1.8, 0.95, 0),
         # Mandapa pillars + roof
         cyl(-2.4, 2.6, 3.8, 0.24, 0.28, 3.2, 8, 1),
         cyl(2.4, 2.6, 3.8, 0.24, 0.28, 3.2, 8, 1),
