@@ -843,6 +843,65 @@ def main():
                 stats["bazaar_stalls"] += 1
                 break
 
+
+    # Round-3 Rich Jaipur Street Life: vehicles, market carts, shade trees & festive fairy lights
+    street_life = [
+        # Chandpole Gate & Bazaar (c10_13)
+        ("c10_13", "vehicles.auto.decorated.a", 334.0, 1556.0, 86.0),
+        ("c10_13", "vehicles.auto.cng.closed.a", 350.0, 1558.0, 92.0),
+        ("c10_13", "vehicles.scooter.activa.a", 342.0, 1551.5, 165.0),
+        ("c10_13", "vehicles.cyclerickshaw.hood.a", 374.0, 1561.5, 268.0),
+        ("c10_13", "market.cart.flower.garland.a", 336.0, 1546.5, 180.0),
+        ("c10_13", "market.cart.sweet.jalebi.a", 360.0, 1551.0, 175.0),
+        ("c10_13", "market.cart.bangle.a", 376.0, 1565.5, 5.0),
+        ("c10_13", "lights.festive.fairy.bazaar.a", 356.0, 1556.0, 90.0),
+        ("c10_13", "lights.festive.fairy.bazaar.a", 382.0, 1560.0, 92.0),
+        ("c10_13", "vegetation.tree.neem.mature", 316.0, 1536.0, 22.0),
+        ("c10_13", "vegetation.tree.gulmohar.mature", 322.0, 1574.0, 145.0),
+        # Choti Chaupar & Tripolia Bazaar (c11_14)
+        ("c11_14", "vehicles.auto.decorated.a", 554.0, 1686.0, 78.0),
+        ("c11_14", "vehicles.auto.cng.closed.a", 582.0, 1692.0, 255.0),
+        ("c11_14", "vehicles.cyclerickshaw.hood.a", 564.0, 1704.0, 12.0),
+        ("c11_14", "vehicles.scooter.activa.a", 542.0, 1682.0, 182.0),
+        ("c11_14", "market.cart.flower.garland.a", 552.0, 1678.0, 170.0),
+        ("c11_14", "market.cart.sweet.jalebi.a", 576.0, 1678.0, 195.0),
+        ("c11_14", "market.cart.thela.fruit.a", 586.0, 1696.0, 355.0),
+        ("c11_14", "lights.festive.fairy.bazaar.a", 544.0, 1688.0, 88.0),
+        ("c11_14", "lights.festive.fairy.bazaar.a", 592.0, 1688.0, 92.0),
+        ("c11_14", "lights.festive.arch.gate.a", 568.5, 1712.0, 0.0),
+        ("c11_14", "vegetation.tree.gulmohar.mature", 538.0, 1706.0, 40.0),
+        ("c11_14", "vegetation.tree.neem.mature", 596.0, 1708.0, 210.0),
+        # Iswari Lat / Sargasuli (c11_14)
+        ("c11_14", "vehicles.auto.cng.closed.a", 748.0, 1650.0, 35.0),
+        ("c11_14", "vehicles.scooter.activa.a", 760.0, 1636.0, 120.0),
+        ("c11_14", "market.cart.chai.tapri.a", 752.0, 1640.0, 45.0),
+        ("c11_14", "vegetation.tree.neem.mature", 772.0, 1660.0, 85.0),
+        # Gangauri Bazaar (c11_13)
+        ("c11_13", "vehicles.auto.decorated.a", 570.0, 1568.0, 178.0),
+        ("c11_13", "vehicles.scooter.activa.a", 576.0, 1554.0, 355.0),
+        ("c11_13", "market.cart.thela.fruit.a", 564.0, 1562.0, 92.0),
+        ("c11_13", "market.cart.bangle.a", 696.0, 1258.0, 88.0),
+        ("c11_13", "lights.festive.fairy.bazaar.a", 572.0, 1560.0, 0.0),
+        ("c11_13", "vegetation.tree.neem.mature", 582.0, 1544.0, 115.0),
+        # Ishwar Singh Ji Chhatri & Purani Basti (c11_12, c10_12)
+        ("c11_12", "vegetation.tree.gulmohar.mature", 706.0, 1154.0, 62.0),
+        ("c11_12", "vegetation.tree.neem.mature", 734.0, 1160.0, 185.0),
+        ("c10_12", "vehicles.scooter.activa.a", 352.0, 1180.0, 15.0),
+        ("c10_12", "market.cart.chai.tapri.a", 346.0, 1192.0, 95.0),
+        ("c10_12", "vegetation.tree.neem.mature", 362.0, 1176.0, 235.0),
+    ]
+    for i, (ck, ref, x, z, rot) in enumerate(street_life):
+        if ref not in bboxes:
+            continue
+        vs = get_variants(ref)
+        var = vs[i % len(vs)] if vs else None
+        for dx, dz in [(0, 0), (1.5, 0), (-1.5, 0), (0, 1.5), (0, -1.5), (2.8, 2.0), (-2.8, -2.0), (4.0, -1.5), (-4.0, 1.5)]:
+            nx, nz = x + dx, z + dz
+            mesh = hf.safe_ground_y(nx, nz)
+            if try_place(ck, ref, nx, mesh, nz, rot, 1.0, var, f"Lively Jaipur Walled City streetscape element ({ref}) in {ck}"):
+                stats["r3_street_life"] += 1
+                break
+
     # 4E. KEEP GROUNDED VEGETATION, VEHICLES, LIGHTS, MARKET, PROPS (fix all 482 G1 stale variants!)
     KEEP_STREET_PREFIXES = ("vegetation.", "vehicles.", "lights.", "market.", "street.", "furniture.", "props.", "signs.")
     for ck in CHUNKS:

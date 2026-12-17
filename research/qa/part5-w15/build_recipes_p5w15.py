@@ -125,19 +125,97 @@ def add_chhatri_cupola(parts, name, x, y_base, z, r, mat_stone, mat_dome, mat_go
     parts.append(cone(f"{name}_kalash", [x, y_base + 2.26 + r * 0.78 + 0.18, z], 0.09, 0.36, 6, mat_gold))
 
 
-def std_bldg_mats(wall_hex="#d47664", wall_tex="handmade_p5w15/jaipur_pink_plaster", trim_hex="#f3ece0"):
+
+def add_side_back_windows(parts, w, d, y_floors, mat_jaali, mat_trim, mat_glow):
+    """Ensure NO side or back wall is ever a blank box — add jaali windows, sills & chuna bands on all 4 sides."""
+    for fi, yf in enumerate(y_floors):
+        # Wrap crisp white chuna string course around all 4 sides
+        parts.append(box(f"band_f{fi}", [0, yf - 1.18, 0], [w + 0.14, 0.12, d + 0.14], mat_trim))
+        # Left & right side arched jaali windows + sandstone sills + warm night glow
+        for si, sx in enumerate((-w / 2 - 0.04, w / 2 + 0.04)):
+            for zi, sz in enumerate((-d * 0.22, d * 0.22)):
+                parts.append(box(f"sw_glow_{fi}_{si}_{zi}", [sx * 0.985, yf, sz], [0.08, 0.96, 0.86], mat_glow))
+                parts.append(box(f"sw_jaali_{fi}_{si}_{zi}", [sx, yf, sz], [0.08, 1.04, 0.94], mat_jaali))
+                parts.append(box(f"sw_sill_{fi}_{si}_{zi}", [sx * 1.015, yf - 0.56, sz], [0.18, 0.10, 1.10], mat_trim))
+        # Back wall jaali windows + sills
+        for xi, bx in enumerate((-w * 0.24, w * 0.24)):
+            parts.append(box(f"bw_glow_{fi}_{xi}", [bx, yf, -d / 2 - 0.02], [0.86, 0.96, 0.08], mat_glow))
+            parts.append(box(f"bw_jaali_{fi}_{xi}", [bx, yf, -d / 2 - 0.04], [0.94, 1.04, 0.08], mat_jaali))
+            parts.append(box(f"bw_sill_{fi}_{xi}", [bx, yf - 0.56, -d / 2 - 0.08], [1.10, 0.10, 0.18], mat_trim))
+
+def std_bldg_mats(wall_hex="#e69e8c", wall_tex="handmade_p5w15/jaipur_pink_plaster", trim_hex="#f8f2e8"):
     return [
-        {"name": "wall", "color": wall_hex, "tex": wall_tex, "roughness": 0.86, "metalness": 0.0},
-        {"name": "plinth", "color": "#8c4a3c", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.90, "metalness": 0.0},
-        {"name": "trim", "color": trim_hex, "roughness": 0.78, "metalness": 0.0},
-        {"name": "jaali", "color": "#e4ccb0", "tex": "handmade_p5w15/jaipur_jaali_screen", "roughness": 0.82, "metalness": 0.0},
-        {"name": "awning", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_awning_stripe", "roughness": 0.88, "metalness": 0.0},
-        {"name": "fascia", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_sign_fascia", "roughness": 0.65, "metalness": 0.0, "emissive": "#ffb470", "emissiveIntensity": 0.28},
-        {"name": "dark_shop", "color": "#261b18", "roughness": 0.92, "metalness": 0.0},
-        {"name": "glow_win", "color": "#ffd898", "roughness": 0.35, "metalness": 0.0, "emissive": "#ffae4c", "emissiveIntensity": 0.95},
-        {"name": "marble", "color": "#f4efe6", "roughness": 0.45, "metalness": 0.0},
-        {"name": "brass", "color": "#d8a842", "roughness": 0.35, "metalness": 0.7},
+        {"name": "wall", "color": wall_hex, "tex": wall_tex, "roughness": 0.84, "metalness": 0.0},
+        {"name": "plinth", "color": "#b87462", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.88, "metalness": 0.0},
+        {"name": "trim", "color": trim_hex, "roughness": 0.76, "metalness": 0.0},
+        {"name": "jaali", "color": "#f6e6d2", "tex": "handmade_p5w15/jaipur_jaali_screen", "roughness": 0.80, "metalness": 0.0},
+        {"name": "awning", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_awning_stripe", "roughness": 0.86, "metalness": 0.0},
+        {"name": "fascia", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_sign_fascia", "roughness": 0.58, "metalness": 0.0, "emissive": "#ffc280", "emissiveIntensity": 0.55},
+        {"name": "dark_shop", "color": "#2e201b", "roughness": 0.90, "metalness": 0.0},
+        {"name": "glow_win", "color": "#ffe2a8", "roughness": 0.32, "metalness": 0.0, "emissive": "#ffba58", "emissiveIntensity": 1.45},
+        {"name": "marble", "color": "#f8f4ec", "roughness": 0.42, "metalness": 0.0},
+        {"name": "brass", "color": "#e2b24a", "roughness": 0.32, "metalness": 0.7},
     ]
+
+
+def _part_tris(p):
+    op = p["op"]
+    if op == "box":
+        return 12
+    if op == "cyl":
+        s = int(p.get("seg", 8))
+        return s * 4
+    if op == "cone":
+        s = int(p.get("seg", 8))
+        return s * 2
+    if op == "sphere":
+        s = int(p.get("seg", 6))
+        return 2 * s * s
+    return 12
+
+
+def _part_priority(p):
+    """Score parts so LOD1 keeps high-impact Jaipur silhouettes (chhatris, jharokhas, awnings, water, merlons)."""
+    n = p.get("name", "")
+    op = p["op"]
+    sz = p["size"]
+    if op == "box":
+        vol = sz[0] * sz[1] * sz[2]
+    elif op == "cyl":
+        vol = 3.14 * max(sz[0], sz[1]) ** 2 * sz[2]
+    elif op == "cone":
+        vol = 1.05 * (sz[0] ** 2) * sz[1]
+    elif op == "sphere":
+        vol = 4.18 * (sz[0] ** 3)
+    else:
+        vol = 0.5
+    boost = 1.0
+    if any(k in n for k in ("water", "jet", "lotus", "dome", "chhatri", "kund_ch_", "plinth", "body", "awning", "fascia", "jharokha", "jh_", "para_f", "merlon_", "sign", "lantern", "globe", "canopy")):
+        boost = 6.0
+    if any(k in n for k in ("tip", "br1", "br2", "rail", "uplight", "finial")):
+        boost = 0.4
+    return vol * boost
+
+
+def _build_smart_lod(parts, tri_budget):
+    # Simplify segs on round primitives for LOD1/LOD2 to pack even more silhouette detail!
+    scored = []
+    for idx, p in enumerate(parts):
+        q = dict(p)
+        if q["op"] in ("cyl", "cone") and int(q.get("seg", 8)) > 6:
+            q["seg"] = 6
+        elif q["op"] == "sphere" and int(q.get("seg", 6)) > 4:
+            q["seg"] = 4
+        scored.append((_part_priority(q), idx, q, _part_tris(q)))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    kept = []
+    used = 0
+    for prio, idx, q, tr in scored:
+        if used + tr <= tri_budget:
+            kept.append((idx, q))
+            used += tr
+    kept.sort(key=lambda t: t[0])
+    return [q for _, q in kept]
 
 
 def write_recipe(rec):
@@ -151,9 +229,21 @@ def write_recipe(rec):
         fixed_vars.append({"name": v["name"], "partColors": pc})
     rec["variants"] = fixed_vars
     rec["bbox"] = compute_bbox(rec["parts"])
+    tags = set(rec.get("tags", []))
+    if "class:hero" in tags:
+        b1, b2 = 960, 320
+    elif "class:detail" in tags:
+        b1, b2 = 430, 165
+    else:
+        b1, b2 = 130, 56
+    rec["lod1"] = _build_smart_lod(rec["parts"], b1)
+    rec["lod2"] = _build_smart_lod(rec["parts"], b2)
     out_p = OUT / f"{rec['id']}.json"
     out_p.write_text(json.dumps(rec, separators=(",", ":")))
-    print(f"  wrote {rec['id']} (parts={len(rec['parts'])}, bbox={rec['bbox']})")
+    t0 = sum(_part_tris(p) for p in rec["parts"])
+    t1 = sum(_part_tris(p) for p in rec["lod1"])
+    t2 = sum(_part_tris(p) for p in rec["lod2"])
+    print(f"  wrote {rec['id']} (tris={t0}/{t1}/{t2}, bbox={rec['bbox']})")
 
 
 def build_all():
@@ -204,10 +294,10 @@ def build_all():
         "tags": ["building", "bazaar", "jaipur", "p5w15", "class:detail"],
         "materials": std_bldg_mats("#d27462", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "jaipur_pink_fresh", "matOverrides": {0: {"color": "#d67866"}}},
-            {"name": "jaipur_pink_aged", "matOverrides": {0: {"color": "#c06858"}}},
-            {"name": "geru_terracotta", "matOverrides": {0: {"color": "#b85c48"}}},
-            {"name": "ochre_sandstone", "matOverrides": {0: {"color": "#d49860", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "jaipur_pink_fresh", "matOverrides": {0: {"color": "#e89e8c"}}},
+            {"name": "jaipur_pink_aged", "matOverrides": {0: {"color": "#d88a78"}}},
+            {"name": "geru_terracotta", "matOverrides": {0: {"color": "#cf7d6a"}}},
+            {"name": "ochre_sandstone", "matOverrides": {0: {"color": "#e6c090", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
         ],
         "parts": parts,
     })
@@ -257,6 +347,7 @@ def build_all():
     add_jharokha(parts, "jhar_r", 1.95, 5.00, 2.82, 0, 2, 3, 7)
     add_kangura_parapet(parts, 7.36, 5.62, 10.22, 7, 0, 2)
     # Corner rooftop marble-domed chhatri!
+    add_side_back_windows(parts, 7.64, 6.24, [5.25, 8.35], 3, 2, 7)
     add_chhatri_cupola(parts, "roof_chhatri", 2.15, 10.28, 1.35, 0.85, 0, 8, 9)
     write_recipe({
         "id": "handmade_p5w15.bldg.bazaar_haveli_3f.a",
@@ -265,10 +356,10 @@ def build_all():
         "tags": ["building", "haveli", "bazaar", "jaipur", "p5w15", "class:hero"],
         "materials": std_bldg_mats("#d47462", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "chaupar_pink", "matOverrides": {0: {"color": "#d67664"}}},
-            {"name": "heritage_terracotta", "matOverrides": {0: {"color": "#be624e"}}},
-            {"name": "haveli_buff", "matOverrides": {0: {"color": "#d8a268", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
-            {"name": "monsoon_pink", "matOverrides": {0: {"color": "#c67066"}}},
+            {"name": "chaupar_pink", "matOverrides": {0: {"color": "#e69c8a"}}},
+            {"name": "heritage_terracotta", "matOverrides": {0: {"color": "#d48470"}}},
+            {"name": "haveli_buff", "matOverrides": {0: {"color": "#e8c494", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "monsoon_pink", "matOverrides": {0: {"color": "#dc9488"}}},
         ],
         "parts": parts,
     })
@@ -314,9 +405,9 @@ def build_all():
         "tags": ["building", "bazaar", "jaipur", "p5w15", "class:hero"],
         "materials": std_bldg_mats("#d47462", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "chandpole_pink", "matOverrides": {0: {"color": "#d67664"}}},
-            {"name": "tripolia_terracotta", "matOverrides": {0: {"color": "#c26452"}}},
-            {"name": "gangauri_ochre", "matOverrides": {0: {"color": "#d69c64", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "chandpole_pink", "matOverrides": {0: {"color": "#e69c8a"}}},
+            {"name": "tripolia_terracotta", "matOverrides": {0: {"color": "#d68672"}}},
+            {"name": "gangauri_ochre", "matOverrides": {0: {"color": "#e6be8e", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
         ],
         "parts": parts,
     })
@@ -354,6 +445,7 @@ def build_all():
     ]
     add_jharokha(parts, "jhar_f", 0.55, 4.76, 2.74, 0, 2, 3, 7)
     add_kangura_parapet(parts, 5.64, 5.44, 9.46, 5, 0, 2)
+    add_side_back_windows(parts, 6.32, 6.12, [4.85, 7.75], 3, 2, 7)
     add_chhatri_cupola(parts, "corner_chhatri", 2.42, 9.42, 2.34, 0.86, 0, 8, 9)
     write_recipe({
         "id": "handmade_p5w15.bldg.corner_haveli_3f.a",
@@ -362,10 +454,10 @@ def build_all():
         "tags": ["building", "haveli", "jaipur", "p5w15", "class:hero"],
         "materials": std_bldg_mats("#d69a62", "handmade_p5w15/jaipur_ochre_haveli"),
         "variants": [
-            {"name": "haveli_pink", "matOverrides": {0: {"color": "#d47666", "tex": "handmade_p5w15/jaipur_pink_plaster"}}},
-            {"name": "haveli_ochre", "matOverrides": {0: {"color": "#d69c64"}}},
-            {"name": "haveli_terracotta", "matOverrides": {0: {"color": "#ba5e4a", "tex": "handmade_p5w15/jaipur_pink_plaster"}}},
-            {"name": "haveli_chuna", "matOverrides": {0: {"color": "#e2ccb0"}}},
+            {"name": "haveli_pink", "matOverrides": {0: {"color": "#e69c8a", "tex": "handmade_p5w15/jaipur_pink_plaster"}}},
+            {"name": "haveli_ochre", "matOverrides": {0: {"color": "#e6be8e"}}},
+            {"name": "haveli_terracotta", "matOverrides": {0: {"color": "#d07f6c", "tex": "handmade_p5w15/jaipur_pink_plaster"}}},
+            {"name": "haveli_chuna", "matOverrides": {0: {"color": "#f0e2ce"}}},
         ],
         "parts": parts,
     })
@@ -405,10 +497,10 @@ def build_all():
         "tags": ["building", "residential", "jaipur", "p5w15", "class:detail"],
         "materials": std_bldg_mats("#cc7060", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "pink_plaster", "matOverrides": {0: {"color": "#d07262"}}},
-            {"name": "chuna_lime", "matOverrides": {0: {"color": "#e4d2b8", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
-            {"name": "sandstone_buff", "matOverrides": {0: {"color": "#d49c68", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
-            {"name": "geru_aged", "matOverrides": {0: {"color": "#b45c4c"}}},
+            {"name": "pink_plaster", "matOverrides": {0: {"color": "#e29886"}}},
+            {"name": "chuna_lime", "matOverrides": {0: {"color": "#f2e4d0", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "sandstone_buff", "matOverrides": {0: {"color": "#e6c294", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "geru_aged", "matOverrides": {0: {"color": "#cc7c6c"}}},
         ],
         "parts": parts,
     })
@@ -434,10 +526,10 @@ def build_all():
         "tags": ["building", "shop", "jaipur", "p5w15", "class:detail"],
         "materials": std_bldg_mats("#d27664", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "gali_pink", "matOverrides": {0: {"color": "#d47664"}}},
-            {"name": "chuna_cream", "matOverrides": {0: {"color": "#e4d2b6", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
-            {"name": "sandstone_ochre", "matOverrides": {0: {"color": "#d2965e", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
-            {"name": "geru_rust", "matOverrides": {0: {"color": "#b85a48"}}},
+            {"name": "gali_pink", "matOverrides": {0: {"color": "#e69c8a"}}},
+            {"name": "chuna_cream", "matOverrides": {0: {"color": "#f2e4ce", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "sandstone_ochre", "matOverrides": {0: {"color": "#e4bc8c", "tex": "handmade_p5w15/jaipur_ochre_haveli"}}},
+            {"name": "geru_rust", "matOverrides": {0: {"color": "#ce7c6a"}}},
         ],
         "parts": parts,
     })
@@ -475,10 +567,10 @@ def build_all():
         "category": "handmade_p5w15",
         "label": "Chandpol Gate Flanking Bastion & Triple Chhatri Pavilion",
         "tags": ["landmark", "heritage", "jaipur", "p5w15", "class:hero"],
-        "materials": std_bldg_mats("#cf6e5c", "handmade_p5w15/jaipur_pink_plaster"),
+        "materials": std_bldg_mats("#e49886", "handmade_p5w15/jaipur_pink_plaster"),
         "variants": [
-            {"name": "chandpol_1727_pink", "matOverrides": {0: {"color": "#d47260"}}},
-            {"name": "chandpol_weathered", "matOverrides": {0: {"color": "#bc6254"}}},
+            {"name": "chandpol_1727_pink", "matOverrides": {0: {"color": "#e69a88"}}},
+            {"name": "chandpol_weathered", "matOverrides": {0: {"color": "#d28474"}}},
         ],
         "parts": parts,
     })
@@ -488,11 +580,11 @@ def build_all():
     # =========================================================================
     f_mats = [
         {"name": "kota_base", "color": "#c8c2b6", "tex": "handmade_p5w15/jaipur_kota_paver", "roughness": 0.82, "metalness": 0.0},
-        {"name": "pink_stone", "color": "#d87a6a", "tex": "handmade_p5w15/jaipur_pink_plaster", "roughness": 0.80, "metalness": 0.0},
+        {"name": "pink_stone", "color": "#e8a090", "tex": "handmade_p5w15/jaipur_pink_plaster", "roughness": 0.80, "metalness": 0.0},
         {"name": "marble", "color": "#f6f2ea", "roughness": 0.35, "metalness": 0.0},
         {"name": "water", "color": "#ffffff", "tex": "handmade_p5w15/jaipur_kund_water", "roughness": 0.14, "metalness": 0.15, "emissive": "#1c8da6", "emissiveIntensity": 0.25},
         {"name": "gold_uplight", "color": "#ffd88a", "roughness": 0.30, "metalness": 0.4, "emissive": "#ffb444", "emissiveIntensity": 1.1},
-        {"name": "carved_red", "color": "#a85242", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.86, "metalness": 0.0},
+        {"name": "carved_red", "color": "#c47868", "tex": "handmade_p5w15/jaipur_carved_plinth", "roughness": 0.86, "metalness": 0.0},
     ]
     parts = [
         # Wide stepped octagonal Kota & red-sandstone royal kund terrace

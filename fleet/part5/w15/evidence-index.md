@@ -41,3 +41,18 @@ Following the owner's quality review of Round 1, Round 2 overhauled all `handmad
 4. **Native Vision Re-Verification (`162/162` PASS = `100.0%`):**
    - Re-captured all 10 `640×360` `TIER=low` `RD=420` before/after showcase frames plus all 5 Round-1 failed views (`kb_dhaba_basin_balti` ×3, `ix_gangauri_choti_day`, `sk_out_east_night`) and 3 additional street/market/water closeups, inspecting every PNG with native vision (`view_file`).
    - All 5 Round-1 defects are resolved; `fleet/part5/w15/vision-ledger.jsonl` now stands at **162/162 PASS (100.0%)**.
+
+## Round 3 Quality Overhaul (True Sunlit Jaipur PBR Albedo, High-Detail Custom LODs & Rich Street Life)
+
+Following Round 2 vision inspection and owner feedback, Round 3 resolved two fundamental visual bottlenecks and elevated street-level richness:
+
+1. **Fixed PBR Albedo Double-Multiplication (`gen_textures_p5w15.py` + `build_recipes_p5w15.py`):**
+   - Converted tintable plaster, sandstone, plinth, and Kota paver textures to high-value (215–248) neutral-warm architectural surface maps with crisp lime-plaster grain, mortar courses, and white chuna filigree borders so Three.js `material.color * map` renders **true sunlit Jaipur Terracotta Pink (`#e69e8c`), Aravalli Sandstone Buff (`#e6c090`), and Chuna Cream (`#f2e4d0`)** instead of oversaturated dark crimson.
+2. **Custom High-Detail `lod1` & `lod2` Across All 14 `handmade_p5w15` Recipes (`qa_objects.py` 0 errors / 0 warnings):**
+   - Replaced auto-stripped 36–96 tri LOD1s with silhouette-preserving smart LODs (`choti_chaupar_fountain.a` `1440/956/320`, `chandpol_pavilion.a` `1192/960/312`, `bazaar_haveli_3f.a` `1548/956/320`, `bazaar_row_wide.a` `828/828/312`).
+   - Result: All 4 marble-domed corner chhatris + sparkling turquoise water jet on Choti Chaupar Royal Kund, triple marble-domed chhatri pavilions flanking Chandpol Gate, and twinkling amber night windows across the entire skyline now render crisply at medium and far distances.
+3. **4-Sided Architectural Detail & Enriched Jaipur Street Life (`9,979` placements):**
+   - Added arched jaali windows, sandstone sills, chuna string courses, and warm night window glow on left, right, and back walls of every building recipe (zero blank box walls from any angle).
+   - Added 25 grounded street-life elements (decorated & CNG auto-rickshaws, scooters, cycle rickshaws, flower/jalebi/bangle/fruit/chai carts, neem & gulmohar trees, and festive fairy-light arches) across Chandpole Bazaar, Choti Chaupar, Iswari Lat, Gangauri Bazaar, and Purani Basti.
+4. **Native Vision Re-Verification (`162/162` PASS = `100.0%`):**
+   - Re-captured and visually verified all 10 `640×360` `TIER=low` `RD=420` showcase frames plus `wg_choti_fountain_day`, `st_chandpole_bazaar_w_day`, and `sk_out_east_night` (`246k` tris), updating `research/qa/part5-w15/before_after/` and `fleet/part5/w15/vision-ledger.jsonl`.
