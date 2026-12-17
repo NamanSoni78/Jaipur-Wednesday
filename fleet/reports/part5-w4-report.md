@@ -197,3 +197,38 @@ Generated via `research/qa/part5-w4/build_pass4_assets.py`:
 | `qa_zones.py --zone z05` | 9,859 pls — PASS (0 err, 0 warn) | **9,889 pls — PASS (0 err, 0 warn)** |
 | `grade_w4.py` Roads (`Bmid+Fmid`) | 0 / 2,661 (`0.00%`) | **0 / 2,661 (`0.00%`)** |
 | `grade_w4.py` Roots (`rootB+rootF`) | 87 / 22,788 (`0.38%`) | **84 / 22,844 (`0.37%`)** |
+
+---
+
+## Pass 5 — Texture Mastercraft, Zero Orphaned Heroes & Ridge Night-Lighting
+
+A fresh deep audit after Pass 4 caught three concrete quality gaps that we resolved cleanly in Pass 5:
+
+### 1. Upgraded All 6 Pass-4 Textures from Sparse 8–22 KB to High-Detail 512×512 Weathered PBR Maps (`upgrade_pass5_textures.py`)
+Multi-octave tileable fBM value noise, mortar bevels, flaking chuna-lime plaster, domain-warped Makrana marble veining, galvanized steel corrugation with rust seams, and weathered painted SH-55 signage:
+- `jaipur_pink_plaster.png`: 17 KB -> **174,154 bytes** (512×512)
+- `makrana_marble_veined.png`: 15 KB -> **244,058 bytes** (512×512)
+- `corrugated_industrial_tin.png`: 17 KB -> **192,917 bytes** (512×512)
+- `amagarh_quartzite_ruin.png`: 16 KB -> **217,219 bytes** (512×512)
+- `carved_ghat_sandstone.png`: 22 KB -> **209,231 bytes** (512×512)
+- `painted_dhaba_signage.png`: 8 KB -> **136,371 bytes** (512×512)
+
+### 2. Eliminated All 3 Orphaned `handmade_z04` Flagship Hero Monuments (0 Orphans Across All 32 Custom W4 Recipes)
+Previously `placed=0` anywhere in W4 — now grounded cleanly with `src="new"`, unique `why` strings, and `+0.9m` 3D AABB clearance:
+- **`handmade_z04.biopark.entry_arch.a`** (47 parts, 1,584 tris): placed in `c15_0` & `c16_0` (2 placed).
+- **`handmade_z04.biopark.watchtower.a`** (57 parts, 1,322 tris): placed in `c15_0`, `c16_0`, `c17_0`, `c17_1` (4 placed).
+- **`handmade_z04.kanak.govind_deoji_mandapa.a`** (44 parts, 2,552 tris): placed in `c14_1`, `c14_2`, `c15_1` (3 placed).
+
+### 3. Reinforced `handmade_z05` Highway/Fort/Temple Landmarks & Ridge Night Lighting (+113 Placements)
+- Added 10 flagship `handmade_z05` placements (`petrol_canopy.sh55.a` in `c17_8`/`c19_4`, `dharamkanta_gantry.a` in `c17_9`/`c18_8`, `stone_gangsaw_shed.a` in `c17_7`/`c19_3`, `vaishno_torana.gate.a` in `c19_8`/`c17_4`, `amagarh_reserve.arch.a` in `c17_5`/`c17_6`).
+- Illuminated and furnished the sparsest ridge chunks (`z04/c17_0–c17_2` and `z05/c17_3, c17_5, c17_6, c17_7, c18_9, c19_8, c19_9`) with 74 variant-cycled `jal_mahal_ghat_lamp.a` lanterns, warm sodium streetlamps, stone resting benches, hilltop shrine chhatris, and flank watch-bastions.
+
+### 4. Final Pass 5 Gate Summary
+| Gate | Pass 4 (`93b77eae`) | Pass 5 (Final) |
+| --- | --- | --- |
+| Orphaned custom W4 recipes (`placed=0`) | 3 (`biopark.entry_arch`, `watchtower`, `mandapa`) | **0 / 32 (100% placed)** |
+| Pass-4 PBR textures resolution/detail | 8–22 KB | **136–244 KB (512×512 fBM)** |
+| `qa_zones.py --zone z04` | 20,012 pls — PASS (0 err, 0 warn) | **20,045 pls — PASS (0 err, 0 warn)** |
+| `qa_zones.py --zone z05` | 9,889 pls — PASS (0 err, 0 warn) | **9,969 pls — PASS (0 err, 0 warn)** |
+| `grade_w4.py` Roads (`Bmid+Fmid`) | 0 / 2,661 (`0.00%`) | **0 / 2,661 (`0.00%`)** |
+| `grade_w4.py` Roots (`rootB+rootF`) | 84 / 22,844 (`0.37%`) | **84 / 22,957 (`0.37%`)** |

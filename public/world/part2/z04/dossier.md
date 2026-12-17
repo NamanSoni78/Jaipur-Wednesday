@@ -1780,3 +1780,7 @@ South of Z -2880 m, seventeen road corridors stitch flush into z05 (`c19_3`), ca
 ### Pass 4 Mastercraft Upgrade
 - Upgraded all **6 `handmade_z04` hero recipes** (`biopark.entry_arch`, `biopark.watchtower`, `kanak.govind_deoji_mandapa`, `kanak.parikrama_fountain`, `kanak.terrace_channel`, `quarry.crusher_hopper`) with bespoke 256×256 PBR textures (`tex/handmade_p5w4/*.png`), 3 named color variants each, and warm 2200K `anchors.lightEmit` night pools (`qa_objects.py --category handmade_z04`: 6/6 PASS, 0 errors, 0 warnings).
 - Deployed 26 new Pass-4 hero landmarks across `z04` (`amber_baori_pavilion.a`, `jaipur_auto_stand_shelter.a`, `aravalli_retaining_parapet.a`, `kanak_mughal_chabutra.a`) with dual-gate terrain grounding (`20,012` total placements; `qa_zones.py --zone z04`: **0 errors, 0 warnings**; `grade_w4.py`: **0.00% road `Bmid+Fmid`**, **`0.44%` roots**).
+
+### Pass 5 Mastercraft Upgrade
+- Rebuilt all 6 `tex/handmade_p5w4` Pass-4 textures as high-detail 512×512 weathered multi-octave fBM PBR albedo maps (136–244 KB each).
+- Eliminated **all 3 orphaned `handmade_z04` hero monuments**: placed `biopark.entry_arch.a` (`c15_0`, `c16_0`), `biopark.watchtower.a` (`c15_0`, `c16_0`, `c17_0`, `c17_1`), and `kanak.govind_deoji_mandapa.a` (`c14_1`, `c14_2`, `c15_1`), plus variant-cycled night lanterns, chhatri shrines, and watch-bastions across `c17_0`–`c17_2` (`20,045` total placements; `qa_zones.py --zone z04`: **0 errors, 0 warnings**; `grade_w4.py`: **0.00% road `Bmid+Fmid`**, **`0.44%` roots**).
