@@ -216,6 +216,22 @@ def build_hero_and_bazaar_placements(hf, idx):
             add("handmade_p5w18.ground.kota_plaza_slab.a", ax + dx, az + dz,
                 rotY=rot,
                 why="Formal Kota stone paving apron in front of Albert Hall Museum", prio=185)
+    # Stepped red-sandstone terrace retaining wall ring around Albert Hall knoll (zero east/west/south slope float)
+    for rz in (-5.5, 5.5):
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + 19.2, az + rz, rotY=90.0,
+            why="East slope red-sandstone retaining wall anchoring Albert Hall terrace on knoll", prio=196)
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax - 19.2, az + rz, rotY=270.0,
+            why="West slope red-sandstone retaining wall anchoring Albert Hall terrace on knoll", prio=196)
+    for rx in (-11.0, 0.0, 11.0):
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + rx, az + 12.2, rotY=0.0,
+            why="South slope red-sandstone retaining wall anchoring Albert Hall terrace", prio=196)
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + rx, az - 12.2, rotY=180.0,
+            why="North forecourt red-sandstone retaining terrace plinth for Albert Hall", prio=196)
+    # Bapu Bazaar south-edge retaining wall along gentle slope (e02)
+    for bx in (922.0, 945.0, 968.0):
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", bx, 2204.5, rotY=180.0,
+            why="Bapu Bazaar south slope sandstone kerb retaining wall", prio=188)
+
     # Perimeter heritage lamp posts framing Albert Hall plaza
     for lx, lz, lrot in [
         (ax - 18.0, az - 24.0, 0.0), (ax - 6.0, az - 24.0, 18.0),
