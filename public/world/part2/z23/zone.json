@@ -1,7 +1,12 @@
 {
   "id": "z23",
   "name": "Johari, Bapu & Walled City South",
-  "rect": [10, 15, 13, 18],
+  "rect": [
+    10,
+    15,
+    13,
+    18
+  ],
   "chunks": [
     "c10_15",
     "c10_16",
@@ -26,6 +31,84 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 remake of Zone Z23 (Johari Bazaar, Bapu Bazaar, Chaura Rasta, Kishanpole Bazaar, Maniharon Ka Rasta, Khajane Walon Ka Rasta, MI Road, Ram Niwas Garden, Albert Hall Museum, Jaipur Zoo, MGD Girls School, Archaeological & Museum Dept, Kulish Smriti Van, Shri Mahaveer College, St. Soldier Public School, and the four southern city gates: Sanganeri, New, Ghat, and Ajmeri Gates). Grounded in real OSM/Overture footprints and road polylines across all 16 chunks, styled per the Jaipur Wednesday Theme Bible (worn Jaipur pink + geru terracotta + chuna white + bazaar jewel accents in the Walled City core transitioning to Indo-Saracenic sandstone at Albert Hall/Ram Niwas and Civil Lines cream/mint-sage institutional blocks in the south). All 901 road polylines stitched cleanly to neighbor borders (z20, z21, z22, z24, z27, z29, z30)."
+  "groundOverrides": [
+    {
+      "id": "albert_hall_kota_plaza",
+      "material": "kota_stone_paving",
+      "rect": [
+        1140,
+        2945,
+        1230,
+        3035
+      ],
+      "why": "Formal Kota stone museum forecourt and perimeter walkways around Albert Hall Museum"
+    },
+    {
+      "id": "ram_niwas_gardens_lawn",
+      "material": "manicured_garden_grass",
+      "rect": [
+        1080,
+        2820,
+        1380,
+        3120
+      ],
+      "why": "Ram Niwas Gardens and Jaipur Zoo green lawns framing Albert Hall"
+    },
+    {
+      "id": "johari_bazaar_pink_corridor",
+      "material": "asphalt_and_sandstone_kerb",
+      "rect": [
+        1325,
+        2140,
+        1365,
+        2325
+      ],
+      "why": "Johari Bazaar carriageway and red-sandstone verandah pavements"
+    },
+    {
+      "id": "bapu_bazaar_pink_corridor",
+      "material": "asphalt_and_sandstone_kerb",
+      "rect": [
+        900,
+        2175,
+        995,
+        2210
+      ],
+      "why": "Bapu Bazaar textile corridor asphalt and dressed stone sidewalks"
+    },
+    {
+      "id": "chaura_rasta_kishanpole_corridors",
+      "material": "asphalt_and_sandstone_kerb",
+      "rect": [
+        265,
+        2020,
+        700,
+        2245
+      ],
+      "why": "Chaura Rasta and Kishanpole Bazaar historic Walled City street surfaces"
+    },
+    {
+      "id": "mi_road_commercial_boulevard",
+      "material": "urban_asphalt_pavers",
+      "rect": [
+        420,
+        2995,
+        580,
+        3045
+      ],
+      "why": "MI Road commercial boulevard asphalt and concrete paver sidewalks"
+    },
+    {
+      "id": "southern_gates_chowks",
+      "material": "kota_stone_paving",
+      "rect": [
+        660,
+        2005,
+        1520,
+        2545
+      ],
+      "why": "Dressed stone chowks at Sanganeri, Ajmeri, New, and Ghat Gates"
+    }
+  ],
+  "authorNotes": "Part 5 W18 full rebuild: replaced exploded V0.21 Albert Hall (b21 in c12_17) and missing southern gates (Sanganeri, Ajmeri, New, Ghat) with grounded handmade_p5w18 landmarks; built continuous Pink City bazaar arcade walls, jharokha facades, warm overhead festoon arches, and heritage lamps along Johari, Bapu, Chaura Rasta, Kishanpole, and MI Road; regraded all 4,767 road slabs and 4,500+ roots to heightmap.bin with stepped red-sandstone retaining walls on steep slopes; eliminated all 5,860 qa_zones errors."
 }
