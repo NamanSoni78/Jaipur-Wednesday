@@ -1,0 +1,271 @@
+{
+  "id": "handmade_p5w6.fringe.brick_kiln_bhatta",
+  "label": "Jhotwara Village-Fringe Brick Kiln (Bhatta) with Chimney & Stacks",
+  "category": "handmade_p5w6",
+  "tags": [
+    "industrial",
+    "village_fringe",
+    "brick_kiln",
+    "landmark",
+    "jhotwara",
+    "class:hero"
+  ],
+  "bbox": [
+    9.62,
+    13.62,
+    7.62
+  ],
+  "materials": [
+    {
+      "tex": "handmade_p5w6/kiln_brick_soot_a",
+      "color": "#a84c34",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "handmade_p5w6/sandstone_plinth_a",
+      "color": "#8c7a66",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2c2624",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff6a1a",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "emissive": "#ff6e1e",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "firing_red",
+      "partColors": [
+        "#a84c34",
+        "#8c7a66",
+        "#2c2624",
+        "#ff6a1a"
+      ]
+    },
+    {
+      "name": "soot_aged",
+      "partColors": [
+        "#924432",
+        "#7e6e5c",
+        "#221e1c",
+        "#ff5c14"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        9.6,
+        0.5,
+        7.6
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        8.4,
+        2.0,
+        6.2
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.68,
+        1.35,
+        11.2
+      ],
+      "pos": [
+        0,
+        7.9,
+        0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.72,
+        0.55
+      ],
+      "pos": [
+        0,
+        13.3,
+        0
+      ],
+      "mat": 2,
+      "seg": 12
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.55,
+        0.35
+      ],
+      "pos": [
+        0,
+        1.25,
+        3.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        1.35,
+        1.8
+      ],
+      "pos": [
+        -3.4,
+        1.18,
+        2.4
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        1.15,
+        1.8
+      ],
+      "pos": [
+        3.4,
+        1.08,
+        2.4
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.25,
+        1.6
+      ],
+      "pos": [
+        3.5,
+        1.12,
+        -2.2
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        9.6,
+        0.5,
+        7.6
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        8.4,
+        2.0,
+        6.2
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.68,
+        1.35,
+        11.2
+      ],
+      "pos": [
+        0,
+        7.9,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        9.6,
+        0.5,
+        7.6
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        8.4,
+        2.0,
+        6.2
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.68,
+        1.35,
+        11.2
+      ],
+      "pos": [
+        0,
+        7.9,
+        0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": false
+    }
+  ]
+}
