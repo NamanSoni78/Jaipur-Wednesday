@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T08:32:49+00:00",
+  "generatedAt": "2026-12-17T07:59:24+00:00",
   "categories": {
     "decor": {
       "count": 397,
@@ -1243,9 +1243,10 @@
       ]
     },
     "handmade_p5w17": {
-      "count": 12,
+      "count": 14,
       "ids": [
         "handmade_p5w17.building.bazaar_shop_row.a",
+        "handmade_p5w17.building.jaipur_grand_showroom.a",
         "handmade_p5w17.building.jaipur_haveli_solid.a",
         "handmade_p5w17.building.mi_road_arcade_block.a",
         "handmade_p5w17.building.mohalla_house_solid.a",
@@ -1255,6 +1256,7 @@
         "handmade_p5w17.landmark.albert_hall_pavilion_east.a",
         "handmade_p5w17.light.mi_road_bazaar_lamp.a",
         "handmade_p5w17.street.glowing_shop_sign.a",
+        "handmade_p5w17.street.sandstone_planter_lamp.a",
         "handmade_p5w17.wall.jaipur_compound_run.a",
         "handmade_p5w17.wall.retaining_terrace.a"
       ]
@@ -36573,11 +36575,11 @@
     "handmade_p5w17.building.bazaar_shop_row.a": {
       "id": "handmade_p5w17.building.bazaar_shop_row.a",
       "category": "handmade_p5w17",
-      "label": "Ramganj & Ghat Gate Bazaar Shopfront Row",
+      "label": "Ramganj & Ghat Gate 2-Storey Bazaar Shopfront Row",
       "bbox": [
-        8.0,
-        5.4,
-        7.4
+        8.44,
+        7.93,
+        7.52
       ],
       "tags": [
         "handmade_p5w17",
@@ -36589,19 +36591,44 @@
       ],
       "variants": 3,
       "tris": [
-        132,
+        888,
         24,
+        12
+      ]
+    },
+    "handmade_p5w17.building.jaipur_grand_showroom.a": {
+      "id": "handmade_p5w17.building.jaipur_grand_showroom.a",
+      "category": "handmade_p5w17",
+      "label": "MI Road 3-Storey Heritage Showroom & Rooftop Chhatri",
+      "bbox": [
+        9.14,
+        13.4,
+        7.14
+      ],
+      "tags": [
+        "handmade_p5w17",
+        "building",
+        "mi_road",
+        "showroom",
+        "heritage",
+        "exterior",
+        "class:hero"
+      ],
+      "variants": 2,
+      "tris": [
+        1548,
+        152,
         12
       ]
     },
     "handmade_p5w17.building.jaipur_haveli_solid.a": {
       "id": "handmade_p5w17.building.jaipur_haveli_solid.a",
       "category": "handmade_p5w17",
-      "label": "Enclosed Two-Storey Jaipur Pink Haveli",
+      "label": "Enclosed Two-Storey Jaipur Pink Haveli (360-Deg Detailed)",
       "bbox": [
-        7.5,
-        8.2,
-        7.3
+        7.94,
+        9.31,
+        7.62
       ],
       "tags": [
         "handmade_p5w17",
@@ -36613,7 +36640,7 @@
       ],
       "variants": 4,
       "tris": [
-        252,
+        1108,
         36,
         12
       ]
@@ -36621,11 +36648,11 @@
     "handmade_p5w17.building.mi_road_arcade_block.a": {
       "id": "handmade_p5w17.building.mi_road_arcade_block.a",
       "category": "handmade_p5w17",
-      "label": "MI Road Heritage Colonnade Commercial Arcade",
+      "label": "MI Road Heritage Colonnade Commercial Arcade (360-Deg Detailed)",
       "bbox": [
-        9.0,
-        8.8,
-        7.2
+        9.34,
+        9.84,
+        7.8
       ],
       "tags": [
         "handmade_p5w17",
@@ -36638,7 +36665,7 @@
       ],
       "variants": 3,
       "tris": [
-        216,
+        1224,
         36,
         12
       ]
@@ -36646,11 +36673,11 @@
     "handmade_p5w17.building.mohalla_house_solid.a": {
       "id": "handmade_p5w17.building.mohalla_house_solid.a",
       "category": "handmade_p5w17",
-      "label": "Enclosed Old-City Jaipur Mohalla Residence",
+      "label": "Enclosed Old-City Jaipur Mohalla Residence (360-Deg Detailed)",
       "bbox": [
-        6.0,
-        6.2,
-        5.5
+        6.44,
+        7.37,
+        6.48
       ],
       "tags": [
         "handmade_p5w17",
@@ -36662,7 +36689,7 @@
       ],
       "variants": 4,
       "tris": [
-        144,
+        944,
         24,
         12
       ]
@@ -36746,7 +36773,7 @@
       "label": "Ram Niwas East Indo-Saracenic Heritage Pavilion",
       "bbox": [
         11.0,
-        10.6,
+        10.55,
         9.0
       ],
       "tags": [
@@ -36760,7 +36787,7 @@
       ],
       "variants": 2,
       "tris": [
-        1128,
+        1176,
         152,
         84
       ]
@@ -36770,9 +36797,9 @@
       "category": "handmade_p5w17",
       "label": "MI Road Heritage Twin-Arm Sodium Streetlamp",
       "bbox": [
-        2.0,
-        5.6,
-        0.8
+        1.92,
+        5.51,
+        0.62
       ],
       "tags": [
         "handmade_p5w17",
@@ -36795,9 +36822,9 @@
       "category": "handmade_p5w17",
       "label": "MI Road Backlit Heritage Shop Signboard",
       "bbox": [
-        3.2,
-        0.9,
-        0.46
+        2.9,
+        3.16,
+        0.32
       ],
       "tags": [
         "handmade_p5w17",
@@ -36810,8 +36837,33 @@
       ],
       "variants": 3,
       "tris": [
-        36,
-        24,
+        148,
+        60,
+        12
+      ]
+    },
+    "handmade_p5w17.street.sandstone_planter_lamp.a": {
+      "id": "handmade_p5w17.street.sandstone_planter_lamp.a",
+      "category": "handmade_p5w17",
+      "label": "Jaipur Pink Sandstone Boulevard Planter & Lantern",
+      "bbox": [
+        1.4,
+        2.06,
+        1.36
+      ],
+      "tags": [
+        "handmade_p5w17",
+        "street",
+        "planter",
+        "light",
+        "mi_road",
+        "exterior",
+        "class:detail"
+      ],
+      "variants": 2,
+      "tris": [
+        452,
+        84,
         12
       ]
     },
@@ -36820,9 +36872,9 @@
       "category": "handmade_p5w17",
       "label": "Jaipur Pink Sandstone Compound Wall 8m Run",
       "bbox": [
-        8.0,
-        2.3,
-        0.45
+        8.08,
+        2.47,
+        0.58
       ],
       "tags": [
         "handmade_p5w17",
@@ -36834,7 +36886,7 @@
       ],
       "variants": 3,
       "tris": [
-        72,
+        120,
         24,
         12
       ]
@@ -36846,7 +36898,7 @@
       "bbox": [
         8.0,
         1.2,
-        0.65
+        0.68
       ],
       "tags": [
         "handmade_p5w17",
@@ -39355,128 +39407,121 @@
     "handmade_z22.building.chaupar_corner_shop.a": {
       "id": "handmade_z22.building.chaupar_corner_shop.a",
       "category": "handmade_z22",
-      "label": "Jaipur Chaupar Chamfered Corner Shop Block",
+      "label": "Ramganj Chaupar Corner Heritage Shop",
       "bbox": [
-        5.4,
-        6.8,
-        5.4
+        5.7,
+        8.13,
+        6.4
       ],
       "tags": [
         "handmade_z22",
-        "corner_shop",
+        "building",
         "chaupar",
         "bazaar",
-        "jaipur_pink",
         "exterior",
         "class:hero"
       ],
       "variants": 2,
       "tris": [
-        84,
-        60,
-        36
+        1012,
+        24,
+        12
       ]
     },
     "handmade_z22.building.haldion_jeweller_haveli.a": {
       "id": "handmade_z22.building.haldion_jeweller_haveli.a",
       "category": "handmade_z22",
-      "label": "Haldion Ka Rasta Jeweller Haveli Facade",
+      "label": "Haldion Ka Rasta Jeweller Haveli",
       "bbox": [
-        5.2,
-        7.0,
-        4.7
+        5.5,
+        7.46,
+        5.4
       ],
       "tags": [
         "handmade_z22",
+        "building",
         "haveli",
-        "haldion",
-        "jewellery",
-        "jharokha",
+        "bazaar",
         "exterior",
         "class:hero"
       ],
       "variants": 3,
       "tris": [
-        108,
-        36,
-        36
+        876,
+        24,
+        12
       ]
     },
     "handmade_z22.building.mi_road_70s_block.a": {
       "id": "handmade_z22.building.mi_road_70s_block.a",
       "category": "handmade_z22",
-      "label": "MI Road 1970s Art-Deco Commercial Block",
+      "label": "MI Road 1970s Commercial Block",
       "bbox": [
-        6.0,
-        7.2,
-        4.8
+        6.3,
+        7.66,
+        5.1
       ],
       "tags": [
         "handmade_z22",
-        "commercial",
+        "building",
         "mi_road",
-        "art_deco",
-        "1970s",
-        "shopfront",
+        "commercial",
         "exterior",
         "class:hero"
       ],
       "variants": 3,
       "tris": [
-        132,
-        48,
-        36
+        852,
+        24,
+        12
       ]
     },
     "handmade_z22.building.mi_road_restaurant_block.a": {
       "id": "handmade_z22.building.mi_road_restaurant_block.a",
       "category": "handmade_z22",
-      "label": "MI Road 1970s Restaurant & Stairway-Sign Block",
+      "label": "MI Road Heritage Restaurant & Sweet House",
       "bbox": [
-        6.2,
-        7.6,
-        4.8
+        6.5,
+        7.86,
+        5.8
       ],
       "tags": [
         "handmade_z22",
+        "building",
         "mi_road",
-        "restaurant",
-        "1970s",
-        "stairway_sign",
         "commercial",
         "exterior",
         "class:hero"
       ],
       "variants": 2,
       "tris": [
-        120,
-        48,
-        36
+        876,
+        24,
+        12
       ]
     },
     "handmade_z22.building.ramganj_bazaar_bay.a": {
       "id": "handmade_z22.building.ramganj_bazaar_bay.a",
       "category": "handmade_z22",
-      "label": "Ramganj Pink Terracotta Arched Bazaar Bay",
+      "label": "Ramganj Bazaar Pink Colonnade Bay",
       "bbox": [
-        5.4,
-        6.4,
-        4.5
+        5.7,
+        7.06,
+        5.6
       ],
       "tags": [
         "handmade_z22",
+        "building",
         "bazaar",
         "ramganj",
-        "arcade",
-        "jaipur_pink",
         "exterior",
         "class:hero"
       ],
       "variants": 3,
       "tris": [
-        120,
-        36,
-        36
+        852,
+        24,
+        12
       ]
     },
     "handmade_z22.landmark.albert_hall_cupola.a": {
