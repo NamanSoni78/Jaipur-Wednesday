@@ -388,3 +388,22 @@ road polylines and chunk borders in the source data. Classification:
 - `b850` (?, 5.3x2.6 m, 5F) @ (2695, 631): UNCLASSIFIED — needs review
 - `b952` (?, 5.7x4.2 m, 3F) @ (2714, 792): UNCLASSIFIED — needs review
 </details>
+
+
+---
+
+## Part 5 — Work Order 11 Rebuild Record (`part5/w11`)
+
+### Look Bible & Sub-District Material Palette
+To break the uniform bare-dirt look of V0.21 and give each precinct of **Z16 (Bani Park & Subhash Chowk)** its own GTA-6-grade material identity:
+- **Bani Park Colonial Quarter & Civil Lines (`c12_9`, `c12_10`, `c13_9`, `c13_10`, `c14_9`, `c15_9`):** Chuna-white & ivory lime plaster (`theme/plaster_chuna_fresh`, `theme/plaster_chuna_aged`), Mangalore terracotta roofs (`theme/roof_mangalore_aged`), dark wrought-iron cresting (`theme/metal_wrought_iron_dark`), Kota-stone plinths & driveway aprons (`theme/stone_kota_green_worn`), manicured bungalow garden lawns (`garden_verge`), and magenta bougainvillea planters.
+- **Pondrik Park & Baradari (`c12_11`):** Heritage deep-green wrought-iron perimeter railings with brass spear finials, lush turf lawn override (`park_lawn`), terracotta-edged garden quadrants, cast-iron park benches, and twin-globe heritage streetlamps.
+- **Subhash Chowk & Moti Katla Bazaar (`c13_11`, `c14_10`, `c14_11`, `c15_10`, `c15_11`):** Jaipur-pink gerua facades (`theme/plaster_jaipur_pink_fresh`) with white Rajput border trim (`theme/plaster_lime_white_fresh`), Kota-stone pedestrian plaza aprons (`kota_stone` & `sandstone_cobble`), ceremonial Jaipur-pink entrance archways, octagonal sandstone chhatri corner kiosks, colonnaded arcade shophouses, Jaipur chai dhabas with striped awnings, overhead Diwali-amber festive string lights, pushcarts (chaat, bangle, fruit, veg), commercial signage, micro-detail entrance bundles, and parked autos/scooters.
+- **Eastern Aravalli Foothills (`c16_9`, `c16_10`, `c16_11`):** Battered rubble-masonry sandstone retaining walls (`theme/stone_sandstone_grey_raw`, `theme/ground_sandstone_cobble`) contour-aligned along steep slopes (`>= 4.5%` roadside and `>= 7.5%` hillside grid), terraced Kota aprons, and laterite stone ground override (`laterite_stone`).
+
+### What Was Rebuilt & Added
+- **14 new PBR-textured `handmade_p5w11` recipes** (V0.21 Recipe v2 schema, full LOD0/LOD1/LOD2, `qa_objects.py` **14/14 PASS, 0 errors, 0 warnings**).
+- **20 `handmade_z16` recipes upgraded** with warm night window emissives and in-bbox `anchors.lightEmit` (**20/20 PASS, 0 errors, 0 warnings**).
+- **22,484 total placements** across all 15 chunks (**+4,454 new high-craft additions**: 3,585 `handmade_p5w11`, 300 `market`, 268 `vehicles`, 123 `micro_details`, 95 `signage`, 80 `vegetation`, 3 `street`), **0 QA errors** (`qa_zones.py` down from 2,080 errors to 0).
+- **Front B (Ground War):** Road center burial cut from **115 -> 1 (0.015%)**, wholly buried roads **31 -> 0 (0.000%)**, roots buried **659 -> 2 (0.013%)**, buildings buried **465 -> 1 (0.012%)**, plus 6 `groundOverrides` in `z16/zone.json` and curated `z_vibes` in `c12_11` and `c13_11`.
+- **Front C (Native Vision Proof):** **150/150 distinct WebGL 3D frames** (10 per chunk across day/golden/night, street/oblique/aerial) + **10/10 BEFORE/AFTER hero pairs** inspected via native vision and logged 1-to-1 in `fleet/part5/w11/vision-ledger.jsonl` (16 initial edge-void/wall-clip camera frames caught, re-shot from open road centerlines, and verified PASS).
