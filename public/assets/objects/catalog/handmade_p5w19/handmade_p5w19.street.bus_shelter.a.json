@@ -10,35 +10,36 @@
     "class:detail"
   ],
   "bbox": [
-    6.2,
-    3.05,
-    2.51
+    6.3,
+    3.18,
+    2.56
   ],
   "materials": [
     {
       "color": "#2a343d",
-      "roughness": 0.5,
-      "metalness": 0.75,
+      "roughness": 0.48,
+      "metalness": 0.76,
       "tex": "theme/metal_wrought_iron_dark"
     },
     {
-      "color": "#c84438",
-      "roughness": 0.75,
-      "metalness": 0.15,
-      "tex": "theme/plaster_jaipur_pink_fresh"
+      "color": "#d2483c",
+      "roughness": 0.76,
+      "metalness": 0.12,
+      "tex": "handmade_p5w19/jaipur_pink_ashlar"
     },
     {
-      "color": "#eef8ff",
+      "color": "#ffffff",
       "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#a8e0ff",
-      "emissiveIntensity": 3.0
+      "tex": "handmade_p5w19/sign_coaching_hub",
+      "emissive": "#b8e4ff",
+      "emissiveIntensity": 2.8
     },
     {
-      "color": "#78746c",
-      "roughness": 0.85,
+      "color": "#e2e6e2",
+      "roughness": 0.7,
       "metalness": 0.0,
-      "tex": "theme/concrete_precast_clean"
+      "tex": "handmade_p5w19/kota_stone_plaza"
     }
   ],
   "variants": [
@@ -46,9 +47,9 @@
       "name": "jctsl_pink",
       "partColors": [
         "#2a343d",
-        "#c84438",
-        "#eef8ff",
-        "#78746c"
+        "#d2483c",
+        "#ffffff",
+        "#e2e6e2"
       ]
     },
     {
@@ -56,8 +57,8 @@
       "partColors": [
         "#24303c",
         "#2b5d94",
-        "#fff0c4",
-        "#78746c"
+        "#fff4d8",
+        "#e2e6e2"
       ]
     },
     {
@@ -65,8 +66,8 @@
       "partColors": [
         "#26322e",
         "#2d7c58",
-        "#e8ffef",
-        "#78746c"
+        "#ecfff2",
+        "#e2e6e2"
       ]
     }
   ],
@@ -74,27 +75,33 @@
     {
       "op": "box",
       "size": [
-        6.0,
-        0.2,
-        2.2
+        6.2,
+        0.22,
+        2.3
       ],
       "pos": [
         0.0,
-        0.1,
+        0.11,
         0.0
       ],
-      "mat": 3
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         0.14,
-        2.8,
+        2.85,
         0.14
       ],
       "pos": [
-        -2.7,
-        1.5,
+        -2.75,
+        1.52,
         -0.85
       ],
       "mat": 0
@@ -103,12 +110,12 @@
       "op": "box",
       "size": [
         0.14,
-        2.8,
+        2.85,
         0.14
       ],
       "pos": [
-        2.7,
-        1.5,
+        2.75,
+        1.52,
         -0.85
       ],
       "mat": 0
@@ -117,12 +124,12 @@
       "op": "box",
       "size": [
         0.14,
-        2.8,
+        2.85,
         0.14
       ],
       "pos": [
         0.0,
-        1.5,
+        1.52,
         -0.85
       ],
       "mat": 0
@@ -130,18 +137,18 @@
     {
       "op": "box",
       "size": [
-        6.2,
+        6.3,
         0.18,
-        2.4
+        2.45
       ],
       "pos": [
         0.0,
-        2.95,
+        2.98,
         0.05
       ],
       "mat": 1,
       "rot": [
-        0.08,
+        5.0,
         0.0,
         0.0
       ]
@@ -158,7 +165,13 @@
         1.55,
         -0.88
       ],
-      "mat": 2
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
     },
     {
       "op": "box",
@@ -207,32 +220,38 @@
     {
       "op": "box",
       "size": [
-        6.0,
-        0.2,
-        2.2
+        6.2,
+        0.22,
+        2.3
       ],
       "pos": [
         0.0,
-        0.1,
+        0.11,
         0.0
       ],
-      "mat": 3
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        6.2,
+        6.3,
         0.18,
-        2.4
+        2.45
       ],
       "pos": [
         0.0,
-        2.95,
+        2.98,
         0.05
       ],
       "mat": 1,
       "rot": [
-        0.08,
+        5.0,
         0.0,
         0.0
       ]
@@ -249,53 +268,51 @@
         1.55,
         -0.88
       ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        3.8,
-        0.12,
-        0.52
-      ],
-      "pos": [
-        -0.4,
-        0.58,
-        -0.32
-      ],
-      "mat": 0
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        6.0,
-        0.2,
-        2.2
+        6.2,
+        0.22,
+        2.3
       ],
       "pos": [
         0.0,
-        0.1,
+        0.11,
         0.0
       ],
-      "mat": 3
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        6.2,
+        6.3,
         0.18,
-        2.4
+        2.45
       ],
       "pos": [
         0.0,
-        2.95,
+        2.98,
         0.05
       ],
       "mat": 1,
       "rot": [
-        0.08,
+        5.0,
         0.0,
         0.0
       ]
@@ -312,8 +329,14 @@
         1.55,
         -0.88
       ],
-      "mat": 2
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
     }
   ],
-  "notes": "P5W19 Malviya Nagar & Gopalpura GTA-6 recipe"
+  "notes": "P5W19 v4 Malviya Nagar & Gopalpura GTA-6 recipe"
 }

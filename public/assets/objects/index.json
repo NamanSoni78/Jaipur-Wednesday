@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T08:29:16+00:00",
+  "generatedAt": "2026-12-17T08:52:59+00:00",
   "categories": {
     "decor": {
       "count": 397,
@@ -1243,7 +1243,7 @@
       ]
     },
     "handmade_p5w19": {
-      "count": 36,
+      "count": 48,
       "ids": [
         "handmade_p5w19.bldg.apartment_4f.a",
         "handmade_p5w19.bldg.apartment_5f.a",
@@ -1269,9 +1269,21 @@
         "handmade_p5w19.bldg.showroom_glass_3f.a",
         "handmade_p5w19.bldg.temple_shrine_1f.a",
         "handmade_p5w19.bldg.wtp_mall_wing.a",
+        "handmade_p5w19.ground.bougainvillea_planter_4m.a",
+        "handmade_p5w19.ground.compound_wall_6m.a",
         "handmade_p5w19.ground.kota_plaza.a",
         "handmade_p5w19.ground.paver_apron.a",
+        "handmade_p5w19.ground.plaza_kota_8m.a",
         "handmade_p5w19.ground.retaining_wall.a",
+        "handmade_p5w19.ground.sidewalk_paver_6m.a",
+        "handmade_p5w19.landmark.behlol_masjid.a",
+        "handmade_p5w19.landmark.coaching_hub_hero.a",
+        "handmade_p5w19.landmark.gt_plaza_arch.a",
+        "handmade_p5w19.landmark.kali_mata_mandir.a",
+        "handmade_p5w19.landmark.wtp_twin_wing.a",
+        "handmade_p5w19.retaining.concrete_8m.a",
+        "handmade_p5w19.retaining.sandstone_10m.a",
+        "handmade_p5w19.retaining.sandstone_6m.a",
         "handmade_p5w19.street.bazaar_arch.a",
         "handmade_p5w19.street.bus_shelter.a",
         "handmade_p5w19.street.chabutra_shrine.a",
@@ -36597,22 +36609,21 @@
     "handmade_p5w19.bldg.apartment_4f.a": {
       "id": "handmade_p5w19.bldg.apartment_4f.a",
       "category": "handmade_p5w19",
-      "label": "Malviya Nagar 4F Apartment Block",
+      "label": "Malviya Builder Apartment 4F",
       "bbox": [
-        15.35,
-        17.13,
-        14.31
+        14.78,
+        15.64,
+        14.21
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "residential",
-        "apartment",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        1292,
+        980,
         24,
         24
       ]
@@ -36620,22 +36631,21 @@
     "handmade_p5w19.bldg.apartment_5f.a": {
       "id": "handmade_p5w19.bldg.apartment_5f.a",
       "category": "handmade_p5w19",
-      "label": "JLN Marg 5F Residency Block",
+      "label": "Malviya Builder Apartment 5F",
       "bbox": [
-        17.86,
-        20.33,
-        15.31
+        16.28,
+        18.5,
+        14.71
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "residential",
-        "apartment",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        1748,
+        1160,
         24,
         24
       ]
@@ -36643,132 +36653,16 @@
     "handmade_p5w19.bldg.apartment_6f.a": {
       "id": "handmade_p5w19.bldg.apartment_6f.a",
       "category": "handmade_p5w19",
-      "label": "Modern South 6F High-Rise",
+      "label": "Malviya High-Rise Apartment 6F",
       "bbox": [
-        19.86,
-        23.53,
-        15.81
+        18.28,
+        21.55,
+        15.71
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "residential",
-        "apartment",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        1736,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.bazaar_shophouse_2f.a": {
-      "id": "handmade_p5w19.bldg.bazaar_shophouse_2f.a",
-      "category": "handmade_p5w19",
-      "label": "Gopalpura 2F Bazaar Shophouse",
-      "bbox": [
-        8.35,
-        10.73,
-        10.18
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "commercial",
-        "shophouse",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        476,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.bazaar_shophouse_3f.a": {
-      "id": "handmade_p5w19.bldg.bazaar_shophouse_3f.a",
-      "category": "handmade_p5w19",
-      "label": "Gopalpura 3F Bazaar Shophouse",
-      "bbox": [
-        9.35,
-        13.78,
-        11.18
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "commercial",
-        "shophouse",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        656,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.bazaar_shophouse_4f.a": {
-      "id": "handmade_p5w19.bldg.bazaar_shophouse_4f.a",
-      "category": "handmade_p5w19",
-      "label": "Tonk Rd 4F Commercial Shophouse",
-      "bbox": [
-        10.35,
-        16.93,
-        12.18
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "commercial",
-        "shophouse",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        848,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.coaching_tower_5f.a": {
-      "id": "handmade_p5w19.bldg.coaching_tower_5f.a",
-      "category": "handmade_p5w19",
-      "label": "Gopalpura 5F Coaching Hub",
-      "bbox": [
-        16.36,
-        20.58,
-        15.18
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "commercial",
-        "coaching",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        1040,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.coaching_tower_6f.a": {
-      "id": "handmade_p5w19.bldg.coaching_tower_6f.a",
-      "category": "handmade_p5w19",
-      "label": "Tonk Rd 6F Flagship Tower",
-      "bbox": [
-        18.36,
-        24.13,
-        16.18
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "commercial",
-        "tower",
+        "architecture",
         "class:hero"
       ],
       "variants": 3,
@@ -36778,25 +36672,134 @@
         24
       ]
     },
-    "handmade_p5w19.bldg.corner_plaza_3f.a": {
-      "id": "handmade_p5w19.bldg.corner_plaza_3f.a",
+    "handmade_p5w19.bldg.bazaar_shophouse_2f.a": {
+      "id": "handmade_p5w19.bldg.bazaar_shophouse_2f.a",
       "category": "handmade_p5w19",
-      "label": "Ridhi Sidhi 3F Corner Plaza",
+      "label": "Jaipur Bazaar Shophouse 2F",
       "bbox": [
-        14.09,
-        14.08,
-        14.18
+        9.78,
+        9.64,
+        11.22
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "commercial",
-        "corner",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        824,
+        620,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.bazaar_shophouse_3f.a": {
+      "id": "handmade_p5w19.bldg.bazaar_shophouse_3f.a",
+      "category": "handmade_p5w19",
+      "label": "Jaipur Bazaar Shophouse 3F",
+      "bbox": [
+        10.78,
+        12.69,
+        11.72
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        848,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.bazaar_shophouse_4f.a": {
+      "id": "handmade_p5w19.bldg.bazaar_shophouse_4f.a",
+      "category": "handmade_p5w19",
+      "label": "Jaipur Bazaar Shophouse 4F",
+      "bbox": [
+        11.78,
+        15.64,
+        11.53
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        932,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.coaching_tower_5f.a": {
+      "id": "handmade_p5w19.bldg.coaching_tower_5f.a",
+      "category": "handmade_p5w19",
+      "label": "Gopalpura Coaching Tower 5F",
+      "bbox": [
+        17.39,
+        19.5,
+        14.53
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        764,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.coaching_tower_6f.a": {
+      "id": "handmade_p5w19.bldg.coaching_tower_6f.a",
+      "category": "handmade_p5w19",
+      "label": "Gopalpura Coaching Tower 6F",
+      "bbox": [
+        19.39,
+        22.74,
+        15.53
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        848,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.corner_plaza_3f.a": {
+      "id": "handmade_p5w19.bldg.corner_plaza_3f.a",
+      "category": "handmade_p5w19",
+      "label": "Corner Commercial Plaza 3F",
+      "bbox": [
+        14.39,
+        14.77,
+        13.53
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        1152,
         24,
         24
       ]
@@ -36804,22 +36807,21 @@
     "handmade_p5w19.bldg.corner_plaza_4f.a": {
       "id": "handmade_p5w19.bldg.corner_plaza_4f.a",
       "category": "handmade_p5w19",
-      "label": "Gopalpura 4F Corner Plaza",
+      "label": "Corner Commercial Plaza 4F",
       "bbox": [
-        16.09,
-        17.33,
-        16.18
+        15.89,
+        16.04,
+        14.03
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "commercial",
-        "corner",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        1064,
+        668,
         24,
         24
       ]
@@ -36827,22 +36829,21 @@
     "handmade_p5w19.bldg.gt_bazaar_block.a": {
       "id": "handmade_p5w19.bldg.gt_bazaar_block.a",
       "category": "handmade_p5w19",
-      "label": "Gaurav Tower Commercial Arcade",
+      "label": "Gaurav Tower Commercial Block",
       "bbox": [
-        24.09,
-        17.93,
-        17.18
+        18.39,
+        18.22,
+        15.03
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "commercial",
-        "mall",
+        "architecture",
         "class:hero"
       ],
       "variants": 3,
       "tris": [
-        1136,
+        1212,
         24,
         24
       ]
@@ -36850,22 +36851,21 @@
     "handmade_p5w19.bldg.heritage_haveli_2f.a": {
       "id": "handmade_p5w19.bldg.heritage_haveli_2f.a",
       "category": "handmade_p5w19",
-      "label": "Jaipur Pink Sandstone Haveli",
+      "label": "Sanganeri Heritage Haveli 2F",
       "bbox": [
-        12.35,
-        11.33,
-        14.31
+        12.78,
+        11.82,
+        13.22
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "heritage",
-        "haveli",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        904,
+        820,
         24,
         24
       ]
@@ -36873,22 +36873,21 @@
     "handmade_p5w19.bldg.hospital_block.a": {
       "id": "handmade_p5w19.bldg.hospital_block.a",
       "category": "handmade_p5w19",
-      "label": "JLN Marg Clinical Hospital Block",
+      "label": "Jaipur Multi-Specialty Hospital",
       "bbox": [
-        20.36,
-        17.93,
-        16.31
+        18.52,
+        16.64,
+        16.21
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "institutional",
-        "hospital",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        896,
+        596,
         24,
         24
       ]
@@ -36896,22 +36895,21 @@
     "handmade_p5w19.bldg.industrial_factory_2f.a": {
       "id": "handmade_p5w19.bldg.industrial_factory_2f.a",
       "category": "handmade_p5w19",
-      "label": "Malviya Industrial 2F Workshop",
+      "label": "Malviya Industrial Block 2F",
       "bbox": [
-        21.5,
-        8.44,
-        14.81
+        17.28,
+        9.52,
+        13.5
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "industrial",
-        "factory",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        648,
+        372,
         24,
         24
       ]
@@ -36919,22 +36917,21 @@
     "handmade_p5w19.bldg.industrial_shed.a": {
       "id": "handmade_p5w19.bldg.industrial_shed.a",
       "category": "handmade_p5w19",
-      "label": "Malviya Industrial Area GI Shed",
+      "label": "Malviya Industrial Factory Shed",
       "bbox": [
-        18.5,
-        7.84,
-        13.31
+        15.78,
+        7.48,
+        13.0
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "industrial",
-        "warehouse",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        648,
+        324,
         24,
         24
       ]
@@ -36942,45 +36939,43 @@
     "handmade_p5w19.bldg.kiosk_shop_1f.a": {
       "id": "handmade_p5w19.bldg.kiosk_shop_1f.a",
       "category": "handmade_p5w19",
-      "label": "Jaipur 1F Kirana & Chai Shop",
+      "label": "Jaipur Kirana & Dairy Kiosk 1F",
       "bbox": [
-        5.95,
-        4.67,
-        7.18
+        5.72,
+        5.25,
+        7.33
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "commercial",
-        "kiosk",
+        "architecture",
         "class:detail"
       ],
       "variants": 3,
       "tris": [
-        216,
-        24,
+        276,
+        36,
         24
       ]
     },
     "handmade_p5w19.bldg.malviya_kothi_2f.a": {
       "id": "handmade_p5w19.bldg.malviya_kothi_2f.a",
       "category": "handmade_p5w19",
-      "label": "Malviya Nagar 2F Residential Kothi",
+      "label": "Malviya Nagar Plotted Kothi 2F",
       "bbox": [
-        10.35,
-        10.83,
-        13.81
+        11.78,
+        9.74,
+        12.71
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "residential",
-        "kothi",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        536,
+        692,
         24,
         24
       ]
@@ -36988,18 +36983,83 @@
     "handmade_p5w19.bldg.malviya_kothi_3f.a": {
       "id": "handmade_p5w19.bldg.malviya_kothi_3f.a",
       "category": "handmade_p5w19",
-      "label": "Malviya Nagar 3F Sector Kothi",
+      "label": "Malviya Nagar Plotted Kothi 3F",
       "bbox": [
-        11.35,
-        13.93,
-        14.81
+        12.78,
+        12.84,
+        13.21
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "residential",
-        "kothi",
-        "class:hero"
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        1016,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.school_campus_3f.a": {
+      "id": "handmade_p5w19.bldg.school_campus_3f.a",
+      "category": "handmade_p5w19",
+      "label": "Institutional Campus Block 3F",
+      "bbox": [
+        19.28,
+        14.92,
+        14.71
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        888,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.sector_house_2f.a": {
+      "id": "handmade_p5w19.bldg.sector_house_2f.a",
+      "category": "handmade_p5w19",
+      "label": "Jaipur Sector House 2F",
+      "bbox": [
+        9.28,
+        9.44,
+        10.71
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        680,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.bldg.sector_house_3f.a": {
+      "id": "handmade_p5w19.bldg.sector_house_3f.a",
+      "category": "handmade_p5w19",
+      "label": "Jaipur Sector House 3F",
+      "bbox": [
+        9.78,
+        12.39,
+        11.21
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
@@ -37008,94 +37068,24 @@
         24
       ]
     },
-    "handmade_p5w19.bldg.school_campus_3f.a": {
-      "id": "handmade_p5w19.bldg.school_campus_3f.a",
-      "category": "handmade_p5w19",
-      "label": "Malviya Institutional Campus Wing",
-      "bbox": [
-        24.35,
-        14.53,
-        15.81
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "institutional",
-        "school",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        1112,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.sector_house_2f.a": {
-      "id": "handmade_p5w19.bldg.sector_house_2f.a",
-      "category": "handmade_p5w19",
-      "label": "Malviya Sector 2F Row House",
-      "bbox": [
-        7.35,
-        10.53,
-        11.31
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "residential",
-        "house",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        536,
-        24,
-        24
-      ]
-    },
-    "handmade_p5w19.bldg.sector_house_3f.a": {
-      "id": "handmade_p5w19.bldg.sector_house_3f.a",
-      "category": "handmade_p5w19",
-      "label": "Malviya Sector 3F Row House",
-      "bbox": [
-        8.35,
-        13.63,
-        12.31
-      ],
-      "tags": [
-        "handmade_p5w19",
-        "building",
-        "residential",
-        "house",
-        "class:hero"
-      ],
-      "variants": 3,
-      "tris": [
-        716,
-        24,
-        24
-      ]
-    },
     "handmade_p5w19.bldg.showroom_glass_3f.a": {
       "id": "handmade_p5w19.bldg.showroom_glass_3f.a",
       "category": "handmade_p5w19",
-      "label": "Tonk Rd 3F Glass Showroom",
+      "label": "Tonk Rd Glass Auto Showroom 3F",
       "bbox": [
-        18.09,
-        15.13,
-        14.18
+        16.39,
+        12.4,
+        14.03
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "commercial",
-        "showroom",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        716,
+        528,
         24,
         24
       ]
@@ -37103,49 +37093,91 @@
     "handmade_p5w19.bldg.temple_shrine_1f.a": {
       "id": "handmade_p5w19.bldg.temple_shrine_1f.a",
       "category": "handmade_p5w19",
-      "label": "Jaipur Sandstone Mandir Shrine",
+      "label": "Neighborhood Marble & Sandstone Shrine",
       "bbox": [
-        6.0,
-        7.67,
-        7.4
+        6.28,
+        8.12,
+        8.22
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "heritage",
-        "temple",
-        "shrine",
+        "architecture",
         "class:detail"
       ],
       "variants": 3,
       "tris": [
-        316,
-        72,
+        592,
+        36,
         24
       ]
     },
     "handmade_p5w19.bldg.wtp_mall_wing.a": {
       "id": "handmade_p5w19.bldg.wtp_mall_wing.a",
       "category": "handmade_p5w19",
-      "label": "WTP / JLN Marg Glass Mall Wing",
+      "label": "WTP Modern Glass Mall Wing",
       "bbox": [
-        28.09,
-        21.83,
-        20.18
+        22.39,
+        19.55,
+        17.53
       ],
       "tags": [
         "handmade_p5w19",
         "building",
-        "commercial",
-        "mall",
-        "landmark",
-        "class:hero"
+        "architecture",
+        "class:detail"
       ],
       "variants": 3,
       "tris": [
-        1268,
+        684,
         24,
         24
+      ]
+    },
+    "handmade_p5w19.ground.bougainvillea_planter_4m.a": {
+      "id": "handmade_p5w19.ground.bougainvillea_planter_4m.a",
+      "category": "handmade_p5w19",
+      "label": "Bougainvillea Sandstone Boulevard Planter",
+      "bbox": [
+        4.0,
+        1.53,
+        1.36
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "ground",
+        "vegetation",
+        "planter",
+        "class:vegetation"
+      ],
+      "variants": 3,
+      "tris": [
+        444,
+        108,
+        76
+      ]
+    },
+    "handmade_p5w19.ground.compound_wall_6m.a": {
+      "id": "handmade_p5w19.ground.compound_wall_6m.a",
+      "category": "handmade_p5w19",
+      "label": "Jaipur Compound Boundary Wall 6m",
+      "bbox": [
+        6.12,
+        2.17,
+        0.64
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "ground",
+        "walls_gates",
+        "boundary",
+        "class:default"
+      ],
+      "variants": 3,
+      "tris": [
+        144,
+        60,
+        48
       ]
     },
     "handmade_p5w19.ground.kota_plaza.a": {
@@ -37194,6 +37226,29 @@
         12
       ]
     },
+    "handmade_p5w19.ground.plaza_kota_8m.a": {
+      "id": "handmade_p5w19.ground.plaza_kota_8m.a",
+      "category": "handmade_p5w19",
+      "label": "Kota Stone Commercial Plaza Apron 8m",
+      "bbox": [
+        8.0,
+        0.2,
+        8.0
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "ground",
+        "plaza",
+        "footpath",
+        "class:default"
+      ],
+      "variants": 3,
+      "tris": [
+        36,
+        12,
+        12
+      ]
+    },
     "handmade_p5w19.ground.retaining_wall.a": {
       "id": "handmade_p5w19.ground.retaining_wall.a",
       "category": "handmade_p5w19",
@@ -37217,14 +37272,226 @@
         12
       ]
     },
+    "handmade_p5w19.ground.sidewalk_paver_6m.a": {
+      "id": "handmade_p5w19.ground.sidewalk_paver_6m.a",
+      "category": "handmade_p5w19",
+      "label": "Jaipur Interlocking Paver Sidewalk 6m",
+      "bbox": [
+        6.0,
+        0.22,
+        3.16
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "ground",
+        "footpath",
+        "roads",
+        "class:default"
+      ],
+      "variants": 3,
+      "tris": [
+        24,
+        24,
+        12
+      ]
+    },
+    "handmade_p5w19.landmark.behlol_masjid.a": {
+      "id": "handmade_p5w19.landmark.behlol_masjid.a",
+      "category": "handmade_p5w19",
+      "label": "Behlol Khan Masjid & Twin Minarets",
+      "bbox": [
+        16.0,
+        14.24,
+        16.0
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "landmark",
+        "heritage",
+        "mosque",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        1448,
+        134,
+        24
+      ]
+    },
+    "handmade_p5w19.landmark.coaching_hub_hero.a": {
+      "id": "handmade_p5w19.landmark.coaching_hub_hero.a",
+      "category": "handmade_p5w19",
+      "label": "Gopalpura Coaching Hub Flagship Tower",
+      "bbox": [
+        19.61,
+        23.7,
+        18.6
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "landmark",
+        "coaching",
+        "commercial",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        312,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.landmark.gt_plaza_arch.a": {
+      "id": "handmade_p5w19.landmark.gt_plaza_arch.a",
+      "category": "handmade_p5w19",
+      "label": "Gaurav Tower (GT) Jaipur Plaza",
+      "bbox": [
+        19.0,
+        16.05,
+        13.5
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "landmark",
+        "mall",
+        "gt",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        420,
+        24,
+        24
+      ]
+    },
+    "handmade_p5w19.landmark.kali_mata_mandir.a": {
+      "id": "handmade_p5w19.landmark.kali_mata_mandir.a",
+      "category": "handmade_p5w19",
+      "label": "Shri Kali Mata Mandir Nagara Shikhara",
+      "bbox": [
+        14.8,
+        17.61,
+        17.9
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "landmark",
+        "heritage",
+        "temple",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        676,
+        84,
+        36
+      ]
+    },
+    "handmade_p5w19.landmark.wtp_twin_wing.a": {
+      "id": "handmade_p5w19.landmark.wtp_twin_wing.a",
+      "category": "handmade_p5w19",
+      "label": "World Trade Park Iconic Twin-Wing Mall",
+      "bbox": [
+        25.75,
+        18.98,
+        20.6
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "building",
+        "landmark",
+        "mall",
+        "wtp",
+        "class:hero"
+      ],
+      "variants": 3,
+      "tris": [
+        324,
+        60,
+        36
+      ]
+    },
+    "handmade_p5w19.retaining.concrete_8m.a": {
+      "id": "handmade_p5w19.retaining.concrete_8m.a",
+      "category": "handmade_p5w19",
+      "label": "Concrete & Sandstone Retaining Wall 8m",
+      "bbox": [
+        8.16,
+        2.68,
+        0.92
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "retaining",
+        "ground",
+        "walls_gates",
+        "class:default"
+      ],
+      "variants": 3,
+      "tris": [
+        48,
+        48,
+        12
+      ]
+    },
+    "handmade_p5w19.retaining.sandstone_10m.a": {
+      "id": "handmade_p5w19.retaining.sandstone_10m.a",
+      "category": "handmade_p5w19",
+      "label": "Sandstone Slope Retaining Wall 10m",
+      "bbox": [
+        10.16,
+        2.48,
+        0.92
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "retaining",
+        "ground",
+        "walls_gates",
+        "class:default"
+      ],
+      "variants": 3,
+      "tris": [
+        48,
+        48,
+        12
+      ]
+    },
+    "handmade_p5w19.retaining.sandstone_6m.a": {
+      "id": "handmade_p5w19.retaining.sandstone_6m.a",
+      "category": "handmade_p5w19",
+      "label": "Sandstone Slope Retaining Wall 6m",
+      "bbox": [
+        6.16,
+        2.08,
+        0.92
+      ],
+      "tags": [
+        "handmade_p5w19",
+        "retaining",
+        "ground",
+        "walls_gates",
+        "class:default"
+      ],
+      "variants": 3,
+      "tris": [
+        48,
+        48,
+        12
+      ]
+    },
     "handmade_p5w19.street.bazaar_arch.a": {
       "id": "handmade_p5w19.street.bazaar_arch.a",
       "category": "handmade_p5w19",
       "label": "Jaipur Pink Ceremonial Welcome Arch",
       "bbox": [
-        12.8,
-        7.93,
-        1.75
+        12.9,
+        8.25,
+        1.8
       ],
       "tags": [
         "handmade_p5w19",
@@ -37235,9 +37502,9 @@
       ],
       "variants": 3,
       "tris": [
-        480,
+        252,
         48,
-        36
+        48
       ]
     },
     "handmade_p5w19.street.bus_shelter.a": {
@@ -37245,9 +37512,9 @@
       "category": "handmade_p5w19",
       "label": "JCTSL Jaipur Bus Shelter",
       "bbox": [
-        6.2,
-        3.05,
-        2.51
+        6.3,
+        3.18,
+        2.56
       ],
       "tags": [
         "handmade_p5w19",
@@ -37259,7 +37526,7 @@
       "variants": 3,
       "tris": [
         108,
-        48,
+        36,
         36
       ]
     },
@@ -37269,7 +37536,7 @@
       "label": "Roadside Sandstone Chabutra Shrine",
       "bbox": [
         3.2,
-        3.38,
+        3.74,
         3.2
       ],
       "tags": [
@@ -37281,9 +37548,9 @@
       ],
       "variants": 3,
       "tris": [
-        60,
-        44,
-        24
+        112,
+        68,
+        56
       ]
     },
     "handmade_p5w19.street.chai_stall.a": {
@@ -37292,8 +37559,8 @@
       "label": "Jaipur Roadside Chai & Samosa Tapri",
       "bbox": [
         3.5,
-        2.76,
-        2.51
+        2.95,
+        2.49
       ],
       "tags": [
         "handmade_p5w19",
@@ -37306,7 +37573,7 @@
       "tris": [
         248,
         36,
-        24
+        12
       ]
     },
     "handmade_p5w19.street.compound_gate.a": {
@@ -37314,9 +37581,9 @@
       "category": "handmade_p5w19",
       "label": "Malviya Kothi Sandstone Gate",
       "bbox": [
-        5.88,
-        2.93,
-        0.88
+        5.92,
+        2.99,
+        0.92
       ],
       "tags": [
         "handmade_p5w19",
@@ -37329,7 +37596,7 @@
       "tris": [
         328,
         72,
-        48
+        24
       ]
     },
     "handmade_p5w19.street.fruit_cart.a": {
@@ -37361,7 +37628,7 @@
       "label": "Arterial Median Planter Kerb",
       "bbox": [
         8.0,
-        1.17,
+        1.24,
         1.1
       ],
       "tags": [
@@ -37383,9 +37650,9 @@
       "category": "handmade_p5w19",
       "label": "Tonk Rd Illuminated Totem Pylon",
       "bbox": [
-        1.6,
-        7.45,
-        1.0
+        1.7,
+        7.55,
+        1.05
       ],
       "tags": [
         "handmade_p5w19",
@@ -37408,7 +37675,7 @@
       "label": "Sandstone Avenue Tree Planter",
       "bbox": [
         2.21,
-        1.37,
+        1.39,
         2.21
       ],
       "tags": [

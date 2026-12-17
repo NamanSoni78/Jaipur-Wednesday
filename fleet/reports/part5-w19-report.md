@@ -61,3 +61,26 @@
 1. **Batch Spatial-Hash AABB Overlap & Placement Solver in `jw-chunk`**: Moving the `qa_zones.py` O(N log N) x-sweep AABB check + nudging solver into `jw-chunk` (exposed via `jw-bake --validate-zones`) would cut 12-chunk rebuild + QA time from ~45s in Python to < 150ms in Rust.
 2. **Terrain-Conforming Road Ribbon Mesh Generator in `jw-geo`**: Generating continuous spline-extruded road ribbons sampled per-vertex against `jw-height` (`heightmap.bin`) would eliminate corner-only `Bany`/`Fany` micro-steps on sloped diagonal roads while reducing road draw-call triangle count by ~40%.
 3. **Headless Capture Envmap Caching in `sky.ts` / `jw-bake`**: Caching PMREM sky envmaps per discrete hour bucket (`day=10`, `golden=17.6`, `night=21.5`) would cut SwiftShader multi-ToD QA sweep time by ~5×.
+
+
+## v4 GTA-6 Quality Overhaul (Post-Review Iteration)
+
+After native-vision inspection of v3 renders identified flat untextured facades, barren sandy verges, missing hero landmarks, and radian-vs-degree `rot` issues, v4 rebuilt the textures, recipes, and placement engine from the ground up:
+
+| Metric | BEFORE (V0.21) | v3 Rebuild | **v4 GTA-6 Overhaul** |
+| --- | --- | --- | --- |
+| Total placements (`z24`) | 74,844 | 15,722 | **18,438** |
+| Custom 64×64 PBR textures | 0 | 0 | **16** (0 QA errors, 0 warnings) |
+| Custom `handmade_p5w19` recipes | 0 | 36 | **48** (incl. 5 `class:hero` landmarks, 0 QA errors/warnings) |
+| Hero Landmarks placed | 0 | 0 | **8 instances** (WTP, GT, Kali Mata Mandir, Behlol Masjid, Coaching Hub) |
+| Paved sidewalks & Kota aprons | 0 | 0 | **1,532** |
+| Jaipur compound walls & planters | 0 | 0 | **418 walls + 644 bougainvillea planters** |
+| `qa_zones.py --zone z24` errors | 2,343 | 0 | **0** |
+| Ground grade (`Bmid / Fmid / rootB / rootF`) | 1.36% / 4.60% / 1.08% / 0.39% | 0% / 0% / 0% / 0% | **0.00% / 0.00% / 0.00% / 0.00%** |
+| Native-vision PASS frames | 0 | 189 | **235** (`day=88`, `golden=72`, `night=75`) |
+
+### Refreshed Visual Evidence (`research/qa/part5-w19/`)
+- **10 Refreshed BEFORE (V0.21) vs AFTER (v4) Pairs**: `research/qa/part5-w19/pairs/pair_01..10_*.png`
+- **5 Hero Landmarks Day/Night Sheet**: `research/qa/part5-w19/pairs/v4_hero_landmarks_sheet.png`
+- **12 Corridors Golden & Night Sheets**: `research/qa/part5-w19/pairs/v4_corridors_golden_sheet.png`, `research/qa/part5-w19/pairs/v4_corridors_night_sheet.png`
+- **Individual v4 Captures**: `research/qa/part5-w19/v4_landmarks/*.png` (10 frames) and `research/qa/part5-w19/after_v4/*.png` (36 frames)

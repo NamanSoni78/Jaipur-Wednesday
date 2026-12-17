@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 """
-Generate 36 articulated GTA-6-grade architectural & streetscape recipes
-in public/assets/objects/catalog/handmade_p5w19/ using canonical schema,
-real theme/* textures, emissive night signage/windows, and 3 Jaipur variants.
+P5W19 v4 GTA-6 Quality Overhaul — 45 Richly Articulated Jaipur Recipes
+in public/assets/objects/catalog/handmade_p5w19/:
+  - Uses 16 custom 64x64 PBR textures under tex/handmade_p5w19/ with proper UV tiling
+  - Deep 3D architectural relief on ALL 4 facades (carved plinths, framed mullion windows,
+    projecting sills + chhajja hoods, cantilevered jali/iron balconies, shopfront arcades
+    with corrugated shutters, striped awnings, glowing Jaipur/coaching signboards,
+    crenellated/coped parapets, rooftop mumties, Sintex tanks, solar panels, chhatris)
+  - 5 Hero Landmarks (class:hero): WTP Twin-Wing, Gaurav Tower Plaza, Shri Kali Mata Mandir,
+    Behlol Khan Masjid, Gopalpura Coaching Hub Tower
+  - 4 Ground-Reshaping Paving & Boundary Recipes: interlocking paver sidewalks, Kota plazas,
+    Jaipur compound walls with iron grills, bougainvillea street planters
+  - All rotations in DEGREES per PART1-OBJECT-SPEC.md
 """
 import json
-import os
+import math
+import sys
 from pathlib import Path
 
 REPO = Path("/tmp/Jaipur-Wednesday")
 OUT_DIR = REPO / "public/assets/objects/catalog/handmade_p5w19"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(REPO / "tools/objects"))
+import _geom  # noqa: E402
 
 
 def m(color, tex=None, rough=0.82, metal=0.0, emissive=None, em_int=None):
@@ -23,7 +35,7 @@ def m(color, tex=None, rough=0.82, metal=0.0, emissive=None, em_int=None):
     return d
 
 
-def box(size, pos, mat, rot=None):
+def box(size, pos, mat, rot=None, uv=None):
     p = {
         "op": "box",
         "size": [round(float(x), 3) for x in size],
@@ -31,7 +43,9 @@ def box(size, pos, mat, rot=None):
         "mat": int(mat),
     }
     if rot:
-        p["rot"] = [round(float(x), 4) for x in rot]
+        p["rot"] = [round(float(x), 2) for x in rot]
+    if uv:
+        p["uv"] = {"scale": [round(float(uv[0]), 2), round(float(uv[1]), 2)]}
     return p
 
 
@@ -46,7 +60,7 @@ def cyl(r, h, pos, mat, seg=8, rTop=None, rot=None):
         "mat": int(mat),
     }
     if rot:
-        p["rot"] = [round(float(x), 4) for x in rot]
+        p["rot"] = [round(float(x), 2) for x in rot]
     return p
 
 
@@ -70,10 +84,17 @@ def cone(r, h, pos, mat, seg=8):
     }
 
 
+def lathe(profile, pos, mat, seg=12):
+    return {
+        "op": "lathe",
+        "profile": [[round(float(r), 3), round(float(y), 3)] for r, y in profile],
+        "pos": [round(float(x), 3) for x in pos],
+        "seg": int(seg),
+        "mat": int(mat),
+    }
+
+
 def compute_bbox(parts):
-    import sys, math
-    sys.path.insert(0, str(REPO / "tools/objects"))
-    import _geom
     min_x = min_y = min_z = 1e9
     max_x = max_y = max_z = -1e9
     for p in parts:
@@ -83,15 +104,13 @@ def compute_bbox(parts):
         min_x = min(min_x, ab.lo[0]); max_x = max(max_x, ab.hi[0])
         min_y = min(min_y, ab.lo[1]); max_y = max(max_y, ab.hi[1])
         min_z = min(min_z, ab.lo[2]); max_z = max(max_z, ab.hi[2])
-    # qa_objects expects bbox centered in X/Z ([-w/2, +w/2]) and Y from [0, h]
     w = math.ceil(max(0.2, 2.0 * max(abs(min_x), abs(max_x))) * 100.0) / 100.0
     h = math.ceil(max(0.2, max_y) * 100.0) / 100.0
     d = math.ceil(max(0.2, 2.0 * max(abs(min_z), abs(max_z))) * 100.0) / 100.0
     return [round(w, 2), round(h, 2), round(d, 2)]
 
 
-def write_recipe(rid, label, tags, materials, variants, parts, notes="P5W19 Malviya Nagar & Gopalpura GTA-6 recipe"):
-    # Ensure every variant has exact len(materials) partColors
+def write_recipe(rid, label, tags, materials, variants, parts, notes="P5W19 v4 Malviya Nagar & Gopalpura GTA-6 recipe"):
     for v in variants:
         assert len(v["partColors"]) == len(materials), f"{rid} variant {v['name']} len mismatch"
     rec = {
@@ -111,47 +130,53 @@ def write_recipe(rid, label, tags, materials, variants, parts, notes="P5W19 Malv
     return rid
 
 
-# Standard 10-material architectural palette for articulated buildings:
-# 0: main stucco wall
-# 1: plinth & sandstone trim
-# 2: cornice / band / chhajja trim
-# 3: dark architectural glass
-# 4: warm glowing night window
-# 5: wrought iron / railing / frames
-# 6: striped shop awning / accent
-# 7: glowing shopfront / coaching fascia sign
-# 8: rooftop concrete / parapet / AC white
-# 9: water tank / accent trim
-def std_bldg_mats(
-    wall_hex="#e2c8b0", wall_tex="theme/plaster_chuna_fresh",
-    plinth_hex="#c6806c", plinth_tex="theme/stone_sandstone_pink_carved",
-    trim_hex="#f3efe6", trim_tex="theme/plaster_lime_white_fresh",
-    glass_hex="#1c2d3b",
-    lit_hex="#ffd27d", lit_em="#ffb84d", lit_int=2.4,
-    iron_hex="#23282e",
-    awning_hex="#c8443c", awning_tex="theme/fabric_striped_red_white",
-    sign_hex="#fff2cc", sign_em="#ffd970", sign_int=2.8,
-    roof_hex="#d8d2c6",
+# 12-material rich architectural PBR palette (all textured with custom handmade_p5w19/* + theme/*):
+#  0: main facade wall (textured & UV-tiled)
+#  1: carved sandstone plinth / arcade columns
+#  2: cornice / chhajja / sill / parapet coping trim
+#  3: mullioned dark architectural glass (glass_window_mullion or glass_curtain_wtp)
+#  4: warm glowing night mullioned window (window_lit_warm)
+#  5: wrought iron / railing / frames / AC grill
+#  6: striped shop awning / accent fabric
+#  7: glowing Jaipur bazaar or coaching signboard (sign_bazaar_jaipur or sign_coaching_hub)
+#  8: rooftop concrete / mumty / AC box
+#  9: water tank / blue industrial metal
+# 10: corrugated rolling shop shutter (shutter_corrugated)
+# 11: carved sandstone jali screen (jali_sandstone)
+def v4_bldg_mats(
+    wall_hex="#f6ebe2", wall_tex="handmade_p5w19/jaipur_pink_ashlar",
+    plinth_hex="#f0dfd4", plinth_tex="handmade_p5w19/sandstone_carved_plinth",
+    trim_hex="#f5efe4", trim_tex="theme/plaster_lime_white_fresh",
+    glass_tex="handmade_p5w19/glass_window_mullion", glass_hex="#e6f0fa",
+    lit_hex="#ffdf9a", lit_em="#ffbc4c", lit_int=2.2,
+    iron_hex="#262b32",
+    awning_hex="#d44a3c", awning_tex="theme/fabric_striped_red_white",
+    sign_tex="handmade_p5w19/sign_bazaar_jaipur", sign_hex="#ffffff", sign_em="#ffd27a", sign_int=2.4,
+    roof_hex="#ded8cc",
     tank_hex="#2c6fa8",
+    shutter_hex="#e4e8ec",
+    jali_hex="#f4e6dc",
 ):
     return [
         m(wall_hex, wall_tex, 0.84, 0.0),
         m(plinth_hex, plinth_tex, 0.86, 0.0),
         m(trim_hex, trim_tex, 0.78, 0.0),
-        m(glass_hex, None, 0.16, 0.35),
-        m(lit_hex, None, 0.25, 0.0, lit_em, lit_int),
-        m(iron_hex, "theme/metal_wrought_iron_dark", 0.55, 0.72),
+        m(glass_hex, glass_tex, 0.14, 0.35),
+        m(lit_hex, "handmade_p5w19/window_lit_warm", 0.25, 0.0, lit_em, lit_int),
+        m(iron_hex, "theme/metal_wrought_iron_dark", 0.52, 0.75),
         m(awning_hex, awning_tex, 0.88, 0.0),
-        m(sign_hex, None, 0.20, 0.0, sign_em, sign_int),
-        m(roof_hex, "theme/concrete_plastered_smooth", 0.85, 0.0),
-        m(tank_hex, "theme/metal_tin_fading_blue", 0.45, 0.20),
+        m(sign_hex, sign_tex, 0.22, 0.0, sign_em, sign_int),
+        m(roof_hex, "handmade_p5w19/modern_stucco_cream", 0.86, 0.0),
+        m(tank_hex, "handmade_p5w19/corrugated_industrial_blue", 0.45, 0.25),
+        m(shutter_hex, "handmade_p5w19/shutter_corrugated", 0.58, 0.42),
+        m(jali_hex, "handmade_p5w19/jali_sandstone", 0.85, 0.0),
     ]
 
 
-def std_bldg_variants(base_mats, alt1_wall, alt1_plinth, alt1_awning, alt1_sign, alt2_wall, alt2_plinth, alt2_awning, alt2_sign):
+def v4_bldg_variants(base_mats, w1, p1, a1, s1, w2, p2, a2, s2):
     c0 = [x["color"] for x in base_mats]
-    c1 = list(c0); c1[0] = alt1_wall; c1[1] = alt1_plinth; c1[6] = alt1_awning; c1[7] = alt1_sign
-    c2 = list(c0); c2[0] = alt2_wall; c2[1] = alt2_plinth; c2[6] = alt2_awning; c2[7] = alt2_sign
+    c1 = list(c0); c1[0] = w1; c1[1] = p1; c1[6] = a1; c1[7] = s1
+    c2 = list(c0); c2[0] = w2; c2[1] = p2; c2[6] = a2; c2[7] = s2
     return [
         {"name": "jaipur_warm", "partColors": c0},
         {"name": "modern_south", "partColors": c1},
@@ -159,439 +184,726 @@ def std_bldg_variants(base_mats, alt1_wall, alt1_plinth, alt1_awning, alt1_sign,
     ]
 
 
-def build_articulated_building(
+def build_v4_building(
     w, d, floors, floor_h=3.15,
     shopfront=True, corner=False, balconies=True,
     glass_bay=False, roof_mumty=True, industrial=False,
     heritage_chhatri=False, hospital_cross=False,
+    jharokha=False,
 ):
-    """Build a solid, richly articulated 4-wall Jaipur building with zero floating pieces."""
+    """
+    Build a deeply articulated GTA-6-grade 4-wall Jaipur building within class:detail (<=1200 tris).
+    Every wall is UV-tiled; every facade has framed mullion windows + projecting sills + chhajjas;
+    commercial fronts have colonnaded arcades, rolling shutters, glowing signboards, and 16-deg awnings;
+    rooftops have 4-sided coped parapets, corner piers, mumties, water tanks, and chhatris.
+    """
     parts = []
-    plinth_h = 0.55 if not industrial else 0.45
+    plinth_h = 0.62 if not industrial else 0.48
     total_body_h = floors * floor_h
 
-    # 1. Stepped plinth & entrance steps (sits cleanly at y=0)
-    parts.append(box([w + 0.35, plinth_h, d + 0.35], [0, plinth_h * 0.5, 0], 1))
-    step_w = min(w * 0.38, 3.6)
-    parts.append(box([step_w, plinth_h * 0.52, 0.55], [0, plinth_h * 0.26, d * 0.5 + 0.38], 1))
+    # 1. Carved stepped sandstone plinth & front steps (sits solidly at y=0)
+    parts.append(box([w + 0.42, plinth_h, d + 0.42], [0, plinth_h * 0.5, 0], 1, uv=[max(2, round(w / 2.2)), 1]))
+    parts.append(box([w + 0.52, 0.12, d + 0.52], [0, plinth_h + 0.04, 0], 2))  # plinth lip molding
+    step_w = min(w * 0.42, 4.0)
+    parts.append(box([step_w, plinth_h * 0.55, 0.62], [0, plinth_h * 0.275, d * 0.5 + 0.44], 1, uv=[2, 1]))
 
-    # 2. Solid 4-wall core massing (no hollow gaps from any angle)
-    parts.append(box([w, total_body_h, d], [0, plinth_h + total_body_h * 0.5, 0], 0))
+    # 2. Main UV-tiled 4-wall core massing
+    uv_wx = max(2, round(w / 3.2))
+    uv_wy = max(2, round(total_body_h / 3.0))
+    parts.append(box([w, total_body_h, d], [0, plinth_h + total_body_h * 0.5, 0], 0, uv=[uv_wx, uv_wy]))
 
-    # 3. Corner pilasters (adds crisp architectural vertical shadow lines)
-    pil_s = min(0.45, w * 0.05)
+    # 3. Articulated corner pilasters with bases & capitals
+    pil_s = min(0.48, max(0.32, w * 0.048))
     for sx in (-1, 1):
         for sz in (-1, 1):
             parts.append(box(
-                [pil_s, total_body_h + 0.15, pil_s],
-                [sx * (w * 0.5 - pil_s * 0.3), plinth_h + total_body_h * 0.5, sz * (d * 0.5 - pil_s * 0.3)],
+                [pil_s, total_body_h + 0.24, pil_s],
+                [sx * (w * 0.5 - pil_s * 0.22), plinth_h + total_body_h * 0.5 + 0.06, sz * (d * 0.5 - pil_s * 0.22)],
                 2,
             ))
 
-    # 4. Horizontal string-course / floor bands on all 4 walls
+    # 4. Crisp horizontal floor string-courses / cornice bands around all 4 walls
     for fl in range(1, floors + 1):
         by = plinth_h + fl * floor_h
-        parts.append(box([w + 0.28, 0.22, d + 0.28], [0, by, 0], 2))
+        proj = 0.36 if fl == floors else 0.26
+        bh = 0.26 if fl == floors else 0.18
+        parts.append(box([w + proj, bh, d + proj], [0, by, 0], 2))
 
-    # 5. Ground-floor shopfront arcade (front +Z, and +X if corner)
+    # 5. Ground-floor shopfront arcade (with rolling shutters, vitrines, columns, signage, 16-deg awnings)
     if shopfront:
-        gf_h = floor_h - 0.35
+        gf_h = floor_h - 0.32
         gf_y = plinth_h + gf_h * 0.5
-        # Recessed shop vitrine band (dark glass) + warm glowing interior panel
-        parts.append(box([w * 0.84, gf_h * 0.72, 0.18], [0, gf_y - 0.12, d * 0.5 + 0.04], 3))
-        parts.append(box([w * 0.36, gf_h * 0.56, 0.12], [-w * 0.20, gf_y - 0.12, d * 0.5 + 0.08], 4))
-        # Glowing shopfront fascia signboard above arcade
+        n_shops = max(2, min(4, int(w // 3.4)))
+        shop_span = (w * 0.86) / n_shops
+        for si in range(n_shops):
+            sx_pos = -w * 0.43 + (si + 0.5) * shop_span
+            # Alternate glazed open shop vitrine (with warm glow) & corrugated rolling shutter
+            if si % 2 == 0:
+                parts.append(box([shop_span * 0.82, gf_h * 0.74, 0.18], [sx_pos, gf_y - 0.10, d * 0.5 + 0.05], 4, uv=[2, 1]))
+            else:
+                parts.append(box([shop_span * 0.82, gf_h * 0.76, 0.18], [sx_pos, gf_y - 0.08, d * 0.5 + 0.05], 10, uv=[1, 1]))
+        # Arcade columns between shops
+        for ci in range(n_shops + 1):
+            cx = -w * 0.43 + ci * shop_span
+            parts.append(box([0.34, gf_h, 0.42], [cx, gf_y, d * 0.5 + 0.16], 1))
+        # Glowing Jaipur / Coaching shopfront fascia signboard
         fascia_y = plinth_h + floor_h - 0.34
-        parts.append(box([w * 0.88, 0.56, 0.26], [0, fascia_y, d * 0.5 + 0.14], 7))
-        # Striped sloped canvas awning projecting over footpath
-        parts.append(box([w * 0.86, 0.14, 1.05], [0, fascia_y - 0.42, d * 0.5 + 0.56], 6, rot=[0.26, 0, 0]))
-        # Shopfront vertical columns
-        n_cols = max(2, min(4, int(w // 3.5) + 1))
-        for i in range(n_cols):
-            cx = -w * 0.42 + i * (w * 0.84 / max(1, n_cols - 1))
-            parts.append(box([0.30, gf_h, 0.32], [cx, gf_y, d * 0.5 + 0.10], 1))
-        if corner:
-            parts.append(box([0.18, gf_h * 0.72, d * 0.80], [w * 0.5 + 0.04, gf_y - 0.12, 0], 3))
-            parts.append(box([0.26, 0.56, d * 0.84], [w * 0.5 + 0.14, fascia_y, 0], 7))
-            parts.append(box([1.00, 0.14, d * 0.82], [w * 0.5 + 0.54, fascia_y - 0.42, 0], 6, rot=[0, 0, -0.26]))
-    elif not industrial:
-        # Residential porch canopy & recessed entry door
-        door_h = min(2.35, floor_h * 0.78)
-        parts.append(box([1.4, door_h, 0.18], [0, plinth_h + door_h * 0.5, d * 0.5 + 0.04], 5))
-        parts.append(box([min(w * 0.42, 3.8), 0.18, 1.15], [0, plinth_h + door_h + 0.18, d * 0.5 + 0.58], 2))
-        if hospital_cross:
-            parts.append(box([min(w * 0.55, 6.0), 0.72, 0.28], [0, plinth_h + floor_h - 0.2, d * 0.5 + 0.25], 7))
-            parts.append(box([0.42, 1.35, 0.22], [0, plinth_h + floor_h + 1.1, d * 0.5 + 0.14], 6))
-            parts.append(box([1.35, 0.42, 0.22], [0, plinth_h + floor_h + 1.1, d * 0.5 + 0.14], 6))
+        parts.append(box([w * 0.90, 0.68, 0.30], [0, fascia_y, d * 0.5 + 0.18], 7, uv=[max(2, round(w / 4.2)), 1]))
+        # 16-degree sloped striped fabric shop awning projecting over footpath
+        parts.append(box([w * 0.88, 0.10, 1.18], [0, fascia_y - 0.48, d * 0.5 + 0.68], 6, rot=[16, 0, 0], uv=[max(2, round(w / 2.0)), 1]))
 
-    # 6. Upper floors: recessed windows, glowing night windows, chhajja sunshades, balconies, AC units
-    n_bays_x = max(2, min(5, int(w // 3.4)))
-    n_bays_z = max(1, min(4, int(d // 4.0)))
+        if corner:
+            # Wrap arcade around +X street facade too
+            parts.append(box([0.18, gf_h * 0.74, d * 0.40], [w * 0.5 + 0.05, gf_y - 0.10, d * 0.21], 4, uv=[2, 1]))
+            parts.append(box([0.18, gf_h * 0.74, d * 0.38], [w * 0.5 + 0.05, gf_y - 0.10, -d * 0.21], 10, uv=[1, 1]))
+            parts.append(box([0.30, 0.68, d * 0.86], [w * 0.5 + 0.18, fascia_y, 0], 7, uv=[2, 1]))
+            parts.append(box([1.12, 0.10, d * 0.84], [w * 0.5 + 0.64, fascia_y - 0.48, 0], 6, rot=[0, 0, -16], uv=[2, 1]))
+    elif not industrial:
+        # Residential carved porch canopy, double door & flanking sandstone pillars
+        door_h = min(2.45, floor_h * 0.80)
+        parts.append(box([1.55, door_h, 0.18], [0, plinth_h + door_h * 0.5, d * 0.5 + 0.05], 5))
+        porch_w = min(w * 0.46, 4.2)
+        parts.append(box([porch_w, 0.22, 1.35], [0, plinth_h + door_h + 0.18, d * 0.5 + 0.68], 2))
+        parts.append(box([0.28, door_h + 0.1, 0.28], [-porch_w * 0.44, plinth_h + door_h * 0.5, d * 0.5 + 1.12], 1))
+        parts.append(box([0.28, door_h + 0.1, 0.28], [porch_w * 0.44, plinth_h + door_h * 0.5, d * 0.5 + 1.12], 1))
+        if hospital_cross:
+            parts.append(box([min(w * 0.62, 6.8), 0.82, 0.30], [0, plinth_h + floor_h - 0.2, d * 0.5 + 0.25], 7, uv=[2, 1]))
+            parts.append(box([0.46, 1.45, 0.22], [0, plinth_h + floor_h + 1.15, d * 0.5 + 0.15], 6))
+            parts.append(box([1.45, 0.46, 0.22], [0, plinth_h + floor_h + 1.15, d * 0.5 + 0.15], 6))
+
+    # 6. Upper floors: articulated mullion windows + sills + chhajjas + balconies + jharokhas
+    # Keep tri count safely under 1200 (<= ~95 boxes total)
+    n_bays_x = max(2, min(4, int(w // 3.8)))
+    n_bays_z = max(1, min(3, int(d // 4.5)))
     start_fl = 1 if (shopfront or hospital_cross) else 0
 
     for fl in range(start_fl, floors):
         fy = plinth_h + fl * floor_h
         win_y = fy + floor_h * 0.54
-        win_h = min(1.55, floor_h * 0.48)
-        win_w = min(1.55, (w * 0.72) / n_bays_x)
+        win_h = min(1.62, floor_h * 0.50)
+        win_w = min(1.75, (w * 0.72) / n_bays_x)
 
-        # Front (+Z) and Back (-Z) facades
-        for side_z in (1, -1):
-            z_face = side_z * (d * 0.5 + 0.05)
-            for bi in range(n_bays_x):
-                bx = -w * 0.36 + (bi + 0.5) * (w * 0.72 / n_bays_x)
-                # Alternate dark glass and warm lit night windows
-                is_lit = ((fl + bi + (0 if side_z > 0 else 1)) % 3 == 0)
-                wmat = 4 if is_lit else 3
-                parts.append(box([win_w, win_h, 0.14], [bx, win_y, z_face], wmat))
-                # Chhajja sunshade over front windows
-                if side_z > 0 and not glass_bay:
-                    parts.append(box([win_w + 0.34, 0.12, 0.48], [bx, win_y + win_h * 0.5 + 0.08, side_z * (d * 0.5 + 0.24)], 2))
-            # Projecting balcony on front facade
-            if side_z > 0 and balconies and fl >= 1:
-                bal_w = min(w * 0.62, 7.5)
-                bal_d = 0.92
-                bal_y = fy + 0.10
-                parts.append(box([bal_w, 0.16, bal_d], [0, bal_y, d * 0.5 + bal_d * 0.5], 2))
-                # Wrought-iron balcony railing (front bar + side returns)
-                parts.append(box([bal_w, 0.88, 0.08], [0, bal_y + 0.50, d * 0.5 + bal_d - 0.05], 5))
-                parts.append(box([0.08, 0.88, bal_d], [-bal_w * 0.5 + 0.04, bal_y + 0.50, d * 0.5 + bal_d * 0.5], 5))
-                parts.append(box([0.08, 0.88, bal_d], [bal_w * 0.5 - 0.04, bal_y + 0.50, d * 0.5 + bal_d * 0.5], 5))
-                # Split-AC outdoor condenser unit mounted beside balcony
-                if fl % 2 == 1 and w >= 7.0:
-                    parts.append(box([0.78, 0.54, 0.34], [bal_w * 0.5 + 0.45, fy + 1.0, d * 0.5 + 0.18], 8))
+        if glass_bay:
+            # Continuous modern curtain-wall glass bay with vertical architectural fins
+            uv_gx = max(2, round(w / 2.4))
+            parts.append(box([w * 0.86, win_h + 0.48, 0.20], [0, win_y, d * 0.5 + 0.06], 3, uv=[uv_gx, 1]))
+            parts.append(box([w * 0.82, win_h + 0.30, 0.16], [0, win_y, -d * 0.5 - 0.05], 3, uv=[uv_gx, 1]))
+            # Warm lit interior band on alternating floors
+            if fl % 2 == 1:
+                parts.append(box([w * 0.34, win_h * 0.82, 0.24], [w * 0.18, win_y, d * 0.5 + 0.07], 4, uv=[2, 1]))
+            # Side curtain-wall strips
+            parts.append(box([0.18, win_h + 0.36, d * 0.78], [w * 0.5 + 0.06, win_y, 0], 3, uv=[max(2, round(d / 2.6)), 1]))
+            parts.append(box([0.18, win_h + 0.36, d * 0.78], [-w * 0.5 - 0.06, win_y, 0], 3, uv=[max(2, round(d / 2.6)), 1]))
+            # Projecting aluminum sun-fin overhang
+            parts.append(box([w * 0.90, 0.14, 0.52], [0, win_y + win_h * 0.5 + 0.24, d * 0.5 + 0.24], 2))
+        else:
+            # Front (+Z) articulated windows with sills + chhajja hoods
+            if floors >= 4 or w >= 15.5:
+                parts.append(box([w * 0.78, win_h, 0.16], [0, win_y, d * 0.5 + 0.05], 4 if fl % 2 == 1 else 3, uv=[n_bays_x, 1]))
+                parts.append(box([w * 0.82, 0.12, 0.28], [0, win_y - win_h * 0.5 - 0.06, d * 0.5 + 0.12], 2))
+                parts.append(box([w * 0.86, 0.14, 0.52], [0, win_y + win_h * 0.5 + 0.08, d * 0.5 + 0.24], 2))
+            else:
+                for bi in range(n_bays_x):
+                    bx = -w * 0.36 + (bi + 0.5) * (w * 0.72 / n_bays_x)
+                    is_lit = ((fl + bi) % 3 == 0)
+                    wmat = 4 if is_lit else 3
+                    parts.append(box([win_w, win_h, 0.16], [bx, win_y, d * 0.5 + 0.05], wmat))
+                    # Projecting stone sill + chhajja hood
+                    parts.append(box([win_w + 0.24, 0.12, 0.28], [bx, win_y - win_h * 0.5 - 0.06, d * 0.5 + 0.12], 2))
+                    parts.append(box([win_w + 0.36, 0.14, 0.52], [bx, win_y + win_h * 0.5 + 0.08, d * 0.5 + 0.24], 2))
 
-        # Side (+X, -X) facades — keep crisp windows so side views never look blank!
-        for side_x in (1, -1):
-            x_face = side_x * (w * 0.5 + 0.05)
-            for bi in range(n_bays_z):
-                bz = -d * 0.34 + (bi + 0.5) * (d * 0.68 / n_bays_z)
-                is_lit = ((fl + bi) % 3 == 1)
-                parts.append(box([0.14, win_h, min(1.5, d * 0.55 / n_bays_z)], [x_face, win_y, bz], 4 if is_lit else 3))
+            # Back (-Z) articulated window band (saves boxes while keeping rear rich)
+            parts.append(box([w * 0.72, win_h, 0.14], [0, win_y, -d * 0.5 - 0.04], 3 if fl % 2 == 0 else 4, uv=[n_bays_x, 1]))
+            parts.append(box([w * 0.76, 0.12, 0.36], [0, win_y + win_h * 0.5 + 0.06, -d * 0.5 - 0.16], 2))
 
-    # 7. Vertical glass curtain bay on modern coaching / mall / showroom towers
-    if glass_bay:
-        gb_h = (floors - 1) * floor_h if shopfront else total_body_h * 0.85
-        gb_y = plinth_h + (floor_h if shopfront else 0.3) + gb_h * 0.5
-        parts.append(box([w * 0.48, gb_h, 0.24], [0, gb_y, d * 0.5 + 0.12], 3))
-        # Glowing crown signage strip on top floor
-        parts.append(box([w * 0.78, 0.62, 0.28], [0, plinth_h + total_body_h - 0.35, d * 0.5 + 0.18], 7))
+            # Side (+X, -X) articulated mullioned window strips with chhajjas (NEVER blank side walls!)
+            for sx in (1, -1):
+                parts.append(box([0.16, win_h, d * 0.70], [sx * (w * 0.5 + 0.05), win_y, 0], 4 if (fl + (1 if sx > 0 else 0)) % 3 == 0 else 3, uv=[n_bays_z, 1]))
+                parts.append(box([0.42, 0.12, d * 0.74], [sx * (w * 0.5 + 0.18), win_y + win_h * 0.5 + 0.06, 0], 2))
 
-    # 8. Roof parapet walls (4 sides) + mumty stair tower + overhead water tank
+            # Projecting cantilevered balcony on front (+Z)
+            if balconies and fl >= 1 and w >= 7.5:
+                bal_w = min(w * 0.56, 6.2)
+                bal_d = 1.10
+                # Slab + jali/iron balustrade + top handrail
+                parts.append(box([bal_w, 0.16, bal_d], [0, fy + 0.08, d * 0.5 + bal_d * 0.5], 2))
+                bal_mat = 11 if (jharokha or heritage_chhatri) else 5
+                parts.append(box([bal_w - 0.08, 0.92, 0.12], [0, fy + 0.62, d * 0.5 + bal_d - 0.06], bal_mat, uv=[max(2, round(bal_w / 1.5)), 1]))
+                parts.append(box([bal_w, 0.08, 0.14], [0, fy + 1.08, d * 0.5 + bal_d - 0.06], 2))
+                # Side railing returns
+                parts.append(box([0.10, 0.92, bal_d], [-bal_w * 0.5 + 0.05, fy + 0.62, d * 0.5 + bal_d * 0.5], bal_mat))
+                parts.append(box([0.10, 0.92, bal_d], [bal_w * 0.5 - 0.05, fy + 0.62, d * 0.5 + bal_d * 0.5], bal_mat))
+
+            # Heritage Jharokha projecting bay on fl==1
+            if jharokha and fl == 1 and w >= 8.0:
+                parts.append(box([2.2, 0.22, 0.95], [0, fy + 0.25, d * 0.5 + 0.48], 1))
+                parts.append(box([2.0, 1.85, 0.82], [0, fy + 1.28, d * 0.5 + 0.42], 11, uv=[2, 2]))
+                parts.append(box([2.35, 0.18, 1.05], [0, fy + 2.28, d * 0.5 + 0.52], 2))
+                parts.append(cone(1.15, 0.68, [0, fy + 2.70, d * 0.5 + 0.46], 1, seg=6))
+
+            # Exterior split-AC unit on front-right
+            if not industrial and fl == 1:
+                parts.append(box([0.78, 0.54, 0.34], [w * 0.38, fy + 1.35, d * 0.5 + 0.18], 8))
+
+    # 7. Rooftop skyline: 4-sided raised parapet wall with coping, corner piers, mumty, Sintex tank, solar, chhatri
     roof_y = plinth_h + total_body_h
-    if not industrial:
-        par_h = 0.92
-        par_t = 0.26
-        parts.append(box([w + 0.16, par_h, par_t], [0, roof_y + par_h * 0.5, d * 0.5 - par_t * 0.4], 1))
-        parts.append(box([w + 0.16, par_h, par_t], [0, roof_y + par_h * 0.5, -d * 0.5 + par_t * 0.4], 1))
-        parts.append(box([par_t, par_h, d], [w * 0.5 - par_t * 0.4, roof_y + par_h * 0.5, 0], 1))
-        parts.append(box([par_t, par_h, d], [-w * 0.5 + par_t * 0.4, roof_y + par_h * 0.5, 0], 1))
-        if roof_mumty:
-            mw = min(3.2, w * 0.32)
-            md = min(3.0, d * 0.30)
-            mh = 2.45
-            mx = -w * 0.22
-            mz = -d * 0.18
-            parts.append(box([mw, mh, md], [mx, roof_y + mh * 0.5, mz], 8))
-            parts.append(box([mw + 0.32, 0.18, md + 0.32], [mx, roof_y + mh + 0.09, mz], 2))
-            # Overhead blue Sintex-style water tank on mumty roof
-            parts.append(cyl(0.62, 1.15, [mx + 0.35, roof_y + mh + 0.75, mz], 9, seg=8))
-        if heritage_chhatri:
-            # Corner sandstone chhatri cupola on rooftop
-            cx, cz = w * 0.30, d * 0.26
-            parts.append(box([2.2, 0.35, 2.2], [cx, roof_y + 0.18, cz], 1))
-            for dx in (-0.8, 0.8):
-                for dz in (-0.8, 0.8):
-                    parts.append(cyl(0.12, 1.7, [cx + dx, roof_y + 1.15, cz + dz], 1, seg=6))
-            parts.append(box([2.4, 0.18, 2.4], [cx, roof_y + 2.05, cz], 2))
-            parts.append(sphere(0.95, [cx, roof_y + 2.45, cz], 2, seg=8))
+    if industrial:
+        # Pitched corrugated blue industrial gable roof + ridge vent
+        parts.append(box([w + 0.5, 0.22, d * 0.55], [0, roof_y + 0.82, d * 0.26], 9, rot=[16, 0, 0], uv=[max(2, round(w / 2.5)), 2]))
+        parts.append(box([w + 0.5, 0.22, d * 0.55], [0, roof_y + 0.82, -d * 0.26], 9, rot=[-16, 0, 0], uv=[max(2, round(w / 2.5)), 2]))
+        parts.append(box([w + 0.3, 0.32, 0.42], [0, roof_y + 1.62, 0], 2))
     else:
-        # Pitched corrugated GI industrial roof
-        parts.append(box([w + 0.5, 0.24, d * 0.56], [0, roof_y + 0.65, d * 0.26], 9, rot=[0.24, 0, 0]))
-        parts.append(box([w + 0.5, 0.24, d * 0.56], [0, roof_y + 0.65, -d * 0.26], 9, rot=[-0.24, 0, 0]))
-        parts.append(box([w * 0.65, 0.55, 0.22], [0, plinth_h + total_body_h - 0.5, d * 0.5 + 0.12], 7))
+        par_h = 1.05
+        par_mat = 11 if (jharokha or heritage_chhatri) else 1
+        # 4-sided parapet walls (never a flat box top!)
+        parts.append(box([w + 0.16, par_h, 0.24], [0, roof_y + par_h * 0.5, d * 0.5 - 0.04], par_mat, uv=[max(3, round(w / 2.0)), 1]))
+        parts.append(box([w + 0.16, par_h, 0.24], [0, roof_y + par_h * 0.5, -d * 0.5 + 0.04], 1, uv=[max(3, round(w / 2.0)), 1]))
+        parts.append(box([0.24, par_h, d - 0.24], [w * 0.5 - 0.04, roof_y + par_h * 0.5, 0], 1, uv=[max(2, round(d / 2.0)), 1]))
+        parts.append(box([0.24, par_h, d - 0.24], [-w * 0.5 + 0.04, roof_y + par_h * 0.5, 0], 1, uv=[max(2, round(d / 2.0)), 1]))
+        # Crisp white stone coping along front parapet + corner finials
+        parts.append(box([w + 0.30, 0.14, 0.36], [0, roof_y + par_h + 0.06, d * 0.5 - 0.04], 2))
+        for sx in (-1, 1):
+            parts.append(box([0.52, par_h + 0.38, 0.52], [sx * (w * 0.5 - 0.12), roof_y + (par_h + 0.38) * 0.5, d * 0.5 - 0.12], 2))
+
+        if roof_mumty and w >= 6.5:
+            mw = min(3.4, w * 0.30)
+            md = min(3.4, d * 0.30)
+            parts.append(box([mw, 2.45, md], [-w * 0.20, roof_y + 1.225, -d * 0.18], 8, uv=[2, 1]))
+            parts.append(box([mw + 0.38, 0.20, md + 0.38], [-w * 0.20, roof_y + 2.52, -d * 0.18], 2))
+            # Blue Sintex water tank on brick stand
+            parts.append(box([1.1, 0.35, 1.1], [w * 0.24, roof_y + 0.175, -d * 0.20], 1))
+            parts.append(cyl(0.60, 1.22, [w * 0.24, roof_y + 0.96, -d * 0.20], 9, seg=8))
+            # Rooftop solar panel rack
+            if w >= 10.0:
+                parts.append(box([2.8, 0.10, 1.5], [w * 0.18, roof_y + 0.68, d * 0.15], 3, rot=[22, 0, 0]))
+
+        if heritage_chhatri:
+            # Iconic Jaipur rooftop sandstone Chhatri pavilion (4 pillars + cornice + ribbed dome + brass kalash)
+            ch_y = roof_y
+            for px in (-1.05, 1.05):
+                for pz in (-1.05, 1.05):
+                    parts.append(cyl(0.14, 2.25, [px, ch_y + 1.125, pz], 2, seg=6))
+            parts.append(box([2.95, 0.22, 2.95], [0, ch_y + 2.34, 0], 1))
+            parts.append(lathe([[1.22, 0.0], [1.28, 0.45], [0.95, 1.05], [0.42, 1.48], [0.12, 1.72], [0.0, 1.98]], [0, ch_y + 2.42, 0], 2, seg=10))
 
     return parts
 
 
-def main():
-    # Clean old files in handmade_p5w19
-    for old in OUT_DIR.glob("*.json"):
-        old.unlink()
-
+def build_hero_landmarks():
+    """Author 5 unmistakable class:hero Jaipur landmarks for z24."""
     created = []
 
-    # --- 24 ARTICULATED BUILDING RECIPES ---
-    bldg_specs = [
-        ("handmade_p5w19.bldg.bazaar_shophouse_2f.a", "Gopalpura 2F Bazaar Shophouse", ["building", "commercial", "shophouse", "class:hero"],
-         dict(w=8.0, d=8.0, floors=2, floor_h=3.2, shopfront=True, balconies=True),
-         std_bldg_mats("#e3b6a2", "theme/plaster_jaipur_pink_fresh", "#c27462", "theme/stone_sandstone_pink_carved", "#f5efe6", "theme/plaster_lime_white_fresh", "#1b2c3a", "#ffd382", "#ffb444", 2.5, "#23282e", "#cc3b34", "theme/fabric_striped_red_white", "#fff0c2", "#ffd25c", 3.0),
-         ("#e8d9be", "#b88a68", "#2b8a5c", "#c8f2ff"), ("#dfc39a", "#b66956", "#d87a2a", "#ffe49e")),
-
-        ("handmade_p5w19.bldg.bazaar_shophouse_3f.a", "Gopalpura 3F Bazaar Shophouse", ["building", "commercial", "shophouse", "class:hero"],
-         dict(w=9.0, d=9.0, floors=3, floor_h=3.15, shopfront=True, balconies=True),
-         std_bldg_mats("#e5c8aa", "theme/plaster_chuna_fresh", "#c47a66", "theme/stone_sandstone_pink_carved", "#f4f0e8", "theme/plaster_lime_white_fresh", "#1a2b38", "#ffd484", "#ffb548", 2.5, "#252930", "#2f7f58", "theme/fabric_striped_green_white", "#e8f8ff", "#78d4ff", 2.9),
-         ("#e1b29d", "#b96e5c", "#c83b34", "#ffebc2"), ("#d9cebd", "#9d7a64", "#364f8a", "#ffd97d")),
-
-        ("handmade_p5w19.bldg.bazaar_shophouse_4f.a", "Tonk Rd 4F Commercial Shophouse", ["building", "commercial", "shophouse", "class:hero"],
-         dict(w=10.0, d=10.0, floors=4, floor_h=3.15, shopfront=True, balconies=True),
-         std_bldg_mats("#e9decb", "theme/plaster_chuna_fresh", "#b97360", "theme/stone_sandstone_pink_carved", "#f5f2ea", "theme/plaster_lime_white_fresh", "#182938", "#ffd586", "#ffb74a", 2.5, "#22262c", "#324c88", "theme/fabric_striped_indigo_cream", "#fff2cc", "#ffd566", 3.1),
-         ("#dfaf9a", "#b86b58", "#d04338", "#d6f5ff"), ("#d5e0d4", "#8c7b6b", "#d88a28", "#ffdf8c")),
-
-        ("handmade_p5w19.bldg.corner_plaza_3f.a", "Ridhi Sidhi 3F Corner Plaza", ["building", "commercial", "corner", "class:hero"],
-         dict(w=12.0, d=12.0, floors=3, floor_h=3.25, shopfront=True, corner=True, balconies=True),
-         std_bldg_mats("#e6c4ac", "theme/plaster_jaipur_pink_faded", "#bd715e", "theme/stone_sandstone_pink_carved", "#f6f2ea", "theme/plaster_lime_white_fresh", "#1b2e3f", "#ffd480", "#ffb240", 2.5, "#22272d", "#d86428", "theme/fabric_striped_marigold_pink", "#fff0be", "#ffcf58", 3.1),
-         ("#ebe3d2", "#a27f69", "#2a7c58", "#d2f4ff"), ("#dce4de", "#7e766e", "#c93b34", "#ffe296")),
-
-        ("handmade_p5w19.bldg.corner_plaza_4f.a", "Gopalpura 4F Corner Plaza", ["building", "commercial", "corner", "class:hero"],
-         dict(w=14.0, d=14.0, floors=4, floor_h=3.25, shopfront=True, corner=True, balconies=True, glass_bay=True),
-         std_bldg_mats("#ebe2d2", "theme/concrete_plastered_smooth", "#8e7d70", "theme/stone_granite_grey_rough", "#f6f4ee", "theme/plaster_lime_white_fresh", "#163046", "#ffd88a", "#ffba50", 2.6, "#20262c", "#2d4b88", "theme/fabric_striped_indigo_cream", "#d8f6ff", "#68d0ff", 3.2),
-         ("#e4beaa", "#b66d5c", "#c83c34", "#fff0be"), ("#dce3db", "#6f777a", "#2b8259", "#ffe08e")),
-
-        ("handmade_p5w19.bldg.coaching_tower_5f.a", "Gopalpura 5F Coaching Hub", ["building", "commercial", "coaching", "class:hero"],
-         dict(w=16.0, d=13.0, floors=5, floor_h=3.25, shopfront=True, balconies=False, glass_bay=True),
-         std_bldg_mats("#ede6d8", "theme/concrete_plastered_smooth", "#787470", "theme/stone_granite_grey_rough", "#f8f6f0", "theme/plaster_lime_white_fresh", "#15324a", "#ffda8c", "#ffbc52", 2.6, "#1f252c", "#c83b34", "theme/fabric_striped_red_white", "#ffe680", "#ffc83d", 3.3),
-         ("#dbe5ec", "#667480", "#2f5394", "#c8f2ff"), ("#e6c8b2", "#a86b58", "#d47626", "#ffedb8")),
-
-        ("handmade_p5w19.bldg.coaching_tower_6f.a", "Tonk Rd 6F Flagship Tower", ["building", "commercial", "tower", "class:hero"],
-         dict(w=18.0, d=14.0, floors=6, floor_h=3.3, shopfront=True, balconies=False, glass_bay=True),
-         std_bldg_mats("#e4e8ec", "theme/concrete_precast_clean", "#5d646b", "theme/stone_granite_black_flamed", "#f6f7f9", "theme/plaster_lime_white_fresh", "#12324c", "#ffdc90", "#ffbe54", 2.7, "#1b2229", "#284c88", "theme/fabric_striped_indigo_cream", "#c8f4ff", "#58ccff", 3.4),
-         ("#eee5d6", "#887668", "#c83d35", "#ffe488"), ("#dde6df", "#6c766e", "#2b825b", "#ffedc0")),
-
-        ("handmade_p5w19.bldg.malviya_kothi_2f.a", "Malviya Nagar 2F Residential Kothi", ["building", "residential", "kothi", "class:hero"],
-         dict(w=10.0, d=11.5, floors=2, floor_h=3.25, shopfront=False, balconies=True),
-         std_bldg_mats("#f0e6d6", "theme/plaster_chuna_fresh", "#c6826e", "theme/stone_sandstone_pink_carved", "#f7f4ec", "theme/plaster_lime_white_fresh", "#1c2d3b", "#ffd27a", "#ffb442", 2.2, "#252a30", "#c87d44", "theme/fabric_canvas_natural", "#fff0c4", "#ffd260", 2.0),
-         ("#d6e5da", "#a68470", "#3a6e54", "#ffe8b4"), ("#e8c6b2", "#bd7462", "#b8503c", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.malviya_kothi_3f.a", "Malviya Nagar 3F Sector Kothi", ["building", "residential", "kothi", "class:hero"],
-         dict(w=11.0, d=12.5, floors=3, floor_h=3.2, shopfront=False, balconies=True),
-         std_bldg_mats("#eee3d0", "theme/plaster_chuna_fresh", "#bd7b66", "theme/stone_sandstone_pink_carved", "#f8f5ee", "theme/plaster_lime_white_fresh", "#1b2c3a", "#ffd37e", "#ffb546", 2.3, "#242930", "#2f7a58", "theme/fabric_striped_green_white", "#fff0c4", "#ffd260", 2.0),
-         ("#dde6e8", "#7d8890", "#355388", "#ffe8b4"), ("#e7ccb0", "#b87a58", "#c84638", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.sector_house_2f.a", "Malviya Sector 2F Row House", ["building", "residential", "house", "class:hero"],
-         dict(w=7.0, d=9.0, floors=2, floor_h=3.1, shopfront=False, balconies=True),
-         std_bldg_mats("#e9d8c2", "theme/plaster_chuna_aged", "#c47e6a", "theme/stone_sandstone_pink_raw", "#f5f1e8", "theme/plaster_lime_white_fresh", "#1c2c38", "#ffd078", "#ffb03e", 2.2, "#262a30", "#cc483c", "theme/fabric_striped_red_white", "#fff0c4", "#ffd260", 2.0),
-         ("#d2e2d8", "#9a8272", "#2d7c58", "#ffe8b4"), ("#e2beaa", "#b66c5c", "#c87a32", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.sector_house_3f.a", "Malviya Sector 3F Row House", ["building", "residential", "house", "class:hero"],
-         dict(w=8.0, d=10.0, floors=3, floor_h=3.1, shopfront=False, balconies=True),
-         std_bldg_mats("#ebe0ce", "theme/plaster_chuna_fresh", "#bc7864", "theme/stone_sandstone_pink_carved", "#f6f3eb", "theme/plaster_lime_white_fresh", "#1c2c39", "#ffd27c", "#ffb242", 2.3, "#252930", "#32528a", "theme/fabric_striped_indigo_cream", "#fff0c4", "#ffd260", 2.0),
-         ("#e4beaa", "#b56c5a", "#cc4036", "#ffe8b4"), ("#d8e2d4", "#8a7f70", "#2f7e58", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.apartment_4f.a", "Malviya Nagar 4F Apartment Block", ["building", "residential", "apartment", "class:hero"],
-         dict(w=15.0, d=12.0, floors=4, floor_h=3.2, shopfront=False, balconies=True),
-         std_bldg_mats("#ede3d2", "theme/plaster_chuna_fresh", "#b97966", "theme/stone_sandstone_pink_carved", "#f7f4ec", "theme/plaster_lime_white_fresh", "#1b2d3b", "#ffd380", "#ffb444", 2.4, "#23282e", "#2d7a56", "theme/fabric_striped_green_white", "#fff0c4", "#ffd260", 2.0),
-         ("#dbe5df", "#7e857e", "#35548a", "#ffe8b4"), ("#e6c9b2", "#ad715c", "#c84438", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.apartment_5f.a", "JLN Marg 5F Residency Block", ["building", "residential", "apartment", "class:hero"],
-         dict(w=17.5, d=13.0, floors=5, floor_h=3.2, shopfront=False, balconies=True),
-         std_bldg_mats("#efe7da", "theme/concrete_plastered_smooth", "#8c7a6e", "theme/stone_granite_grey_rough", "#f8f6f0", "theme/plaster_lime_white_fresh", "#192d3d", "#ffd584", "#ffb648", 2.5, "#21262c", "#345288", "theme/fabric_striped_indigo_cream", "#fff0c4", "#ffd260", 2.2),
-         ("#e4cab4", "#ad705c", "#c8483a", "#ffe8b4"), ("#dde6e2", "#75807d", "#2c7c58", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.apartment_6f.a", "Modern South 6F High-Rise", ["building", "residential", "apartment", "class:hero"],
-         dict(w=19.5, d=13.5, floors=6, floor_h=3.2, shopfront=False, balconies=True, glass_bay=True),
-         std_bldg_mats("#eaeef0", "theme/concrete_precast_clean", "#687078", "theme/stone_granite_grey_rough", "#f6f8fa", "theme/plaster_lime_white_fresh", "#163046", "#ffd688", "#ffb84c", 2.6, "#1e242a", "#2b528c", "theme/fabric_striped_indigo_cream", "#d8f5ff", "#6ed4ff", 2.8),
-         ("#eee4d4", "#987c68", "#c84638", "#ffeaac"), ("#dfe7e0", "#727c74", "#2d7e58", "#ffe49e")),
-
-        ("handmade_p5w19.bldg.wtp_mall_wing.a", "WTP / JLN Marg Glass Mall Wing", ["building", "commercial", "mall", "landmark", "class:hero"],
-         dict(w=26.0, d=18.0, floors=5, floor_h=3.5, shopfront=True, corner=True, balconies=False, glass_bay=True),
-         std_bldg_mats("#dce6ee", "theme/concrete_precast_clean", "#c27a66", "theme/stone_sandstone_pink_carved", "#f5f7fa", "theme/plaster_lime_white_fresh", "#103554", "#ffe096", "#ffc254", 2.9, "#1c242c", "#265094", "theme/fabric_striped_indigo_cream", "#c8f5ff", "#58d4ff", 3.5),
-         ("#eee6d8", "#b87462", "#c83c34", "#ffe680"), ("#e2e8ec", "#68727a", "#2a7e5c", "#ffccf0")),
-
-        ("handmade_p5w19.bldg.gt_bazaar_block.a", "Gaurav Tower Commercial Arcade", ["building", "commercial", "mall", "class:hero"],
-         dict(w=22.0, d=15.0, floors=4, floor_h=3.4, shopfront=True, corner=True, balconies=True, glass_bay=True),
-         std_bldg_mats("#e8c4ae", "theme/plaster_jaipur_pink_fresh", "#c0725e", "theme/stone_sandstone_pink_carved", "#f7f3eb", "theme/plaster_lime_white_fresh", "#15324a", "#ffd888", "#ffba4e", 2.8, "#22272d", "#d86428", "theme/fabric_striped_marigold_pink", "#fff0ba", "#ffd054", 3.4),
-         ("#ede5d6", "#9a7a66", "#2c7c58", "#ccf4ff"), ("#dfe6e8", "#747e86", "#c83b34", "#ffe494")),
-
-        ("handmade_p5w19.bldg.hospital_block.a", "JLN Marg Clinical Hospital Block", ["building", "institutional", "hospital", "class:hero"],
-         dict(w=20.0, d=14.0, floors=4, floor_h=3.4, shopfront=False, balconies=False, glass_bay=True, hospital_cross=True),
-         std_bldg_mats("#f0f4f5", "theme/plaster_lime_white_fresh", "#5c7a7e", "theme/stone_granite_grey_polished", "#e2ecee", "theme/concrete_plastered_smooth", "#163548", "#e8fbff", "#88e6ff", 2.5, "#233036", "#d42f2f", "theme/plaster_geru_fresh", "#d8f8ff", "#64e0ff", 3.2),
-         ("#edf3ef", "#4e7468", "#d42f2f", "#e0fff4"), ("#f2f0ea", "#707a82", "#c92c2c", "#fff4cc")),
-
-        ("handmade_p5w19.bldg.showroom_glass_3f.a", "Tonk Rd 3F Glass Showroom", ["building", "commercial", "showroom", "class:hero"],
-         dict(w=16.0, d=12.0, floors=3, floor_h=3.6, shopfront=True, corner=True, balconies=False, glass_bay=True),
-         std_bldg_mats("#e6e9ec", "theme/concrete_precast_clean", "#525860", "theme/stone_granite_black_polished", "#f6f7f9", "theme/plaster_lime_white_fresh", "#123450", "#ffe092", "#ffc04e", 2.8, "#1b2128", "#c83830", "theme/fabric_striped_red_white", "#d4f6ff", "#62d2ff", 3.4),
-         ("#eee5d6", "#7a7066", "#2a508e", "#ffe688"), ("#e2c6b2", "#a86c5a", "#d47228", "#ffefb8")),
-
-        ("handmade_p5w19.bldg.school_campus_3f.a", "Malviya Institutional Campus Wing", ["building", "institutional", "school", "class:hero"],
-         dict(w=24.0, d=13.5, floors=3, floor_h=3.4, shopfront=False, balconies=True),
-         std_bldg_mats("#e4beaa", "theme/plaster_jaipur_pink_faded", "#bd705c", "theme/stone_sandstone_pink_carved", "#f6f2ea", "theme/plaster_lime_white_fresh", "#1b2d3b", "#ffd380", "#ffb442", 2.2, "#242930", "#c87a34", "theme/fabric_canvas_natural", "#fff0c4", "#ffd260", 2.2),
-         ("#eee2cc", "#b67e5c", "#2d7a58", "#ffe8b4"), ("#e8d6be", "#a4745c", "#345288", "#ffe6ac")),
-
-        ("handmade_p5w19.bldg.industrial_shed.a", "Malviya Industrial Area GI Shed", ["building", "industrial", "warehouse", "class:hero"],
-         dict(w=18.0, d=12.0, floors=2, floor_h=3.3, shopfront=False, balconies=False, roof_mumty=False, industrial=True),
-         std_bldg_mats("#d8d3c8", "theme/brick_cement_block_raw", "#7a746c", "theme/concrete_raw_fresh", "#e6e2da", "theme/concrete_plastered_smooth", "#1e2c36", "#ffd88a", "#ffb84e", 2.2, "#2c3138", "#3d6a94", "theme/metal_gi_corrugated_blue", "#fff0c4", "#ffd466", 2.6, "#d2cec4", "#34648e"),
-         ("#cfd4d6", "#6c7276", "#58765e", "#d6f2ff"), ("#dfd0be", "#8a7260", "#9c5442", "#ffe8a4")),
-
-        ("handmade_p5w19.bldg.industrial_factory_2f.a", "Malviya Industrial 2F Workshop", ["building", "industrial", "factory", "class:hero"],
-         dict(w=21.0, d=13.5, floors=2, floor_h=3.6, shopfront=False, balconies=False, roof_mumty=False, industrial=True),
-         std_bldg_mats("#ddd8ce", "theme/concrete_board_formed_fresh", "#76726c", "theme/concrete_raw_streaked", "#eae6de", "theme/concrete_plastered_smooth", "#1d2b35", "#ffd686", "#ffb64c", 2.3, "#2a2f36", "#36628c", "theme/metal_gi_corrugated_blue", "#fff0c4", "#ffd466", 2.7, "#d4d0c8", "#3b6b96"),
-         ("#d2d8da", "#646d72", "#4c7258", "#d4f2ff"), ("#e2d2c0", "#8e705c", "#8e4e3c", "#ffe6a2")),
-
-        ("handmade_p5w19.bldg.heritage_haveli_2f.a", "Jaipur Pink Sandstone Haveli", ["building", "heritage", "haveli", "class:hero"],
-         dict(w=12.0, d=12.0, floors=2, floor_h=3.5, shopfront=False, balconies=True, heritage_chhatri=True),
-         std_bldg_mats("#d88f7a", "theme/plaster_jaipur_pink_fresh", "#b86754", "theme/stone_sandstone_pink_carved", "#f5ede2", "theme/plaster_lime_white_fresh", "#221e1b", "#ffcf76", "#ffad38", 2.4, "#2c221d", "#c94238", "theme/fabric_striped_marigold_pink", "#ffebc0", "#ffc852", 2.4),
-         ("#e4b996", "#bc7856", "#cc5a2c", "#ffe6ac"), ("#e8d4b8", "#b66d58", "#b83c34", "#ffe4a4")),
-
-        ("handmade_p5w19.bldg.kiosk_shop_1f.a", "Jaipur 1F Kirana & Chai Shop", ["building", "commercial", "kiosk", "class:detail"],
-         dict(w=5.6, d=5.0, floors=1, floor_h=3.2, shopfront=True, balconies=False, roof_mumty=False),
-         std_bldg_mats("#e5c2aa", "theme/plaster_jaipur_pink_faded", "#bc7462", "theme/stone_sandstone_pink_raw", "#f4efe6", "theme/plaster_lime_white_fresh", "#1b2b38", "#ffd482", "#ffb444", 2.6, "#24282e", "#cc3b34", "theme/fabric_striped_red_white", "#fff2c6", "#ffd664", 3.1),
-         ("#e8dec8", "#9a7c66", "#2b8058", "#d4f6ff"), ("#d8e4dc", "#7a7870", "#d87628", "#ffe494")),
+    # 1. World Trade Park (WTP) Twin-Wing Iconic Slanted Sapphire-Glass Mall (c15_17)
+    wtp_mats = [
+        m("#eef6ff", "handmade_p5w19/glass_curtain_wtp", 0.10, 0.45),     # 0: iconic blue curtain glass
+        m("#e4e8ee", "handmade_p5w19/modern_stucco_cream", 0.72, 0.10),   # 1: white composite cladding
+        m("#c8d0d8", "handmade_p5w19/kota_stone_plaza", 0.55, 0.0),       # 2: grand Kota stone plaza base
+        m("#80e8ff", None, 0.15, 0.0, "#38d0ff", 3.4),                    # 3: glowing cyan architectural LED ribs
+        m("#ffe688", None, 0.18, 0.0, "#ffbe3c", 3.2),                    # 4: warm gold atrium & WTP signage glow
+        m("#222b36", "theme/metal_wrought_iron_dark", 0.40, 0.80),        # 5: dark structural steel truss
     ]
-
-    for rid, label, tags, kw, mats, v1, v2 in bldg_specs:
-        parts = build_articulated_building(**kw)
-        variants = std_bldg_variants(mats, *v1, *v2)
-        created.append(write_recipe(rid, label, tags, mats, variants, parts))
-
-    # 24. Neighborhood Temple Shrine (1F sandstone mandir with stepped shikhara + gold kalash)
-    shrine_mats = [
-        m("#c87862", "theme/stone_sandstone_pink_carved", 0.84, 0.0),
-        m("#f4efe6", "theme/stone_marble_white_polished", 0.35, 0.0),
-        m("#e0a63a", "theme/metal_brass_aged", 0.30, 0.82),
-        m("#ffcf74", None, 0.20, 0.0, "#ffaa32", 3.2),
-        m("#c8442c", "theme/plaster_geru_fresh", 0.85, 0.0),
-    ]
-    shrine_parts = [
-        box([6.0, 0.65, 6.0], [0, 0.325, 0], 0),
-        box([5.2, 0.22, 5.2], [0, 0.76, 0], 1),
-        box([2.2, 0.35, 0.8], [0, 0.175, 3.3], 0),
-        # Sanctum walls
-        box([3.8, 2.7, 3.8], [0, 2.22, -0.2], 0),
-        # Glowing diya sanctum portal
-        box([1.45, 2.0, 0.25], [0, 1.92, 1.75], 3),
-        # Front mandapa columns
-        cyl(0.18, 2.5, [-1.6, 2.12, 2.0], 1, seg=8),
-        cyl(0.18, 2.5, [1.6, 2.12, 2.0], 1, seg=8),
-        box([4.2, 0.28, 4.6], [0, 3.55, 0.1], 0),
-        # Stepped shikhara spire
-        box([3.0, 0.85, 3.0], [0, 4.10, -0.2], 0),
-        box([2.2, 0.85, 2.2], [0, 4.95, -0.2], 0),
-        box([1.45, 0.80, 1.45], [0, 5.75, -0.2], 4),
-        cone(0.95, 1.1, [0, 6.65, -0.2], 0, seg=8),
-        sphere(0.32, [0, 7.35, -0.2], 2, seg=8),
+    wtp_parts = [
+        # Grand stepped Kota stone forecourt plaza (26 x 18m)
+        box([25.6, 0.70, 17.6], [0, 0.35, 0], 2, uv=[8, 6]),
+        box([14.0, 0.35, 2.2], [0, 0.175, 9.2], 2, uv=[5, 1]),
+        # Left slanted sapphire-glass wing (tilted dramatically!)
+        box([9.2, 17.5, 13.8], [-6.8, 9.4, 0], 0, rot=[0, 0, -9], uv=[4, 6]),
+        box([9.6, 0.45, 14.2], [-6.8, 9.4, 0], 1, rot=[0, 0, -9]),
+        box([9.8, 0.42, 14.4], [-8.0, 18.0, 0], 1, rot=[0, 0, -9]),
+        # Right slanted sapphire-glass wing (mirrored dramatic tilt!)
+        box([9.2, 17.5, 13.8], [6.8, 9.4, 0], 0, rot=[0, 0, 9], uv=[4, 6]),
+        box([9.6, 0.45, 14.2], [6.8, 9.4, 0], 1, rot=[0, 0, 9]),
+        box([9.8, 0.42, 14.4], [8.0, 18.0, 0], 1, rot=[0, 0, 9]),
+        # Iconic elevated central glass sky-bridge connecting twin wings
+        box([9.2, 4.4, 8.8], [0, 11.8, 0], 0, uv=[4, 2]),
+        box([9.6, 0.38, 9.2], [0, 9.5, 0], 5),
+        box([9.6, 0.38, 9.2], [0, 14.1, 0], 1),
+        # Ground-floor glowing mall atrium & grand glass canopy
+        box([8.4, 5.2, 11.2], [0, 3.3, -0.5], 4, uv=[3, 2]),
+        box([10.5, 0.32, 4.2], [0, 5.9, 6.8], 5),
+        # Glowing cyan vertical LED architectural accent ribs on front facade
+        box([0.32, 17.2, 0.35], [-10.4, 9.3, 7.1], 3, rot=[0, 0, -9]),
+        box([0.32, 17.2, 0.35], [-3.2, 9.3, 7.1], 3, rot=[0, 0, -9]),
+        box([0.32, 17.2, 0.35], [3.2, 9.3, 7.1], 3, rot=[0, 0, 9]),
+        box([0.32, 17.2, 0.35], [10.4, 9.3, 7.1], 3, rot=[0, 0, 9]),
+        # Illuminated WTP crown fascia sign on sky-bridge
+        box([7.8, 1.35, 0.40], [0, 12.2, 4.55], 4),
+        box([8.2, 0.24, 0.48], [0, 13.0, 4.55], 3),
+        # Rooftop glass dome accent
+        lathe([[3.2, 0.0], [3.0, 0.8], [2.1, 1.7], [0.8, 2.3], [0.0, 2.5]], [0, 14.2, 0], 0, seg=12),
     ]
     created.append(write_recipe(
-        "handmade_p5w19.bldg.temple_shrine_1f.a", "Jaipur Sandstone Mandir Shrine",
-        ["building", "heritage", "temple", "shrine", "class:detail"],
-        shrine_mats,
+        "handmade_p5w19.landmark.wtp_twin_wing.a", "World Trade Park Iconic Twin-Wing Mall",
+        ["building", "landmark", "mall", "wtp", "class:hero"],
+        wtp_mats,
         [
-            {"name": "pink_sandstone", "partColors": ["#c87862", "#f4efe6", "#e0a63a", "#ffcf74", "#c8442c"]},
-            {"name": "marble_white", "partColors": ["#efeae0", "#f8f6f0", "#e6b042", "#ffd680", "#d45a32"]},
-            {"name": "ochre_sandstone", "partColors": ["#d49a6a", "#f2ece2", "#dda236", "#ffcf74", "#c44028"]},
+            {"name": "wtp_sapphire", "partColors": [x["color"] for x in wtp_mats]},
+            {"name": "wtp_twilight", "partColors": ["#d6ecff", "#dde4ec", "#c4ccd4", "#58e0ff", "#ffd468", "#1e2630"]},
+            {"name": "wtp_gold_accent", "partColors": ["#e8f2fc", "#eee6d8", "#d0c8bc", "#ffdc78", "#ffe494", "#28282c"]},
         ],
-        shrine_parts,
+        wtp_parts,
+        notes="Hero landmark: iconic World Trade Park (WTP) slanted twin blue-glass wings & sky-bridge in Malviya Nagar (c15_17).",
     ))
 
-    # --- 12 STREETSCAPE, GROUND & LANDMARK RECIPES ---
-    # 25. Kota Plaza
-    kota_mats = [
-        m("#6c7c72", "theme/stone_kota_green_polished", 0.62, 0.05),
-        m("#c67c68", "theme/stone_sandstone_pink_carved", 0.84, 0.0),
+    # 2. Gaurav Tower (GT) Grand Jaipur Sandstone Plaza & Archway (c15_17)
+    gt_mats = [
+        m("#f4e2d4", "handmade_p5w19/jaipur_pink_ashlar", 0.80, 0.0),      # 0: Jaipur pink sandstone
+        m("#f8f2e8", "theme/plaster_lime_white_fresh", 0.74, 0.0),         # 1: white marble/lime trim
+        m("#e6f2ff", "handmade_p5w19/glass_curtain_wtp", 0.14, 0.35),      # 2: retail atrium glass
+        m("#ffe086", "handmade_p5w19/sign_bazaar_jaipur", 0.20, 0.0, "#ffbe44", 3.0),  # 3: glowing GT signage
+        m("#c8d0d0", "handmade_p5w19/kota_stone_plaza", 0.58, 0.0),        # 4: plaza floor
+        m("#d8a038", "theme/metal_brass_aged", 0.30, 0.85),                # 5: brass finials
+    ]
+    gt_parts = [
+        box([19.0, 0.65, 13.5], [0, 0.325, 0], 4, uv=[6, 4]),
+        # Main 3-storey Jaipur sandstone shopping block
+        box([17.6, 10.2, 11.4], [0, 5.75, -0.4], 0, uv=[6, 3]),
+        box([18.2, 0.32, 12.0], [0, 4.1, -0.4], 1),
+        box([18.2, 0.32, 12.0], [0, 7.5, -0.4], 1),
+        box([18.4, 0.38, 12.2], [0, 10.95, -0.4], 1),
+        # Central glazed atrium bay + glowing GT marquee
+        box([7.4, 8.8, 1.2], [0, 5.2, 5.3], 2, uv=[3, 3]),
+        box([9.2, 1.35, 0.55], [0, 10.2, 5.95], 3, uv=[3, 1]),
+        # Flanking side glass shopfront bays
+        box([4.2, 3.0, 0.30], [-6.0, 2.25, 5.35], 2, uv=[2, 1]),
+        box([4.2, 3.0, 0.30], [6.0, 2.25, 5.35], 2, uv=[2, 1]),
+        box([4.4, 0.72, 0.32], [-6.0, 4.1, 5.50], 3, uv=[2, 1]),
+        box([4.4, 0.72, 0.32], [6.0, 4.1, 5.50], 3, uv=[2, 1]),
+        # Twin corner octagonal sandstone chhatri towers
+        box([3.0, 12.4, 3.0], [-7.8, 6.85, 4.4], 0, uv=[2, 4]),
+        box([3.0, 12.4, 3.0], [7.8, 6.85, 4.4], 0, uv=[2, 4]),
+        lathe([[1.4, 0.0], [1.45, 0.5], [1.0, 1.2], [0.3, 1.7], [0.0, 2.1]], [-7.8, 13.1, 4.4], 1, seg=10),
+        lathe([[1.4, 0.0], [1.45, 0.5], [1.0, 1.2], [0.3, 1.7], [0.0, 2.1]], [7.8, 13.1, 4.4], 1, seg=10),
+        # Central clock/sign crown pavilion
+        box([4.6, 2.6, 2.6], [0, 12.3, 4.2], 0, uv=[2, 1]),
+        box([3.6, 1.2, 0.30], [0, 12.4, 5.55], 3),
+        lathe([[1.8, 0.0], [1.85, 0.6], [1.2, 1.4], [0.4, 1.9], [0.0, 2.4]], [0, 13.65, 4.2], 5, seg=10),
     ]
     created.append(write_recipe(
-        "handmade_p5w19.ground.kota_plaza.a", "Kota Stone Courtyard Plaza",
-        ["ground", "plaza", "kota", "class:default"],
-        kota_mats,
+        "handmade_p5w19.landmark.gt_plaza_arch.a", "Gaurav Tower (GT) Jaipur Plaza",
+        ["building", "landmark", "mall", "gt", "class:hero"],
+        gt_mats,
         [
-            {"name": "kota_green", "partColors": ["#6c7c72", "#c67c68"]},
-            {"name": "kota_brown", "partColors": ["#8c7666", "#c67c68"]},
-            {"name": "sandstone_cobble", "partColors": ["#b98572", "#9e6856"]},
+            {"name": "gt_pink_classic", "partColors": [x["color"] for x in gt_mats]},
+            {"name": "gt_sandstone_gold", "partColors": ["#ecd2b0", "#f8f2e8", "#e2f0fc", "#ffe490", "#c8d0d0", "#e0a838"]},
+            {"name": "gt_festive_night", "partColors": ["#f0dcd2", "#ffffff", "#d8ecff", "#ffdf78", "#c8d0d0", "#e8b440"]},
         ],
-        [
-            box([12.0, 0.34, 12.0], [0, 0.17, 0], 1),
-            box([11.2, 0.38, 11.2], [0, 0.19, 0], 0),
-        ],
+        gt_parts,
+        notes="Hero landmark: Gaurav Tower (GT) Jaipur sandstone plaza with twin corner chhatris & illuminated crown (c15_17).",
     ))
 
-    # 26. Interlocking Paver Apron / Footpath
-    paver_mats = [
-        m("#b56c58", "theme/brick_herringbone_paving", 0.86, 0.0),
-        m("#c8c2b6", "theme/concrete_precast_clean", 0.84, 0.0),
+    # 3. Shri Kali Mata Mandir — 5-Tier Nagara Shikhara & Pillared Mandapa (c14_16 at 1621.1, 2471.6)
+    tem_mats = [
+        m("#f2dad0", "handmade_p5w19/sandstone_carved_plinth", 0.82, 0.0),  # 0: Dholpur pink sandstone
+        m("#f8f4ec", "theme/stone_marble_white_honed", 0.45, 0.0),          # 1: Makrana white marble
+        m("#f0c696", "handmade_p5w19/ochre_plaster_worn", 0.78, 0.0),       # 2: carved sandstone ochre
+        m("#e6aa34", "theme/metal_brass_aged", 0.25, 0.88),                 # 3: gilded brass kalash/trishul
+        m("#ffde84", None, 0.18, 0.0, "#ff9824", 3.4),                      # 4: warm glowing garbhagriha sanctum
+        m("#e85820", "theme/fabric_striped_marigold_pink", 0.88, 0.0),               # 5: saffron dhwaja temple flag
+    ]
+    tem_parts = [
+        # Elevated red-sandstone Jagati plinth + broad entrance stairs
+        box([14.4, 1.35, 14.4], [0, 0.675, 0], 0, uv=[5, 1]),
+        box([14.8, 0.18, 14.8], [0, 1.40, 0], 1),
+        box([5.2, 0.90, 1.4], [0, 0.45, 7.6], 1),
+        box([5.2, 0.45, 0.9], [0, 0.225, 8.5], 0),
+        # Garbhagriha sanctum hall (rear) with glowing darshan doorway
+        box([7.6, 5.2, 7.6], [0, 4.0, -2.0], 0, uv=[3, 2]),
+        box([2.6, 3.2, 0.4], [0, 3.1, 1.85], 4),
+        # 5-tier stepped Nagara Shikhara tower above Garbhagriha
+        box([6.6, 1.8, 6.6], [0, 7.5, -2.0], 2, uv=[3, 1]),
+        box([5.4, 1.8, 5.4], [0, 9.3, -2.0], 0, uv=[3, 1]),
+        box([4.2, 1.7, 4.2], [0, 11.05, -2.0], 2, uv=[2, 1]),
+        box([3.0, 1.5, 3.0], [0, 12.65, -2.0], 0, uv=[2, 1]),
+        box([2.0, 1.1, 2.0], [0, 13.95, -2.0], 1),
+        # Carved Amalaka disk + Golden Kalash + Trishul spire (lathe!)
+        lathe([[1.35, 0.0], [1.45, 0.35], [1.10, 0.65], [0.55, 0.85], [0.78, 1.25], [0.35, 1.75], [0.12, 2.2], [0.0, 3.1]], [0, 14.5, -2.0], 3, seg=12),
+        # 4 Corner Urushringa miniature shikhara turrets
+        cone(1.05, 2.8, [-3.0, 8.0, -5.0], 2, seg=6),
+        cone(1.05, 2.8, [3.0, 8.0, -5.0], 2, seg=6),
+        cone(1.05, 2.8, [-3.0, 8.0, 1.0], 2, seg=6),
+        cone(1.05, 2.8, [3.0, 8.0, 1.0], 2, seg=6),
+        # Open pillared Mandapa assembly pavilion (front)
+        cyl(0.26, 4.0, [-3.4, 3.45, 5.6], 1, seg=8),
+        cyl(0.26, 4.0, [3.4, 3.45, 5.6], 1, seg=8),
+        cyl(0.26, 4.0, [-1.4, 3.45, 5.6], 1, seg=8),
+        cyl(0.26, 4.0, [1.4, 3.45, 5.6], 1, seg=8),
+        cyl(0.26, 4.0, [-3.4, 3.45, 2.6], 1, seg=8),
+        cyl(0.26, 4.0, [3.4, 3.45, 2.6], 1, seg=8),
+        box([8.4, 0.45, 5.2], [0, 5.65, 4.1], 0, uv=[4, 1]),
+        box([8.8, 0.20, 5.6], [0, 5.95, 4.1], 1),
+        # Stepped pyramidal Mandapa Samvarana roof
+        box([6.4, 1.0, 3.8], [0, 6.55, 4.1], 2),
+        box([4.4, 0.9, 2.6], [0, 7.50, 4.1], 1),
+        cone(1.4, 1.6, [0, 8.75, 4.1], 3, seg=8),
+        # Tall Dhwaja Stambha flagpole with saffron flag
+        cyl(0.08, 6.5, [5.4, 4.7, 5.6], 3, seg=6),
+        box([1.8, 0.95, 0.08], [6.3, 7.3, 5.6], 5),
+        # Perimeter dwarf compound parapet walls
+        box([14.4, 1.05, 0.35], [0, 2.0, -7.0], 0, uv=[6, 1]),
+        box([0.35, 1.05, 14.0], [-7.0, 2.0, 0], 0, uv=[6, 1]),
+        box([0.35, 1.05, 14.0], [7.0, 2.0, 0], 0, uv=[6, 1]),
     ]
     created.append(write_recipe(
-        "handmade_p5w19.ground.paver_apron.a", "Interlocking Paver Footpath Apron",
-        ["ground", "paver", "footpath", "class:default"],
-        paver_mats,
+        "handmade_p5w19.landmark.kali_mata_mandir.a", "Shri Kali Mata Mandir Nagara Shikhara",
+        ["building", "landmark", "heritage", "temple", "class:hero"],
+        tem_mats,
         [
-            {"name": "terracotta_paver", "partColors": ["#b56c58", "#c8c2b6"]},
-            {"name": "grey_interlock", "partColors": ["#8d8f90", "#d0cac0"]},
-            {"name": "sandstone_apron", "partColors": ["#c6846e", "#b07462"]},
+            {"name": "dholpur_pink", "partColors": [x["color"] for x in tem_mats]},
+            {"name": "makrana_marble", "partColors": ["#f4efe8", "#ffffff", "#e8d6bc", "#e8b038", "#ffe490", "#e85820"]},
+            {"name": "sandstone_ochre", "partColors": ["#e2b68a", "#f8f4ec", "#d89c68", "#e6aa34", "#ffde84", "#d84422"]},
         ],
-        [
-            box([8.0, 0.22, 3.6], [0, 0.11, 0], 0),
-            box([8.0, 0.28, 0.34], [0, 0.14, 1.82], 1),
-        ],
+        tem_parts,
+        notes="Hero landmark: Shri Kali Mata Mandir (c14_16) with 5-tier Nagara shikhara, amalaka, golden kalash, pillared mandapa & saffron dhwaja.",
     ))
 
-    # 27. Dressed Sandstone Retaining Wall
-    rw_mats = [
-        m("#bd7460", "theme/stone_sandstone_pink_carved", 0.88, 0.0),
-        m("#d8b69e", "theme/stone_sandstone_pink_raw", 0.84, 0.0),
+    # 4. Behlol Khan Masjid — Makrana Onion Dome, Pishtaq Iwan & 4 Minarets (c15_15 at 2286.2, 2020.0)
+    msq_mats = [
+        m("#f8f6f0", "theme/stone_marble_white_honed", 0.42, 0.0),         # 0: Makrana white marble
+        m("#f0dcd2", "handmade_p5w19/jaipur_pink_ashlar", 0.80, 0.0),      # 1: Jaipur pink sandstone pishtaq
+        m("#f4e8dc", "handmade_p5w19/jali_sandstone", 0.84, 0.0),          # 2: carved sandstone jali screens
+        m("#e4ac34", "theme/metal_brass_aged", 0.24, 0.90),                # 3: gilded crescent finials
+        m("#ffe498", None, 0.20, 0.0, "#ffbe48", 2.8),                     # 4: warm glowing prayer hall interior
+        m("#3c8ca8", "handmade_p5w19/glass_curtain_wtp", 0.12, 0.15),      # 5: central ablution hauz water pool
+    ]
+    msq_parts = [
+        # Paved Makrana sahn courtyard plinth (16 x 16m)
+        box([16.0, 0.85, 16.0], [0, 0.425, 0], 0, uv=[6, 6]),
+        # Central ablution Hauz water tank in courtyard
+        box([3.4, 0.45, 3.4], [0, 1.08, 3.6], 1),
+        box([2.8, 0.48, 2.8], [0, 1.10, 3.6], 5),
+        # Main Prayer Hall (rear) + glowing arched iwan niches
+        box([13.2, 6.4, 6.8], [0, 4.05, -3.6], 0, uv=[5, 2]),
+        box([4.2, 5.2, 0.45], [0, 3.45, -0.1], 4),
+        box([2.4, 3.8, 0.40], [-4.2, 2.75, -0.1], 4),
+        box([2.4, 3.8, 0.40], [4.2, 2.75, -0.1], 4),
+        # Grand Jaipur-pink Pishtaq central portal rising above roofline
+        box([5.8, 8.4, 1.2], [0, 5.05, -0.2], 1, uv=[2, 3]),
+        box([6.2, 0.32, 1.45], [0, 9.35, -0.2], 0),
+        # Iconic Makrana-white Onion Dome (lathe!) + gilded crescent spire
+        lathe([
+            [3.2, 0.0], [3.55, 0.8], [3.65, 1.6], [3.2, 2.6], [2.2, 3.5], [1.0, 4.2], [0.25, 4.6], [0.0, 4.9]
+        ], [0, 7.25, -3.6], 0, seg=14),
+        cyl(0.08, 1.35, [0, 12.6, -3.6], 3, seg=6),
+        sphere(0.28, [0, 12.2, -3.6], 3, seg=8),
+        # Twin flanking smaller cupolas
+        lathe([[1.45, 0.0], [1.60, 0.45], [1.30, 1.05], [0.55, 1.6], [0.0, 2.0]], [-4.6, 7.25, -3.6], 0, seg=10),
+        lathe([[1.45, 0.0], [1.60, 0.45], [1.30, 1.05], [0.55, 1.6], [0.0, 2.0]], [4.6, 7.25, -3.6], 0, seg=10),
+        # 4 Corner Minarets (base -> shaft -> balcony -> domed chhatri -> gold finial)
+    ]
+    for mx, mz, mh in ((-7.2, -7.0, 11.2), (7.2, -7.0, 11.2), (-7.2, 7.0, 12.6), (7.2, 7.0, 12.6)):
+        msq_parts.append(box([1.35, 1.6, 1.35], [mx, 1.65, mz], 1))
+        msq_parts.append(cyl(0.48, mh - 2.6, [mx, 2.45 + (mh - 2.6) * 0.5, mz], 0, seg=8, rTop=0.38))
+        msq_parts.append(cyl(0.76, 0.28, [mx, mh - 0.1, mz], 1, seg=8))
+        msq_parts.append(lathe([[0.58, 0.0], [0.62, 0.35], [0.35, 0.85], [0.0, 1.35]], [mx, mh + 0.05, mz], 0, seg=8))
+        msq_parts.append(sphere(0.16, [mx, mh + 1.48, mz], 3, seg=6))
+    # Carved sandstone jali courtyard perimeter walls
+    msq_parts.append(box([0.35, 2.2, 13.0], [-7.6, 1.95, 0], 2, uv=[6, 1]))
+    msq_parts.append(box([0.35, 2.2, 13.0], [7.6, 1.95, 0], 2, uv=[6, 1]))
+    msq_parts.append(box([5.0, 2.2, 0.35], [-4.8, 1.95, 7.6], 2, uv=[3, 1]))
+    msq_parts.append(box([5.0, 2.2, 0.35], [4.8, 1.95, 7.6], 2, uv=[3, 1]))
+
+    created.append(write_recipe(
+        "handmade_p5w19.landmark.behlol_masjid.a", "Behlol Khan Masjid & Twin Minarets",
+        ["building", "landmark", "heritage", "mosque", "class:hero"],
+        msq_mats,
+        [
+            {"name": "makrana_classic", "partColors": [x["color"] for x in msq_mats]},
+            {"name": "jaipur_sandstone", "partColors": ["#f5efe6", "#e4b29e", "#ecd6c4", "#e4ac34", "#ffe498", "#3c8ca8"]},
+            {"name": "cream_heritage", "partColors": ["#f6f2e8", "#e8ccb0", "#f2e2d2", "#e8b43c", "#ffe088", "#38849e"]},
+        ],
+        msq_parts,
+        notes="Hero landmark: Behlol Khan Masjid (c15_15) with Makrana-white onion dome, Jaipur-pink pishtaq, 4 corner minarets, sahn hauz & jali walls.",
+    ))
+
+    # 5. Gopalpura Coaching Hub Hero Tower (6F Glass-Fin + Illuminated Rooftop Hoardings, c14_17)
+    ch_mats = [
+        m("#f2eee6", "handmade_p5w19/modern_stucco_cream", 0.78, 0.0),      # 0: architectural cream precast
+        m("#f0dcd0", "handmade_p5w19/sandstone_carved_plinth", 0.82, 0.0),  # 1: sandstone plinth
+        m("#e6f2ff", "handmade_p5w19/glass_curtain_wtp", 0.12, 0.40),       # 2: blue reflective curtain glass
+        m("#ffffff", "handmade_p5w19/sign_coaching_hub", 0.18, 0.0, "#ffe48a", 3.2),  # 3: glowing coaching billboard
+        m("#ffdf94", "handmade_p5w19/window_lit_warm", 0.22, 0.0, "#ffbc44", 2.4),    # 4: warm glowing classrooms
+        m("#222a34", "theme/metal_wrought_iron_dark", 0.45, 0.78),          # 5: structural steel frames
+    ]
+    ch_parts = [
+        box([19.6, 0.75, 14.6], [0, 0.375, 0], 1, uv=[6, 1]),
+        box([19.0, 19.2, 13.8], [0, 10.35, 0], 0, uv=[6, 6]),
+        # Curtain-wall glass strips across all 4 faces
+        box([17.4, 15.0, 0.25], [0, 11.8, 6.98], 2, uv=[6, 5]),
+        box([17.4, 14.5, 0.22], [0, 11.8, -6.98], 2, uv=[6, 5]),
+        box([0.24, 14.5, 12.0], [9.58, 11.8, 0], 2, uv=[4, 5]),
+        box([0.24, 14.5, 12.0], [-9.58, 11.8, 0], 2, uv=[4, 5]),
+        # Warm lit classroom bands
+        box([16.8, 2.2, 0.30], [0, 7.6, 7.0], 4, uv=[6, 1]),
+        box([16.8, 2.2, 0.30], [0, 14.0, 7.0], 4, uv=[6, 1]),
+        # Ground-floor triple-height coaching reception & entrance canopy
+        box([16.2, 3.6, 0.28], [0, 2.55, 7.0], 4, uv=[5, 1]),
+        box([10.5, 0.28, 2.4], [0, 4.5, 8.1], 5),
+        box([17.6, 1.15, 0.40], [0, 4.95, 7.15], 3, uv=[4, 1]),
+        # Dramatic vertical sandstone/cream architectural fins on front
+    ]
+    for fx in (-8.2, -4.1, 0.0, 4.1, 8.2):
+        ch_parts.append(box([0.48, 18.8, 0.85], [fx, 10.4, 7.15], 0))
+    # Horizontal slab ledges
+    for fy in (7.0, 10.2, 13.4, 16.6, 19.95):
+        ch_parts.append(box([19.6, 0.28, 14.4], [0, fy, 0], 0))
+    # Monumental illuminated rooftop coaching hoardings (front + side!)
+    ch_parts.append(box([15.6, 3.4, 0.38], [0, 22.0, 6.4], 3, uv=[3, 1]))
+    ch_parts.append(box([0.38, 3.2, 10.2], [9.1, 21.9, 0], 3, uv=[2, 1]))
+    ch_parts.append(box([0.22, 3.8, 0.22], [-7.2, 21.8, 6.1], 5))
+    ch_parts.append(box([0.22, 3.8, 0.22], [7.2, 21.8, 6.1], 5))
+    ch_parts.append(box([0.22, 3.8, 0.22], [0.0, 21.8, 6.1], 5))
+
+    created.append(write_recipe(
+        "handmade_p5w19.landmark.coaching_hub_hero.a", "Gopalpura Coaching Hub Flagship Tower",
+        ["building", "landmark", "coaching", "commercial", "class:hero"],
+        ch_mats,
+        [
+            {"name": "gopalpura_navy", "partColors": [x["color"] for x in ch_mats]},
+            {"name": "modern_glass", "partColors": ["#e6eef2", "#d8d4cc", "#dcf0ff", "#ffffff", "#ffe6a0", "#222a34"]},
+            {"name": "jaipur_ochre", "partColors": ["#efe0c8", "#e8c4b0", "#e2f0fa", "#fff8dc", "#ffdf94", "#26282e"]},
+        ],
+        ch_parts,
+        notes="Hero landmark: 6-storey Gopalpura Bypass Coaching Hub flagship tower with vertical fins & illuminated rooftop hoardings (c14_17).",
+    ))
+
+    return created
+
+
+def build_ground_kit():
+    """Author 4 ground-reshaping paving & boundary recipes to eliminate barren dirt verges."""
+    created = []
+
+    # 1. Interlocking Red-Grey Footpath Sidewalk Slab with Dholpur Kerb (6m x 3m)
+    sw_mats = [
+        m("#f4eee8", "handmade_p5w19/paver_interlock", 0.88, 0.0),
+        m("#e8d4c8", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
     ]
     created.append(write_recipe(
-        "handmade_p5w19.ground.retaining_wall.a", "Pink Sandstone Retaining Wall",
-        ["ground", "wall", "retaining", "class:default"],
-        rw_mats,
+        "handmade_p5w19.ground.sidewalk_paver_6m.a", "Jaipur Interlocking Paver Sidewalk 6m",
+        ["ground", "footpath", "roads", "class:default"],
+        sw_mats,
         [
-            {"name": "pink_sandstone", "partColors": ["#bd7460", "#d8b69e"]},
-            {"name": "grey_granite", "partColors": ["#787a7c", "#9c9ea0"]},
-            {"name": "ochre_stone", "partColors": ["#c4926a", "#dec09e"]},
+            {"name": "red_grey_paver", "partColors": ["#f4eee8", "#e8d4c8"]},
+            {"name": "kota_border", "partColors": ["#dfe4df", "#d8d0c4"]},
+            {"name": "terracotta_warm", "partColors": ["#f2dfd6", "#d49888"]},
         ],
         [
-            box([10.0, 1.55, 0.56], [0, 0.775, 0], 0),
-            box([10.2, 0.18, 0.68], [0, 1.62, 0], 1),
-            box([0.65, 1.75, 0.68], [-4.8, 0.875, 0], 1),
-            box([0.65, 1.75, 0.68], [4.8, 0.875, 0], 1),
+            box([6.0, 0.16, 2.7], [0, 0.08, 0], 0, uv=[4, 2]),
+            box([6.0, 0.22, 0.28], [0, 0.11, 1.44], 1, uv=[4, 1]),
         ],
     ))
 
-    # 28. Jaipur Pink-Sandstone Ceremonial Bazaar Arch
+    # 2. Polished Kota Stone Plaza Apron (8m x 8m)
+    kz_mats = [
+        m("#eef2ee", "handmade_p5w19/kota_stone_plaza", 0.62, 0.0),
+        m("#ebd6c8", "handmade_p5w19/sandstone_carved_plinth", 0.84, 0.0),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.ground.plaza_kota_8m.a", "Kota Stone Commercial Plaza Apron 8m",
+        ["ground", "plaza", "footpath", "class:default"],
+        kz_mats,
+        [
+            {"name": "kota_green_grey", "partColors": ["#eef2ee", "#ebd6c8"]},
+            {"name": "sandstone_warm", "partColors": ["#f0dfd2", "#d69482"]},
+            {"name": "modern_granite", "partColors": ["#dadce0", "#b8bcc2"]},
+        ],
+        [
+            box([7.8, 0.14, 7.8], [0, 0.07, 0], 0, uv=[4, 4]),
+            box([8.0, 0.18, 0.24], [0, 0.09, 3.88], 1, uv=[4, 1]),
+            box([8.0, 0.18, 0.24], [0, 0.09, -3.88], 1, uv=[4, 1]),
+        ],
+    ))
+
+    # 3. Jaipur Residential/Institutional Compound Boundary Wall with Pillars & Iron Grill (6m)
+    cw_mats = [
+        m("#f4ece2", "handmade_p5w19/modern_stucco_cream", 0.84, 0.0),
+        m("#ecd6ca", "handmade_p5w19/sandstone_carved_plinth", 0.86, 0.0),
+        m("#242830", "theme/metal_wrought_iron_dark", 0.50, 0.76),
+        m("#f6f2ea", "theme/plaster_lime_white_fresh", 0.78, 0.0),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.ground.compound_wall_6m.a", "Jaipur Compound Boundary Wall 6m",
+        ["ground", "walls_gates", "boundary", "class:default"],
+        cw_mats,
+        [
+            {"name": "jaipur_pink_wall", "partColors": ["#e8b8a8", "#ecd6ca", "#242830", "#f6f2ea"]},
+            {"name": "malviya_cream", "partColors": ["#f4ece2", "#d8c8bc", "#242830", "#f6f2ea"]},
+            {"name": "ochre_colony", "partColors": ["#ecd2a8", "#dfc4b0", "#242830", "#f6f2ea"]},
+        ],
+        [
+            box([6.0, 0.45, 0.38], [0, 0.225, 0], 1, uv=[3, 1]),
+            box([5.4, 1.05, 0.28], [0, 0.975, 0], 0, uv=[3, 1]),
+            box([5.4, 0.12, 0.34], [0, 1.54, 0], 3),
+            # End pillars with caps
+            box([0.52, 2.05, 0.52], [-2.74, 1.025, 0], 1),
+            box([0.52, 2.05, 0.52], [2.74, 1.025, 0], 1),
+            box([0.64, 0.14, 0.64], [-2.74, 2.10, 0], 3),
+            box([0.64, 0.14, 0.64], [2.74, 2.10, 0], 3),
+            # Top wrought-iron security grill
+            box([4.9, 0.06, 0.06], [0, 2.02, 0], 2),
+            box([4.9, 0.06, 0.06], [0, 1.72, 0], 2),
+            box([0.05, 0.48, 0.05], [-1.6, 1.82, 0], 2),
+            box([0.05, 0.48, 0.05], [0.0, 1.82, 0], 2),
+            box([0.05, 0.48, 0.05], [1.6, 1.82, 0], 2),
+        ],
+    ))
+
+    # 4. Bougainvillea Kerbside Planter Bed (4m)
+    bp_mats = [
+        m("#ebd6c8", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+        m("#386c36", "theme/plaster_mint_civil", 0.90, 0.0),
+        m("#d83878", "theme/fabric_striped_marigold_pink", 0.88, 0.0),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.ground.bougainvillea_planter_4m.a", "Bougainvillea Sandstone Boulevard Planter",
+        ["ground", "vegetation", "planter", "class:vegetation"],
+        bp_mats,
+        [
+            {"name": "magenta_pink", "partColors": ["#ebd6c8", "#386c36", "#d83878"]},
+            {"name": "saffron_orange", "partColors": ["#ebd6c8", "#3d7238", "#e87c24"]},
+            {"name": "marigold_gold", "partColors": ["#d8d2c8", "#366834", "#f0b424"]},
+        ],
+        [
+            box([4.0, 0.52, 1.25], [0, 0.26, 0], 0, uv=[3, 1]),
+            sphere(0.62, [-1.15, 0.78, 0], 1, seg=6),
+            sphere(0.68, [0.0, 0.84, 0], 1, seg=6),
+            sphere(0.60, [1.15, 0.76, 0], 1, seg=6),
+            sphere(0.32, [-0.85, 1.12, 0.18], 2, seg=6),
+            sphere(0.35, [0.20, 1.18, -0.12], 2, seg=6),
+            sphere(0.30, [1.05, 1.08, 0.14], 2, seg=6),
+        ],
+    ))
+
+    return created
+
+
+def main():
+    created = []
+
+    # 24 upgraded articulated buildings (preserving all 24 existing IDs!)
+    specs = [
+        # (id, label, w, d, floors, floor_h, shop, corner, balc, glass, mumty, ind, chhatri, hosp, jharokha, wall_tex, sign_tex, wall_hex)
+        ("handmade_p5w19.bldg.bazaar_shophouse_2f.a", "Jaipur Bazaar Shophouse 2F", 9.0, 8.0, 2, 3.2, True, False, True, False, True, False, False, False, True, "handmade_p5w19/jaipur_pink_ashlar", "handmade_p5w19/sign_bazaar_jaipur", "#f6e6dc"),
+        ("handmade_p5w19.bldg.bazaar_shophouse_3f.a", "Jaipur Bazaar Shophouse 3F", 10.0, 8.5, 3, 3.15, True, False, True, False, True, False, False, False, True, "handmade_p5w19/jaipur_pink_ashlar", "handmade_p5w19/sign_bazaar_jaipur", "#f4e2d8"),
+        ("handmade_p5w19.bldg.bazaar_shophouse_4f.a", "Jaipur Bazaar Shophouse 4F", 11.0, 9.0, 4, 3.10, True, False, True, False, True, False, False, False, False, "handmade_p5w19/ochre_plaster_worn", "handmade_p5w19/sign_bazaar_jaipur", "#f6ead8"),
+        ("handmade_p5w19.bldg.corner_plaza_3f.a", "Corner Commercial Plaza 3F", 12.0, 11.0, 3, 3.25, True, True, True, False, True, False, True, False, False, "handmade_p5w19/jaipur_pink_ashlar", "handmade_p5w19/sign_bazaar_jaipur", "#f6e8de"),
+        ("handmade_p5w19.bldg.corner_plaza_4f.a", "Corner Commercial Plaza 4F", 13.5, 11.5, 4, 3.20, True, True, True, True, True, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_coaching_hub", "#f4efe6"),
+        ("handmade_p5w19.bldg.coaching_tower_5f.a", "Gopalpura Coaching Tower 5F", 15.0, 12.0, 5, 3.25, True, True, False, True, True, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_coaching_hub", "#f2eee6"),
+        ("handmade_p5w19.bldg.coaching_tower_6f.a", "Gopalpura Coaching Tower 6F", 17.0, 13.0, 6, 3.25, True, True, False, True, True, False, False, False, False, "handmade_p5w19/modern_stucco_mint", "handmade_p5w19/sign_coaching_hub", "#eaf2ee"),
+        ("handmade_p5w19.bldg.showroom_glass_3f.a", "Tonk Rd Glass Auto Showroom 3F", 14.0, 11.5, 3, 3.45, True, True, False, True, False, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_coaching_hub", "#f0f2f4"),
+        ("handmade_p5w19.bldg.wtp_mall_wing.a", "WTP Modern Glass Mall Wing", 20.0, 15.0, 5, 3.50, True, True, False, True, False, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_coaching_hub", "#eef2f6"),
+        ("handmade_p5w19.bldg.gt_bazaar_block.a", "Gaurav Tower Commercial Block", 16.0, 12.5, 4, 3.30, True, True, True, False, True, False, True, False, False, "handmade_p5w19/jaipur_pink_ashlar", "handmade_p5w19/sign_bazaar_jaipur", "#f6e4d8"),
+        ("handmade_p5w19.bldg.malviya_kothi_2f.a", "Malviya Nagar Plotted Kothi 2F", 11.0, 10.0, 2, 3.25, False, False, True, False, True, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_bazaar_jaipur", "#f8f2e8"),
+        ("handmade_p5w19.bldg.malviya_kothi_3f.a", "Malviya Nagar Plotted Kothi 3F", 12.0, 10.5, 3, 3.20, False, False, True, False, True, False, False, False, False, "handmade_p5w19/modern_stucco_mint", "handmade_p5w19/sign_bazaar_jaipur", "#eef6f0"),
+        ("handmade_p5w19.bldg.apartment_4f.a", "Malviya Builder Apartment 4F", 14.0, 11.5, 4, 3.10, False, False, True, False, True, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_bazaar_jaipur", "#f6f0e4"),
+        ("handmade_p5w19.bldg.apartment_5f.a", "Malviya Builder Apartment 5F", 15.5, 12.0, 5, 3.05, False, False, True, False, True, False, False, False, False, "handmade_p5w19/ochre_plaster_worn", "handmade_p5w19/sign_bazaar_jaipur", "#f6ead8"),
+        ("handmade_p5w19.bldg.apartment_6f.a", "Malviya High-Rise Apartment 6F", 17.5, 13.0, 6, 3.05, False, False, True, False, True, False, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_bazaar_jaipur", "#f2eee6"),
+        ("handmade_p5w19.bldg.sector_house_2f.a", "Jaipur Sector House 2F", 8.5, 8.0, 2, 3.10, False, False, True, False, True, False, False, False, False, "handmade_p5w19/ochre_plaster_worn", "handmade_p5w19/sign_bazaar_jaipur", "#f4e6d2"),
+        ("handmade_p5w19.bldg.sector_house_3f.a", "Jaipur Sector House 3F", 9.0, 8.5, 3, 3.05, False, False, True, False, True, False, False, False, False, "handmade_p5w19/modern_stucco_mint", "handmade_p5w19/sign_bazaar_jaipur", "#ecf4ee"),
+        ("handmade_p5w19.bldg.heritage_haveli_2f.a", "Sanganeri Heritage Haveli 2F", 12.0, 10.0, 2, 3.40, True, False, True, False, False, False, True, False, True, "handmade_p5w19/jaipur_pink_ashlar", "handmade_p5w19/sign_bazaar_jaipur", "#f6e4da"),
+        ("handmade_p5w19.bldg.hospital_block.a", "Jaipur Multi-Specialty Hospital", 18.0, 13.5, 4, 3.35, False, False, False, True, True, False, False, True, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_coaching_hub", "#f6f8fa"),
+        ("handmade_p5w19.bldg.school_campus_3f.a", "Institutional Campus Block 3F", 18.5, 12.0, 3, 3.30, False, False, False, False, True, False, True, False, False, "handmade_p5w19/brick_lakhori_warm", "handmade_p5w19/sign_coaching_hub", "#f4e2d6"),
+        ("handmade_p5w19.bldg.industrial_shed.a", "Malviya Industrial Factory Shed", 15.0, 11.5, 1, 5.20, False, False, False, False, False, True, False, False, False, "handmade_p5w19/modern_stucco_cream", "handmade_p5w19/sign_bazaar_jaipur", "#dfe4e8"),
+        ("handmade_p5w19.bldg.industrial_factory_2f.a", "Malviya Industrial Block 2F", 16.5, 12.0, 2, 3.60, False, False, False, False, False, True, False, False, False, "handmade_p5w19/brick_lakhori_warm", "handmade_p5w19/sign_bazaar_jaipur", "#e8dcd4"),
+        ("handmade_p5w19.bldg.kiosk_shop_1f.a", "Jaipur Kirana & Dairy Kiosk 1F", 5.2, 4.8, 1, 3.20, True, False, False, False, False, False, False, False, False, "handmade_p5w19/jaipur_pink_ashlar", "handmade_p5w19/sign_bazaar_jaipur", "#f6e6dc"),
+        ("handmade_p5w19.bldg.temple_shrine_1f.a", "Neighborhood Marble & Sandstone Shrine", 5.5, 5.5, 1, 3.10, False, False, False, False, False, False, True, False, False, "handmade_p5w19/sandstone_carved_plinth", "handmade_p5w19/sign_bazaar_jaipur", "#f6e4da"),
+    ]
+
+    for (rid, label, w, d, fl, fh, shop, corner, balc, glass, mumty, ind, chhatri, hosp, jhar, wtex, stex, whex) in specs:
+        gtex = "handmade_p5w19/glass_curtain_wtp" if glass else "handmade_p5w19/glass_window_mullion"
+        mats = v4_bldg_mats(
+            wall_hex=whex, wall_tex=wtex,
+            glass_tex=gtex, sign_tex=stex,
+        )
+        variants = v4_bldg_variants(
+            mats,
+            "#eff4f2", "#e2dcd4", "#2e6ca4", "#f0f6ff",
+            "#f6e4c8", "#e8c4ae", "#d87a2c", "#fff0cc",
+        )
+        parts = build_v4_building(
+            w, d, fl, fh,
+            shopfront=shop, corner=corner, balconies=balc,
+            glass_bay=glass, roof_mumty=mumty, industrial=ind,
+            heritage_chhatri=chhatri, hospital_cross=hosp, jharokha=jhar,
+        )
+        created.append(write_recipe(rid, label, ["building", "architecture", "class:detail"], mats, variants, parts))
+
+    # 3 retaining walls (25..27) upgraded with custom carved sandstone & Kota textures
+    for idx_rw, (rid, label, rw, rh) in enumerate([
+        ("handmade_p5w19.retaining.sandstone_10m.a", "Sandstone Slope Retaining Wall 10m", 10.0, 2.2),
+        ("handmade_p5w19.retaining.sandstone_6m.a", "Sandstone Slope Retaining Wall 6m", 6.0, 1.8),
+        ("handmade_p5w19.retaining.concrete_8m.a", "Concrete & Sandstone Retaining Wall 8m", 8.0, 2.4),
+    ]):
+        rw_mats = [
+            m("#efd8cc", "handmade_p5w19/sandstone_carved_plinth", 0.86, 0.0),
+            m("#f4efe6", "theme/plaster_lime_white_fresh", 0.78, 0.0),
+            m("#c6cac6", "handmade_p5w19/kota_stone_plaza", 0.76, 0.0),
+        ]
+        rw_parts = [
+            box([rw, rh, 0.72], [0, rh * 0.5, 0], 0 if idx_rw < 2 else 2, uv=[max(2, round(rw / 2.2)), 1]),
+            box([rw + 0.16, 0.18, 0.88], [0, rh + 0.09, 0], 1),
+            box([0.62, rh + 0.28, 0.92], [-rw * 0.45, (rh + 0.28) * 0.5, 0], 0),
+            box([0.62, rh + 0.28, 0.92], [rw * 0.45, (rh + 0.28) * 0.5, 0], 0),
+        ]
+        created.append(write_recipe(
+            rid, label, ["retaining", "ground", "walls_gates", "class:default"],
+            rw_mats,
+            [
+                {"name": "pink_sandstone", "partColors": ["#efd8cc", "#f4efe6", "#c6cac6"]},
+                {"name": "ochre_stone", "partColors": ["#e8ccb0", "#f4efe6", "#c6cac6"]},
+                {"name": "modern_concrete", "partColors": ["#d6d4cc", "#f4efe6", "#b8bcb8"]},
+            ],
+            rw_parts,
+        ))
+
+    # 28..36 Streetscape & Civic Props (with ALL rotations fixed to DEGREES + custom textures!)
+    # 28. Ceremonial Jaipur Welcome Arch
     arch_mats = [
-        m("#cc7864", "theme/plaster_jaipur_pink_fresh", 0.82, 0.0),
-        m("#f5f0e6", "theme/plaster_lime_white_fresh", 0.76, 0.0),
-        m("#ffe28c", None, 0.20, 0.0, "#ffc244", 3.4),
-        m("#d8a038", "theme/metal_brass_aged", 0.32, 0.80),
+        m("#f4ddd2", "handmade_p5w19/jaipur_pink_ashlar", 0.80, 0.0),
+        m("#f8f3ea", "theme/plaster_lime_white_fresh", 0.74, 0.0),
+        m("#ffffff", "handmade_p5w19/sign_bazaar_jaipur", 0.18, 0.0, "#ffc244", 3.2),
+        m("#e0a636", "theme/metal_brass_aged", 0.28, 0.85),
     ]
     arch_parts = [
-        box([1.8, 5.4, 1.5], [-5.2, 2.7, 0], 0),
-        box([1.8, 5.4, 1.5], [5.2, 2.7, 0], 0),
-        box([2.05, 0.45, 1.75], [-5.2, 0.225, 0], 1),
-        box([2.05, 0.45, 1.75], [5.2, 0.225, 0], 1),
-        box([12.4, 1.35, 1.35], [0, 5.95, 0], 0),
-        box([12.8, 0.28, 1.55], [0, 6.72, 0], 1),
-        box([8.4, 0.52, 0.24], [0, 5.95, 0.72], 2),
-        box([8.4, 0.52, 0.24], [0, 5.95, -0.72], 2),
-        sphere(0.45, [-5.2, 7.2, 0], 1, seg=8),
-        sphere(0.45, [5.2, 7.2, 0], 1, seg=8),
-        sphere(0.58, [0, 7.35, 0], 3, seg=8),
+        box([1.85, 5.5, 1.55], [-5.2, 2.75, 0], 0, uv=[1, 3]),
+        box([1.85, 5.5, 1.55], [5.2, 2.75, 0], 0, uv=[1, 3]),
+        box([2.15, 0.48, 1.80], [-5.2, 0.24, 0], 1),
+        box([2.15, 0.48, 1.80], [5.2, 0.24, 0], 1),
+        box([12.4, 1.45, 1.38], [0, 6.0, 0], 0, uv=[5, 1]),
+        box([12.9, 0.30, 1.62], [0, 6.82, 0], 1),
+        box([8.6, 0.68, 0.26], [0, 6.0, 0.74], 2, uv=[3, 1]),
+        box([8.6, 0.68, 0.26], [0, 6.0, -0.74], 2, uv=[3, 1]),
+        lathe([[0.62, 0.0], [0.68, 0.25], [0.42, 0.65], [0.0, 0.95]], [-5.2, 6.95, 0], 1, seg=8),
+        lathe([[0.62, 0.0], [0.68, 0.25], [0.42, 0.65], [0.0, 0.95]], [5.2, 6.95, 0], 1, seg=8),
+        lathe([[0.82, 0.0], [0.88, 0.35], [0.52, 0.85], [0.0, 1.30]], [0, 6.95, 0], 3, seg=10),
     ]
     created.append(write_recipe(
         "handmade_p5w19.street.bazaar_arch.a", "Jaipur Pink Ceremonial Welcome Arch",
         ["street", "arch", "landmark", "class:detail"],
         arch_mats,
         [
-            {"name": "jaipur_pink", "partColors": ["#cc7864", "#f5f0e6", "#ffe28c", "#d8a038"]},
-            {"name": "sandstone_ochre", "partColors": ["#d49a6c", "#f6f0e4", "#ffea98", "#d8a038"]},
-            {"name": "modern_white", "partColors": ["#ede7dc", "#c47460", "#cceeff", "#d8a038"]},
+            {"name": "jaipur_pink", "partColors": ["#f4ddd2", "#f8f3ea", "#ffffff", "#e0a636"]},
+            {"name": "sandstone_ochre", "partColors": ["#ead2b4", "#f8f3ea", "#fff6dc", "#e0a636"]},
+            {"name": "modern_white", "partColors": ["#f2ede4", "#d89280", "#e6f6ff", "#e0a636"]},
         ],
         arch_parts,
     ))
 
-    # 29. JCTSL Bus Shelter with glowing light-box
+    # 29. JCTSL Bus Shelter (fixed rot to 5 degrees, Kota base, coaching ad lightbox)
     bus_mats = [
-        m("#2a343d", "theme/metal_wrought_iron_dark", 0.50, 0.75),
-        m("#c84438", "theme/plaster_jaipur_pink_fresh", 0.75, 0.15),
-        m("#eef8ff", None, 0.18, 0.0, "#a8e0ff", 3.0),
-        m("#78746c", "theme/concrete_precast_clean", 0.85, 0.0),
+        m("#2a343d", "theme/metal_wrought_iron_dark", 0.48, 0.76),
+        m("#d2483c", "handmade_p5w19/jaipur_pink_ashlar", 0.76, 0.12),
+        m("#ffffff", "handmade_p5w19/sign_coaching_hub", 0.18, 0.0, "#b8e4ff", 2.8),
+        m("#e2e6e2", "handmade_p5w19/kota_stone_plaza", 0.70, 0.0),
     ]
     bus_parts = [
-        box([6.0, 0.20, 2.2], [0, 0.10, 0], 3),
-        box([0.14, 2.8, 0.14], [-2.7, 1.5, -0.85], 0),
-        box([0.14, 2.8, 0.14], [2.7, 1.5, -0.85], 0),
-        box([0.14, 2.8, 0.14], [0.0, 1.5, -0.85], 0),
-        box([6.2, 0.18, 2.4], [0, 2.95, 0.05], 1, rot=[0.08, 0, 0]),
-        box([5.4, 1.75, 0.16], [0, 1.55, -0.88], 2),
+        box([6.2, 0.22, 2.3], [0, 0.11, 0], 3, uv=[3, 1]),
+        box([0.14, 2.85, 0.14], [-2.75, 1.52, -0.85], 0),
+        box([0.14, 2.85, 0.14], [2.75, 1.52, -0.85], 0),
+        box([0.14, 2.85, 0.14], [0.0, 1.52, -0.85], 0),
+        box([6.3, 0.18, 2.45], [0, 2.98, 0.05], 1, rot=[5, 0, 0]),
+        box([5.4, 1.75, 0.16], [0, 1.55, -0.88], 2, uv=[2, 1]),
         box([3.8, 0.12, 0.52], [-0.4, 0.58, -0.32], 0),
         box([0.12, 0.45, 0.44], [-1.9, 0.34, -0.32], 0),
         box([0.12, 0.45, 0.44], [1.1, 0.34, -0.32], 0),
@@ -601,54 +913,53 @@ def main():
         ["street", "transit", "bus_shelter", "class:detail"],
         bus_mats,
         [
-            {"name": "jctsl_pink", "partColors": ["#2a343d", "#c84438", "#eef8ff", "#78746c"]},
-            {"name": "jctsl_blue", "partColors": ["#24303c", "#2b5d94", "#fff0c4", "#78746c"]},
-            {"name": "jctsl_green", "partColors": ["#26322e", "#2d7c58", "#e8ffef", "#78746c"]},
+            {"name": "jctsl_pink", "partColors": ["#2a343d", "#d2483c", "#ffffff", "#e2e6e2"]},
+            {"name": "jctsl_blue", "partColors": ["#24303c", "#2b5d94", "#fff4d8", "#e2e6e2"]},
+            {"name": "jctsl_green", "partColors": ["#26322e", "#2d7c58", "#ecfff2", "#e2e6e2"]},
         ],
         bus_parts,
     ))
 
-    # 30. Glowing Commercial Neon Totem Pylon
+    # 30. Illuminated Commercial Neon Totem Pylon
     pylon_mats = [
-        m("#242b33", "theme/metal_wrought_iron_dark", 0.45, 0.78),
-        m("#d2f6ff", None, 0.18, 0.0, "#5ad4ff", 3.5),
-        m("#ffe688", None, 0.18, 0.0, "#ffc444", 3.5),
-        m("#8c8880", "theme/concrete_precast_clean", 0.84, 0.0),
+        m("#242b33", "theme/metal_wrought_iron_dark", 0.44, 0.78),
+        m("#ffffff", "handmade_p5w19/sign_coaching_hub", 0.18, 0.0, "#6ad8ff", 3.2),
+        m("#ffffff", "handmade_p5w19/sign_bazaar_jaipur", 0.18, 0.0, "#ffc444", 3.2),
+        m("#e2d4c8", "handmade_p5w19/sandstone_carved_plinth", 0.84, 0.0),
     ]
     pylon_parts = [
-        box([1.6, 0.45, 1.0], [0, 0.225, 0], 3),
-        box([1.25, 7.0, 0.55], [0, 3.95, 0], 0),
-        box([1.05, 2.4, 0.62], [0, 5.8, 0], 1),
-        box([1.05, 1.6, 0.62], [0, 3.4, 0], 2),
-        box([1.05, 1.1, 0.62], [0, 1.7, 0], 1),
+        box([1.7, 0.48, 1.05], [0, 0.24, 0], 3),
+        box([1.28, 7.1, 0.55], [0, 4.0, 0], 0),
+        box([1.08, 2.4, 0.62], [0, 5.85, 0], 1),
+        box([1.08, 1.65, 0.62], [0, 3.45, 0], 2),
+        box([1.08, 1.15, 0.62], [0, 1.75, 0], 1),
     ]
     created.append(write_recipe(
         "handmade_p5w19.street.neon_pylon.a", "Tonk Rd Illuminated Totem Pylon",
         ["street", "signage", "neon", "lights", "class:default"],
         pylon_mats,
         [
-            {"name": "cyan_amber", "partColors": ["#242b33", "#d2f6ff", "#ffe688", "#8c8880"]},
-            {"name": "warm_gold", "partColors": ["#282422", "#ffe688", "#ffb866", "#8c8880"]},
-            {"name": "emerald_white", "partColors": ["#222c28", "#b8ffd8", "#ffffff", "#8c8880"]},
+            {"name": "cyan_amber", "partColors": ["#242b33", "#ffffff", "#ffffff", "#e2d4c8"]},
+            {"name": "warm_gold", "partColors": ["#282422", "#fff2cc", "#ffe2a8", "#e2d4c8"]},
+            {"name": "emerald_white", "partColors": ["#222c28", "#d8ffea", "#ffffff", "#d8d8d4"]},
         ],
         pylon_parts,
     ))
 
     # 31. Kothi Compound Gate with Glowing Pillar Lamps
     gate_mats = [
-        m("#c67e6a", "theme/stone_sandstone_pink_carved", 0.85, 0.0),
-        m("#22262c", "theme/metal_wrought_iron_dark", 0.52, 0.76),
-        m("#ffe49a", None, 0.20, 0.0, "#ffbc42", 3.0),
-        m("#f4efe6", "theme/plaster_lime_white_fresh", 0.78, 0.0),
+        m("#efd8cc", "handmade_p5w19/sandstone_carved_plinth", 0.84, 0.0),
+        m("#22262c", "theme/metal_wrought_iron_dark", 0.50, 0.78),
+        m("#ffe69a", None, 0.18, 0.0, "#ffbc42", 3.0),
+        m("#f6f2ea", "theme/plaster_lime_white_fresh", 0.76, 0.0),
     ]
     gate_parts = [
-        box([0.75, 2.35, 0.75], [-2.5, 1.175, 0], 0),
-        box([0.75, 2.35, 0.75], [2.5, 1.175, 0], 0),
-        box([0.88, 0.16, 0.88], [-2.5, 2.42, 0], 3),
-        box([0.88, 0.16, 0.88], [2.5, 2.42, 0], 3),
-        sphere(0.22, [-2.5, 2.70, 0], 2, seg=8),
-        sphere(0.22, [2.5, 2.70, 0], 2, seg=8),
-        # Wrought iron gate leaves
+        box([0.78, 2.40, 0.78], [-2.5, 1.20, 0], 0),
+        box([0.78, 2.40, 0.78], [2.5, 1.20, 0], 0),
+        box([0.92, 0.16, 0.92], [-2.5, 2.46, 0], 3),
+        box([0.92, 0.16, 0.92], [2.5, 2.46, 0], 3),
+        sphere(0.24, [-2.5, 2.74, 0], 2, seg=8),
+        sphere(0.24, [2.5, 2.74, 0], 2, seg=8),
         box([2.05, 1.65, 0.10], [-1.08, 1.05, 0], 1),
         box([2.05, 1.65, 0.10], [1.08, 1.05, 0], 1),
     ]
@@ -657,55 +968,52 @@ def main():
         ["street", "gate", "walls_gates", "class:default"],
         gate_mats,
         [
-            {"name": "pink_sandstone", "partColors": ["#c67e6a", "#22262c", "#ffe49a", "#f4efe6"]},
-            {"name": "cream_stucco", "partColors": ["#ebe0ce", "#24282e", "#ffe49a", "#c67e6a"]},
-            {"name": "modern_grey", "partColors": ["#84888c", "#1e2228", "#e8f6ff", "#e8eaec"]},
+            {"name": "pink_sandstone", "partColors": ["#efd8cc", "#22262c", "#ffe69a", "#f6f2ea"]},
+            {"name": "cream_stucco", "partColors": ["#f2e8d8", "#24282e", "#ffe69a", "#d48c78"]},
+            {"name": "modern_grey", "partColors": ["#b8bcc0", "#1e2228", "#e8f6ff", "#f2f4f6"]},
         ],
         gate_parts,
     ))
 
-    # 32. Sandstone Roadside Tree Planter Surround
+    # 32. Sandstone Avenue Tree Planter
     pl_mats = [
-        m("#c27662", "theme/stone_sandstone_pink_carved", 0.86, 0.0),
+        m("#edd6c8", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
         m("#6c523e", "theme/ground_dry_earth_cracked", 0.94, 0.0),
-        m("#42723c", "theme/plaster_mint_civil", 0.88, 0.0),
+        m("#3c7438", "theme/plaster_mint_civil", 0.88, 0.0),
     ]
     created.append(write_recipe(
         "handmade_p5w19.street.tree_planter.a", "Sandstone Avenue Tree Planter",
         ["street", "planter", "vegetation", "class:default"],
         pl_mats,
         [
-            {"name": "pink_sandstone", "partColors": ["#c27662", "#6c523e", "#42723c"]},
-            {"name": "precast_grey", "partColors": ["#96948e", "#6c523e", "#487c40"]},
-            {"name": "terracotta_brick", "partColors": ["#b4624c", "#6c523e", "#3d6e38"]},
+            {"name": "pink_sandstone", "partColors": ["#edd6c8", "#6c523e", "#3c7438"]},
+            {"name": "precast_grey", "partColors": ["#c8c6c0", "#6c523e", "#447e3c"]},
+            {"name": "terracotta_brick", "partColors": ["#e2b8a4", "#6c523e", "#3a6e36"]},
         ],
         [
-            box([2.2, 0.52, 2.2], [0, 0.26, 0], 0),
-            box([1.8, 0.56, 1.8], [0, 0.28, 0], 1),
-            sphere(0.65, [-0.35, 0.72, 0.25], 2, seg=6),
-            sphere(0.55, [0.40, 0.68, -0.25], 2, seg=6),
+            box([2.2, 0.54, 2.2], [0, 0.27, 0], 0),
+            box([1.8, 0.58, 1.8], [0, 0.29, 0], 1),
+            sphere(0.65, [-0.35, 0.74, 0.25], 2, seg=6),
+            sphere(0.55, [0.40, 0.70, -0.25], 2, seg=6),
         ],
     ))
 
-    # 33. Vibrant Jaipur Roadside Chai & Samosa Stall
+    # 33. Vibrant Jaipur Chai & Samosa Stall (fixed rot to 10 degrees!)
     chai_mats = [
         m("#8c5634", "theme/wood_teak_fresh", 0.78, 0.0),
-        m("#cc3a32", "theme/fabric_striped_red_white", 0.88, 0.0),
-        m("#c8cdd2", "theme/metal_ss_brushed_clean", 0.35, 0.78),
+        m("#d24034", "theme/fabric_striped_red_white", 0.88, 0.0),
+        m("#d0d5da", "theme/metal_ss_brushed_clean", 0.34, 0.78),
         m("#ffe48c", None, 0.20, 0.0, "#ffbe40", 3.2),
         m("#2a7e56", "theme/metal_tin_fading_green", 0.65, 0.25),
     ]
     chai_parts = [
         box([3.0, 0.95, 1.5], [0, 0.475, 0], 0),
         box([3.1, 0.12, 1.6], [0, 0.98, 0], 2),
-        # 4 corner bamboo/iron posts
         cyl(0.06, 2.6, [-1.45, 1.3, -0.72], 4, seg=6),
         cyl(0.06, 2.6, [1.45, 1.3, -0.72], 4, seg=6),
         cyl(0.06, 2.6, [-1.45, 1.3, 0.72], 4, seg=6),
         cyl(0.06, 2.6, [1.45, 1.3, 0.72], 4, seg=6),
-        # Sloped striped canopy
-        box([3.5, 0.14, 2.4], [0, 2.68, 0.05], 1, rot=[0.14, 0, 0]),
-        # Brass/SS tea kettle & warm hanging bulb
+        box([3.5, 0.12, 2.4], [0, 2.68, 0.05], 1, rot=[10, 0, 0]),
         cyl(0.24, 0.35, [-0.6, 1.20, 0.1], 2, seg=8),
         box([1.1, 0.52, 0.58], [0.65, 1.30, 0.1], 2),
         sphere(0.16, [0, 2.35, 0.2], 3, seg=6),
@@ -715,14 +1023,14 @@ def main():
         ["street", "market", "stall", "class:detail"],
         chai_mats,
         [
-            {"name": "red_stripe", "partColors": ["#8c5634", "#cc3a32", "#c8cdd2", "#ffe48c", "#2a7e56"]},
-            {"name": "green_stripe", "partColors": ["#7e4e30", "#2c8256", "#c8cdd2", "#ffe48c", "#c84638"]},
-            {"name": "marigold_tarp", "partColors": ["#8c5634", "#e08a24", "#c8cdd2", "#ffe48c", "#2c548c"]},
+            {"name": "red_stripe", "partColors": ["#8c5634", "#d24034", "#d0d5da", "#ffe48c", "#2a7e56"]},
+            {"name": "green_stripe", "partColors": ["#7e4e30", "#2c8256", "#d0d5da", "#ffe48c", "#c84638"]},
+            {"name": "marigold_tarp", "partColors": ["#8c5634", "#e08a24", "#d0d5da", "#ffe48c", "#2c548c"]},
         ],
         chai_parts,
     ))
 
-    # 34. Wooden Thela Fruit / Flower Cart
+    # 34. Wooden Thela Fruit / Flower Cart (fixed wheel rot to 90 degrees!)
     cart_mats = [
         m("#7c4e2c", "theme/wood_weathered_grey_dry", 0.85, 0.0),
         m("#262a30", "theme/metal_wrought_iron_dark", 0.55, 0.70),
@@ -732,15 +1040,13 @@ def main():
     ]
     cart_parts = [
         box([2.2, 0.22, 1.3], [0, 0.78, 0], 0),
-        cyl(0.36, 0.10, [-0.75, 0.36, 0.68], 1, seg=8, rot=[1.5708, 0, 0]),
-        cyl(0.36, 0.10, [0.75, 0.36, 0.68], 1, seg=8, rot=[1.5708, 0, 0]),
-        cyl(0.36, 0.10, [-0.75, 0.36, -0.68], 1, seg=8, rot=[1.5708, 0, 0]),
-        cyl(0.36, 0.10, [0.75, 0.36, -0.68], 1, seg=8, rot=[1.5708, 0, 0]),
-        # Produce mounds
+        cyl(0.36, 0.10, [-0.75, 0.36, 0.68], 1, seg=8, rot=[90, 0, 0]),
+        cyl(0.36, 0.10, [0.75, 0.36, 0.68], 1, seg=8, rot=[90, 0, 0]),
+        cyl(0.36, 0.10, [-0.75, 0.36, -0.68], 1, seg=8, rot=[90, 0, 0]),
+        cyl(0.36, 0.10, [0.75, 0.36, -0.68], 1, seg=8, rot=[90, 0, 0]),
         sphere(0.42, [-0.55, 1.08, 0], 2, seg=6),
         sphere(0.40, [0.05, 1.06, 0.1], 3, seg=6),
         sphere(0.38, [0.62, 1.05, -0.05], 4, seg=6),
-        # Shade umbrella
         cyl(0.04, 1.45, [0, 1.55, 0], 1, seg=6),
         cone(1.15, 0.42, [0, 2.32, 0], 4, seg=8),
     ]
@@ -756,10 +1062,10 @@ def main():
         cart_parts,
     ))
 
-    # 35. Roadside Peepal Chabutra & Vermilion Shrine
+    # 35. Roadside Peepal Chabutra & Vermilion Shrine (upgraded with lathe dome)
     chab_mats = [
-        m("#c67b66", "theme/stone_sandstone_pink_carved", 0.85, 0.0),
-        m("#f4efe6", "theme/stone_marble_white_honed", 0.55, 0.0),
+        m("#efd8cc", "handmade_p5w19/sandstone_carved_plinth", 0.84, 0.0),
+        m("#f8f4ec", "theme/stone_marble_white_honed", 0.50, 0.0),
         m("#d84c28", "theme/plaster_geru_fresh", 0.84, 0.0),
         m("#ffe088", None, 0.20, 0.0, "#ffaa30", 3.2),
     ]
@@ -768,22 +1074,22 @@ def main():
         ["street", "heritage", "shrine", "class:default"],
         chab_mats,
         [
-            {"name": "pink_vermilion", "partColors": ["#c67b66", "#f4efe6", "#d84c28", "#ffe088"]},
-            {"name": "marble_saffron", "partColors": ["#ebe5da", "#f8f6f0", "#e06224", "#ffe494"]},
-            {"name": "ochre_shrine", "partColors": ["#cfa072", "#f4efe6", "#cc4426", "#ffe088"]},
+            {"name": "pink_vermilion", "partColors": ["#efd8cc", "#f8f4ec", "#d84c28", "#ffe088"]},
+            {"name": "marble_saffron", "partColors": ["#f2ece2", "#ffffff", "#e06224", "#ffe494"]},
+            {"name": "ochre_shrine", "partColors": ["#e8ccb0", "#f8f4ec", "#cc4426", "#ffe088"]},
         ],
         [
             box([3.2, 0.55, 3.2], [0, 0.275, 0], 0),
             box([2.8, 0.14, 2.8], [0, 0.62, 0], 1),
             box([1.35, 1.65, 1.25], [0, 1.50, -0.35], 2),
             box([0.65, 0.95, 0.20], [0, 1.32, 0.30], 3),
-            cone(0.90, 1.05, [0, 2.85, -0.35], 0, seg=6),
+            lathe([[0.78, 0.0], [0.82, 0.32], [0.55, 0.78], [0.18, 1.15], [0.0, 1.42]], [0, 2.32, -0.35], 1, seg=8),
         ],
     ))
 
     # 36. Arterial Road Median Planter Divider
     med_mats = [
-        m("#d8d4ca", "theme/concrete_precast_clean", 0.84, 0.0),
+        m("#e2ded6", "handmade_p5w19/kota_stone_plaza", 0.82, 0.0),
         m("#e8b62c", "theme/plaster_mustard_fresh", 0.78, 0.0),
         m("#22262a", "theme/stone_slate_dark", 0.82, 0.0),
         m("#3c743a", "theme/plaster_mint_civil", 0.88, 0.0),
@@ -793,21 +1099,25 @@ def main():
         ["street", "roads", "median", "class:default"],
         med_mats,
         [
-            {"name": "jaipur_yellow_black", "partColors": ["#d8d4ca", "#e8b62c", "#22262a", "#3c743a"]},
-            {"name": "sandstone_green", "partColors": ["#c47c68", "#e8b62c", "#22262a", "#447e3e"]},
-            {"name": "clean_concrete", "partColors": ["#c8c4bc", "#f2f0e8", "#2a2e32", "#386e38"]},
+            {"name": "jaipur_yellow_black", "partColors": ["#e2ded6", "#e8b62c", "#22262a", "#3c743a"]},
+            {"name": "sandstone_green", "partColors": ["#e2c4b4", "#e8b62c", "#22262a", "#447e3e"]},
+            {"name": "clean_concrete", "partColors": ["#d4d0c8", "#f2f0e8", "#2a2e32", "#386e38"]},
         ],
         [
             box([8.0, 0.42, 1.05], [0, 0.21, 0], 0),
             box([2.0, 0.46, 1.09], [-2.0, 0.23, 0], 1),
             box([2.0, 0.46, 1.09], [2.0, 0.23, 0], 2),
-            sphere(0.45, [-2.2, 0.65, 0], 3, seg=6),
-            sphere(0.48, [0.0, 0.68, 0], 3, seg=6),
-            sphere(0.45, [2.2, 0.65, 0], 3, seg=6),
+            sphere(0.48, [-2.2, 0.68, 0], 3, seg=6),
+            sphere(0.52, [0.0, 0.72, 0], 3, seg=6),
+            sphere(0.48, [2.2, 0.68, 0], 3, seg=6),
         ],
     ))
 
-    print(f"Generated {len(created)} recipes in {OUT_DIR}")
+    # Add 5 Hero Landmarks + 4 Ground-Reshaping Paving/Boundary Recipes
+    created.extend(build_hero_landmarks())
+    created.extend(build_ground_kit())
+
+    print(f"Generated {len(created)} v4 GTA-6 recipes in {OUT_DIR}")
 
 
 if __name__ == "__main__":
