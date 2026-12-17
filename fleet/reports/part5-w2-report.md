@@ -67,3 +67,9 @@ Every AFTER frame was inspected directly with native vision (`view_file`) with 1
 - Added exterior floodlit fortress night beacons (`handmade_p5w2.light.stone_mashal_pillar.a` + `lights.festive.diya.stand.a`) outside front bastions and flanking fort gates, plus an exterior gate solar mast at chowki compounds.
 - Added 10 mid-ground rocky Aravalli ridge outcrops (`36 m–68 m` arc) behind every hero site for rugged skyline density.
 - Restored pretty-printed `public/assets/objects/index.json` formatting from `origin/main` so the catalog diff is clean and surgical.
+
+### Pass 6 Polish — Carved Rajput Chhatri-Lanterns, Class-Detail Forest Rest Hut & Lush Aravalli Perimeter Skirts
+- Upgraded `handmade_p5w2.light.stone_mashal_pillar.a` to `class:detail` (`296/72/36` tris, `0` errors/warnings): carved sandstone lotus collar rings, 4-post dark wrought-iron lantern cage around glowing amber glass, conical sandstone chhatri roof cap, pointed kalash finial, and default `buff_sandstone` palette.
+- Upgraded `handmade_p5w2.bldg.forest_rest_hut.a` to `class:detail` (`752/48/36` tris, `0` errors/warnings): stepped stone plinth with cheek-walled steps, sandstone corner quoins, overhanging chhajja eaves, tapered carved timber veranda posts, glowing front & side amber windows + transom, stone chimney, and porch lantern.
+- Expanded hero perimeter skirts from 12 to 22 natural Aravalli rock/scrub/marigold/cactus/grass clusters with organic coordinate jitter (`0` G6c warnings) so fort walls and bastions blend seamlessly into rocky mountain terrain.
+- Expanded hero sightline woodland belts from 18 to 30 broad-canopy trees and mid-ground rocky ridge crags from 10 to 14 (`30 m–72 m` arc).

@@ -1,17 +1,19 @@
 {
   "id": "handmade_p5w2.light.stone_mashal_pillar.a",
-  "label": "Jaipur Sandstone Mashal Fire-Bowl Pillar 2.4m",
+  "label": "Jaipur Sandstone Rajput Chhatri-Lantern Pillar 2.85m",
+  "category": "handmade_p5w2",
   "tags": [
     "light",
     "heritage",
     "mashal",
     "shrine",
-    "night"
+    "night",
+    "class:detail"
   ],
   "anchors": {
     "lightEmit": [
       0.0,
-      2.25,
+      2.28,
       0.0
     ]
   },
@@ -29,34 +31,34 @@
       "metalness": 0.0
     },
     {
-      "color": "#362e29",
-      "roughness": 0.6,
-      "metalness": 0.72
+      "color": "#2f2722",
+      "roughness": 0.55,
+      "metalness": 0.78
     },
     {
       "color": "#ffbc47",
-      "roughness": 0.18,
+      "roughness": 0.16,
       "metalness": 0.0,
       "emissive": "#ff8c1a",
-      "emissiveIntensity": 3.2
+      "emissiveIntensity": 3.4
     }
   ],
   "variants": [
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#c5a678",
+        "#e0c99e",
+        "#2f2722",
+        "#ffbc47"
+      ]
+    },
     {
       "name": "jaipur_pink",
       "partColors": [
         "#cf867a",
         "#dfbfa0",
-        "#362e29",
-        "#ffbc47"
-      ]
-    },
-    {
-      "name": "buff_sandstone",
-      "partColors": [
-        "#c8a97c",
-        "#e2cca2",
-        "#362e29",
+        "#2f2722",
         "#ffbc47"
       ]
     },
@@ -65,236 +67,47 @@
       "partColors": [
         "#ab5b46",
         "#cfa488",
-        "#362e29",
+        "#2f2722",
         "#ffbc47"
       ]
     }
   ],
   "parts": [
-    {
-      "op": "box",
-      "pos": [
-        0,
-        0.22,
-        0
-      ],
-      "size": [
-        0.72,
-        0.44,
-        0.72
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "pos": [
-        0,
-        0.54,
-        0
-      ],
-      "size": [
-        0.54,
-        0.2,
-        0.54
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        1.32,
-        0
-      ],
-      "mat": 0,
-      "size": [
-        0.16,
-        0.21,
-        1.36
-      ],
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        2.06,
-        0
-      ],
-      "mat": 1,
-      "size": [
-        0.28,
-        0.16,
-        0.16
-      ],
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        2.18,
-        0
-      ],
-      "mat": 2,
-      "size": [
-        0.3,
-        0.18,
-        0.14
-      ],
-      "seg": 8
-    },
-    {
-      "op": "sphere",
-      "pos": [
-        0,
-        2.3,
-        0
-      ],
-      "mat": 3,
-      "size": [
-        0.2
-      ],
-      "seg": 8
-    }
+    {"op": "box", "pos": [0, 0.14, 0], "size": [0.78, 0.28, 0.78], "mat": 0},
+    {"op": "box", "pos": [0, 0.38, 0], "size": [0.62, 0.20, 0.62], "mat": 1},
+    {"op": "box", "pos": [0, 0.54, 0], "size": [0.46, 0.12, 0.46], "mat": 0},
+
+    {"op": "cyl", "pos": [0, 1.24, 0], "size": [0.15, 0.20, 1.28], "seg": 8, "mat": 0},
+    {"op": "cyl", "pos": [0, 0.96, 0], "size": [0.22, 0.22, 0.08], "seg": 8, "mat": 1},
+    {"op": "cyl", "pos": [0, 1.56, 0], "size": [0.20, 0.20, 0.08], "seg": 8, "mat": 1},
+
+    {"op": "cyl", "pos": [0, 1.96, 0], "size": [0.28, 0.16, 0.16], "seg": 8, "mat": 1},
+    {"op": "box", "pos": [0, 2.08, 0], "size": [0.58, 0.08, 0.58], "mat": 2},
+
+    {"op": "cyl", "pos": [0, 2.28, 0], "size": [0.16, 0.15, 0.34], "seg": 8, "mat": 3},
+    {"op": "box", "pos": [-0.21, 2.28, -0.21], "size": [0.045, 0.38, 0.045], "mat": 2},
+    {"op": "box", "pos": [0.21, 2.28, -0.21], "size": [0.045, 0.38, 0.045], "mat": 2},
+    {"op": "box", "pos": [-0.21, 2.28, 0.21], "size": [0.045, 0.38, 0.045], "mat": 2},
+    {"op": "box", "pos": [0.21, 2.28, 0.21], "size": [0.045, 0.38, 0.045], "mat": 2},
+
+    {"op": "box", "pos": [0, 2.49, 0], "size": [0.64, 0.07, 0.64], "mat": 2},
+    {"op": "cone", "pos": [0, 2.66, 0], "size": [0.34, 0.28], "seg": 8, "mat": 1},
+    {"op": "cone", "pos": [0, 2.83, 0], "size": [0.09, 0.14], "seg": 6, "mat": 2}
   ],
   "lod1": [
-    {
-      "op": "box",
-      "pos": [
-        0,
-        0.22,
-        0
-      ],
-      "size": [
-        0.72,
-        0.44,
-        0.72
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "pos": [
-        0,
-        0.54,
-        0
-      ],
-      "size": [
-        0.54,
-        0.2,
-        0.54
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        1.32,
-        0
-      ],
-      "mat": 0,
-      "size": [
-        0.16,
-        0.21,
-        1.36
-      ],
-      "seg": 4
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        2.06,
-        0
-      ],
-      "mat": 1,
-      "size": [
-        0.28,
-        0.16,
-        0.16
-      ],
-      "seg": 4
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        2.18,
-        0
-      ],
-      "mat": 2,
-      "size": [
-        0.3,
-        0.18,
-        0.14
-      ],
-      "seg": 4
-    },
-    {
-      "op": "sphere",
-      "pos": [
-        0,
-        2.3,
-        0
-      ],
-      "mat": 3,
-      "size": [
-        0.2
-      ],
-      "seg": 4
-    }
+    {"op": "box", "pos": [0, 0.24, 0], "size": [0.76, 0.48, 0.76], "mat": 0},
+    {"op": "cyl", "pos": [0, 1.24, 0], "size": [0.16, 0.20, 1.48], "seg": 6, "mat": 0},
+    {"op": "cyl", "pos": [0, 2.28, 0], "size": [0.16, 0.16, 0.36], "seg": 6, "mat": 3},
+    {"op": "cone", "pos": [0, 2.66, 0], "size": [0.34, 0.32], "seg": 6, "mat": 1}
   ],
   "lod2": [
-    {
-      "op": "box",
-      "pos": [
-        0,
-        0.22,
-        0
-      ],
-      "size": [
-        0.72,
-        0.44,
-        0.72
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "pos": [
-        0,
-        0.54,
-        0
-      ],
-      "size": [
-        0.54,
-        0.2,
-        0.54
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "pos": [
-        0,
-        1.32,
-        0
-      ],
-      "mat": 0,
-      "size": [
-        0.16,
-        0.21,
-        1.36
-      ],
-      "seg": 4
-    }
+    {"op": "box", "pos": [0, 0.24, 0], "size": [0.76, 0.48, 0.76], "mat": 0},
+    {"op": "cyl", "pos": [0, 1.35, 0], "size": [0.16, 0.20, 1.8], "seg": 4, "mat": 0},
+    {"op": "cone", "pos": [0, 2.55, 0], "size": [0.32, 0.4], "seg": 4, "mat": 1}
   ],
   "bbox": [
-    0.72,
-    2.5,
-    0.72
-  ],
-  "category": "handmade_p5w2"
+    0.8,
+    2.92,
+    0.8
+  ]
 }

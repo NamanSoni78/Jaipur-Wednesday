@@ -676,18 +676,22 @@ class ZoneRebuilder:
                 clear_veg=False, nudge_r=3.5,
             )
         accent_refs = [
-            "vegetation.bush.flower.marigold_bush",
-            "vegetation.bush.dusty_med",
-            "vegetation.grass.monsoon_lush",
             "vegetation.rock.boulder_retaining",
+            "vegetation.grass.monsoon_lush",
+            "vegetation.bush.thorny_scrub",
             "vegetation.rock.boulder_sandstone",
+            "vegetation.bush.flower.marigold_bush",
+            "vegetation.grass.mixed_med",
+            "vegetation.bush.dusty_med",
+            "vegetation.rock.boulder_large_aravalli",
             "vegetation.bush.ber_thorny",
+            "vegetation.cactus.thor_cluster",
         ]
-        for k in range(12):
-            ang = (k / 12.0) * math.tau + 0.25
-            rr = radius * (0.92 if k % 2 == 0 else 1.22)
-            ax = cx + math.cos(ang) * rr
-            az = cz + math.sin(ang) * rr
+        for k in range(22):
+            ang = (k / 22.0) * math.tau + 0.18
+            rr = radius * (0.92 if k % 3 == 0 else (1.08 if k % 3 == 1 else 1.26))
+            ax = cx + math.cos(ang) * rr + ((k % 5) - 2) * 0.17
+            az = cz + math.sin(ang) * rr + (((k * 3) % 5) - 2) * 0.19
             self.try_place(
                 cid, accent_refs[k % len(accent_refs)], ax, az,
                 rot_y=(k * 53.0) % 360.0, scale=1.08,
@@ -704,9 +708,9 @@ class ZoneRebuilder:
             "vegetation.tree.sheesham.spreading",
             "vegetation.tree.kikar.mature_wide",
         ]
-        for w in range(18):
-            wang = (w / 18.0) * math.tau + 0.15
-            wr = radius + 8.0 + (w % 4) * 9.5
+        for w in range(30):
+            wang = (w / 30.0) * math.tau + 0.12
+            wr = radius + 7.5 + (w % 5) * 9.2
             wx = cx + math.cos(wang) * wr
             wz = cz + math.sin(wang) * wr
             if not self.hf.has_dual_ground(wx, wz):
@@ -724,9 +728,9 @@ class ZoneRebuilder:
             "vegetation.rock.boulder_large_aravalli",
             "vegetation.rock.boulder_sandstone",
         ]
-        for rk in range(10):
-            rang = (rk / 10.0) * math.tau + 0.32
-            rr = 36.0 + (rk % 4) * 9.5
+        for rk in range(14):
+            rang = (rk / 14.0) * math.tau + 0.22
+            rr = 30.0 + (rk % 5) * 10.2
             rx = cx + math.cos(rang) * rr
             rz = cz + math.sin(rang) * rr
             if not self.hf.has_dual_ground(rx, rz):
