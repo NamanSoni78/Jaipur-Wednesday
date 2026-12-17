@@ -51,6 +51,8 @@ def wait_settled(page, wait_s: int, min_tris: int = 8000):
                 pBatches: p.activeBatchedMeshes || 0,
                 pUqd: p.uploadQueueDepth ?? 1,
                 pPend: p.pendingBuilds ?? 0,
+                pSettled: !!p.settled,
+                r1: e.chunksR1 || 0,
                 hasSky: !!(window.__jwSky && window.__jwSky.setCameraPos)
             };
         }""")
@@ -62,6 +64,7 @@ def wait_settled(page, wait_s: int, min_tris: int = 8000):
             unchanged = 0
         ready = (
             st["tris"] >= min_tris
+            and st["pChunks"] >= 1
             and st["pBatches"] > 0
             and st["pUqd"] == 0
             and st["pPend"] == 0
@@ -94,7 +97,7 @@ def capture_batch(p, batch, out_dir: Path, base_url: str, width: int, height: in
             "--disable-background-timer-throttling",
             "--disable-dev-shm-usage",
             "--disable-gpu-shader-disk-cache",
-            "--js-flags=--max-old-space-size=384",
+            "--js-flags=--max-old-space-size=512",
         ],
     )
     try:
@@ -129,7 +132,7 @@ def capture_batch(p, batch, out_dir: Path, base_url: str, width: int, height: in
             if ci > 0:
                 dist = math.hypot(float(cam["x"]) - float(prev_cam["x"]), float(cam["z"]) - float(prev_cam["z"]))
                 has_sky = page.evaluate("() => !!(window.__jwSky && window.__jwSky.setCameraPos)")
-                if dist > 450.0 or not has_sky:
+                if dist > 1400.0 or not has_sky:
                     url_c = (
                         f"{base_url}/?pos={cam['x']},{cam['z']}&alt={cam['alt']}"
                         f"&heading={cam['heading']}&pitch={cam['pitch']}"
@@ -237,6 +240,13 @@ def main():
         print("Nothing to capture (all PNGs present).", flush=True)
         return
 
+    if args.force:
+        for c in todo:
+            for tod in c["_tods_needed"]:
+                fn = out_dir / frame_filename(c["id"], tod)
+                if fn.exists():
+                    fn.unlink()
+
     tot_s = tot_e = 0
     with sync_playwright() as p:
         for i in range(0, len(todo), args.batch_size):
@@ -246,7 +256,7 @@ def main():
                 for c in batch:
                     tn = [
                         tod for tod in c["tods"]
-                        if args.force or not (out_dir / frame_filename(c["id"], tod)).exists() or (out_dir / frame_filename(c["id"], tod)).stat().st_size < 4000
+                        if not (out_dir / frame_filename(c["id"], tod)).exists() or (out_dir / frame_filename(c["id"], tod)).stat().st_size < 4000
                     ]
                     if tn:
                         c2 = dict(c)
