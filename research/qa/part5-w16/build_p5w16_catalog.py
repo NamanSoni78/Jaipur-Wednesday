@@ -214,29 +214,30 @@ def save_recipe(rid, label, tags, materials, variants, parts, anchors=None, note
 
 
 # ==============================================================================
-# ROYAL CORE JAIPUR PBR MATERIAL PALETTE
+# ROYAL CORE JAIPUR PBR MATERIAL PALETTE (V2 Sunlit Jaipur Pink City Calibration)
 # ==============================================================================
-MAT_PINK = {"tex": "heritage/sandstone_pink_a", "color": "#d97d87", "roughness": 0.85, "metalness": 0.0}
-MAT_PINK_DEEP = {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#c46674", "roughness": 0.87, "metalness": 0.0}
-MAT_PINK_WORN = {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#d1848c", "roughness": 0.89, "metalness": 0.0}
-MAT_CHUNA = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f5efe3", "roughness": 0.82, "metalness": 0.0}
-MAT_BUFF = {"tex": "heritage/sandstone_buff_a", "color": "#d8bc93", "roughness": 0.85, "metalness": 0.0}
-MAT_RED_STONE = {"tex": "heritage/sandstone_red_a", "color": "#b85f52", "roughness": 0.87, "metalness": 0.0}
-MAT_MARBLE = {"tex": "heritage/marble_makrana_a", "color": "#f6f2ea", "roughness": 0.38, "metalness": 0.04}
-MAT_MARBLE_CARVED = {"tex": "heritage/marble_carved_a", "color": "#eee6d8", "roughness": 0.45, "metalness": 0.02}
-MAT_DOME = {"tex": "heritage/dome_plaster_fluted_a", "color": "#f3ebdd", "roughness": 0.70, "metalness": 0.0}
-MAT_BRASS = {"tex": "heritage/brass_gilded_a", "color": "#dba93e", "roughness": 0.30, "metalness": 0.82}
-MAT_WOOD = {"tex": "heritage/wood_carved_haveli_a", "color": "#643d26", "roughness": 0.78, "metalness": 0.0}
-MAT_SHUTTER = {"tex": "walls_gates/shutter_slats_a", "color": "#526675", "roughness": 0.56, "metalness": 0.45}
-MAT_DARK_RECESS = {"tex": "heritage/jaali_rajput_cutout", "color": "#281918", "roughness": 0.92, "metalness": 0.0}
-MAT_WIN_WARM = {"tex": "heritage/jaali_rajput_cutout", "color": "#523526", "roughness": 0.42, "metalness": 0.05, "emissive": "#ffb85c", "emissiveIntensity": 0.95}
-MAT_SHOP_GLOW = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f7ebd4", "roughness": 0.38, "metalness": 0.0, "emissive": "#ffdf96", "emissiveIntensity": 1.35}
-MAT_SAFFRON = {"tex": "heritage/fabric_saffron_a", "color": "#e06d24", "roughness": 0.84, "metalness": 0.0}
-MAT_AWNING_RED = {"tex": "heritage/fabric_saffron_a", "color": "#b84336", "roughness": 0.88, "metalness": 0.0}
-MAT_ASPHALT = {"tex": "roads/asphalt_jaipur_a", "color": "#383b40", "roughness": 0.92, "metalness": 0.0}
-MAT_PLINTH = {"tex": "heritage/stepwell_stone_a", "color": "#9a8775", "roughness": 0.90, "metalness": 0.0}
-MAT_LAWN = {"tex": "heritage/tile_court_a", "color": "#4c7a44", "roughness": 0.94, "metalness": 0.0}
-MAT_WATER = {"tex": "heritage/marble_makrana_a", "color": "#3b9ea8", "roughness": 0.14, "metalness": 0.15}
+MAT_PINK = {"tex": "heritage/sandstone_pink_a", "color": "#f0bdb2", "roughness": 0.84, "metalness": 0.0}
+MAT_PINK_DEEP = {"tex": "walls_gates/plaster_pink_fresh_a", "color": "#df9b93", "roughness": 0.86, "metalness": 0.0}
+MAT_PINK_WORN = {"tex": "walls_gates/plaster_pink_weathered_a", "color": "#ebc3b5", "roughness": 0.88, "metalness": 0.0}
+MAT_CHUNA = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#efe6d6", "roughness": 0.84, "metalness": 0.0}
+MAT_BUFF = {"tex": "heritage/sandstone_buff_a", "color": "#ebd5b5", "roughness": 0.84, "metalness": 0.0}
+MAT_RED_STONE = {"tex": "heritage/sandstone_red_a", "color": "#d68d7a", "roughness": 0.85, "metalness": 0.0}
+MAT_OCHRE = {"tex": "heritage/sandstone_buff_a", "color": "#e5ba8a", "roughness": 0.86, "metalness": 0.0}
+MAT_MARBLE = {"tex": "heritage/marble_makrana_a", "color": "#f6f1e8", "roughness": 0.36, "metalness": 0.04}
+MAT_MARBLE_CARVED = {"tex": "heritage/marble_carved_a", "color": "#eee5d6", "roughness": 0.44, "metalness": 0.02}
+MAT_DOME = {"tex": "heritage/dome_plaster_fluted_a", "color": "#f2eadc", "roughness": 0.68, "metalness": 0.0}
+MAT_BRASS = {"tex": "heritage/brass_gilded_a", "color": "#e0b048", "roughness": 0.28, "metalness": 0.82}
+MAT_WOOD = {"tex": "heritage/wood_carved_haveli_a", "color": "#754a30", "roughness": 0.76, "metalness": 0.0}
+MAT_SHUTTER = {"tex": "walls_gates/shutter_slats_a", "color": "#647886", "roughness": 0.54, "metalness": 0.42}
+MAT_DARK_RECESS = {"tex": "heritage/jaali_rajput_cutout", "color": "#2f1e1b", "roughness": 0.90, "metalness": 0.0}
+MAT_WIN_WARM = {"tex": "heritage/jaali_rajput_cutout", "color": "#452d22", "roughness": 0.36, "metalness": 0.06, "emissive": "#ffb454", "emissiveIntensity": 0.88}
+MAT_SHOP_GLOW = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f7ebd2", "roughness": 0.38, "metalness": 0.0, "emissive": "#ffdc8c", "emissiveIntensity": 1.30}
+MAT_SAFFRON = {"tex": "heritage/fabric_saffron_a", "color": "#e57b30", "roughness": 0.84, "metalness": 0.0}
+MAT_AWNING_RED = {"tex": "heritage/fabric_saffron_a", "color": "#c95b48", "roughness": 0.86, "metalness": 0.0}
+MAT_ASPHALT = {"tex": "roads/asphalt_jaipur_a", "color": "#5c6066", "roughness": 0.90, "metalness": 0.0}
+MAT_PLINTH = {"tex": "heritage/stepwell_stone_a", "color": "#b09d89", "roughness": 0.88, "metalness": 0.0}
+MAT_LAWN = {"tex": "heritage/tile_court_a", "color": "#5f8f4c", "roughness": 0.92, "metalness": 0.0}
+MAT_WATER = {"tex": "heritage/marble_makrana_a", "color": "#3ca2ad", "roughness": 0.14, "metalness": 0.15}
 
 
 def add_chhatri(parts, cx, base_y, cz, r=1.1, h=2.4, mat_col=0, mat_dome=4, mat_brass=5, mirror=None, prio=4, grp=None):
@@ -421,26 +422,23 @@ def build_mubarak_mahal():
     parts.append({"op": "box", "size": [21.2, 0.36, 21.2], "pos": [0.0, 5.75, 0.0], "mat": 0, "_prio": 2})
     parts.append({"op": "box", "size": [19.4, 0.45, 19.4], "pos": [0.0, 6.12, 0.0], "mat": 8, "_prio": 2})
 
-    # 2nd floor carved Makrana marble pavilion with corner pilasters
-    parts.append({"op": "box", "size": [18.0, 4.3, 18.0], "pos": [0.0, 8.45, 0.0], "mat": 2, "_prio": 1})
+    # 2nd floor carved Makrana marble pavilion (clean tiled marble + sandstone pilasters, visible at LOD1!)
+    parts.append({"op": "box", "size": [18.0, 4.3, 18.0], "pos": [0.0, 8.45, 0.0], "mat": 1, "uv": {"scale": [4, 2]}, "_prio": 1})
     for sx in (-8.9, 8.9):
         for sz in (-8.9, 8.9):
-            parts.append({"op": "box", "size": [0.75, 4.3, 0.75], "pos": [sx, 8.45, sz], "mat": 0, "_prio": 3})
+            parts.append({"op": "box", "size": [0.75, 4.3, 0.75], "pos": [sx, 8.45, sz], "mat": 0, "_prio": 2})
 
-    # Central projecting marble jharokha bays + framed glowing arched windows on ALL 4 faces
+    # Central projecting marble jharokha bays + framed glowing arched windows on ALL 4 faces (prio=2 so LOD1 shows full gallery!)
     for sgn in (-1, 1):
-        # Central jharokha
         parts.append({"op": "box", "size": [3.4, 3.2, 0.95], "pos": [0.0, 8.5, sgn * 9.35], "mat": 0, "_prio": 2})
-        parts.append({"op": "box", "size": [2.2, 2.2, 0.22], "pos": [0.0, 8.5, sgn * 9.82], "mat": 3, "_prio": 2})
-        parts.append({"op": "box", "size": [3.8, 0.26, 1.25], "pos": [0.0, 10.2, sgn * 9.4], "mat": 1, "_prio": 3})
-        # Flanking framed windows
+        parts.append({"op": "box", "size": [2.2, 2.2, 0.24], "pos": [0.0, 8.5, sgn * 9.82], "mat": 3, "_prio": 2})
+        parts.append({"op": "box", "size": [3.8, 0.26, 1.25], "pos": [0.0, 10.2, sgn * 9.4], "mat": 1, "_prio": 2})
         for kx in (-5.4, 5.4):
-            add_framed_window(parts, kx, 8.5, sgn * 9.0, 1.6, 2.3, 0, 3, 1, "+z" if sgn > 0 else "-z", prio=3)
-        # East & West faces
+            add_framed_window(parts, kx, 8.5, sgn * 9.0, 1.65, 2.35, 0, 3, 1, "+z" if sgn > 0 else "-z", prio=2)
         parts.append({"op": "box", "size": [0.95, 3.2, 3.4], "pos": [sgn * 9.35, 8.5, 0.0], "mat": 0, "_prio": 2})
-        parts.append({"op": "box", "size": [0.22, 2.2, 2.2], "pos": [sgn * 9.82, 8.5, 0.0], "mat": 3, "_prio": 2})
+        parts.append({"op": "box", "size": [0.24, 2.2, 2.2], "pos": [sgn * 9.82, 8.5, 0.0], "mat": 3, "_prio": 2})
         for kz in (-5.4, 5.4):
-            add_framed_window(parts, sgn * 9.0, 8.5, kz, 1.6, 2.3, 0, 3, 1, "+x" if sgn > 0 else "-x", prio=3)
+            add_framed_window(parts, sgn * 9.0, 8.5, kz, 1.65, 2.35, 0, 3, 1, "+x" if sgn > 0 else "-x", prio=2)
 
     # Upper cornice + pierced marble balustrade parapet
     parts.append({"op": "box", "size": [20.2, 0.42, 20.2], "pos": [0.0, 10.8, 0.0], "mat": 0, "_prio": 2})
@@ -682,35 +680,39 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
     if style == "bazaar_pink":
         m_wall, m_trim, m_accent = MAT_PINK, MAT_CHUNA, MAT_PINK_DEEP
         variants = [
-            {"name": "jaipur_pink", "partColors": []},
-            {"name": "salmon_terracotta", "partColors": ["#d47580"]},
-            {"name": "warm_rose", "partColors": ["#de8b94"]},
+            {"name": "jaipur_terracotta", "partColors": []},
+            {"name": "dusty_salmon", "partColors": ["#f4c9bc", None, "#e0a094", None, None, None, None, None, None, "#d8843b"]},
+            {"name": "warm_apricot_pink", "partColors": ["#f0c3a8", None, "#d89782", None, None, None, None, None, None, "#c95b48"]},
+            {"name": "sunlit_rose", "partColors": ["#f2c0b8", None, "#dc9a96", None, None, None, None, None, None, "#4b7b7c"]},
         ]
     elif style == "haveli_weathered":
         m_wall, m_trim, m_accent = MAT_PINK_WORN, MAT_BUFF, MAT_RED_STONE
         variants = [
             {"name": "weathered_pink", "partColors": []},
-            {"name": "ochre_sandstone", "partColors": ["#d4b084"]},
-            {"name": "aged_chuna", "partColors": ["#e3d5c0"]},
+            {"name": "dholpur_ochre", "partColors": ["#ebd0a8", None, "#cfa47a"]},
+            {"name": "aged_chuna_cream", "partColors": ["#ede2cf", None, "#d6b898"]},
+            {"name": "terracotta_sandstone", "partColors": ["#e6b49e", None, "#cc8b78"]},
         ]
     elif style == "white_haveli":
         m_wall, m_trim, m_accent = MAT_CHUNA, MAT_MARBLE, MAT_BUFF
         variants = [
             {"name": "makrana_white", "partColors": []},
-            {"name": "chuna_ivory", "partColors": ["#efe8dc"]},
+            {"name": "chuna_ivory", "partColors": ["#f2eadc"]},
         ]
     elif style == "palace_wing":
         m_wall, m_trim, m_accent = MAT_PINK, MAT_CHUNA, MAT_BUFF
         variants = [
             {"name": "royal_pink", "partColors": []},
-            {"name": "palace_ochre", "partColors": ["#d8b587"]},
+            {"name": "palace_ochre", "partColors": ["#ecd0a4", None, "#d6b182"]},
+            {"name": "warm_sandstone", "partColors": ["#efc3b2", None, "#df9f90"]},
         ]
     else:  # galli_house
         m_wall, m_trim, m_accent = MAT_PINK_WORN, MAT_CHUNA, MAT_WOOD
         variants = [
             {"name": "oldcity_pink", "partColors": []},
-            {"name": "chuna_lime", "partColors": ["#e0d4c4"]},
-            {"name": "geru_ochre", "partColors": ["#cc9173"]},
+            {"name": "chuna_lime", "partColors": ["#eee4d4", None, "#9c7050"]},
+            {"name": "geru_ochre", "partColors": ["#e8b896", None, "#8c593c"]},
+            {"name": "jaipur_buff", "partColors": ["#ead2b0", None, "#885d40"]},
         ]
 
     mats = [m_wall, m_trim, m_accent, MAT_WIN_WARM, MAT_SHOP_GLOW, MAT_PLINTH, MAT_SHUTTER, MAT_DOME, MAT_BRASS, MAT_AWNING_RED]
@@ -752,10 +754,14 @@ def build_bldg_module(rid, label, floors=2, style="bazaar_pink", has_chhatri=Fal
         # Rear & side framed ground windows so NO side is blank!
         add_framed_window(parts, -2.1, 0.42 + 1.75, -D * 0.5, 1.15, 1.4, 2, 3, 1, "-z", prio=5, mirror="x")
 
-    # Vertical corner chuna pilasters (breaks up boxy silhouette on ALL 4 corners!)
+    # Subtle stone corner quoins (breaks boxy silhouette without harsh white vertical stripes!)
     for sx in (-1, 1):
         for sz in (-1, 1):
-            parts.append({"op": "box", "size": [0.36, total_h, 0.36], "pos": [sx * (W * 0.5 + 0.04), 0.42 + total_h * 0.5, sz * (D * 0.5 + 0.04)], "mat": 1, "_prio": 3})
+            parts.append({"op": "box", "size": [0.24, total_h, 0.24], "pos": [sx * (W * 0.5 + 0.02), 0.42 + total_h * 0.5, sz * (D * 0.5 + 0.02)], "mat": 2, "_prio": 4})
+    # Jaipur uniform heritage shop fascia signboard on bazaar arcades
+    if style == "bazaar_pink":
+        parts.append({"op": "box", "size": [6.8, 0.62, 0.14], "pos": [0.0, 0.42 + fh + 0.38, D * 0.5 + 0.10], "mat": 2, "_prio": 3})
+        parts.append({"op": "box", "size": [6.4, 0.44, 0.16], "pos": [0.0, 0.42 + fh + 0.38, D * 0.5 + 0.12], "mat": 1, "_prio": 4})
 
     # Upper storeys: overhanging chhajja eaves + jharokha + framed glowing windows on ALL 4 faces!
     for fi in range(1, floors):
@@ -846,21 +852,21 @@ def build_walls_and_ground():
         parts_g,
     )
 
-    # 10m x 10m x 0.42m thick dressed Jaipur sandstone courtyard slabs (.a, .b, .c for 100% seamless coverage)
+    # 10m x 10m x 0.16m sleek low-profile dressed Jaipur sandstone courtyard slabs (.a, .b, .c)
     for suf, lbl, m_border, m_center in [
-        ("a", "Dressed Jaipur Buff Sandstone Courtyard 10x10m", MAT_RED_STONE, MAT_BUFF),
-        ("b", "Dressed Jaipur Red Sandstone Courtyard 10x10m", MAT_BUFF, MAT_RED_STONE),
-        ("c", "Dressed Jaipur Pink-Buff Royal Courtyard 10x10m", MAT_RED_STONE, MAT_PINK_WORN),
+        ("a", "Dressed Jaipur Buff Sandstone Courtyard 10x10m", MAT_PLINTH, MAT_BUFF),
+        ("b", "Dressed Jaipur Pink-Sandstone Courtyard 10x10m", MAT_PLINTH, MAT_PINK_WORN),
+        ("c", "Dressed Jaipur Warm Courtyard Stone 10x10m", MAT_BUFF, MAT_PINK_WORN),
     ]:
         save_recipe(
             f"handmade_p5w16.ground.courtyard_sandstone.{suf}",
             lbl,
             ["ground", "paving", "courtyard", "royal_core"],
             [m_center, m_border],
-            [{"name": "jaipur_sandstone", "partColors": []}, {"name": "warm_sandstone", "partColors": ["#cf9e7c"]}],
+            [{"name": "jaipur_sandstone", "partColors": []}, {"name": "warm_sandstone", "partColors": ["#e3c2a4"]}],
             [
-                {"op": "box", "size": [10.0, 0.36, 10.0], "pos": [0.0, 0.18, 0.0], "mat": 1, "uv": {"scale": [3, 3]}, "_prio": 1},
-                {"op": "box", "size": [9.2, 0.06, 9.2], "pos": [0.0, 0.39, 0.0], "mat": 0, "uv": {"scale": [3, 3]}, "_prio": 2},
+                {"op": "box", "size": [10.0, 0.14, 10.0], "pos": [0.0, 0.07, 0.0], "mat": 1, "uv": {"scale": [4, 4]}, "_prio": 1},
+                {"op": "box", "size": [9.6, 0.04, 9.6], "pos": [0.0, 0.15, 0.0], "mat": 0, "uv": {"scale": [4, 4]}, "_prio": 2},
             ],
         )
 
@@ -888,6 +894,48 @@ def build_walls_and_ground():
             [
                 {"op": "box", "size": [10.0, 0.34, 10.0], "pos": [0.0, 0.17, 0.0], "mat": 1, "_prio": 1},
                 {"op": "box", "size": [9.2, 0.06, 9.2], "pos": [0.0, 0.37, 0.0], "mat": 0, "uv": {"scale": [3, 3]}, "_prio": 2},
+            ],
+        )
+
+    # 5m x 5m modular filler plates for seamless paving around landmarks, fountains & curved chaupar roads!
+    for suf, lbl, m_border, m_center in [
+        ("a", "Dressed Jaipur Buff Sandstone Filler 5x5m", MAT_PLINTH, MAT_BUFF),
+        ("b", "Dressed Jaipur Pink-Sandstone Filler 5x5m", MAT_BUFF, MAT_PINK_WORN),
+    ]:
+        save_recipe(
+            f"handmade_p5w16.ground.courtyard_sandstone_5m.{suf}",
+            lbl,
+            ["ground", "paving", "courtyard", "royal_core"],
+            [m_center, m_border],
+            [{"name": "jaipur_sandstone", "partColors": []}, {"name": "warm_sandstone", "partColors": ["#e3c2a4"]}],
+            [
+                {"op": "box", "size": [5.0, 0.14, 5.0], "pos": [0.0, 0.07, 0.0], "mat": 1, "uv": {"scale": [2, 2]}, "_prio": 1},
+                {"op": "box", "size": [4.7, 0.04, 4.7], "pos": [0.0, 0.15, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 2},
+            ],
+        )
+
+    for suf in ("a", "b"):
+        save_recipe(
+            f"handmade_p5w16.ground.asphalt_plaza_5m.{suf}",
+            f"Asphalt Chaupar & Plaza Filler 5x5m ({suf})",
+            ["ground", "asphalt", "intersection", "royal_core"],
+            [MAT_ASPHALT],
+            [{"name": "jaipur_asphalt", "partColors": []}],
+            [
+                {"op": "box", "size": [5.0, 0.36, 5.0], "pos": [0.0, 0.18, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 1},
+            ],
+        )
+
+    for suf in ("a", "b"):
+        save_recipe(
+            f"handmade_p5w16.ground.garden_lawn_5m.{suf}",
+            f"Jai Niwas Mughal Charbagh Lawn Filler 5x5m ({suf})",
+            ["ground", "garden", "lawn", "royal_core"],
+            [MAT_LAWN, MAT_BUFF],
+            [{"name": "emerald_charbagh", "partColors": []}, {"name": "sunlit_lawn", "partColors": ["#6ba055"]}],
+            [
+                {"op": "box", "size": [5.0, 0.36, 5.0], "pos": [0.0, 0.18, 0.0], "mat": 1, "_prio": 1},
+                {"op": "box", "size": [4.5, 0.06, 4.5], "pos": [0.0, 0.39, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 2},
             ],
         )
 

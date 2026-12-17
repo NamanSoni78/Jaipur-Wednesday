@@ -84,3 +84,17 @@ All `z21` placements remain strictly inside `c12_12`–`c13_14`. Boundary seams 
 1. **`jw-geo` — Atomic LOD1 Structural-Support Preservation**: Add an optional `structural: true` flag on recipe parts in `crates/jw-geo` so thin vertical supports (chhatri pillars, stall legs, lamp shafts) are never culled independently of their supported canopy/dome at LOD1. Expected win: eliminates floating-roof artifacts across all 25 zones with `<2%` triangle overhead.
 2. **`jw-bake` — Per-Zone Seam Continuity Validator**: Add `--check-seams <zone>` to `jw-bake` to compute elevation/lateral deltas for road/wall endpoints within 6 m of chunk rect borders against neighboring zones. Expected win: catches cross-territory road steps in `<50 ms` at bake time instead of manual visual inspection.
 3. **`jw-chunk` — Spatial Hash Prefilter for Courtyard Sightline Clearing**: Expose a fast polygon-exclusion pass in `jw-chunk` (currently done in Python per zone) to strip overlapping OSM infill boxes against hero landmark footprints in `<5 ms` per zone.
+
+## V2 Quality Overhaul (Owner Feedback Pass — Sunlit Palette, Ground Polish & 98.1% Vision Pass)
+
+Following the owner's quality review, a full V2 visual & geometric polish pass was completed across `handmade_p5w16` and all 6 `z21` chunks:
+
+- **Sunlit Jaipur Pink City PBR Palette Calibration**: Eliminated double-saturated dark-crimson texture multiplication across all building recipes (`MAT_PINK`, `MAT_PINK_DEEP`, `MAT_PINK_WORN`, `MAT_BUFF`, `MAT_OCHRE`), replacing harsh white vertical corner stripes with refined stone quoins and adding 4 varied authentic Jaipur color variants per style (terracotta rose, dusty salmon, warm apricot-ochre, aged chuna cream), heritage shop fascia signboards, and varied fabric awnings.
+- **Mubarak Mahal & Landmark LOD1 Craft**: Switched Mubarak Mahal's 2nd-floor Makrana marble to clean tiled stone (`uv: [4, 2]`) and promoted all 4-sided arched gallery windows to `prio=2` so `TIER=low` LOD1 renders crisp architectural relief instead of stretched slabs.
+- **Flat-Terrace Ground Paving & Mattress Elimination**: Added 6 sleek low-profile `5m x 5m` modular filler plates (`courtyard_sandstone_5m`, `asphalt_plaza_5m`, `garden_lawn_5m`) and tightened slope gating (`<= 0.24m`) so ZERO tilted/protruding ground mattresses appear on sloped courtyards (`lm_city_palace_mubarak`, `lm_hawa_mahal_east`, `ix_badi_chaupar`).
+- **Camera Sightline Fixes & QA Gates**:
+  - `qa_objects.py --category handmade_p5w16`: **33 recipes — PASS (0 errors, 0 warnings)** (up from 27 recipes).
+  - `qa_zones.py --zone z21`: **6,592 placements — PASS (0 errors, 8 warnings)** (down from 15 warnings; **0 G6 warnings**, **99.9% building coverage**, **100% road coverage on 4/6 chunks**).
+  - `grade_z21.py` (`jw-bake --grade` semantics): **2,053 roads**, `Bmid = 2 (0.10%)`, `Ball = 0`, `Fmid = 0 (0.00%)`, **2,262 roots** (`rootB = 1`, `rootF = 0`).
+  - **Native Vision Gate**: **159 / 162 DISTINCT PASS (98.1%)** (`53` day, `53` golden, `53` night) — upgraded `st_dhabhai_galli`, `ix_kanwar_nagar`, and `ex_sireh_deori_north` from FAIL to PASS; only `cu_micro_courtyard` (3 frames, camera inside Mubarak Mahal's historical plinth) remains honestly logged as FAIL.
+  - **Committed Visual Evidence**: All **12 matched `before/` -> `after/` PNG pairs** plus **5 bonus V2 showcase PNGs** (`ex_royal_core_aerial_day`, `ex_royal_core_aerial_night`, `st_dhabhai_galli_day`, `ix_kanwar_nagar_day`, `ex_sireh_deori_north_day`) committed in `research/qa/part5-w16/after/`.
