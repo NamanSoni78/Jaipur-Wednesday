@@ -339,7 +339,7 @@ async function main() {
   let browser = null;
   try {
     for (let i = 0; i < jobs.length; i++) {
-      if (true) {
+      if (i % 5 === 0) {
         if (browser) await browser.close();
         browser = await launchBrowser(port);
       }

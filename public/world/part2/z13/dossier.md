@@ -363,15 +363,16 @@ road polylines and chunk borders in the source data. Classification:
 
 ---
 
-## Part 5 W9 — Full Territory Rebuild Record (2026-12-15)
+## Part 5 W9 — Full Territory Rebuild Record (Pass-4 Final, 2026-12-16)
 
 ### Look Bible & Material Identity
 - **Bazaar Spine (RPA Road, Sikar Road, Vidyadhar Nagar, Nahari Ka Naka, Shastri Nagar):** Jaipur pink-terracotta (`c01–c06`), ochre sandstone (`c12–c16`), and limewashed cream (`c19–c22`) compound walls with dark-green and Jaipur-blue iron courtyard gates (`handmade_p5w9.wall.bazaar_compound_8m`, `handmade_p5w9.wall.compound_gate_5m`), corrugated tin shopfront arcade canopies (`handmade_p5w9.bazaar.arcade_canopy_8m`), Kota stone pedestrian footpaths (`handmade_p5w9.ground.kota_footpath_10m`), and warm sodium-amber night lighting pools (`lights.post.sodium.bazaar.a`, `lights.post.cobra.led3k.a`, `handmade_p5w9.bazaar.dhaba_stall_open`).
+- **Degree-Exact Parallel Street Architecture (Pass-4 Fix):** All X-long roadside assets (`bazaar_compound_8m`, `compound_gate_5m`, `retaining_wall_10m`, `arcade_canopy_8m`, `dhaba_stall_open`) are rotated by `(road_rotY_deg ± 90.0) % 360.0` in true degree coordinates, matching `roads.seg.*` and `kota_footpath_10m` (Z-long) so every wall, gate, canopy, and footpath runs 100% parallel to its carriageway; 848 street-facing buildings were reoriented to face their fronting street and 117 road-intruding structures were nudged cleanly behind the kerb.
 - **Civic & Heritage Landmarks:** Sandstone plaza aprons (`handmade_p5w9.ground.sandstone_plaza_12m`) at **Sarua Haveli (`c0_10`)** and **Imperial Hospital (`c4_10`)**, plus the bespoke **Kanwatia Circle Hero Sandstone Fountain (`handmade_p5w9.hero.kanwatia_fountain`)** replacing the former +3.61 m floating roundabout chowk at `(-2146.43, 255.80)`.
 - **Aravalli Foothill Cut (`c4_8` Bhatta Basti & `c1_9`/`c3_9` slopes):** Dressed Aravalli quartzite rubble retaining walls (`handmade_p5w9.ground.retaining_wall_10m`) stabilizing road cuts against the hillside.
 
 ### Ground War & QA Summary (`c0_8` .. `c4_10`)
-- **Road Center Grounding (`grade_z13.py`):** `Bmid` reduced from `45 (0.33%)` to **`0 (0.00%)`**; `Ball` reduced from `4 (0.03%)` to **`0 (0.00%)`**; `Fmid` reduced from `9,350 (67.83%)` to **`0 (0.00%)`** (`deepest +0.010 m`, `highest +0.175 m` across all 9,807 road segments).
-- **Root Structure Grounding:** `rootB` reduced from `138 (2.31%)` to **`13 (0.17%)`**; `rootF` at **`50 (0.65%)`** across 7,745 root placements.
-- **`qa_zones.py --zone z13`:** Reduced from **`9,328` errors** (`1,169` G1 variant mismatches + `8,159` G3a overlaps) to **`0` errors (PASS)** across 25,446 placements.
-- **Part-4 Debt In-Situ Integration:** Placed grounded ensembles across `market` (spice tiers, paan/chai kiosks, fruit/veg thelas, garment racks, produce crates), `micro_details` (electric meter banks, bollards, iron drain grates, pavement drain decay, corner wear), and `kitchen_bath` (commercial dhaba bhatti stoves, 19 kg LPG cylinders, brass halwai kadhais, steel wash basins, matka stands, 20 L clinic water dispensers).
+- **Road Center Grounding (`grade_z13.py`, bit-exact `jw-height`):** `Bmid` reduced from `45 (0.33%)` to **`0 (0.00%)`**; `Ball` reduced from `4 (0.03%)` to **`0 (0.00%)`**; `Fmid` reduced from `9,350 (67.83%)` to **`0 (0.00%)`**; `pivot>10cm` reduced from `2,585` to **`7`** (`deepest +0.010 m`, `highest +0.178 m` across all `9,407` road segments).
+- **Root Structure Grounding:** `rootB` reduced from `138 (2.31%)` to **`2 (0.03%)`**; `rootF` reduced from `28 (0.47%)` to **`27 (0.34%)`** across `7,872` root placements.
+- **`qa_zones.py --zone z13`:** Reduced from **`9,328` errors** (`1,169` G1 variant mismatches + `8,159` G3a overlaps) to **`0` errors (PASS)** across `24,770` placements (`G0=G1=G2=G3=G4=G5=G6=0`).
+- **Front A Additions:** `1,639` parallel compound walls & iron gates, `978` Kota stone footpaths, `1,198` streetlights & night emissive fixtures, `360` rooftop life elements, `279` bazaar stalls, `224` overhead power poles/lines, `181` corrugated arcade canopies, `132` vehicles, `127` trees, `94` open dhaba stalls, `82` Aravalli rubble retaining walls, `29` Part-4 debt ensembles (`market`, `micro_details`, `kitchen_bath`), `2` sandstone plazas, and `1` Kanwatia Circle hero sandstone fountain.
