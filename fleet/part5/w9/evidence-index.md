@@ -83,3 +83,12 @@ In response to the owner's quality review, Pass 6 elevated the architectural cra
    - `python3 research/qa/part5-w9/grade_z13.py`: **`roads=9,497 | Bmid=0 (0.0%) | Ball=0 (0.0%) | Fmid=0 (0.0%) | pivot>10cm=7 | roots=8,788 | rootB=2 (0.02%) | rootF=36 (0.41%)`**
    - `npx tsc --noEmit && npm run build`: **PASS (0 errors)**
    - **Vision Proof:** **173/173 distinct frames PASS** in `fleet/part5/w9/vision-ledger.jsonl`, with 15 Pass-6 showcase frames newly captured and inspected via native vision and all 10 `before_after/*_AFTER.png` pairs refreshed.
+
+## Pass-7 Showcase Captures (`research/qa/part5-w9/pass7/` — 16 frames, 15 PASS / 1 legacy occluded camera)
+
+- **Cumulative Vision Ledger:** **217 / 227 PASS** (189+ distinct vision-inspected frames across all 15 chunks).
+- **Refreshed Before/After Pairs:** All 10 `research/qa/part5-w9/before_after/*_AFTER.png` pairs updated with Pass-7 renders.
+- **Key Visual Upgrades Verified in Native Vision:**
+  - `s12_sikar_core_w_day.png` & `_night.png`: Rebuilt `handmade_p5w9.street.sidewalk_neem_planter` with tapered bark trunk, 4 diverging boughs, and 36 alpha-cutout curved leaf fronds (zero cartoon green spheres).
+  - `s01_rpa_north_day.png`, `s02_rpa_central_day.png`, `s07_vdn_sec2_slope_day.png`, `cu10_kanwatia_overview.png`: All 16 non-hero `handmade_z13` buildings upgraded with sandstone plinths, black rooftop Sintex water tanks, white staircase mumties, DTH satellite dishes, split-AC condensers, and 3D chajjas.
+  - `s44_c2_10_v2_day.png` & `cu10_kanwatia_overview.png`: Added 55 neighborhood `jaipur_garden_pavilion` parks, 50 roadside `jaipur_temple_chabutra` shrines, 70 shaded `parking_bay_shade` bays, and 184 mature Jaipur shade trees across `z13`.

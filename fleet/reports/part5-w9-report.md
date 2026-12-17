@@ -172,3 +172,23 @@ In response to the owner's quality review, Pass 6 elevated the architectural cra
    - `python3 research/qa/part5-w9/grade_z13.py`: **`roads=9,497 | Bmid=0 (0.0%) | Ball=0 (0.0%) | Fmid=0 (0.0%) | pivot>10cm=7 | roots=8,788 | rootB=2 (0.02%) | rootF=36 (0.41%)`**
    - `npx tsc --noEmit && npm run build`: **PASS (0 errors)**
    - **Vision Proof:** **173/173 distinct frames PASS** in `fleet/part5/w9/vision-ledger.jsonl`, with 15 Pass-6 showcase frames newly captured and inspected via native vision and all 10 `before_after/*_AFTER.png` pairs refreshed.
+
+---
+
+## Pass-7 Final Polish — Photorealistic Foliage, Rooftop Skylines & Neighborhood Plazas
+
+- **Catalog Craft (`objects:qa` 0 errors, 0 warnings):**
+  - Rebuilt `handmade_p5w9.street.sidewalk_neem_planter` (tapered bark trunk + 4 boughs + 36 double-sided alpha-cutout curved leaf fronds in `neem`/`gulmohar`/`amaltas`).
+  - Upgraded all 16 non-hero `handmade_z13` buildings with sandstone plinths, rooftop black Sintex water tanks, white staircase mumties, DTH satellite dishes, split-AC condensers, and 3D chajjas.
+  - Authored 3 new `handmade_p5w9` recipes: `handmade_p5w9.park.jaipur_garden_pavilion`, `handmade_p5w9.street.jaipur_temple_chabutra`, `handmade_p5w9.street.parking_bay_shade`.
+- **World Placement Overhaul (`pass7_world_overhaul.py`):**
+  - Placed 55 neighborhood garden pavilions, 50 roadside temple chabutras, 70 shaded bazaar parking bays, and 184 mature Jaipur shade trees across all 15 chunks (priority boost in `c2_10`, `c4_10`, `c1_10`, `c2_8`, `c3_10`).
+  - Removed 339 redundant standalone `rooftop.*` props overlapping upgraded `handmade_z13` rooftops and the misplaced foreground pink garment rack in `c4_10`.
+- **Automated Gates (All Green):**
+  - `npm run objects:qa -- --category handmade_p5w9` → **21 recipes PASS (0 errors, 0 warnings)**
+  - `npm run objects:qa -- --category handmade_z13` → **24 recipes PASS (0 errors, 0 warnings)**
+  - `python3 tools/part2/qa_zones.py --zone z13` → **PASS (`26,599` placements, 0 errors, G0/G1/G3/G5/G6 = 0 warnings)**
+  - `python3 research/qa/part5-w9/grade_z13.py` → **`roads=9497 | Bmid=0 (0.0%) | Ball=0 (0.0%) | Fmid=0 (0.0%)`**
+  - `npx tsc --noEmit && npm run build` → **PASS**
+- **Native-Vision Proof:**
+  - Captured and inspected 16 Pass-7 showcase/close-up frames in `research/qa/part5-w9/pass7/` (15 PASS, 1 legacy occluded camera `s41_c2_9_v1_day.png`), refreshed all 10 `research/qa/part5-w9/before_after/*_AFTER.png` pairs, bringing the cumulative vision ledger to **217 / 227 PASS**.

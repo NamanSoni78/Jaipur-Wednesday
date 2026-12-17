@@ -426,3 +426,10 @@ In response to the owner's quality review, Pass 6 elevated the architectural cra
    - `python3 research/qa/part5-w9/grade_z13.py`: **`roads=9,497 | Bmid=0 (0.0%) | Ball=0 (0.0%) | Fmid=0 (0.0%) | pivot>10cm=7 | roots=8,788 | rootB=2 (0.02%) | rootF=36 (0.41%)`**
    - `npx tsc --noEmit && npm run build`: **PASS (0 errors)**
    - **Vision Proof:** **173/173 distinct frames PASS** in `fleet/part5/w9/vision-ledger.jsonl`, with 15 Pass-6 showcase frames newly captured and inspected via native vision and all 10 `before_after/*_AFTER.png` pairs refreshed.
+
+## Pass-7 Authorship Record (Photorealistic Foliage, Jaipur Skyline & Neighborhood Plazas)
+
+- **Sidewalk Tree Overhaul (`handmade_p5w9.street.sidewalk_neem_planter`):** Replaced primitive sphere canopies with tapered bark trunks (`vegetation/bark_kikar_a`), 4 diverging boughs, and 36 double-sided alpha-cutout curved leaf frond cards (`vegetation/neem_leaves_cutout`, `alphaTest: 0.42`) in 3 Jaipur bloom variants (`neem`, `gulmohar`, `amaltas`), preserving the `[2.6, 5.4, 2.6]` footprint.
+- **Jaipur Skyline Upgrade (16 `handmade_z13` buildings):** Added ground sandstone plinths, rooftop black Sintex water tanks on piers, white staircase mumties, DTH satellite dishes, split-AC condensers, and 3D side-wall chajjas (`<= 1,200` tris each); stripped 339 overlapping standalone `rooftop.*` props to maintain zero physical overlap.
+- **3 New `handmade_p5w9` Neighborhood Recipes:** `handmade_p5w9.park.jaipur_garden_pavilion` (55 placed), `handmade_p5w9.street.jaipur_temple_chabutra` (50 placed), `handmade_p5w9.street.parking_bay_shade` (70 placed), plus 184 mature Jaipur shade trees (`neem`, `gulmohar`, `amaltas`, `peepal`).
+- **Verification:** `objects:qa` PASS (`handmade_p5w9`: 21 recipes, `handmade_z13`: 24 recipes — 0 errors, 0 warnings); `qa_zones.py --zone z13` PASS (`26,599` placements, 0 errors); `grade_z13.py` `Bmid=0 (0.0%), Fmid=0 (0.0%)`.
