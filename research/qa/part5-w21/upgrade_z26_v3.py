@@ -196,7 +196,7 @@ def get_v3_vignette_specs():
     add("soft_cloth.awning.weathered_bazaar.a", -2228.0, 1998.0, 290, "V3 Bazaar corner weathered awning")
     add("soft_cloth.display.sari_draped_stand.a", -2233.5, 2001.0, 40, "V3 Jaipur block-print sari display stand")
     add("soft_cloth.bunting.marigold_combo.a", -2232.0, 1995.5, 130, "V3 Festive marigold bazaar bunting overhead")
-    add("market.cart.bicycle.fruit.a", -2230.0, 2001.5, 75, "V3 Fruit vendor bicycle cart in bazaar")
+    add("market.cart.bicycle.fruit.a", -2230.0, 1996.5, 75, "V3 Fruit vendor bicycle cart in bazaar")
     add("market.goods.produce.crate.onion.a", -2235.0, 2000.0, 20, "V3 Bazaar onion produce crate")
     add("market.goods.spice.sack.turmeric.a", -2236.5, 1999.2, 65, "V3 Bazaar turmeric spice sack")
     add("handmade_p5w21.light.plaza_totem_sign.a", -2237.5, 2004.5, 40, "V3 Bazaar shop glowing fascia")
@@ -282,8 +282,8 @@ def main():
     for fp in sorted(CHUNKS_DIR.glob("c*.json")):
         cid = fp.stem
         cx_idx, cz_idx = [int(v) for v in cid[1:].split("_")]
-        x_min, x_max = -4000.0 + cx_idx * 400.0 + 1.0, -4000.0 + (cx_idx + 1) * 400.0 - 1.0
-        z_min, z_max = -4000.0 + cz_idx * 400.0 + 1.0, -4000.0 + (cz_idx + 1) * 400.0 - 1.0
+        x_min, x_max = -4000.0 + cx_idx * 400.0 + 2.0, -4000.0 + (cx_idx + 1) * 400.0 - 2.0
+        z_min, z_max = -4000.0 + cz_idx * 400.0 + 2.0, -4000.0 + (cz_idx + 1) * 400.0 - 2.0
 
         data = json.loads(fp.read_text())
         raw_pls = data["placements"]
@@ -295,6 +295,10 @@ def main():
             if ref.startswith("handmade_p5w21.paving.asphalt_short_"):
                 old_asphalt_removed += 1
                 continue
+            if cid == "c1_16" and ref == "kitchen_bath.bath.basin_pedestal_fresh.a":
+                if math.hypot(p["pos"][0] - (-3422.3), p["pos"][2] - 2597.7) < 6.0:
+                    stray_removed += 1
+                    continue
             if cid == "c1_16" and ref in ("kitchen_bath.util.drum_100l_blue.a", "kitchen_bath.util.broom_phool_standing.a"):
                 if math.hypot(p["pos"][0] - (-3421.8), p["pos"][2] - 2598.2) < 5.0:
                     stray_removed += 1
@@ -348,11 +352,11 @@ def main():
             use_7m = cid in wide_chunks
             if use_7m:
                 gmin, gmax, gc = footprint_minmax(hf, x, z, rot, 3.6, 2.8)
-                if (gmax - gmin) > 0.44:
+                if (gmax - gmin) > 0.26:
                     use_7m = False
             if not use_7m:
                 gmin, gmax, gc = footprint_minmax(hf, x, z, rot, 2.5, 2.8)
-                if (gmax - gmin) > 0.44:
+                if (gmax - gmin) > 0.26:
                     continue
 
             stem = "asphalt_short_7m" if use_7m else "asphalt_short_5m"
@@ -361,7 +365,7 @@ def main():
             slab_rot = (rot + (180.0 if (dash_idx % 2 == 1) else 0.0)) % 360.0
             # Keep within G3b: >= DEM - 0.01 and <= DEM + 0.28
             g_dem = hf.height(x, z)
-            slab_y = round(min(gmax + 0.012, g_dem + 0.26), 3)
+            slab_y = round(max(g_dem + 0.004, min(gc + 0.008, g_dem + 0.14)), 3)
             if slab_y < g_dem - 0.01:
                 slab_y = round(g_dem + 0.005, 3)
 
@@ -402,6 +406,8 @@ def main():
                 spiral.append((r * math.cos(ar), r * math.sin(ar)))
 
         for ref, bx, bz, rot, why, var in v3_specs_by_chunk.get(cid, []):
+            if any(p.get("ref") == ref and math.hypot(p["pos"][0]-bx, p["pos"][2]-bz) < 7.5 for p in kept):
+                continue
             meta = idx_objs[ref]
             bb = meta["bbox"]
             raw_v = meta.get("variants")
