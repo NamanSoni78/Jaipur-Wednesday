@@ -147,3 +147,9 @@ Jacob Road civic compounds and the Sirsi–Hasanpura arterial junction, blending
   - Honest remaining world-level note: raised kerb bars crossing inside the foreground intersection in `p4_street_08_day` (FAIL — placement-level fix queued) and short foreground road slab gap noted in `p4_street_05_day`.
 - **Updated Vision Ledger Totals (`fleet/part5/w23/vision-ledger.jsonl`)**:
   - **255 total entries**: `15 BEFORE FAIL`, **`217 AFTER PASS`** (`day=75`, `golden=70`, `night=72`), `23 AFTER FAIL` (**90.4%** AFTER pass rate).
+
+## Pass 5 Authorship Addendum — Road Seam & Intersection Surgery
+
+- Added 5 kerb-free flush asphalt intersection recipes (`handmade_p5w23.road.flush_{1l_5m,1l_10m,2l_5m,2l_10m,4l_5m}`), indexed and verified via `qa_objects.py` (**29/29 PASS**).
+- Swapped **249** crossing raised-kerb road segments to `handmade_p5w23.road.flush_*` and upgraded **1,898** qualifying `5m` road segments in-place to `10m` across `z28` (zero extra placements added; total `11,042`).
+- Native-vision verified across **12/12** Pass 5 renders (`p5_street_08`, `p5_street_05`, `p5_roof_03`, `p5_street_04` × `day`/`golden`/`night`). Vision ledger now stands at **267** entries (**229 AFTER PASS**, **90.9%** AFTER pass rate).

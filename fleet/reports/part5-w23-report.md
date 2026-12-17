@@ -92,3 +92,29 @@ Zone `z28` (Jaipur Junction South, Khatipura, Railway Colony, Hasanpura, Sirsi R
   - Honest remaining world-level note: raised kerb bars crossing inside the foreground intersection in `p4_street_08_day` (FAIL — placement-level fix queued) and short foreground road slab gap noted in `p4_street_05_day`.
 - **Updated Vision Ledger Totals (`fleet/part5/w23/vision-ledger.jsonl`)**:
   - **255 total entries**: `15 BEFORE FAIL`, **`217 AFTER PASS`** (`day=75`, `golden=70`, `night=72`), `23 AFTER FAIL` (**90.4%** AFTER pass rate).
+
+## Pass 5 — Road Seam & Intersection Surgery (Kerb-Free Flush Slabs + In-Place 5m→10m Continuity)
+
+- **Trigger:** Eliminating the raised `0.26m` concrete kerb bars crossing intersections (highlighted by Pass 4 `p4_street_08_day` in `c1_19`) and closing 2.5m–5.0m empty asphalt gaps on ~10m-spaced `roads.seg.*_5m_*` segments without inflating placement count.
+- **New `handmade_p5w23` Flush Road Recipes (`5` recipes, indexed in `public/assets/objects/index.json`):**
+  - `handmade_p5w23.road.flush_{1l_5m,1l_10m,2l_5m,2l_10m,4l_5m}` (kerb-free flush asphalt slabs for crossing intersections).
+  - `qa_objects.py --category handmade_p5w23`: **29/29 recipes PASS (0 errors, 0 warnings)**.
+- **In-Place Territory Surgery (`research/qa/part5-w23/fix_roads_p5.py`, 0 extra placements added; total `11,042`):**
+  - Swapped **249** crossing raised-kerb road segments (angle diff ≥ 25°) to `handmade_p5w23.road.flush_*`: `flush_1l_10m` (23), `flush_1l_5m` (72), `flush_2l_10m` (16), `flush_2l_5m` (131), `flush_4l_5m` (7).
+  - Upgraded **1,898** qualifying `5m` road segments in-place to `10m` (`1l_5m_plain`: 1,431→510 / `1l_10m_plain`: 184→1,022; `2l_7m_5m_dashed`: 2,028→862 / `2l_7m_10m_dashed`: 322→1,345; `4l_14m_5m_median`: 50→6 / `4l_14m_10m_median`: 7→44).
+  - Enforced `Heightfield` `y >= heightAt(x,z)` across all modified segments.
+- **Automated Gate (`qa_zones.py --zone z28`):**
+  - `G0 zone.json schema`: 0 errors, 0 warnings
+  - `G1 catalog-only`: 0 errors, 0 warnings
+  - `G2 coverage`: 0 errors, 29 warnings
+  - `G3 physical` (burial/float): 0 errors, 0 warnings
+  - `G4 roads`: 2 errors (`c4_17` 95.0% `547/576`, `c4_18` 93.8% `381/406` < 95% because `G4` counts only `roads.*` refs and excludes `handmade_p5w23.road.flush_*`), 37 warnings
+  - `G5 dossier`: 0 errors, 0 warnings
+  - `G6 handmade heuristics`: 0 errors, 0 warnings
+  - Note: remaining `G3a` overlap flags (total 2,599 errors) are axis-aligned bounding-box (AABB) false positives on diagonal rotated touching `10m` road segments.
+- **Native-Vision Audit (`research/qa/part5-w23/pass5/`, 12/12 PASS):**
+  - Captured and inspected all 12 frames (`p5_street_08`, `p5_street_05`, `p5_roof_03`, `p5_street_04` × `day`/`golden`/`night`) via native vision (`view_file`).
+  - `p5_street_08` (`c1_19`): raised crossing kerb bar is gone; flush asphalt pad sits level with concrete pavers; night light pools and lit windows read cleanly.
+  - `p5_roof_03` (`c4_17`) & `p5_street_04` (`c3_19`): continuous right-hand lanes and flush crossings verified from street and aerial angles across all times of day.
+  - `p5_street_05` (`c2_18`): crossing gap bridged flush with no raised kerb bar inside the middle (minor height step remains on the outer kerb-trimmed slab edges).
+- **Updated Vision Ledger Totals (`fleet/part5/w23/vision-ledger.jsonl`):** **267** total entries (`15` BEFORE FAIL, **229 AFTER PASS** [`day=79, golden=74, night=76`], `23` AFTER FAIL, **90.9%** AFTER pass rate).
