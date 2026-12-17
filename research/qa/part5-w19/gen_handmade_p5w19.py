@@ -777,140 +777,167 @@ def build_ground_kit():
         ],
     ))
 
+
+    # 5. Manicured Jaipur Sector Park Lawn Slab with Kota Stone Border (8m x 8m)
+    pl_mats = [
+        m("#6b8c52", "handmade_p5w19/foliage_neem_rich", 0.94, 0.0),
+        m("#dcd6cc", "handmade_p5w19/kota_stone_plaza", 0.80, 0.0),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.ground.park_lawn_8m.a", "Jaipur Sector Park Lawn & Kota Curb 8m",
+        ["ground", "park", "vegetation", "class:default"],
+        pl_mats,
+        [
+            {"name": "park_monsoon_green", "partColors": ["#6b8c52", "#dcd6cc"]},
+            {"name": "park_summer_olive", "partColors": ["#7b9458", "#e2d4c4"]},
+            {"name": "park_shaded_moss", "partColors": ["#5c7d48", "#d0cec8"]},
+        ],
+        [
+            box([7.8, 0.14, 7.8], [0, 0.07, 0], 0, uv=[4, 4]),
+            box([8.0, 0.20, 0.22], [0, 0.10, 3.89], 1, uv=[4, 1]),
+            box([8.0, 0.20, 0.22], [0, 0.10, -3.89], 1, uv=[4, 1]),
+            box([0.22, 0.20, 7.6], [-3.89, 0.10, 0], 1, uv=[1, 4]),
+            box([0.22, 0.20, 7.6], [3.89, 0.10, 0], 1, uv=[1, 4]),
+        ],
+    ))
+
     return created
 
 
 
 
 def build_vegetation_kit():
-    """Author 4 lush, sculptural Jaipur avenue trees (class:vegetation) to replace sparse stock stick-trees."""
+    """Author 4 realistic, organic sculpted Jaipur avenue trees (class:vegetation) with grounded trunks."""
     created = []
 
-    # 1. Broad Shady Jaipur Neem Avenue Tree (carved stone pit + branching trunk + rich 5-cluster canopy)
+    # 1. Broad Shady Jaipur Neem Avenue Tree (deep olive canopy + sturdy gnarled trunk & limbs)
     neem_mats = [
-        m("#6a4e3a", "theme/wood_weathered_grey_dry", 0.92, 0.0),           # 0: furrowed neem bark
-        m("#b8d4a4", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),        # 1: main deep neem canopy
-        m("#cde4b2", "handmade_p5w19/foliage_neem_rich", 0.86, 0.0),        # 2: sunlit upper crown
-        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),  # 3: sandstone tree pit curb
+        m("#563e2c", "theme/wood_weathered_grey_dry", 0.94, 0.0),           # 0: furrowed neem bark
+        m("#6c8e54", "handmade_p5w19/foliage_neem_rich", 0.90, 0.0),        # 1: main deep neem canopy
+        m("#82a264", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),        # 2: sunlit upper crown
+        m("#d8c4b4", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),  # 3: sandstone tree pit curb
     ]
     neem_parts = [
         box([1.85, 0.34, 1.85], [0, 0.17, 0], 3),
-        cyl(0.30, 3.3, [0, 1.80, 0], 0, seg=7, rTop=0.20),
+        cyl(0.32, 3.4, [0, 1.85, 0], 0, seg=7, rTop=0.22),
         cyl(0.16, 1.8, [-0.65, 3.6, 0.25], 0, seg=6, rTop=0.10, rot=[10, 0, 28]),
         cyl(0.16, 1.8, [0.65, 3.6, -0.25], 0, seg=6, rTop=0.10, rot=[-10, 0, -28]),
         cyl(0.14, 1.6, [0.10, 3.7, 0.60], 0, seg=6, rTop=0.09, rot=[26, 0, -6]),
-        # Lush multi-tiered neem foliage crown
-        sphere(2.15, [0.0, 5.2, 0.0], 1, seg=8),
-        sphere(1.65, [-1.45, 4.7, 0.55], 1, seg=7),
-        sphere(1.60, [1.45, 4.8, -0.45], 1, seg=7),
-        sphere(1.50, [0.35, 4.6, 1.35], 1, seg=7),
-        sphere(1.45, [-0.30, 6.2, -0.25], 2, seg=7),
+        # Rich organic spreading neem canopy
+        sphere(2.10, [0.0, 5.1, 0.0], 1, seg=8),
+        sphere(1.60, [-1.45, 4.6, 0.55], 1, seg=7),
+        sphere(1.55, [1.45, 4.7, -0.45], 1, seg=7),
+        sphere(1.45, [0.35, 4.5, 1.30], 1, seg=7),
+        sphere(1.40, [-0.30, 6.1, -0.25], 2, seg=7),
     ]
     created.append(write_recipe(
         "handmade_p5w19.veg.neem_avenue.a", "Jaipur Shady Neem Avenue Tree",
         ["vegetation", "tree", "neem", "class:vegetation"],
         neem_mats,
         [
-            {"name": "neem_summer", "partColors": ["#6a4e3a", "#b8d4a4", "#cde4b2", "#e2cdc0"]},
-            {"name": "neem_monsoon", "partColors": ["#5e4634", "#9ec892", "#b8dc9e", "#d8c8bc"]},
-            {"name": "peepal_warm", "partColors": ["#725640", "#c2d69c", "#d6e6aa", "#e4d0c2"]},
+            {"name": "neem_summer", "partColors": ["#563e2c", "#6c8e54", "#82a264", "#d8c4b4"]},
+            {"name": "neem_monsoon", "partColors": ["#4e3828", "#5c8248", "#74985a", "#d2c4b8"]},
+            {"name": "peepal_warm", "partColors": ["#5e4632", "#749252", "#8ca664", "#dcc8b8"]},
         ],
         neem_parts,
-        notes="v5 lush sculpted Jaipur Neem avenue tree with sandstone curb pit.",
+        notes="v6 organic sculpted Jaipur Neem avenue tree with deep olive foliage & sandstone pit.",
     ))
 
-    # 2. Tall Columnar Ashoka Boulevard Tree (classic JLN Marg / Malviya Nagar avenue silhouette)
+    # 2. Slender Ornamental Jaipur Ashoka / Polyalthia Avenue Tree (NO Christmas-tree pine cones!)
     ash_mats = [
-        m("#664c38", "theme/wood_weathered_grey_dry", 0.92, 0.0),
-        m("#a4cc96", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),
-        m("#bddc9e", "handmade_p5w19/foliage_neem_rich", 0.86, 0.0),
-        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+        m("#563e2c", "theme/wood_weathered_grey_dry", 0.94, 0.0),
+        m("#5c824a", "handmade_p5w19/foliage_neem_rich", 0.90, 0.0),
+        m("#709658", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),
+        m("#d8c4b4", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
     ]
     ash_parts = [
-        box([1.45, 0.36, 1.45], [0, 0.18, 0], 3),
-        cyl(0.20, 2.6, [0, 1.45, 0], 0, seg=6, rTop=0.14),
-        cone(1.55, 3.2, [0, 3.8, 0], 1, seg=8),
-        cone(1.30, 3.0, [0, 5.5, 0], 1, seg=8),
-        cone(1.00, 2.8, [0, 7.1, 0], 2, seg=8),
-        cone(0.62, 2.1, [0, 8.5, 0], 2, seg=8),
+        box([1.40, 0.34, 1.40], [0, 0.17, 0], 3),
+        cyl(0.24, 3.6, [0, 1.95, 0], 0, seg=6, rTop=0.16),
+        sphere(1.15, [0.0, 3.6, 0.0], 1, seg=7),
+        sphere(1.05, [0.0, 4.9, 0.0], 1, seg=7),
+        sphere(0.92, [0.0, 6.1, 0.0], 2, seg=6),
+        sphere(0.72, [0.0, 7.1, 0.0], 2, seg=6),
+        sphere(0.46, [0.0, 7.9, 0.0], 2, seg=5),
     ]
     created.append(write_recipe(
         "handmade_p5w19.veg.ashoka_column.a", "JLN Marg Columnar Ashoka Tree",
         ["vegetation", "tree", "ashoka", "class:vegetation"],
         ash_mats,
         [
-            {"name": "ashoka_emerald", "partColors": ["#664c38", "#a4cc96", "#bddc9e", "#e2cdc0"]},
-            {"name": "ashoka_deep", "partColors": ["#5c4432", "#90bc86", "#a8ce92", "#d8d0c8"]},
-            {"name": "ashoka_sunlit", "partColors": ["#6c523c", "#b6d498", "#cce4a8", "#e6d2c2"]},
+            {"name": "ashoka_emerald", "partColors": ["#563e2c", "#5c824a", "#709658", "#d8c4b4"]},
+            {"name": "ashoka_deep", "partColors": ["#4c3626", "#4e7440", "#62884e", "#d0c8c0"]},
+            {"name": "ashoka_sunlit", "partColors": ["#5e4430", "#688e50", "#7ea460", "#dcc8b8"]},
         ],
         ash_parts,
-        notes="v5 sculpted columnar Ashoka avenue tree for JLN Marg & Malviya Nagar sectors.",
+        notes="v6 organic slender Jaipur Ashoka avenue tree (rounded layered crown, clear bark trunk).",
     ))
 
-    # 3. Flowering Jaipur Bougainvillea Courtyard / Park Tree
+    # 3. Flowering Jaipur Gulmohar / Bougainvillea Shade Tree (recessed organic blossom accents, no giant ears!)
     bg_mats = [
-        m("#6c503c", "theme/wood_weathered_grey_dry", 0.92, 0.0),
-        m("#a8cc96", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),
-        m("#d83c7c", "theme/fabric_striped_marigold_pink", 0.86, 0.0),
-        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+        m("#563e2c", "theme/wood_weathered_grey_dry", 0.94, 0.0),
+        m("#62864e", "handmade_p5w19/foliage_neem_rich", 0.90, 0.0),
+        m("#c84a54", "theme/fabric_striped_marigold_pink", 0.88, 0.0),
+        m("#d8c4b4", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
     ]
     bg_parts = [
-        box([1.65, 0.40, 1.65], [0, 0.20, 0], 3),
-        # Sturdy gnarled Jaipur trunk + forks (low-tri so trunk NEVER culls in LOD1/LOD2!)
-        cyl(0.34, 3.1, [0, 1.75, 0], 0, seg=6, rTop=0.24),
-        box([0.28, 1.6, 0.28], [-0.45, 2.85, 0.15], 0, rot=[0, 0, 26]),
-        box([0.28, 1.6, 0.28], [0.45, 2.85, -0.15], 0, rot=[0, 0, -26]),
-        sphere(1.65, [0.0, 3.7, 0.0], 1, seg=6),
-        sphere(1.25, [-1.05, 3.4, 0.45], 1, seg=5),
-        sphere(1.20, [1.05, 3.5, -0.35], 1, seg=5),
-        # Vibrant magenta bougainvillea blossom clusters
-        sphere(0.82, [-0.85, 4.4, 0.55], 2, seg=5),
-        sphere(0.88, [0.75, 4.5, 0.35], 2, seg=5),
-        sphere(0.75, [0.05, 4.8, -0.55], 2, seg=5),
+        box([1.65, 0.36, 1.65], [0, 0.18, 0], 3),
+        cyl(0.32, 3.2, [0, 1.75, 0], 0, seg=6, rTop=0.22),
+        cyl(0.15, 1.5, [-0.50, 3.1, 0.15], 0, seg=5, rTop=0.09, rot=[8, 0, 26]),
+        cyl(0.15, 1.5, [0.50, 3.1, -0.15], 0, seg=5, rTop=0.09, rot=[-8, 0, -26]),
+        # Dense spreading deep-green canopy
+        sphere(1.75, [0.0, 4.1, 0.0], 1, seg=7),
+        sphere(1.35, [-1.15, 3.8, 0.45], 1, seg=6),
+        sphere(1.30, [1.15, 3.9, -0.35], 1, seg=6),
+        sphere(1.15, [0.10, 4.7, 0.15], 1, seg=6),
+        # Subtle organic blossom clusters tucked into outer canopy
+        sphere(0.50, [-1.10, 4.3, 0.75], 2, seg=5),
+        sphere(0.48, [1.05, 4.4, 0.45], 2, seg=5),
+        sphere(0.45, [-0.15, 5.0, -0.65], 2, seg=5),
+        sphere(0.44, [0.35, 4.5, 1.05], 2, seg=5),
     ]
     created.append(write_recipe(
-        "handmade_p5w19.veg.bougainvillea_tree.a", "Jaipur Flowering Bougainvillea Tree",
+        "handmade_p5w19.veg.bougainvillea_tree.a", "Jaipur Flowering Gulmohar & Bougainvillea Tree",
         ["vegetation", "tree", "bougainvillea", "class:vegetation"],
         bg_mats,
         [
-            {"name": "magenta_pink", "partColors": ["#6c503c", "#a8cc96", "#d83c7c", "#e2cdc0"]},
-            {"name": "saffron_gulmohar", "partColors": ["#6c503c", "#a4ca92", "#e46428", "#e2cdc0"]},
-            {"name": "amaltas_gold", "partColors": ["#684c38", "#9ec48e", "#f0b828", "#dfd4c8"]},
+            {"name": "gulmohar_crimson", "partColors": ["#563e2c", "#62864e", "#cc483c", "#d8c4b4"]},
+            {"name": "bougainvillea_rose", "partColors": ["#563e2c", "#5e824c", "#c84474", "#d8c4b4"]},
+            {"name": "amaltas_gold", "partColors": ["#543c2a", "#5c804a", "#e4ae2c", "#d4ccc2"]},
         ],
         bg_parts,
-        notes="v5 sculpted flowering Bougainvillea/Gulmohar/Amaltas tree for Jaipur parks & avenues.",
+        notes="v6 organic Jaipur Gulmohar/Bougainvillea/Amaltas shade tree with recessed blossom accents.",
     ))
 
     # 4. Malviya Nagar / WTP Boulevard Royal Palm
     palm_mats = [
-        m("#8c7a66", "theme/wood_weathered_grey_dry", 0.90, 0.0),
-        m("#9cc688", "handmade_p5w19/foliage_neem_rich", 0.86, 0.0),
-        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+        m("#7c6c5a", "theme/wood_weathered_grey_dry", 0.92, 0.0),
+        m("#648c4e", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),
+        m("#d8c4b4", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
     ]
     palm_parts = [
-        box([1.50, 0.42, 1.50], [0, 0.21, 0], 2),
-        cyl(0.28, 3.6, [0, 2.0, 0], 0, seg=7, rTop=0.22),
-        cyl(0.22, 3.6, [0, 5.4, 0], 0, seg=7, rTop=0.16),
-        cyl(0.20, 1.0, [0, 7.5, 0], 1, seg=6, rTop=0.18),
+        box([1.45, 0.38, 1.45], [0, 0.19, 0], 2),
+        cyl(0.26, 3.6, [0, 2.0, 0], 0, seg=7, rTop=0.20),
+        cyl(0.20, 3.6, [0, 5.4, 0], 0, seg=7, rTop=0.15),
+        cyl(0.19, 1.0, [0, 7.5, 0], 1, seg=6, rTop=0.17),
         # 6 arched palm fronds
-        box([0.55, 0.10, 2.6], [0, 8.1, 1.25], 1, rot=[22, 0, 0]),
-        box([0.55, 0.10, 2.6], [0, 8.1, -1.25], 1, rot=[-22, 0, 0]),
-        box([2.6, 0.10, 0.55], [1.25, 8.1, 0], 1, rot=[0, 0, -22]),
-        box([2.6, 0.10, 0.55], [-1.25, 8.1, 0], 1, rot=[0, 0, 22]),
+        box([0.55, 0.10, 2.6], [0.0, 8.1, 1.25], 1, rot=[22, 0, 0]),
+        box([0.55, 0.10, 2.6], [0.0, 8.1, -1.25], 1, rot=[-22, 0, 0]),
+        box([2.6, 0.10, 0.55], [1.25, 8.1, 0.0], 1, rot=[0, 0, -22]),
+        box([2.6, 0.10, 0.55], [-1.25, 8.1, 0.0], 1, rot=[0, 0, 22]),
         box([0.50, 0.10, 2.3], [0.85, 8.3, 0.85], 1, rot=[18, 45, 0]),
         box([0.50, 0.10, 2.3], [-0.85, 8.3, -0.85], 1, rot=[-18, 45, 0]),
     ]
     created.append(write_recipe(
-        "handmade_p5w19.veg.royal_palm.a", "WTP Boulevard Royal Palm",
+        "handmade_p5w19.veg.royal_palm.a", "Malviya Nagar Boulevard Royal Palm",
         ["vegetation", "tree", "palm", "class:vegetation"],
         palm_mats,
         [
-            {"name": "royal_green", "partColors": ["#8c7a66", "#9cc688", "#e2cdc0"]},
-            {"name": "palm_sunlit", "partColors": ["#94826e", "#b2d694", "#dad6cc"]},
-            {"name": "palm_deep", "partColors": ["#80705e", "#8ab67a", "#e2cdc0"]},
+            {"name": "palm_fresh", "partColors": ["#7c6c5a", "#648c4e", "#d8c4b4"]},
+            {"name": "palm_dusty", "partColors": ["#867664", "#5c8048", "#d2c8be"]},
+            {"name": "palm_golden", "partColors": ["#786858", "#6e9452", "#decab8"]},
         ],
         palm_parts,
-        notes="v5 sculpted boulevard Royal Palm for WTP / GT / JLN Marg.",
+        notes="v6 sculpted boulevard Royal Palm for WTP/GT Plaza & Malviya Nagar.",
     ))
 
     return created

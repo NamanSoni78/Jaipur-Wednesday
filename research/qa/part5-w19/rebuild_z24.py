@@ -313,6 +313,20 @@ def main():
 
     spatial = SpatialIndex(cell_size=12.0)
     road_lookup = RoadLookup(cell_size=25.0)
+    road_cells = {}
+    def add_road_footprint(rx, rz, hw):
+        cx_r, cz_r = int(rx // 16.0), int(rz // 16.0)
+        road_cells.setdefault((cx_r, cz_r), []).append((rx, rz, hw))
+    def is_on_road(x, z, extra=1.2):
+        cx_r, cz_r = int(x // 16.0), int(z // 16.0)
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                for rx, rz, hw in road_cells.get((cx_r + dx, cz_r + dz), ()):
+                    lim = hw + extra
+                    if (x - rx) * (x - rx) + (z - rz) * (z - rz) < lim * lim:
+                        return True
+        return False
+
     per_chunk_placements = {cid: [] for cid in CHUNKS}
     per_chunk_road_samples = {cid: [] for cid in CHUNKS}
     per_chunk_sidewalk_samples = {cid: [] for cid in CHUNKS}
@@ -337,8 +351,10 @@ def main():
         })
         return True
 
-    def try_place_verge(cid, ref, x, z, rot, scale, variant, src, why, pad=0.04):
-        """Seat verge prop flush on 0.24m architectural sidewalk (gy+0.25) first, then gy."""
+    def try_place_verge(cid, ref, x, z, rot, scale, variant, src, why, pad=0.04, road_extra=1.2):
+        """Seat verge prop flush on 0.24m architectural sidewalk (gy+0.25) first, then gy. Never on asphalt."""
+        if is_on_road(x, z, extra=road_extra):
+            return False
         gy = hf.heightAt(x, z)
         for dy in (0.25, 0.0):
             if try_place(cid, ref, (x, gy + dy, z), rot, scale, variant, src, why, pad=pad):
@@ -411,6 +427,7 @@ def main():
                         if placed:
                             break
                     road_lookup.add(px, pz, rot_rad, rclass)
+                    add_road_footprint(px, pz, hw)
                     if x0 + 4.0 <= px <= x1 - 4.0 and z0 + 4.0 <= pz <= z1 - 4.0:
                         if s % 2 == 0:
                             per_chunk_road_samples[cid].append((px, pz, rot_rad, hw, rclass))
@@ -615,11 +632,12 @@ def main():
                             n_plaza += 1
                             pave_counts[cid] += 1
 
-                # 3) Jaipur compound boundary walls framing residential/institutional setbacks
-                if n_cwall < 85 and not is_art:
-                    wx_p = rx + nx * (hw + 4.0)
-                    wz_p = rz + nz * (hw + 4.0)
-                    if x0 + 5.0 <= wx_p <= x1 - 5.0 and z0 + 5.0 <= wz_p <= z1 - 5.0:
+                # 3) Jaipur compound boundary walls framing open setbacks on both arterials & collectors
+                if n_cwall < 130:
+                    wx_p = rx + nx * (hw + 4.1)
+                    wz_p = rz + nz * (hw + 4.1)
+                    if (x0 + 5.0 <= wx_p <= x1 - 5.0 and z0 + 5.0 <= wz_p <= z1 - 5.0
+                            and not is_on_road(wx_p, wz_p, extra=1.8)):
                         if try_place(
                             cid, "handmade_p5w19.ground.compound_wall_6m.a",
                             (wx_p, hf.heightAt(wx_p, wz_p), wz_p),
@@ -631,6 +649,25 @@ def main():
                         ):
                             n_cwall += 1
                             wall_counts[cid] += 1
+
+                # 4) v6: Manicured park lawn infill behind open road frontages (eliminates barren grey dirt in k02/k10!)
+                if "handmade_p5w19.ground.park_lawn_8m.a" in bboxes and n_plaza < 260:
+                    for lawn_off in (hw + 9.2, hw + 17.5):
+                        lx_p = rx + nx * lawn_off
+                        lz_p = rz + nz * lawn_off
+                        if (x0 + 6.0 <= lx_p <= x1 - 6.0 and z0 + 6.0 <= lz_p <= z1 - 6.0
+                                and not is_on_road(lx_p, lz_p, extra=4.6)):
+                            lvar = pick_var("handmade_p5w19.ground.park_lawn_8m.a", rng, cz)
+                            if try_place(
+                                cid, "handmade_p5w19.ground.park_lawn_8m.a",
+                                (lx_p, hf.heightAt(lx_p, lz_p), lz_p),
+                                (rot_deg + 90.0) % 360.0,
+                                (1.0, 1.0, 1.0), lvar, "new",
+                                "Manicured Jaipur sector park lawn slab with Kota stone curbing replacing bare terrain",
+                                pad=0.05,
+                            ):
+                                n_plaza += 1
+                                pave_counts[cid] += 1
 
     # =========================================================================
     # PASS 3: DENSE JAIPUR STREETLIFE + SCULPTED AVENUE TREES + CLEAN VEHICLES
@@ -651,7 +688,7 @@ def main():
             is_arterial = (rclass == "arterial")
 
             # Streetlights (emissive night illumination, seated cleanly on sidewalk kerb)
-            if n_lights < 100 and (is_arterial or idx_s % 2 == 0):
+            if n_lights < 125 and (is_arterial or idx_s % 2 == 0):
                 lx = rx + nx * (hw + 0.82)
                 lz = rz + nz * (hw + 0.82)
                 if x0 + 3.0 <= lx <= x1 - 3.0 and z0 + 3.0 <= lz <= z1 - 3.0:
@@ -661,11 +698,12 @@ def main():
                         (rot_deg + (90.0 if side > 0 else 270.0) + rng.uniform(-2.0, 2.0)) % 360.0,
                         (1.0, 1.0, 1.0), "auto", "new",
                         "Corridor night illumination streetlight seated on Jaipur paved kerb",
+                        road_extra=0.35,
                     ):
                         n_lights += 1
 
-            # v5: Lush sculpted Jaipur avenue trees (Royal Palms & Ashokas on boulevards, Neems & Bougainvillea in sectors)
-            if n_trees < 180:
+            # v6: Lush sculpted Jaipur avenue trees (Royal Palms & Ashokas on boulevards, Neems & Bougainvillea in sectors)
+            if n_trees < 200:
                 tpool = trees_boulevard if (is_arterial or cx == 15) else trees_sector
                 tref = rng.choice(tpool)
                 tvar = pick_var(tref, rng, cz)
@@ -684,10 +722,10 @@ def main():
                             n_trees += 1
                             break
 
-            # Bougainvillea sandstone boulevard planters along paved footpaths
-            if n_planters < 60 and idx_s % 2 == 1:
-                px_p = rx + nx * (hw + 2.1)
-                pz_p = rz + nz * (hw + 2.1)
+            # Bougainvillea sandstone boulevard planters along paved footpaths (strict road clearance!)
+            if n_planters < 65 and idx_s % 2 == 1:
+                px_p = rx + nx * (hw + 2.55)
+                pz_p = rz + nz * (hw + 2.55)
                 if x0 + 4.0 <= px_p <= x1 - 4.0 and z0 + 4.0 <= pz_p <= z1 - 4.0:
                     if try_place_verge(
                         cid, "handmade_p5w19.ground.bougainvillea_planter_4m.a",
@@ -697,28 +735,50 @@ def main():
                         pick_var("handmade_p5w19.ground.bougainvillea_planter_4m.a", rng, cz),
                         "new",
                         "Sandstone boulevard bougainvillea planter adding Jaipur foliage color",
+                        road_extra=1.8,
                     ):
                         n_planters += 1
 
-            # v5: Cleanly seated parked vehicles at gy+0.02 in off-sidewalk layby pockets (NEVER perched on curbs!)
-            if n_veh < 80:
+            # v6: Lively Jaipur streets — active-lane traffic on 2-lane collectors + dense kerbside bays on arterials!
+            if n_veh < 185:
                 vref = rng.choice(vehicles_art if is_arterial else vehicles_light)
-                for off in (hw + 4.1, hw + 5.6):
-                    vx = rx + nx * off
-                    vz = rz + nz * off
+                placed_v = False
+                # (a) Active-lane driving traffic on 2-lane collectors (sits flush on 0.26m road slab at gy+0.28)
+                if rclass in ("collector", "local") and not vref.startswith("vehicles.bus."):
+                    lane_off = 1.75 if rclass == "collector" else 1.15
+                    vx = rx + nx * lane_off
+                    vz = rz + nz * lane_off
                     if x0 + 5.0 <= vx <= x1 - 5.0 and z0 + 5.0 <= vz <= z1 - 5.0:
                         gy_v = hf.heightAt(vx, vz)
                         if try_place(
-                            cid, vref, (vx, gy_v + 0.02, vz),
-                            (rot_deg + (0.0 if side > 0 else 180.0) + rng.uniform(-2.0, 2.0)) % 360.0,
+                            cid, vref, (vx, gy_v + 0.28, vz),
+                            (rot_deg + (0.0 if side > 0 else 180.0) + rng.uniform(-1.5, 1.5)) % 360.0,
                             (1.0, 1.0, 1.0), "auto", "new",
-                            "Parallel-parked Jaipur auto/scooter/car seated flush in off-carriageway setback bay",
+                            "Active-lane Jaipur auto/car/scooter moving along collector carriageway",
+                            pad=0.35,
                         ):
                             n_veh += 1
-                            break
+                            placed_v = True
+                # (b) Kerbside & setback-bay parked vehicles across arterials, collectors, and local roads
+                if not placed_v:
+                    for off in (hw + 3.8, hw + 5.3, hw + 6.8):
+                        vx = rx + nx * off
+                        vz = rz + nz * off
+                        if (x0 + 5.0 <= vx <= x1 - 5.0 and z0 + 5.0 <= vz <= z1 - 5.0
+                                and not is_on_road(vx, vz, extra=1.4)):
+                            gy_v = hf.heightAt(vx, vz)
+                            if try_place(
+                                cid, vref, (vx, gy_v + 0.02, vz),
+                                (rot_deg + (0.0 if side > 0 else 180.0) + rng.uniform(-2.0, 2.0)) % 360.0,
+                                (1.0, 1.0, 1.0), "auto", "new",
+                                "Parallel-parked Jaipur auto/scooter/car/bus seated flush in off-carriageway setback bay",
+                                pad=0.20,
+                            ):
+                                n_veh += 1
+                                break
 
             # Active Jaipur streetlife: bus shelters, neon pylons, chai stalls, fruit carts
-            if n_stalls < 62 and idx_s % 2 == 0:
+            if n_stalls < 82 and idx_s % 2 == 0:
                 sx_p = rx + nx * (hw + 2.45)
                 sz_p = rz + nz * (hw + 2.45)
                 if x0 + 4.0 <= sx_p <= x1 - 4.0 and z0 + 4.0 <= sz_p <= z1 - 4.0:
@@ -776,43 +836,72 @@ def main():
                         n_rwalls += 1
 
         # =====================================================================
-        # PASS 3.5: MALVIYA NAGAR SECTOR PARKS & OPEN-LOT GREEN GROVE INFILL
-        # Eliminates sparse empty terrain pockets (especially k02, k06, k10!)
+        # PASS 3.5: MALVIYA NAGAR SECTOR PARKS — MANICURED LAWNS & SHADE GROVES
+        # Eliminates barren grey dirt pockets (especially k02, k06, k10!)
         # =====================================================================
+        n_lawns_lot = 0
+        if "handmade_p5w19.ground.park_lawn_8m.a" in bboxes:
+            lawn_grid = []
+            for gx_i in range(int(x0 + 14), int(x1 - 14), 10):
+                for gz_i in range(int(z0 + 14), int(z1 - 14), 10):
+                    lawn_grid.append((float(gx_i), float(gz_i)))
+            rng.shuffle(lawn_grid)
+            for lx_g, lz_g in lawn_grid:
+                if n_lawns_lot >= 120:
+                    break
+                if is_on_road(lx_g, lz_g, extra=4.8):
+                    continue
+                gy_l = hf.heightAt(lx_g, lz_g)
+                if try_place(
+                    cid, "handmade_p5w19.ground.park_lawn_8m.a",
+                    (lx_g, gy_l, lz_g),
+                    rng.choice((0.0, 90.0)), (1.0, 1.0, 1.0),
+                    pick_var("handmade_p5w19.ground.park_lawn_8m.a", rng, cz),
+                    "new",
+                    "Manicured Jaipur sector park green lawn slab replacing bare dirt lot",
+                    pad=0.06,
+                ):
+                    n_lawns_lot += 1
+                    pave_counts[cid] += 1
+
         park_grid = []
-        for gx_i in range(int(x0 + 18), int(x1 - 18), 18):
-            for gz_i in range(int(z0 + 18), int(z1 - 18), 18):
-                park_grid.append((gx_i + rng.uniform(-3.0, 3.0), gz_i + rng.uniform(-3.0, 3.0)))
+        for gx_i in range(int(x0 + 16), int(x1 - 16), 14):
+            for gz_i in range(int(z0 + 16), int(z1 - 16), 14):
+                park_grid.append((gx_i + rng.uniform(-2.5, 2.5), gz_i + rng.uniform(-2.5, 2.5)))
         rng.shuffle(park_grid)
         for px_g, pz_g in park_grid:
-            if n_park >= 70:
+            if n_park >= 95:
                 break
-            # Place a Kota stone pocket plaza or sculpted neem/bougainvillea park tree in open voids
+            if is_on_road(px_g, pz_g, extra=2.5):
+                continue
             tref = rng.choice(trees_sector if cx != 15 else trees_boulevard)
             tvar = pick_var(tref, rng, cz)
             sc_p = rng.uniform(0.92, 1.14)
             gy_p = hf.heightAt(px_g, pz_g)
-            if try_place(
-                cid, tref, (px_g, gy_p, pz_g),
-                rng.uniform(0.0, 360.0), (sc_p, sc_p, sc_p),
-                tvar, "new",
-                "Malviya Nagar sector park neem/bougainvillea/ashoka grove infilling open urban lot",
-                pad=0.40,
-            ):
-                n_park += 1
-                # Pair occasional park trees with a sandstone planter or Kota stone bench pad nearby
-                if n_park % 3 == 0:
-                    bx_p, bz_p = px_g + 4.8, pz_g + 1.2
-                    if x0 + 6.0 <= bx_p <= x1 - 6.0 and z0 + 6.0 <= bz_p <= z1 - 6.0:
-                        try_place(
-                            cid, "handmade_p5w19.ground.bougainvillea_planter_4m.a",
-                            (bx_p, hf.heightAt(bx_p, bz_p), bz_p),
-                            rng.uniform(0.0, 180.0), (1.0, 1.0, 1.0),
-                            pick_var("handmade_p5w19.ground.bougainvillea_planter_4m.a", rng, cz),
-                            "new",
-                            "Landscaped Malviya Nagar sector park bougainvillea planter",
-                            pad=0.15,
-                        )
+            # Seat cleanly on top of park lawn (gy+0.21) or directly on terrain (gy)
+            for dy_t in (0.21, 0.0):
+                if try_place(
+                    cid, tref, (px_g, gy_p + dy_t, pz_g),
+                    rng.uniform(0.0, 360.0), (sc_p, sc_p, sc_p),
+                    tvar, "new",
+                    "Malviya Nagar sector park neem/bougainvillea/ashoka grove infilling open urban lot",
+                    pad=0.35,
+                ):
+                    n_park += 1
+                    if n_park % 3 == 0:
+                        bx_p, bz_p = px_g + 4.8, pz_g + 1.2
+                        if (x0 + 6.0 <= bx_p <= x1 - 6.0 and z0 + 6.0 <= bz_p <= z1 - 6.0
+                                and not is_on_road(bx_p, bz_p, extra=2.2)):
+                            try_place(
+                                cid, "handmade_p5w19.ground.bougainvillea_planter_4m.a",
+                                (bx_p, hf.heightAt(bx_p, bz_p) + 0.21, bz_p),
+                                rng.uniform(0.0, 180.0), (1.0, 1.0, 1.0),
+                                pick_var("handmade_p5w19.ground.bougainvillea_planter_4m.a", rng, cz),
+                                "new",
+                                "Landscaped Malviya Nagar sector park bougainvillea planter",
+                                pad=0.15,
+                            )
+                    break
 
         out_path = REPO / f"public/world/part2/z24/chunks/{cid}.json"
         out_data = {"v": 1, "chunk": cid, "placements": per_chunk_placements[cid]}
@@ -827,7 +916,7 @@ def main():
             f"lt={n_lights} tr={n_trees} pk={n_park} pl={n_planters} veh={n_veh} st={n_stalls} db={n_debt}"
         )
 
-    print(f"DONE: wrote {total_written:,} total placements across 12 chunks of z24 (v5)")
+    print(f"DONE: wrote {total_written:,} total placements across 12 chunks of z24 (v6)")
 
 
 if __name__ == "__main__":

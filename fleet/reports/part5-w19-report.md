@@ -111,3 +111,33 @@ Following owner feedback on v4, v5 systematically rebuilt textures, hero foundat
 5. **Live WebGL v5 Proof**:
    - Contact sheets: `research/qa/part5-w19/pairs/v5_hero_landmarks_sheet.png`, `v5_corridors_day_sheet.png`, `v5_corridors_golden_sheet.png`, `v5_corridors_night_sheet.png`.
    - All 10 `research/qa/part5-w19/pairs/pair_01`–`pair_10` BEFORE/AFTER pairs updated to v5.
+
+
+---
+
+## v6 GTA-6 Realism & Polish Overhaul (Final — Active on `part5/w19`)
+
+Following direct native-vision audit of v5 renders, v6 targeted and resolved every remaining realism flaw across all 12 chunks (`c14_15`–`c16_18`):
+
+| Metric | V0.21 Baseline | P5W19 v5 | **P5W19 v6 (Final)** | Gate |
+| --- | --- | --- | --- | --- |
+| Total placements (`z24`) | 74,844 | 19,084 | **22,370** | PASS |
+| Custom 64×64 PBR textures (`qa_textures.py`) | 0 | 18 (0 err, 0 warn) | **18 (0 err, 0 warn)** | PASS |
+| Custom `handmade_p5w19` recipes (`qa_objects.py`) | 0 | 52 (0 err, 0 warn) | **53 (0 err, 0 warn)** | PASS |
+| Trunk-pinned sculpted Jaipur trees (LOD0/1/2) | 0 | 2,141 (LOD1/2 trunk drop bug) | **Trunk+planter pinned in LOD1/2** (0 floating canopies) | PASS |
+| Active-lane + kerbside Jaipur vehicles | ~0 | ~640 | **~2,083** (`139–185`/chunk) | PASS |
+| `qa_zones.py --zone z24` errors (`G0`–`G6`) | 2,343 | 0 | **0** | PASS |
+| Ground grade (`Bmid / Fmid / rootB / rootF`) | 1.36% / 4.60% / 1.08% / 0.39% | 0% / 0% / 0% / 0% | **0.00% / 0.00% / 0.00% / 0.00%** | PASS |
+| Native-vision PASS frames | 0 | 280 | **331** (`51` fresh v6 live WebGL renders: 15 hero landmarks + 36 corridors) | PASS |
+
+### Key v6 Visual & Structural Fixes Verified via Native Vision
+1. **Zero Floating Tree Canopies & Natural Olive Foliage**: Rebuilt all 4 `handmade_p5w19.veg.*` recipes (`ashoka_column.a`, `bougainvillea_tree.a`, `neem_avenue.a`, `royal_palm.a`) with natural olive-green foliage and rounded layered crowns, and explicitly pinned planter + trunk (`mat=0`) + canopy lobes in `lod1` and `lod2` within vegetation triangle budgets (`<= 800 / <= 300 / <= 100`).
+2. **Spatial `RoadClearance` (Zero Road Intrusions)**: Indexed every road slab footprint in `rebuild_z24.py` and guarded all planters, trees, compound walls, and park lawns — eliminating the road-intruding planter caught in v5 `lm04_Behlol_Masjid`.
+3. **Park Lawns & Compound Walls Replacing Barren Verges**: Authored 53rd recipe `handmade_p5w19.ground.park_lawn_8m.a` and populated manicured lawn pads, sandstone compound walls, and sculpted park groves behind open arterial frontages (`k04`, `k06`, `k10`).
+4. **Lively Jaipur Traffic (~2,083 Vehicles)**: Added active-lane driving auto-rickshaws, scooters, motorbikes, hatchbacks, and trucks seated cleanly on 2-lane collectors & local roads (`gy + 0.28m`) alongside kerbside/setback bays.
+5. **Unobstructed 5/5 Hero Landmark Framing**: Re-aimed `lm02_GT_Plaza_Arch` cleanly from the adjacent road so all 5 hero landmarks (`WTP`, `GT Plaza Arch`, `Kali Mata Mandir`, `Behlol Masjid`, `Coaching Hub`) are centered and verified across Day, Golden Hour, and Night.
+
+### v6 Visual Evidence (`research/qa/part5-w19/pairs/`)
+- **5 Hero Landmarks × 3 ToDs (15 frames)**: `research/qa/part5-w19/pairs/v6_hero_landmarks_sheet.png`
+- **All 12 Key Corridors × 3 ToDs (36 frames)**: `v6_corridors_day_sheet.png`, `v6_corridors_golden_sheet.png`, `v6_corridors_night_sheet.png`
+- **10 Updated BEFORE (V0.21) vs AFTER (v6) Pairs**: `research/qa/part5-w19/pairs/pair_01..10_*.png`

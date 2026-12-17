@@ -277,3 +277,12 @@ Following owner quality feedback on v4, v5 directly resolved every remaining vis
   - `qa_objects.py --category handmade_p5w19`: **52/52 PASS (0 errors, 0 warnings)**.
 - **Grounded Setback-Bay Parking & Zero-Defect Grade**: Parked vehicles are now strictly seated at `gy + 0.02m` in off-sidewalk setback bays (`±2°` parallel alignment, buses restricted to arterials; zero curb-perched vehicles).
 - **Verified v5 Metrics & Proof**: `19,084` placements across 12 chunks (`qa_zones.py --zone z24`: **0 errors**); `grade_z24.py`: `Bmid=0 (0.00%)`, `Fmid=0 (0.00%)`, `Ball=0`, `rootB=0 (0.00%)`, `rootF=0 (0.00%)`, `deepest=+0.0000m`, `highest=+0.0215m`; **280** native-vision PASS frames logged in `fleet/part5/w19/vision-ledger.jsonl` (including 45 fresh live WebGL v5 frames across 4 contact sheets: `v5_hero_landmarks_sheet.png`, `v5_corridors_day_sheet.png`, `v5_corridors_golden_sheet.png`, `v5_corridors_night_sheet.png`) and all 10 `pair_*.png` BEFORE/AFTER pairs updated to v5.
+
+
+---
+
+## Part 5 W19 — v6 Authorship Addendum (22,370 Terrain-Seated Placements)
+- **Catalog**: 53 custom `handmade_p5w19` recipes (`qa_objects.py`: 53/53 PASS, 0 errors, 0 warnings) + 18 refined 64×64 low-frequency PBR textures (`qa_textures.py`: 18/18 PASS, 0 errors, 0 warnings).
+- **Vegetation & Ground**: All 4 sculpted Jaipur tree archetypes (`ashoka_column.a`, `bougainvillea_tree.a`, `neem_avenue.a`, `royal_palm.a`) pin trunk + planter geometry in `lod1`/`lod2` so zero floating canopies appear at any camera distance; manicured `handmade_p5w19.ground.park_lawn_8m.a` pads and sandstone compound walls replace barren arterial verges.
+- **Road Clearance & Traffic**: Global spatial `RoadClearance` keeps all planters, trees, and walls off asphalt carriageways and intersections while seating ~2,083 active-lane and kerbside Jaipur vehicles cleanly across all 12 chunks (`Bmid = 0.00%`, `Fmid = 0.00%`, `rootB = 0.00%`, `rootF = 0.00%`, `qa_zones.py` = 0 errors across `G0`–`G6`).
+- **Vision Proof**: 331 distinct native-vision PASS frames in `fleet/part5/w19/vision-ledger.jsonl`, including 51 fresh v6 live WebGL renders across 4 contact sheets and 10 updated BEFORE/AFTER pairs in `research/qa/part5-w19/pairs/`.
