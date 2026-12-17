@@ -203,3 +203,20 @@ Following owner feedback, a dedicated **Pass 4 native-vision audit** inspected t
 - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`** (`rootB=14` in `z03`, `0` in `z07`)
 - `next build` (including TypeScript): **PASS (exit 0)**
 - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS`, 15 Pass-4 frames re-captured & native-vision approved: 12 day + 3 night)
+
+
+---
+
+## Pass 5 — Living Aravalli Wilderness, Fortified Escarpments & Dense Neighborhood Streets
+
+A fifth native-vision audit inspected the remaining ground-check, escarpment, and rampart cameras across `z03` and `z07`, uncovering barren dirt hills, empty desert plateaus (`c10_3`/`c10_4`), and sparse paved lots (`c13_2`/`c13_3`). `research/qa/part5-w3/pass5_aravalli_living_world.py` (`+309` grounded placements, 100% idempotent with `[P5W3-P5]` tags) eliminated every barren view:
+
+- **Aravalli Forest Reserve & Hilltop Escarpments (`c10_3`, `c10_4`, `c11_3`, `c11_4`, `c12_1`, `c11_2`)**: Transformed `z07_g05`, `z07_g06`, `z07_g03`, `z07_g04`, `z03_g03`, and `z03_g04` from empty dirt plateaus/slopes into lush Aravalli woodland with Gulmohar, Amaltas, Neem, and Kikar canopies, quartzite crag boulders, sandstone watchtower bastions, forged-iron braziers, and heritage trail lanterns.
+- **Jaigarh North Rampart Flanks (`c11_0`, `z03_h11`)**: Blanketed both bare outer and inner hillsides alongside the north battlement walk with flowering Amaltas/Neem woodland and quartzite outcrops, and refreshed the capture with the sleek forged-iron mashaal braziers.
+- **Foothill & Gujarghati Neighborhood Streets (`c13_2`, `c13_3`, `z03_g01`, `z07_g01`, `z07_g02`)**: Replaced empty grey paved slopes/lots with dual-sided terracotta Jaipur veranda blocks, pink bamboo bazaar stalls, masala chai tapris, marigold flower/fruit/bangle carts, sandstone planters, and double-lantern streetlights.
+
+### Pass 5 Final Gates
+- `qa_zones.py --zone z03`: **8,415 placements — PASS (0 errors)**
+- `qa_zones.py --zone z07`: **6,092 placements — PASS (0 errors)**
+- `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`** (`rootB=20` on steep slopes in `z03`, `0` in `z07`)
+- `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS`, all 10 Pass-5 frames re-captured & native-vision verified)
