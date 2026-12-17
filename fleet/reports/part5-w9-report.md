@@ -144,3 +144,31 @@ In response to the owner's quality bar mandate, Pass 5 rebuilt the architectural
   - `grade_z13.py`: **roads=9,407 | Bmid=0 (0.0%) | Fmid=0 (0.0%) | rootB=2 (0.03%) | rootF=27 (0.34%)**
   - `npx tsc --noEmit && npm run build`: **PASS (exit 0)**
   - **Native Vision Ledger:** **173 / 173 distinct frames PASS (0 FAILs)** — all 7 prior Pass-4 FAILs resolved and all 10 `before_after/*_AFTER.png` pairs refreshed from live Pass-5 captures.
+
+
+---
+
+## Pass-6 Architectural Craft, Hero Landmarks & Streetscape Overhaul (Final Verification)
+
+In response to the owner's quality review, Pass 6 elevated the architectural craft, hero landmarks, textures, and street-level density across all 15 chunks (`z13`) while maintaining 100% QA compliance and zero road burial/float:
+
+1. **5 Crisp New 64×64 Seamless Textures (`public/assets/objects/tex/handmade_p5w9/`):**
+   - `jaipur_plinth_stone_a.png` (dressed sandstone plinth masonry)
+   - `bazaar_sign_strip_a.png` (high-contrast Jaipur bazaar fascia strip)
+   - `bougainvillea_hedge_a.png` (magenta-and-emerald bougainvillea foliage)
+   - `jaipur_jharokha_carved_a.png` (carved Rajasthani sandstone jaali/jharokha)
+   - `hospital_glass_curtain_a.png` (modern teal architectural curtain-wall glazing)
+   - Verified with `npm run tex:qa -- --category handmade_p5w9`: **11 files, 0 errors, 0 warnings**.
+2. **Hero Landmark Rebuilds & 16 Sculpted `handmade_z13` Buildings:**
+   - **`handmade_p5w9.hero.kanwatia_fountain`**: Rebuilt into an **8.6 m tall** grand Rajasthani Chhatri + 3-tier Lotus Fountain (`bbox: [11.2, 8.7, 11.2]`, 2,424/504/120 tris) with ribbed terracotta dome, white marble chajja eave, 8 sandstone columns, and turquoise lotus basin.
+   - **`handmade_z13.hero.sarua_haveli_gatehouse`**: Added projecting 3D torana arch pediment, twin projecting carved jharokha balconies with jaali screens, and golden finials (1,746/72/60 tris).
+   - **`handmade_z13.hero.imperial_hospital_main`**: Rebuilt with modern teal glass curtain-wall bays, horizontal aluminum brise-soleil louvers, and an illuminated rooftop red-cross medical beacon (986/12/12 tris).
+   - **All 16 non-hero `handmade_z13` buildings**: Upgraded with 3D sandstone corner pilasters, projecting chajja eaves, rooftop parapet cornice lips, and backlit bazaar fascia boards (strictly clamped within original `bbox` bounds, zero `G3a` overlaps).
+   - Verified with `npm run objects:qa -- --category handmade_p5w9` (**18 recipes — 0 errors, 0 warnings**) and `--category handmade_z13` (**24 recipes — 0 errors, 0 warnings**).
+3. **Dense Jaipur Streetscape Polish (`pass6_world_polish.py`):**
+   - Authored 3 compact streetscape recipes (`sidewalk_neem_planter`, `bazaar_canopy_stall`, `bazaar_flag_pole`) and placed **+1,241** collision-free, dual-heightfield-snapped additions across all 15 chunks (391 sidewalk tree planters, 272 bazaar canopy stalls, 225 heritage lantern/pennant poles, 270 curbside two-wheelers, and 90 clean road-gap bridges).
+4. **Final Pass-6 Gate Verification:**
+   - `python3 tools/part2/qa_zones.py --zone z13`: **26,580 placements — PASS (0 errors)**
+   - `python3 research/qa/part5-w9/grade_z13.py`: **`roads=9,497 | Bmid=0 (0.0%) | Ball=0 (0.0%) | Fmid=0 (0.0%) | pivot>10cm=7 | roots=8,788 | rootB=2 (0.02%) | rootF=36 (0.41%)`**
+   - `npx tsc --noEmit && npm run build`: **PASS (0 errors)**
+   - **Vision Proof:** **173/173 distinct frames PASS** in `fleet/part5/w9/vision-ledger.jsonl`, with 15 Pass-6 showcase frames newly captured and inspected via native vision and all 10 `before_after/*_AFTER.png` pairs refreshed.

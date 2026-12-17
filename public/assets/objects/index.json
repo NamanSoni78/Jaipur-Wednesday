@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T08:55:34+00:00",
+  "generatedAt": "2026-12-17T09:53:32+00:00",
   "categories": {
     "decor": {
       "count": 397,
@@ -1243,10 +1243,11 @@
       ]
     },
     "handmade_p5w9": {
-      "count": 15,
+      "count": 18,
       "ids": [
         "handmade_p5w9.bazaar.arcade_canopy_8m",
         "handmade_p5w9.bazaar.bazaar_arch_festoon",
+        "handmade_p5w9.bazaar.bazaar_canopy_stall",
         "handmade_p5w9.bazaar.dhaba_stall_open",
         "handmade_p5w9.bazaar.shop_display_cluster",
         "handmade_p5w9.ground.kota_footpath_10m",
@@ -1257,7 +1258,9 @@
         "handmade_p5w9.ground.slope_plinth_tall",
         "handmade_p5w9.ground.slope_plinth_wide",
         "handmade_p5w9.hero.kanwatia_fountain",
+        "handmade_p5w9.street.bazaar_flag_pole",
         "handmade_p5w9.street.roundabout_planter_arc",
+        "handmade_p5w9.street.sidewalk_neem_planter",
         "handmade_p5w9.wall.bazaar_compound_8m",
         "handmade_p5w9.wall.compound_gate_5m"
       ]
@@ -36622,6 +36625,31 @@
         12
       ]
     },
+    "handmade_p5w9.bazaar.bazaar_canopy_stall": {
+      "id": "handmade_p5w9.bazaar.bazaar_canopy_stall",
+      "category": "handmade_p5w9",
+      "label": "Sikar Road Bazaar Awning Stall",
+      "bbox": [
+        2.8,
+        2.75,
+        1.9
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "bazaar",
+        "stall",
+        "market",
+        "emissive",
+        "z13",
+        "class:detail"
+      ],
+      "variants": 4,
+      "tris": [
+        552,
+        24,
+        12
+      ]
+    },
     "handmade_p5w9.bazaar.dhaba_stall_open": {
       "id": "handmade_p5w9.bazaar.dhaba_stall_open",
       "category": "handmade_p5w9",
@@ -36842,10 +36870,10 @@
     "handmade_p5w9.hero.kanwatia_fountain": {
       "id": "handmade_p5w9.hero.kanwatia_fountain",
       "category": "handmade_p5w9",
-      "label": "Kanwatia Circle Heritage Lotus Fountain",
+      "label": "Kanwatia Circle Heritage Chhatri Lotus Fountain",
       "bbox": [
         11.2,
-        5.6,
+        8.7,
         11.2
       ],
       "tags": [
@@ -36853,15 +36881,41 @@
         "hero",
         "landmark",
         "fountain",
+        "chhatri",
         "emissive",
         "z13",
         "class:hero"
       ],
       "variants": 1,
       "tris": [
-        1512,
-        432,
-        96
+        2424,
+        504,
+        120
+      ]
+    },
+    "handmade_p5w9.street.bazaar_flag_pole": {
+      "id": "handmade_p5w9.street.bazaar_flag_pole",
+      "category": "handmade_p5w9",
+      "label": "Jaipur Heritage Lantern & Festive Pennant Post",
+      "bbox": [
+        1.25,
+        4.8,
+        0.9
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "street",
+        "lantern",
+        "bazaar",
+        "emissive",
+        "z13",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        480,
+        348,
+        48
       ]
     },
     "handmade_p5w9.street.roundabout_planter_arc": {
@@ -36886,6 +36940,31 @@
         72,
         24,
         12
+      ]
+    },
+    "handmade_p5w9.street.sidewalk_neem_planter": {
+      "id": "handmade_p5w9.street.sidewalk_neem_planter",
+      "category": "handmade_p5w9",
+      "label": "Jaipur Sidewalk Neem & Flowering Tree Planter",
+      "bbox": [
+        2.6,
+        5.4,
+        2.6
+      ],
+      "tags": [
+        "handmade_p5w9",
+        "street",
+        "tree",
+        "greenery",
+        "planter",
+        "z13",
+        "class:detail"
+      ],
+      "variants": 3,
+      "tris": [
+        1128,
+        384,
+        72
       ]
     },
     "handmade_p5w9.wall.bazaar_compound_8m": {
@@ -37780,7 +37859,7 @@
       ],
       "variants": 4,
       "tris": [
-        926,
+        1022,
         24,
         24
       ]
@@ -37826,7 +37905,7 @@
       ],
       "variants": 4,
       "tris": [
-        676,
+        772,
         36,
         36
       ]
@@ -37849,7 +37928,7 @@
       ],
       "variants": 4,
       "tris": [
-        410,
+        506,
         24,
         24
       ]
@@ -37895,7 +37974,7 @@
       ],
       "variants": 4,
       "tris": [
-        252,
+        348,
         24,
         24
       ]
@@ -37918,7 +37997,7 @@
       ],
       "variants": 4,
       "tris": [
-        814,
+        910,
         24,
         24
       ]
@@ -37941,7 +38020,7 @@
       ],
       "variants": 5,
       "tris": [
-        830,
+        926,
         24,
         24
       ]
@@ -37964,7 +38043,7 @@
       ],
       "variants": 4,
       "tris": [
-        860,
+        956,
         36,
         36
       ]
@@ -37987,7 +38066,7 @@
       ],
       "variants": 4,
       "tris": [
-        1080,
+        1164,
         24,
         24
       ]
@@ -38010,7 +38089,7 @@
       ],
       "variants": 5,
       "tris": [
-        1148,
+        1184,
         24,
         24
       ]
@@ -38056,7 +38135,7 @@
       ],
       "variants": 4,
       "tris": [
-        364,
+        460,
         24,
         24
       ]
@@ -38079,7 +38158,7 @@
       ],
       "variants": 2,
       "tris": [
-        746,
+        986,
         12,
         12
       ]
@@ -38125,7 +38204,7 @@
       ],
       "variants": 3,
       "tris": [
-        1386,
+        1746,
         72,
         60
       ]
@@ -38194,7 +38273,7 @@
       ],
       "variants": 4,
       "tris": [
-        234,
+        318,
         24,
         24
       ]
@@ -38217,7 +38296,7 @@
       ],
       "variants": 4,
       "tris": [
-        588,
+        672,
         24,
         24
       ]
@@ -38240,7 +38319,7 @@
       ],
       "variants": 5,
       "tris": [
-        358,
+        442,
         24,
         24
       ]
@@ -38263,7 +38342,7 @@
       ],
       "variants": 4,
       "tris": [
-        892,
+        976,
         24,
         24
       ]
@@ -38286,7 +38365,7 @@
       ],
       "variants": 4,
       "tris": [
-        544,
+        628,
         24,
         24
       ]
@@ -38309,7 +38388,7 @@
       ],
       "variants": 4,
       "tris": [
-        712,
+        796,
         24,
         24
       ]
