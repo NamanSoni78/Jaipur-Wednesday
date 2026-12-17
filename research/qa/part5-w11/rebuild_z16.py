@@ -262,13 +262,26 @@ def main():
             elif prio == 1:
                 resolved = False
                 sx, sy, sz = parse_scale(sc)
-                for factor in (0.95, 0.90, 0.86):
+                for factor in (0.96, 0.92, 0.88, 0.855):
                     tsc = [round(max(SCALE_MIN, sx * factor), 4), round(sy, 4), round(max(SCALE_MIN, sz * factor), 4)]
                     taabb = compute_aabb(ref, pos, rotY, tsc)
                     if not grid.collides(taabb, tol=TOL_OVERLAP):
                         sc, aabb, resolved = tsc, taabb, True
                         stats["shrunk_road_overlap"] += 1
                         break
+                if not resolved:
+                    rrad = math.radians(rotY)
+                    fx, fz = math.sin(rrad), math.cos(rrad)
+                    tsc = [round(max(SCALE_MIN, sx * 0.855), 4), round(sy, 4), round(max(SCALE_MIN, sz * 0.855), 4)]
+                    for step in (0.6, -0.6, 1.2, -1.2):
+                        nx, nz = x + fx * step, z + fz * step
+                        ny, tsc2 = snap_placement_y(ref, nx, nz, tsc, True)
+                        tpos = [round(nx, 3), ny, round(nz, 3)]
+                        taabb = compute_aabb(ref, tpos, rotY, tsc2)
+                        if not grid.collides(taabb, tol=TOL_OVERLAP):
+                            pos, sc, aabb, resolved = tpos, tsc2, taabb, True
+                            stats["nudged_road_overlap"] += 1
+                            break
                 if not resolved:
                     stats["dropped_road_overlap"] += 1
                     continue
@@ -341,7 +354,13 @@ def main():
     SIGNAGE_REFS = [r for r in BBOXES if r.startswith("signage.biz.") and has_recipe(r)][:8]
     MICRO_REFS = [r for r in BBOXES if r.startswith("micro_details.bundle.") and has_recipe(r)][:6]
     BENCH_REFS = [r for r in ("street.bench.castiron.garden.a", "furniture.bench.courtyard_castiron") if r in BBOXES and has_recipe(r)]
-    TREE_REFS = [r for r in BBOXES if r.startswith("vegetation.bougainvillea.") and has_recipe(r)][:6]
+    TREE_REFS = [r for r in BBOXES if (
+        r.startswith("vegetation.tree.neem.") or r.startswith("vegetation.tree.gulmohar.") or
+        r.startswith("vegetation.tree.amaltas.") or r.startswith("vegetation.tree.peepal.") or
+        r.startswith("vegetation.tree.pruned.ashoka") or r.startswith("vegetation.bougainvillea.")
+    ) and has_recipe(r)]
+    FOOTPATH_REFS = [r for r in ("roads.footpath.kota_2x5m", "roads.footpath.paver_2x5m", "roads.footpath.kota_1_5x5m") if r in BBOXES and has_recipe(r)]
+    KERB_REFS = [r for r in ("roads.kerb.straight_pink_5m", "roads.kerb.straight_bw_5m") if r in BBOXES and has_recipe(r)]
 
     # Pondrik Park (c12_11)
     px, pz = 825.0, 417.0
@@ -374,7 +393,7 @@ def main():
         district = get_district(cid)
         sampled = {}
         for rx, rz, rrot, rref in roads_by_chunk[cid]:
-            key = (int(rx // 18), int(rz // 18))
+            key = (int(rx // 12), int(rz // 12))
             if key not in sampled: sampled[key] = (rx, rz, rrot, rref)
 
         for idx_n, (rx, rz, rrot, rref) in enumerate(sampled.values()):
@@ -382,9 +401,24 @@ def main():
             nx, nz = math.cos(rad), -math.sin(rad)
             side = 1.0 if (idx_n % 2 == 0) else -1.0
 
-            if idx_n % 2 == 0:
+            if idx_n % 3 == 0:
                 for off in (4.8, 5.8, 6.8):
                     if try_place(cid, "handmade_p5w11.street.heritage_lamp.a", rx + side * nx * off, rz + side * nz * off, rrot + (90 if side > 0 else 270), f"Heritage cast-iron warm-glow streetlamp lighting {district} corridor ({cid})"): break
+
+            if FOOTPATH_REFS and idx_n % 2 == 0:
+                fref = FOOTPATH_REFS[idx_n % len(FOOTPATH_REFS)]
+                for off in (4.6, 5.4, 6.2):
+                    if try_place(cid, fref, rx + side * nx * off, rz + side * nz * off, rrot, f"Kota/paver pedestrian footpath lining {district} street shoulder ({cid})", jitter_rot=False): break
+            if KERB_REFS and idx_n % 3 == 1:
+                kref = KERB_REFS[0 if district == "subhash_bazaar" else (idx_n % len(KERB_REFS))]
+                for off in (3.8, 4.4, 5.0):
+                    if try_place(cid, kref, rx - side * nx * off, rz - side * nz * off, rrot, f"Jaipur painted kerb defining {district} carriageway edge ({cid})", jitter_rot=False): break
+
+            tree_mod = 2 if district in ("bani_park_colonial", "pondrik_park") else 4
+            if TREE_REFS and idx_n % tree_mod == 1:
+                tref = TREE_REFS[det_hash(f"tree:{cid}:{idx_n}") % len(TREE_REFS)]
+                for off in (6.8, 8.6, 10.8, 13.0):
+                    if try_place(cid, tref, rx + side * nx * off, rz + side * nz * off, (rrot + idx_n * 37) % 360, f"Mature Jaipur shade avenue tree ({tref.split('.')[2]}) shading {district} ({cid})"): break
 
             if district == "subhash_bazaar":
                 if idx_n % 5 == 0:
