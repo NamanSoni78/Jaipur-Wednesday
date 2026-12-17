@@ -163,20 +163,21 @@ Pass 3 appended **+266 brand-new hand-authored placements** (bringing `c9_2` fro
 
 ## Part 5 W2 Rebuild Record (Upper Ridge Forest — `z02`)
 
-### Look Bible & Palette
+### Look Bible & Palette (Pass 2 GTA-6 Ridge Elevation)
 - **Ground Surfaces (`zone.json` `groundOverrides`)**: Replaced default bare dirt with multi-material Aravalli ridge biome — monsoon-kissed dhok grass scrub on saddles, exposed pink-buff Aravalli quartzite/sandstone slabs on steep slopes, and stepped Kota/red-sandstone masonry aprons around every shrine, chowki, and shikargah terrace.
-- **Architecture & Bespoke Namespace (`handmade_p5w2`)**: Authored 12 territory-specific recipes (`handmade_p5w2.*`) grounded in Jaipur palette-bible sandstone/terracotta/lime-plaster tones: stepped hillside slabs, retaining wall bastions, forest-guard chowkis, Rajput fort ramparts, sandstone toran gates, glowing lantern pillars (`anchors.lightEmit`), and trail cairns.
-- **Canopy & Skyline**: Added `+490` Aravalli dhok/neem/banyan canopy trees and sandstone crags so the upper ridge reads as a forested escarpment at 800 m LOD2. Fixed `6,680` Part-4 invalid vegetation variants.
+- **Architecture & Bespoke Namespace (`handmade_p5w2`)**: Authored 12 territory-specific recipes (`handmade_p5w2.*`) grounded in Jaipur palette-bible sandstone/terracotta/lime-plaster tones. Pass 2 elevated `c9_2` Shikargah with 4 corner cylindrical merloned bastions, `baradari` chhatri, and fortified ramparts; `c5_2` Shrine and `c7_0` Forest Chowki with carved sandstone lantern pillars, continuous walled compounds, and sacred peepal/bougainvillea framing; and `c5_0` Cairn by removing sloped floating litter discs and ungrounded scrub.
+- **Layered Aravalli Canopy**: Added `+1,011` multi-tier Aravalli forest canopy and understory placements across 14 groves per chunk (9 on fire-lines) and fixed `6,392` Part-4 invalid vegetation variants.
 
-### Ground War Metrics (`grade_w2.py`)
-| Metric | BEFORE (V0.21) | AFTER (P5W2) | Delta |
+### Ground War Metrics (`grade_w2.py` & `qa_zones.py`)
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 2) | Delta |
 | --- | --- | --- | --- |
-| Total placements | 7,895 | 8,566 | +671 |
+| Total placements | 7,895 | 8,890 | +995 |
+| QA Errors / Warnings | 0 / 0 | 0 / 0 | Clean (0 warnings) |
 | Steep road slabs (`roads.seg.*`) | 23 | 0 (replaced with stepped slabs + guard curbs) | -23 |
 | Road slab buried-any (`Bany`) | 22 (95.7%) | 0 (0.0%) | -95.7 pp |
 | Road slab float-any (`Fany`) | 22 (95.7%) | 0 (0.0%) | -95.7 pp |
-| Root buried (`rootB`) | 560 (7.20%) | 48 (0.58%) | -6.62 pp |
-| Root float (`rootF`) | 161 (2.07%) | 158 (1.91%) | -0.16 pp |
+| Root buried (`rootB`) | 560 (7.20%) | 47 (0.55%) | -6.65 pp |
+| Root float (`rootF`) | 161 (2.07%) | 151 (1.76%) | -0.31 pp |
 
 ### Boundary Seams
 - **North (`z = -4000`)**: Ridge escarpment and trail cairns terminate cleanly at chunk north edge (`c5_0..c9_0`).

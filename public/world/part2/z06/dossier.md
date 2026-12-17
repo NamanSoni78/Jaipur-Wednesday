@@ -88,20 +88,21 @@
 
 ## Part 5 W2 Rebuild Record (Nahargarh Upper Ridge Forest — `z06`)
 
-### Look Bible & Palette
+### Look Bible & Palette (Pass 2 GTA-6 Ridge Elevation)
 - **Ground Surfaces (`zone.json` `groundOverrides`)**: Multi-material Aravalli ridge scrub, quartzite outcrops, and paved sandstone plazas at the Nahargarh gate approach (`c9_5`), ashram terrace (`c6_3`), and watchtower bastion (`c8_5`). Dirt-as-default eliminated.
-- **Hero Ensembles & Part-4 Debt Props**: Rebuilt Nahargarh watchtower bastion (`c8_5`), forest chowki & gate (`c5_4`), hillside ashram (`c6_3`), sadhu shrine (`c7_4`), and Nahargarh gate approach plaza (`c9_5`) with `+64` Part-4 debt props (`kitchen_bath`, `market`, `micro_details`) including Jaipur Chai stalls, LPG cylinders, chulha stoves, water coolers, brass lamps, and fruit carts.
-- **Night Readability**: Warm amber emissive signage and `anchors.lightEmit` lantern pillars create readable pools of light along every shrine, bastion, and plaza against the starry night sky.
+- **Monumental Rajput Hero Ensembles & Part-4 Debt Props**: Pass 2 rebuilt `c8_5` Watchtower with 4 corner cylindrical merloned bastions, matching-height ramparts, Jaivana cannon, and flagpole; `c9_5` Approach Plaza with a 45-deg Jaipur pink-sandstone cusped archway, carved sandstone wing walls, baradari chhatri, and double sandstone apron; `c6_3` Hathni Kund Ashram and `c7_4` Sadhu Kuti with carved sandstone corner pillars, alternating lime-white jharokha & red-sandstone walls, domed chhatris, and sacred peepals; plus `+64` Part-4 debt props (`kitchen_bath`, `market`, `micro_details`).
+- **Layered Aravalli Canopy & Night Readability**: Added `+1,070` multi-tier canopy/understory placements and fixed `5,303` invalid variants. Warm amber emissive signage and `anchors.lightEmit` lantern pillars create readable pools of light along every shrine, bastion, and plaza against the starry night sky.
 
-### Ground War Metrics (`grade_w2.py`)
-| Metric | BEFORE (V0.21) | AFTER (P5W2) | Delta |
+### Ground War Metrics (`grade_w2.py` & `qa_zones.py`)
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 2) | Delta |
 | --- | --- | --- | --- |
-| Total placements | 5,776 | 6,569 | +793 |
+| Total placements | 5,776 | 7,212 | +1,436 |
+| QA Errors / Warnings | 0 / 0 | 0 / 0 | Clean (0 warnings) |
 | Steep road slabs (`roads.seg.*`) | 58 | 0 (replaced with stepped slabs + retaining walls) | -58 |
 | Road slab buried-any (`Bany`) | 55 (94.8%) | 0 (0.0%) | -94.8 pp |
 | Road slab float-any (`Fany`) | 53 (91.4%) | 0 (0.0%) | -91.4 pp |
-| Root buried (`rootB`) | 304 (5.69%) | 20 (0.34%) | -5.35 pp |
-| Root float (`rootF`) | 88 (1.65%) | 84 (1.43%) | -0.22 pp |
+| Root buried (`rootB`) | 304 (5.69%) | 20 (0.31%) | -5.38 pp |
+| Root float (`rootF`) | 88 (1.65%) | 85 (1.31%) | -0.34 pp |
 
 ### Boundary Seams
 - **North (`z = -2800`, internal `z02`/`z06` seam)**: Seamless ridge topography and trail handoff from `c*_2` to `c*_3`.
