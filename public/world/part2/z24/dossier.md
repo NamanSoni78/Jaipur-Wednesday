@@ -262,3 +262,18 @@ Following native-vision review of the initial v3 rebuild, v4 executed a full vis
   - **Behlol Khan Masjid** (`handmade_p5w19.landmark.behlol_masjid.a`) at `(2286.2, 2020.0)` in `c15_15` — Makrana marble onion dome, twin minarets, carved pink-sandstone jali perimeter wall, warm night glow.
   - **Gopalpura Coaching Hub Hero** (`handmade_p5w19.landmark.coaching_hub_hero.a`) at `(1638.0, 3130.0)` in `c14_17` and `(1642.0, 3328.0)` in `c14_18` — 6-floor sapphire-glass & white-fin academic tower with ground-floor chai/book stalls.
 - **Street-Facing Orientation & Continuous Paved Ground Layer**: Every building's `+Z` shopfront rotates toward the nearest road. Placed 1,532 interlocking paver sidewalks & Kota stone plaza aprons, 418 Jaipur compound boundary walls, and 644 sandstone bougainvillea planters along corridors, with verge streetlife seated flush at `gy + 0.23m` (0 G3a overlaps, 0.00% Bmid/Fmid/rootB/rootF).
+
+
+## Part 5 W19 v5 Photorealistic & Sculpted-Canopy Quality Overhaul
+
+Following owner quality feedback on v4, v5 directly resolved every remaining visual and geometric flaw identified through native-vision inspection across all 12 chunks (`c14_15`–`c16_18`):
+
+- **18 Refined Architectural PBR Textures (`public/assets/objects/tex/handmade_p5w19/`)**: Replaced noisy high-frequency checkerboard/Minecraft-brick textures with smooth, low-frequency architectural plaster, dressed Jaipur pink sandstone ashlar, clean grey slate paving (`paver_interlock.png`), toned-down Makrana marble (`marble_makrana_soft.png`), and rich botanical neem canopy (`foliage_neem_rich.png`) — `qa_textures.py`: **18/18 PASS (0 errors, 0 warnings)**.
+- **52 Upgraded Recipes + 4 Sculpted Jaipur Avenue Trees (`public/assets/objects/catalog/handmade_p5w19/`)**:
+  - Added a solid dark-granite podium foundation under **World Trade Park** (`wtp_twin_wing.a`) so the slanted sapphire-glass twin wings sit flush and grounded with zero under-gap.
+  - Switched **Behlol Khan Masjid** (`behlol_masjid.a`) and **Shri Kali Mata Mandir** (`kali_mata_mandir.a`) to soft veined Makrana marble, eliminating white-out glare while preserving crisp dome/minaret/shikhara silhouettes.
+  - Upgraded `sidewalk_paver_6m` to a seamless `8.0m × 3.26m` slate-grey architectural slab stepped at `8.12m` intervals along arterials and collectors.
+  - Authored 4 custom `class:vegetation` trees (`neem_avenue.a`, `ashoka_column.a`, `bougainvillea_tree.a`, `royal_palm.a`) with trunks and canopies pinned across `lod0`/`lod1`/`lod2` (preventing mid/far-distance trunk dropout), replacing 100% of broken stock `veg.*` trees (`2,141` sculpted trees placed across avenues and new **Pass 3.5 Sector Parks & Open-Lot Green Groves**).
+  - `qa_objects.py --category handmade_p5w19`: **52/52 PASS (0 errors, 0 warnings)**.
+- **Grounded Setback-Bay Parking & Zero-Defect Grade**: Parked vehicles are now strictly seated at `gy + 0.02m` in off-sidewalk setback bays (`±2°` parallel alignment, buses restricted to arterials; zero curb-perched vehicles).
+- **Verified v5 Metrics & Proof**: `19,084` placements across 12 chunks (`qa_zones.py --zone z24`: **0 errors**); `grade_z24.py`: `Bmid=0 (0.00%)`, `Fmid=0 (0.00%)`, `Ball=0`, `rootB=0 (0.00%)`, `rootF=0 (0.00%)`, `deepest=+0.0000m`, `highest=+0.0215m`; **280** native-vision PASS frames logged in `fleet/part5/w19/vision-ledger.jsonl` (including 45 fresh live WebGL v5 frames across 4 contact sheets: `v5_hero_landmarks_sheet.png`, `v5_corridors_day_sheet.png`, `v5_corridors_golden_sheet.png`, `v5_corridors_night_sheet.png`) and all 10 `pair_*.png` BEFORE/AFTER pairs updated to v5.

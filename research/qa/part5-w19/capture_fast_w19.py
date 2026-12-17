@@ -119,13 +119,12 @@ def main():
         ])
         ctx = b.new_context(viewport={"width": args.width, "height": args.height})
         ctx.add_init_script(INIT_JS)
-        page = ctx.new_page()
-
         for cid, jobs in chunk_jobs:
+            page = ctx.new_page()
             tod0, c0, _ = jobs[0]
             y0 = round(hf.heightAt(c0["x"], c0["z"]) + c0["agl"], 2)
             boot_url = (
-                f"http://jaipur.local:{args.port}/"
+                f"http://127.0.0.1:{args.port}/"
                 f"?pos={c0['x']},{c0['z']}&alt={y0}&heading={c0['hdg']}&pitch={c0['pitch']}"
                 f"&t={TOD_HOURS[tod0]}&tier={args.tier}&rd={args.rd}&auto=1&pr=1"
             )
@@ -151,7 +150,7 @@ def main():
                         "([x, y, z, hdg, pitch]) => window.__jwSky.setCameraPos(x, y, z, hdg, pitch)",
                         [c["x"], y, c["z"], c["hdg"], c["pitch"]],
                     )
-                    time.sleep(2.2)
+                    time.sleep(3.5)
                     data_url = page.evaluate("() => document.querySelector('canvas')?.toDataURL('image/png')")
                     if data_url and "," in data_url:
                         fp.write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
@@ -159,6 +158,7 @@ def main():
                         print(f"    [{done}/{total_planned}] {fp.name} ({time.time()-t1:.1f}s, {fp.stat().st_size//1024}KB)", flush=True)
                 except Exception as e:
                     print(f"    ERROR {fp.name}: {e}", flush=True)
+            page.close()
 
         b.close()
 

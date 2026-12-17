@@ -84,3 +84,30 @@ After native-vision inspection of v3 renders identified flat untextured facades,
 - **5 Hero Landmarks Day/Night Sheet**: `research/qa/part5-w19/pairs/v4_hero_landmarks_sheet.png`
 - **12 Corridors Golden & Night Sheets**: `research/qa/part5-w19/pairs/v4_corridors_golden_sheet.png`, `research/qa/part5-w19/pairs/v4_corridors_night_sheet.png`
 - **Individual v4 Captures**: `research/qa/part5-w19/v4_landmarks/*.png` (10 frames) and `research/qa/part5-w19/after_v4/*.png` (36 frames)
+
+
+---
+
+## v5 Photorealistic & Sculpted-Canopy Quality Overhaul (Latest — Active on `part5/w19`)
+
+Following owner feedback on v4, v5 systematically rebuilt textures, hero foundations, trees, sidewalks, parks, and parked vehicles across all 12 chunks (`c14_15`–`c16_18`):
+
+| Metric | V0.21 Baseline | P5W19 v4 | **P5W19 v5 (Final)** | Gate |
+| --- | --- | --- | --- | --- |
+| Total placements (`z24`) | 74,844 | 18,438 | **19,084** | PASS |
+| Custom 64×64 PBR textures (`qa_textures.py`) | 0 | 16 (0 err, 0 warn) | **18 (0 err, 0 warn)** | PASS |
+| Custom `handmade_p5w19` recipes (`qa_objects.py`) | 0 | 48 (0 err, 0 warn) | **52 (0 err, 0 warn)** | PASS |
+| Custom sculpted Jaipur trees (replacing stock `veg.*`) | 0 | 0 (stock `veg.*`) | **2,141** (4 sculpted archetypes, trunks pinned in LOD1/LOD2) | PASS |
+| `qa_zones.py --zone z24` errors (`G0`–`G6`) | 2,343 | 0 | **0** | PASS |
+| Road slabs buried / floating (`Bmid` / `Fmid`) | 1.36% / 4.60% | 0.00% / 0.00% | **0.00% / 0.00%** (`deepest=+0.0000m`, `highest=+0.0215m`) | PASS |
+| Root buildings buried / floating (`rootB` / `rootF`) | 1.08% / 0.39% | 0.00% / 0.00% | **0.00% / 0.00%** (`6,361` roots) | PASS |
+| Vision-approved PASS frames (`vision-ledger.jsonl`) | 0 | 235 | **280** (`+45` live WebGL v5 landmark & corridor renders) | PASS (`>= 150`) |
+
+### Key v5 Visual & Geometric Upgrades Verified via Native Vision
+1. **Eliminated Noisy Checkerboard / Brick Textures**: Re-authored all 18 64×64 PBR textures in `gen_textures_p5w19.py` with smooth architectural tonal variation, dressed ashlar mortar lines, clean slate-grey paving (`paver_interlock.png`), soft veined Makrana marble (`marble_makrana_soft.png`), and rich botanical neem foliage (`foliage_neem_rich.png`).
+2. **Grounded Hero Landmarks**: Added a solid dark-granite podium foundation under **World Trade Park** (`wtp_twin_wing.a`), toned down **Behlol Khan Masjid** and **Shri Kali Mata Mandir** to soft Makrana marble so domes/minarets/shikharas read cleanly without sunlit blow-out, and framed **Gaurav Tower Plaza Arch** head-on.
+3. **100% Sculpted Jaipur Avenue Trees & Sector Park Groves**: Replaced every broken stock `veg.*` tree with 4 custom sculpted `handmade_p5w19.veg.*` archetypes (`neem_avenue.a`, `ashoka_column.a`, `bougainvillea_tree.a`, `royal_palm.a`) with trunks and crowns explicitly pinned in `lod1` and `lod2`, plus added **Pass 3.5 Sector Parks & Open-Lot Green Groves** across all 12 chunks (`2,141` total trees).
+4. **Seamless Continuous Sidewalks & Setback-Bay Parking**: Upgraded `sidewalk_paver_6m` to `8.0m × 3.26m` stepped at `8.12m` intervals along arterials/collectors (eliminating v4's disconnected sidewalk rugs), and moved parked vehicles strictly off sidewalks into setback bays at `gy + 0.02m` (`±2°` parallel alignment, buses restricted to arterials).
+5. **Live WebGL v5 Proof**:
+   - Contact sheets: `research/qa/part5-w19/pairs/v5_hero_landmarks_sheet.png`, `v5_corridors_day_sheet.png`, `v5_corridors_golden_sheet.png`, `v5_corridors_night_sheet.png`.
+   - All 10 `research/qa/part5-w19/pairs/pair_01`–`pair_10` BEFORE/AFTER pairs updated to v5.

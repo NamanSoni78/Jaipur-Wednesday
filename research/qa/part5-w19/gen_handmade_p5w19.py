@@ -403,9 +403,11 @@ def build_hero_landmarks():
         m("#222b36", "theme/metal_wrought_iron_dark", 0.40, 0.80),        # 5: dark structural steel truss
     ]
     wtp_parts = [
-        # Grand stepped Kota stone forecourt plaza (26 x 18m)
-        box([25.6, 0.70, 17.6], [0, 0.35, 0], 2, uv=[8, 6]),
-        box([14.0, 0.35, 2.2], [0, 0.175, 9.2], 2, uv=[5, 1]),
+        # Grand stepped Kota stone forecourt plaza + solid grounded 2-story mall podium (anchors tilted wings!)
+        box([25.8, 0.90, 17.8], [0, 0.45, 0], 2, uv=[8, 6]),
+        box([24.0, 3.20, 14.8], [0, 2.05, 0], 1, uv=[8, 2]),
+        box([24.4, 0.36, 15.2], [0, 3.70, 0], 5),
+        box([14.0, 0.42, 2.4], [0, 0.21, 9.3], 2, uv=[5, 1]),
         # Left slanted sapphire-glass wing (tilted dramatically!)
         box([9.2, 17.5, 13.8], [-6.8, 9.4, 0], 0, rot=[0, 0, -9], uv=[4, 6]),
         box([9.6, 0.45, 14.2], [-6.8, 9.4, 0], 1, rot=[0, 0, -9]),
@@ -495,7 +497,7 @@ def build_hero_landmarks():
     # 3. Shri Kali Mata Mandir — 5-Tier Nagara Shikhara & Pillared Mandapa (c14_16 at 1621.1, 2471.6)
     tem_mats = [
         m("#f2dad0", "handmade_p5w19/sandstone_carved_plinth", 0.82, 0.0),  # 0: Dholpur pink sandstone
-        m("#f8f4ec", "theme/stone_marble_white_honed", 0.45, 0.0),          # 1: Makrana white marble
+        m("#e8e2d8", "handmade_p5w19/marble_makrana_soft", 0.74, 0.0),      # 1: Makrana warm marble
         m("#f0c696", "handmade_p5w19/ochre_plaster_worn", 0.78, 0.0),       # 2: carved sandstone ochre
         m("#e6aa34", "theme/metal_brass_aged", 0.25, 0.88),                 # 3: gilded brass kalash/trishul
         m("#ffde84", None, 0.18, 0.0, "#ff9824", 3.4),                      # 4: warm glowing garbhagriha sanctum
@@ -559,7 +561,7 @@ def build_hero_landmarks():
 
     # 4. Behlol Khan Masjid — Makrana Onion Dome, Pishtaq Iwan & 4 Minarets (c15_15 at 2286.2, 2020.0)
     msq_mats = [
-        m("#f8f6f0", "theme/stone_marble_white_honed", 0.42, 0.0),         # 0: Makrana white marble
+        m("#e4ded4", "handmade_p5w19/marble_makrana_soft", 0.76, 0.0),     # 0: Soft veined Makrana marble (no daylight blow-out)
         m("#f0dcd2", "handmade_p5w19/jaipur_pink_ashlar", 0.80, 0.0),      # 1: Jaipur pink sandstone pishtaq
         m("#f4e8dc", "handmade_p5w19/jali_sandstone", 0.84, 0.0),          # 2: carved sandstone jali screens
         m("#e4ac34", "theme/metal_brass_aged", 0.24, 0.90),                # 3: gilded crescent finials
@@ -689,8 +691,8 @@ def build_ground_kit():
             {"name": "terracotta_warm", "partColors": ["#f2dfd6", "#d49888"]},
         ],
         [
-            box([6.0, 0.16, 2.7], [0, 0.08, 0], 0, uv=[4, 2]),
-            box([6.0, 0.22, 0.28], [0, 0.11, 1.44], 1, uv=[4, 1]),
+            box([8.0, 0.18, 2.8], [0, 0.09, 0], 0, uv=[5, 2]),
+            box([8.0, 0.24, 0.30], [0, 0.12, 1.48], 1, uv=[5, 1]),
         ],
     ))
 
@@ -752,7 +754,7 @@ def build_ground_kit():
     # 4. Bougainvillea Kerbside Planter Bed (4m)
     bp_mats = [
         m("#ebd6c8", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
-        m("#386c36", "theme/plaster_mint_civil", 0.90, 0.0),
+        m("#5a8e4a", "handmade_p5w19/foliage_neem_rich", 0.90, 0.0),
         m("#d83878", "theme/fabric_striped_marigold_pink", 0.88, 0.0),
     ]
     created.append(write_recipe(
@@ -773,6 +775,142 @@ def build_ground_kit():
             sphere(0.35, [0.20, 1.18, -0.12], 2, seg=6),
             sphere(0.30, [1.05, 1.08, 0.14], 2, seg=6),
         ],
+    ))
+
+    return created
+
+
+
+
+def build_vegetation_kit():
+    """Author 4 lush, sculptural Jaipur avenue trees (class:vegetation) to replace sparse stock stick-trees."""
+    created = []
+
+    # 1. Broad Shady Jaipur Neem Avenue Tree (carved stone pit + branching trunk + rich 5-cluster canopy)
+    neem_mats = [
+        m("#6a4e3a", "theme/wood_weathered_grey_dry", 0.92, 0.0),           # 0: furrowed neem bark
+        m("#b8d4a4", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),        # 1: main deep neem canopy
+        m("#cde4b2", "handmade_p5w19/foliage_neem_rich", 0.86, 0.0),        # 2: sunlit upper crown
+        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),  # 3: sandstone tree pit curb
+    ]
+    neem_parts = [
+        box([1.85, 0.34, 1.85], [0, 0.17, 0], 3),
+        cyl(0.30, 3.3, [0, 1.80, 0], 0, seg=7, rTop=0.20),
+        cyl(0.16, 1.8, [-0.65, 3.6, 0.25], 0, seg=6, rTop=0.10, rot=[10, 0, 28]),
+        cyl(0.16, 1.8, [0.65, 3.6, -0.25], 0, seg=6, rTop=0.10, rot=[-10, 0, -28]),
+        cyl(0.14, 1.6, [0.10, 3.7, 0.60], 0, seg=6, rTop=0.09, rot=[26, 0, -6]),
+        # Lush multi-tiered neem foliage crown
+        sphere(2.15, [0.0, 5.2, 0.0], 1, seg=8),
+        sphere(1.65, [-1.45, 4.7, 0.55], 1, seg=7),
+        sphere(1.60, [1.45, 4.8, -0.45], 1, seg=7),
+        sphere(1.50, [0.35, 4.6, 1.35], 1, seg=7),
+        sphere(1.45, [-0.30, 6.2, -0.25], 2, seg=7),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.veg.neem_avenue.a", "Jaipur Shady Neem Avenue Tree",
+        ["vegetation", "tree", "neem", "class:vegetation"],
+        neem_mats,
+        [
+            {"name": "neem_summer", "partColors": ["#6a4e3a", "#b8d4a4", "#cde4b2", "#e2cdc0"]},
+            {"name": "neem_monsoon", "partColors": ["#5e4634", "#9ec892", "#b8dc9e", "#d8c8bc"]},
+            {"name": "peepal_warm", "partColors": ["#725640", "#c2d69c", "#d6e6aa", "#e4d0c2"]},
+        ],
+        neem_parts,
+        notes="v5 lush sculpted Jaipur Neem avenue tree with sandstone curb pit.",
+    ))
+
+    # 2. Tall Columnar Ashoka Boulevard Tree (classic JLN Marg / Malviya Nagar avenue silhouette)
+    ash_mats = [
+        m("#664c38", "theme/wood_weathered_grey_dry", 0.92, 0.0),
+        m("#a4cc96", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),
+        m("#bddc9e", "handmade_p5w19/foliage_neem_rich", 0.86, 0.0),
+        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+    ]
+    ash_parts = [
+        box([1.45, 0.36, 1.45], [0, 0.18, 0], 3),
+        cyl(0.20, 2.6, [0, 1.45, 0], 0, seg=6, rTop=0.14),
+        cone(1.55, 3.2, [0, 3.8, 0], 1, seg=8),
+        cone(1.30, 3.0, [0, 5.5, 0], 1, seg=8),
+        cone(1.00, 2.8, [0, 7.1, 0], 2, seg=8),
+        cone(0.62, 2.1, [0, 8.5, 0], 2, seg=8),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.veg.ashoka_column.a", "JLN Marg Columnar Ashoka Tree",
+        ["vegetation", "tree", "ashoka", "class:vegetation"],
+        ash_mats,
+        [
+            {"name": "ashoka_emerald", "partColors": ["#664c38", "#a4cc96", "#bddc9e", "#e2cdc0"]},
+            {"name": "ashoka_deep", "partColors": ["#5c4432", "#90bc86", "#a8ce92", "#d8d0c8"]},
+            {"name": "ashoka_sunlit", "partColors": ["#6c523c", "#b6d498", "#cce4a8", "#e6d2c2"]},
+        ],
+        ash_parts,
+        notes="v5 sculpted columnar Ashoka avenue tree for JLN Marg & Malviya Nagar sectors.",
+    ))
+
+    # 3. Flowering Jaipur Bougainvillea Courtyard / Park Tree
+    bg_mats = [
+        m("#6c503c", "theme/wood_weathered_grey_dry", 0.92, 0.0),
+        m("#a8cc96", "handmade_p5w19/foliage_neem_rich", 0.88, 0.0),
+        m("#d83c7c", "theme/fabric_striped_marigold_pink", 0.86, 0.0),
+        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+    ]
+    bg_parts = [
+        box([1.65, 0.40, 1.65], [0, 0.20, 0], 3),
+        # Sturdy gnarled Jaipur trunk + forks (low-tri so trunk NEVER culls in LOD1/LOD2!)
+        cyl(0.34, 3.1, [0, 1.75, 0], 0, seg=6, rTop=0.24),
+        box([0.28, 1.6, 0.28], [-0.45, 2.85, 0.15], 0, rot=[0, 0, 26]),
+        box([0.28, 1.6, 0.28], [0.45, 2.85, -0.15], 0, rot=[0, 0, -26]),
+        sphere(1.65, [0.0, 3.7, 0.0], 1, seg=6),
+        sphere(1.25, [-1.05, 3.4, 0.45], 1, seg=5),
+        sphere(1.20, [1.05, 3.5, -0.35], 1, seg=5),
+        # Vibrant magenta bougainvillea blossom clusters
+        sphere(0.82, [-0.85, 4.4, 0.55], 2, seg=5),
+        sphere(0.88, [0.75, 4.5, 0.35], 2, seg=5),
+        sphere(0.75, [0.05, 4.8, -0.55], 2, seg=5),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.veg.bougainvillea_tree.a", "Jaipur Flowering Bougainvillea Tree",
+        ["vegetation", "tree", "bougainvillea", "class:vegetation"],
+        bg_mats,
+        [
+            {"name": "magenta_pink", "partColors": ["#6c503c", "#a8cc96", "#d83c7c", "#e2cdc0"]},
+            {"name": "saffron_gulmohar", "partColors": ["#6c503c", "#a4ca92", "#e46428", "#e2cdc0"]},
+            {"name": "amaltas_gold", "partColors": ["#684c38", "#9ec48e", "#f0b828", "#dfd4c8"]},
+        ],
+        bg_parts,
+        notes="v5 sculpted flowering Bougainvillea/Gulmohar/Amaltas tree for Jaipur parks & avenues.",
+    ))
+
+    # 4. Malviya Nagar / WTP Boulevard Royal Palm
+    palm_mats = [
+        m("#8c7a66", "theme/wood_weathered_grey_dry", 0.90, 0.0),
+        m("#9cc688", "handmade_p5w19/foliage_neem_rich", 0.86, 0.0),
+        m("#e2cdc0", "handmade_p5w19/sandstone_carved_plinth", 0.85, 0.0),
+    ]
+    palm_parts = [
+        box([1.50, 0.42, 1.50], [0, 0.21, 0], 2),
+        cyl(0.28, 3.6, [0, 2.0, 0], 0, seg=7, rTop=0.22),
+        cyl(0.22, 3.6, [0, 5.4, 0], 0, seg=7, rTop=0.16),
+        cyl(0.20, 1.0, [0, 7.5, 0], 1, seg=6, rTop=0.18),
+        # 6 arched palm fronds
+        box([0.55, 0.10, 2.6], [0, 8.1, 1.25], 1, rot=[22, 0, 0]),
+        box([0.55, 0.10, 2.6], [0, 8.1, -1.25], 1, rot=[-22, 0, 0]),
+        box([2.6, 0.10, 0.55], [1.25, 8.1, 0], 1, rot=[0, 0, -22]),
+        box([2.6, 0.10, 0.55], [-1.25, 8.1, 0], 1, rot=[0, 0, 22]),
+        box([0.50, 0.10, 2.3], [0.85, 8.3, 0.85], 1, rot=[18, 45, 0]),
+        box([0.50, 0.10, 2.3], [-0.85, 8.3, -0.85], 1, rot=[-18, 45, 0]),
+    ]
+    created.append(write_recipe(
+        "handmade_p5w19.veg.royal_palm.a", "WTP Boulevard Royal Palm",
+        ["vegetation", "tree", "palm", "class:vegetation"],
+        palm_mats,
+        [
+            {"name": "royal_green", "partColors": ["#8c7a66", "#9cc688", "#e2cdc0"]},
+            {"name": "palm_sunlit", "partColors": ["#94826e", "#b2d694", "#dad6cc"]},
+            {"name": "palm_deep", "partColors": ["#80705e", "#8ab67a", "#e2cdc0"]},
+        ],
+        palm_parts,
+        notes="v5 sculpted boulevard Royal Palm for WTP / GT / JLN Marg.",
     ))
 
     return created
@@ -827,7 +965,8 @@ def main():
             glass_bay=glass, roof_mumty=mumty, industrial=ind,
             heritage_chhatri=chhatri, hospital_cross=hosp, jharokha=jhar,
         )
-        created.append(write_recipe(rid, label, ["building", "architecture", "class:detail"], mats, variants, parts))
+        cls_tag = "class:hero" if rid in ("handmade_p5w19.bldg.apartment_6f.a", "handmade_p5w19.bldg.gt_bazaar_block.a") else "class:detail"
+        created.append(write_recipe(rid, label, ["building", "architecture", cls_tag], mats, variants, parts))
 
     # 3 retaining walls (25..27) upgraded with custom carved sandstone & Kota textures
     for idx_rw, (rid, label, rw, rh) in enumerate([
@@ -1113,9 +1252,10 @@ def main():
         ],
     ))
 
-    # Add 5 Hero Landmarks + 4 Ground-Reshaping Paving/Boundary Recipes
+    # Add 5 Hero Landmarks + 4 Ground-Reshaping Paving/Boundary Recipes + 4 Sculpted Jaipur Avenue Trees
     created.extend(build_hero_landmarks())
     created.extend(build_ground_kit())
+    created.extend(build_vegetation_kit())
 
     print(f"Generated {len(created)} v4 GTA-6 recipes in {OUT_DIR}")
 

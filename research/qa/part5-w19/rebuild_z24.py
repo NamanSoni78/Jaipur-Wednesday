@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """
-P5W19 v4 GTA-6 Systemic Rebuild of z24 (Malviya Nagar North & Gopalpura, 12 chunks).
-Upgrades over v3:
-- Places 5+ custom class:hero z24 Landmarks FIRST with Kota stone plaza forecourts:
-  World Trade Park (wtp_twin_wing), Gaurav Tower (gt_plaza_arch),
-  Shri Kali Mata Mandir (kali_mata_mandir), Behlol Khan Masjid (behlol_masjid),
-  and Gopalpura Coaching Hub Hero (coaching_hub_hero).
-- Street-facing building orientation: every building's +Z shopfront, striped awning,
-  illuminated signboard, and balconies rotate to face the nearest road!
-- Continuous paved ground layer (sidewalk_paver_6m + plaza_kota_8m + paver_apron +
-  compound_wall_6m) along every arterial & collector verge to eliminate bare sandy dirt.
-- Props placed on paved sidewalks seat flush at gy + 0.23m (zero G3a overlap with 0.22m
-  paver slabs, 100% G3b compliant within [-0.02, +0.30]m).
-- 2x denser Jaipur streetlife: gulmohar/neem/amaltas avenues, bougainvillea planters,
-  parked scooters/autos/cars/buses, chai stalls, fruit carts, neon pylons, and Part-4 debt.
+P5W19 v5 GTA-6 Systemic Rebuild of z24 (Malviya Nagar North & Gopalpura, 12 chunks).
+Upgrades over v4:
+- Replaces ALL broken stock veg.* trees with 4 custom sculpted Jaipur avenue trees
+  (neem_avenue, ashoka_column, bougainvillea_tree, royal_palm) using foliage_neem_rich.
+- Seamless continuous 8m architectural flagstone sidewalks stepped at exact 8.12m
+  along arterial & collector polylines (eliminating v4's disconnected sidewalk rugs).
+- Properly seated kerbside/setback parked vehicles at gy+0.02 (never perched on sidewalks,
+  buses restricted strictly to arterials, tight +/-2 deg parallel alignment).
+- Dedicated Pass 3.5 Malviya Nagar Sector Park & Open-Pocket Green Groves infilling
+  sparse terrain pockets (including k02, k06, k10 corridors) with sculpted trees,
+  Kota stone pads, and sandstone bougainvillea planters.
+- Anchored WTP Twin Wing podium + soft Makrana Behlol Masjid + 18 refined PBR textures.
 """
 import gzip
 import json
@@ -123,7 +121,6 @@ def orient_towards_road(rot_deg, px, pz, road_lookup):
         return rot_deg
     vx /= vlen
     vz /= vlen
-    # In Three.js Object3D.rotation.y: local +Z = (sin(rot), 0, cos(rot))
     best_r = rot_deg
     best_dot = -2.0
     for k in (0, 90, 180, 270):
@@ -137,7 +134,7 @@ def orient_towards_road(rot_deg, px, pz, road_lookup):
 
 
 def pick_building_candidates(cx, cz, x, z, bw, bd, bh, rng):
-    """Return ordered list of articulated v4 handmade_p5w19 building recipes."""
+    """Return ordered list of articulated v5 handmade_p5w19 building recipes."""
     area = bw * bd
     is_commercial = (cx == 14 and cz in (15, 16, 17)) or (abs(x - 1780) < 95) or (abs(z - 2200) < 90)
     is_industrial = (cx == 16 and cz in (17, 18))
@@ -246,17 +243,21 @@ def main():
             return vs[rng_obj.choice(w) % len(vs)]
         return rng_obj.choice(vs)
 
-    # Verified catalog prop pools
-    trees = [r for r in [
-        "vegetation.tree.neem.tall_avenue",
-        "vegetation.tree.gulmohar.boulevard_hero",
-        "vegetation.tree.amaltas.boulevard",
-        "vegetation.tree.peepal.mature",
-        "vegetation.tree.jamun.avenue",
-        "vegetation.tree.sheesham.avenue",
-        "vegetation.tree.pruned.ashoka_tall",
+    # v5: 100% custom sculpted Jaipur avenue trees (ZERO floating-confetti stock veg.* trees!)
+    trees_boulevard = [r for r in [
+        "handmade_p5w19.veg.royal_palm.a",
+        "handmade_p5w19.veg.ashoka_column.a",
+        "handmade_p5w19.veg.neem_avenue.a",
+        "handmade_p5w19.veg.bougainvillea_tree.a",
     ] if r in bboxes]
-    vehicles = [r for r in [
+    trees_sector = [r for r in [
+        "handmade_p5w19.veg.neem_avenue.a",
+        "handmade_p5w19.veg.neem_avenue.a",
+        "handmade_p5w19.veg.bougainvillea_tree.a",
+        "handmade_p5w19.veg.ashoka_column.a",
+    ] if r in bboxes]
+
+    vehicles_light = [r for r in [
         "vehicles.auto.cng.green.a",
         "vehicles.auto.cng.closed.a",
         "vehicles.scooter.activa.a",
@@ -264,9 +265,10 @@ def main():
         "vehicles.car.hatch.modern.a",
         "vehicles.car.sedan.compact.a",
         "vehicles.car.suv.compact.a",
-        "vehicles.bus.city.jaipur.a",
         "vehicles.erickshaw.modern.a",
     ] if r in bboxes]
+    vehicles_art = vehicles_light + [r for r in ["vehicles.bus.city.jaipur.a"] if r in bboxes]
+
     lights_art = [r for r in [
         "lights.post.twin.boulevard.a",
         "lights.post.cobra.led65k.tall.a",
@@ -313,7 +315,7 @@ def main():
     road_lookup = RoadLookup(cell_size=25.0)
     per_chunk_placements = {cid: [] for cid in CHUNKS}
     per_chunk_road_samples = {cid: [] for cid in CHUNKS}
-    per_chunk_pave_samples = {cid: [] for cid in CHUNKS}
+    per_chunk_sidewalk_samples = {cid: [] for cid in CHUNKS}
 
     def try_place(cid, ref, pos, rot, scale, variant, src, why, pad=0.04):
         rpos = [round(pos[0], 2), round(pos[1], 3), round(pos[2], 2)]
@@ -336,9 +338,9 @@ def main():
         return True
 
     def try_place_verge(cid, ref, x, z, rot, scale, variant, src, why, pad=0.04):
-        """Seat verge prop flush on 0.22m sidewalk/plaza paver (gy+0.23) first, then gy."""
+        """Seat verge prop flush on 0.24m architectural sidewalk (gy+0.25) first, then gy."""
         gy = hf.heightAt(x, z)
-        for dy in (0.23, 0.0):
+        for dy in (0.25, 0.0):
             if try_place(cid, ref, (x, gy + dy, z), rot, scale, variant, src, why, pad=pad):
                 return True
         return False
@@ -382,6 +384,8 @@ def main():
                     continue
                 rot_rad = math.atan2(bx - ax, bz - az)
                 rot_deg = math.degrees(rot_rad) % 360.0
+
+                # 5.08m road slab stepping
                 n_steps = max(1, int(math.ceil(seg_len / 5.08)))
                 for s in range(n_steps):
                     t = (s + 0.5) / n_steps
@@ -408,24 +412,32 @@ def main():
                             break
                     road_lookup.add(px, pz, rot_rad, rclass)
                     if x0 + 4.0 <= px <= x1 - 4.0 and z0 + 4.0 <= pz <= z1 - 4.0:
-                        if rclass in ("arterial", "collector"):
-                            per_chunk_pave_samples[cid].append((px, pz, rot_rad, hw, rclass))
                         if s % 2 == 0:
                             per_chunk_road_samples[cid].append((px, pz, rot_rad, hw, rclass))
+
+                # v5: Exact 8.12m stepping for seamless end-to-end 8.0m architectural sidewalks!
+                if rclass in ("arterial", "collector") and seg_len >= 6.0:
+                    n_sw = max(1, int(math.floor(seg_len / 8.12)))
+                    for s in range(n_sw):
+                        dist_along = (s + 0.5) * (seg_len / n_sw)
+                        t = dist_along / seg_len
+                        px = ax + (bx - ax) * t
+                        pz = az + (bz - az) * t
+                        if x0 + 5.0 <= px <= x1 - 5.0 and z0 + 5.0 <= pz <= z1 - 5.0:
+                            per_chunk_sidewalk_samples[cid].append((px, pz, rot_rad, hw, rclass))
 
     # =========================================================================
     # PASS 1.5: HERO LANDMARKS + KOTA STONE PLAZA FORECOURTS (placed FIRST!)
     # =========================================================================
     hero_specs = [
-        # (chunk, ref, variant, target_x, target_z, default_rot, why)
         ("c15_17", "handmade_p5w19.landmark.wtp_twin_wing.a", "wtp_sapphire",
-         2314.0, 3102.0, 180.0, "Iconic World Trade Park slanted twin-wing sapphire glass landmark on GT/WTP corridor"),
+         2314.0, 3102.0, 180.0, "Iconic World Trade Park slanted twin-wing sapphire glass landmark on granite podium"),
         ("c15_17", "handmade_p5w19.landmark.gt_plaza_arch.a", "gt_pink_classic",
          2312.0, 3148.0, 0.0, "Iconic Gaurav Tower pink-sandstone plaza arch & atrium across GT/WTP corridor"),
         ("c14_16", "handmade_p5w19.landmark.kali_mata_mandir.a", "dholpur_pink",
          1621.1, 2471.6, 90.0, "Shri Kali Mata Mandir Dholpur sandstone Nagara shikhara temple near Moti Doongri approach"),
         ("c15_15", "handmade_p5w19.landmark.behlol_masjid.a", "makrana_classic",
-         2286.2, 2020.0, 90.0, "Behlol Khan Masjid Makrana sahn courtyard, pishtaq arch & twin cupolas on Ghat Gate road"),
+         2286.2, 2020.0, 90.0, "Behlol Khan Masjid soft Makrana sahn courtyard, pishtaq arch & twin cupolas on Ghat Gate road"),
         ("c14_17", "handmade_p5w19.landmark.coaching_hub_hero.a", "gopalpura_navy",
          1638.0, 3130.0, 90.0, "Gopalpura Bypass Coaching Hub flagship 6F glass-fin academic tower"),
         ("c14_15", "handmade_p5w19.landmark.gt_plaza_arch.a", "gt_sandstone_gold",
@@ -441,7 +453,6 @@ def main():
             continue
         _, _, x0, x1, z0, z1 = chunk_bounds(cid)
         placed = False
-        # Spiral search up to 36m to guarantee clean zero-overlap placement near target
         spiral = [(0.0, 0.0)]
         for r in (4, 8, 12, 16, 22, 28, 34):
             for ang in range(0, 360, 30):
@@ -455,7 +466,6 @@ def main():
             if try_place(cid, href, (tx, gy, tz), rot, (1.0, 1.0, 1.0), hvar, "new", hwhy, pad=0.10):
                 hero_placed.append((cid, href, tx, tz, rot))
                 placed = True
-                # Lay Kota stone plaza forecourt tiles around the hero landmark
                 bb = bboxes[href]
                 rad_x = bb[0] * 0.5 + 4.4
                 rad_z = bb[2] * 0.5 + 4.4
@@ -486,7 +496,7 @@ def main():
     bldg_totals = {cid: len(osm_chunks[cid].get("b", [])) for cid in CHUNKS}
     for cid in CHUNKS:
         cx, cz, x0, x1, z0, z1 = chunk_bounds(cid)
-        rng = random.Random(hash(("bldg_v4", cid)) & 0xFFFFFFFF)
+        rng = random.Random(hash(("bldg_v5", cid)) & 0xFFFFFFFF)
         bs = osm_chunks[cid].get("b", [])
         for bi, b in enumerate(bs):
             raw_p = b.get("p") or []
@@ -502,7 +512,6 @@ def main():
             dz = zs[1] - zs[0]
             rot_rad = math.atan2(dx, dz) if math.hypot(dx, dz) > 0.3 else 0.0
             base_rot = (math.degrees(rot_rad) + rng.uniform(-1.0, 1.0)) % 360.0
-            # Orient +Z shopfront & balconies toward the nearest road!
             street_rot = orient_towards_road(base_rot, px, pz, road_lookup)
             cardinal_rot = orient_towards_road((round(base_rot / 90.0) * 90.0) % 360.0, px, pz, road_lookup)
             rots_to_try = [street_rot, cardinal_rot]
@@ -554,16 +563,14 @@ def main():
                     break
 
     # =========================================================================
-    # PASS 2.5: CONTINUOUS PAVED SIDEWALKS, PLAZA APRONS & COMPOUND WALLS
-    # Eliminates bare sandy dirt along corridors and between roads & buildings!
+    # PASS 2.5: SEAMLESS 8m ARCHITECTURAL SIDEWALKS, PLAZA APRONS & WALLS
     # =========================================================================
     pave_counts = {cid: 0 for cid in CHUNKS}
     wall_counts = {cid: 0 for cid in CHUNKS}
     for cid in CHUNKS:
         cx, cz, x0, x1, z0, z1 = chunk_bounds(cid)
-        rng = random.Random(hash(("pave_v4", cid)) & 0xFFFFFFFF)
-        # Prioritize arterials first so main boulevards get unbroken footpaths
-        psamples = sorted(per_chunk_pave_samples[cid], key=lambda s: 0 if s[4] == "arterial" else 1)
+        rng = random.Random(hash(("pave_v5", cid)) & 0xFFFFFFFF)
+        psamples = sorted(per_chunk_sidewalk_samples[cid], key=lambda s: 0 if s[4] == "arterial" else 1)
         n_sidewalk = 0
         n_plaza = 0
         n_cwall = 0
@@ -573,45 +580,45 @@ def main():
             for side in (1, -1):
                 nx = math.cos(rot_rad) * side
                 nz = -math.sin(rot_rad) * side
-                # 1) Continuous 6m interlocking paver footpath right beside road kerb
-                if n_sidewalk < (260 if is_art else 220):
-                    sx_p = rx + nx * (hw + 1.85)
-                    sz_p = rz + nz * (hw + 1.85)
+                # 1) Seamless 8.0m architectural flagstone footpath flush with road kerb
+                if n_sidewalk < (420 if is_art else 340):
+                    sx_p = rx + nx * (hw + 1.72)
+                    sz_p = rz + nz * (hw + 1.72)
                     if x0 + 5.0 <= sx_p <= x1 - 5.0 and z0 + 5.0 <= sz_p <= z1 - 5.0:
-                        svar = "red_grey_paver" if (cx == 14 or cz <= 16) else "kota_border"
+                        svar = "kota_border" if (cx == 15 or is_art) else "red_grey_paver"
                         if try_place(
                             cid, "handmade_p5w19.ground.sidewalk_paver_6m.a",
                             (sx_p, hf.heightAt(sx_p, sz_p), sz_p),
                             (rot_deg + (90.0 if side > 0 else 270.0)) % 360.0,
                             (1.0, 1.0, 1.0), svar, "new",
-                            "Interlocking Jaipur paver sidewalk with sandstone kerb along carriageway",
-                            pad=0.03,
+                            "Seamless 8m architectural flagstone sidewalk with granite kerb along carriageway",
+                            pad=0.02,
                         ):
                             n_sidewalk += 1
                             pave_counts[cid] += 1
 
-                # 2) Secondary Kota stone plaza apron filling verge setback voids behind footpath
-                if n_plaza < 110:
-                    ax_p = rx + nx * (hw + 7.2)
-                    az_p = rz + nz * (hw + 7.2)
+                # 2) Secondary Kota stone plaza apron filling setback behind footpath
+                if n_plaza < 140:
+                    ax_p = rx + nx * (hw + 7.4)
+                    az_p = rz + nz * (hw + 7.4)
                     if x0 + 6.0 <= ax_p <= x1 - 6.0 and z0 + 6.0 <= az_p <= z1 - 6.0:
-                        pref = "handmade_p5w19.ground.plaza_kota_8m.a" if is_art else "handmade_p5w19.ground.paver_apron.a"
+                        pref = "handmade_p5w19.ground.plaza_kota_8m.a"
                         pvar = pick_var(pref, rng, cz)
                         if try_place(
                             cid, pref,
                             (ax_p, hf.heightAt(ax_p, az_p), az_p),
                             (rot_deg + 90.0) % 360.0,
                             (1.0, 1.0, 1.0), pvar, "new",
-                            "Paved Kota stone / interlocking paver forecourt apron replacing bare verge dirt",
+                            "Paved Kota stone forecourt plaza replacing bare verge dirt",
                             pad=0.03,
                         ):
                             n_plaza += 1
                             pave_counts[cid] += 1
 
-                # 3) Jaipur compound boundary walls framing colony/institutional setbacks
-                if n_cwall < 75 and not is_art:
-                    wx_p = rx + nx * (hw + 4.1)
-                    wz_p = rz + nz * (hw + 4.1)
+                # 3) Jaipur compound boundary walls framing residential/institutional setbacks
+                if n_cwall < 85 and not is_art:
+                    wx_p = rx + nx * (hw + 4.0)
+                    wz_p = rz + nz * (hw + 4.0)
                     if x0 + 5.0 <= wx_p <= x1 - 5.0 and z0 + 5.0 <= wz_p <= z1 - 5.0:
                         if try_place(
                             cid, "handmade_p5w19.ground.compound_wall_6m.a",
@@ -626,16 +633,16 @@ def main():
                             wall_counts[cid] += 1
 
     # =========================================================================
-    # PASS 3: 2X DENSE JAIPUR STREETLIFE SEATED ON PAVED SIDEWALKS (0 G3a)
+    # PASS 3: DENSE JAIPUR STREETLIFE + SCULPTED AVENUE TREES + CLEAN VEHICLES
     # =========================================================================
     total_written = 0
     for cid in CHUNKS:
         cx, cz, x0, x1, z0, z1 = chunk_bounds(cid)
-        rng = random.Random(hash(("street_v4", cid)) & 0xFFFFFFFF)
+        rng = random.Random(hash(("street_v5", cid)) & 0xFFFFFFFF)
         samples = list(per_chunk_road_samples[cid])
         rng.shuffle(samples)
 
-        n_lights = n_trees = n_planters = n_veh = n_stalls = n_debt = n_rwalls = 0
+        n_lights = n_trees = n_planters = n_veh = n_stalls = n_debt = n_rwalls = n_park = 0
         for idx_s, (rx, rz, rot_rad, hw, rclass) in enumerate(samples):
             side = 1 if (idx_s % 2 == 0) else -1
             nx = math.cos(rot_rad) * side
@@ -643,41 +650,44 @@ def main():
             rot_deg = math.degrees(rot_rad) % 360.0
             is_arterial = (rclass == "arterial")
 
-            # Streetlights (emissive night illumination, seated on paver edge)
-            if n_lights < 95 and (is_arterial or idx_s % 2 == 0):
-                lx = rx + nx * (hw + 0.85)
-                lz = rz + nz * (hw + 0.85)
+            # Streetlights (emissive night illumination, seated cleanly on sidewalk kerb)
+            if n_lights < 100 and (is_arterial or idx_s % 2 == 0):
+                lx = rx + nx * (hw + 0.82)
+                lz = rz + nz * (hw + 0.82)
                 if x0 + 3.0 <= lx <= x1 - 3.0 and z0 + 3.0 <= lz <= z1 - 3.0:
                     lref = rng.choice(lights_art if is_arterial else lights_loc)
                     if try_place_verge(
                         cid, lref, lx, lz,
-                        (rot_deg + (90.0 if side > 0 else 270.0) + rng.uniform(-3.0, 3.0)) % 360.0,
+                        (rot_deg + (90.0 if side > 0 else 270.0) + rng.uniform(-2.0, 2.0)) % 360.0,
                         (1.0, 1.0, 1.0), "auto", "new",
                         "Corridor night illumination streetlight seated on Jaipur paved kerb",
                     ):
                         n_lights += 1
 
-            # Avenue shade trees (dense gulmohar/neem/amaltas canopy)
-            if n_trees < 125:
-                tref = rng.choice(trees)
-                for off in (hw + 2.4, hw + 3.6, hw + 1.6):
+            # v5: Lush sculpted Jaipur avenue trees (Royal Palms & Ashokas on boulevards, Neems & Bougainvillea in sectors)
+            if n_trees < 180:
+                tpool = trees_boulevard if (is_arterial or cx == 15) else trees_sector
+                tref = rng.choice(tpool)
+                tvar = pick_var(tref, rng, cz)
+                for off in (hw + 2.8, hw + 4.4, hw + 6.2):
                     tx = rx + nx * off
                     tz = rz + nz * off
-                    if x0 + 4.0 <= tx <= x1 - 4.0 and z0 + 4.0 <= tz <= z1 - 4.0:
+                    if x0 + 5.0 <= tx <= x1 - 5.0 and z0 + 5.0 <= tz <= z1 - 5.0:
+                        sc_t = rng.uniform(0.92, 1.14)
                         if try_place_verge(
                             cid, tref, tx, tz,
                             rng.uniform(0.0, 360.0),
-                            (rng.uniform(0.92, 1.14), rng.uniform(0.92, 1.14), rng.uniform(0.92, 1.14)),
-                            "auto", "new",
-                            "Jaipur avenue neem/gulmohar/amaltas shade tree framing paved corridor",
+                            (sc_t, sc_t, sc_t),
+                            tvar, "new",
+                            "Sculpted Jaipur neem/ashoka/royal palm/bougainvillea avenue shade tree",
                         ):
                             n_trees += 1
                             break
 
             # Bougainvillea sandstone boulevard planters along paved footpaths
-            if n_planters < 55 and idx_s % 2 == 1:
-                px_p = rx + nx * (hw + 2.0)
-                pz_p = rz + nz * (hw + 2.0)
+            if n_planters < 60 and idx_s % 2 == 1:
+                px_p = rx + nx * (hw + 2.1)
+                pz_p = rz + nz * (hw + 2.1)
                 if x0 + 4.0 <= px_p <= x1 - 4.0 and z0 + 4.0 <= pz_p <= z1 - 4.0:
                     if try_place_verge(
                         cid, "handmade_p5w19.ground.bougainvillea_planter_4m.a",
@@ -690,26 +700,27 @@ def main():
                     ):
                         n_planters += 1
 
-            # Kerbside parked Jaipur vehicles (autos, scooters, cars, buses)
-            if n_veh < 95:
-                vref = rng.choice(vehicles)
-                for off in (hw + 1.25, hw + 2.1):
+            # v5: Cleanly seated parked vehicles at gy+0.02 in off-sidewalk layby pockets (NEVER perched on curbs!)
+            if n_veh < 80:
+                vref = rng.choice(vehicles_art if is_arterial else vehicles_light)
+                for off in (hw + 4.1, hw + 5.6):
                     vx = rx + nx * off
                     vz = rz + nz * off
-                    if x0 + 4.0 <= vx <= x1 - 4.0 and z0 + 4.0 <= vz <= z1 - 4.0:
-                        if try_place_verge(
-                            cid, vref, vx, vz,
-                            (rot_deg + (0.0 if side > 0 else 180.0) + rng.uniform(-5.0, 5.0)) % 360.0,
+                    if x0 + 5.0 <= vx <= x1 - 5.0 and z0 + 5.0 <= vz <= z1 - 5.0:
+                        gy_v = hf.heightAt(vx, vz)
+                        if try_place(
+                            cid, vref, (vx, gy_v + 0.02, vz),
+                            (rot_deg + (0.0 if side > 0 else 180.0) + rng.uniform(-2.0, 2.0)) % 360.0,
                             (1.0, 1.0, 1.0), "auto", "new",
-                            "Kerbside parked Jaipur auto/scooter/car along active corridor",
+                            "Parallel-parked Jaipur auto/scooter/car seated flush in off-carriageway setback bay",
                         ):
                             n_veh += 1
                             break
 
-            # Active Jaipur streetlife: bus shelters, neon pylons, chai stalls, fruit carts, arches
+            # Active Jaipur streetlife: bus shelters, neon pylons, chai stalls, fruit carts
             if n_stalls < 62 and idx_s % 2 == 0:
-                sx_p = rx + nx * (hw + 2.35)
-                sz_p = rz + nz * (hw + 2.35)
+                sx_p = rx + nx * (hw + 2.45)
+                sz_p = rz + nz * (hw + 2.45)
                 if x0 + 4.0 <= sx_p <= x1 - 4.0 and z0 + 4.0 <= sz_p <= z1 - 4.0:
                     if is_arterial and n_stalls < 20:
                         sref = rng.choice([
@@ -729,7 +740,7 @@ def main():
                         sv = pick_var(sref, rng, cz) if sref.startswith("handmade_p5w19.") else "auto"
                     if try_place_verge(
                         cid, sref, sx_p, sz_p,
-                        (rot_deg + rng.uniform(-4.0, 4.0)) % 360.0,
+                        (rot_deg + rng.uniform(-3.0, 3.0)) % 360.0,
                         (1.0, 1.0, 1.0), sv, "new",
                         "Active Jaipur bazaar stall, transit shelter, or glowing street pylon on paved verge",
                     ):
@@ -737,14 +748,14 @@ def main():
 
             # Part-4 debt retirement props (market, kitchen_bath, micro_details)
             if n_debt < 34 and idx_s % 3 == 1:
-                dx_p = rx + nx * (hw + 1.85)
-                dz_p = rz + nz * (hw + 1.85)
+                dx_p = rx + nx * (hw + 1.95)
+                dz_p = rz + nz * (hw + 1.95)
                 if x0 + 4.0 <= dx_p <= x1 - 4.0 and z0 + 4.0 <= dz_p <= z1 - 4.0:
                     pool = [market_props, kitchen_props, micro_props][n_debt % 3]
                     dref = rng.choice(pool)
                     if try_place_verge(
                         cid, dref, dx_p, dz_p,
-                        (rot_deg + rng.uniform(-5.0, 5.0)) % 360.0,
+                        (rot_deg + rng.uniform(-4.0, 4.0)) % 360.0,
                         (1.0, 1.0, 1.0), "auto", "new",
                         "In-situ Part-4 debt verification fixture (market/kitchen_bath/micro_details)",
                     ):
@@ -752,8 +763,8 @@ def main():
 
             # Slope-base sandstone retaining walls aligned parallel to road
             if n_rwalls < 18 and slope_at(hf, rx, rz) > 0.03 and idx_s % 4 == 0:
-                wx = rx + nx * (hw + 3.0)
-                wz = rz + nz * (hw + 3.0)
+                wx = rx + nx * (hw + 3.2)
+                wz = rz + nz * (hw + 3.2)
                 if x0 + 6.0 <= wx <= x1 - 6.0 and z0 + 6.0 <= wz <= z1 - 6.0:
                     if try_place(
                         cid, "handmade_p5w19.ground.retaining_wall.a",
@@ -763,6 +774,45 @@ def main():
                         "Slope-base pink sandstone retaining wall parallel to carriageway",
                     ):
                         n_rwalls += 1
+
+        # =====================================================================
+        # PASS 3.5: MALVIYA NAGAR SECTOR PARKS & OPEN-LOT GREEN GROVE INFILL
+        # Eliminates sparse empty terrain pockets (especially k02, k06, k10!)
+        # =====================================================================
+        park_grid = []
+        for gx_i in range(int(x0 + 18), int(x1 - 18), 18):
+            for gz_i in range(int(z0 + 18), int(z1 - 18), 18):
+                park_grid.append((gx_i + rng.uniform(-3.0, 3.0), gz_i + rng.uniform(-3.0, 3.0)))
+        rng.shuffle(park_grid)
+        for px_g, pz_g in park_grid:
+            if n_park >= 70:
+                break
+            # Place a Kota stone pocket plaza or sculpted neem/bougainvillea park tree in open voids
+            tref = rng.choice(trees_sector if cx != 15 else trees_boulevard)
+            tvar = pick_var(tref, rng, cz)
+            sc_p = rng.uniform(0.92, 1.14)
+            gy_p = hf.heightAt(px_g, pz_g)
+            if try_place(
+                cid, tref, (px_g, gy_p, pz_g),
+                rng.uniform(0.0, 360.0), (sc_p, sc_p, sc_p),
+                tvar, "new",
+                "Malviya Nagar sector park neem/bougainvillea/ashoka grove infilling open urban lot",
+                pad=0.40,
+            ):
+                n_park += 1
+                # Pair occasional park trees with a sandstone planter or Kota stone bench pad nearby
+                if n_park % 3 == 0:
+                    bx_p, bz_p = px_g + 4.8, pz_g + 1.2
+                    if x0 + 6.0 <= bx_p <= x1 - 6.0 and z0 + 6.0 <= bz_p <= z1 - 6.0:
+                        try_place(
+                            cid, "handmade_p5w19.ground.bougainvillea_planter_4m.a",
+                            (bx_p, hf.heightAt(bx_p, bz_p), bz_p),
+                            rng.uniform(0.0, 180.0), (1.0, 1.0, 1.0),
+                            pick_var("handmade_p5w19.ground.bougainvillea_planter_4m.a", rng, cz),
+                            "new",
+                            "Landscaped Malviya Nagar sector park bougainvillea planter",
+                            pad=0.15,
+                        )
 
         out_path = REPO / f"public/world/part2/z24/chunks/{cid}.json"
         out_data = {"v": 1, "chunk": cid, "placements": per_chunk_placements[cid]}
@@ -774,10 +824,10 @@ def main():
             f"  {cid}: {n_tot:5,} total | rds={road_counts[cid]:4} | "
             f"bldgs={bldg_counts[cid]:4}/{bldg_totals[cid]:4} ({cov:5.1f}%) | "
             f"pave={pave_counts[cid]:3} cwall={wall_counts[cid]:2} | "
-            f"lt={n_lights} tr={n_trees} pl={n_planters} veh={n_veh} st={n_stalls} db={n_debt}"
+            f"lt={n_lights} tr={n_trees} pk={n_park} pl={n_planters} veh={n_veh} st={n_stalls} db={n_debt}"
         )
 
-    print(f"DONE: wrote {total_written:,} total placements across 12 chunks of z24 (v4)")
+    print(f"DONE: wrote {total_written:,} total placements across 12 chunks of z24 (v5)")
 
 
 if __name__ == "__main__":
