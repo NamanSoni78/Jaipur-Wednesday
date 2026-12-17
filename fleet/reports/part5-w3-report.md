@@ -220,3 +220,20 @@ A fifth native-vision audit inspected the remaining ground-check, escarpment, an
 - `qa_zones.py --zone z07`: **6,092 placements — PASS (0 errors)**
 - `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`** (`rootB=20` on steep slopes in `z03`, `0` in `z07`)
 - `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS`, all 10 Pass-5 frames re-captured & native-vision verified)
+
+
+---
+
+## Pass 6 — Skyline Forestation, Rampart Flanks & Mountain Highway Overlook
+
+A sixth native-vision audit inspected the remaining rampart, mountain highway, and aerial skyline cameras (`z03_h12`, `z03_h13`, `z03_g02`, `z03_sky01`, `z03_sky02`, `z07_sky01`), executing `research/qa/part5-w3/pass6_skylines_ramparts.py` (`+389` grounded placements with cross-chunk collision guarding, 100% idempotent with `[P5W3-P6]` tags):
+
+- **Nahargarh–Jaigarh Scenic Highway (`c10_2`, `z03_g02`)**: Built a Jaipur mountain-highway overlook with a marble-bench sandstone chhatri, hilltop masala chai tapri, paired sandstone heritage lanterns, marigold flowerbed, blooming Gulmohar/Amaltas/Neem embankment trees, and quartzite boulders framing the Charan Mandir shikhara on the distant crest.
+- **Jaigarh West & East Rampart Flanks (`c11_1`/`c12_0`, `z03_h12`, `z03_h13`)**: Blanketed both bare rampart slopes with Aravalli woodland, quartzite crags, and lookout chhatris, and refreshed the West Rampart capture with the sleek forged-iron mashaal braziers.
+- **Aerial Skylines (`z03_sky01`, `z03_sky02`, `z07_sky01`)**: Populated the barren east skyline foreground slab with a coherent Jaipur terracotta veranda quarter and blooming avenue trees, and mantled the south Jaigarh ridge and Khazana Valley escarpment walls in 215+ Aravalli trees and quartzite outcrops.
+
+### Pass 6 Final Gates
+- `qa_zones.py --zone z03`: **8,710 placements — PASS (0 errors)**
+- `qa_zones.py --zone z07`: **6,187 placements — PASS (0 errors)**
+- `grade_w3.py --json`: **1,721 road slabs — `Bmid=0, Ball=0`** (`rootB=25` on steep slopes in `z03`, `1` in `z07`)
+- `fleet/part5/w3/vision-ledger.jsonl`: **179 SHA256-verified entries** (`168/168 AFTER PASS`, all 6 Pass-6 frames re-captured & native-vision verified)
