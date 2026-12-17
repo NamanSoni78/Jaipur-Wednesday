@@ -1,45 +1,61 @@
 {
   "id": "handmade_p5w4.ground.kota_plaza_slab.a",
-  "label": "Kota & Red-Sandstone Heritage Plaza Slab",
+  "label": "Kota Stone Framed Forecourt Plaza Slab",
   "category": "handmade_p5w4",
   "tags": [
     "ground",
     "plaza",
-    "paver",
+    "kota",
     "z04",
     "z05",
     "exterior"
   ],
   "bbox": [
-    8.0,
-    0.28,
-    8.0
+    8.1,
+    0.34,
+    8.1
   ],
   "materials": [
     {
-      "color": "#b8a892",
-      "roughness": 0.86,
+      "color": "#B8A892",
+      "roughness": 0.8,
       "metalness": 0.0,
       "map": "tex/handmade_p5w4/kota_plaza_pavers.png"
+    },
+    {
+      "color": "#D4B896",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8E7E6C",
+      "roughness": 0.88,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "kota_heritage_a",
+      "name": "warm_kota_sandstone",
       "partColors": [
-        "#B8A99A"
+        "#B8A892",
+        "#D4B896",
+        "#8E7E6C"
       ]
     },
     {
-      "name": "kota_warm_sand",
+      "name": "kota_green_border",
       "partColors": [
-        "#C4B09B"
+        "#9EA494",
+        "#C8B292",
+        "#767E72"
       ]
     },
     {
-      "name": "kota_weathered",
+      "name": "amer_buff_court",
       "partColors": [
-        "#A4998D"
+        "#C6B296",
+        "#DAC2A2",
+        "#96826A"
       ]
     }
   ],
@@ -52,11 +68,151 @@
         0.0
       ],
       "size": [
-        8.0,
+        7.8,
         0.24,
-        8.0
+        7.8
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.14,
+        3.88
+      ],
+      "size": [
+        8.0,
+        0.28,
+        0.24
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.14,
+        -3.88
+      ],
+      "size": [
+        8.0,
+        0.28,
+        0.24
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        3.88,
+        0.14,
+        0.0
+      ],
+      "size": [
+        0.24,
+        0.28,
+        7.52
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -3.88,
+        0.14,
+        0.0
+      ],
+      "size": [
+        0.24,
+        0.28,
+        7.52
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "size": [
+        7.5,
+        0.25,
+        0.18
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "size": [
+        0.18,
+        0.25,
+        7.5
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        -3.82,
+        0.16,
+        -3.82
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        3.82,
+        0.16,
+        -3.82
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -3.82,
+        0.16,
+        3.82
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        3.82,
+        0.16,
+        3.82
+      ],
+      "size": [
+        0.42,
+        0.32,
+        0.42
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -68,9 +224,9 @@
         0.0
       ],
       "size": [
-        8.0,
+        7.8,
         0.24,
-        8.0
+        7.8
       ],
       "mat": 0
     }
@@ -84,9 +240,9 @@
         0.0
       ],
       "size": [
-        8.0,
+        7.8,
         0.24,
-        8.0
+        7.8
       ],
       "mat": 0
     }

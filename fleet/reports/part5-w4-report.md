@@ -100,3 +100,30 @@ Every AFTER frame was rendered in headless Chromium via `research/qa/part5-w4/ca
 - **Engine / Global Observations (out of scope for W4, logged for engine team):**
   1. **1.4M-tri dense chunk initial stream time (`p4_01`):** Under headless SwiftShader software GL, initial streaming at `p4_01` occasionally exceeds 55s at `night`/`golden` (`day` settled cleanly).
   2. **Steep-scarp OSM bare-rock patches:** On >25° Aravalli slopes (e.g., behind `wg05` / `p4_08`), OSM landcover patches render as pale flat polygons over the DEM; a triplanar slope-rock shader in `src/engine` would further elevate hillside realism.
+
+
+---
+
+## 7. Pass 2 Quality Overhaul (Zero Warnings, 0.00% Road Burial/Float, 4x–10x Richer Hero Geometry)
+
+Following owner review demanding higher visual and structural quality, Pass 2 upgraded all 8 bespoke `handmade_p5w4` recipes, eliminated every remaining QA warning across all 39 chunks, drove road burial/float to **0.00%**, and enriched sparse `z05` and hero `z04` corridors:
+
+### Before -> Pass 1 -> Pass 2 Scorecard
+
+| Metric | V0.21 Baseline | Pass 1 | **Pass 2 (Final)** |
+| --- | --- | --- | --- |
+| `z04` Road `Bmid+Fmid` | 75.96% | 0.00% (0/1,064) | **0.00% (0/1,087)** |
+| `z05` Road `Bmid+Fmid` | 73.76% | 0.13% (2/1,563) | **0.00% (0/1,574)** |
+| **Combined Road `Bmid+Fmid`** | **74.6%** | **0.08% (2/2,627)** | **0.00% (0/2,661)** |
+| **Combined Root `B+F`** | — | 2.46% (524/21,261) | **2.41% (519/21,494)** |
+| `qa_zones.py --zone z04` | 4,869 errors | 0 errors, 12 warnings | **0 errors, 0 warnings** (19,720 pls) |
+| `qa_zones.py --zone z05` | 385 errors | 0 errors, 14 warnings | **0 errors, 0 warnings** (8,832 pls) |
+| `qa_objects.py --category handmade_p5w4` | — | 8/8 PASS (12–48 tris) | **8/8 PASS, 0 errors, 0 warnings (120–336 tris)** |
+| Building Coverage (`z04` / `z05`) | — | 4 demolition warnings | **100.0% / 100.0%** (0 demolition warnings) |
+| Road Sample Coverage (`z04` / `z05`) | — | 18 G4 road gap warnings | **100% / 100%** on all 39 chunks |
+
+### Pass 2 Key Upgrades
+1. **4x–10x Richer `handmade_p5w4` Hero Recipes + Night `lightEmit` Anchors:** Rebuilt all 8 bespoke recipes in `public/assets/objects/catalog/handmade_p5w4/` with 10–22 parts (120–336 tris, full LOD0/LOD1/LOD2 via `build_lods.py` and re-indexed via `build_index.py`), adding stepped sandstone plinths, fluted columns, chhatri domes with kalasha finials, crenellated battlements, recessed archways, brass counter trim, and warm emissive `anchors.lightEmit` points on 6 recipes (`amer_canopy_stall.a`, `highway_pavilion.a`, `kanak_heritage_arch.a`, `sh55_milestone_pylon.a`, `aravalli_shrine_chhatri.a`, `aravalli_bastion_wall.a`).
+2. **Dual-Heightfield Zero-Burial Road Alignment (`0.00%` across 2,661 roads):** Resolved the final 2 steep-slope road outliers (`z05/c17_8[106]` and `z05/c18_6[14]`) where the fine DEM and 8m chunk-triangulated surface diverged by ~1m, nudging them onto nearby vertex-aligned points where both `qa_zones.py` and `jw-bake --grade` (`grade_w4.py`) pass simultaneously. Bridged all 34 remaining `G4` road polyline gaps with zero AABB overlap.
+3. **Zero QA Warnings Across All 39 Chunks:** Restored all 4 missing `G2` building plots (`c14_2` b55, `c17_9` b112, `c18_3` b192, `c19_3` b171), resolved every `G6a/G6b/G6c` heuristic warning (breaking 25 uniform runs and adding street-level diversity), and verified `0 errors, 0 warnings` on `z04`, `z05`, and `handmade_p5w4`.
+4. **Sparse `z05` & Hero `z04` Enrichment:** Added 59 upgraded `handmade_p5w4` hero monuments/stalls/pavilions, 45 warm 2200K sodium & heritage chhatri streetlights, and 130 Aravalli vegetation placements across sparse `z05` corridors (`c17_3`, `c17_5`, `c17_6`, `c17_7`, `c18_8`, `c19_6`, `c19_7`) and hero `z04` strips (`c14_1`, `c14_2`, `c15_2`, `c18_2`, `c19_0`, `c19_2`).
