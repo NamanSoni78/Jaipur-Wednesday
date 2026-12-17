@@ -288,3 +288,8 @@ Street-level clutter reflects round-the-clock transit energy: `34` commercial si
 - Upgraded all 26 `handmade_p5w22` recipes with 12 verified BC7 `theme/*` materials: corner sandstone pilasters, stepped plinths, chhajja window sunshades, painted timber shutters, striped bazaar awnings, cantilevered jharokhas with corbels, kangura parapets, mumty terrace doors, Sintex rooftop tanks, and full architectural detailing on all 5 hero landmarks.
 - Fixed `kota_apron_5m` footprint (`5.0x5.0 m`), replaced wall-mounted vignette props with grounded `sigri_coal` / `flask_thermos_1l`, and added 5m/trimmed road fallbacks (`20,991` total placements, `qa_zones.py` **0 errors**, `Bmid = 0.04%`, `rootB = 1`).
 - Native vision ledger updated to **157 / 160 PASS (98.12%)** (`53/54` day, `52/53` golden, `52/53` night; `10/10` before/after pairs PASS).
+
+## Pass 6 Architectural Detail, Retaining Walls & 160/160 Vision Closure
+- Upgraded `handmade_p5w22` to **28** QA-clean recipes (`0 errors, 0 warnings`): added front-facade window mullions + chhajja brackets, shop-bay shutter mullions + awning support posts (`w >= 5.0 m`), and **2** slope retaining wall recipes (`retaining_4m`, `retaining_8m`, `157` placed on downhill building slopes).
+- Removed `soft_cloth.awning.*` from open-ground prop scattering, preserved road width during gap scaling (`[1.0, 1.0, 0.93/0.88/0.85]`) with 5 m half fallbacks, and relocated `vig_15_topkhana_chulha` to verified flat pocket `(-244.0, 2596.0)` (`span = 0.038 m`).
+- Final Pass 6 totals: **21,072** placements (`5,981` 4-walled buildings, `157` retaining walls, `7,227` roads; `Bmid = 0.04%`, `Fmid = 3.28%`, `rootB = 1`, `rootF = 10`; `qa_zones.py` **0 errors**; **160 / 160 PASS (100.0%)** native-vision gate).

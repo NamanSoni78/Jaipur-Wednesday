@@ -129,7 +129,8 @@ def wait_settled(page, timeout_s=65):
             else:
                 stable = 1
                 last_key = key
-            if stable >= 2:
+            if stable >= 4:
+                time.sleep(1.5)
                 return info
         time.sleep(0.5)
     last_info["timeout"] = True

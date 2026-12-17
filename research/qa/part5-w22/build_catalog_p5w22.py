@@ -148,8 +148,8 @@ BAZAAR_VARIANTS = [
 ]
 
 
-def add_windows_all_sides(parts, w, d, y_floor, h_floor, cols_x, cols_z, lit_pattern=0, with_sills=True, with_shutters=False):
-    """Add framed windows + sandstone chajjas + sills on all 4 facades."""
+def add_windows_all_sides(parts, w, d, y_floor, h_floor, cols_x, cols_z, lit_pattern=0, with_sills=True, with_shutters=False, with_mullions=True):
+    """Add framed windows + sandstone chajjas + corbels + mullions + sills on all 4 facades."""
     wy = y_floor + h_floor * 0.52
     wh = min(1.42, h_floor * 0.45)
     ww = 1.04
@@ -164,12 +164,18 @@ def add_windows_all_sides(parts, w, d, y_floor, h_floor, cols_x, cols_z, lit_pat
             wx = -w * 0.35 + (w * 0.70 * i / max(1, cols_x - 1)) if cols_x > 1 else 0.0
             mat_w = 6 if ((i + lit_pattern + (1 if side > 0 else 0)) % 3 == 0) else 3
             parts.append(box(ww, wh, 0.1, wx, wy, zf, mat_w))
-            parts.append(box(ww + 0.38, 0.1, 0.40, wx, chajja_y, zc, 2))
+            parts.append(box(ww + 0.38, 0.1, 0.42, wx, chajja_y, zc, 2))
+            if side > 0:
+                if with_mullions:
+                    parts.append(box(0.08, wh, 0.13, wx, wy, zf + 0.01, 8))
+                if with_sills:
+                    parts.append(box(0.12, 0.20, 0.26, wx - ww * 0.45, chajja_y - 0.14, zs, 2))
+                    parts.append(box(0.12, 0.20, 0.26, wx + ww * 0.45, chajja_y - 0.14, zs, 2))
             if with_sills and side > 0:
-                parts.append(box(ww + 0.24, 0.12, 0.22, wx, sill_y, zs, 2))
+                parts.append(box(ww + 0.26, 0.12, 0.22, wx, sill_y, zs, 2))
             if with_shutters and side > 0:
-                parts.append(box(0.18, wh, 0.08, wx - ww * 0.5 - 0.1, wy, zf + 0.02, 8))
-                parts.append(box(0.18, wh, 0.08, wx + ww * 0.5 + 0.1, wy, zf + 0.02, 8))
+                parts.append(box(0.20, wh, 0.08, wx - ww * 0.5 - 0.11, wy, zf + 0.02, 8))
+                parts.append(box(0.20, wh, 0.08, wx + ww * 0.5 + 0.11, wy, zf + 0.02, 8))
     # Left (-X) and Right (+X)
     for side in (1, -1):
         xf = side * (w * 0.5 + 0.04)
@@ -220,8 +226,16 @@ def make_building(oid, label, tags, w, d, floors, floor_h, variants,
             parts.append(box(0.38, floor_h - 0.1, 0.42, px, plinth_h + (floor_h - 0.1) * 0.5, d * 0.5 + 0.20, 2))
         # Stepped arched spandrel beam above colonnade
         parts.append(box(w * 0.90, 0.34, 0.38, 0, plinth_h + floor_h - 0.22, d * 0.5 + 0.20, 2))
-        # Colorful sloped striped bazaar awning projecting over sidewalk!
+        # Vertical shop-bay mullions inside recessed bay
+        if w >= 6.0:
+            parts.append(box(0.16, floor_h * 0.68, 0.18, -bay_w * 0.20, plinth_h + floor_h * 0.35, d * 0.5 + 0.08, 7))
+            parts.append(box(0.16, floor_h * 0.68, 0.18, bay_w * 0.20, plinth_h + floor_h * 0.35, d * 0.5 + 0.08, 7))
+        # Colorful sloped striped bazaar awning projecting over sidewalk + slim support poles!
         parts.append(box(w * 0.88, 0.10, 1.15, 0, plinth_h + floor_h - 0.42, d * 0.5 + 0.74, 9, rot=[0.28, 0.0, 0.0]))
+        if w >= 5.0:
+            post_h = floor_h - 0.62
+            for sx_p in (-w * 0.40, w * 0.40):
+                parts.append(cyl(0.05, 0.05, post_h, sx_p, plinth_h + post_h * 0.5, d * 0.5 + 1.18, 7, segs=6))
         # Painted timber/enamel signboard fascia + subtle glowing strip
         parts.append(box(w * 0.86, 0.62, 0.22, 0, plinth_h + floor_h + 0.24, d * 0.5 + 0.24, 11))
         parts.append(box(w * 0.76, 0.18, 0.08, 0, plinth_h + floor_h + 0.24, d * 0.5 + 0.36, 6))
@@ -254,7 +268,7 @@ def make_building(oid, label, tags, w, d, floors, floor_h, variants,
     if floors >= 4:
         max_cx, max_cz = 2, 1
     elif floors == 3:
-        max_cx, max_cz = (2, 1) if chhatri else (3, 2)
+        max_cx, max_cz = (2, 1)
     else:
         max_cx, max_cz = (2, 1) if chhatri else (3, 2)
 
@@ -264,7 +278,7 @@ def make_building(oid, label, tags, w, d, floors, floor_h, variants,
 
     for f in range(1, floors):
         yf = plinth_h + f * floor_h
-        add_windows_all_sides(parts, w, d, yf, floor_h, cols_x, cols_z, lit_pattern=f, with_sills=(floors <= 2), with_shutters=use_shutters)
+        add_windows_all_sides(parts, w, d, yf, floor_h, cols_x, cols_z, lit_pattern=f, with_sills=(floors <= 2 and cols_x <= 2), with_shutters=use_shutters, with_mullions=(floors <= 2))
         if balcony and f == 1:
             bw = min(w * 0.64, 6.2)
             # Cantilevered sandstone jharokha slab + 3 carved corbel brackets
@@ -331,7 +345,7 @@ def make_building(oid, label, tags, w, d, floors, floor_h, variants,
         box(w, total_body_h + plinth_h, d, 0, (total_body_h + plinth_h) * 0.5, 0, 0),
     ]
 
-    bbox_d = d + (1.9 if veranda else (1.5 if shopfront else (1.2 if balcony else 0.6)))
+    bbox_d = d + (2.0 if veranda else (2.6 if shopfront else (1.2 if balcony else 0.6)))
     return {
         "id": oid,
         "label": label,
@@ -384,7 +398,7 @@ def make_meera_hospital():
         parts.append(dome(1.25, sx, 14.1, d * 0.32, 1, segs=10))
     # Windows across all 3 floors
     for f in range(3):
-        add_windows_all_sides(parts, w, d, 0.55 + f * 3.5, 3.5, 6, 3, lit_pattern=f, with_sills=True)
+        add_windows_all_sides(parts, w, d, 0.55 + f * 3.5, 3.5, 6, 3, lit_pattern=f, with_sills=False, with_mullions=False)
     # Rooftop lift machine room + twin Sintex tanks
     parts.append(box(5.0, 2.4, 4.0, 0, 12.55, -2.0, 1))
     parts.append(cyl(0.65, 0.68, 1.4, 4.0, 12.15, -2.5, 10, segs=8))
@@ -589,6 +603,28 @@ def make_compound_wall(oid, length):
     }
 
 
+
+
+def make_retaining_wall(oid, length):
+    parts = [
+        box(length, 0.22, 0.56, 0, 0.11, 0, 5),
+        box(length, 0.88, 0.42, 0, 0.66, 0, 2),
+        box(length + 0.10, 0.14, 0.52, 0, 1.17, 0, 1),
+    ]
+    return {
+        "id": oid,
+        "label": f"Jaipur Slope Retaining Stone Wall ({int(length)}m)",
+        "category": "handmade_p5w22",
+        "tags": ["class:structure", "wall", "retaining"],
+        "bbox": [round(length + 0.16, 2), 1.28, 0.62],
+        "materials": std_materials(wall_tex="theme/stone_sandstone_pink_weathered"),
+        "variants": BANI_VARIANTS[:3],
+        "parts": parts,
+        "lod1": [box(length, 1.20, 0.46, 0, 0.60, 0, 2)],
+        "lod2": [box(length, 1.20, 0.46, 0, 0.60, 0, 2)],
+    }
+
+
 def make_kota_apron(rid="handmade_p5w22.plinth.kota_apron_10m", size=10.0):
     half = size * 0.5
     parts = [
@@ -650,6 +686,8 @@ def main():
         make_building("handmade_p5w22.bldg.micro_gali_2f", "Old Quarter Compact Gali House (2F)", ["old_quarter", "gali"], 3.8, 3.8, 2, 3.1, BAZAAR_VARIANTS, wall_tex="theme/plaster_jaipur_pink_faded", wood_tex="theme/wood_painted_indigo_chip"),
         make_building("handmade_p5w22.bldg.micro_shop_1f", "Old Quarter Compact Shop (1F)", ["old_quarter", "bazaar"], 3.0, 3.0, 1, 3.2, BAZAAR_VARIANTS, shopfront=True, wall_tex="theme/plaster_geru_faded", awning_tex="theme/fabric_striped_red_white"),
         make_building("handmade_p5w22.bldg.micro_kiosk_1f", "Compact Jaipur Courtyard Kiosk (1F)", ["old_quarter", "bazaar"], 1.9, 1.9, 1, 3.0, BAZAAR_VARIANTS, wall_tex="theme/plaster_chuna_aged"),
+        make_retaining_wall("handmade_p5w22.wall.retaining_8m", 8.0),
+        make_retaining_wall("handmade_p5w22.wall.retaining_4m", 4.0),
         make_kota_apron("handmade_p5w22.plinth.kota_apron_10m", 10.0),
         make_kota_apron("handmade_p5w22.plinth.kota_apron_5m", 5.0),
     ]

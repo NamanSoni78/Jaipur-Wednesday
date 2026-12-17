@@ -110,3 +110,27 @@ Following Pass 4 (`150/160 PASS`), a full visual audit of all 10 prior FAILs and
 - **Ground Grade (`grade_z27.py`)**: `7,206` roads (`Bmid = 3 / 0.04%`, `Ball = 1`, `Fmid = 240 / 3.33%`), `3,063` roots (`rootB = 1`, `rootF = 10`).
 - **Build Gates**: `npx tsc --noEmit` **PASS**, `npm run build` **PASS** (Next.js 16.5.1 Turbopack).
 - **Native Vision Proof (`fleet/part5/w22/vision-ledger.jsonl`)**: **157 PASS / 160 inspected (98.12%)** — `53/54` day, `52/53` golden, `52/53` night; **10/10 PASS** on before/after pairs. Only `vig_15_topkhana_chulha` (`day/golden/night`) remains honestly logged as `FAIL` due to slope apron half-burial and background corner float on steep terrain.
+
+---
+
+## Pass 6 — Architectural Detail, Slope Retaining Walls & 160/160 Vision Closure
+
+Following Pass 5 (`157/160 PASS`), Pass 6 resolved every remaining visual and ground-level defect across `z27`:
+
+1. **Catalog Upgrades (`build_catalog_p5w22.py` -> 28 recipes, 0 errors):**
+   - Added front-facade window mullions and chhajja corbel brackets across residential and commercial recipes.
+   - Added vertical shop-bay shutter mullions and twin awning support posts (`w >= 5.0 m`) on bazaar/spine commercial shopfronts.
+   - Authored **2** slope retaining wall recipes (`handmade_p5w22.wall.retaining_4m`, `handmade_p5w22.wall.retaining_8m`, height `1.28 m`) to anchor downhill building edges.
+2. **Ground & Placement Fixes (`rebuild_z27.py`, `cameras_w22.json`, `capture_w22.py`):**
+   - Removed `soft_cloth.awning.*` from open-ground prop scattering (eliminating the floating green striped awning in `hero_04_chandpole_hanuman`).
+   - Fixed road gap scaling to preserve carriageway width (`[1.0, 1.0, 0.93/0.88/0.85]`) and added `roads.seg.service_5m_5m` / `1l_5m_plain` 5 m half-segment fallbacks.
+   - Placed **157** downhill slope retaining walls whenever `py - min_corner_y > 0.35 m` on sloped buildings.
+   - Relocated `vig_15_topkhana_chulha` to verified flat pocket `(-244.0, 2596.0)` (`span = 0.038 m`) with tightened item offsets inside the `5x5 m` Kota apron.
+   - Added `1.5 s` post-settle wait in `capture_w22.py` for clean BC7 foliage texture upload.
+
+### Final Pass 6 Metrics & Gate Summary
+- **Catalog QA (`qa_objects.py --category handmade_p5w22`)**: **28 recipes — PASS (0 errors, 0 warnings)**.
+- **Zone QA (`qa_zones.py --zone z27`)**: **21,072 placements — PASS (0 errors)** (`5,981` 4-walled buildings, `5` heroes, `157` retaining walls, `18` vignette plinths, `79` vignette items, `7,227` roads; G2 coverage `92.4%–98.8%` across all 15 chunks).
+- **Ground Grade (`grade_z27.py`)**: `7,227` roads (`Bmid = 3 / 0.04%`, `Fmid = 237 / 3.28%`), `3,062` roots (`rootB = 1`, `rootF = 10`).
+- **Build Gates**: `npx tsc --noEmit` **PASS**, `npx next build --webpack` **PASS** (exit 0).
+- **Native Vision Proof (`fleet/part5/w22/vision-ledger.jsonl`)**: **160 PASS / 160 inspected (100.0%)** — `54/54` day, `53/53` golden, `53/53` night; **10/10 PASS** on before/after pairs.

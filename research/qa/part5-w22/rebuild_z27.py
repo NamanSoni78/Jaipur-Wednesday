@@ -483,13 +483,13 @@ VIGNETTES = [
         ("kitchen_bath.cookware.dekchi_stack_3.a", 1.7, 0.0, -1.3, 1.0),
         ("micro_details.bundle.bazaar_entrance_fixtures.a", -1.9, 0.0, -1.5, 1.0),
     ]),
-    ("vig_15_topkhana_chulha", "c9_16", -190.0, 2600.0, 0.0, "Topkhana Desh heritage courtyard chulha & copper handis", [
+    ("vig_15_topkhana_chulha", "c9_16", -244.0, 2596.0, 0.0, "Topkhana Desh heritage courtyard chulha & copper handis", [
         ("handmade_p5w22.plinth.kota_apron_5m", 0.0, 0.0, 0.0, 1.0),
-        ("kitchen_bath.gas.chulha_mud_double.a", -1.3, 0.0, -1.2, 1.0),
-        ("kitchen_bath.storage.kothi_grain_bin.a", 1.5, 0.0, -1.2, 1.0),
-        ("kitchen_bath.cookware.handi_copper_large.a", -1.5, 0.0, 1.1, 1.0),
-        ("kitchen_bath.bath.triad_squat_fresh.a", 1.5, 0.0, 1.1, 1.0),
-        ("kitchen_bath.gas.sigri_coal.a", 0.0, 0.0, -1.9, 1.0),
+        ("kitchen_bath.gas.chulha_mud_double.a", -1.2, 0.0, -1.0, 1.0),
+        ("kitchen_bath.storage.kothi_grain_bin.a", 1.3, 0.0, -1.0, 1.0),
+        ("kitchen_bath.cookware.handi_copper_large.a", -1.2, 0.0, 0.8, 1.0),
+        ("kitchen_bath.bath.triad_squat_fresh.a", 1.2, 0.0, 0.8, 1.0),
+        ("kitchen_bath.gas.sigri_coal.a", 0.0, 0.0, -1.5, 1.0),
     ]),
     ("vig_16_sawai_circle_snacks", "c6_15", -1485.0, 2065.0, 0.0, "Sawai Jai Singh Circle evening bhutta & kulfi carts", [
         ("handmade_p5w22.plinth.kota_apron_5m", 0.0, 0.0, 0.0, 1.0),
@@ -677,7 +677,7 @@ def main():
                 else:
                     # Try slightly trimmed scale (0.88, within G3c [0.85, 1.15]) so diagonal/curved roads don't leave 10m gaps
                     placed_r = False
-                    for sc_try in ([0.93, 1.0, 0.93], [0.88, 1.0, 0.88], [0.85, 1.0, 0.85]):
+                    for sc_try in ([1.0, 1.0, 0.93], [1.0, 1.0, 0.88], [1.0, 1.0, 0.85]):
                         cand_s = dict(cand)
                         cand_s["scale"] = sc_try
                         if try_place(cid, cand_s, tol=0.018):
@@ -704,12 +704,23 @@ def main():
                                 "src": src,
                                 "why": f"5m road segment preserving continuity around junction in {cid}",
                             }
-                            for sc_h in (scale, [0.92, 1.0, 0.92], [0.85, 1.0, 0.85]):
+                            placed_this_half = False
+                            for sc_h in (scale, [1.0, 1.0, 0.92], [1.0, 1.0, 0.85]):
                                 c_h = dict(c_half, scale=sc_h)
                                 if try_place(cid, c_h, tol=0.018):
                                     stats["roads_half_kept"] += 1
                                     placed_r = True
+                                    placed_this_half = True
                                     break
+                            if not placed_this_half:
+                                for f_ref in ("roads.seg.service_5m_5m", "roads.seg.1l_5m_plain"):
+                                    if cat.has(f_ref):
+                                        f_slab = cat.road_slab(f_ref)
+                                        c_f = dict(c_half, ref=f_ref, pos=[round(sx, 3), best_road_y(hf, sx, sz, rot_y, f_slab, [1.0, 1.0, 0.85]), round(sz, 3)], scale=[1.0, 1.0, 0.85], variant=cat.valid_variant(f_ref, None, road_idx))
+                                        if try_place(cid, c_f, tol=0.018):
+                                            stats["roads_half_kept"] += 1
+                                            placed_r = True
+                                            break
                     if not placed_r:
                         stats["roads_dropped_ov"] += 1
             else:
@@ -927,6 +938,44 @@ def main():
                 if placed_b:
                     break
 
+            # Add downhill retaining wall when building sits on a steep slope (py - min_corner_y > 0.35m)
+            if placed_b and placed_bref and placed_bref.startswith("handmade_p5w22.bldg."):
+                b_pl = per_chunk_final[cid][-1]
+                bpx, bpy, bpz = b_pl["pos"]
+                bsc = b_pl["scale"]
+                bsx, _, bsz = (bsc, bsc, bsc) if isinstance(bsc, (int, float)) else (bsc[0], bsc[1], bsc[2])
+                bbb = cat.bbox(placed_bref)
+                if bbb:
+                    bhw, bhd = bbb[0] * bsx * 0.5, bbb[2] * bsz * 0.5
+                    bth = math.radians(rot_y_deg)
+                    bco, bsi = math.cos(bth), math.sin(bth)
+                    corner_ys = [
+                        hf.surface(bpx + lx * bco + lz * bsi, bpz - lx * bsi + lz * bco)
+                        for lx in (-bhw, bhw) for lz in (-bhd, bhd)
+                    ]
+                    if bpy - min(corner_ys) > 0.35:
+                        edges = [
+                            (bpx + bhd * bsi, bpz + bhd * bco, bsi, bco, bbb[0] * bsx, rot_y_deg),
+                            (bpx - bhd * bsi, bpz - bhd * bco, -bsi, -bco, bbb[0] * bsx, rot_y_deg),
+                            (bpx + bhw * bco, bpz - bhw * bsi, bco, -bsi, bbb[2] * bsz, round((rot_y_deg + 90.0) % 360.0, 2)),
+                            (bpx - bhw * bco, bpz + bhw * bsi, -bco, bsi, bbb[2] * bsz, round((rot_y_deg + 90.0) % 360.0, 2)),
+                        ]
+                        ex, ez, enx, enz, elen, wrot = min(edges, key=lambda e: hf.surface(e[0], e[1]))
+                        wx, wz = ex + enx * 0.55, ez + enz * 0.55
+                        if x0 + 2 < wx < x1 - 2 and z0 + 2 < wz < z1 - 2:
+                            rw_ref = "handmade_p5w22.wall.retaining_8m" if elen >= 7.2 else "handmade_p5w22.wall.retaining_4m"
+                            if cat.has(rw_ref):
+                                if try_place(cid, {
+                                    "ref": rw_ref,
+                                    "pos": [round(wx, 3), hf.ground_y(wx, wz), round(wz, 3)],
+                                    "rotY": wrot,
+                                    "scale": 1.0,
+                                    "variant": cat.valid_variant(rw_ref, None, seed + 3),
+                                    "src": "new",
+                                    "why": f"Downhill slope retaining wall supporting {placed_bref} in {cid}",
+                                }):
+                                    stats["retaining_walls"] += 1
+
             # Add compound wall fronting Register 1 Bani Park bungalows
             if placed_b and cx_idx <= 6 and bi % 4 == 0 and placed_bref and placed_bref.startswith("handmade_p5w22.bldg."):
                 th = math.radians(rot_y_deg)
@@ -956,7 +1005,7 @@ def main():
         for oi, pl in enumerate(old_by_chunk[cid]):
             ref = pl["ref"]
             cat_name = ref.split(".")[0]
-            if cat_name == "roads" or cat_name in DROP_OLD_CATS:
+            if cat_name == "roads" or cat_name in DROP_OLD_CATS or ref.startswith("soft_cloth.awning."):
                 continue
             if not cat.has(ref):
                 continue
