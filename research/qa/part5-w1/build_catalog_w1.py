@@ -70,15 +70,19 @@ def make_textures():
                     n = rng.randint(-7, 7)
                     px[x, y] = (clamp(166 + dr + n), clamp(86 + dg + n), clamp(62 + db + n))
 
-    # 3. rcc_plaster_worn.png
+    # 3. rcc_plaster_worn.png — weathered Jaipur lime plaster with rain streaks & lower dust gradient
     def t_rcc(px, w, h, rng):
-        streak = [rng.uniform(-10, 10) for _ in range(w)]
+        streak = [rng.uniform(-14, 12) for _ in range(w)]
+        broad = [rng.uniform(-8, 8) for _ in range(w // 4 + 1)]
         for y in range(h):
-            seam = -18 if (y % 32 == 0) else 0
+            t_bot = max(0.0, (y - h * 0.62) / (h * 0.38))
+            t_top = max(0.0, (h * 0.14 - y) / (h * 0.14))
+            dust = t_bot * 26 + t_top * 18
             for x in range(w):
-                n = rng.randint(-7, 7) + 0.4 * streak[x] + seam
-                v = 182 + n
-                px[x, y] = (clamp(v + 4), clamp(v), clamp(v - 8))
+                mottle = broad[x // 4] * 0.65 + streak[x] * 0.35
+                fine = rng.randint(-8, 8) + 3 * math.sin(x * 0.17 + y * 0.11)
+                v = 192 + mottle * 0.6 + fine - dust
+                px[x, y] = (clamp(v + 4 - t_bot * 4), clamp(v - 2 - t_bot * 8), clamp(v - 14 - t_bot * 12))
 
     # 4. shutter_steel_ribs.png
     def t_shutter(px, w, h, rng):
@@ -104,17 +108,28 @@ def make_textures():
                 v = (122 if joint else 164) - oil + n
                 px[x, y] = (clamp(v + 3), clamp(v + 1), clamp(v - 4))
 
-    # 6. aravalli_quartzite.png
+    # 6. aravalli_quartzite.png — natural mottled fractured Aravalli rock (no horizontal zebra stripes)
     def t_quartzite(px, w, h, rng):
+        grid = [[rng.uniform(-1.0, 1.0) for _ in range(17)] for _ in range(17)]
+        def vnoise(x, y, scale):
+            fx = (x / scale) % 16.0
+            fy = (y / scale) % 16.0
+            ix, iy = int(fx), int(fy)
+            tx, ty = fx - ix, fy - iy
+            sx, sy = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+            a = grid[iy][ix] * (1 - sx) + grid[iy][(ix + 1) % 16] * sx
+            b = grid[(iy + 1) % 16][ix] * (1 - sx) + grid[(iy + 1) % 16][(ix + 1) % 16] * sx
+            return a * (1 - sy) + b * sy
         for y in range(h):
             for x in range(w):
-                strata = math.sin((y + 6 * math.sin(x * 0.08)) * 0.24)
-                crack = -26 if abs(math.sin((x * 0.14 + y * 0.09))) > 0.96 else 0
-                n = rng.randint(-10, 10)
-                r = 186 + 18 * strata + crack // 2 + n
-                g = 160 + 15 * strata + crack // 2 + n
-                b = 130 + 12 * strata + crack // 2 + n
-                px[x, y] = (clamp(r), clamp(g), clamp(b))
+                fbm = vnoise(x, y, 22.0) * 0.55 + vnoise(x, y, 9.0) * 0.30 + vnoise(x, y, 4.0) * 0.15
+                fissure = -32 if abs(vnoise(x + 17, y + 31, 14.0)) < 0.055 else 0
+                speck = rng.randint(-11, 11)
+                lichen = 1 if (fbm > 0.36 and rng.random() < 0.22) else 0
+                base_r = 164 + fbm * 28 + fissure + speck - lichen * 16
+                base_g = 152 + fbm * 24 + fissure + speck - lichen * 4
+                base_b = 136 + fbm * 20 + fissure + speck - lichen * 18
+                px[x, y] = (clamp(base_r), clamp(base_g), clamp(base_b))
 
     # 7. sandstone_courtyard.png
     def t_sandstone(px, w, h, rng):
@@ -137,13 +152,16 @@ def make_textures():
                     n = rng.randint(-6, 6)
                     px[x, y] = (clamp(206 + dt + n), clamp(168 + dt + n), clamp(134 + dt + n))
 
-    # 8. colony_stucco_ochre.png
+    # 8. colony_stucco_ochre.png — muted aged Jaipur sandstone stucco with vertical rainwater weathering
     def t_colony(px, w, h, rng):
+        drip_col = [rng.uniform(0.0, 1.0) for _ in range(w)]
         for y in range(h):
-            drip = -14 if y < 10 else 0
+            top_stain = max(0.0, (22 - y) / 22.0) * 22
+            bot_dust = max(0.0, (y - (h - 24)) / 24.0) * 28
             for x in range(w):
-                n = rng.randint(-7, 7) + 4 * math.sin(x * 0.1 + y * 0.07)
-                px[x, y] = (clamp(214 + n + drip), clamp(168 + n + drip), clamp(128 + n + drip))
+                d = top_stain * (0.4 + 0.8 * drip_col[x])
+                n = rng.randint(-8, 8) + 5 * math.sin(x * 0.09 + y * 0.06)
+                px[x, y] = (clamp(198 + n - d - bot_dust * 0.7), clamp(174 + n - d - bot_dust * 0.85), clamp(146 + n - d - bot_dust))
 
     # 9. asphalt_worn_jaipur.png
     def t_asphalt(px, w, h, rng):
@@ -429,8 +447,8 @@ def make_recipes():
             {"color": "#ffdf99", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffbb55", "emissiveIntensity": 2.6},
         ],
         "variants": [
-            {"name": "transport_ochre_blue", "partColors": ["#d6cab8", "#c9966e", "#3d5870", "#265382", "#2c343c", None]},
-            {"name": "logistics_cream_red", "partColors": ["#dfd5c6", "#c47d62", "#4b5a64", "#8e342b", "#2c343c", None]},
+            {"name": "transport_ochre_blue", "partColors": ["#cfc6b8", "#c2aa8e", "#3a4d5c", "#24476b", "#2c333a", None]},
+            {"name": "logistics_cream_red", "partColors": ["#d5cdc0", "#b88d76", "#455058", "#7d382f", "#2c333a", None]},
         ],
         "parts": [
             box([9.8, 0.52, 7.8], [0, 0.26, 0], 0),
@@ -465,7 +483,24 @@ def make_recipes():
             box([0.45, 6.2, 0.45], [4.65, 3.6, 3.4], 0),
             box([0.45, 6.2, 0.45], [-4.65, 3.6, -3.7], 0),
             box([0.45, 6.2, 0.45], [4.65, 3.6, -3.7], 0),
-            # Rooftop water tank
+            # Dark window frames, sills, mullions, shutter hoods, AC unit & downpipe
+            box([2.38, 1.42, 0.14], [-2.5, 5.0, 3.46], 4),
+            box([2.38, 1.42, 0.14], [0.0, 5.0, 3.46], 4),
+            box([2.38, 1.42, 0.14], [2.5, 5.0, 3.46], 4),
+            box([0.1, 1.32, 0.24], [-2.5, 5.0, 3.54], 4),
+            box([0.1, 1.32, 0.24], [0.0, 5.0, 3.54], 4),
+            box([0.1, 1.32, 0.24], [2.5, 5.0, 3.54], 4),
+            box([2.5, 0.14, 0.36], [-2.5, 4.26, 3.56], 0),
+            box([2.5, 0.14, 0.36], [0.0, 4.26, 3.56], 0),
+            box([2.5, 0.14, 0.36], [2.5, 4.26, 3.56], 0),
+            box([3.45, 0.36, 0.38], [-2.2, 3.04, 3.54], 4),
+            box([3.45, 0.36, 0.38], [2.2, 3.04, 3.54], 4),
+            # Exterior AC condenser unit & rainwater downpipe
+            box([0.85, 0.56, 0.36], [3.95, 4.2, 3.62], 0),
+            box([0.62, 0.42, 0.38], [3.95, 4.2, 3.64], 4),
+            cyl(0.06, 0.06, 6.2, [-4.45, 3.3, 3.58], 4, 8),
+            # Rooftop parapet coping trim & water tank
+            box([9.78, 0.16, 7.58], [0, 7.06, -0.15], 0),
             cyl(0.62, 0.65, 1.15, [2.8, 6.62, -1.6], 4, 12),
         ],
         "anchors": {"frontEntry": [0, 0, 4.0], "lightEmit": [0, 5.0, 3.6]},
@@ -528,10 +563,10 @@ def make_recipes():
             {"color": "#ffe09e", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffba58", "emissiveIntensity": 2.4},
         ],
         "variants": [
-            {"name": "jaipur_terracotta", "partColors": ["#d68d6c", "#e4d8c8", "#5d4332", "#3d5260", "#262c32", None]},
-            {"name": "colony_ochre_lime", "partColors": ["#dab07a", "#e6dccb", "#5c4230", "#425c54", "#262c32", None]},
-            {"name": "pale_mint_plaster", "partColors": ["#a9c2b2", "#e4ddd0", "#543e2e", "#384d5e", "#262c32", None]},
-            {"name": "dusty_cream_sand", "partColors": ["#d8cbb6", "#c69e7c", "#5d4332", "#475866", "#262c32", None]},
+            {"name": "jaipur_terracotta", "partColors": ["#ba8870", "#d8cfc0", "#523d2e", "#364550", "#262c32", None]},
+            {"name": "colony_ochre_lime", "partColors": ["#c6af8b", "#ddd5c7", "#523d2e", "#3b4f48", "#262c32", None]},
+            {"name": "pale_mint_plaster", "partColors": ["#9cb0a3", "#d8d2c6", "#4d3a2c", "#344450", "#262c32", None]},
+            {"name": "dusty_cream_sand", "partColors": ["#cfc4b2", "#b59b82", "#523d2e", "#3e4b56", "#262c32", None]},
         ],
         "parts": [
             # Stepped stone plinth & front steps
@@ -553,6 +588,15 @@ def make_recipes():
             box([1.7, 1.35, 0.18], [-1.9, 5.1, 3.68], 5),
             box([1.7, 1.35, 0.18], [1.9, 5.1, 3.68], 5),
             box([7.9, 0.18, 0.62], [0, 5.95, 3.92], 1),
+            # Window frames, mullions, side windows & downpipe
+            box([1.92, 1.42, 0.14], [1.7, 2.15, 3.84], 3),
+            box([1.88, 1.5, 0.14], [-1.9, 5.1, 3.64], 3),
+            box([1.88, 1.5, 0.14], [1.9, 5.1, 3.64], 3),
+            box([0.08, 1.38, 0.24], [-1.9, 5.1, 3.72], 3),
+            box([0.08, 1.38, 0.24], [1.9, 5.1, 3.72], 3),
+            box([0.16, 1.2, 1.6], [4.04, 5.1, -0.25], 3),
+            box([0.16, 1.2, 1.6], [-4.04, 5.1, -0.25], 3),
+            cyl(0.055, 0.055, 6.6, [3.86, 3.4, 3.68], 3, 8),
             # Rooftop black Sintex-style water tank
             cyl(0.55, 0.58, 1.05, [-2.2, 7.12, -1.8], 4, 12),
         ],
@@ -576,8 +620,8 @@ def make_recipes():
             {"color": "#ffe6aa", "roughness": 0.2, "metalness": 0.0, "emissive": "#ffc266", "emissiveIntensity": 3.0},
         ],
         "variants": [
-            {"name": "kirana_red_board", "partColors": ["#d8aa80", "#dfd6c7", "#3d6278", "#8c969c", "#9e382c", None]},
-            {"name": "hardware_blue_board", "partColors": ["#d4c2a6", "#e2dacb", "#455e54", "#828c92", "#28588a", None]},
+            {"name": "kirana_red_board", "partColors": ["#c6ae92", "#d6cfc2", "#3a5060", "#7d858a", "#823830", None]},
+            {"name": "hardware_blue_board", "partColors": ["#c8baa4", "#dbd4c8", "#3e524a", "#788086", "#274c72", None]},
         ],
         "parts": [
             box([8.8, 0.45, 6.8], [0, 0.225, 0], 1),
@@ -787,55 +831,55 @@ def make_recipes():
         "notes": "Lived-in industrial yard cluster of oil drums, wooden pallets, and Rajasthan marble slabs.",
     })
 
-    # 13. Aravalli Quartzite Outcrop (9.5 x 4.2 x 6.5)
+    # 13. Aravalli Quartzite Outcrop (9.5 x 3.6 x 6.8) — organic tapered faceted mounds w/ stripe-free mottled texture
     write_recipe({
         "id": "handmade_p5w1.wilds.quartzite_outcrop.a",
         "label": "Aravalli Fractured Quartzite Cliff Outcrop & Stepped Rock Ledge",
         "category": "handmade_p5w1",
         "tags": ["wilds", "rock", "aravalli", "nahargarh", "exterior"],
-        "bbox": [9.5, 4.2, 6.5],
+        "bbox": [9.5, 3.6, 6.8],
         "materials": [
-            {"tex": T + "aravalli_quartzite", "color": "#9e8672", "roughness": 0.94, "metalness": 0.0},
-            {"tex": T + "aravalli_quartzite", "color": "#827264", "roughness": 0.96, "metalness": 0.0},
+            {"tex": T + "aravalli_quartzite", "color": "#b2a596", "roughness": 0.95, "metalness": 0.0},
+            {"tex": T + "aravalli_quartzite", "color": "#94897c", "roughness": 0.97, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "aravalli_pink_gneiss", "partColors": ["#cbb49a", "#ad9880"]},
-            {"name": "nahargarh_ochre_crag", "partColors": ["#d4bc96", "#b29c7e"]},
+            {"name": "aravalli_pink_gneiss", "partColors": ["#b8aa99", "#988d80"]},
+            {"name": "nahargarh_ochre_crag", "partColors": ["#c2b39c", "#a09382"]},
         ],
         "parts": [
-            cyl(1.4, 3.2, 2.8, [-0.3, 1.4, 0.0], 0, 7),
-            cyl(0.85, 2.2, 3.6, [1.2, 1.8, -0.5], 1, 6),
-            cyl(1.1, 2.3, 1.9, [-2.1, 0.95, 0.9], 1, 7),
-            cyl(0.65, 1.7, 2.2, [2.4, 1.1, 0.9], 0, 6),
-            cyl(0.55, 1.5, 3.9, [0.1, 1.95, -0.7], 0, 6),
+            cyl(1.6, 3.3, 2.3, [-0.5, 1.15, 0.0], 0, 7),
+            cyl(1.0, 2.4, 3.0, [1.2, 1.5, -0.5], 1, 6),
+            cyl(1.1, 2.2, 1.65, [-2.2, 0.825, 0.9], 1, 7),
+            cyl(0.75, 1.75, 1.9, [2.3, 0.95, 0.8], 0, 6),
+            cyl(0.65, 1.55, 3.25, [0.1, 1.625, -0.6], 0, 6),
         ],
         "anchors": {"center": [0, 0, 0]},
-        "notes": "Layered Aravalli pink-grey quartzite rock outcrop breaking up bare hillsides across Nahargarh West Wilds.",
+        "notes": "Organic tapered Aravalli quartzite outcrops textured with stripe-free mottled granite/quartzite.",
     })
 
-    # 14. Aravalli Scree Talus Cluster (6.8 x 1.6 x 5.2)
+    # 14. Aravalli Scree Talus Cluster (6.8 x 1.4 x 5.2) — organic faceted boulder mounds
     write_recipe({
         "id": "handmade_p5w1.wilds.scree_talus.a",
         "label": "Aravalli Angular Boulder & Scree Talus Cluster",
         "category": "handmade_p5w1",
         "tags": ["wilds", "boulder", "scree", "aravalli", "exterior"],
-        "bbox": [6.8, 1.6, 5.2],
+        "bbox": [6.8, 1.4, 5.2],
         "materials": [
-            {"tex": T + "aravalli_quartzite", "color": "#96816e", "roughness": 0.95, "metalness": 0.0},
-            {"tex": T + "aravalli_quartzite", "color": "#7b6c5e", "roughness": 0.96, "metalness": 0.0},
+            {"tex": T + "aravalli_quartzite", "color": "#afa292", "roughness": 0.96, "metalness": 0.0},
+            {"tex": T + "aravalli_quartzite", "color": "#8f8578", "roughness": 0.97, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "scree_warm_quartzite", "partColors": ["#c8b298", "#a8947c"]},
+            {"name": "scree_warm_quartzite", "partColors": ["#b4a796", "#94897c"]},
         ],
         "parts": [
-            cyl(0.65, 1.35, 1.15, [-1.3, 0.575, 0.4], 0, 7),
-            cyl(0.55, 1.15, 0.95, [1.1, 0.475, -0.5], 1, 6),
-            cyl(0.45, 0.95, 0.78, [0.1, 0.39, 1.1], 0, 6),
-            cyl(0.38, 0.82, 0.65, [2.0, 0.325, 0.8], 1, 6),
-            cyl(0.35, 0.78, 0.62, [-2.0, 0.31, -0.9], 1, 6),
+            cyl(0.62, 1.38, 1.0, [-1.3, 0.5, 0.4], 0, 7),
+            cyl(0.52, 1.18, 0.86, [1.1, 0.43, -0.5], 1, 6),
+            cyl(0.45, 0.98, 0.72, [0.1, 0.36, 1.1], 0, 6),
+            cyl(0.36, 0.84, 0.58, [2.0, 0.29, 0.8], 1, 6),
+            cyl(0.34, 0.78, 0.55, [-2.0, 0.275, -0.9], 1, 6),
         ],
         "anchors": {"center": [0, 0, 0]},
-        "notes": "Angular Aravalli scree talus boulder cluster for trail margins and road cut-slopes.",
+        "notes": "Faceted Aravalli scree talus boulder mounds textured with stripe-free mottled granite/quartzite.",
     })
 
     # 15. Battered Dry-Stone Retaining Wall (10.0 x 2.8 x 1.4)

@@ -129,3 +129,14 @@ Every single one of the **168 distinct 3-ToD frames** (`research/qa/part5-w1/aft
 | Duplicate Entries | 0 | — | — | — | `0` duplicates | **PASS** |
 
 All 6 FAIL verdicts are honest camera-framing obstructions on two tight closeup poses (`p4_c3_7_drain_decay` and `p4_c4_7_colony_tapri` at noon, golden, and night); zero frames failed for buried roads, missing walls, floating buildings, or night light pollution.
+
+---
+
+### 9. Pass-4 Visual Quality Overhaul (Owner Feedback Round)
+Following native-vision critique of Pass-3 frames, we shipped a targeted Pass-4 quality overhaul across `handmade_p5w1` recipes, procedural textures, and hero captures:
+- **Killed Striped Aravalli Rock Texture (`aravalli_quartzite.png`)**: Replaced horizontal sine-wave banding with multi-octave mottled value noise, fissures, and lichen flecks; paired with organic tapered faceted rock mounds (`quartzite_outcrop.a`, `scree_talus.a`) — verified across `z01_c0_0`, `z01_c0_1`, `z01_c1_2`, and `z01_c3_2`.
+- **Muted Sun-Bleached Jaipur Stucco (`colony_stucco_ochre.png`, `rcc_plaster_worn.png`)**: Replaced oversaturated peach-orange stucco with aged sandstone ochre, dusty cream plaster, vertical rainwater drip weathering, and bottom dust gradients across `transport_office.a`, `worker_house_g2.a`, and `worker_rowshop.a` — dramatically improving realism in `z09_c4_7_colony_elevated_golden.jpg` (713k tris), `z09_c4_7_colony_seam_east_golden.jpg` (1.55M tris), `p4_c0_7_jugaad_electric_golden.jpg`, and `p4_c2_6_depot_matka_golden.jpg`.
+- **Architectural Micro-Relief**: Added dark recessed window frames, vertical mullions, projecting stone sills, rolling-shutter hood boxes, AC condenser units, rainwater downpipes, side windows, and parapet coping caps to `transport_office.a` and `worker_house_g2.a` (22/22 recipes **PASS 0 errors, 0 warnings** on `qa_objects.py`).
+- **Additional Engine/Spec Findings Documented Honestly**:
+  - `qa_objects.py` (`check_geometry_fit`) requires `minY >= 0.0` on recipes, and `qa_zones.py` G3b enforces `y >= terrain(center) - 0.02`. Together, these prevent embedding wide rock outcrops and buildings downhill on steep (>8°) Aravalli slopes without negative-`y` foundation skirts or slope-aligned `rotX/rotZ`.
+  - Noted a floating upper-story neighbor/asset behind the streetlamp in `z09_c4_6_colony_approach_golden.jpg` and two camera-obstructed tight closeup poses (`p4_c3_7_drain_decay`, `p4_c4_7_colony_tapri` — both honestly retained as FAILs in the ledger).

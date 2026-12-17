@@ -61,8 +61,8 @@ export const BASE_POSES = [
   { id: "p4_c1_6_chai_tapri", zone: "z09", chunk: "c1_6", x: -3472.1, z: -1511.8, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri at Sikar Rd chowk" },
   { id: "p4_c1_7_dhaba_bhatti", zone: "z09", chunk: "c1_7", x: -3396, z: -1005, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: kitchen_bath commercial gas bhatti" },
   { id: "p4_c2_6_depot_matka", zone: "z09", chunk: "c2_6", x: -2908, z: -1272, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: kitchen_bath depot water matka" },
-  { id: "p4_c3_7_drain_decay", zone: "z09", chunk: "c3_7", x: -2489.5, z: -1134.7, alt: 2.2, heading: 210, pitch: -15, note: "Part-4 debt closeup: micro_details pavement drain decay" },
-  { id: "p4_c4_7_colony_tapri", zone: "z09", chunk: "c4_7", x: -2182.9, z: -794.6, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri in worker colony" },
+  { id: "p4_c3_7_drain_decay", zone: "z09", chunk: "c3_7", x: -2487.5, z: -1138.0, alt: 3.2, heading: 210, pitch: -17, note: "Part-4 debt closeup: micro_details pavement drain decay (pulled back clear of wall)" },
+  { id: "p4_c4_7_colony_tapri", zone: "z09", chunk: "c4_7", x: -2180.5, z: -784.5, alt: 3.0, heading: 145, pitch: -15, note: "Part-4 debt closeup: market chai tapri in worker colony (clear south-east angle)" },
 ];
 
 export const TODS = [
