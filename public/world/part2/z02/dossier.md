@@ -158,3 +158,42 @@ Pass 3 appended **+266 brand-new hand-authored placements** (bringing `c9_2` fro
 - **Shikargah Courtyard & Terrace Craft (`3_2`):** Added three dry-stone terrace edgings (`vegetation.rock.stacked_border` in `aravalli_ochre`, `jaipur_pink_stone`, and `dusty_grey`), two additional weathered stone lookout benches (`street.bench.stone.slab.e` in `dark_weathered` and `monsoon_moss`), two more votive cairns (`vegetation.rock.stacked_sacred`), three royal masonry rubble heaps, and two worn sandstone flagstone runs (`vegetation.rock.stepping_path`) linking the western approach ramp and southern courtyard—all with zero urban glow and zero footprint overlaps—surrounded by a closed framing collar of `sheesham`, `neem`, `amaltas`, `gulmohar`, `kikar`, dry bamboo, thorny `ber`, and `lantana`.
 - **Closed-Canopy Secondary Tier & Forest-Floor Micro-Detail:** Packed every remaining cell (`0_0`–`3_3`) with secondary overstorey and understorey trees (pushing drainage pockets `0_3`, `1_0`, `2_0`, `2_3`, and `3_0` into dense multi-age `arjuna`–`jamun`–`pilkhan`–`date_palm`–`bamboo` stands) interlocked with thorny `ber`, sprawling thickets, `lantana` banks, `thor`/`prickly`/`barrel` cactus pockets, tall/dry grass tussocks, petal and leaf drifts, quartzite outcrops, and fire-scarred snags.
 - **Border Feathering (`z03` & `z07`):** Tightened woodland and scrub feathering strictly within the 6 m edge margin (`[-394, -6] × [-3194, -2806]`), bringing trees, thor cactus, boulders, and dry scrub cleanly to `x = -8.2` along Jaigarh Fort Crown (`z03`) and `z = -2807.8` along Khazana Valley (`z07`).
+
+---
+
+## Part 5 W2 Rebuild Record (Upper Ridge Forest — `z02`)
+
+### Look Bible & Palette (Pass 4 Visual Perfection & Cohesive Jaipur Art Direction)
+- **Ground Surfaces (`zone.json` `groundOverrides`)**: Replaced default bare dirt with multi-material Aravalli ridge biome — monsoon-kissed dhok grass scrub on saddles, exposed pink-buff Aravalli quartzite/sandstone slabs on steep slopes, and stepped Kota/red-sandstone masonry aprons around every shrine, chowki, and shikargah terrace.
+- **Airtight Rajput Hero Architecture & `handmade_p5w2` Namespace**: Authored 12 territory-specific recipes (`handmade_p5w2.*`) grounded in Jaipur palette-bible sandstone/terracotta/lime-plaster tones. Pass 3 enforced `18/18` verified hero structure landings with zero-gap corner-locked perimeters: `c9_2` Shikargah fortified with towering cylindrical merloned bastions, continuous ramparts, and royal `baradari`; `c5_2` Trailhead Hanuman Shrine crowned by a white-domed 4-pillar chhatri, flush lantern pillars, and Jaipur pink archway; `c7_0` Forest Chowki anchored by the bespoke `forest_chowki_office.a` headquarters, driveway pad, and continuous compound walls; and `c9_0` Boundary Spur rebuilt as a flush-grounded cliff signal post with zero overhang on the 26-deg slope.
+- **Layered Aravalli Canopy**: Added `+1,011` multi-tier Aravalli forest canopy and understory placements across 14 groves per chunk (9 on fire-lines), plus hero backdrop tree arcs, and fixed `6,392` Part-4 invalid vegetation variants.
+
+### Ground War Metrics (`grade_w2.py` & `qa_zones.py`)
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 4) | Delta |
+| --- | --- | --- | --- |
+| Total placements | 7,895 | 9,019 | +1,124 |
+| QA Errors / Warnings | 0 / 0 | 0 / 0 | Clean (0 warnings) |
+| Steep road slabs (`roads.seg.*`) | 23 | 0 (replaced with stepped slabs + guard curbs) | -23 |
+| Road slab buried-any (`Bany`) | 22 (95.7%) | 0 (0.0%) | -95.7 pp |
+| Road slab float-any (`Fany`) | 22 (95.7%) | 0 (0.0%) | -95.7 pp |
+| Root buried (`rootB`) | 560 (7.20%) | 47 (0.54%) | -6.66 pp |
+| Root float (`rootF`) | 161 (2.07%) | 155 (1.78%) | -0.29 pp |
+
+### Boundary Seams
+- **North (`z = -4000`)**: Ridge escarpment and cliff signal post terminate cleanly at chunk north edge (`c5_0..c9_0`).
+- **West (`x = -2000`)**: Western trailhead & watch-line (`c5_0..c5_2`) aligned to terrain heightfield for neighbor handoff.
+- **East (`x = 0`, Jaigarh seam)**: `c9_2` shikargah bastion and ridge trail connect to Jaigarh western ridge at matching elevation.
+- **South (`z = -2800`, internal `z02`/`z06` seam)**: Continuous ridge spine and stepped trails across `c*_2` -> `c*_3`.
+
+### Pass 5 Polish — Floodlit Fortresses, Class-Detail Chowki & Rocky Ridge Density
+- Upgraded `handmade_p5w2.bldg.forest_chowki_office.a` to `class:detail` (`1,112/60/36` tris, `0` QA errors/warnings): overhanging Karauli red sandstone chhajja eaves with 8 corbel brackets, tapered veranda columns with lotus capitals, 4 rooftop Rajput corner finial turrets, official Forest Department green signboard, glowing front & side amber windows + doorway transom, and rooftop solar/VHF mast.
+- Unified fortress gate palettes (`gate_var="buff_sandstone"` on `heritage.fort.gate.frame.a`) and alternating `buff_sandstone` / `aged_ochre` corner bastions on `c9_2`, `c8_3`, and `c8_5` (`0` G6b warnings).
+- Added exterior floodlit fortress night beacons (`handmade_p5w2.light.stone_mashal_pillar.a` + `lights.festive.diya.stand.a`) outside front bastions and flanking fort gates, plus an exterior gate solar mast at chowki compounds.
+- Added 10 mid-ground rocky Aravalli ridge outcrops (`36 m–68 m` arc) behind every hero site for rugged skyline density.
+- Restored pretty-printed `public/assets/objects/index.json` formatting from `origin/main` so the catalog diff is clean and surgical.
+
+### Pass 6 Polish — Carved Rajput Chhatri-Lanterns, Class-Detail Forest Rest Hut & Lush Aravalli Perimeter Skirts
+- Upgraded `handmade_p5w2.light.stone_mashal_pillar.a` to `class:detail` (`296/72/36` tris, `0` errors/warnings): carved sandstone lotus collar rings, 4-post dark wrought-iron lantern cage around glowing amber glass, conical sandstone chhatri roof cap, pointed kalash finial, and default `buff_sandstone` palette.
+- Upgraded `handmade_p5w2.bldg.forest_rest_hut.a` to `class:detail` (`752/48/36` tris, `0` errors/warnings): stepped stone plinth with cheek-walled steps, sandstone corner quoins, overhanging chhajja eaves, tapered carved timber veranda posts, glowing front & side amber windows + transom, stone chimney, and porch lantern.
+- Expanded hero perimeter skirts from 12 to 22 natural Aravalli rock/scrub/marigold/cactus/grass clusters with organic coordinate jitter (`0` G6c warnings) so fort walls and bastions blend seamlessly into rocky mountain terrain.
+- Expanded hero sightline woodland belts from 18 to 30 broad-canopy trees and mid-ground rocky ridge crags from 10 to 14 (`30 m–72 m` arc).

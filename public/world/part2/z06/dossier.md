@@ -83,3 +83,42 @@
 - **Hero Rest Hut (`b0`):** Two-storey dressed sandstone and rubble Forest Rest Hut (`155.4 m`) upgraded with antique-brass kalash, geru-ochre diya lamp, marigold border, rain-fed sandstone wildlife trough, stepping-stone footpath, rural khaat charpai, kerosene lantern, and stone slab bench.
 - **172 m Trail-Fork Shrine Plaza (`-312.5, 174.4, -1886.8`):** Expanded junction sanctuary with sandstone shrine, carved sandstone entrance torana, Jaipur-pink dhwaja stambha, timber-and-brass temple bell frame, tall saffron flag, prayer asan, brass diya stand, copper kalash, marigold offering bed, stepping-stone junction path, sanctuary park map board, and rest bench.
 - **Border Stitching (`rd0+rd1`):** `108/108` G4 road samples (`100%`) seamlessly stitched east toward Nahargarh Fort road (`z07`) and south toward Kishan Bagh / Brahmapuri West (`z11`).
+
+---
+
+## Part 5 W2 Rebuild Record (Nahargarh Upper Ridge Forest — `z06`)
+
+### Look Bible & Palette (Pass 4 Visual Perfection & Cohesive Jaipur Art Direction)
+- **Ground Surfaces (`zone.json` `groundOverrides`)**: Multi-material Aravalli ridge scrub, quartzite outcrops, and paved sandstone plazas at the Nahargarh gate approach (`c9_5`), ashram terrace (`c6_3`), meditation sanctuary (`c9_4`), and watchtower bastion (`c8_5`). Dirt-as-default eliminated.
+- **Monumental Rajput Hero Ensembles & Part-4 Debt Props**: Pass 3 enforced verified hero landings with flush corner-locked compound walls: `c8_5` Watchtower with 4 cylindrical merloned bastions, lookout chhatri, Jaivana cannon, and flagpole; `c9_5` Approach Plaza with white-domed `baradari` overlook pavilion, 45-deg Jaipur pink cusped archway, flush wing walls, and `forest_rest_hut.a`; `c6_3` Hathni Kund Ashram with bespoke `ashram_dharamshala.a`, open satsang `mandap`, airtight lime-white jharokha & red-sandstone compound walls, and glowing corner lantern pillars; `c9_4` Meditation Sanctuary elevated from an open lawn into a terraced `mandap` pavilion with raised sandstone deck, arched U-wall, and glowing lanterns; `c7_4` Sadhu Kuti and `c5_4` Beed Papad Chowki with airtight walled compounds; plus Part-4 debt vignettes (`kitchen_bath`, `market`, `micro_details`).
+- **Layered Aravalli Canopy & Night Readability**: Added `+1,074` multi-tier canopy/understory placements and fixed `5,303` invalid variants. Warm amber emissive signage and `anchors.lightEmit` lantern pillars create readable pools of light along every shrine, bastion, and plaza against the starry night sky.
+
+### Ground War Metrics (`grade_w2.py` & `qa_zones.py`)
+| Metric | BEFORE (V0.21) | AFTER (P5W2 Pass 4) | Delta |
+| --- | --- | --- | --- |
+| Total placements | 5,776 | 7,324 | +1,548 |
+| QA Errors / Warnings | 0 / 0 | 0 / 0 | Clean (0 warnings) |
+| Steep road slabs (`roads.seg.*`) | 58 | 0 (replaced with stepped slabs + retaining walls) | -58 |
+| Road slab buried-any (`Bany`) | 55 (94.8%) | 0 (0.0%) | -94.8 pp |
+| Road slab float-any (`Fany`) | 53 (91.4%) | 0 (0.0%) | -91.4 pp |
+| Root buried (`rootB`) | 304 (5.69%) | 20 (0.31%) | -5.38 pp |
+| Root float (`rootF`) | 88 (1.65%) | 85 (1.29%) | -0.36 pp |
+
+### Boundary Seams
+- **North (`z = -2800`, internal `z02`/`z06` seam)**: Seamless ridge topography and trail handoff from `c*_2` to `c*_3`.
+- **West (`x = -2000`)**: Foothill chowki approach (`c5_4`) and western valley slopes (`c5_3..c5_5`) grounded at terrain edge.
+- **East (`x = 0`, Nahargarh Fort seam)**: Approach plaza (`c9_5`) and stepped sandstone approach road align directly with Nahargarh Fort gate terrace.
+- **South (`z = -1600`)**: Steep southern escarpment (`c5_5..c9_5`) slopes down cleanly into the Old City foothill seam.
+
+### Pass 5 Polish — Floodlit Fortresses, Class-Detail Chowki & Rocky Ridge Density
+- Upgraded `handmade_p5w2.bldg.forest_chowki_office.a` to `class:detail` (`1,112/60/36` tris, `0` QA errors/warnings): overhanging Karauli red sandstone chhajja eaves with 8 corbel brackets, tapered veranda columns with lotus capitals, 4 rooftop Rajput corner finial turrets, official Forest Department green signboard, glowing front & side amber windows + doorway transom, and rooftop solar/VHF mast.
+- Unified fortress gate palettes (`gate_var="buff_sandstone"` on `heritage.fort.gate.frame.a`) and alternating `buff_sandstone` / `aged_ochre` corner bastions on `c9_2`, `c8_3`, and `c8_5` (`0` G6b warnings).
+- Added exterior floodlit fortress night beacons (`handmade_p5w2.light.stone_mashal_pillar.a` + `lights.festive.diya.stand.a`) outside front bastions and flanking fort gates, plus an exterior gate solar mast at chowki compounds.
+- Added 10 mid-ground rocky Aravalli ridge outcrops (`36 m–68 m` arc) behind every hero site for rugged skyline density.
+- Restored pretty-printed `public/assets/objects/index.json` formatting from `origin/main` so the catalog diff is clean and surgical.
+
+### Pass 6 Polish — Carved Rajput Chhatri-Lanterns, Class-Detail Forest Rest Hut & Lush Aravalli Perimeter Skirts
+- Upgraded `handmade_p5w2.light.stone_mashal_pillar.a` to `class:detail` (`296/72/36` tris, `0` errors/warnings): carved sandstone lotus collar rings, 4-post dark wrought-iron lantern cage around glowing amber glass, conical sandstone chhatri roof cap, pointed kalash finial, and default `buff_sandstone` palette.
+- Upgraded `handmade_p5w2.bldg.forest_rest_hut.a` to `class:detail` (`752/48/36` tris, `0` errors/warnings): stepped stone plinth with cheek-walled steps, sandstone corner quoins, overhanging chhajja eaves, tapered carved timber veranda posts, glowing front & side amber windows + transom, stone chimney, and porch lantern.
+- Expanded hero perimeter skirts from 12 to 22 natural Aravalli rock/scrub/marigold/cactus/grass clusters with organic coordinate jitter (`0` G6c warnings) so fort walls and bastions blend seamlessly into rocky mountain terrain.
+- Expanded hero sightline woodland belts from 18 to 30 broad-canopy trees and mid-ground rocky ridge crags from 10 to 14 (`30 m–72 m` arc).

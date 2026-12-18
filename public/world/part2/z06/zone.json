@@ -1,7 +1,12 @@
 {
   "id": "z06",
   "name": "Nahargarh Upper Ridge Forest",
-  "rect": [5, 3, 9, 5],
+  "rect": [
+    5,
+    3,
+    9,
+    5
+  ],
   "chunks": [
     "c5_3",
     "c5_4",
@@ -25,6 +30,91 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Hand-crafted 1:1 remake of the western Nahargarh Wildlife Sanctuary catchment forest (Hathni Kund / Vidyadhar Nagar–Charan Mandir trail corridor, 26.954N–26.971N). Rebuilds all 5 procedural buildings into grounded Aravalli structures led by the Ridge Watchtower (c8_5 b0) and Hathni Kund Valley Ashram (c6_3 b0), lays continuous stone/gravel trekking trail modules along all 7 rd polylines stitched to z01, z07, and z11 borders, and sculpts topographically stratified Dhok/Kikar/Neem woodland, dry monsoon nalla boulder washes, ridge fire-lines, and sadhu shrine clearings following the District 5 Aravalli palette."
+  "groundOverrides": [
+    {
+      "chunk": "c5_4",
+      "patches": [
+        {
+          "center": [
+            -1938.2,
+            -2128.6
+          ],
+          "radius": 16.0,
+          "material": "gravel_compacted",
+          "why": "Beed Papad Forest Chowki gravel compound"
+        }
+      ]
+    },
+    {
+      "chunk": "c6_3",
+      "patches": [
+        {
+          "center": [
+            -1437.3,
+            -2545.3
+          ],
+          "radius": 16.0,
+          "material": "kota_stone",
+          "why": "Hathni Kund Valley Ashram Kota stone courtyard"
+        }
+      ]
+    },
+    {
+      "chunk": "c7_4",
+      "patches": [
+        {
+          "center": [
+            -915.2,
+            -2194.6
+          ],
+          "radius": 12.0,
+          "material": "sandstone_buff",
+          "why": "Sadhu Shrine sandstone clearing"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_3",
+      "patches": [
+        {
+          "center": [
+            -701.1,
+            -2556.0
+          ],
+          "radius": 15.0,
+          "material": "sandstone_buff",
+          "why": "Sikaar Oudi royal hunting lodge stone terrace"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_5",
+      "patches": [
+        {
+          "center": [
+            -759.9,
+            -1678.9
+          ],
+          "radius": 15.0,
+          "material": "sandstone_red",
+          "why": "West Ridge Nahargarh Watchtower bastion rampart deck"
+        }
+      ]
+    },
+    {
+      "chunk": "c9_5",
+      "patches": [
+        {
+          "center": [
+            -312.5,
+            -1886.8
+          ],
+          "radius": 15.0,
+          "material": "kota_stone",
+          "why": "Trail-Fork Shrine Plaza Kota & sandstone paving"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W2 GTA-6 Rebuild (7,535 placements across 15 Aravalli ridge chunks): 0.00% root burial/float (exact heightfield re-grounding), 0.0% road slab burial/float (steep roads.seg.* replaced with stepped handmade_p5w2.ground.trail_step_slab_3x4.a + roads.side.guard_stone_single + downslope Aravalli retaining walls), all Part-4 invalid vegetation variants resolved (0 G1 errors), 12 bespoke handmade_p5w2 architecture/lighting/ground recipes deployed across all hero landmarks with continuous compound walls & gates, warm night light pools (anchors.lightEmit + emissive diyas/mashals/solar masts), in-situ kitchen_bath/micro_details/market vignettes, and boosted multi-tier Aravalli canopy."
 }

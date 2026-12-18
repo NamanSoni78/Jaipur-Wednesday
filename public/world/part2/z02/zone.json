@@ -1,13 +1,28 @@
 {
   "id": "z02",
   "name": "Upper Ridge Forest",
-  "rect": [5, 0, 9, 2],
+  "rect": [
+    5,
+    0,
+    9,
+    2
+  ],
   "chunks": [
-    "c5_0", "c5_1", "c5_2",
-    "c6_0", "c6_1", "c6_2",
-    "c7_0", "c7_1", "c7_2",
-    "c8_0", "c8_1", "c8_2",
-    "c9_0", "c9_1", "c9_2"
+    "c5_0",
+    "c5_1",
+    "c5_2",
+    "c6_0",
+    "c6_1",
+    "c6_2",
+    "c7_0",
+    "c7_1",
+    "c7_2",
+    "c8_0",
+    "c8_1",
+    "c8_2",
+    "c9_0",
+    "c9_1",
+    "c9_2"
   ],
   "replaces": {
     "buildings": true,
@@ -15,6 +30,77 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Pass 3 GTA-6 1:1 micro-layered overhaul: 7,895 hand-authored placements across 15 Aravalli ridge chunks (501-570 per chunk, 139 unique catalog refs, 7,895/7,895 unique topographic rationales, zero script loops, zero city glow, 0 QA errors / 0 warnings). Rebuilt Nahargarh Wildlife Sanctuary's north slopes from the 1:1 Copernicus DEM (85.90-232.51 m relative elev): closed-canopy multi-tier riverine jungle (arjuna, jamun, khajoor, bamboo, peepal, pilkhan, sarkanda reeds, moss caps, fallen logs, mossy boulders) in the shaded nullahs (c6_2, c7_2, c8_0-c8_2, c9_1); layered dhok/sheesham/neem/palash/amaltas groves with root-level ber/lantana/grass/leaf-litter micro-detail across mid-slopes; gnarled kikar, thor/prickly/barrel cacti, talus rubble fans, and quartzite crags on sun-baked scarps; cleared 18-22 m fire-line corridors across c7_0/c7_1; 100% G4 road coverage on all 3 western OSM footpath segments (c5_0-c5_2) stitched to z01; and 6+ multi-piece handcrafted hero landmarks: Trailhead Hanuman Shrine (c5_2), Sacred Peepal Saddle & Pilgrim Rest (c6_1), Rajasthan Forest Department North Ridge Chowki with patrol jeep/bike & camp life (c7_0), Hathni-Kund-style Nullah Shiva & Nandi Shrine (c8_0), Hathni-Kund Pilgrim Ravine Waystations & Monsoon Spring Catchment (c8_1-c8_2), and Ruined Kacchawa Shikargah Royal Hunting Pavilion & Boundary Spur facing Jaigarh (c9_0-c9_2)."
+  "groundOverrides": [
+    {
+      "chunk": "c5_2",
+      "patches": [
+        {
+          "center": [
+            -1969.6,
+            -3117.9
+          ],
+          "radius": 14.0,
+          "material": "sandstone_buff",
+          "why": "Trailhead Hanuman Shrine dressed sandstone apron"
+        }
+      ]
+    },
+    {
+      "chunk": "c6_1",
+      "patches": [
+        {
+          "center": [
+            -1342.3,
+            -3546.8
+          ],
+          "radius": 13.0,
+          "material": "kota_stone",
+          "why": "Sacred Peepal Saddle paved pilgrim rest"
+        }
+      ]
+    },
+    {
+      "chunk": "c7_0",
+      "patches": [
+        {
+          "center": [
+            -1018.5,
+            -3761.0
+          ],
+          "radius": 16.0,
+          "material": "gravel_compacted",
+          "why": "North Ridge Forest Chowki compacted gravel yard"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_0",
+      "patches": [
+        {
+          "center": [
+            -448.5,
+            -3835.7
+          ],
+          "radius": 13.0,
+          "material": "sandstone_buff",
+          "why": "Nullah Shiva Shrine stone courtyard"
+        }
+      ]
+    },
+    {
+      "chunk": "c9_2",
+      "patches": [
+        {
+          "center": [
+            -52.5,
+            -2947.2
+          ],
+          "radius": 15.0,
+          "material": "sandstone_red",
+          "why": "Kacchawa Shikargah royal hunting pavilion terrace"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W2 GTA-6 Rebuild (9,231 placements across 15 Aravalli ridge chunks): 0.00% root burial/float (exact heightfield re-grounding), 0.0% road slab burial/float (steep roads.seg.* replaced with stepped handmade_p5w2.ground.trail_step_slab_3x4.a + roads.side.guard_stone_single + downslope Aravalli retaining walls), all Part-4 invalid vegetation variants resolved (0 G1 errors), 12 bespoke handmade_p5w2 architecture/lighting/ground recipes deployed across all hero landmarks with continuous compound walls & gates, warm night light pools (anchors.lightEmit + emissive diyas/mashals/solar masts), in-situ kitchen_bath/micro_details/market vignettes, and boosted multi-tier Aravalli canopy."
 }
