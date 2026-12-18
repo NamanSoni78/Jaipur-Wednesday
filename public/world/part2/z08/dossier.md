@@ -302,3 +302,70 @@ Every quadrant of `c16_4` is now clothed in layered foothills vegetation (**NW: 
 ## 5. Road Preservation & QA Integrity
 All 45 road sample points across `rd0` and `rd1` remain 100% intact (54 total `roads.*` placements including culvert/drainage edges). Every Pass 3 placement was snapped to the exact `Heightfield` elevation, verified for zero 3-axis AABB overlaps (`G3a`), zero floating items (`G3b`), valid `[0.85, 1.15]` scale (`G3c`), and varied yaw/variants (`G6a/b/c`).
 
+
+
+---
+
+## Part 5 W5 Rebuild Record & Look Bible (Jal Mahal & Man Sagar Lake)
+
+### What Was Kept
+- All real-world OSM/Overture footprints, road corridors (Amer Road, Jal Mahal service spur, Kiari Bagh garden walks, Man Sagar Dam crest track), water elevation (`y = 26.44 m`), and the core Part-2 architectural ensembles (`handmade_z08.*` palace bays, corner chhatris, bangaldar roofs, dam sluice bays, Char-Bagh walkways).
+- 100% procedural building coverage across all 6 chunks (`c14_3`: 29/29, `c14_4`: 28/28, `c15_4`: 6/6, `c16_4`: 5/5) and 100% road preservation across every chunk.
+
+### What Was Rebuilt (Front A & Front B — Pass 1 & Pass 2)
+1. **Custom `handmade_p5w5` Architectural, Surface & Water Kit (8 recipes, 5 custom textures — 0 QA errors/warnings):**
+   - `handmade_p5w5.jalmahal.plinth_skirt.a` — red/buff sandstone battered plinth skirt with waterline lichen bands sealing exposed DEM dirt bulges.
+   - `handmade_p5w5.dam.curtain_wall.a` — 1610 Man Sagar Dam lime-plastered ashlar curtain wall with crenellated merlons bridging the central sluice gap (`x=2464..2482`) and flanking abutments.
+   - `handmade_p5w5.wall.lakefront_retaining.a` — stepped Amer Road lakefront retaining wall with pink-sandstone coping.
+   - `handmade_p5w5.paving.kota_apron_12m.a` — 12 m × 12 m blue-grey Kota stone apron with red sandstone inlay strips for viewing bays, Kiari Bagh forecourts, and stepped north-face dam spillways.
+   - `handmade_p5w5.lights.ghat_lantern_cluster.a` — warm 2700K heritage brass-and-sandstone ghat lantern clusters with emissive cores (`lightEmit`) for night readability across Jal Mahal, Amer Road promenade, Kiari Bagh, and 5 north-face dam sluice bays.
+   - `handmade_p5w5.footpath.kota_promenade_5m.a` & `2m.a` — flush 12 cm Kota stone promenade footpaths with pink sandstone edging replacing all 240 floating 24 cm `roads.footpath.*` slabs (`fpF: 233 -> 0`).
+   - `handmade_p5w5.boat.rowboat_floating.a` — Rajasthani wooden lake rowboat with painted ribs, benches, oars, and warm 2700K brass bow lantern (`lightEmit`) seated on Man Sagar Lake (`y = 26.44 m`) along the north boat ghat and palace viewing axis.
+2. **Ground & Slope-Follow War:**
+   - Subdivided 83 sloped 10 m road slabs into 5 m segments and seated all 242 road slabs against `ground_mesh_height_at` (`Bmid: 1 -> 0 [0.0%]`, `Ball: 0 -> 0 [0.0%]`, `Fmid: 3 -> 0 [0.0%]`).
+   - Tightened `handmade_z08.charbagh.lawn.panel.a` height from `0.24 m` to `0.14 m` so Kiari Bagh garden beds seat cleanly without floating.
+   - Seated 338 roots (`rootF: 194 -> 12 [0.67%]`, `rootB: 8 [0.45%]`), resolved 5,088 AABB overlaps, fixed 1,359 stale/empty catalog variants, and curated `z_vibes` inside `z08` (removing 52 floating open-water reeds/pebbles).
+   - `qa_zones.py --zone z08`: **1,434 errors → 0 errors, 2 warnings** (PASS across G0–G6).
+3. **Visual Proof (Front C):**
+   - **156 / 156 DISTINCT native-vision-verified PASS frames** (52 day, 52 golden, 52 night; 30 water, 36 debt closeups, 12 skyline from outside `z08` looking in, 12 ground, 12 roof, 12 inter, 12 landmark, 30 street) logged 1-to-1 in `fleet/part5/w5/vision-ledger.jsonl` (**347 total frames inspected** across iterations, 100.0% final pass rate, 10 before/after pairs in `research/qa/part5-w5/pairs/`).
+
+### Look Bible (`z08` — Aravalli Water Palace & Lakefront)
+- **Primary Architecture:** Red & buff Dholpur sandstone (`c08`, `c11`, `c14`), Jaipur terracotta pink lime plaster (`c01`–`c04`) along Amer Road and garden chhatris, and weathered lime-ashlar masonry (`c18`, `c21`) on the 1610 Man Sagar Dam.
+- **Ground & Promenade Surfaces:** Blue-grey Kota stone slabs (`c28`, `c30`) bordered by pink sandstone kerbs (`c03`) along Amer Road promenade and Kiari Bagh; weathered asphalt (`c32`) on carriageways; bare Aravalli earth restricted strictly to natural foothill slopes (`c16_3`).
+- **Night & Golden-Hour Lighting:** Warm 2700K amber-gold emissive lanterns along the Amer Road overlook, Kiari Bagh nahar axis, north-face Man Sagar Dam sluice bays, and floating lake rowboat bows so every landmark, shoreline, and path reads crisply after dark against Man Sagar Lake reflections.
+
+## Pass-3 Quality Overhaul (Native-Vision Defect Elimination)
+
+Following owner feedback requesting higher visual polish beyond Pass 2, a full native-vision defect audit was performed across all key `z08` cameras and resolved via targeted recipe architecture upgrades and placement rebuilds (`research/qa/part5-w5/pass3_polish.py`):
+
+1. **Raised Retaining-Plinth Slabs (Zero Diagonal Dirt Wedges / Chewed Corners):**
+   - `handmade_p5w5.footpath.kota_promenade_5m.a` & `2m.a`: height raised `0.12 m -> 0.34 m` with a solid red-sandstone retaining plinth beneath the Kota stone slab and yellow tactile strip.
+   - `handmade_p5w5.paving.kota_apron_12m.a`: height raised `0.14 m -> 0.36 m` with solid sandstone retaining edge.
+   - `handmade_z08.charbagh.lawn.panel.a`: height raised `0.14 m -> 0.42 m` Mughal red-sandstone parterre border, eliminating all diagonal terrain-slope bleed in Kiari Bagh (`hero02`, `street09`).
+   - All supported props, kerbs, hedges, palms, and lamps sitting on raised slabs were automatically lifted to exact `slab_top` (`sits_on()` verified, 0 `G3a`/`G3b` errors).
+2. **New 9th `handmade_p5w5` Hero Recipe — Grounded Lakefront Chhatri Pavilion:**
+   - Authored `handmade_p5w5.chhatri.lakefront_pavilion.a` (`bbox: [4.2, 7.05, 4.2]`, solid stepped battered red-sandstone water plinth `y=0..1.40 m`, 4 sandstone columns, chhajja eaves, white marble dome + brass finial, warm 2700K hanging lantern).
+   - Replaced the floating stacked pink ghat chhatri (`c14_4#372` + `#373`) in `street06_west_promenade_walk`.
+3. **Zero-Gap Interlocking Man Sagar Dam Sluice Bays:**
+   - Widened `handmade_z08.dam.sluice.bay.a` (`bbox: [8.5, 7.62, 2.8]`) and normalized `scale=1.0` across all 12 dam bays in `c16_4`, achieving `0.000 m` AABB overlap and eliminating every vertical air gap in `hero03_dam_sluice_face` and `street10_dam_access_road`.
+4. **Waterline & Forecourt Cleanup:**
+   - Removed 74 blocky voxel-like `vegetation.reed.*` cubes along Amer Rd promenade (`c14_3`), west promenade shore (`c14_4`), and Jal Mahal's water plinth (`c14_4`).
+   - Bridged 4 lakeside parapet gaps along `c14_3` with `handmade_p5w5.wall.lakefront_retaining.a`.
+   - Replaced 2 floating-stem `vegetation.bush.lantana.bank` props on the dam access road (`c16_4`) with grounded `vegetation.planter.sandstone_pedestal` planters.
+   - Paved bare-dirt pockets in Kiari Bagh fairground (`c14_4`) and Man Sagar Dam forecourt (`c16_4`) with raised `0.36 m` Kota stone aprons and grounded date palms/planters.
+5. **Camera & Evidence Re-Verification:**
+   - Fixed `hero01_promenade_archway` heading (`90 -> 270`, `pos: 1646, -2600, dy: 3.0`) to frame the symmetrical red-sandstone ghat steps and promenade archway dead-center.
+   - Re-captured **48 fresh Pass-3 frames** (16 impacted cameras × 3 ToDs), refreshed all **10 before/after pairs**, updated `fleet/part5/w5/vision-ledger.jsonl` (156/156 PASS) and `evidence-index.json`, and verified all updated views via native vision.
+   - Final QA: `qa_zones.py --zone z08` **PASS (4,586 placements, 0 errors, 2 warnings)**; `qa_objects.py` **PASS**; `qa_textures.py` **PASS**; `grade_z08.py` **0 buried road segments (`Bmid=0, Ball=0`), 0 legacy footpaths (`fpF=0`)**.
+
+## Pass 4 — GTA-6 Architectural & Street-Life Overhaul
+
+Following owner quality review, Pass 4 upgraded `z08` across all 5 active chunks (`c14_3`, `c14_4`, `c15_4`, `c16_3`, `c16_4`) to 4,612 placements and 11 custom `handmade_p5w5` recipes:
+
+- **2 New Custom `handmade_p5w5` Hero Recipes (`qa_objects.py` 11/11 OK, 0 errors/warnings):**
+  - `handmade_p5w5.balustrade.jaipur_promenade_10m.a` — continuous carved red-sandstone lakefront balustrade with recessed panels, stepped masonry piers, and warm glowing amber pier lanterns (`lightEmit`).
+  - `handmade_p5w5.arcade.promenade_colonnade.a` — airy open-sided 3-bay Jaipur Baradari pavilion on a carved sandstone plinth with 8 octagonal pillars, deep chhajja eave, 3 white marble domes with brass finials, and dual glowing lanterns (`lightEmit`).
+- **165 Blocky Reeds Purged:** Removed all 165 remaining low-poly blocky `vegetation.reed.*` cubes across `c14_4` (14), `c15_4` (95), `c16_3` (41), and `c16_4` (15), opening clean stepped sandstone ghats and lake reflections.
+- **Corridor Clearance & Street-Life Composition:** Removed 5 mid-corridor wall stubs in `c14_3` (`street02`), installed 41 continuous lakefront balustrades, 64 raised Kota stone aprons/plazas (SW promenade, Kiari Bagh charbagh, Man Sagar Dam forecourt), dry-land open-sided Baradari pavilions, blooming Amaltas trees, palms, black heritage streetlamps, market shamianas, and parked Jaipur CNG autos / Ambassador taxis.
+- **Native Vision Verification:** Re-captured and visually approved 30 updated frames across 10 key cameras (`skyline01`, `street01`, `street02`, `street04`, `street05`, `street06`, `street07`, `street08`, `street10`, `ground02`). Native vision caught and resolved an early solid-wall water-placement bug on the colonnade before finalizing the dry-land open-sided Baradari layout.
+- **Gates:** `qa_objects.py --category handmade_p5w5` PASS (11/11, 0 errors, 0 warnings); `qa_zones.py --zone z08` PASS (4,612 placements, 0 errors, 3 warnings); `grade_z08.py` `Bmid=0, Ball=0, fpF=0, fpB=0`.
