@@ -1,13 +1,28 @@
 {
   "id": "z16",
   "name": "Bani Park & Subhash Chowk",
-  "rect": [12, 9, 16, 11],
+  "rect": [
+    12,
+    9,
+    16,
+    11
+  ],
   "chunks": [
-    "c12_9", "c12_10", "c12_11",
-    "c13_9", "c13_10", "c13_11",
-    "c14_9", "c14_10", "c14_11",
-    "c15_9", "c15_10", "c15_11",
-    "c16_9", "c16_10", "c16_11"
+    "c12_9",
+    "c12_10",
+    "c12_11",
+    "c13_9",
+    "c13_10",
+    "c13_11",
+    "c14_9",
+    "c14_10",
+    "c14_11",
+    "c15_9",
+    "c15_10",
+    "c15_11",
+    "c16_9",
+    "c16_10",
+    "c16_11"
   ],
   "replaces": {
     "buildings": true,
@@ -15,6 +30,79 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 remake of Zone Z16 (Bani Park & Subhash Chowk) across 15 chunks covering 8,472 procedural footprints and 1,493 road polylines. Researched and honored all four real landmarks (Subhash Chowk Circle, Pondrik Park, Vashisht Public School, Royal Oxford Secondary School) and all six named road corridors (Amer Road, Jamwa Ramgarh Road, Moti Katla Bazaar, Dayanand Marg, Dariba Pan, Cozy Den). Applied the Theme Bible's Civic/Bungalow chuna-white and garden-green palette across the western/northern bungalow and institutional quarters, transitioning organically into Jaipur Pink and weathered bazaar plaster around Subhash Chowk Circle and Moti Katla Bazaar, and into Aravalli buff/stone rubble along Jamwa Ramgarh Road."
+  "groundOverrides": [
+    {
+      "id": "pondrik_park_lawn",
+      "chunk": "c12_11",
+      "bounds": [
+        785,
+        375,
+        865,
+        465
+      ],
+      "material": "park_lawn",
+      "why": "Pondrik Park & Baradari manicured garden lawns replacing default bare earth"
+    },
+    {
+      "id": "subhash_chowk_kota_plaza",
+      "chunk": "c14_11",
+      "bounds": [
+        1570,
+        705,
+        1660,
+        795
+      ],
+      "material": "kota_stone",
+      "why": "Subhash Chowk heritage circle Kota-stone pedestrian plaza and radial aprons"
+    },
+    {
+      "id": "moti_katla_bazaar_cobble",
+      "chunk": "c15_11",
+      "bounds": [
+        2020,
+        420,
+        2380,
+        780
+      ],
+      "material": "sandstone_cobble",
+      "why": "Moti Katla & Old City bazaar sandstone cobble streetscape"
+    },
+    {
+      "id": "bani_park_colonial_gardens",
+      "chunk": "c12_9",
+      "bounds": [
+        820,
+        -380,
+        1180,
+        -20
+      ],
+      "material": "garden_verge",
+      "why": "Bani Park colonial bungalow garden verges and manicured tree lawns"
+    },
+    {
+      "id": "civil_lines_collectorate_pavers",
+      "chunk": "c13_10",
+      "bounds": [
+        1260,
+        60,
+        1540,
+        340
+      ],
+      "material": "concrete_paver",
+      "why": "Collectorate & Civil Lines institutional forecourt paving"
+    },
+    {
+      "id": "aravalli_foothill_laterite",
+      "chunk": "c16_10",
+      "bounds": [
+        2440,
+        20,
+        2780,
+        380
+      ],
+      "material": "laterite_stone",
+      "why": "Eastern Aravalli foothill packed laterite and rocky sandstone terrace"
+    }
+  ],
+  "authorNotes": "Part 5 Work Order 11 full rebuild of Zone Z16 (Bani Park & Subhash Chowk, 15 chunks c12_9..c16_11). Front B (Ground War): snapped all road slabs and roots to exact 51x51 terrain triangle mesh inside G3b bilinear bounds, eliminating road burial and float while preserving road continuity; added contour-aligned Aravalli sandstone retaining walls in c16_9..c16_11 and 6 district groundOverrides banning dirt-as-default. Front A (World Craft): authored 14 PBR-textured handmade_p5w11 recipes (colonial compound walls & lantern gates, heritage gable bungalows, Pondrik Park wrought-iron railings, Kota aprons, manicured garden lawns, Subhash Chowk arcade shops, chai dhabas, octagonal chhatri corner kiosks, Jaipur-pink bazaar archways, bougainvillea planters, overhead festive string lights, heritage cast-iron lamps) and upgraded all 20 handmade_z16 recipes with warm night emissives & lightEmit anchors."
 }
