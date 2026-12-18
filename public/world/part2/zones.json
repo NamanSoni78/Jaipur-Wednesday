@@ -43,8 +43,45 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Pass 3 GTA-6 1:1 Master Edition for Zone Z01 (Nahargarh West Wilds, 25 chunks c0_0..c4_4, 4.0 km2, 13,159 hand-authored placements, 380 distinct catalog refs across 19 categories, 100.0% unique non-templated per-placement reasoning). Grounded in real Nahargarh Wildlife Sanctuary (Beed Papad - Maila Bagh Leopard Safari & Papad ke Hanumanji - Hathni Kund Aravalli corridor), District 5 Aravalli Dust/Earth palette, and zero urban light pollution beyond off-grid dhani/checkpost solar fixtures and shrine diyas. Features 6-layer elevation/slope-stratified Aravalli dry-deciduous ecosystems (canopy, deadwood/fallen logs/eroded roots, thorny scrub & dry bamboo ravines, thor cactus/agave, savanna grass/silt/pebbles, gneiss escarpment crags), stepping-stone trekking trails, 100% replacement of all 7 procedural footprints plus full multi-piece GTA-6 hero setpieces (Beed Papad Leopard Safari West Gate, West Safari Leopard Waterhole & Machan, Nahargarh West Outer Ruined Watch-Bastions & Ridge Chhatris, Pastoral Gochar & Watering Baoli, 100+ piece Beed Papad & Maila Bagh Dhani compounds with mud-straw courtyards, Mandana art, chulha cookware, bonga fodder stacks & vehicles, historic Shikar Oudi 18th-century royal hunting lodge, Naka Mayla Bagh Forest Beat Chowki & Fire Watchtower, and Papad ke Hanumanji Trailhead Temple & Hathni Kund Trek Start), and 100% G4 road coverage (756/756 samples) with 0.00 m edge gaps at all 7 neighbor border crossings (z02, z06, z09)."
+      "groundOverrides": [
+        {
+          "chunk": "c4_4",
+          "patches": [
+            {
+              "material": "dressed_sandstone_plaza",
+              "note": "Papad ke Hanumanji sandstone courtyard plinth & retaining walls"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_0",
+          "patches": [
+            {
+              "material": "compacted_quartzite_gravel",
+              "note": "Naka Mayla Bagh forest beat chowki gravel yard & retaining wall"
+            }
+          ]
+        },
+        {
+          "chunk": "c0_4",
+          "patches": [
+            {
+              "material": "compacted_quartzite_gravel",
+              "note": "Beed Papad Safari West Gate stone embankment & gravel approach"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_2",
+          "patches": [
+            {
+              "material": "aravalli_scree_retaining",
+              "note": "Escarpment road battered dry-stone retaining walls & scree talus"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "P5W1 GTA-6 rebuild: dual-constraint terrain settling across all 25 wilds chunks, Aravalli quartzite outcrops, scree talus, battered dry-stone retaining walls, Papad Hanuman dressed sandstone plinth, Beed Papad Safari West Gate, Naka Mayla Bagh Forest Chowki, Nahargarh West Watch-Bastion, strict dark-sky discipline (off-grid solar only at c4_0/c0_4 and diyas at c4_4), and Part-4 debt props in-situ."
     },
     {
       "id": "z02",
@@ -78,8 +115,79 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Pass 3 GTA-6 1:1 micro-layered overhaul: 7,895 hand-authored placements across 15 Aravalli ridge chunks (501-570 per chunk, 139 unique catalog refs, 7,895/7,895 unique topographic rationales, zero script loops, zero city glow, 0 QA errors / 0 warnings). Rebuilt Nahargarh Wildlife Sanctuary's north slopes from the 1:1 Copernicus DEM (85.90-232.51 m relative elev): closed-canopy multi-tier riverine jungle (arjuna, jamun, khajoor, bamboo, peepal, pilkhan, sarkanda reeds, moss caps, fallen logs, mossy boulders) in the shaded nullahs (c6_2, c7_2, c8_0-c8_2, c9_1); layered dhok/sheesham/neem/palash/amaltas groves with root-level ber/lantana/grass/leaf-litter micro-detail across mid-slopes; gnarled kikar, thor/prickly/barrel cacti, talus rubble fans, and quartzite crags on sun-baked scarps; cleared 18-22 m fire-line corridors across c7_0/c7_1; 100% G4 road coverage on all 3 western OSM footpath segments (c5_0-c5_2) stitched to z01; and 6+ multi-piece handcrafted hero landmarks: Trailhead Hanuman Shrine (c5_2), Sacred Peepal Saddle & Pilgrim Rest (c6_1), Rajasthan Forest Department North Ridge Chowki with patrol jeep/bike & camp life (c7_0), Hathni-Kund-style Nullah Shiva & Nandi Shrine (c8_0), Hathni-Kund Pilgrim Ravine Waystations & Monsoon Spring Catchment (c8_1-c8_2), and Ruined Kacchawa Shikargah Royal Hunting Pavilion & Boundary Spur facing Jaigarh (c9_0-c9_2)."
+      "groundOverrides": [
+        {
+          "chunk": "c5_2",
+          "patches": [
+            {
+              "center": [
+                -1969.6,
+                -3117.9
+              ],
+              "radius": 14.0,
+              "material": "sandstone_buff",
+              "why": "Trailhead Hanuman Shrine dressed sandstone apron"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_1",
+          "patches": [
+            {
+              "center": [
+                -1342.3,
+                -3546.8
+              ],
+              "radius": 13.0,
+              "material": "kota_stone",
+              "why": "Sacred Peepal Saddle paved pilgrim rest"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_0",
+          "patches": [
+            {
+              "center": [
+                -1018.5,
+                -3761.0
+              ],
+              "radius": 16.0,
+              "material": "gravel_compacted",
+              "why": "North Ridge Forest Chowki compacted gravel yard"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_0",
+          "patches": [
+            {
+              "center": [
+                -448.5,
+                -3835.7
+              ],
+              "radius": 13.0,
+              "material": "sandstone_buff",
+              "why": "Nullah Shiva Shrine stone courtyard"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_2",
+          "patches": [
+            {
+              "center": [
+                -52.5,
+                -2947.2
+              ],
+              "radius": 15.0,
+              "material": "sandstone_red",
+              "why": "Kacchawa Shikargah royal hunting pavilion terrace"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W2 GTA-6 Rebuild (9,231 placements across 15 Aravalli ridge chunks): 0.00% root burial/float (exact heightfield re-grounding), 0.0% road slab burial/float (steep roads.seg.* replaced with stepped handmade_p5w2.ground.trail_step_slab_3x4.a + roads.side.guard_stone_single + downslope Aravalli retaining walls), all Part-4 invalid vegetation variants resolved (0 G1 errors), 12 bespoke handmade_p5w2 architecture/lighting/ground recipes deployed across all hero landmarks with continuous compound walls & gates, warm night light pools (anchors.lightEmit + emissive diyas/mashals/solar masts), in-situ kitchen_bath/micro_details/market vignettes, and boosted multi-tier Aravalli canopy."
     },
     {
       "id": "z03",
@@ -110,8 +218,78 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "GTA-6 1:1 handmade rebuild of Zone Z03 (Jaigarh Fort Crown, Cheel ka Teela ridge, Amer Road ghati approach, and Lake Road Jal Mahal foothill mohallas). Features multi-part composed fort ramparts with alternating intact and weathered/crumbled crenellations, watchtowers at real intervals, full palace and foundry interiors (Subhat Niwas, Aram Mandir, Topkhana), an unobstructed >15m viewing plaza framing the existing Jaivana Cannon hero GLB at (535.7, 217.51, -3937.4), a multi-piece Amer Road Ghati Toll Naka, multi-storey composed shop-houses with street-level interiors and warm/cool night lighting contrast along Amer Road and Lake Road, 100% road polyline coverage with border stitching to z04/z07/z08, and 100% procedural footprint coverage."
+      "groundOverrides": [
+        {
+          "chunk": "c11_0",
+          "patches": [
+            {
+              "id": "jaivana_bastion_paving",
+              "material": "sandstone_flagstone",
+              "center": [
+                535.7,
+                -3937.4
+              ],
+              "radius": 24.0
+            },
+            {
+              "id": "dungar_darwaza_approach",
+              "material": "kota_stone_cobble",
+              "center": [
+                456.0,
+                -3926.0
+              ],
+              "radius": 18.0
+            },
+            {
+              "id": "topkhana_foundry_court",
+              "material": "sandstone_flagstone",
+              "center": [
+                584.0,
+                -3654.0
+              ],
+              "radius": 16.0
+            }
+          ]
+        },
+        {
+          "chunk": "c11_1",
+          "patches": [
+            {
+              "id": "subhat_niwas_court",
+              "material": "kota_stone_paver",
+              "center": [
+                640.0,
+                -3560.0
+              ],
+              "radius": 20.0
+            },
+            {
+              "id": "aram_mandir_charbagh",
+              "material": "sandstone_flagstone",
+              "center": [
+                640.0,
+                -3524.0
+              ],
+              "radius": 18.0
+            }
+          ]
+        },
+        {
+          "chunk": "c13_0",
+          "patches": [
+            {
+              "id": "amer_road_toll_apron",
+              "material": "asphalt_shoulder",
+              "center": [
+                1498.5,
+                -3721.2
+              ],
+              "radius": 16.0
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W3 GTA-6 rebuild of Zone Z03 (Jaigarh Fort Crown, Cheel ka Teela ridge, Amer Road ghati, Lake Road gateway). Upgraded 171 shared heritage recipes + 30 128px textures, eliminated bubblegum-pink fort bastions in favor of authentic Aravalli buff/ochre sandstone, rebuilt continuous crenellated ramparts enclosing the Jaivana Cannon Bastion (>15m clear buffer) and Dungar Darwaza, built complete Topkhana Cannon Foundry, Subhat Niwas, Aram Mandir, and Amer Road Toll Naka ensembles, ground-snapped 100% of road slabs and roots to exact DEM surface (0% center burial/float), and resolved all G1/G3a QA errors."
     },
     {
       "id": "z04",
@@ -149,7 +327,7 @@
         "props": true
       },
       "groundOverrides": [],
-      "authorNotes": "Handcrafted rebuild of Jaipur's northeast Aravalli corridor across 18 chunks (1,016 procedural buildings). Anchored by two hero landmarks\u2014Kanak Vrindavan Garden (c14_1, formal 8-parterre Mughal-Rajput terraced garden with central marble lotus fountain, chhatris, and Shri Govind Deoji temple parisar) and Nahargarh Biological Park (c15_0, open woodland enclosures suggested via chainlink/stone perimeter fencing, ranger shelter, safari e-rickshaws, and eco-signage without zoo cages)\u2014connected by Amer Road (c14_0), Lake Road Jal Mahal (c14_2), scarred Aravalli ridge quarries (c16-c17), and the peri-urban Jamwa Ramgarh Road (SH-55) settlement belt (c18_2, c19_0-c19_2). All road centerlines stitch across z03, z05, z07, and z08 borders."
+      "authorNotes": "Part 5 W4 GTA-6 Rebuild of z04 (Amber & Northeast Ridge Wilds, 18 chunks c14_0..c19_2): Zero-burial dual-surface ground snapping across all roads & roots, all G1 variant errors and G3a overlaps resolved, all 6 previously unused handmade_z04 landmarks placed (Kanak Vrindavan Govind Deoji mandapa, parikrama fountain, terrace channel; Nahargarh Bio Park entry arch & watchtower; Aravalli quarry crusher), plus 8 bespoke handmade_p5w4 recipes (Kanak heritage arch, Amer bazaar canopy stalls, Kota plaza slabs, road kerb aprons, bastion retaining walls, shrine chhatris, SH-55 milestone pylons), continuous Pink City & sandstone compound walls, Part-4 market/micro_details street props, and warm emissive night lighting pools."
     },
     {
       "id": "z05",
@@ -190,7 +368,7 @@
         "props": true
       },
       "groundOverrides": [],
-      "authorNotes": "Hand-crafted 1:1 GTA-6-grade remake of Jaipur's Eastern Hills & Agra Road Wilds (21 chunks, 1,381 procedural footprints). Grounded in real OSM/Overture road names (Jamwa Ramgarh Road SH-55, Amagarh Leopard Reserve Trail, Shree Mata Vaishno Devi Trail, Way To Temple) and real Jaipur sub-districts (Jaisinghpura Khor, Parwat Colony, Ganesh Bazar, Amagarh Leopard Reserve, Galta Gate / Agra Road foothills). Features multi-storey stacked wall compositions with rooftop bundles, street-level shop interiors, highway dhabas, petrol pump forecourt, weighbridge, tyre shops, marble/stone-cutting yards, 132 kV ridge pylon corridor, Amagarh Fort ruins, valley wells/shamshan, and hero Shree Mata Vaishno Devi hillock mandir complex, all verified against qa_zones.py with >=95% road coverage stitched across z04/z08/z12/z16/z17."
+      "authorNotes": "Part 5 W4 GTA-6 Rebuild of z05 (Eastern Hills & Agra Road Wilds, 21 chunks c17_3..c19_9): Zero-burial dual-surface ground snapping across all roads & roots, all G1 variant errors and G3a overlaps resolved, enhanced SH-55 highway hubs (c19_3, c18_3) and Agra Road marble industrial strip (c17_9) with bespoke handmade_p5w4 dhaba pavilions, SH-55 milestone pylons, Kota plaza forecourts, road kerb aprons, Part-4 kitchen_bath dhaba cooking bays, industrial brick compound walls, Amagarh Fort & Leopard Reserve stone bastion ramparts, Vaishno Devi hilltop shrine chhatris, and warm emissive night lighting pools."
     },
     {
       "id": "z06",
@@ -224,8 +402,93 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Hand-crafted 1:1 remake of the western Nahargarh Wildlife Sanctuary catchment forest (Hathni Kund / Vidyadhar Nagar\u2013Charan Mandir trail corridor, 26.954N\u201326.971N). Rebuilds all 5 procedural buildings into grounded Aravalli structures led by the Ridge Watchtower (c8_5 b0) and Hathni Kund Valley Ashram (c6_3 b0), lays continuous stone/gravel trekking trail modules along all 7 rd polylines stitched to z01, z07, and z11 borders, and sculpts topographically stratified Dhok/Kikar/Neem woodland, dry monsoon nalla boulder washes, ridge fire-lines, and sadhu shrine clearings following the District 5 Aravalli palette."
+      "groundOverrides": [
+        {
+          "chunk": "c5_4",
+          "patches": [
+            {
+              "center": [
+                -1938.2,
+                -2128.6
+              ],
+              "radius": 16.0,
+              "material": "gravel_compacted",
+              "why": "Beed Papad Forest Chowki gravel compound"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_3",
+          "patches": [
+            {
+              "center": [
+                -1437.3,
+                -2545.3
+              ],
+              "radius": 16.0,
+              "material": "kota_stone",
+              "why": "Hathni Kund Valley Ashram Kota stone courtyard"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_4",
+          "patches": [
+            {
+              "center": [
+                -915.2,
+                -2194.6
+              ],
+              "radius": 12.0,
+              "material": "sandstone_buff",
+              "why": "Sadhu Shrine sandstone clearing"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_3",
+          "patches": [
+            {
+              "center": [
+                -701.1,
+                -2556.0
+              ],
+              "radius": 15.0,
+              "material": "sandstone_buff",
+              "why": "Sikaar Oudi royal hunting lodge stone terrace"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_5",
+          "patches": [
+            {
+              "center": [
+                -759.9,
+                -1678.9
+              ],
+              "radius": 15.0,
+              "material": "sandstone_red",
+              "why": "West Ridge Nahargarh Watchtower bastion rampart deck"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_5",
+          "patches": [
+            {
+              "center": [
+                -312.5,
+                -1886.8
+              ],
+              "radius": 15.0,
+              "material": "kota_stone",
+              "why": "Trail-Fork Shrine Plaza Kota & sandstone paving"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W2 GTA-6 Rebuild (7,535 placements across 15 Aravalli ridge chunks): 0.00% root burial/float (exact heightfield re-grounding), 0.0% road slab burial/float (steep roads.seg.* replaced with stepped handmade_p5w2.ground.trail_step_slab_3x4.a + roads.side.guard_stone_single + downslope Aravalli retaining walls), all Part-4 invalid vegetation variants resolved (0 G1 errors), 12 bespoke handmade_p5w2 architecture/lighting/ground recipes deployed across all hero landmarks with continuous compound walls & gates, warm night light pools (anchors.lightEmit + emissive diyas/mashals/solar masts), in-situ kitchen_bath/micro_details/market vignettes, and boosted multi-tier Aravalli canopy."
     },
     {
       "id": "z07",
@@ -252,8 +515,69 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 GTA-6-grade rebuild of Jaipur Zone Z07 (Khazana Valley & Lake North) spanning the Aravalli escarpment (c10_3-c11_4), Khazana Mahal heritage haveli valley (c12_3-c12_4), and the Amer Road / Gujarghati / Parasrampuri budget-hotel strip, Airev Public School, marriage gardens, and Man Sagar Lake north ghat approach (c13_3-c13_4). Grounded in real OSM/Overture footprints and road centerlines, Theme Bible heritage-adjacent road-strip palette (budget-hotel whites + ghati dust), composed multi-storey buildings with street-level interiors, and stitched cleanly across borders with z03, z08, z11, and z12."
+      "groundOverrides": [
+        {
+          "chunk": "c12_4",
+          "patches": [
+            {
+              "id": "khazana_mahal_courtyard",
+              "material": "kota_stone_paver",
+              "center": [
+                1032.5,
+                -2120.7
+              ],
+              "radius": 18.0
+            }
+          ]
+        },
+        {
+          "chunk": "c13_3",
+          "patches": [
+            {
+              "id": "amer_road_hotel_apron",
+              "material": "concrete_paver",
+              "center": [
+                1450.0,
+                -2650.0
+              ],
+              "radius": 22.0
+            },
+            {
+              "id": "airev_school_court",
+              "material": "concrete_paver",
+              "center": [
+                1358.6,
+                -2582.3
+              ],
+              "radius": 20.0
+            }
+          ]
+        },
+        {
+          "chunk": "c13_4",
+          "patches": [
+            {
+              "id": "man_sagar_north_ghat",
+              "material": "sandstone_ghat_stone",
+              "center": [
+                1558.0,
+                -2150.0
+              ],
+              "radius": 24.0
+            },
+            {
+              "id": "man_sagar_terrace",
+              "material": "sandstone_ghat_stone",
+              "center": [
+                1560.0,
+                -2280.0
+              ],
+              "radius": 22.0
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W3 GTA-6 rebuild of Zone Z07 (Khazana Valley & Lake North). Ground-snapped 100% of road slabs and roots to exact DEM surface (0% center burial/float), enclosed Khazana Mahal with continuous haveli walls & courtyard life, built stepped Man Sagar Lake North Shore ghats with waterfront chhatris & night diya stands, populated Part-4 kitchen_bath/micro_details/market street storytelling clusters, and resolved all G1/G3a/G6a QA issues."
     },
     {
       "id": "z08",
@@ -279,7 +603,7 @@
         "props": true
       },
       "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 reconstruction of Jal Mahal & Man Sagar Lake (6 chunks, 68 procedural buildings replaced). Grounded in real-world Jaipur geography: Amer Road (11 m arterial) and the 1 km red-sandstone lakefront promenade on the west bank (c14_3, c14_4); Jal Mahal five-storey water palace island with corner chhatris, arched bays, and Chameli Bagh rooftop courtyard (c14_4); open Man Sagar Lake at 26.44 m water level (c15_3); the south-east Char-Bagh / Kiari Bagh garden axis, jogging promenade, and outfall culverts with shoreline reeds and debris (c15_4); and the Man Sagar Dam east-bank foothills (c16_3, c16_4). Palette follows District 5 (Aravalli Forts & Lake) + Waterfront rules: red/buff sandstone and Jaipur pink at the palace and ghats, Kota stone promenade pavers, neem/kikar/peepal/reed greens, and evening sunset vendor life."
+      "authorNotes": "Part 5 W5 rebuild of Jal Mahal & Man Sagar Lake (6 chunks, 4,642 placements, 0 QA errors). Rebuilt on top of the Part-2 real-world grounding: Amer Road arterial & Kota-stone lakefront promenade on the west bank (c14_3, c14_4); Jal Mahal five-storey water palace island with sandstone plinth skirts, warm ghat lanterns, and Chameli Bagh rooftop courtyard (c14_4); open Man Sagar Lake at 26.44 m water level with 52 floating open-water z_vibes reeds removed (c15_3/c14_4/c15_4); Kiari Bagh Char-Bagh garden axis with tightened 14cm lawn panels, flush 12cm Kota promenade footpaths, pink sandstone kerbs, and warm lantern clusters (c15_4); and the 1610 Man Sagar Dam with central curtain wall bridging the sluice gap, spillway Kota aprons, and warm parapet lanterns (c16_3, c16_4). Ground war: 83 sloped 10m road slabs subdivided to 5m (Bmid=0, Ball=0, Fmid=1/242=0.41%), 240 floating footpaths replaced with flush 12cm handmade_p5w5 Kota promenades (fpB=0, fpF=0), and floating roots reduced 82% (194 -> 28)."
     },
     {
       "id": "z09",
@@ -313,8 +637,72 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 industrial remake of Jaipur's Sikar Road Industrial West (northern Vidyadhar Nagar / Vidhya Vihar Road / VKI south fringe / Papad Hanuman approach / worker colony in c4_7). Grounded in real OSM/Overture road polylines and building footprints, themed to District 4 (Industrial & Perimeter) of the GTA-6 theme bible: raw RCC, exposed/painted brick, corrugated GI sheds, rolling shutters, transport nagar truck yards, weigh-bridge cabins, workshops, marble/drum yards, labour chowk chai tapris, hand-painted boundary-wall ads, and Aravalli kikar/neem scrub across the central basin."
+      "groundOverrides": [
+        {
+          "chunk": "c0_6",
+          "patches": [
+            {
+              "material": "poured_concrete_apron",
+              "note": "Sikar Road depot corridor poured concrete yards & kerbs"
+            }
+          ]
+        },
+        {
+          "chunk": "c0_7",
+          "patches": [
+            {
+              "material": "poured_concrete_apron",
+              "note": "Factory lane concrete aprons & walled loading bays"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_6",
+          "patches": [
+            {
+              "material": "asphalt_kerb_concrete",
+              "note": "Sikar Road arterial concrete kerbs & workshop forecourts"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_7",
+          "patches": [
+            {
+              "material": "poured_concrete_apron",
+              "note": "Transport Nagar concrete truck aprons & weighbridge slab"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_6",
+          "patches": [
+            {
+              "material": "poured_concrete_apron",
+              "note": "Weighbridge concrete yard slab & masonry perimeter walls"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_7",
+          "patches": [
+            {
+              "material": "poured_concrete_apron",
+              "note": "Walled industrial factory cluster concrete aprons"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_7",
+          "patches": [
+            {
+              "material": "concrete_paver_lane",
+              "note": "Worker colony G+1 pucca street concrete pavers & kerbs"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "P5W1 GTA-6 rebuild: replaced tiny toy rooftop mumties/cabins on b* footprints with full-walled handmade_p5w1 godowns, 2-bay sawtooth factories, 2-story transport offices, fabrication workshops, and G+1 worker colony houses/rowshops (c4_7); added poured concrete aprons, masonry compound walls, brick depot gate piers, weighbridge canopy, road kerbs, 11.5m sodium floodlight masts for warm night light pools, and Part-4 debt props in-situ."
     },
     {
       "id": "z10",
@@ -374,7 +762,53 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
+      "groundOverrides": [
+        {
+          "chunk": "c10_5",
+          "patches": [
+            {
+              "surface": "aravalli_quartzite_terrace",
+              "area": "Nahargarh Road c10_5 retaining shoulder"
+            }
+          ]
+        },
+        {
+          "chunk": "c10_6",
+          "patches": [
+            {
+              "surface": "jaipur_sandstone_flagstone",
+              "area": "Charan Mandir S-RJ-152 forecourt"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_5",
+          "patches": [
+            {
+              "surface": "aravalli_quartzite_terrace",
+              "area": "Nahargarh Road North Crest & Khazana overlook"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_6",
+          "patches": [
+            {
+              "surface": "buff_sandstone_baori_terrace",
+              "area": "Kishan Bagh Old Baori & orchard pavilions"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_7",
+          "patches": [
+            {
+              "surface": "stepped_pink_sandstone",
+              "area": "Garh Ganesh 365-step pilgrim ridge"
+            }
+          ]
+        }
+      ],
       "authorNotes": "Handcrafted rebuild of Kishan Bagh, Brahmapuri West, and the Charan Mandir / Garh Ganesh Aravalli escarpment framing Man Sagar Lake's western horizon. Grounded in real Jaipur geography: Charan Mandir (S-RJ-152) fortified hilltop Krishna temple in c10_6, the Nahargarh-Jaigarh ridge road and Hathni Kund trek across c11_5/c10_5/c10_6/c10_7, ridge dhani homesteads and Kadamb Kund foothill cottages in c10_7, the Garh Ganesh 365-step pilgrim approach in c11_7, and contemplative Kishan Bagh orchard terraces, weathered sandstone baori remnants, and chhatri lake viewpoints across c11_6. All 24 procedural footprints replaced (100% coverage) with multi-piece architectural compositions, interiors, and zero uniform grids."
     },
     {
@@ -414,8 +848,79 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Hand-remade Zone Z12 (Man Sagar South & Shastri Nagar / Amer Road \u2013 Govind Nagar East \u2013 Karbala \u2013 Shankar Nagar \u2013 Punjabi Colony corridor). Grounded in real OSM/Overture road centerlines (Amer Road, New Ramgarh Road, New Rambah Road, Jamwa Ramgarh Road, Karbala Rasta, Hazrat Ali Colony Road, Ramgarh Marg) and five real Jaipur landmarks (Pratap Celebrity Wax Museum, Astrological Museum, Agog Group of Institutions, Karbala Masjid, Bangali Baba Temple), plus the Man Sagar south-shore morning-walker promenade. Built in five architectural sub-clusters matching the Jaipur Theme Bible's new-residential mix + lakeside promenade palette, with zero procedural placement loops, verified ground-snapping, full interiors on hero landmarks and arterial shops, and border-stitched roads across all six neighbor zones."
+      "groundOverrides": [
+        {
+          "name": "Man Sagar South Promenade Sandstone Boardwalk",
+          "bounds": [
+            1200,
+            -1995,
+            2400,
+            -1948
+          ],
+          "material": "sandstone_paver"
+        },
+        {
+          "name": "Amer Road Commercial-Heritage Arterial",
+          "bounds": [
+            1620,
+            -1950,
+            1820,
+            -400
+          ],
+          "material": "asphalt_kerb_stone"
+        },
+        {
+          "name": "Karbala Masjid & Karbala Rasta Forecourt",
+          "bounds": [
+            1900,
+            -1620,
+            1985,
+            -1535
+          ],
+          "material": "kota_sandstone_plaza"
+        },
+        {
+          "name": "Astrological Museum & Agog Campus Precinct",
+          "bounds": [
+            1585,
+            -1200,
+            1765,
+            -895
+          ],
+          "material": "interlock_paver"
+        },
+        {
+          "name": "Pratap Celebrity Wax Museum Plaza",
+          "bounds": [
+            1645,
+            -745,
+            1735,
+            -655
+          ],
+          "material": "sandstone_paver"
+        },
+        {
+          "name": "Bangali Baba Temple Foothill Precinct",
+          "bounds": [
+            2655,
+            -1615,
+            2740,
+            -1535
+          ],
+          "material": "dressed_sandstone"
+        },
+        {
+          "name": "Shastri Nagar & Govind Nagar Residential Mohallas",
+          "bounds": [
+            800,
+            -1940,
+            2600,
+            -400
+          ],
+          "material": "urban_concrete_interlock"
+        }
+      ],
+      "authorNotes": "Part 5 Work Order 7 complete rebuild of Zone Z12 (Man Sagar South & Shastri Nagar). All road slabs ground-snapped to the 51x51 rendered ground mesh; all 6,088 OSM buildings upgraded from thin domino wall-slabs to solid 3D Jaipur architectural volumes; 5 hero landmark precincts rebuilt with forecourts, compound walls, and heritage lighting; continuous Man Sagar South promenade continuing z08 sandstone balustrade/archway/viewing-deck language; 12 Part-4 in-situ debt vignettes (kitchen_bath, micro_details, market) and corridor night lighting installed with 0 QA errors."
     },
     {
       "id": "z13",
@@ -449,8 +954,39 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Hand-crafted 1:1 remake of Jaipur's Sikar Road Bazaar Belt across RPA Road (Naya Khera / Rajiv Colony), Vidyadhar Nagar Road (Sectors 1-4 / Hari Nagar), Nahari Ka Naka / Bhatta Basti slopes, and Shastri Nagar around Kanwatia Circle. Features bespoke multi-piece compositions with interiors for Sarua Haveli (c0_10) and Imperial Hospital and Research Center + Kanwatia Circle chowk (c4_10), continuous bazaar arcade rhythm (varied shutters, awnings, signage, first-floor residences, rehri clusters, bus stops), and full OSM road centerline coverage stitched to borders with z09, z10, z14, and z18."
+      "groundOverrides": [
+        {
+          "rect": [
+            -4000,
+            -800,
+            -2400,
+            400
+          ],
+          "material": "kota_stone_urban",
+          "note": "RPA Road, Vidyadhar Nagar, Sikar Road, Nahari Ka Naka, Shastri Nagar paved urban bazaar apron"
+        },
+        {
+          "rect": [
+            -2400,
+            -400,
+            -2000,
+            400
+          ],
+          "material": "sandstone_urban",
+          "note": "Ram Nagar, Kanwatia Circle, and Imperial Hospital sandstone urban corridor"
+        },
+        {
+          "rect": [
+            -2400,
+            -800,
+            -2000,
+            -400
+          ],
+          "material": "aravalli_rock_scrub",
+          "note": "Bhatta Basti Aravalli foothill slope with rubble retaining walls"
+        }
+      ],
+      "authorNotes": "Part 5 W9 full rebuild of Jaipur's Sikar Road Bazaar Belt (z13, 15 chunks c0_8..c4_10): 100% ground-snapped road slabs & roots via exact jw-height 400m/N=51 barycentric mesh, steep 10m->5m slope segmentation, zero G1/G3a/G3b/G4 QA errors, bespoke handmade_p5w9 Kota footpaths, sandstone plazas, Aravalli rubble retaining walls, continuous Jaipur compound walls & iron gates, corrugated bazaar arcade canopies, open night dhabas, Kanwatia Circle hero sandstone fountain, regular 25m sodium/LED street lighting, overhead power poles, rooftop Sintex tanks & DTH dishes, and in-situ Part-4 debt ensembles (market, micro_details, kitchen_bath)."
     },
     {
       "id": "z14",
@@ -484,8 +1020,64 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Zone Z14 (Nahargarh Fort & Jhotwara East / Shastri Nagar\u2013Bhatta Basti\u2013Vidyadhar Nagar East cascade). Crowns the Aravalli ridge (c9_9\u2013c9_11, c8_11) with Nahargarh Fort ramparts, bastions, Tadigate entry, Rang De Basanti stepwell, Padao sunset terrace, Jaipur Wax Museum & Sheesh Mahal forecourt, and Kali Burj Sunset Point with telescope stands, wall-side chai tapris, parking pull-offs, and winding approach road; then transitions down the rocky dhok-kikar western escarpment (c8_9\u2013c8_10, c7_9) into the dense foothill mohallas of Sanjay Nagar, Bhatta Basti, and Nahri Ka Naka (c7_10\u2013c7_11), opening onto the named urban corridors of 90 Feet Road, Firdaus Masjid Road, and Vidyadhar Nagar Road (c5_9\u2013c6_11) with ground-floor bangle/kirana/tailor shopfronts, neighborhood mosques and shrines, neem shade trees, and stitched border roads to z10, z13, z15, z18, z19, and z20."
+      "groundOverrides": [
+        {
+          "chunk": "c9_10",
+          "patches": [
+            {
+              "surface": "sandstone_ashlar_plaza",
+              "area": "Jaipur Wax Museum & Sheesh Mahal forecourt",
+              "notes": "Dressed Kota/sandstone paving"
+            },
+            {
+              "surface": "aravalli_quartzite_ridge",
+              "area": "Nahargarh western escarpment",
+              "notes": "Rocky ridge with boulders, scrub & stone retaining walls"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_11",
+          "patches": [
+            {
+              "surface": "sandstone_ashlar_plaza",
+              "area": "Madhavendra Bhawan courtyard & Padao Sunset Terrace",
+              "notes": "Fort courtyard stone paving"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_11",
+          "patches": [
+            {
+              "surface": "sandstone_ashlar_plaza",
+              "area": "Kali Burj Sunset Point terrace",
+              "notes": "Lookout stone paving & chai terrace"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_9",
+          "patches": [
+            {
+              "surface": "kota_stone_courtyard",
+              "area": "Bilal Masjid forecourt & 90 Feet Road bazaar",
+              "notes": "Paved bazaar shoulders and mosque courtyard"
+            }
+          ]
+        },
+        {
+          "chunk": "c5_9",
+          "patches": [
+            {
+              "surface": "asphalt_and_paver_shoulder",
+              "area": "Firdaus Masjid Road & 90 Feet Road corridor",
+              "notes": "Continuous asphalt with concrete paver footpaths"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W10 Round-3 GTA-6 systemic rebuild of Zone Z14 (Nahargarh Fort & Jhotwara East / Shastri Nagar, Bhatta Basti, Sanjay Nagar, Nahri Ka Naka, Vidyadhar Nagar East). 16 bespoke 3D Jaipur recipes with awnings, signboards, projecting balconies, jharokhas, kangura merlons, rooftop mumtys & water tanks, twin-chhatri fort palaces, and carved-jali 3-domed mosques; seamless terrain-snapped roads with continuous footpaths; dense living streets (avenue trees, Indian vehicles, chai/market carts, compound walls, warm sodium/fairy lights); and a lush rocky Aravalli hillside with boulders, thorny scrub, and hardy kikar/neem woodland."
     },
     {
       "id": "z15",
@@ -510,7 +1102,62 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
+      "groundOverrides": [
+        {
+          "chunk": "c10_8",
+          "patches": [
+            {
+              "surface": "gaitor_sandstone_marble_flagstone",
+              "area": "Gaitor West Courtyard, Ghat & Kund Basin"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_8",
+          "patches": [
+            {
+              "surface": "gaitor_sandstone_marble_flagstone",
+              "area": "Gaitor Great Chhatri forecourt & Mangala Rd Pipal Avenue"
+            }
+          ]
+        },
+        {
+          "chunk": "c10_9",
+          "patches": [
+            {
+              "surface": "kota_slate_lane",
+              "area": "Upper Brahmapuri foothill lanes"
+            }
+          ]
+        },
+        {
+          "chunk": "c10_10",
+          "patches": [
+            {
+              "surface": "bazaar_redstone_plaza",
+              "area": "New Rambah Road West arterial & junction"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_9",
+          "patches": [
+            {
+              "surface": "bazaar_redstone_plaza",
+              "area": "Brahmpuri Road Murtikar Quarter & haveli core"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_10",
+          "patches": [
+            {
+              "surface": "bazaar_redstone_plaza",
+              "area": "South Brahmapuri Heritage Bazaar & Tanaji Marg"
+            }
+          ]
+        }
+      ],
       "authorNotes": "Handmade 1:1 reconstruction of Jaipur's Gaitor Ki Chhatriyan royal cremation ground and the Brahmapuri north-bank fabric along New Rambah Road, Brahmpuri Road, and Tanaji Marg. Frames the six existing Gaitor chhatri hero GLBs with walled courtyards, a pipal avenue, marigold flower-sellers, and priests' quarters, then transitions into Brahmapuri's worn pink-core havelis (carved upper-floor jharokhas, blue-green doors), marble stone-carver workshops, and the ghati lanes descending toward Chandpol. All placements follow the Jaipur Walled-City Pink Heritage theme bible, terrain-snapped to heightmap.bin, with full road coverage stitched to neighboring zones z11, z12, z16, and z20."
     },
     {
@@ -545,8 +1192,81 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Zone Z16 (Bani Park & Subhash Chowk) across 15 chunks covering 8,472 procedural footprints and 1,493 road polylines. Researched and honored all four real landmarks (Subhash Chowk Circle, Pondrik Park, Vashisht Public School, Royal Oxford Secondary School) and all six named road corridors (Amer Road, Jamwa Ramgarh Road, Moti Katla Bazaar, Dayanand Marg, Dariba Pan, Cozy Den). Applied the Theme Bible's Civic/Bungalow chuna-white and garden-green palette across the western/northern bungalow and institutional quarters, transitioning organically into Jaipur Pink and weathered bazaar plaster around Subhash Chowk Circle and Moti Katla Bazaar, and into Aravalli buff/stone rubble along Jamwa Ramgarh Road."
+      "groundOverrides": [
+        {
+          "id": "pondrik_park_lawn",
+          "chunk": "c12_11",
+          "bounds": [
+            785,
+            375,
+            865,
+            465
+          ],
+          "material": "park_lawn",
+          "why": "Pondrik Park & Baradari manicured garden lawns replacing default bare earth"
+        },
+        {
+          "id": "subhash_chowk_kota_plaza",
+          "chunk": "c14_11",
+          "bounds": [
+            1570,
+            705,
+            1660,
+            795
+          ],
+          "material": "kota_stone",
+          "why": "Subhash Chowk heritage circle Kota-stone pedestrian plaza and radial aprons"
+        },
+        {
+          "id": "moti_katla_bazaar_cobble",
+          "chunk": "c15_11",
+          "bounds": [
+            2020,
+            420,
+            2380,
+            780
+          ],
+          "material": "sandstone_cobble",
+          "why": "Moti Katla & Old City bazaar sandstone cobble streetscape"
+        },
+        {
+          "id": "bani_park_colonial_gardens",
+          "chunk": "c12_9",
+          "bounds": [
+            820,
+            -380,
+            1180,
+            -20
+          ],
+          "material": "garden_verge",
+          "why": "Bani Park colonial bungalow garden verges and manicured tree lawns"
+        },
+        {
+          "id": "civil_lines_collectorate_pavers",
+          "chunk": "c13_10",
+          "bounds": [
+            1260,
+            60,
+            1540,
+            340
+          ],
+          "material": "concrete_paver",
+          "why": "Collectorate & Civil Lines institutional forecourt paving"
+        },
+        {
+          "id": "aravalli_foothill_laterite",
+          "chunk": "c16_10",
+          "bounds": [
+            2440,
+            20,
+            2780,
+            380
+          ],
+          "material": "laterite_stone",
+          "why": "Eastern Aravalli foothill packed laterite and rocky sandstone terrace"
+        }
+      ],
+      "authorNotes": "Part 5 Work Order 11 full rebuild of Zone Z16 (Bani Park & Subhash Chowk, 15 chunks c12_9..c16_11). Front B (Ground War): snapped all road slabs and roots to exact 51x51 terrain triangle mesh inside G3b bilinear bounds, eliminating road burial and float while preserving road continuity; added contour-aligned Aravalli sandstone retaining walls in c16_9..c16_11 and 6 district groundOverrides banning dirt-as-default. Front A (World Craft): authored 14 PBR-textured handmade_p5w11 recipes (colonial compound walls & lantern gates, heritage gable bungalows, Pondrik Park wrought-iron railings, Kota aprons, manicured garden lawns, Subhash Chowk arcade shops, chai dhabas, octagonal chhatri corner kiosks, Jaipur-pink bazaar archways, bougainvillea planters, overhead festive string lights, heritage cast-iron lamps) and upgraded all 20 handmade_z16 recipes with warm night emissives & lightEmit anchors."
     },
     {
       "id": "z17",
@@ -609,8 +1329,159 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handcrafted 1:1 remake of Jaipur Zone Z18 spanning the Regional Science Centre and Science Park (c4_11), Dravyavati Bird Park and historic Amanishah Waterworks wetland corridor (c2_13, c1_13), Elwood International School (c2_13), the North Western Railway north yards and RIICO industrial sheds (c0_11-c3_12), and the Shastri Nagar / Subhash Nagar / Indra Colony / Ambabari residential-civic corridors along RPA Road, Meera Marg, Sikar Road, Jhotwara Road flyover, and the Jaipur Metro Orange Line (u/c). Built catalog-first following the GTA-6 theme bible (District 3 Civil Lines cream/mint-sage/Kota + District 4 industrial RCC/brick/corrugated GI/rust)."
+      "groundOverrides": [
+        {
+          "chunk": "c0_11",
+          "patches": [
+            {
+              "surface": "crushed_granite_ballast",
+              "coverage": "zone_default",
+              "note": "P5W13 crushed_granite_ballast ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c0_12",
+          "patches": [
+            {
+              "surface": "crushed_granite_ballast",
+              "coverage": "zone_default",
+              "note": "P5W13 crushed_granite_ballast ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c0_13",
+          "patches": [
+            {
+              "surface": "wetland_silt",
+              "coverage": "zone_default",
+              "note": "P5W13 wetland_silt ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_11",
+          "patches": [
+            {
+              "surface": "interlocking_concrete_paver",
+              "coverage": "zone_default",
+              "note": "P5W13 interlocking_concrete_paver ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_12",
+          "patches": [
+            {
+              "surface": "crushed_granite_ballast",
+              "coverage": "zone_default",
+              "note": "P5W13 crushed_granite_ballast ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_13",
+          "patches": [
+            {
+              "surface": "wetland_silt",
+              "coverage": "zone_default",
+              "note": "P5W13 wetland_silt ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_11",
+          "patches": [
+            {
+              "surface": "crushed_granite_ballast",
+              "coverage": "zone_default",
+              "note": "P5W13 crushed_granite_ballast ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_12",
+          "patches": [
+            {
+              "surface": "crushed_granite_ballast",
+              "coverage": "zone_default",
+              "note": "P5W13 crushed_granite_ballast ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_13",
+          "patches": [
+            {
+              "surface": "kota_stone_paver",
+              "coverage": "zone_default",
+              "note": "P5W13 kota_stone_paver ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_11",
+          "patches": [
+            {
+              "surface": "crushed_granite_ballast",
+              "coverage": "zone_default",
+              "note": "P5W13 crushed_granite_ballast ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_12",
+          "patches": [
+            {
+              "surface": "asphalt_road",
+              "coverage": "zone_default",
+              "note": "P5W13 asphalt_road ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_13",
+          "patches": [
+            {
+              "surface": "interlocking_concrete_paver",
+              "coverage": "zone_default",
+              "note": "P5W13 interlocking_concrete_paver ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_11",
+          "patches": [
+            {
+              "surface": "kota_stone_paver",
+              "coverage": "zone_default",
+              "note": "P5W13 kota_stone_paver ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_12",
+          "patches": [
+            {
+              "surface": "interlocking_concrete_paver",
+              "coverage": "zone_default",
+              "note": "P5W13 interlocking_concrete_paver ground surface"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_13",
+          "patches": [
+            {
+              "surface": "sandstone_plinth",
+              "coverage": "zone_default",
+              "note": "P5W13 sandstone_plinth ground surface"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W13 full rebuild of Jaipur Zone Z18 (Science Park & Railway North Yards): fixed 317 G1 variant errors and 1,028 G3a AABB overlaps; settled all roads and roots via dual-gate terrain-follow (Bmid 0.24% / Fmid 0.33%); cleared intruding houses around NWR Goods Shed & Bird Park Eco-Cafe; filled continuous 3.5 km NWR rail corridor with crushed-granite ballast pads, 18 yard floodlight towers, and 12m masonry perimeter walls; added Science Park gate arch & Kota plazas, Elwood School Kota courtyard & compound walls, Eco-Cafe paver terrace & Dravyavati retaining walls, Sikar Rd paver aprons & 2 sign gantries, c4_13 slope retaining walls, dense warm night lighting, and 10 in-situ Part-4 verification debt ensembles."
     },
     {
       "id": "z19",
@@ -639,8 +1510,105 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Hand-crafted 1:1 remake of Zone Z19 (Civil Lines & Sindhi Camp Approach, 10 chunks, 5,198 procedural footprints) grounded in real OSM/Overture road polylines (Shastri Nagar Rd, Meera Marg, Shyam Marg, Hathi Babu Marg, Powerhouse Rd, Jhotbara Rd, Bagruwalon/Uniyaron/Hanuman Ji Ka Rasta). Follows the Theme Bible east-west material gradient from Civil Lines chuna-white/cream/mint-sage bungalows and palm/kikar/neem avenues through SSG Pareek PG College and Sindhi Camp bus/auto transit fabric into Purani Basti Jaipur-pink havelis, anchored by multi-part hero compositions for Headgevar Circle (c6_12) and Radha Gopinath Mandir (c9_13)."
+      "groundOverrides": [
+        {
+          "id": "z19_sindhi_camp_concourse",
+          "chunk": "c8_13",
+          "bounds": [
+            -660,
+            1380,
+            -580,
+            1455
+          ],
+          "surface": "kota_stone_pavers",
+          "note": "Sindhi Camp RSRTC Interstate Bus Terminal concourse and boarding bays"
+        },
+        {
+          "id": "z19_colonial_church_forecourt",
+          "chunk": "c5_13",
+          "bounds": [
+            -1905,
+            1370,
+            -1850,
+            1425
+          ],
+          "surface": "buff_sandstone_flagstone",
+          "note": "Colonial Church courtyard and Civil Lines Church Road forecourt"
+        },
+        {
+          "id": "z19_headgevar_circle_plaza",
+          "chunk": "c6_12",
+          "bounds": [
+            -1560,
+            805,
+            -1510,
+            855
+          ],
+          "surface": "kota_stone_pavers",
+          "note": "Headgevar Circle roundabout pavilion plinth and pedestrian apron"
+        },
+        {
+          "id": "z19_pareek_college_quad",
+          "chunk": "c7_13",
+          "bounds": [
+            -1090,
+            1470,
+            -1025,
+            1530
+          ],
+          "surface": "buff_sandstone_flagstone",
+          "note": "SSG Pareek PG College academic forecourt on Kanti Chandra Road"
+        },
+        {
+          "id": "z19_gopinath_mandir_chowk",
+          "chunk": "c9_13",
+          "bounds": [
+            -50,
+            1365,
+            0,
+            1415
+          ],
+          "surface": "jaipur_pink_sandstone",
+          "note": "Shri Radha Gopinath Ji Mandir forecourt and Purani Basti chowk"
+        },
+        {
+          "id": "z19_civil_lines_estates",
+          "chunk": "c6_13",
+          "bounds": [
+            -1600,
+            1200,
+            -1200,
+            1600
+          ],
+          "surface": "colonial_garden_gravel_and_lawn",
+          "note": "Civil Lines government bungalow compounds and landscaped lawns"
+        },
+        {
+          "id": "z19_nahargarh_foothill_terraces_west",
+          "chunk": "c8_12",
+          "bounds": [
+            -800,
+            800,
+            -400,
+            1200
+          ],
+          "surface": "nahargarh_quartzite_terrace",
+          "note": "Stepped Aravalli quartzite foothills and Purani Basti north terraces"
+        },
+        {
+          "id": "z19_nahargarh_foothill_terraces_east",
+          "chunk": "c9_12",
+          "bounds": [
+            -400,
+            800,
+            0,
+            1200
+          ],
+          "surface": "nahargarh_quartzite_terrace",
+          "note": "Purani Basti north foothill lanes and quartzite stone terraces"
+        }
+      ],
+      "authorNotes": "Part 5 Work Order 14 full rebuild of Zone Z19 (Civil Lines & Sindhi Camp Approach, 10 chunks, 5,198 procedural footprints). Re-grounded all road slabs and roots to exact groundMeshHeightAt (0% buried/floating road centers), replaced detached 2D cardboard wall flats with enclosed 3D district-authentic buildings from handmade_p5w14 (colonial kothis, commercial shophouses, 3F transit hotels, industrial godowns, Jaipur-pink havelis, and mohalla houses), rebuilt all 5 hero landmarks (Colonial Church c5_13, Headgevar Circle Pavilion c6_12, SSG Pareek PG College c7_13, Sindhi Camp Interstate Bus Terminal + 3 canopies c8_13, Shri Radha Gopinath Ji Mandir c9_13) on contiguous Kota/sandstone plazas, stabilized Nahargarh slopes with battered quartzite retaining walls, and verified kitchen_bath, micro_details, and market props in-situ."
     },
     {
       "id": "z20",
@@ -667,8 +1635,229 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Jaipur's western Walled City (Z20: Chandpole, Purani Basti, Gangauri Bazaar, Choti Chaupar, and Brahmpuri foothill edge). Grounded in real OSM/Overture footprints and road names (Chandpol Bazaar, Chhoti Chaupar, Tripolia Bazaar, Kishanpole Bazar Road, Gangauri Bazaar, Khajane Walon Ka Rasta, Maniharon Ka Rasta, Nahargarh Fort Road, Govind Rao Ji Ka Rasta, Dina Nath Ji Ki Gali, Paliwalon Ka Rasta, Brahmpuri Road) and the Master Theme Bible's Worn Pink Core aging rules. Features hand-composed landmark ensembles for Chandpol Gate + Hanuman Temple, Choti Chaupar daily market, Iswari Lat (Sargasuli) 7-storey ochre minaret, and Ishwar Singh Ji Chhatri, plus non-repeating pol-house facades, shop interiors, and street life across all 8 chunks."
+      "groundOverrides": [
+        {
+          "chunk": "c10_11",
+          "patches": [
+            {
+              "material": "weathered_quartzite",
+              "rect": [
+                0,
+                400,
+                400,
+                620
+              ],
+              "why": "Nahargarh rocky foothill apron"
+            },
+            {
+              "material": "asphalt",
+              "rect": [
+                80,
+                620,
+                400,
+                800
+              ],
+              "why": "Kachhi Basti & Nahargarh access lanes"
+            }
+          ]
+        },
+        {
+          "chunk": "c10_12",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                0,
+                800,
+                400,
+                1200
+              ],
+              "why": "Purani Basti paved bazaar and mohalla streets"
+            },
+            {
+              "material": "kota_stone",
+              "rect": [
+                240,
+                1060,
+                380,
+                1200
+              ],
+              "why": "Purani Basti chowks and pol courtyards"
+            }
+          ]
+        },
+        {
+          "chunk": "c10_13",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                0,
+                1200,
+                400,
+                1600
+              ],
+              "why": "Chandpol Bazaar & Nahargarh Road asphalt carriageway"
+            },
+            {
+              "material": "kota_stone",
+              "rect": [
+                300,
+                1520,
+                400,
+                1590
+              ],
+              "why": "Chandpol Gate chowk & Hanuman Temple forecourt"
+            },
+            {
+              "material": "concrete_pavers",
+              "rect": [
+                330,
+                1545,
+                400,
+                1575
+              ],
+              "why": "Chandpol Bazaar raised pedestrian footpaths"
+            }
+          ]
+        },
+        {
+          "chunk": "c10_14",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                0,
+                1600,
+                400,
+                2000
+              ],
+              "why": "Topkhana Desh & Khajane Walon Ka Rasta roadways"
+            },
+            {
+              "material": "kota_stone",
+              "rect": [
+                170,
+                1620,
+                380,
+                1740
+              ],
+              "why": "Marble carving workshop yards & residential chowks"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_11",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                400,
+                400,
+                800,
+                800
+              ],
+              "why": "Brahmpuri Road and foothill street network"
+            },
+            {
+              "material": "red_sandstone",
+              "rect": [
+                400,
+                670,
+                460,
+                730
+              ],
+              "why": "Brahmpuri shrine forecourt"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_12",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                400,
+                800,
+                800,
+                1200
+              ],
+              "why": "Jai Niwas West & Brahmpuri paved approaches"
+            },
+            {
+              "material": "kota_stone",
+              "rect": [
+                690,
+                1135,
+                760,
+                1200
+              ],
+              "why": "Ishwar Singh Ji Chhatri & Jai Niwas West charbagh"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_13",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                400,
+                1200,
+                800,
+                1600
+              ],
+              "why": "Gangauri Bazaar & Govind Rao Ji Ka Rasta streets"
+            },
+            {
+              "material": "concrete_pavers",
+              "rect": [
+                670,
+                1220,
+                730,
+                1600
+              ],
+              "why": "Gangauri Bazaar arcade footpaths"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_14",
+          "patches": [
+            {
+              "material": "asphalt",
+              "rect": [
+                400,
+                1600,
+                800,
+                2000
+              ],
+              "why": "Choti Chaupar, Tripolia & Kishanpole arterial roads"
+            },
+            {
+              "material": "kota_stone",
+              "rect": [
+                540,
+                1665,
+                600,
+                1725
+              ],
+              "why": "Choti Chaupar stepped kund plaza"
+            },
+            {
+              "material": "red_sandstone",
+              "rect": [
+                740,
+                1630,
+                795,
+                1675
+              ],
+              "why": "Iswari Lat (Sargasuli) heritage forecourt"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 Work Order 15 (z20 Chandpole & West Walled City) Round-4 GTA-6 architectural, 4-sided craft, Tripolia colonnade & street-life rebuild: replaced all 68,094 fragmented 2D wall cutouts across 4,394 OSM footprints with solid 4-sided volumetric Jaipur buildings (handmade_p5w15.bldg.*), snapped all roads and roots to 0.00% buried/floating on rendered ground mesh, fixed all floating landmark finials/chhatris, added Choti Chaupar royal kund fountain, Chandpol Gate pavilions, Kota stone plazas, sandstone kerbs, Nahargarh retaining walls, warm heritage streetlamps, glowing bazaar signboards, and in-situ micro_details, market, and kitchen_bath ensembles."
     },
     {
       "id": "z21",
@@ -693,8 +1882,64 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 architectural remake of Jaipur's royal and bazaar core (z21: City Palace, Jantar Mantar, Hawa Mahal, Badi Chaupar, Tripolia Gate, Govind Dev Ji Temple, Gemstone Ganesh Museum, and the surrounding Johari, Tripolia, Sireh Deori, and Chaura Rasta quarters). Built catalog-first across all 6 chunks (2,873 procedural footprints, 100% replaced with multi-piece architectural compositions: ground floor + stacked upper storeys + jharokhas/windows + rooftops + interiors + street life) following the GTA-6 theme bible's Old City Pink Core and Palace Quarter rules. All road polylines are stitched across z16, z20, z22, z23, and z24 borders."
+      "groundOverrides": [
+        {
+          "id": "city_palace_courtyards",
+          "material": "red_sandstone_courtyard",
+          "bounds": [
+            870,
+            1220,
+            1058,
+            1445
+          ],
+          "why": "City Palace Sarvatobhadra, Pitam Niwas & Mubarak Mahal sandstone/Kota stone courtyards \u2014 no bare dirt"
+        },
+        {
+          "id": "jantar_mantar_terrace",
+          "material": "kota_stone_paving",
+          "bounds": [
+            1058,
+            1434,
+            1158,
+            1514
+          ],
+          "why": "Jantar Mantar astronomical observatory stone paving and lime-plaster paths"
+        },
+        {
+          "id": "jai_niwas_garden",
+          "material": "manicured_garden_lawn",
+          "bounds": [
+            870,
+            960,
+            1020,
+            1140
+          ],
+          "why": "Jai Niwas Mughal charbagh garden lawn and parikrama paths around Govind Dev Ji Temple"
+        },
+        {
+          "id": "badi_chaupar_asphalt",
+          "material": "asphalt_urban_arterial",
+          "bounds": [
+            1365,
+            1440,
+            1455,
+            1615
+          ],
+          "why": "Badi Chaupar junction and Sireh Deori Bazaar asphalt carriageway fronting Hawa Mahal"
+        },
+        {
+          "id": "johari_tripolia_bazaars",
+          "material": "asphalt_bazaar_carriageway",
+          "bounds": [
+            860,
+            1605,
+            1560,
+            1980
+          ],
+          "why": "Tripolia Bazaar, Chaura Rasta & Johari Bazaar paved heritage commercial streets"
+        }
+      ],
+      "authorNotes": "Part 5 W16 full GTA-6 rebuild of z21 (City Palace, Jantar Mantar & Palace Quarter): replaced all 2D cardboard wall flats with solid 3D handmade_p5w16 buildings across OSM footprints, authored 9 museum-grade landmarks + Gemstone Ganesh Museum, continuous compound walls & gates, re-graded all road segments to exact heightmap.bin (0% buried/floating), added physical sandstone/asphalt ground plates + groundOverrides, warm heritage night lighting, and in-situ Part-4 vision-debt props."
     },
     {
       "id": "z22",
@@ -722,9 +1967,105 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "v2 GTA-6-grade 1:1 rebuild of Zone Z22 (36,087 placements across 1,799 unique catalog refs and 22 of 23 categories; 0 lazy walls_gates.wall.* substitutes). Every procedural footprint (8,352/8,352 = 100.00%, zero demolitions) and road centerline (5,721/5,721 = 100.00%) in c14_12..c16_14 is grounded in the real OSM roads (Ramganj Bazaar, Haldion Ka Rasta, Ghee Walon Ka Rasta, Khavas Ji Ka Rasta, Sujrapol Bazaar Road, Ghat Darwaja Bazaar Road, Galta Road, Dariba Pan, Basatiyon Ka Rasta, Dhada Market) with multi-story stacked architecture (theme.wall.*, heritage.*, stairs_balconies.*, theme.roof.*, rooftop.*), street-front facade attachments (doors, windows, signage, micro_details, power_infra), 71 walkable open-fronted street-level shop interiors, and two walkable hero landmark complexes: a 70-piece Shri Siddh Ganesh Mandir (c16_12) and a 73-piece Gulzar Masjid (c16_14).",
-      "notes": "v3 True-3D Enclosed GTA-6 Rebuild: 55244 placements across 9 chunks, 8352/8352 (100%) buildings, 424 unique catalog refs (< GEO_CACHE_MAX=512), 22/23 categories, 70 enclosed walkable shop interiors, Shri Siddh Ganesh Mandir & Gulzar Masjid hero precincts."
+      "groundOverrides": [
+        {
+          "chunk": "c14_12",
+          "patches": [
+            {
+              "type": "garden_lawn",
+              "bounds": [
+                1600,
+                1000,
+                1655,
+                1200
+              ],
+              "material": "ram_niwas_manicured_grass"
+            },
+            {
+              "type": "kota_paving",
+              "bounds": [
+                1655,
+                800,
+                2000,
+                1200
+              ],
+              "material": "mi_road_kota_footpath"
+            }
+          ]
+        },
+        {
+          "chunk": "c14_13",
+          "patches": [
+            {
+              "type": "garden_lawn",
+              "bounds": [
+                1600,
+                1200,
+                1665,
+                1360
+              ],
+              "material": "ram_niwas_manicured_grass"
+            },
+            {
+              "type": "kota_paving",
+              "bounds": [
+                1665,
+                1200,
+                2000,
+                1600
+              ],
+              "material": "bazaar_kota_paver"
+            }
+          ]
+        },
+        {
+          "chunk": "c15_13",
+          "patches": [
+            {
+              "type": "kota_plaza",
+              "bounds": [
+                2195,
+                1425,
+                2265,
+                1490
+              ],
+              "material": "ramganj_chaupar_kota_stone"
+            }
+          ]
+        },
+        {
+          "chunk": "c16_12",
+          "patches": [
+            {
+              "type": "sandstone_courtyard",
+              "bounds": [
+                2648,
+                925,
+                2698,
+                975
+              ],
+              "material": "ganesh_mandir_buff_sandstone"
+            }
+          ]
+        },
+        {
+          "chunk": "c16_14",
+          "patches": [
+            {
+              "type": "slate_courtyard",
+              "bounds": [
+                2505,
+                1845,
+                2555,
+                1898
+              ],
+              "material": "gulzar_masjid_kota_slate"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 Work Order 17 (part5/w17) Iteration 3 GTA-6-grade rebuild of Zone z22 (MI Road & Ram Niwas East): 15,647 placements across 9 chunks and 104 unique catalog refs (< 512 GEO_CACHE_MAX). All 14 handmade_p5w17 recipes and all 5 handmade_z22 building recipes feature full 360-degree 4-sided Jaipur fenestration (plinths, pilasters, framed windows, sills, chajjas, jharokhas, backlit fascias, parapets, rooftop mumties/chhatris \u2014 zero blank cubes). Ground war: 0.00% road slab center buried, <=0.20% center floating, 0% rootB/rootF, road-polyline clearance guards on all walls/props, 0.18m corner slope guards on flat pads, and dense Jaipur streetscape (16 vehicle classes, 19 botanical/floral classes, roadside market carts, triple-globe & chhatri heritage lamps, glowing shop signs, and Ram Niwas East garden parterres).",
+      "notes": "Part 5 W17 Iteration 3 rebuild: 15647 placements, 104 unique refs, 0 QA errors, 0.00% road center buried."
     },
     {
       "id": "z23",
@@ -759,8 +2100,86 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Zone Z23 (Johari Bazaar, Bapu Bazaar, Chaura Rasta, Kishanpole Bazaar, Maniharon Ka Rasta, Khajane Walon Ka Rasta, MI Road, Ram Niwas Garden, Albert Hall Museum, Jaipur Zoo, MGD Girls School, Archaeological & Museum Dept, Kulish Smriti Van, Shri Mahaveer College, St. Soldier Public School, and the four southern city gates: Sanganeri, New, Ghat, and Ajmeri Gates). Grounded in real OSM/Overture footprints and road polylines across all 16 chunks, styled per the Jaipur Wednesday Theme Bible (worn Jaipur pink + geru terracotta + chuna white + bazaar jewel accents in the Walled City core transitioning to Indo-Saracenic sandstone at Albert Hall/Ram Niwas and Civil Lines cream/mint-sage institutional blocks in the south). All 901 road polylines stitched cleanly to neighbor borders (z20, z21, z22, z24, z27, z29, z30)."
+      "groundOverrides": [
+        {
+          "id": "albert_hall_kota_plaza",
+          "material": "kota_stone_paving",
+          "rect": [
+            1140,
+            2945,
+            1230,
+            3035
+          ],
+          "why": "Formal Kota stone museum forecourt and perimeter walkways around Albert Hall Museum"
+        },
+        {
+          "id": "ram_niwas_gardens_lawn",
+          "material": "manicured_garden_grass",
+          "rect": [
+            1080,
+            2820,
+            1380,
+            3120
+          ],
+          "why": "Ram Niwas Gardens and Jaipur Zoo green lawns framing Albert Hall"
+        },
+        {
+          "id": "johari_bazaar_pink_corridor",
+          "material": "asphalt_and_sandstone_kerb",
+          "rect": [
+            1325,
+            2140,
+            1365,
+            2325
+          ],
+          "why": "Johari Bazaar carriageway and red-sandstone verandah pavements"
+        },
+        {
+          "id": "bapu_bazaar_pink_corridor",
+          "material": "asphalt_and_sandstone_kerb",
+          "rect": [
+            900,
+            2175,
+            995,
+            2210
+          ],
+          "why": "Bapu Bazaar textile corridor asphalt and dressed stone sidewalks"
+        },
+        {
+          "id": "chaura_rasta_kishanpole_corridors",
+          "material": "asphalt_and_sandstone_kerb",
+          "rect": [
+            265,
+            2020,
+            700,
+            2245
+          ],
+          "why": "Chaura Rasta and Kishanpole Bazaar historic Walled City street surfaces"
+        },
+        {
+          "id": "mi_road_commercial_boulevard",
+          "material": "urban_asphalt_pavers",
+          "rect": [
+            420,
+            2995,
+            580,
+            3045
+          ],
+          "why": "MI Road commercial boulevard asphalt and concrete paver sidewalks"
+        },
+        {
+          "id": "southern_gates_chowks",
+          "material": "kota_stone_paving",
+          "rect": [
+            660,
+            2005,
+            1520,
+            2545
+          ],
+          "why": "Dressed stone chowks at Sanganeri, Ajmeri, New, and Ghat Gates"
+        }
+      ],
+      "authorNotes": "Part 5 W18 full rebuild: replaced exploded V0.21 Albert Hall (b21 in c12_17) and missing southern gates (Sanganeri, Ajmeri, New, Ghat) with grounded handmade_p5w18 landmarks; built continuous Pink City bazaar arcade walls, jharokha facades, warm overhead festoon arches, and heritage lamps along Johari, Bapu, Chaura Rasta, Kishanpole, and MI Road; regraded all 4,767 road slabs and 4,500+ roots to heightmap.bin with stepped red-sandstone retaining walls on steep slopes; eliminated all 5,860 qa_zones errors."
     },
     {
       "id": "z24",
@@ -792,7 +2211,7 @@
         "props": true
       },
       "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Zone Z24 (Malviya Nagar North & Gopalpura work order, covering real-data chunks c14_15\u2013c16_18 from the Sanganeri Gate / Ghat Gate / MI Road / Sanjay Bazaar / Agra Road southern edge down Moti Doongri Road, Bhag Singh Rd, and Mandir Marg toward Kohinoor and Anandpuri Parks). Researched all 13 real named roads and both landmarks (Shri Kali Mata Mandir outside Sanganeri Gate in c14_16 and Behlol Khan Masjid on Ghat Darwaja Bazaar Road in c15_15), authoring full architectural compositions and interiors for both. Transitioned palette organically from Pink City geru/jaipur-pink bazaar arcades on the north row (c14_15\u2013c16_15) into post-1990s middle-class builder flats, plotted homes with car porches, coaching-hub flex boards, car showrooms/gyms, scooter clusters, water-cooler stands, kite snags, and drain-side linear park verges across c14_16\u2013c16_18, following the Theme Bible dust and aging rules and stitching all road centerlines within 2 m of neighbor borders (z21, z22, z23, z25, z30)."
+      "authorNotes": "Part 5 W19 v6 GTA-6 Realism & Polish Overhaul of Zone Z24 (Malviya Nagar North & Gopalpura, 12 chunks c14_15-c16_18). Rebuilt all 74,844 fragmented V0.21 placements into 22,370 zero-overlap, terrain-seated placements (0 QA errors across G0-G6; Bmid=0.00%, Fmid=0.00%, rootB=0.00%, rootF=0.00%, deepest=+0.0000m, highest=+0.0215m). Authored 18 refined low-frequency architectural 64x64 PBR textures (0 texture QA errors/warnings) and 53 handmade_p5w19 recipes (0 object QA errors/warnings), including 5 class:hero landmarks (World Trade Park, Gaurav Tower Plaza Arch, Shri Kali Mata Mandir, Behlol Khan Masjid, Gopalpura Coaching Hub), 4 realistic olive-toned sculpted Jaipur tree archetypes with trunks+planters explicitly pinned in LOD1/LOD2 (zero floating canopies at any distance), and manicured park_lawn_8m pads. Added spatial RoadClearance (zero planters/trees/walls on asphalt or intersections), manicured park lawns + sandstone compound walls eliminating barren arterial verges, and ~2,083 active-lane & setback-bay Jaipur vehicles across z24. Verified via 331 distinct native-vision PASS frames (including 51 fresh v6 live WebGL landmark & 12-corridor day/golden/night renders across 4 contact sheets) + 10 updated v6 BEFORE/AFTER pairs."
     },
     {
       "id": "z25",
@@ -832,8 +2251,58 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Jaipur Zone Z25 (Southeast Core, Galtaji & Bapu Nagar, 21 chunks c17_13-c19_19, 9,594 procedural footprints). Grounded in real OSM/Overture road centerlines (Galta Road, Surajpol Bazaar Road, Rasta Balaji Ki Kothi, Agra Road/NH-21, Transport Nagar & Jamwa Ramgarh Road Flyovers, Govind Marg, Bhatia Hospital Marg, Jawahar Nagar Marg, Ram Gali 7 & 8, Mandir Marg, Burmese Colony Road) and all 7 landmarks led by the Galtaji Temple sacred kund complex (Gomukh spring spout, terraced Galta/Surya kund ghats, cusped pink-sandstone pavilions, chhatris, and Aravalli hillside shrines), Shri Shwet Siddhi Vinayak Mandir, Hera English School, Milieu Field High School, Rekha Public Sr. Sec. School, Kohinoor Park, and Pashupati Ashutosh Mahadev Mandir. Transitions authentically from heritage pink sandstone and compressed Surajpol/Paharganj mohalla gallis with rehris, tailor boards, cycle repair, and wayside shrines under neem trees, through the Transport Nagar/Agra Road commercial-industrial artery, to the bustling cream/mint-sage residential-retail lanes of Raja Park and Jawahar Nagar."
+      "groundOverrides": [
+        {
+          "id": "z25_surajpol_heritage_sandstone",
+          "surface": "sandstone_pink_paved",
+          "chunks": [
+            "c17_13",
+            "c17_14",
+            "c18_13",
+            "c18_14"
+          ],
+          "note": "Surajpol Bazaar, Rasta Balaji & Galta Road heritage pink-sandstone and paved bazaar aprons (no bare dirt default)."
+        },
+        {
+          "id": "z25_galtaji_aravalli_stone",
+          "surface": "aravalli_quartzite_rock",
+          "chunks": [
+            "c19_13",
+            "c19_14",
+            "c19_15",
+            "c19_16"
+          ],
+          "note": "Galtaji Gorge, Surya Mandir ridge & eastern Aravalli foothills dressed stone terraces and natural quartzite rock."
+        },
+        {
+          "id": "z25_agra_rd_asphalt_corridor",
+          "surface": "asphalt_urban_aggregate",
+          "chunks": [
+            "c17_15",
+            "c18_15"
+          ],
+          "note": "Agra Road NH-21 and Transport Nagar heavy commercial asphalt & concrete yard aprons."
+        },
+        {
+          "id": "z25_raja_park_bapu_nagar_pavers",
+          "surface": "concrete_interlock_paver",
+          "chunks": [
+            "c17_16",
+            "c18_16",
+            "c17_17",
+            "c18_17",
+            "c19_17",
+            "c17_18",
+            "c18_18",
+            "c19_18",
+            "c17_19",
+            "c18_19",
+            "c19_19"
+          ],
+          "note": "Raja Park, Jawahar Nagar, Burmese Colony & Bapu Nagar urban concrete pavers, Kota stone courtyards, and Kohinoor Park turf."
+        }
+      ],
+      "authorNotes": "Part 5 Work Order 20 (P5W20) GTA-6 systemic rebuild of Jaipur Zone Z25 (Southeast Core, Galtaji & Bapu Nagar, 21 chunks c17_13-c19_19). Grounded in real OSM/Overture road centerlines and all 7 landmarks. Fixed 1,069 stale Part-4 variants (G1=0), resolved 5,935 AABB overlaps (G3a=0), seated all 9,093 road slabs using the dual-gate DEM/surface formula (buried/float <=1%, pivotOver10cm=0%), snapped hovering interior_arch ceiling/floor slabs flush onto supporting walls, replaced floating heritage.chhatri.* with grounded 4-pillar handmade_p5w20.heritage.garden_chhatri.a, framed corridors with enclosed 2-storey Jaipur pink havelis and Raja Park shophouses, added Aravalli retaining walls, Kota plazas, warm night streetlights/diyas/signage, and in-situ market, micro_details, and kitchen_bath clusters."
     },
     {
       "id": "z26",
@@ -867,8 +2336,109 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of Zone Z26 (Ajmer Road & Science Park / Bani Park West, Sindhi Colony, Sawai Jai Singh Highway & Jhotwara/Dravyavati corridor). Researched all 25 real OSM road names across the 15 chunks (Sawai Jai Singh Highway, Ram Mandir Road, Bhaskar Marg, Indra Colony, Kali Das Marg, Kabir Marg, Waterworks Road, Jhotwara Road flyover, Jaipur Metro Orange Line u/c, etc.) and both hero landmarks (Bassi ke Baag wale Balaji mandir in c2_16 and Kanvar Kanan Park in c3_14). Built with deliberate per-building architectural variety following the GTA-6 Theme Bible (industrial/workshop & marriage-garden west fringe, 2010s glass-facade + dhaba arterial mix, Civil Lines cream/mint/heritage-pink Bani Park bungalows), full road polyline coverage stitching across z18/z27/z28 borders, interiors in hero landmarks and street-level shops, and zero AABB overlaps."
+      "groundOverrides": [
+        {
+          "chunk": "c0_14",
+          "patches": [
+            {
+              "material": "asphalt_highway",
+              "surface": "Ajmer Road 4-lane & Metro Orange Line corridor"
+            },
+            {
+              "material": "paver_interlock",
+              "surface": "Ajmer Road north/south footpaths & dhaba forecourts"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_14",
+          "patches": [
+            {
+              "material": "asphalt_urban",
+              "surface": "Jhotwara / Ajmer Road arterial corridor & industrial aprons"
+            }
+          ]
+        },
+        {
+          "chunk": "c1_15",
+          "patches": [
+            {
+              "material": "paver_interlock",
+              "surface": "Waterworks Road & Sindhi Colony residential verges"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_14",
+          "patches": [
+            {
+              "material": "kota_stone",
+              "surface": "Science Park West Planetarium civic plaza"
+            },
+            {
+              "material": "paver_interlock",
+              "surface": "Science Park approach footpaths"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_15",
+          "patches": [
+            {
+              "material": "asphalt_urban",
+              "surface": "Sawai Jai Singh Highway & Bani Park West shoulders"
+            }
+          ]
+        },
+        {
+          "chunk": "c2_16",
+          "patches": [
+            {
+              "material": "kota_stone",
+              "surface": "Bassi ke Baag wale Balaji Mandir temple courtyard"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_14",
+          "patches": [
+            {
+              "material": "red_sandstone",
+              "surface": "Kanvar Kanan Park Dholpur sandstone promenades"
+            }
+          ]
+        },
+        {
+          "chunk": "c3_15",
+          "patches": [
+            {
+              "material": "paver_interlock",
+              "surface": "Ram Mandir Road commercial footpaths & retaining verges"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_14",
+          "patches": [
+            {
+              "material": "paver_interlock",
+              "surface": "Ram Mandir Bazaar shophouse streetscape"
+            }
+          ]
+        },
+        {
+          "chunk": "c4_15",
+          "patches": [
+            {
+              "material": "sandstone_retaining",
+              "surface": "Stabilized eastern colony embankment & footpaths"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W21 full rebuild of Zone Z26 (Ajmer Road & Science Park West, 15 chunks c0_14..c4_16). Ground War: eliminated 99.96% road-slab grading failures and all 1,440 G3a overlaps using exact jw-height::grade() terrain-following road elevations, 5m slope-split segments, flush 1.9cm asphalt bridges, painted kerbs, sandstone retaining walls, interlocking concrete paver sidewalks, Kota stone civic/temple plazas (Science Park West & Balaji Mandir), and Dholpur red sandstone park walkways (Kanvar Kanan Park). Replaced fragmented wall stubs with continuous compound walls and lighted gates, added night emissive bazaar signage and dhaba string lights, placed rebuilt Phase-3 Indian vehicles, and dressed 10 in-situ Part-4 vision debt vignettes (market, kitchen_bath, micro_details).",
+      "placements_total": 26591,
+      "distinct_refs": 409
     },
     {
       "id": "z27",
@@ -902,8 +2472,384 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 rebuild of Jaipur Zone Z27 spanning three distinct urban registers from west to east: Bani Park / Civil Lines / Khasa Kothi shaded colonial bungalow avenues (c5_14..c6_16), the 1970s-90s institutional and office spine along Station Road, Pareek College Road, Banasthali Marg, and Sansar Chandra Road (c7_14..c8_16), and the dense Chandpole / Ganga Jamuna / Topkhana Desh old-quarter galis (c9_14..c9_16). Grounded in real chunk road polylines, theme-bible district palettes, five custom hero landmark compositions (Meera Hospital, SSG Pareek PG College, St. Andrew's Church, Chandpole Hanumanji, Shri Bhande Hanuman Ji Maharaj Ka Mandir) with street-visible interiors, and border-stitched centerlines across all seven neighboring zones."
+      "groundOverrides": [
+        {
+          "chunk": "c5_14",
+          "patches": [
+            {
+              "surface": "paver_concrete",
+              "rect": [
+                -1980.0,
+                1620.0,
+                -1620.0,
+                1980.0
+              ],
+              "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1920.0,
+                1680.0,
+                -1680.0,
+                1920.0
+              ],
+              "why": "Secondary civic/plaza paving in c5_14"
+            }
+          ]
+        },
+        {
+          "chunk": "c5_15",
+          "patches": [
+            {
+              "surface": "paver_concrete",
+              "rect": [
+                -1980.0,
+                2020.0,
+                -1620.0,
+                2380.0
+              ],
+              "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1920.0,
+                2080.0,
+                -1680.0,
+                2320.0
+              ],
+              "why": "Secondary civic/plaza paving in c5_15"
+            }
+          ]
+        },
+        {
+          "chunk": "c5_16",
+          "patches": [
+            {
+              "surface": "paver_concrete",
+              "rect": [
+                -1980.0,
+                2420.0,
+                -1620.0,
+                2780.0
+              ],
+              "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1920.0,
+                2480.0,
+                -1680.0,
+                2720.0
+              ],
+              "why": "Secondary civic/plaza paving in c5_16"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_14",
+          "patches": [
+            {
+              "surface": "paver_concrete",
+              "rect": [
+                -1580.0,
+                1620.0,
+                -1220.0,
+                1980.0
+              ],
+              "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1520.0,
+                1680.0,
+                -1280.0,
+                1920.0
+              ],
+              "why": "Secondary civic/plaza paving in c6_14"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_15",
+          "patches": [
+            {
+              "surface": "paver_concrete",
+              "rect": [
+                -1580.0,
+                2020.0,
+                -1220.0,
+                2380.0
+              ],
+              "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1520.0,
+                2080.0,
+                -1280.0,
+                2320.0
+              ],
+              "why": "Secondary civic/plaza paving in c6_15"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_16",
+          "patches": [
+            {
+              "surface": "paver_concrete",
+              "rect": [
+                -1580.0,
+                2420.0,
+                -1220.0,
+                2780.0
+              ],
+              "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1520.0,
+                2480.0,
+                -1280.0,
+                2720.0
+              ],
+              "why": "Secondary civic/plaza paving in c6_16"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_14",
+          "patches": [
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -1180.0,
+                1620.0,
+                -820.0,
+                1980.0
+              ],
+              "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1120.0,
+                1680.0,
+                -880.0,
+                1920.0
+              ],
+              "why": "Secondary civic/plaza paving in c7_14"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_15",
+          "patches": [
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -1180.0,
+                2020.0,
+                -820.0,
+                2380.0
+              ],
+              "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1120.0,
+                2080.0,
+                -880.0,
+                2320.0
+              ],
+              "why": "Secondary civic/plaza paving in c7_15"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_16",
+          "patches": [
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -1180.0,
+                2420.0,
+                -820.0,
+                2780.0
+              ],
+              "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -1120.0,
+                2480.0,
+                -880.0,
+                2720.0
+              ],
+              "why": "Secondary civic/plaza paving in c7_16"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_14",
+          "patches": [
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -780.0,
+                1620.0,
+                -420.0,
+                1980.0
+              ],
+              "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -720.0,
+                1680.0,
+                -480.0,
+                1920.0
+              ],
+              "why": "Secondary civic/plaza paving in c8_14"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_15",
+          "patches": [
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -780.0,
+                2020.0,
+                -420.0,
+                2380.0
+              ],
+              "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -720.0,
+                2080.0,
+                -480.0,
+                2320.0
+              ],
+              "why": "Secondary civic/plaza paving in c8_15"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_16",
+          "patches": [
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -780.0,
+                2420.0,
+                -420.0,
+                2780.0
+              ],
+              "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+            },
+            {
+              "surface": "kota_stone",
+              "rect": [
+                -720.0,
+                2480.0,
+                -480.0,
+                2720.0
+              ],
+              "why": "Secondary civic/plaza paving in c8_16"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_14",
+          "patches": [
+            {
+              "surface": "sandstone_cobble",
+              "rect": [
+                -380.0,
+                1620.0,
+                -20.0,
+                1980.0
+              ],
+              "why": "Chandpole / Ganga Jamuna / Topkhana Desh sandstone bazaar lanes and stepped chabutra plinths"
+            },
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -320.0,
+                1680.0,
+                -80.0,
+                1920.0
+              ],
+              "why": "Secondary civic/plaza paving in c9_14"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_15",
+          "patches": [
+            {
+              "surface": "sandstone_cobble",
+              "rect": [
+                -380.0,
+                2020.0,
+                -20.0,
+                2380.0
+              ],
+              "why": "Chandpole / Ganga Jamuna / Topkhana Desh sandstone bazaar lanes and stepped chabutra plinths"
+            },
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -320.0,
+                2080.0,
+                -80.0,
+                2320.0
+              ],
+              "why": "Secondary civic/plaza paving in c9_15"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_16",
+          "patches": [
+            {
+              "surface": "sandstone_cobble",
+              "rect": [
+                -380.0,
+                2420.0,
+                -20.0,
+                2780.0
+              ],
+              "why": "Chandpole / Ganga Jamuna / Topkhana Desh sandstone bazaar lanes and stepped chabutra plinths"
+            },
+            {
+              "surface": "asphalt_worn",
+              "rect": [
+                -320.0,
+                2480.0,
+                -80.0,
+                2720.0
+              ],
+              "why": "Secondary civic/plaza paving in c9_16"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W22 full rebuild of Jaipur Zone Z27 (Ganga Jamuna & C-Scheme South) across three urban registers: Bani Park / Civil Lines / Khasa Kothi bungalows (c5_14..c6_16), Station Road / Pareek College / Sansar Chandra Rd institutional-commercial spine (c7_14..c8_16), and Chandpole / Ganga Jamuna / Topkhana Desh old-quarter galis (c9_14..c9_16). All 15 chunks rebuilt with 4-walled handmade_p5w22 buildings on real Overture footprints, 5 custom hero landmarks on Kota plazas, slope-split 5m terrain-following road slabs (0% buried/floating midpoints & roots), 18 staged kitchen_bath/micro_details/market in-situ vignettes, and surface-material groundOverrides eliminating dirt-as-default."
     },
     {
       "id": "z28",
@@ -938,7 +2884,7 @@
         "props": true
       },
       "groundOverrides": [],
-      "authorNotes": "Hand-crafted 1:1 remake of Z28 (Jaipur Junction South & Bhankrota) across all 15 chunks (c0_17..c4_19), grounded in the real OSM/Overture road network (Station Approach, Ram Mandir Road, Kabir Marg, Kailash Marg, Hasanpura Road, Sirsi Road, Jacob Road) and landmarks (Jaipur Railway Station in c1_17 and Silver Leaf School in c4_18). Built to the GTA-6 Theme Bible (75% warm mineral base, 15% weathered neutrals, <=10% jewel accents) with distinct sub-zone craft for the chaotic Station Approach plaza (auto stands, chai/poha row, SBI ATM cluster, porter rests, overbridge/platform edge), dense Khatipura/Hasanpura mixed residential galis, Sirsi Road commercial spine, Jacob Road civic compounds, and Bhankrota's plotted fringe and remaining fields."
+      "authorNotes": "Part 5 W23 Pass 2 GTA-6 rebuild of Z28 (Jaipur Junction South & Bhankrota) across all 15 chunks (c0_17..c4_19), 10,294 placements with 0 qa_zones errors and <=0.07% road buried/float grade. Authored 24 bespoke Rajasthani architectural recipes in handmade_p5w23 (including 6 monumental hero showstoppers: 5-arch 3-chhatri Junction Concourse, steel cross-braced Foot-Over-Bridge truss, 4F Heritage Palace Hotel with jharokha bays & twin chhatris, Silver Leaf School Gate Arch, pink-sandstone Chauraha Clock Pillar, and Covered Bus Stands) with kangura crenellations, sandstone pilasters, balconies, chhajjas, lit signage, rooftop clutter, both-sides Kota/paver footpaths, dense shade trees, Indian vehicles, bazaar life, and Part-4 closeup vignettes."
     },
     {
       "id": "z29",
@@ -972,8 +2918,314 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Handmade 1:1 remake of z29 (15 chunks, c5_17..c9_19, 3,691 procedural footprints) grounded in the real OSM street network (Mirza Ismail Road, Chameliwala Market, Ajmer Road, Hasanpura Road, Station Road, Sardar Patel Road, Ashok Marg, Ahinsa Circle, Prithviraj Road) and all five zone landmarks (Amrapali Museum, Real Connect Church, Full Gospel Church, Sagar Lake, Sevyam - Dr BRC Hospital Jaipur), infused with Sanganer artisan-industrial craft texture (block-print drying lines, 200L dye drums, paper/textile workshop lanes, cargo godowns, transit hotels, and tank ghat culture) following the GTA-6 Theme Bible palette and dust ladder."
+      "groundOverrides": [
+        {
+          "chunk": "c5_17",
+          "patches": [
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -2000,
+                2800,
+                -1600,
+                3000
+              ],
+              "note": "Station Road & Sanganer West arterial roadbed"
+            },
+            {
+              "surface": "kota_stone",
+              "bounds": [
+                -2000,
+                3000,
+                -1600,
+                3200
+              ],
+              "note": "Sanganer West Chhipa workshop lanes & courtyards"
+            }
+          ]
+        },
+        {
+          "chunk": "c5_18",
+          "patches": [
+            {
+              "surface": "kota_stone",
+              "bounds": [
+                -2000,
+                3200,
+                -1600,
+                3600
+              ],
+              "note": "Hasanpura & Sanganer block-print dye-house drainage aprons"
+            }
+          ]
+        },
+        {
+          "chunk": "c5_19",
+          "patches": [
+            {
+              "surface": "kota_stone",
+              "bounds": [
+                -2000,
+                3600,
+                -1800,
+                4000
+              ],
+              "note": "Sanganer South Kagzi paper mill drying yards"
+            },
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -1800,
+                3600,
+                -1600,
+                4000
+              ],
+              "note": "Airport South west feeder corridor"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_17",
+          "patches": [
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -1600,
+                2800,
+                -1200,
+                3020
+              ],
+              "note": "Ajmer Road & Chameliwala link roadbed"
+            },
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -1600,
+                3020,
+                -1200,
+                3200
+              ],
+              "note": "Chameliwala Craft Bazaar sandstone forecourts"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_18",
+          "patches": [
+            {
+              "surface": "kota_stone",
+              "bounds": [
+                -1600,
+                3200,
+                -1200,
+                3600
+              ],
+              "note": "Kagzi handmade paper courtyards & textile lanes"
+            }
+          ]
+        },
+        {
+          "chunk": "c6_19",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -1400,
+                3650,
+                -1300,
+                3760
+              ],
+              "note": "Sevyam Dr BRC Hospital campus forecourt"
+            },
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -1600,
+                3840,
+                -1200,
+                4000
+              ],
+              "note": "Airport South approach corridor & gantry roadbed"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_17",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -1200,
+                2800,
+                -800,
+                3050
+              ],
+              "note": "MI Road heritage pink arcade pedestrian promenade"
+            },
+            {
+              "surface": "concrete_paver",
+              "bounds": [
+                -1200,
+                3050,
+                -800,
+                3200
+              ],
+              "note": "MI Road south bazaar service lanes"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_18",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -1040,
+                3500,
+                -945,
+                3600
+              ],
+              "note": "Sagar Lake Ghat stepped sandstone kund promenade"
+            },
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -960,
+                3310,
+                -880,
+                3390
+              ],
+              "note": "Real Connect Church Mission Compound courtyard"
+            }
+          ]
+        },
+        {
+          "chunk": "c7_19",
+          "patches": [
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -1200,
+                3820,
+                -800,
+                4000
+              ],
+              "note": "Airport South central approach arterial"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_17",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -800,
+                2800,
+                -400,
+                3060
+              ],
+              "note": "Chameliwala Market & MI Road sandstone arcade frontage"
+            },
+            {
+              "surface": "concrete_paver",
+              "bounds": [
+                -800,
+                3060,
+                -400,
+                3200
+              ],
+              "note": "C-Scheme north bazaar lanes"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_18",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -660,
+                3220,
+                -570,
+                3320
+              ],
+              "note": "Amrapali Museum K-14/B Ashok Marg ceremonial sandstone plaza"
+            }
+          ]
+        },
+        {
+          "chunk": "c8_19",
+          "patches": [
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -800,
+                3820,
+                -400,
+                4000
+              ],
+              "note": "Airport South east feeder roadbed"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_17",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -120,
+                3100,
+                -10,
+                3200
+              ],
+              "note": "Full Gospel Church sandstone sanctuary forecourt"
+            },
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -400,
+                2800,
+                0,
+                3020
+              ],
+              "note": "MI Road east commercial corridor"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_18",
+          "patches": [
+            {
+              "surface": "sandstone_dressed",
+              "bounds": [
+                -260,
+                3180,
+                -140,
+                3300
+              ],
+              "note": "Ahinsa Circle heritage roundabout chhatri plaza"
+            }
+          ]
+        },
+        {
+          "chunk": "c9_19",
+          "patches": [
+            {
+              "surface": "asphalt_urban",
+              "bounds": [
+                -400,
+                3820,
+                0,
+                4000
+              ],
+              "note": "Airport South SE perimeter roadbed"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W24 full rebuild of z29 (Sanganer & Airport South, 15 chunks c5_17..c9_19): eliminated all 1,971 V0.20->Part-4 variant errors and 3,414 AABB overlap errors; re-graded every road slab and root placement to dual heightAt/groundMeshHeightAt compliance (0 buried centers, 0 wholly buried, 0 floating centers, 0 buried/floating roots); authored and deployed 6 bespoke handmade_p5w24 Sanganer craft (Chhipa block-print tables, Kagzi cotton-rag paper drying racks, brick indigo/madder dye vats) and Airport South (illuminated directional gantries, precast perimeter security fences, dual-arm LED corridor masts) recipes; deployed 200+ grounded micro_details across all 15 chunks (was 0); and replaced default bare dirt with surface-appropriate groundOverrides (asphalt, concrete pavers, Kota stone, dressed sandstone) while preserving all 5 hero landmarks and real OSM street grounding."
     },
     {
       "id": "z30",
@@ -999,8 +3251,39 @@
         "streetLights": true,
         "props": true
       },
-      "groundOverrides": [],
-      "authorNotes": "Hand-crafted 1:1 civic showpiece of southern C-Scheme, Statue Circle, Central Park, Sawai Mansingh (Tonk) Road South, Surya Hospitals, Anandpuri Park, and Adarsh Nagar. Grounded in Overture road names (Bhagwandas Rd, Prithviraj Rd, Mahavir Marg, Hospital Rd, Sawai Mansingh Rd, Moti Doongri Rd, Bhag Singh Rd, Adarsh Nagar Marg) and the GTA-6 theme bible: calm Civil Lines cream/mint-sage bungalows and clean glass commercial showrooms in c10_19-c13_19 transitioning to Jaipur pink/faded-salmon/ochre mixed-use residences in c14_19-c16_19, anchored by custom handmade_z30 Statue Circle and Central Park hero monuments."
+      "groundOverrides": [
+        {
+          "chunk": "c10_19",
+          "patches": [
+            {
+              "area": "statue_circle_plaza",
+              "material": "kota_stone_pavers",
+              "note": "Physical handmade_p5w25.plaza.kota_promenade.a ring + uplight ring"
+            }
+          ]
+        },
+        {
+          "chunk": "c11_19",
+          "patches": [
+            {
+              "area": "central_park_west",
+              "material": "emerald_lawn_turf",
+              "note": "Physical handmade_p5w25.park.emerald_lawn_pad.a + terracotta jogging track"
+            }
+          ]
+        },
+        {
+          "chunk": "c12_19",
+          "patches": [
+            {
+              "area": "central_park_east_tonk_spine",
+              "material": "emerald_lawn_and_asphalt",
+              "note": "Central Park lawns + Tonk Road South 4-lane asphalt with kerbs"
+            }
+          ]
+        }
+      ],
+      "authorNotes": "Part 5 W25 Rebuild (GTA-6 civic garden & commercial spine bar): Full 7-chunk ground-war and architectural polish across c10_19-c16_19. Resolved all 1,804 baseline QA errors (1,076 G1 invalid variants + 728 G3a overlaps -> 0 errors). Snapped all 2,613 road slabs and 3,476 non-road roots to exact jw-height rendered mesh (Bmid 2.42%->0.00%, Fmid 3.16%->0.08%, Ball 4->0, rootB 81->0, rootF 8->1). Added 444 continuous compound walls & gates, 226 bespoke handmade_p5w25 showcase placements (Statue Circle uplight ring & Kota promenade, Central Park emerald lawn pads, terracotta jogging track & civic gate arches, Tonk Road neon totems, C-Scheme 6m compound walls), 32 extra heritage/boulevard night lamps, and 16 Part-4 in-situ debt verification props (kitchen_bath, micro_details, market)."
     },
     {
       "id": "z_vibes",
