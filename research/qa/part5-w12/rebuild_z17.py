@@ -295,7 +295,7 @@ def place_hero_ensembles(ci, cj, hf, placements, grid, meta):
         cx, cz = 3432.0, 223.0
         try_place(placements, grid, meta, hf, "handmade_p5w12.ground.kota_plaza_6x6.a", cx, cz, 30.0, 1.0, "kota_sandstone", "new",
                   "Rishi Galav ridge lookout Kota stone terrace apron")
-        try_place(placements, grid, meta, hf, "heritage.chhatri.baradari.a", cx + 2.0, cz + 1.0, 30.0, 1.0, None, "new",
+        try_place(placements, grid, meta, hf, "handmade_p5w12.bldg.hanuman_mandap.a", cx + 2.0, cz + 1.0, 30.0, 1.0, "sandstone_ochre", "new",
                   "Aravalli ridge sandstone baradari chhatri overlooking Rishi Galav Nagar")
         try_place(placements, grid, meta, hf, "lights.festive.diya.stand.a", cx - 2.0, cz - 1.0, 0.0, 1.0, None, "new",
                   "Warm brass diya stand at Rishi Galav ridge lookout chhatri")
@@ -327,7 +327,7 @@ def place_hero_ensembles(ci, cj, hf, placements, grid, meta):
         cx, cz = 3745.0, 225.0
         try_place(placements, grid, meta, hf, "handmade_p5w12.ground.kota_plaza_6x6.a", cx, cz, 0.0, 1.0, "kota_green", "new",
                   "Aravalli summit viewpoint terrace for Galta ridge chhatri")
-        try_place(placements, grid, meta, hf, "heritage.chhatri.baradari.a", cx, cz - 8.5, 0.0, 1.0, None, "new",
+        try_place(placements, grid, meta, hf, "handmade_p5w12.bldg.hanuman_mandap.a", cx, cz - 8.5, 0.0, 1.0, "sandstone_ochre", "new",
                   "Summit sandstone baradari chhatri overlooking Galta ridge and Agra Road")
         try_place(placements, grid, meta, hf, "handmade_p5w12.ground.retaining_wall_6m.a", cx, cz + 6.5, 0.0, 1.0, "aravalli_rubble", "new",
                   "Ridge retaining wall stabilizing summit chhatri terrace")

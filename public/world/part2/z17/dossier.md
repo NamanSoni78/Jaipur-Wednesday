@@ -162,3 +162,13 @@ Covering `x ∈ [3600, 4000]` and `z ∈ [800, 1200]` (`75.1–138.8 m` elevatio
 - **West border (`x = 2800`, neighbor `z16` Bani Park & Subhash Chowk):** Arterial feeders and residential gali lanes in `c17_10`, `c17_11`, and `c17_12` stitch cleanly within `2.0 m` of `x = 2800` without overhanging into `z16`.
 - **South border (`z = 1200`, neighbors `z22` MI Road & Ram Niwas East / `z25` Southeast Core, Galtaji & Bapu Nagar):** All trunk carriageway arms of Jamwa Ramgarh Road / Agra Road connector (`c17_12`, `c18_12`, `c19_12`) and both Galtaji South pedestrian climb paths (`rd87`, `rd88` in `c19_12`) terminate cleanly within `0.11–1.72 m` of `z = 1200` for seamless continuation into `z25`.
 - **East border (`x = 4000`, eastern Aravalli ridge edge):** Natural hillside forest, boulders, and ashram walls stay strictly inside `x <= 3999`.
+
+
+---
+
+## Part 5 — W12 Rebuild & Look Bible (Galtaji South & Agra Road)
+
+### Architectural Palette & Material Strategy (`handmade_p5w12`)
+- **6-Variant Jaipur Facade System**: All `handmade_p5w12` building recipes (`mohalla_house_1f`, `mohalla_house_2f`, `mohalla_shop_1f`, `pilgrim_lodge_2f`, `dharamshala_3f`, `auto_workshop_bay`, `galta_gate_arch`, `hanuman_mandap`) place neutral warm lime plaster (`walls_gates/plaster_chuna_white_a`, `#ffffff`) at `materials[0]` so the engine's per-instance tinting (`surfaceTable.ts`) renders 6 distinct Jaipur palettes: `jaipur_pink` (`#d4836d`), `sandstone_ochre` (`#d9b179`), `chuna_cream` (`#ece2cf`), `terracotta_rose` (`#c86d59`), `jaipur_blue_wash` (`#9ab6c9`), and `mint_lime` (`#b8cdb9`), anchored on dark basalt plinths with projecting sandstone chhajjas and saffron/crimson bazaar awnings.
+- **LOD1 Structural Integrity**: `prasad_kiosk.a` uses solid enclosed teak back/side walls and `hanuman_mandap.a` uses sturdy `0.48×2.76×0.48 m` sandstone square corner piers preserved explicitly in `lod1` and `lod2` so roofs never float at low-tier LODs. Both Aravalli ridge chhatris (`c18_10` lookout, `c19_10` summit) use `hanuman_mandap.a` (`sandstone_ochre`) on retaining terraces.
+- **Ground & Road Alignment**: Parallel Agra Road / SH-55 carriageways use `2l_7m_10m_no_kerb` / `2l_7m_5m_dashed` (5 m on diagonals `|sin(2θ)| > 0.35`) with along-road dual-ground nudging (`Bmid = 0.00%`, `Fmid = 0.30%`, `G4 = 0` errors / `0` warnings). Temple courtyards use slope-hugging `handmade_p5w12.ground.kota_plaza_6x6.a` (`0.14 m` thickness).
