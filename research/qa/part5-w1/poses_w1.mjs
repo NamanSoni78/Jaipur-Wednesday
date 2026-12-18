@@ -1,0 +1,72 @@
+// Part 5 Work Order 1 (W1) — 56 grounded camera poses across z01 (25 chunks) & z09 (15 chunks)
+export const BASE_POSES = [
+  // === z01: Nahargarh West Wilds (24 poses) ===
+  { id: "z01_c4_4_papad_hanuman_trail", zone: "z01", chunk: "c4_4", x: -2166, z: -2086, alt: 4.5, heading: 45, pitch: -8, before: true, note: "Papad ke Hanumanji trailhead & sandstone plinth" },
+  { id: "z01_c4_0_mayla_bagh_chowki", zone: "z01", chunk: "c4_0", x: -2110, z: -3805, alt: 5.0, heading: 55, pitch: -8, before: true, note: "Naka Mayla Bagh forest chowki & off-grid solar" },
+  { id: "z01_c0_4_beed_papad_gate", zone: "z01", chunk: "c0_4", x: -3915, z: -2098, alt: 4.5, heading: 310, pitch: -7, before: true, note: "Beed Papad safari gate & stone embankment" },
+  { id: "z01_c2_0_west_bastion_ridge", zone: "z01", chunk: "c2_0", x: -2825, z: -3895, alt: 6.5, heading: 60, pitch: -10, before: true, note: "Aravalli north ridge bastion & quartzite outcrop" },
+  { id: "z01_c3_2_escarpment_road", zone: "z01", chunk: "c3_2", x: -2685, z: -3035, alt: 4.0, heading: 40, pitch: -9, before: true, note: "Nahargarh west escarpment road grade & shoulder" },
+  { id: "z01_c1_2_west_forest_track", zone: "z01", chunk: "c1_2", x: -3348, z: -2875, alt: 3.8, heading: 50, pitch: -8, before: true, note: "Western forest track burial fix & scree talus" },
+
+  { id: "z01_c0_0_nw_wilds_overview", zone: "z01", chunk: "c0_0", x: -3920, z: -3720, alt: 14.0, heading: 125, pitch: -14, note: "NW Aravalli scrub & quartzite skyline" },
+  { id: "z01_c0_1_west_gravel_curve", zone: "z01", chunk: "c0_1", x: -3912, z: -3358, alt: 3.5, heading: 50, pitch: -7, note: "c0_1 gravel shoulder road settle" },
+  { id: "z01_c0_2_west_trail_ridge", zone: "z01", chunk: "c0_2", x: -3692, z: -2920, alt: 4.0, heading: 45, pitch: -8, note: "c0_2 Aravalli ridge trail & bushes" },
+  { id: "z01_c0_3_valley_track", zone: "z01", chunk: "c0_3", x: -3910, z: -2770, alt: 4.0, heading: 35, pitch: -8, note: "c0_3 valley gravel road" },
+  { id: "z01_c1_0_high_scrub", zone: "z01", chunk: "c1_0", x: -3430, z: -3705, alt: 12.0, heading: 110, pitch: -12, note: "c1_0 northern ridge scrub & rocks" },
+  { id: "z01_c1_1_stone_pitching", zone: "z01", chunk: "c1_1", x: -3462, z: -3485, alt: 4.5, heading: 45, pitch: -9, note: "c1_1 stone pitching embankment & quartzite" },
+  { id: "z01_c1_3_retaining_slope", zone: "z01", chunk: "c1_3", x: -3560, z: -2605, alt: 5.0, heading: 40, pitch: -9, note: "c1_3 dry-stone retaining wall & slope" },
+  { id: "z01_c1_4_foothill_scrub", zone: "z01", chunk: "c1_4", x: -3528, z: -2330, alt: 6.0, heading: 70, pitch: -10, note: "c1_4 foothill transition toward Sikar Rd" },
+  { id: "z01_c2_1_sheesham_ridge", zone: "z01", chunk: "c2_1", x: -3185, z: -3515, alt: 10.0, heading: 95, pitch: -12, note: "c2_1 sheesham ridge looking east" },
+  { id: "z01_c2_2_mid_wilds_road", zone: "z01", chunk: "c2_2", x: -3115, z: -2855, alt: 4.0, heading: 45, pitch: -8, note: "c2_2 mid-wilds gravel road" },
+  { id: "z01_c2_3_scree_corridor", zone: "z01", chunk: "c2_3", x: -2950, z: -2590, alt: 8.5, heading: 50, pitch: -4, note: "c2_3 scree corridor road" },
+  { id: "z01_c2_4_south_wilds_lane", zone: "z01", chunk: "c2_4", x: -2815, z: -2065, alt: 4.0, heading: 55, pitch: -8, note: "c2_4 southern wilds lane approaching z09" },
+  { id: "z01_c3_0_north_pass", zone: "z01", chunk: "c3_0", x: -2465, z: -3818, alt: 5.0, heading: 55, pitch: -8, note: "c3_0 high ridge road pass" },
+  { id: "z01_c3_1_fort_approach_west", zone: "z01", chunk: "c3_1", x: -2575, z: -3452, alt: 6.0, heading: 60, pitch: -9, note: "c3_1 Nahargarh western fort approach" },
+  { id: "z01_c3_3_ravine_track", zone: "z01", chunk: "c3_3", x: -2735, z: -2618, alt: 4.5, heading: 45, pitch: -8, note: "c3_3 ravine gravel track" },
+  { id: "z01_c3_4_temple_approach", zone: "z01", chunk: "c3_4", x: -2595, z: -2245, alt: 4.5, heading: 75, pitch: -8, note: "c3_4 approach to Papad Hanuman valley" },
+  { id: "z01_c4_1_escarpment_east", zone: "z01", chunk: "c4_1", x: -2050, z: -3478, alt: 8.0, heading: 35, pitch: -11, note: "c4_1 eastern escarpment skyline" },
+  { id: "z01_c4_2_c4_3_ridge_skyline", zone: "z01", chunk: "c4_2", x: -2155, z: -2650, alt: 14.0, heading: 135, pitch: -12, note: "c4_2/c4_3 elevated skyline looking SE to Jaipur" },
+
+  // === z09: Sikar Road Industrial West (22 poses) ===
+  { id: "z09_c0_6_depot_corridor", zone: "z09", chunk: "c0_6", x: -3758, z: -1422, alt: 4.2, heading: 45, pitch: -7, before: true, note: "c0_6 Sikar Rd industrial godowns & concrete aprons" },
+  { id: "z09_c0_7_factory_lane", zone: "z09", chunk: "c0_7", x: -3742, z: -1065, alt: 4.2, heading: 40, pitch: -7, before: true, note: "c0_7 full-walled factory blocks & compound walls" },
+  { id: "z09_c1_6_sikar_arterial", zone: "z09", chunk: "c1_6", x: -3495, z: -1525, alt: 4.5, heading: 45, pitch: -7, before: true, note: "c1_6 Sikar Rd 2-lane arterial, workshops & floodlights" },
+  { id: "z09_c1_7_transport_hub", zone: "z09", chunk: "c1_7", x: -3420, z: -1028, alt: 4.5, heading: 50, pitch: -7, before: true, note: "c1_7 Transport Nagar yards, gates & godowns" },
+  { id: "z09_c3_7_walled_industrial", zone: "z09", chunk: "c3_7", x: -2505, z: -1155, alt: 4.2, heading: 50, pitch: -7, before: true, note: "c3_7 walled 4m drain lane & factory blocks" },
+  { id: "z09_c4_7_worker_colony_street", zone: "z09", chunk: "c4_7", x: -2198, z: -856, alt: 4.2, heading: 45, pitch: -7, before: true, note: "c4_7 worker colony pucca houses & street corridor" },
+
+  { id: "z09_c0_5_north_industrial_edge", zone: "z09", chunk: "c0_5", x: -3975.0, z: -1865.0, alt: 10.0, heading: 120, pitch: -10, note: "c0_5 industrial transition from Beed Papad" },
+  { id: "z09_c0_6_elevated_yards", zone: "z09", chunk: "c0_6", x: -3780, z: -1460, alt: 18.0, heading: 50, pitch: -18, note: "c0_6 elevated overview of godown yards & roofs" },
+  { id: "z09_c0_7_south_depot_gate", zone: "z09", chunk: "c0_7", x: -3680, z: -990, alt: 4.0, heading: 300, pitch: -6, note: "c0_7 depot gate piers & compound wall" },
+  { id: "z09_c1_5_north_workshops", zone: "z09", chunk: "c1_5", x: -3405, z: -1728, alt: 4.5, heading: 45, pitch: -8, note: "c1_5 northern workshop bays" },
+  { id: "z09_c1_6_elevated_arterial", zone: "z09", chunk: "c1_6", x: -3520, z: -1560, alt: 20.0, heading: 55, pitch: -18, note: "c1_6 elevated Sikar Road industrial skyline" },
+  { id: "z09_c1_7_south_warehouses", zone: "z09", chunk: "c1_7", x: -3350, z: -960, alt: 4.5, heading: 230, pitch: -7, note: "c1_7 southern warehouse frontage" },
+  { id: "z09_c2_5_foothill_scrub_seam", zone: "z09", chunk: "c2_5", x: -3170, z: -1980, alt: 6.0, heading: 140, pitch: -10, note: "c2_5 z01/z09 seam road & hills" },
+  { id: "z09_c2_6_weighbridge_yard", zone: "z09", chunk: "c2_6", x: -2932, z: -1295, alt: 4.5, heading: 45, pitch: -7, note: "c2_6 truck weighbridge canopy & yard" },
+  { id: "z09_c2_7_drain_lane", zone: "z09", chunk: "c2_7", x: -2952, z: -1182, alt: 4.0, heading: 45, pitch: -7, note: "c2_7 walled drain lane & workshops" },
+  { id: "z09_c3_5_east_depot_road", zone: "z09", chunk: "c3_5", x: -2565, z: -1945, alt: 4.5, heading: 120, pitch: -8, note: "c3_5 eastern depot road & wall" },
+  { id: "z09_c3_6_connector_road", zone: "z09", chunk: "c3_6", x: -2618, z: -1438, alt: 4.5, heading: 45, pitch: -8, note: "c3_6 gravel connector corridor" },
+  { id: "z09_c3_7_elevated_cluster", zone: "z09", chunk: "c3_7", x: -2540, z: -1200, alt: 18.0, heading: 60, pitch: -17, note: "c3_7 elevated industrial cluster" },
+  { id: "z09_c4_5_east_transition", zone: "z09", chunk: "c4_5", x: -2362, z: -1728, alt: 4.5, heading: 45, pitch: -7, note: "c4_5 eastern service road & workshops" },
+  { id: "z09_c4_6_colony_approach", zone: "z09", chunk: "c4_6", x: -2232, z: -1575, alt: 4.5, heading: 45, pitch: -7, note: "c4_6 service road approaching colony" },
+  { id: "z09_c4_7_colony_elevated", zone: "z09", chunk: "c4_7", x: -2240, z: -910, alt: 22.0, heading: 55, pitch: -18, note: "c4_7 worker colony skyline overview" },
+  { id: "z09_c4_7_colony_seam_east", zone: "z09", chunk: "c4_7", x: -2060, z: -920, alt: 5.0, heading: 300, pitch: -8, note: "c4_7 eastern colony houses near z10 seam" },
+
+  // === Part-4 Under-Verified Category In-Situ Closeups (10 poses) ===
+  { id: "p4_c4_4_matka_pyau", zone: "z01", chunk: "c4_4", x: -2186.0, z: -2209.5, alt: 2.2, heading: 55, pitch: -14, note: "Part-4 debt closeup: kitchen_bath matka stand at Papad Hanuman" },
+  { id: "p4_c4_4_prasad_thela", zone: "z01", chunk: "c4_4", x: -2183, z: -2190, alt: 2.2, heading: 120, pitch: -14, note: "Part-4 debt closeup: market fruit thela at Papad Hanuman" },
+  { id: "p4_c4_4_gali_utility", zone: "z01", chunk: "c4_4", x: -2218, z: -2188, alt: 2.2, heading: 40, pitch: -12, note: "Part-4 debt closeup: micro_details gali utility wall" },
+  { id: "p4_c0_6_bori_stack", zone: "z09", chunk: "c0_6", x: -3732.0, z: -1404.9, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: market bori sack stack in depot" },
+  { id: "p4_c0_7_jugaad_electric", zone: "z09", chunk: "c0_7", x: -3733.0, z: -1047.5, alt: 2.4, heading: 215, pitch: -12, note: "Part-4 debt closeup: micro_details jugaad electric corner" },
+  { id: "p4_c1_6_chai_tapri", zone: "z09", chunk: "c1_6", x: -3472.1, z: -1511.8, alt: 2.4, heading: 225, pitch: -13, note: "Part-4 debt closeup: market chai tapri at Sikar Rd chowk" },
+  { id: "p4_c1_7_dhaba_bhatti", zone: "z09", chunk: "c1_7", x: -3396, z: -1005, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: kitchen_bath commercial gas bhatti" },
+  { id: "p4_c2_6_depot_matka", zone: "z09", chunk: "c2_6", x: -2908, z: -1272, alt: 2.4, heading: 220, pitch: -14, note: "Part-4 debt closeup: kitchen_bath depot water matka" },
+  { id: "p4_c3_7_drain_decay", zone: "z09", chunk: "c3_7", x: -2487.5, z: -1138.0, alt: 3.2, heading: 210, pitch: -17, note: "Part-4 debt closeup: micro_details pavement drain decay (pulled back clear of wall)" },
+  { id: "p4_c4_7_colony_tapri", zone: "z09", chunk: "c4_7", x: -2180.5, z: -784.5, alt: 3.0, heading: 145, pitch: -15, note: "Part-4 debt closeup: market chai tapri in worker colony (clear south-east angle)" },
+];
+
+export const TODS = [
+  { name: "noon", t: "12.5" },
+  { name: "golden", t: "17.4" },
+  { name: "night", t: "22.0" },
+];

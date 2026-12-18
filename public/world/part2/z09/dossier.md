@@ -179,3 +179,8 @@ road polylines and chunk borders in the source data. Classification:
 
 - `b98` (c1_6, 5.7x5.3 m, 1F) @ (-3454, -1249): real road centerline (class-5 carriageway) passes through the plot — road precedence
 </details>
+## Part 5 W1 Rebuild & Look Bible
+- **Rebuilt by**: Part 5 Work Order 1 (`part5/w1`)
+- **Look Bible (Sikar Road Industrial West)**: Full-walled corrugated-tin and lime-plaster godowns (`godown_shed.a`), 2-bay sawtooth-roof factories (`factory_bay.a`), 2-story transport dispatch offices (`transport_office.a`), fabrication workshops (`workshop_bay.a`), and G+1 pucca worker colony houses & corner rowshops (`worker_house_g2.a`, `worker_rowshop.a` in `c4_7`).
+- **Ground & Lighting**: Bare dirt replaced with poured `concrete_apron.a` yards, `compound_wall.a` perimeters, `depot_gate_pier.a` entries, `weighbridge_canopy.a` (`c2_6`), `road_kerb_shoulder.a`, and 11.5m twin-head `sodium_floodmast.a` towers producing warm golden-amber night pools.
+- **Ground & QA**: Dual-constraint settling (`jw-height` 400m/51-grid + bilinear `heightAt`), 100% G1 variant repair, 100% G2 building coverage (upgrading `b*` footprints in place), zero G3a overlaps, and Part-4 debt props (`kitchen_bath`, `market`, `micro_details`) placed in-situ across `c0_6`, `c0_7`, `c1_6`, `c1_7`, `c2_6`, `c3_7`, `c4_7`.
