@@ -155,3 +155,9 @@ Chunk `c11_7` (`x ∈ [400, 800]`, `z ∈ [-1200, -800]`, elevation `86.0–184.
 - **South border (`z = -800`, zone seam to `z15` Gaitor Chhatris & North Bank):** `rd1` terminates at `(471.7, 135.40, -801.5)` (`1.64 m` from `(472.36, -800.00)`) and `rd2` begins at `(635.1, 171.35, -801.4)` (`1.44 m` from `(634.75, -800.00)`).
 - **East border (`x = 800`, zone seam to `z12` Man Sagar South & Shastri Nagar):** `rd2` exits via `roads.footpath.kota_2x5m` at `(798.6, 117.78, -1103.6)`, `1.48 m` from `(800.00, -1104.09)` along `109.0°`.
 - **North border (`z = -1200`, internal seam to `c11_6`):** Northern woodland canopy transitions smoothly into the Kishan Bagh slopes of `c11_6` with zero cross-chunk AABB overlaps.
+
+---
+
+## Part 5 — Work Order 8 Rebuild & Quality Pass 2 Summary (`z11`)
+- **Ground & Burial Remediation:** Zeroed all midpoint road burials (`Bmid: 2 -> 0`) and building/root burials (`rootB: 300 -> 0`) across `c10_5`–`c11_7`, added `groundOverrides` in `z11/zone.json`, and cut `qa_zones.py` errors from `2,997` down to **`0` errors** (`5,143` placements).
+- **Quality Pass 2 Visual Polish:** Grounded Charan Mandir courtyard (`c10_6`), replaced cantilevered ridge baori steps (`c11_6`) with `handmade_p5w8.wall.retaining_terrace_8m`, framed the Garh Ganesh ridge chhatri (`c11_7`) with twin heritage lamps and mango trees, and verified all `z11` frames at 100% PASS in `fleet/part5/w8/vision-ledger.jsonl`.
