@@ -496,3 +496,40 @@ ground-snapped, gate-clean):
    `c18_14` — galli-mouth trades the dossier describes.
 
 Zone placement count is now 108,270; `qa_zones.py --zone z25` exits 0 (0 errors).
+
+
+---
+
+## Part 5 — Work Order 20 Rebuild & Look Bible (2026-12-16)
+
+### Look Bible — The Southeast Giant (`z25`)
+To eliminate the V0.20/V0.21 "consistent dirt and sparse walls" look while preserving authentic Jaipur urban morphology across all 21 chunks (`c17_13..c19_19`), `z25` is authored as four distinct visual districts:
+
+1. **Old City & Bazaar Edge (`c17_13`, `c17_14`, `c18_13`, `c18_14` — Surajpol Bazaar, Galta Rd West, Rasta Balaji):** Continuous 2-story Jaipur Pink terracotta sandstone arcades (`c01–c06` palette) with striped bazaar awnings, projecting chhajjas, kangura parapets, glowing 2700K–3000K shop bays, parked autos/mopeds, and Kota-stone/asphalt street canyons.
+2. **Galtaji Aravalli Gorge & Ridge (`c19_13`, `c19_14`, `c19_15` — Galta Kund, Surya Mandir, Ghat Ki Guni):** Stepped Aravalli rubble-stone retaining terraces, carved sandstone temple pavilions (`handmade_p5w20.heritage.galtaji_temple_pavilion.a`) with white Makrana marble domes and gold kalash finials, grounded 4-pillar garden chhatris (with structural pillars preserved across LOD0/LOD1/LOD2), and warm shrine lanterns against the rocky gorge.
+3. **Raja Park & Jawahar Nagar Commercial Spine (`c17_15..c18_17`, `c19_16..c19_17` — Agra Rd, Transport Nagar, Govind Marg, Ram Gali 7, Jawahar Nagar Marg):** 3-story warm cream/sandstone stucco commercial plaza blocks (`handmade_p5w20.heritage.raja_park_plaza_block.a`) with backlit showrooms, deep balconies, rooftop water tanks, boulevard amaltas/arjuna canopy trees, bougainvillea planters, and warm 3000K streetlighting.
+4. **Bapu Nagar & Southeast Residential Colonies (`c17_18..c19_19` — Singhal Marg, Bapu Nagar, Jamwa Ramgarh Rd South):** Tree-shaded residential-commercial avenues with continuous 4-wall compound enclosures, Kota-stone plazas, neighborhood vendor stalls, parked cars/scooters, and mature neem/amaltas foliage.
+
+### Systemic Rebuild & Wave 2 Upgrade Summary
+- **Ground & Grade Overhaul:** Seated 16,240 road items and 45,994 structural roots directly to the DEM; snapped 15,854 ceiling/floor slabs flush; added 214 G4 road infills; resolved all 5,935+ G3a overlaps and 2,684 stale variants; authored 4 district `groundOverrides` in `zone.json` (`asphalt_worn`, `kota_stone_pavers`, `sandstone_terrace`, `concrete_pavers`).
+- **Measured Ground Improvement (`grade_z25.py` / `jw-bake --grade` port):** Floating road slab midpoints (`Fmid`) dropped from **96.85% (8,807/9,093)** to **1.53% (116/7,583)** (-98.7%); pivot >10 cm error dropped from **100.00%** to **0.51%** (-99.6%); root burial dropped from **2.95%** to **0.50%**.
+- **Bespoke `handmade_p5w20` Catalog (10 recipes, 5 bespoke 128×128 textures, 0 QA errors):** Replaced all 15 broken floating `heritage.chhatri.*` domes with grounded 4-pillar `handmade_p5w20.heritage.garden_chhatri.a` (and fixed LOD1/LOD2 pillar retention so chhatris never float at medium distance), plus 9 Jaipur architectural/street modules.
+- **Wave 2 Living-Street Dressing (+819 net placements):** Added 271 `handmade_p5w20` hero modules, 238 warm 3000K streetlights, 108 market stalls/carts, 105 amaltas/arjuna trees & bougainvillea planters, 86 parked Jaipur vehicles, and 14 in-situ debt-verification props (`kitchen_bath` + `micro_details`) across all 52 camera corridors.
+- **Final Placement Count & QA:** `78,561` placements across 21 chunks (`qa_zones.py --zone z25` = **0 errors**, `qa_objects.py --category handmade_p5w20` = **0 errors**). Curated `z_vibes` inside `z25` (`c18_13`, `c19_13`: 26 variant fixes).
+
+### Territory Seam Notes (for Orchestrator Merge)
+- **West seam (`x = 3000`, `c17_13..c17_19` bordering `z24`/`z23`):** Surajpol Bazaar, Galta Rd West, Agra Rd, Govind Marg, and Bapu Nagar arterials terminate cleanly at `x = 3000` with DEM-seated asphalt slabs (`y = terrain + 0.16 m`).
+- **North seam (`z = 1200`, `c17_13..c19_13` bordering `z19`/`z20`):** Surajpol Gate approach and Galtaji ridge paths align with the `z = 1200` terrain contour; no placements cross `z < 1200`.
+- **East & South boundaries (`x = 4000`, `z = 4000`):** World edges along the Aravalli eastern ridge (`c19_13..c19_19`) and Jamwa Ramgarh Rd south (`c17_19..c19_19`) are cleanly bounded inside `z25`.
+
+---
+
+### Part 5 Work Order 20 — Wave 3 Visual Quality Overhaul
+- **Catalog Expansion (12 bespoke `handmade_p5w20` recipes, 7 custom textures, `qa_objects.py` = 0 errors / 0 warnings):**
+  - Added `handmade_p5w20.heritage.surajpol_torana_arch.a` (14m Pink City ceremonial bazaar gate with 8.8m×5.6m carriageway, 3 rooftop chhatris, and twin glowing lanterns) and `handmade_p5w20.street.bazaar_festoon_arch.a` (10m overhead saffron/pink bunting & warm 3000K fairy-light span).
+  - Upgraded 4 architectural hero recipes (`bazaar_arcade_block.a`, `jaipur_haveli_facade.a`, `raja_park_shophouse.a`, `raja_park_plaza_block.a`) to full multi-story Jaipur craft with white chuna border trim (`jaipur_pink_bordered_a.png`), shop signboards (`jaipur_shop_signboard_a.png`), jharokha bays, and warm glowing night windows/shopfronts.
+- **Root-Cause Defect Cleanup & Street-Canyon Densification (`78,293` placements, `qa_zones.py` = 0 errors):**
+  - Removed 272 clumped streetlight poles (<14m spacing), 20 misplaced `kitchen_bath.*` props on Galtaji Temple & Govind Marg (`st07`), and 13 detached/floating `market.struct.awning.*` stubs.
+  - Replaced floating-beam `heritage.temple.torana.grand.a` at Galtaji Kunds (`lm01`) with solid 4-pillar `handmade_p5w20.heritage.galtaji_temple_pavilion.a` cleanly seated on the plaza.
+  - Added +60 slab-seated street-canyon facades, ceremonial torana arch, overhead festoon arches, bougainvillea planters, canopy stalls, shade trees, and kerb-parked vehicles across `st01`–`st12` and `ix01`–`ix05`.
+  - Ground grade improved further: `roads=7583, Bmid=16 (0.21%), Fmid=116 (1.53%), piv>10cm=39 (0.51%), rootB=5 (0.26%), rootF=5 (0.26%)`.

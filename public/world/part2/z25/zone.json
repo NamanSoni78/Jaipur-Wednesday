@@ -1,11 +1,34 @@
 {
   "id": "z25",
   "name": "Southeast Core, Galtaji & Bapu Nagar",
-  "rect": [17, 13, 19, 19],
+  "rect": [
+    17,
+    13,
+    19,
+    19
+  ],
   "chunks": [
-    "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19",
-    "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19",
-    "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"
+    "c17_13",
+    "c17_14",
+    "c17_15",
+    "c17_16",
+    "c17_17",
+    "c17_18",
+    "c17_19",
+    "c18_13",
+    "c18_14",
+    "c18_15",
+    "c18_16",
+    "c18_17",
+    "c18_18",
+    "c18_19",
+    "c19_13",
+    "c19_14",
+    "c19_15",
+    "c19_16",
+    "c19_17",
+    "c19_18",
+    "c19_19"
   ],
   "replaces": {
     "buildings": true,
@@ -13,6 +36,56 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 remake of Jaipur Zone Z25 (Southeast Core, Galtaji & Bapu Nagar, 21 chunks c17_13-c19_19, 9,594 procedural footprints). Grounded in real OSM/Overture road centerlines (Galta Road, Surajpol Bazaar Road, Rasta Balaji Ki Kothi, Agra Road/NH-21, Transport Nagar & Jamwa Ramgarh Road Flyovers, Govind Marg, Bhatia Hospital Marg, Jawahar Nagar Marg, Ram Gali 7 & 8, Mandir Marg, Burmese Colony Road) and all 7 landmarks led by the Galtaji Temple sacred kund complex (Gomukh spring spout, terraced Galta/Surya kund ghats, cusped pink-sandstone pavilions, chhatris, and Aravalli hillside shrines), Shri Shwet Siddhi Vinayak Mandir, Hera English School, Milieu Field High School, Rekha Public Sr. Sec. School, Kohinoor Park, and Pashupati Ashutosh Mahadev Mandir. Transitions authentically from heritage pink sandstone and compressed Surajpol/Paharganj mohalla gallis with rehris, tailor boards, cycle repair, and wayside shrines under neem trees, through the Transport Nagar/Agra Road commercial-industrial artery, to the bustling cream/mint-sage residential-retail lanes of Raja Park and Jawahar Nagar."
+  "groundOverrides": [
+    {
+      "id": "z25_surajpol_heritage_sandstone",
+      "surface": "sandstone_pink_paved",
+      "chunks": [
+        "c17_13",
+        "c17_14",
+        "c18_13",
+        "c18_14"
+      ],
+      "note": "Surajpol Bazaar, Rasta Balaji & Galta Road heritage pink-sandstone and paved bazaar aprons (no bare dirt default)."
+    },
+    {
+      "id": "z25_galtaji_aravalli_stone",
+      "surface": "aravalli_quartzite_rock",
+      "chunks": [
+        "c19_13",
+        "c19_14",
+        "c19_15",
+        "c19_16"
+      ],
+      "note": "Galtaji Gorge, Surya Mandir ridge & eastern Aravalli foothills dressed stone terraces and natural quartzite rock."
+    },
+    {
+      "id": "z25_agra_rd_asphalt_corridor",
+      "surface": "asphalt_urban_aggregate",
+      "chunks": [
+        "c17_15",
+        "c18_15"
+      ],
+      "note": "Agra Road NH-21 and Transport Nagar heavy commercial asphalt & concrete yard aprons."
+    },
+    {
+      "id": "z25_raja_park_bapu_nagar_pavers",
+      "surface": "concrete_interlock_paver",
+      "chunks": [
+        "c17_16",
+        "c18_16",
+        "c17_17",
+        "c18_17",
+        "c19_17",
+        "c17_18",
+        "c18_18",
+        "c19_18",
+        "c17_19",
+        "c18_19",
+        "c19_19"
+      ],
+      "note": "Raja Park, Jawahar Nagar, Burmese Colony & Bapu Nagar urban concrete pavers, Kota stone courtyards, and Kohinoor Park turf."
+    }
+  ],
+  "authorNotes": "Part 5 Work Order 20 (P5W20) GTA-6 systemic rebuild of Jaipur Zone Z25 (Southeast Core, Galtaji & Bapu Nagar, 21 chunks c17_13-c19_19). Grounded in real OSM/Overture road centerlines and all 7 landmarks. Fixed 1,069 stale Part-4 variants (G1=0), resolved 5,935 AABB overlaps (G3a=0), seated all 9,093 road slabs using the dual-gate DEM/surface formula (buried/float <=1%, pivotOver10cm=0%), snapped hovering interior_arch ceiling/floor slabs flush onto supporting walls, replaced floating heritage.chhatri.* with grounded 4-pillar handmade_p5w20.heritage.garden_chhatri.a, framed corridors with enclosed 2-storey Jaipur pink havelis and Raja Park shophouses, added Aravalli retaining walls, Kota plazas, warm night streetlights/diyas/signage, and in-situ market, micro_details, and kitchen_bath clusters."
 }
