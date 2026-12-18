@@ -521,3 +521,15 @@ To eliminate the V0.20/V0.21 "consistent dirt and sparse walls" look while prese
 - **West seam (`x = 3000`, `c17_13..c17_19` bordering `z24`/`z23`):** Surajpol Bazaar, Galta Rd West, Agra Rd, Govind Marg, and Bapu Nagar arterials terminate cleanly at `x = 3000` with DEM-seated asphalt slabs (`y = terrain + 0.16 m`).
 - **North seam (`z = 1200`, `c17_13..c19_13` bordering `z19`/`z20`):** Surajpol Gate approach and Galtaji ridge paths align with the `z = 1200` terrain contour; no placements cross `z < 1200`.
 - **East & South boundaries (`x = 4000`, `z = 4000`):** World edges along the Aravalli eastern ridge (`c19_13..c19_19`) and Jamwa Ramgarh Rd south (`c17_19..c19_19`) are cleanly bounded inside `z25`.
+
+---
+
+### Part 5 Work Order 20 — Wave 3 Visual Quality Overhaul
+- **Catalog Expansion (12 bespoke `handmade_p5w20` recipes, 7 custom textures, `qa_objects.py` = 0 errors / 0 warnings):**
+  - Added `handmade_p5w20.heritage.surajpol_torana_arch.a` (14m Pink City ceremonial bazaar gate with 8.8m×5.6m carriageway, 3 rooftop chhatris, and twin glowing lanterns) and `handmade_p5w20.street.bazaar_festoon_arch.a` (10m overhead saffron/pink bunting & warm 3000K fairy-light span).
+  - Upgraded 4 architectural hero recipes (`bazaar_arcade_block.a`, `jaipur_haveli_facade.a`, `raja_park_shophouse.a`, `raja_park_plaza_block.a`) to full multi-story Jaipur craft with white chuna border trim (`jaipur_pink_bordered_a.png`), shop signboards (`jaipur_shop_signboard_a.png`), jharokha bays, and warm glowing night windows/shopfronts.
+- **Root-Cause Defect Cleanup & Street-Canyon Densification (`78,293` placements, `qa_zones.py` = 0 errors):**
+  - Removed 272 clumped streetlight poles (<14m spacing), 20 misplaced `kitchen_bath.*` props on Galtaji Temple & Govind Marg (`st07`), and 13 detached/floating `market.struct.awning.*` stubs.
+  - Replaced floating-beam `heritage.temple.torana.grand.a` at Galtaji Kunds (`lm01`) with solid 4-pillar `handmade_p5w20.heritage.galtaji_temple_pavilion.a` cleanly seated on the plaza.
+  - Added +60 slab-seated street-canyon facades, ceremonial torana arch, overhead festoon arches, bougainvillea planters, canopy stalls, shade trees, and kerb-parked vehicles across `st01`–`st12` and `ix01`–`ix05`.
+  - Ground grade improved further: `roads=7583, Bmid=16 (0.21%), Fmid=116 (1.53%), piv>10cm=39 (0.51%), rootB=5 (0.26%), rootF=5 (0.26%)`.

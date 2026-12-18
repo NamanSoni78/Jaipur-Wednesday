@@ -110,3 +110,25 @@ Per Part-5 ownership rules, `src/`, `tools/`, and `rust/` were NOT modified. The
 - **Problem:** `python3 tools/part2/qa_zones.py --zone z25` takes **~170 seconds** on 78.5k placements because G3 physical overlap/grounding checks run in pure Python loops. Across all 25 territories in CI, this becomes a multi-minute bottleneck.
 - **Proposal:** Add a lightweight `jw-qa` binary crate under `rust/` reusing the existing `jw-height` (DEM sampler) and `jw-fmt` (chunk JSON/binary parser) crates with a uniform 2D spatial hash grid (`rayon` parallel per-chunk pass).
 - **Expected Win:** Cut `qa_zones.py --zone z25` runtime from ~170s to **< 1.0s** (>150x speedup) while guaranteeing identical G0–G6 validation semantics and enabling real-time pre-commit QA across all 25 work orders.
+
+---
+
+## Wave 3 — GTA-6 Visual Quality Overhaul (Owner Quality Review Follow-Up)
+
+Following a brutal visual audit of Wave 2 BEFORE/AFTER pairs (`st01`, `st02`, `st05`, `st07`, `lm01`, `ix01`), Wave 3 eliminated all 5 root-cause visual defects and upgraded the street-canyon architectural density and night-life lighting across `z25`:
+
+1. **Defect Cleanup (Root-Cause Fixes):**
+   - **-272 clumped streetlight poles** (<14m spacing, including the 4-pole cluster on `st07_govind_marg`).
+   - **-20 misplaced `kitchen_bath.*` props** cleared from sacred Galtaji Temple (`lm01`, -9) and Govind Marg carriageway (`st07`, -11).
+   - **-13 detached/floating `market.struct.awning.*` stubs** removed (including left of `ix01_transport_flyover`).
+   - **Floating-beam `heritage.temple.torana.grand.a` replaced** at `lm01_galtaji_kunds` with solid 4-pillar red sandstone & white marble-domed `handmade_p5w20.heritage.galtaji_temple_pavilion.a` (with glowing golden sanctum).
+2. **Bespoke Catalog Upgrade (`handmade_p5w20`: 12 recipes, 7 textures — `qa_objects.py` = 0 errors, 0 warnings):**
+   - New textures: `jaipur_pink_bordered_a.png` (Jaipur terracotta plaster with white chuna border trim) and `jaipur_shop_signboard_a.png`.
+   - New hero recipes: `handmade_p5w20.heritage.surajpol_torana_arch.a` (`class:hero`, 14m ceremonial Pink City gate) and `handmade_p5w20.street.bazaar_festoon_arch.a` (10m overhead warm 3000K festival string-light arch).
+   - Upgraded 4 multi-story corridor facades (`bazaar_arcade_block.a`, `jaipur_haveli_facade.a`, `raja_park_shophouse.a`, `raja_park_plaza_block.a`) with warm emissive night windows and shopfronts.
+3. **Final Verified Wave 3 Metrics & Gates:**
+   - `qa_zones.py --zone z25`: **PASS — 0 errors** (`78,293` placements, 165 warnings; down from 7,004 errors in V0.21).
+   - `qa_objects.py --category handmade_p5w20`: **PASS — 12 recipes, 0 errors, 0 warnings**.
+   - `npx tsc --noEmit`: **PASS — 0 errors**.
+   - Ground grade (`grade_z25.py`): `roads=7583 | Bmid=16 (0.21%) | Fmid=116 (1.53%) | piv>10cm=39 (0.51%) | rootB=5 (0.26%) | rootF=5 (0.26%)` (down from V0.21 `Fmid=96.85%`, `piv>10cm=100%`, `rootB=2.95%`).
+   - Native Vision Ledger (`fleet/part5/w20/vision-ledger.jsonl`): **167 DISTINCT PASS** frames (151 Wave 1–2 + 16 Wave 3 day/night verifications), plus all **10 HUD-free BEFORE (V0.21) vs. AFTER (Part5 W20 Wave 3) pairs** rebuilt and visually verified in `research/qa/part5-w20/pairs/`.
