@@ -20,6 +20,63 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Hand-crafted 1:1 remake of Zone Z19 (Civil Lines & Sindhi Camp Approach, 10 chunks, 5,198 procedural footprints) grounded in real OSM/Overture road polylines (Shastri Nagar Rd, Meera Marg, Shyam Marg, Hathi Babu Marg, Powerhouse Rd, Jhotbara Rd, Bagruwalon/Uniyaron/Hanuman Ji Ka Rasta). Follows the Theme Bible east-west material gradient from Civil Lines chuna-white/cream/mint-sage bungalows and palm/kikar/neem avenues through SSG Pareek PG College and Sindhi Camp bus/auto transit fabric into Purani Basti Jaipur-pink havelis, anchored by multi-part hero compositions for Headgevar Circle (c6_12) and Radha Gopinath Mandir (c9_13)."
+  "groundOverrides": [
+    {
+      "id": "z19_sindhi_camp_concourse",
+      "chunk": "c8_13",
+      "bounds": [-660, 1380, -580, 1455],
+      "surface": "kota_stone_pavers",
+      "note": "Sindhi Camp RSRTC Interstate Bus Terminal concourse and boarding bays"
+    },
+    {
+      "id": "z19_colonial_church_forecourt",
+      "chunk": "c5_13",
+      "bounds": [-1905, 1370, -1850, 1425],
+      "surface": "buff_sandstone_flagstone",
+      "note": "Colonial Church courtyard and Civil Lines Church Road forecourt"
+    },
+    {
+      "id": "z19_headgevar_circle_plaza",
+      "chunk": "c6_12",
+      "bounds": [-1560, 805, -1510, 855],
+      "surface": "kota_stone_pavers",
+      "note": "Headgevar Circle roundabout pavilion plinth and pedestrian apron"
+    },
+    {
+      "id": "z19_pareek_college_quad",
+      "chunk": "c7_13",
+      "bounds": [-1090, 1470, -1025, 1530],
+      "surface": "buff_sandstone_flagstone",
+      "note": "SSG Pareek PG College academic forecourt on Kanti Chandra Road"
+    },
+    {
+      "id": "z19_gopinath_mandir_chowk",
+      "chunk": "c9_13",
+      "bounds": [-50, 1365, 0, 1415],
+      "surface": "jaipur_pink_sandstone",
+      "note": "Shri Radha Gopinath Ji Mandir forecourt and Purani Basti chowk"
+    },
+    {
+      "id": "z19_civil_lines_estates",
+      "chunk": "c6_13",
+      "bounds": [-1600, 1200, -1200, 1600],
+      "surface": "colonial_garden_gravel_and_lawn",
+      "note": "Civil Lines government bungalow compounds and landscaped lawns"
+    },
+    {
+      "id": "z19_nahargarh_foothill_terraces_west",
+      "chunk": "c8_12",
+      "bounds": [-800, 800, -400, 1200],
+      "surface": "nahargarh_quartzite_terrace",
+      "note": "Stepped Aravalli quartzite foothills and Purani Basti north terraces"
+    },
+    {
+      "id": "z19_nahargarh_foothill_terraces_east",
+      "chunk": "c9_12",
+      "bounds": [-400, 800, 0, 1200],
+      "surface": "nahargarh_quartzite_terrace",
+      "note": "Purani Basti north foothill lanes and quartzite stone terraces"
+    }
+  ],
+  "authorNotes": "Part 5 Work Order 14 full rebuild of Zone Z19 (Civil Lines & Sindhi Camp Approach, 10 chunks, 5,198 procedural footprints). Re-grounded all road slabs and roots to exact groundMeshHeightAt (0% buried/floating road centers), replaced detached 2D cardboard wall flats with enclosed 3D district-authentic buildings from handmade_p5w14 (colonial kothis, commercial shophouses, 3F transit hotels, industrial godowns, Jaipur-pink havelis, and mohalla houses), rebuilt all 5 hero landmarks (Colonial Church c5_13, Headgevar Circle Pavilion c6_12, SSG Pareek PG College c7_13, Sindhi Camp Interstate Bus Terminal + 3 canopies c8_13, Shri Radha Gopinath Ji Mandir c9_13) on contiguous Kota/sandstone plazas, stabilized Nahargarh slopes with battered quartzite retaining walls, and verified kitchen_bath, micro_details, and market props in-situ."
 }

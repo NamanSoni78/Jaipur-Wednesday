@@ -504,3 +504,44 @@ South of `z = 1200`, `c9_13` levels into the classic Purani Basti walled-city ba
 - **Radha Gopinath Mandir, Hanuman Ji Ka Rasta & Bagruwalon Ka Rasta Enclosure (`c9_13`):** Enclosed foreground bazaar havelis with `331` four-wall pink/sandstone returns along Hanuman Ji Ka Rasta and `348` along Bagruwalon Ka Rasta, hung `14` striped shopfront awnings, and lit the `-22.5, 1391.0` temple precinct with `12` warm heritage brass and bronze lanterns.
 - **Final Pass 3 Verification:** `c9_12` totals `4,075` placements and `c9_13` totals `5,287` placements (`9,362` combined), both reporting `OK` (`0` errors, `0` warnings) in `qa_zones.py --zone z19`.
 
+
+
+---
+
+## Part 5 Work Order 14 — Ground War, 3D Architecture Rebuild & Look Bible (`part5/w14`)
+
+### 1. Look Bible — East-West Architectural Gradient Across Z19
+Zone `z19` spans 2 km east-to-west from industrial Subhash Nagar and tree-lined colonial Civil Lines into the interstate bus concourse of Sindhi Camp and the heritage Jaipur-pink lanes of Purani Basti. Part 5 replaces all detached 2D modular wall flats with fully enclosed, roofed, plinth-grounded 3D buildings from the exclusive `handmade_p5w14` catalog:
+- **Subhash Nagar & Powerhouse (`c5_12`, `c7_12`):** Corrugated industrial godowns (`handmade_p5w14.bldg.godown_shed.a`), two-storey shuttered shophouses (`shophouse_2f.a`), and compact residential blocks along Subhash Nagar Road and Powerhouse Road.
+- **Civil Lines Bungalow Estate (`c5_13`, `c6_12`, `c6_13`):** Colonial cream, chuna-white, and pale-ochre 1F/2F kothis (`civil_kothi_1f.a`, `civil_kothi_2f.a`) with columned front verandas, classical balustrades, sandstone plinths, and warm interior window glow at night.
+- **SSG Pareek College & Sindhi Camp Transit Strip (`c7_13`, `c8_13`):** Three-storey Station Road transit hotels (`hotel_block_3f.a`) with glowing reception windows, two-storey commercial shophouses (`shophouse_2f.a`), and the rebuilt Sindhi Camp RSRTC Interstate Bus Terminal (`sindhi_terminal.main`) with illuminated signage board and 3 passenger boarding bay canopies (`bus_bay_canopy.a`).
+- **Nahargarh Foothills & Purani Basti (`c8_12`, `c9_12`, `c9_13`):** Jaipur-pink and terracotta havelis (`purani_haveli_2f.a`) with jharokha projections and sandstone chajjas, dense mohalla houses (`mohalla_house_2f.a`), and battered Aravalli quartzite retaining walls (`retaining_wall_6m.a`) stabilizing the `c8_12`/`c9_12` hillside shoulders.
+
+### 2. Five Rebuilt Hero Ensembles & Contiguous Ground Plazas
+- **Colonial Church (`c5_13`, `-1878.3, 1398.4`):** Replaced the floating temple shikhara/gazebo with `handmade_p5w14.landmark.colonial_church.main` (stone Gothic nave, tall bell spire with cross, emissive stained-glass lancets) on a contiguous buff-sandstone courtyard (`plaza_kota_10x10.a`) enclosed by compound walls and heritage lamps.
+- **Headgevar Circle (`c6_12`, `-1534.4, 828.7`):** Cleared road-clipping trees and floating tiles; installed `handmade_p5w14.landmark.headgevar_pavilion.main` (octagonal Jaipur-pink chhatri pavilion on a stepped plinth) atop a contiguous Kota-stone roundabout plaza.
+- **SSG Pareek PG College (`c7_13`, `-1058.0, 1500.0`):** Replaced the unroofed modular wall maze with `handmade_p5w14.landmark.pareek_college.main` (Indo-Saracenic academic wing with central clock pediment and colonnaded verandas) fronting a sandstone quad.
+- **Sindhi Camp Interstate Bus Terminal (`c8_13`, `-620.0, 1415.0`):** Built the full terminal concourse hall (`sindhi_terminal.main` with crisp `SINDHI CAMP / RSRTC INTERSTATE BUS TERMINAL` fascia texture), 3 boarding canopies, and a 9-tile Kota stone concourse plaza eliminating bare grey dirt.
+- **Shri Radha Gopinath Ji Mandir (`c9_13`, `-22.5, 1391.2`):** Anchored Purani Basti's east edge with `handmade_p5w14.landmark.gopinath_mandir.main` (tiered terracotta Nagara shikhara, golden kalash, pillared mandapa) on a Jaipur-pink sandstone chowk.
+
+### 3. Front B Ground War & §7 In-Situ Verification
+- Re-snapped every `roads.seg.*` slab across all 10 chunks (`c5_12`–`c9_13`) to `groundMeshHeightAt(x, z)` (eliminating buried and floating road centers) and re-grounded every building, landmark, lamp, tree, and vehicle root.
+- Authored `groundOverrides` in `zone.json` covering all five hero plazas, Civil Lines estates, and Nahargarh quartzite terraces.
+- Placed and verified `kitchen_bath` (dhaba bhatti stoves, chai tapri kettles, steel washbasins, matka water stands, balti buckets, brass taps) and `micro_details` (bazaar entrance fixtures, gali utility walls, electric meters, India Post red letterboxes, brass door numbers, stormwater drains, leaking ACs) in-situ alongside `market` stalls across `c5_13`, `c6_12`, `c7_13`, `c8_13`, and `c9_13`.
+
+
+---
+
+## Part 5 W14 Rebuild Record (`part5/w14`)
+
+### Look Bible & Material Palette
+- **Civil Lines & Bani Park (`c5_12`, `c5_13`, `c6_12`, `c6_13`):** Cream/sandstone lime-plaster two-story colonial bungalows and kothis with white Tuscan columns, mullioned windows, pitched slate roofs on parish/cottage structures, rooftop mumties & black water tanks, grounded on stepped Kota stone plinths. Ground surface: Kota stone pavers and dressed sandstone walkways (zero dirt-as-default).
+- **Station Road & SSG Pareek PG College (`c7_12`, `c7_13`):** Warm ochre/golden dressed sandstone institutional architecture, rolling-shutter commercial storefronts, striped awnings, and kerbed transit approaches.
+- **Sindhi Camp & Nahargarh Foothills (`c8_12`, `c8_13`):** Deep Jaipur terracotta commercial blocks and the rebuilt Sindhi Camp Interstate Bus Terminal with illuminated marquee, cantilevered LED boarding shelters, textured stone bus-bay medians, and rubble-stone `slope_plinth_base` terracing on all `grad_mag >= 0.085` hillside buildings.
+- **Purani Basti & Gopinath Mandir (`c9_12`, `c9_13`):** Dense walled-city terracotta havelis with white parapet trim, corner finials, jharokha balconies, pink-kerbed rastas, Jaipur pink heritage lantern posts, anchored by Shri Radha Gopinath Ji Mandir's stepped shikhara and crimson jagati plinth.
+
+### Bespoke Catalog (`handmade_p5w14`) & Pass-3 Hero/Street-Life Overhaul
+- **23 recipes + 12 procedural textures** (added `door_teak_carved.png` and `shop_sign_sweets.png` in Pass-4) (`public/assets/objects/catalog/handmade_p5w14/`, `public/assets/objects/tex/handmade_p5w14/`), passing `qa_objects.py --category handmade_p5w14` with 0 errors and 0 warnings.
+- **Pass-3 Landmark & Street-Life Polish (+52 collision-checked placements → `12,391` total):** Upgraded Colonial Church (Tuscan entrance portico, louvered belfry, glowing clock face), Sindhi Camp Terminal (central RSRTC Clock Tower), SSG Pareek PG College (recessed teak portal, verandah balustrade, rooftop clock medallion), Shri Radha Gopinath Ji Mandir (sculpted red-sandstone Torana gateway, fluttering saffron *dhwaja*), and Headgevar Circle (circular landscaped garden ring with 4 radial walkways); added RSRTC interstate buses (`vehicle.rsrtc_bus.a`), bazaar chai stalls (`prop.bazaar_chai_stall.a`), raised garden beds (`prop.garden_lawn_bed.a`), festive golden string-light arches (`prop.festive_string_arch.a`), scooters, auto-rickshaws, and cast-iron park benches across all 5 hero precincts.
+- **Pass-4 Citywide Architectural & Streetscape Overhaul (`12,671` total placements):** Eliminated the `SurfaceTable` blue-pane override across all 10 chunks (migrating `shophouse_2f` → `bazaar_shop_2f`, `mohalla_house_2f` → `mohalla_block_2f`) so all ~5,000 buildings render textured 6-pane mullioned windows, arched Jaipur-pink jaalis, carved Burma-teak double doors, and readable illuminated shop/hotel signboards; added corner pilasters, jharokha corbels, projecting balconies, dressed-stone welcome arches, and `+281` flat-mesh-verified avenue trees, parked vehicles, RSRTC buses, and grounded chai stalls.
+- **Ground Grade & Vision Proof:** `4,264` roads (`Bmid=0`, `Ball=0`, `Fmid=3 / 0.07%`), `7,028` roots (`rootB=0`, `rootF=2`), `168/168` AFTER frames + `3/3` F4 `GRADE_DEBUG=1` frames natively vision-approved in `fleet/part5/w14/vision-ledger.jsonl` (100% 1-to-1 SHA-256 verified).
