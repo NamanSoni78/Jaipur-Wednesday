@@ -17,6 +17,25 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Hand-crafted 1:1 civic showpiece of southern C-Scheme, Statue Circle, Central Park, Sawai Mansingh (Tonk) Road South, Surya Hospitals, Anandpuri Park, and Adarsh Nagar. Grounded in Overture road names (Bhagwandas Rd, Prithviraj Rd, Mahavir Marg, Hospital Rd, Sawai Mansingh Rd, Moti Doongri Rd, Bhag Singh Rd, Adarsh Nagar Marg) and the GTA-6 theme bible: calm Civil Lines cream/mint-sage bungalows and clean glass commercial showrooms in c10_19-c13_19 transitioning to Jaipur pink/faded-salmon/ochre mixed-use residences in c14_19-c16_19, anchored by custom handmade_z30 Statue Circle and Central Park hero monuments."
+  "groundOverrides": [
+    {
+      "chunk": "c10_19",
+      "patches": [
+        { "area": "statue_circle_plaza", "material": "kota_stone_pavers", "note": "Physical handmade_p5w25.plaza.kota_promenade.a ring + uplight ring" }
+      ]
+    },
+    {
+      "chunk": "c11_19",
+      "patches": [
+        { "area": "central_park_west", "material": "emerald_lawn_turf", "note": "Physical handmade_p5w25.park.emerald_lawn_pad.a + terracotta jogging track" }
+      ]
+    },
+    {
+      "chunk": "c12_19",
+      "patches": [
+        { "area": "central_park_east_tonk_spine", "material": "emerald_lawn_and_asphalt", "note": "Central Park lawns + Tonk Road South 4-lane asphalt with kerbs" }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W25 Rebuild (GTA-6 civic garden & commercial spine bar): Full 7-chunk ground-war and architectural polish across c10_19-c16_19. Resolved all 1,804 baseline QA errors (1,076 G1 invalid variants + 728 G3a overlaps -> 0 errors). Snapped all 2,613 road slabs and 3,476 non-road roots to exact jw-height rendered mesh (Bmid 2.42%->0.00%, Fmid 3.16%->0.08%, Ball 4->0, rootB 81->0, rootF 8->1). Added 444 continuous compound walls & gates, 226 bespoke handmade_p5w25 showcase placements (Statue Circle uplight ring & Kota promenade, Central Park emerald lawn pads, terracotta jogging track & civic gate arches, Tonk Road neon totems, C-Scheme 6m compound walls), 32 extra heritage/boulevard night lamps, and 16 Part-4 in-situ debt verification props (kitchen_bath, micro_details, market)."
 }

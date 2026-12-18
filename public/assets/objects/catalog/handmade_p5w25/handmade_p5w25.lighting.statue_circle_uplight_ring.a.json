@@ -1,0 +1,273 @@
+{
+  "id": "handmade_p5w25.lighting.statue_circle_uplight_ring.a",
+  "label": "Statue Circle Heritage Sandstone & Cast-Iron Uplight Bollard",
+  "category": "handmade_p5w25",
+  "tags": [
+    "handmade_p5w25",
+    "lighting",
+    "civic",
+    "heritage",
+    "class:detail"
+  ],
+  "bbox": [
+    0.46,
+    1.35,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "theme/stone_sandstone_pink_carved",
+      "color": "#d48d76",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/metal_wrought_iron_dark",
+      "color": "#222629",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "lights/glass_ribbed_a",
+      "color": "#fff3d6",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ffca78",
+      "emissiveIntensity": 3.2
+    },
+    {
+      "tex": "theme/metal_brass_aged",
+      "color": "#c89d54",
+      "roughness": 0.35,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber_heritage",
+      "partColors": [
+        "#d48d76",
+        "#222629",
+        "#fff3d6",
+        "#c89d54"
+      ]
+    },
+    {
+      "name": "bronze_plaza",
+      "partColors": [
+        "#b87a66",
+        "#3a2e24",
+        "#ffe8b8",
+        "#d4a85c"
+      ]
+    },
+    {
+      "name": "park_green_iron",
+      "partColors": [
+        "#c88c78",
+        "#233c2e",
+        "#fff4d8",
+        "#c89d54"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "size": [
+        0.46,
+        0.24,
+        0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "size": [
+        0.1,
+        0.12,
+        0.64
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "size": [
+        0.15,
+        0.14,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.07,
+        0.0
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.28
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "pos": [
+        0.0,
+        1.31,
+        0.0
+      ],
+      "size": [
+        0.1,
+        0.08
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "size": [
+        0.46,
+        0.24,
+        0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "size": [
+        0.1,
+        0.12,
+        0.64
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.07,
+        0.0
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.28
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.06
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "size": [
+        0.46,
+        0.24,
+        0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "size": [
+        0.1,
+        0.12,
+        0.64
+      ],
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.07,
+        0.0
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.28
+      ],
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "lightEmit": {
+    "color": "#ffca78",
+    "intensity": 2.4,
+    "distance": 12.0,
+    "pos": [
+      0.0,
+      1.08,
+      0.0
+    ]
+  }
+}
