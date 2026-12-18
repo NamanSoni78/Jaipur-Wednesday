@@ -8,7 +8,8 @@
     "tractor",
     "implement",
     "rural",
-    "class:default"
+    "class:default",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     2.05,
@@ -33,6 +34,13 @@
       "color": "#d4c8be",
       "roughness": 0.86,
       "metalness": 0.35
+    },
+    {
+      "color": "#d82626",
+      "roughness": 0.22,
+      "metalness": 0.1,
+      "emissive": "#b81c1c",
+      "emissiveIntensity": 0.9
     }
   ],
   "variants": [
@@ -40,6 +48,7 @@
       "name": "implement_red",
       "partColors": [
         "#c43824",
+        null,
         null,
         null
       ]
@@ -49,6 +58,7 @@
       "partColors": [
         "#28588c",
         null,
+        null,
         null
       ]
     },
@@ -56,6 +66,7 @@
       "name": "implement_yellow",
       "partColors": [
         "#c99220",
+        null,
         null,
         null
       ]
@@ -298,6 +309,20 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.55,
+        -0.367
+      ],
+      "size": [
+        0.18,
+        0.045,
+        0.025
+      ],
+      "mat": 3
     }
   ],
   "lod1": [

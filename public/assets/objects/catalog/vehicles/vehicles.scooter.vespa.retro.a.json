@@ -8,7 +8,8 @@
     "scooter",
     "jaipur",
     "street",
-    "class:detail"
+    "class:detail",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     0.65,
@@ -19,8 +20,8 @@
     {
       "tex": "vehicles/car_paint_gloss_a",
       "color": "#d97b8f",
-      "roughness": 0.36,
-      "metalness": 0.32
+      "roughness": 0.28,
+      "metalness": 0.44
     },
     {
       "tex": "vehicles/car_paint_dusty_a",
@@ -31,30 +32,30 @@
     {
       "tex": "vehicles/chrome_worn_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.88
+      "roughness": 0.2,
+      "metalness": 0.9
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
       "tex": "vehicles/headlight_lens_a",
       "color": "#fff4d6",
-      "roughness": 0.18,
+      "roughness": 0.14,
       "metalness": 0.0,
-      "emissive": "#ffe4a0",
-      "emissiveIntensity": 2.6
+      "emissive": "#ffe6a8",
+      "emissiveIntensity": 2.8
     },
     {
       "tex": "vehicles/taillight_lens_a",
       "color": "#ffdfdf",
-      "roughness": 0.22,
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#c81e1e",
-      "emissiveIntensity": 1.4
+      "emissive": "#d82020",
+      "emissiveIntensity": 1.9
     },
     {
       "tex": "vehicles/seat_rexine_a",
@@ -75,11 +76,11 @@
       "metalness": 0.1
     },
     {
-      "color": "#9ab2c0",
-      "roughness": 0.08,
-      "metalness": 0.05,
+      "color": "#223442",
+      "roughness": 0.06,
+      "metalness": 0.42,
       "transparent": true,
-      "opacity": 0.45,
+      "opacity": 0.78,
       "side": "double"
     },
     {
@@ -575,6 +576,48 @@
         0.0,
         0.8,
         -0.765
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.273,
+        1.043,
+        0.482
+      ],
+      "size": [
+        0.08,
+        0.055,
+        0.025
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.273,
+        1.043,
+        0.482
+      ],
+      "size": [
+        0.08,
+        0.055,
+        0.025
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.34,
+        -0.206
+      ],
+      "size": [
+        0.403,
+        0.03,
+        0.42
       ],
       "mat": 2
     }
@@ -1073,5 +1116,5 @@
       -0.425
     ]
   },
-  "notes": "Reference: Indian scooter (vespa — Honda Activa / Bajaj Chetak / Ola EV class), real dims 1.84m L x 0.68m W x 1.15m H. Side-extruded step-through silhouette, mirrors, RJ14 plate."
+  "notes": "Reference: Indian scooter (vespa \u2014 Honda Activa / Bajaj Chetak / Ola EV class), real dims 1.84m L x 0.68m W x 1.15m H. Side-extruded step-through silhouette, mirrors, RJ14 plate."
 }

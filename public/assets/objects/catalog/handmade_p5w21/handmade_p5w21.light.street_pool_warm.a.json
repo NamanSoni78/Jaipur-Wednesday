@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "id": "handmade_p5w21.light.street_pool_warm.a",
+  "category": "handmade_p5w21",
+  "label": "Streetlight Warm Ground Reflection Pool",
+  "bbox": [
+    4.5,
+    0.019,
+    4.5
+  ],
+  "origin": "ground_center",
+  "tags": [
+    "class:default",
+    "p5w21"
+  ],
+  "materials": [
+    {
+      "name": "pool",
+      "color": "#645644",
+      "roughness": 0.65,
+      "metalness": 0.05,
+      "emissive": "#d48a38",
+      "emissiveIntensity": 0.55,
+      "opacity": 0.35
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.009,
+        0
+      ],
+      "size": [
+        4.2,
+        0.016,
+        4.2
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.009,
+        0
+      ],
+      "size": [
+        4.2,
+        0.016,
+        4.2
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.009,
+        0
+      ],
+      "size": [
+        4.2,
+        0.016,
+        4.2
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "sodium_amber",
+      "partColors": [
+        "#645644"
+      ]
+    },
+    {
+      "name": "led_warm",
+      "partColors": [
+        "#686258"
+      ]
+    }
+  ]
+}

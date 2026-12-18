@@ -8,7 +8,8 @@
     "vendor",
     "icecream",
     "jaipur",
-    "class:detail"
+    "class:detail",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     1.37,
@@ -31,14 +32,14 @@
     {
       "tex": "vehicles/chrome_worn_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.88
+      "roughness": 0.2,
+      "metalness": 0.9
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
       "tex": "vehicles/spoke_wheel_cutout",
@@ -66,6 +67,13 @@
       "roughness": 0.92,
       "metalness": 0.0,
       "side": "double"
+    },
+    {
+      "color": "#d82626",
+      "roughness": 0.22,
+      "metalness": 0.1,
+      "emissive": "#b81c1c",
+      "emissiveIntensity": 0.9
     }
   ],
   "variants": [
@@ -79,7 +87,8 @@
         null,
         null,
         null,
-        "#e8b828"
+        "#e8b828",
+        null
       ]
     },
     {
@@ -92,7 +101,8 @@
         null,
         null,
         null,
-        "#e8c430"
+        "#e8c430",
+        null
       ]
     },
     {
@@ -105,7 +115,8 @@
         null,
         null,
         null,
-        "#f0d460"
+        "#f0d460",
+        null
       ]
     },
     {
@@ -118,7 +129,8 @@
         null,
         null,
         null,
-        "#2a7048"
+        "#2a7048",
+        null
       ]
     }
   ],
@@ -376,6 +388,20 @@
       ],
       "seg": 8,
       "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.72,
+        -0.952
+      ],
+      "size": [
+        0.18,
+        0.045,
+        0.025
+      ],
+      "mat": 8
     }
   ],
   "lod1": [

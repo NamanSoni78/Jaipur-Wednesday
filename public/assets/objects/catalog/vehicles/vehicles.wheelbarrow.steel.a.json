@@ -7,7 +7,8 @@
     "commercial",
     "cart",
     "construction",
-    "class:default"
+    "class:default",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     0.65,
@@ -29,15 +30,15 @@
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
       "tex": "vehicles/chrome_worn_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.88
+      "roughness": 0.2,
+      "metalness": 0.9
     }
   ],
   "variants": [
@@ -182,6 +183,104 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.234,
+        0.213,
+        0.0
+      ],
+      "size": [
+        0.04,
+        0.05,
+        1.116
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.234,
+        0.213,
+        0.0
+      ],
+      "size": [
+        0.04,
+        0.05,
+        1.116
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.173,
+        0.465
+      ],
+      "size": [
+        0.494,
+        0.045,
+        0.045
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.173,
+        -0.465
+      ],
+      "size": [
+        0.494,
+        0.045,
+        0.045
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.221,
+        0.346,
+        0.434
+      ],
+      "size": [
+        0.05,
+        0.239,
+        0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.221,
+        0.346,
+        0.434
+      ],
+      "size": [
+        0.05,
+        0.239,
+        0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.221,
+        0.346,
+        -0.434
+      ],
+      "size": [
+        0.05,
+        0.239,
+        0.05
+      ],
+      "mat": 2
     }
   ],
   "lod1": [

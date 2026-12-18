@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "id": "handmade_p5w21.light.window_glow_panel.a",
+  "category": "handmade_p5w21",
+  "label": "Warm Interior Lit Window Module",
+  "bbox": [
+    2.2,
+    1.6,
+    0.12
+  ],
+  "origin": "ground_center",
+  "tags": [
+    "class:default",
+    "p5w21"
+  ],
+  "materials": [
+    {
+      "name": "sill_frame",
+      "color": "#443c36",
+      "roughness": 0.72,
+      "metalness": 0.15
+    },
+    {
+      "name": "lit_glass",
+      "color": "#ffe6a8",
+      "roughness": 0.25,
+      "metalness": 0.1,
+      "tex": "handmade_p5w21/window_warm_glow_a",
+      "emissive": "#ffba64",
+      "emissiveIntensity": 1.9
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.8,
+        -0.02
+      ],
+      "size": [
+        2.2,
+        1.6,
+        0.08
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.8,
+        0.03
+      ],
+      "size": [
+        2.04,
+        1.44,
+        0.04
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.8,
+        -0.02
+      ],
+      "size": [
+        2.2,
+        1.6,
+        0.08
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0,
+        0.8,
+        0.03
+      ],
+      "size": [
+        2.04,
+        1.44,
+        0.04
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.8,
+        -0.02
+      ],
+      "size": [
+        2.2,
+        1.6,
+        0.08
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "tungsten_warm",
+      "partColors": [
+        "#443c36",
+        "#ffe6a8"
+      ]
+    },
+    {
+      "name": "soft_cream",
+      "partColors": [
+        "#443c36",
+        "#fff2d0"
+      ]
+    }
+  ]
+}

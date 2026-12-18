@@ -30,8 +30,107 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 remake of Zone Z26 (Ajmer Road & Science Park / Bani Park West, Sindhi Colony, Sawai Jai Singh Highway & Jhotwara/Dravyavati corridor). Researched all 25 real OSM road names across the 15 chunks (Sawai Jai Singh Highway, Ram Mandir Road, Bhaskar Marg, Indra Colony, Kali Das Marg, Kabir Marg, Waterworks Road, Jhotwara Road flyover, Jaipur Metro Orange Line u/c, etc.) and both hero landmarks (Bassi ke Baag wale Balaji mandir in c2_16 and Kanvar Kanan Park in c3_14). Built with deliberate per-building architectural variety following the GTA-6 Theme Bible (industrial/workshop & marriage-garden west fringe, 2010s glass-facade + dhaba arterial mix, Civil Lines cream/mint/heritage-pink Bani Park bungalows), full road polyline coverage stitching across z18/z27/z28 borders, interiors in hero landmarks and street-level shops, and zero AABB overlaps.",
-  "placements_total": 13833,
-  "distinct_refs": 331
+  "groundOverrides": [
+    {
+      "chunk": "c0_14",
+      "patches": [
+        {
+          "material": "asphalt_highway",
+          "surface": "Ajmer Road 4-lane & Metro Orange Line corridor"
+        },
+        {
+          "material": "paver_interlock",
+          "surface": "Ajmer Road north/south footpaths & dhaba forecourts"
+        }
+      ]
+    },
+    {
+      "chunk": "c1_14",
+      "patches": [
+        {
+          "material": "asphalt_urban",
+          "surface": "Jhotwara / Ajmer Road arterial corridor & industrial aprons"
+        }
+      ]
+    },
+    {
+      "chunk": "c1_15",
+      "patches": [
+        {
+          "material": "paver_interlock",
+          "surface": "Waterworks Road & Sindhi Colony residential verges"
+        }
+      ]
+    },
+    {
+      "chunk": "c2_14",
+      "patches": [
+        {
+          "material": "kota_stone",
+          "surface": "Science Park West Planetarium civic plaza"
+        },
+        {
+          "material": "paver_interlock",
+          "surface": "Science Park approach footpaths"
+        }
+      ]
+    },
+    {
+      "chunk": "c2_15",
+      "patches": [
+        {
+          "material": "asphalt_urban",
+          "surface": "Sawai Jai Singh Highway & Bani Park West shoulders"
+        }
+      ]
+    },
+    {
+      "chunk": "c2_16",
+      "patches": [
+        {
+          "material": "kota_stone",
+          "surface": "Bassi ke Baag wale Balaji Mandir temple courtyard"
+        }
+      ]
+    },
+    {
+      "chunk": "c3_14",
+      "patches": [
+        {
+          "material": "red_sandstone",
+          "surface": "Kanvar Kanan Park Dholpur sandstone promenades"
+        }
+      ]
+    },
+    {
+      "chunk": "c3_15",
+      "patches": [
+        {
+          "material": "paver_interlock",
+          "surface": "Ram Mandir Road commercial footpaths & retaining verges"
+        }
+      ]
+    },
+    {
+      "chunk": "c4_14",
+      "patches": [
+        {
+          "material": "paver_interlock",
+          "surface": "Ram Mandir Bazaar shophouse streetscape"
+        }
+      ]
+    },
+    {
+      "chunk": "c4_15",
+      "patches": [
+        {
+          "material": "sandstone_retaining",
+          "surface": "Stabilized eastern colony embankment & footpaths"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W21 full rebuild of Zone Z26 (Ajmer Road & Science Park West, 15 chunks c0_14..c4_16). Ground War: eliminated 99.96% road-slab grading failures and all 1,440 G3a overlaps using exact jw-height::grade() terrain-following road elevations, 5m slope-split segments, flush 1.9cm asphalt bridges, painted kerbs, sandstone retaining walls, interlocking concrete paver sidewalks, Kota stone civic/temple plazas (Science Park West & Balaji Mandir), and Dholpur red sandstone park walkways (Kanvar Kanan Park). Replaced fragmented wall stubs with continuous compound walls and lighted gates, added night emissive bazaar signage and dhaba string lights, placed rebuilt Phase-3 Indian vehicles, and dressed 10 in-situ Part-4 vision debt vignettes (market, kitchen_bath, micro_details).",
+  "placements_total": 26591,
+  "distinct_refs": 409
 }

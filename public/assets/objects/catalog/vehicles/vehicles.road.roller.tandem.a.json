@@ -8,7 +8,8 @@
     "construction",
     "heavy",
     "jaipur",
-    "class:detail"
+    "class:detail",
+    "p5w21_rebuilt"
   ],
   "bbox": [
     1.49,
@@ -31,29 +32,29 @@
     {
       "tex": "vehicles/chrome_worn_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.88
+      "roughness": 0.2,
+      "metalness": 0.9
     },
     {
       "tex": "vehicles/tire_tread_a",
-      "color": "#c8c4bc",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "color": "#2e3136",
+      "roughness": 0.88,
+      "metalness": 0.04
     },
     {
-      "color": "#9ab2c0",
-      "roughness": 0.08,
-      "metalness": 0.05,
+      "color": "#223442",
+      "roughness": 0.06,
+      "metalness": 0.42,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.78,
       "side": "double"
     },
     {
       "tex": "vehicles/headlight_lens_a",
       "color": "#fff4d6",
-      "roughness": 0.18,
+      "roughness": 0.14,
       "metalness": 0.0,
-      "emissive": "#ffe4a0",
+      "emissive": "#ffe6a8",
       "emissiveIntensity": 2.8
     },
     {
@@ -240,6 +241,90 @@
       ],
       "seg": 8,
       "mat": 6
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.536,
+        0.782,
+        0.0
+      ],
+      "size": [
+        0.04,
+        0.05,
+        2.167
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.536,
+        0.782,
+        0.0
+      ],
+      "size": [
+        0.04,
+        0.05,
+        2.167
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.636,
+        0.903
+      ],
+      "size": [
+        1.132,
+        0.045,
+        0.045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.636,
+        -0.903
+      ],
+      "size": [
+        1.132,
+        0.045,
+        0.045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.507,
+        1.271,
+        0.843
+      ],
+      "size": [
+        0.05,
+        0.88,
+        0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.507,
+        1.271,
+        0.843
+      ],
+      "size": [
+        0.05,
+        0.88,
+        0.05
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -403,5 +488,5 @@
       0.0
     ]
   },
-  "notes": "Reference: Indian construction heavy machine (Compact Twin-Drum Tandem Asphalt Roller — tandem_roller), authentic JCB/Escorts yellow livery, amber safety beacon, hydraulic booms/drums/forks."
+  "notes": "Reference: Indian construction heavy machine (Compact Twin-Drum Tandem Asphalt Roller \u2014 tandem_roller), authentic JCB/Escorts yellow livery, amber safety beacon, hydraulic booms/drums/forks."
 }
