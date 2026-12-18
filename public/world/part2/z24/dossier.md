@@ -232,3 +232,57 @@ Anchor tile of southeastern Zone `z24` (`X:[2400, 2800], Z:[3200, 3600]`), joini
 
 ### Border Edge Decisions (`z25` East at `X=2800` & `z30` South at `Z=3600`)
 Strict containment inside `[2400.05, 2799.95] x [3200.05, 3599.95]` guarantees zero collision across `c16_17`, `c15_18`, `z25`, and `z30`. All five `z25` east-seam carriageways — **Mandir Marg** (`rd51` at `Z=3393.7`), `rd54` (`Z=3327.1`), `rd52` (`Z=3442.6`), `rd65` (`Z=3514.9`), and `rd71` (`Z=3578.8`) — plus all three `z30` south-seam exits — **Bhag Singh Rd** (`rd70` at `X=2757.7`), central spine `rd3` (`X=2614.4`), and west spine `rd1` (`X=2449.8`) — terminate `0.90 m` inside the boundary line (`<= 2.0 m` stitching gate) with asphalt aprons.
+
+
+---
+
+## Part 5 — Work Order 19 Rebuild Record (V0.21 -> P5W19)
+
+### Look Bible & Architectural Transition
+- **North Row (`c14_15`, `c15_15`, `c16_15` — Sanganeri Gate, Ghat Gate, Behlol Masjid, Agra Road edge)**: Pink City geru/terracotta sandstone (`jaipur_warm`) and warm weathered ochre (`sandstone_ochre`) articulated 4-wall shophouses, corner plazas, heritage havelis, stepped red-sandstone plinths, white corner pilasters and floor bands, striped bazaar awnings, and glowing warm-amber night shopfronts.
+- **Central Gopalpura & JLN / GT-WTP Belt (`c14_16`, `c14_17`, `c15_16`, `c15_17`, `c16_16` — Kali Mata Mandir, Gopalpura Coaching, Moti Doongri, GT/WTP Mall, Anandpuri Mandir Marg)**: Transitional mixed-use Jaipur corridors blending 5–6F coaching towers, glass-curtain commercial wings, hospitals/schools, and plotted Malviya kothis, framed by 4-lane divided arterials (`roads.seg.4l_14m_5m_median`), neem/gulmohar/amaltas shade trees, CNG auto-rickshaws, Jaipur city buses, chai stalls, and neon pylons.
+- **South & Industrial Belt (`c14_18`, `c15_18`, `c16_17`, `c16_18` — Ridhi Sidhi South, Malviya Nagar Sec 3, Malviya Industrial Area North & South)**: Post-1990s `modern_south` cream-grey builder flats and 4–6F apartment towers transitioning cleanly eastward into distinctive blue corrugated-metal industrial sheds and 2F factory blocks across `c16_17`–`c16_18`, anchored by sandstone retaining walls along sloped verges.
+
+### What Was Replaced & Verified
+- Replaced 74,844 fragmented V0.21 wall-sheet placements (2,343 QA errors: 1,110 G1 + 1,233 G3a; `Bmid=1.36%`, `Fmid=4.60%`) with **15,722** zero-overlap, terrain-seated placements using **36** newly authored `handmade_p5w19` recipes (36/36 `qa_objects.py` PASS, 0 errors, 0 warnings).
+- **Exact QA & Ground Grade Results**: `qa_zones.py --zone z24` **PASS (0 errors across G0–G6)**; `Bmid = 0 (0.00%)`, `Fmid = 0 (0.00%)`, `rootB = 0 (0.00%)`, `rootF = 0 (0.00%)`; 92.2%–98.0% OSM building footprint coverage across all 12 chunks; 100% road coverage.
+- **Native Vision Proof**: 189 distinct frames verified `PASS` via native vision (71 day, 60 golden, 58 night; 99.0% pass rate), 12 F4 burial/float overlay frames verified zero-red/zero-cyan, and 10 same-camera BEFORE/AFTER pairs committed in `research/qa/part5-w19/pairs/`.
+
+
+## Part 5 W19 v4 GTA-6 Architectural & Ground Overhaul
+
+Following native-vision review of the initial v3 rebuild, v4 executed a full visual, textural, and ground-layer overhaul across all 12 chunks (`c14_15`–`c16_18`):
+
+- **16 Custom 64×64 PBR Textures (`public/assets/objects/tex/handmade_p5w19/`)**: Hand-crafted high-contrast Jaipur pink ashlar masonry, carved sandstone plinths, worn ochre plaster, modern cream/mint stucco, warm Lakhori brick, sapphire curtain-wall glass (WTP), mullioned window glass, warm amber lit night windows, corrugated shopfront shutters, carved sandstone jali screens, red-grey interlocking sidewalk pavers, Kota stone plaza slabs, bazaar/coaching signboards, and corrugated industrial roofing (`qa_textures.py`: 0 errors, 0 warnings).
+- **48 v4 Articulated Recipes (`public/assets/objects/catalog/handmade_p5w19/`)**: Fixed all recipe `rot` angles to degrees; upgraded all 24 building archetypes with UV-tiled custom textures, 4-facade mullioned windows + sills + chhajja hoods, jali/iron balconies, colonnaded ground-floor shopfronts with striped awnings & glowing signage, coped parapets, mumties, and Sintex tanks (`qa_objects.py`: 0 errors, 0 warnings).
+- **5 `class:hero` Landmarks Placed (8 total anchor instances)**:
+  - **World Trade Park** (`handmade_p5w19.landmark.wtp_twin_wing.a`) at `(2314.0, 3102.0)` in `c15_17` — slanted sapphire-glass twin wings, sky-bridge, cantilevered canopies, Kota stone plaza.
+  - **Gaurav Tower Plaza Arch** (`handmade_p5w19.landmark.gt_plaza_arch.a`) at `(2312.0, 3148.0)` in `c15_17` (plus commercial anchors in `c14_15` and `c15_18`) — pink sandstone ashlar facade, glazed atrium, twin white chhatri cupolas, golden central dome.
+  - **Shri Kali Mata Mandir** (`handmade_p5w19.landmark.kali_mata_mandir.a`) at `(1614.2, 2475.6)` in `c14_16` — Dholpur sandstone jagati plinth, white marble mandapa pillars, 5-tier Nagara shikhara, saffron dhwaja flag, warm lit night sanctum.
+  - **Behlol Khan Masjid** (`handmade_p5w19.landmark.behlol_masjid.a`) at `(2286.2, 2020.0)` in `c15_15` — Makrana marble onion dome, twin minarets, carved pink-sandstone jali perimeter wall, warm night glow.
+  - **Gopalpura Coaching Hub Hero** (`handmade_p5w19.landmark.coaching_hub_hero.a`) at `(1638.0, 3130.0)` in `c14_17` and `(1642.0, 3328.0)` in `c14_18` — 6-floor sapphire-glass & white-fin academic tower with ground-floor chai/book stalls.
+- **Street-Facing Orientation & Continuous Paved Ground Layer**: Every building's `+Z` shopfront rotates toward the nearest road. Placed 1,532 interlocking paver sidewalks & Kota stone plaza aprons, 418 Jaipur compound boundary walls, and 644 sandstone bougainvillea planters along corridors, with verge streetlife seated flush at `gy + 0.23m` (0 G3a overlaps, 0.00% Bmid/Fmid/rootB/rootF).
+
+
+## Part 5 W19 v5 Photorealistic & Sculpted-Canopy Quality Overhaul
+
+Following owner quality feedback on v4, v5 directly resolved every remaining visual and geometric flaw identified through native-vision inspection across all 12 chunks (`c14_15`–`c16_18`):
+
+- **18 Refined Architectural PBR Textures (`public/assets/objects/tex/handmade_p5w19/`)**: Replaced noisy high-frequency checkerboard/Minecraft-brick textures with smooth, low-frequency architectural plaster, dressed Jaipur pink sandstone ashlar, clean grey slate paving (`paver_interlock.png`), toned-down Makrana marble (`marble_makrana_soft.png`), and rich botanical neem canopy (`foliage_neem_rich.png`) — `qa_textures.py`: **18/18 PASS (0 errors, 0 warnings)**.
+- **52 Upgraded Recipes + 4 Sculpted Jaipur Avenue Trees (`public/assets/objects/catalog/handmade_p5w19/`)**:
+  - Added a solid dark-granite podium foundation under **World Trade Park** (`wtp_twin_wing.a`) so the slanted sapphire-glass twin wings sit flush and grounded with zero under-gap.
+  - Switched **Behlol Khan Masjid** (`behlol_masjid.a`) and **Shri Kali Mata Mandir** (`kali_mata_mandir.a`) to soft veined Makrana marble, eliminating white-out glare while preserving crisp dome/minaret/shikhara silhouettes.
+  - Upgraded `sidewalk_paver_6m` to a seamless `8.0m × 3.26m` slate-grey architectural slab stepped at `8.12m` intervals along arterials and collectors.
+  - Authored 4 custom `class:vegetation` trees (`neem_avenue.a`, `ashoka_column.a`, `bougainvillea_tree.a`, `royal_palm.a`) with trunks and canopies pinned across `lod0`/`lod1`/`lod2` (preventing mid/far-distance trunk dropout), replacing 100% of broken stock `veg.*` trees (`2,141` sculpted trees placed across avenues and new **Pass 3.5 Sector Parks & Open-Lot Green Groves**).
+  - `qa_objects.py --category handmade_p5w19`: **52/52 PASS (0 errors, 0 warnings)**.
+- **Grounded Setback-Bay Parking & Zero-Defect Grade**: Parked vehicles are now strictly seated at `gy + 0.02m` in off-sidewalk setback bays (`±2°` parallel alignment, buses restricted to arterials; zero curb-perched vehicles).
+- **Verified v5 Metrics & Proof**: `19,084` placements across 12 chunks (`qa_zones.py --zone z24`: **0 errors**); `grade_z24.py`: `Bmid=0 (0.00%)`, `Fmid=0 (0.00%)`, `Ball=0`, `rootB=0 (0.00%)`, `rootF=0 (0.00%)`, `deepest=+0.0000m`, `highest=+0.0215m`; **280** native-vision PASS frames logged in `fleet/part5/w19/vision-ledger.jsonl` (including 45 fresh live WebGL v5 frames across 4 contact sheets: `v5_hero_landmarks_sheet.png`, `v5_corridors_day_sheet.png`, `v5_corridors_golden_sheet.png`, `v5_corridors_night_sheet.png`) and all 10 `pair_*.png` BEFORE/AFTER pairs updated to v5.
+
+
+---
+
+## Part 5 W19 — v6 Authorship Addendum (22,370 Terrain-Seated Placements)
+- **Catalog**: 53 custom `handmade_p5w19` recipes (`qa_objects.py`: 53/53 PASS, 0 errors, 0 warnings) + 18 refined 64×64 low-frequency PBR textures (`qa_textures.py`: 18/18 PASS, 0 errors, 0 warnings).
+- **Vegetation & Ground**: All 4 sculpted Jaipur tree archetypes (`ashoka_column.a`, `bougainvillea_tree.a`, `neem_avenue.a`, `royal_palm.a`) pin trunk + planter geometry in `lod1`/`lod2` so zero floating canopies appear at any camera distance; manicured `handmade_p5w19.ground.park_lawn_8m.a` pads and sandstone compound walls replace barren arterial verges.
+- **Road Clearance & Traffic**: Global spatial `RoadClearance` keeps all planters, trees, and walls off asphalt carriageways and intersections while seating ~2,083 active-lane and kerbside Jaipur vehicles cleanly across all 12 chunks (`Bmid = 0.00%`, `Fmid = 0.00%`, `rootB = 0.00%`, `rootF = 0.00%`, `qa_zones.py` = 0 errors across `G0`–`G6`).
+- **Vision Proof**: 331 distinct native-vision PASS frames in `fleet/part5/w19/vision-ledger.jsonl`, including 51 fresh v6 live WebGL renders across 4 contact sheets and 10 updated BEFORE/AFTER pairs in `research/qa/part5-w19/pairs/`.
