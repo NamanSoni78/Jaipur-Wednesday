@@ -211,6 +211,8 @@ def main():
             pls = chunks_data[zid][cid].get("placements", [])
             kept = []
             for i, pl in enumerate(pls):
+                if pl.get("note") == "p5w8:gaitor_ghat":
+                    continue
                 ref = pl.get("ref", "")
                 x, y, z = pl["pos"]
 
@@ -218,6 +220,9 @@ def main():
                 if zid == "z15" and cid in ("c10_8", "c11_8"):
                     in_gaitor = (364.0 <= x <= 446.0 and -474.0 <= z <= -390.0)
                     if in_gaitor:
+                        if ref.startswith("theme.roof.") or ref.startswith("rooftop."):
+                            gaitor_stripped += 1
+                            continue
                         if ref.startswith("roads.footpath.kota_"):
                             gaitor_stripped += 1
                             continue
@@ -331,7 +336,7 @@ def main():
     #   +27m ahead = (401.5, -488.4) -> marble_chhatri_pavilion behind kund!
     # That puts ghat steps + turquoise water basin + marble chhatri dead-center in gaitor_06!!
     gx_step, gz_step = 398.0, -471.5
-    add_item(chunks_data, "handmade_p5w8.gaitor.ghat_steps", gx_step, hm.height(gx_step, gz_step), gz_step,
+    add_item(chunks_data, "handmade_p5w8.gaitor.ghat_steps", gx_step, hm.height(gx_step, gz_step) - 0.18, gz_step,
              rotY=0.0, variant="gaitor_sandstone", note="p5w8:gaitor_ghat")
     gx_kund, gz_kund = 398.5, -481.0
     add_item(chunks_data, "handmade_p5w8.gaitor.kund_basin", gx_kund, hm.height(gx_kund, gz_kund), gz_kund,
@@ -347,10 +352,8 @@ def main():
     for wi, wz in enumerate(range(-462, -396, 9)):
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", 368.0, hm.height(368.0, wz), float(wz),
                  rotY=90.0 + ((wi % 5) - 2) * 1.4, variant=w_vars[wi % len(w_vars)], note="p5w8:gaitor_wall_w")
-    # East wall (x=440, z=-462..-406, rotY=90) — leave grand ceremonial opening at z=-426..-418 for East Gate (gaitor_05)!
-    for wi, wz in enumerate(range(-462, -406, 9)):
-        if -427 <= wz <= -417:
-            continue
+    # East wall (x=440, z=-462..-406, rotY=90) — tightly flanks East Pol gateway at z=-422
+    for wi, wz in enumerate([-462.0, -453.0, -444.0, -437.0, -428.8, -415.2, -406.5]):
         add_item(chunks_data, "handmade_p5w8.wall.jaipur_compound_8m", 440.0, hm.height(440.0, wz), float(wz),
                  rotY=90.0 + ((wi % 5) - 2) * 1.4, variant=w_vars[(wi + 1) % len(w_vars)], note="p5w8:gaitor_wall_e")
     # Grand East Ceremonial Pol Gateway right in front of gaitor_05 (448,-422 heading 270 -> West -X)
@@ -421,9 +424,7 @@ def main():
     # ------------------------------------------------------------------
     # 5a. Nahargarh Road Aravalli Retaining Walls along hillside shoulders
     retaining_spots = [
-        # c11_5 Nahargarh Rd North Crest (z11_c11_5_road at 413,-1928 heading 190 -> South +Z)
-        (405.5, -1916.0, 96.0), (404.0, -1907.0, 96.0), (402.5, -1898.0, 96.0),
-        (419.5, -1916.0, 276.0), (418.0, -1907.0, 276.0),
+        # Quality Pass 4: c11_5 Nahargarh Rd North Crest already has crisp concrete kerbs & painted guardstones
         # c10_5 Nahargarh Rd (z11_c10_5_road at 352,-1730 heading 198 -> SSW)
         (344.0, -1716.0, 108.0), (341.0, -1707.0, 108.0), (358.0, -1714.0, 288.0),
         # c10_6 Nahargarh Rd (z11_c10_6_road at 288,-1588 heading 208 -> SSW)

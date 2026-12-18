@@ -100,3 +100,13 @@ Following a full side-by-side audit of the `before_after/` comparison pairs, Qua
 - **Nahargarh Road North Crest (`z11_c11_5_road`):** Sunk roadside retaining walls to realistic parapet height and opened the left-side valley overlook with flowering gulmohar trees.
 - **South Brahmapuri Heritage Bazaar (`z15_c11_10_bazaar`):** Enriched the central chowk with a parked Activa scooter, central peepal & neem canopy, chai tapri, chaat & bangle carts, and diya rangoli.
 - **Updated Totals:** `205` total native-vision inspections logged (`156/156` distinct PASS = `100.0%`), `z15` floating roots reduced further to `28 (1.54%)`, `z11` = `5,159` placements (`0` errors), `z15` = `52,798` placements (`0` errors), `tsc --noEmit` + `npm run build` green.
+
+---
+
+## 7. Quality Pass 4 Visual Polish (Iteration 5 — 12 Additional Native-Vision Re-Inspections)
+
+- **Gaitor East Pol (`gaitor_05`):** Stripped orphaned floating roofs/mumtys (`theme.roof.*`, `rooftop.*`) inside the Gaitor compound box, eliminating the floating roof artifact in the upper-left skyline while keeping the new East Pol ceremonial gateway, twin lamps, and flanking compound walls crisp across day, golden, and night.
+- **Gaitor Ghat Steps (`gaitor_06`):** Anchored `handmade_p5w8.gaitor.ghat_steps` `-0.18 m` into the sloped ground (exempted from Pass 7b upward re-snap) and cleared the foreground red slab wedge so the bottom white step sits flush on both ends behind the glowing brass diya row.
+- **Gaitor Pol Forecourt (`gaitor_04`):** Re-verified day, golden, and night with all diagonal courtyard slabs gone and warm amber lamp pools illuminating the stone bench, festive bunting torana, and royal cenotaphs.
+- **Nahargarh Road North Crest (`z11_c11_5_road`):** Removed the oversized roadside `retaining_terrace_8m` blocks that Pass 7b had re-snapped upward, leaving crisp asphalt markings, concrete kerbs, painted red/white guardstones, heritage black streetlamp, flowering gulmohar, neem tree, and open Aravalli hills.
+- **Final Totals:** **`217` total native-vision inspections logged**, **`156 / 156` distinct PASS (`100.0%`)** (`52` day, `52` golden, `52` night), `25` updated side-by-side before/after comparison PNGs, `0` QA errors, `0` TypeScript/build errors.
