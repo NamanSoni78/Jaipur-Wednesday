@@ -274,6 +274,9 @@ if __name__ == "__main__":
     ap.add_argument("--subset", default="all", help="all|grid|skyline|detail|market|part4|showcase")
     ap.add_argument("--no-resume", action="store_true")
     ap.add_argument("--batch", type=int, default=6)
+    ap.add_argument("--poses", default="", help="comma-separated pose IDs")
+    ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
     if args.mode == "before":
@@ -295,4 +298,11 @@ if __name__ == "__main__":
                 poses.extend(groups[k])
         else:
             poses = groups[args.subset]
+        if args.poses:
+            wanted = set(x.strip() for x in args.poses.split(",") if x.strip())
+            poses = [po for po in poses if po["id"] in wanted]
+        if args.start > 0:
+            poses = poses[args.start:]
+        if args.limit > 0:
+            poses = poses[:args.limit]
         run_captures(poses, out, only_first_tod=False, resume=not args.no_resume, batch_size=args.batch)
