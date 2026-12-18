@@ -219,3 +219,11 @@ snapped, gate-clean):
    `c5_8` — 2010s RCC builder-flat infill on the clearest empty gali pocket.
 
 Zone placement count is now 22,807; `qa_zones.py --zone z10` exits 0 (0 errors).
+
+## Part 5 Rebuild (Work Order 6 — Jhotwara West & Village Fringe)
+
+### Look Bible & Architectural Identity
+- **Zone Signature:** Jaipur's transitional northwest village fringe — where Vidyadhar Nagar / Naya Khera 2–3F RCC builder flats (`chuna` cream, weathered ivory, mint sage, raw RCC) step down into Kishan Bagh sand-dune dairy/fodder yards, a working brick kiln (`bhatta`), roadside chai/puncture shacks, and the Aravalli / Nahargarh western red-sandstone escarpment.
+- **Enclosed 4-Walled Rebuild (`handmade_p5w6`):** Replaced 2,252 hollow 2D `theme.wall.*` panel stacks across `z10` with 14 custom multi-part enclosed recipes (`builder_flat_3f`, `builder_flat_2f`, `kirana_shop_2f`, `colony_house_1f`, `village_hut_stone`, `narrow_house_2f`, `compact_shop_1f`, plus 5 village-fringe hero setpieces, dressed sandstone plinth pads, and stepped compound walls) textured with 6 bespoke 64x64 procedural materials.
+- **Ground & Burial Remediation:** Every road slab and root structure was re-grounded using exact 10 m ground-mesh interpolation (`groundMeshHeightAt`) with DEM clamp and 10 m-vertex nudging, dropping road center-burial (`Bmid`) from 54 (3.34%) to 0 (0.00%), road center-float (`Fmid`) from 72 (4.46%) to 7 (0.47%), root burial (`rootB`) from 205 (5.68%) to 13 (0.37%), and root float (`rootF`) from 67 (1.85%) to 32 (0.90%).
+- **QA & Night Lighting:** Eliminated all 2,923 baseline `qa_zones.py` errors (2,335 G1 variant errors, 588 G3 physical overlap/grounding errors, 2 G6 errors) down to **0 errors** across 10,110 placements, and added warm sodium/LED/solar/heritage night pools across colony intersections, hero yards, shrines, and ridge approaches.
