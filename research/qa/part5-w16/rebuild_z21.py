@@ -643,7 +643,9 @@ def main() -> None:
             ref = p["ref"]
             x, _, z = p["pos"]
             if ref.startswith("roads.footpath.") and (
-                (960.0 <= x <= 1052.0 and 1360.0 <= z <= 1444.0)
+                p.get("why", "").startswith("G4 road continuity")
+                or ref in ("roads.footpath.kota_2x2m", "roads.footpath.kota_corner_2x2m", "roads.footpath.kota_tree_pit")
+                or (960.0 <= x <= 1052.0 and 1360.0 <= z <= 1444.0)
                 or (900.0 <= x <= 975.0 and 1295.0 <= z <= 1345.0)
                 or (1062.0 <= x <= 1156.0 and 1436.0 <= z <= 1512.0)
             ):
@@ -704,10 +706,11 @@ def main() -> None:
                         for deg in (0, 60, 120, 180, 240, 300):
                             fx = sx + rad * math.cos(math.radians(deg))
                             fz = sz + rad * math.sin(math.radians(deg))
-                            for ref_fill in ("roads.footpath.kota_2x2m", "roads.footpath.kota_corner_2x2m", "roads.footpath.kota_tree_pit"):
+                            # V5: Flush Jaipur red-oxide sandstone walkway slabs (aligned to path, NEVER tilted grey confetti!)
+                            for ref_fill in ("roads.footpath.red_oxide_2x5m", "roads.footpath.red_oxide_1_5x5m", "roads.footpath.red_oxide_2x2m"):
                                 if not cat.has(ref_fill):
                                     continue
-                                if world.try_add(cid, ref_fill, fx, fz, ang + deg, scale=(0.88, 1.0, 0.88), src="new", why=f"G4 road continuity kerb/paving in {cid}", jitter_g6c=True, check_g6a=False):
+                                if world.try_add(cid, ref_fill, fx, fz, ang, scale=(1.0, 0.55, 1.0), src="new", why=f"G4 flush red-oxide palace walkway in {cid}", jitter_g6c=False, check_g6a=False):
                                     road_pts_all.append((fx, fz))
                                     g4_filled += 1
                                     filled = True
@@ -763,23 +766,12 @@ def main() -> None:
     # LAYER 5: SOLID 3D BUILDINGS FOR 100% OF OSM FOOTPRINTS (G2 >= 98%)
     # =========================================================================
     # Compact solid fallback structures for tight OSM footprints where 8.5m bldg would overlap
+    # V5: Pure solid 3D Jaipur micro-architecture ONLY — ZERO rooftop stubs, awnings, or random sidewalk chhatris!
     compact_fallbacks = [
-        "heritage.chhatri.marble_octagonal.a",
-        "heritage.chhatri.sandstone_square.a",
-        "rooftop.structure.mumty_pink.a",
-        "rooftop.structure.stairhead_pink.a",
-        "market.struct.kiosk_paan.a",
-        "walls_gates.coping.pink_crenellated.a",
+        "handmade_p5w16.bldg.galli_micro_2f.a",
+        "handmade_p5w16.bldg.kiosk_arcade_1f.a",
     ]
     compact_fallbacks = [r for r in compact_fallbacks if cat.has(r)]
-    if not compact_fallbacks:
-        # Discover smallest valid solid structures in index.json dynamically
-        compact_fallbacks = [
-            k for k, v in cat.objects.items()
-            if (k.startswith("rooftop.structure.") or k.startswith("heritage.chhatri.") or k.startswith("market.struct."))
-            and v.get("bbox", [99, 99, 99])[0] <= 3.5
-            and v.get("bbox", [99, 99, 99])[2] <= 3.5
-        ][:12]
 
     bldg_3d_cnt = 0
     bldg_fallback_cnt = 0
@@ -808,6 +800,7 @@ def main() -> None:
             (1068, 1082, 1133, 1147),  # ix_kanwar_nagar intersection clearing
             (1004, 1014, 1399, 1410),  # cu_micro_courtyard sightline clearing
             (1390, 1403, 1214, 1235),  # ex_sireh_deori_north sightline corridor
+            (970, 1006, 1598, 1620),   # Tripolia Gate ceremonial 3-arch royal portal & piers
         ]
         for area, i, b, cx, cz, w, d, ang in indexed_bs:
             floors = int(b.get("f", 2) or 2)
@@ -865,7 +858,7 @@ def main() -> None:
                 ordered_pool = [wide_ref] + ordered_pool
 
             # Always try compact 5.0m x 5.6m 2F Jaipur shop-house BEFORE falling back to tiny 2m rooftop stubs!
-            ordered_pool = ordered_pool + ["handmade_p5w16.bldg.narrow_shophouse.a"]
+            ordered_pool = ordered_pool + ["handmade_p5w16.bldg.narrow_shophouse.a", "handmade_p5w16.bldg.galli_micro_2f.a"]
 
             # Fit scale within [0.85, 1.15]
             sx = max(SCALE_MIN, min(SCALE_MAX, w / 8.5))
@@ -1167,7 +1160,7 @@ def main() -> None:
             ref = p["ref"]
             if not ref.startswith(keep_prefixes):
                 continue
-            if ref.startswith(("soft_cloth.umbrella.", "lights.post.cobra.", "lights.post.highmast.")):
+            if ref.startswith(("soft_cloth.umbrella.", "lights.post.cobra.", "lights.post.highmast.", "market.struct.awning.")) or p.get("why", "").startswith("Compact heritage infill"):
                 continue
             x, _, z = p["pos"]
             # Keep Hawa Mahal Hero GLB built-in plaza clean of sloped-terrain floating props

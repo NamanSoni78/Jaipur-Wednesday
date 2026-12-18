@@ -230,12 +230,12 @@ MAT_BRASS = {"tex": "heritage/brass_gilded_a", "color": "#e0b048", "roughness": 
 MAT_WOOD = {"tex": "heritage/wood_carved_haveli_a", "color": "#754a30", "roughness": 0.76, "metalness": 0.0}
 MAT_SHUTTER = {"tex": "walls_gates/shutter_slats_a", "color": "#647886", "roughness": 0.54, "metalness": 0.42}
 MAT_DARK_RECESS = {"tex": "heritage/jaali_rajput_cutout", "color": "#2f1e1b", "roughness": 0.90, "metalness": 0.0}
-MAT_WIN_WARM = {"tex": "windows/interior_curtain_warm_a", "color": "#8f7058", "roughness": 0.76, "metalness": 0.0, "emissive": "#ffb454", "emissiveIntensity": 0.90}
-MAT_JAALI_GLASS = {"tex": "windows/jaali_colored_glass_inlay_a", "color": "#d8c2a6", "roughness": 0.62, "metalness": 0.0, "emissive": "#ffba60", "emissiveIntensity": 0.85}
+MAT_WIN_WARM = {"tex": "windows/interior_curtain_warm_a", "color": "#7b5840", "roughness": 0.72, "metalness": 0.04}
+MAT_JAALI_GLASS = {"tex": "windows/jaali_colored_glass_inlay_a", "color": "#e2ccb0", "roughness": 0.56, "metalness": 0.06}
 MAT_DOOR_BRASS = {"tex": "heritage/door_ornate_brass_a", "color": "#b58b68", "roughness": 0.68, "metalness": 0.22}
 MAT_JAIPUR_BAND = {"tex": "heritage/wall_band_jaipur_a", "color": "#f0c8ba", "roughness": 0.84, "metalness": 0.0}
-MAT_SHOP_SIGN_JEWEL = {"tex": "signage/hoard_jewellery_a", "color": "#f4ece0", "roughness": 0.48, "metalness": 0.0, "emissive": "#ffe0a0", "emissiveIntensity": 0.55}
-MAT_SHOP_SIGN_SAREE = {"tex": "signage/hoard_saree_a", "color": "#f4ece0", "roughness": 0.48, "metalness": 0.0, "emissive": "#ffe0a0", "emissiveIntensity": 0.55}
+MAT_SHOP_SIGN_JEWEL = {"tex": "signage/hoard_jewellery_a", "color": "#f6efe2", "roughness": 0.44, "metalness": 0.0}
+MAT_SHOP_SIGN_SAREE = {"tex": "signage/hoard_saree_a", "color": "#f6efe2", "roughness": 0.44, "metalness": 0.0}
 MAT_SHOP_GLOW = {"tex": "walls_gates/plaster_chuna_white_a", "color": "#f7ebd2", "roughness": 0.52, "metalness": 0.0, "emissive": "#ffdc8c", "emissiveIntensity": 1.25}
 MAT_SAFFRON = {"tex": "heritage/fabric_saffron_a", "color": "#e57b30", "roughness": 0.84, "metalness": 0.0}
 MAT_AWNING_RED = {"tex": "heritage/fabric_saffron_a", "color": "#c95b48", "roughness": 0.86, "metalness": 0.0}
@@ -253,13 +253,14 @@ def add_chhatri(parts, cx, base_y, cz, r=1.1, h=2.4, mat_col=0, mat_dome=4, mat_
         kw["mirror"] = mirror
     parts.append({"op": "box", "size": [r * 2.1, 0.28, r * 2.1], "pos": [cx, base_y + 0.14, cz], "mat": mat_col, **kw})
     ph = h * 0.65
-    for dx in (-r * 0.72, r * 0.72):
-        for dz in (-r * 0.72, r * 0.72):
-            parts.append({"op": "box", "size": [0.24, ph, 0.24], "pos": [cx + dx, base_y + 0.28 + ph * 0.5, cz + dz], "mat": mat_col, **kw})
+    for dx in (-r * 0.70, r * 0.70):
+        for dz in (-r * 0.70, r * 0.70):
+            parts.append({"op": "box", "size": [0.32, ph + 0.08, 0.32], "pos": [cx + dx, base_y + 0.24 + ph * 0.5, cz + dz], "mat": mat_col, **kw})
     ey = base_y + 0.28 + ph
-    parts.append({"op": "box", "size": [r * 2.5, 0.22, r * 2.5], "pos": [cx, ey + 0.11, cz], "mat": mat_col, **kw})
-    parts.append({"op": "sphere", "r": r * 0.90, "pos": [cx, ey + 0.22 + r * 0.52, cz], "mat": mat_dome, **kw})
-    parts.append({"op": "cone", "r": r * 0.20, "h": 0.52, "pos": [cx, ey + 0.22 + r * 1.40, cz], "mat": mat_brass, **kw})
+    parts.append({"op": "box", "size": [r * 2.55, 0.26, r * 2.55], "pos": [cx, ey + 0.10, cz], "mat": mat_col, **kw})
+    parts.append({"op": "cylinder", "r": r * 0.86, "h": 0.34, "pos": [cx, ey + 0.34, cz], "seg": 8, "mat": mat_col, **kw})
+    parts.append({"op": "sphere", "r": r * 0.92, "pos": [cx, ey + 0.36 + r * 0.36, cz], "mat": mat_dome, **kw})
+    parts.append({"op": "cone", "r": r * 0.22, "h": 0.58, "pos": [cx, ey + 0.36 + r * 1.24, cz], "mat": mat_brass, **kw})
 
 
 def add_cusped_arch_span(parts, x1, x2, z, y_top, span_depth, mat_arch, axis="x", prio=3):
@@ -397,7 +398,7 @@ def build_chandra_mahal():
 #    jharokhas, merlon parapet, glowing interior, rock-solid LOD1 chhatris!
 # ==============================================================================
 def build_mubarak_mahal():
-    mats = [MAT_BUFF, MAT_MARBLE, MAT_MARBLE_CARVED, MAT_WIN_WARM, MAT_DOME, MAT_BRASS, MAT_PLINTH, MAT_SHOP_GLOW, MAT_RED_STONE]
+    mats = [MAT_BUFF, MAT_MARBLE, MAT_MARBLE_CARVED, MAT_WIN_WARM, MAT_DOME, MAT_BRASS, MAT_PLINTH, MAT_DOOR_BRASS, MAT_RED_STONE]
     parts = []
     # Stepped carved sandstone plinth with -0.6m skirt
     parts.append({"op": "box", "size": [22.0, 1.5, 22.0], "pos": [0.0, 0.15, 0.0], "mat": 6, "_prio": 1})
@@ -610,12 +611,16 @@ def build_tripolia_gate():
     # Central triumphal crown projection
     parts.append({"op": "box", "size": [7.4, 5.4, 7.0], "pos": [0.0, 9.0, 0.0], "mat": 2, "_prio": 1})
     parts.append({"op": "box", "size": [7.8, 0.36, 7.5], "pos": [0.0, 11.85, 0.0], "mat": 1, "_prio": 2})
-    # Projecting stained-glass Rajput jharokhas on BOTH bazaar (+Z) and palace (-Z) faces
+    # Projecting stained-glass Rajput jharokhas with pilasters, corbels & chhajjas on BOTH faces
     for sgn in (-1, 1):
         for jx in (-7.6, 0.0, 7.6):
-            parts.append({"op": "box", "size": [2.7, 2.6, 1.15], "pos": [jx, 8.3, sgn * 3.55], "mat": 2, "_prio": 1})
-            parts.append({"op": "box", "size": [1.85, 1.65, 0.24], "pos": [jx, 8.3, sgn * 4.10], "mat": 3, "_prio": 1})
-            parts.append({"op": "box", "size": [3.0, 0.24, 1.4], "pos": [jx, 9.7, sgn * 3.6], "mat": 1, "_prio": 1})
+            parts.append({"op": "box", "size": [3.1, 0.28, 1.45], "pos": [jx, 6.85, sgn * 3.55], "mat": 1, "_prio": 1})
+            parts.append({"op": "box", "size": [2.8, 2.55, 1.2], "pos": [jx, 8.25, sgn * 3.55], "mat": 2, "_prio": 1})
+            parts.append({"op": "box", "size": [0.34, 2.55, 1.32], "pos": [jx - 1.28, 8.25, sgn * 3.58], "mat": 1, "_prio": 2})
+            parts.append({"op": "box", "size": [0.34, 2.55, 1.32], "pos": [jx + 1.28, 8.25, sgn * 3.58], "mat": 1, "_prio": 2})
+            parts.append({"op": "box", "size": [1.88, 1.72, 0.24], "pos": [jx, 8.25, sgn * 4.12], "mat": 3, "_prio": 1})
+            parts.append({"op": "box", "size": [3.4, 0.28, 1.75], "pos": [jx, 9.65, sgn * 3.65], "mat": 1, "_prio": 1})
+            parts.append({"op": "box", "size": [2.9, 0.45, 1.3], "pos": [jx, 10.02, sgn * 3.52], "mat": 2, "_prio": 2})
     # 3 seated royal chhatris (ALL prio=2 so all 3 domes crown Tripolia Gate at LOD1!)
     add_chhatri(parts, 0.0, 12.0, 0.0, r=1.55, h=3.2, mat_col=0, mat_dome=4, mat_brass=5, prio=2)
     add_chhatri(parts, 9.2, 10.55, 0.0, r=1.15, h=2.4, mat_col=0, mat_dome=4, mat_brass=5, mirror="x", prio=2)
@@ -900,8 +905,7 @@ def build_walls_and_ground():
             [MAT_LAWN, MAT_BUFF],
             [{"name": "emerald_charbagh", "partColors": []}, {"name": "sunlit_lawn", "partColors": ["#58894c"]}],
             [
-                {"op": "box", "size": [10.0, 0.12, 10.0], "pos": [0.0, 0.06, 0.0], "mat": 1, "_prio": 1},
-                {"op": "box", "size": [9.5, 0.04, 9.5], "pos": [0.0, 0.13, 0.0], "mat": 0, "uv": {"scale": [4, 4]}, "_prio": 2},
+                {"op": "box", "size": [10.05, 0.10, 10.05], "pos": [0.0, 0.05, 0.0], "mat": 0, "uv": {"scale": [4, 4]}, "_prio": 1},
             ],
         )
 
@@ -942,8 +946,7 @@ def build_walls_and_ground():
             [MAT_LAWN, MAT_BUFF],
             [{"name": "emerald_charbagh", "partColors": []}, {"name": "sunlit_lawn", "partColors": ["#6ba055"]}],
             [
-                {"op": "box", "size": [5.0, 0.12, 5.0], "pos": [0.0, 0.06, 0.0], "mat": 1, "_prio": 1},
-                {"op": "box", "size": [4.6, 0.04, 4.6], "pos": [0.0, 0.13, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 2},
+                {"op": "box", "size": [5.05, 0.10, 5.05], "pos": [0.0, 0.05, 0.0], "mat": 0, "uv": {"scale": [2, 2]}, "_prio": 1},
             ],
         )
 
@@ -992,6 +995,9 @@ def main():
     created.append(build_bldg_module("handmade_p5w16.bldg.haveli_courtyard_wide.a", "Grand Rajput Merchant Haveli 3F Wide", floors=3, style="haveli_weathered", has_chhatri=True, W=12.4, D=9.6))
     created.append(build_bldg_module("handmade_p5w16.bldg.narrow_shophouse.a", "Old City Compact Jaipur Shop-House 2F", floors=2, style="bazaar_pink", has_chhatri=False, W=5.0, D=5.6))
     created.append(build_bldg_module("handmade_p5w16.bldg.haveli_tower_4f.a", "Skyline Rajput Haveli Tower 4F", floors=4, style="haveli_weathered", has_chhatri=True, W=7.6, D=7.6))
+    # V5 Compact solid 3D galli archetypes (eliminate floating rooftop/awning/chhatri fallbacks!)
+    created.append(build_bldg_module("handmade_p5w16.bldg.galli_micro_2f.a", "Old City Micro Galli House 2F", floors=2, style="galli_house", has_chhatri=False, W=3.6, D=4.0))
+    created.append(build_bldg_module("handmade_p5w16.bldg.kiosk_arcade_1f.a", "Jaipur Pink Corner Bazaar Kiosk 1F", floors=1, style="bazaar_pink", has_chhatri=False, W=2.6, D=2.8))
     build_walls_and_ground()
     print(f"Created {len(created) + 6} GTA-6 handmade_p5w16 recipes in {CAT_DIR}")
 
