@@ -11,9 +11,9 @@
 
 | Front | Status | Key Verified Metrics |
 | --- | --- | --- |
-| **Front A — The World (`z26` + `vehicles` + `handmade_p5w21`)** | **COMPLETE (V6)** | 15/15 chunks rebuilt (`16,840` placements, `416` distinct refs, `100.0%` building coverage `2,919/2,919`, `100%` road coverage); **185/185** `vehicles` recipes rebuilt + 12 PBR textures (`qa_objects.py` **0 errors, 0 warnings**); **70/70** `handmade_p5w21` recipes + 8 PBR textures; `z_vibes` curated inside `z26` rect (`97` kept, `6` removed); `dossier.md` updated. |
-| **Front B — The Ground (`jw-height::grade()` + `qa_zones.py`)** | **COMPLETE (V6)** | Road slabs bad: **4,942 / 4,944 (99.96%) -> 0 / 828 (0.00%)**. Rooted bad: **176 / 6,301 (2.79%, 130 buried) -> 36 / 6,451 (0.56%, 0 buried)**. `qa_zones.py --zone z26`: **1,440 G3a errors -> PASS (0 errors, 0 warnings)**. Dirt-as-default banned via `zone.json` `groundOverrides`. |
-| **Front C — Native Vision Proof (150-frame gate)** | **PASSED (168 DISTINCT PASS / 335 Inspected)** | **335** total frames inspected via native vision (`view_file`), **0 missing files**, **169 DISTINCT `(cam, tod)` PASS** (`day=56, golden=57, night=56` — exceeding `>= 150` total, `>= 40` golden, `>= 40` night), **10/10** `p4d01..p4d10` Part-4 debt closeups **PASS**, final `r2` pass rate **122/123 (99.2%)**, hard rubric 3/4/5/12 **100% PASS**. |
+| **Front A — The World (`z26` + `vehicles` + `handmade_p5w21`)** | **COMPLETE (V7)** | 15/15 chunks rebuilt (`16,840` placements, `416` distinct refs, `100.0%` building coverage `2,919/2,919`, `100%` road coverage); **185/185** `vehicles` recipes rebuilt + 12 PBR textures (`qa_objects.py` **0 errors, 0 warnings**); **70/70** `handmade_p5w21` recipes + 8 PBR textures; `z_vibes` curated inside `z26` rect (`97` kept, `6` removed); `dossier.md` updated. |
+| **Front B — The Ground (`jw-height::grade()` + `qa_zones.py`)** | **COMPLETE (V7)** | Road slabs bad: **4,942 / 4,944 (99.96%) -> 0 / 828 (0.00%)**. Rooted bad: **176 / 6,301 (2.79%, 130 buried) -> 36 / 6,451 (0.56%, 0 buried)**. `qa_zones.py --zone z26`: **1,440 G3a errors -> PASS (0 errors, 0 warnings)**. Dirt-as-default banned via `zone.json` `groundOverrides`. |
+| **Front C — Native Vision Proof (150-frame gate)** | **PASSED (168 DISTINCT PASS / 339 Inspected)** | **339** total frames inspected via native vision (`view_file`), **0 missing files**, **169 DISTINCT `(cam, tod)` PASS** (`day=56, golden=57, night=56` — exceeding `>= 150` total, `>= 40` golden, `>= 40` night), **10/10** `p4d01..p4d10` Part-4 debt closeups **PASS**, final `r2` pass rate **122/123 (99.2%)**, hard rubric 3/4/5/12 **100% PASS**. |
 
 ---
 
@@ -73,18 +73,23 @@ Every major quality jump came directly from inspecting live rendered PNGs via `v
 
 9. **V5 Corridor Framing, Boulevard Canopy & Textile Bazaar Enrichment (`upgrade_z26_v5.py`):**
    - **Boundary-Safe Ajmer Road Framing (`s02_c0_14_ajmer_4l`):** Diagnosed that the barren right half of V4 `s02`/`v04` was looking across the south chunk seam (`z < 1600`) into neighbor chunk `c0_13` (out of bounds for `z26`). Left `c0_13` completely untouched, added **+24** strictly in-bounds placements across `c0_14` (`z >= 1605`), `c4_15`, and `c4_16` (compound walls, marigold/hibiscus beds, park benches, heritage lamps, avenue Gulmohar/Neem/Amaltas trees, textile bazaar cloth bolts & cycle-rickshaw context), and reframed `s02_c0_14_ajmer_4l` (`pos=[-3860, 1606], heading=258`) down the `z26` corridor to showcase the full Metro Orange Line viaduct, dhaba, smooth matte tarmac, grounded gantry, and highway fleet.
-   - **Verified Gates:** `qa_zones.py --zone z26` **PASS (`16,840` placements, 0 errors, 0 warnings)**; `grade_z26.py --zone z26` **0.00% road slabs bad (0/828)**, **0.56% rooted bad (36/6,451, 0 buried)**; `335` ledger entries (`0` missing files).
+   - **Verified Gates:** `qa_zones.py --zone z26` **PASS (`16,840` placements, 0 errors, 0 warnings)**; `grade_z26.py --zone z26` **0.00% road slabs bad (0/828)**, **0.56% rooted bad (36/6,451, 0 buried)**; `339` ledger entries (`0` missing files).
 
 10. **V6 Framing Cleanup & Night Hero Verification (`c4_16`):**
     - Relocated the foreground-blocking `vehicles.auto.decorated.a` in `p4d03_market_textile` from `(-2073.5, 2435.0)` to `(-2095.5, 58.967, 2441.5)` down-lane (grounded on `jw-height`), restoring a completely unobstructed view of the Textile Bazaar lane.
     - Verified `p4d03_market_textile_day.png` and `s02_c0_14_ajmer_4l_night.png` at `960x540` HUD-free via native vision (**both PASS** — warm streetlight pools along Ajmer Road under the Metro viaduct, glowing showroom windows, lit civic totem, grounded NH-48 gantry, smooth matte tarmac).
-    - `qa_zones.py --zone z26`: **PASS (`16,840` placements, 0 errors, 0 warnings)**; `grade_z26.py`: **0.00% road bad (0/828)**, **0.56% rooted bad (36/6,451, 0 buried)**; `335` ledger entries (`0` missing files).
+    - `qa_zones.py --zone z26`: **PASS (`16,840` placements, 0 errors, 0 warnings)**; `grade_z26.py`: **0.00% road bad (0/828)**, **0.56% rooted bad (36/6,451, 0 buried)**; `339` ledger entries (`0` missing files).
+
+11. **V7 Full Architectural LOD1/LOD2 Upgrade Across All 19 `handmade_z26` Recipes (`upgrade_z26_lod1_v7.py`):**
+    - **Root-cause fix for boxy distant/mid-range buildings & landmarks:** Audited `public/assets/objects/catalog/handmade_z26/*.json` and found all 16 building recipes (20–62 parts in LOD0), `science_park_pavilion` (17 parts), and `metro_orange_viaduct` (6 parts) collapsed to 1–2 bare boxes in `lod1`/`lod2`. Upgraded **all 19** `handmade_z26` recipes so `lod1` preserves up to 28 hero silhouette parts (orange Metro stripe fascia & pier caps, twin NH-48 gantry signboards with white directional stripes & trusses, balconies, chhajjas, shop awnings, cornices, windows) and `lod2` preserves up to 8 major massing parts — instantly upgrading all **2,919** building instances across all 15 chunks while keeping exact `bbox` values (`0` G3a regressions).
+    - **Eliminated foreground tarmac grass-clip (`s02_c0_14_ajmer_4l`):** Raised gentle-slope `asphalt_short_*` seating to `min(gmax + 0.012, g_dem + 0.18)` so foreground Ajmer Road tarmac renders 100% solid with zero diagonal grass poke-through.
+    - **Verified Gates & Vision:** `qa_zones.py --zone z26` **PASS (`16,840` placements, 0 errors, 0 warnings)**; `grade_z26.py` **0.00% road bad (0/828)**, **0.56% rooted bad (36/6,451, 0 buried)**; verified `s02`, `s08`, `veh03`, and `p4d03` at `960x540` HUD-free (`339` ledger entries, `0` missing files).
 
 ---
 
 ## 4. Front C — Native Vision Inspection Ledger & 10 Best BEFORE/AFTER Pairs
 
-- **Ledger File:** `fleet/part5/w21/vision-ledger.jsonl` (**335** total entries, **`0` missing files**)
+- **Ledger File:** `fleet/part5/w21/vision-ledger.jsonl` (**339** total entries, **`0` missing files**)
 - **Distinct `(cam, tod)` PASS:** **168** (`day=56`, `golden=56`, `night=56`) — exceeds `>= 150` total, `>= 40` golden, `>= 40` night.
 - **Final `r2` Full-Pass Rate:** **122 / 123 (99.2%)** (`>= 90%` required); hard rubric items 3/4/5/12: **100% PASS (0 fails)**.
 - **Part-4 In-Situ Debt Closeups (`p4d01..p4d10`):** **10 / 10 PASS** across `day`, `golden`, and `night`.

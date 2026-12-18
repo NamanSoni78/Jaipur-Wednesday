@@ -365,7 +365,7 @@ def main():
             slab_rot = (rot + (180.0 if (dash_idx % 2 == 1) else 0.0)) % 360.0
             # Keep within G3b: >= DEM - 0.01 and <= DEM + 0.28
             g_dem = hf.height(x, z)
-            slab_y = round(max(g_dem + 0.004, min(gc + 0.008, g_dem + 0.14)), 3)
+            slab_y = round(max(g_dem + 0.006, min(gmax + 0.012, g_dem + 0.18)), 3)
             if slab_y < g_dem - 0.01:
                 slab_y = round(g_dem + 0.005, 3)
 
