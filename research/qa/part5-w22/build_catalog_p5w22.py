@@ -77,8 +77,11 @@ def box(w, h, d, x, y, z, mat, rot=None):
     return p
 
 
-def cyl(r_top, r_bot, h, x, y, z, mat, segs=8):
-    return {"op": "cyl", "size": [round(r_top, 3), round(r_bot, 3), round(h, 3)], "segs": segs, "pos": [round(x, 3), round(y, 3), round(z, 3)], "mat": mat}
+def cyl(r_top, r_bot, h, x, y, z, mat, segs=8, rot=None):
+    p = {"op": "cyl", "size": [round(r_top, 3), round(r_bot, 3), round(h, 3)], "segs": segs, "pos": [round(x, 3), round(y, 3), round(z, 3)], "mat": mat}
+    if rot:
+        p["rot"] = [round(r, 4) for r in rot]
+    return p
 
 
 def cone(r, h, x, y, z, mat, segs=6):
@@ -103,13 +106,13 @@ def std_materials(wall_tex="theme/plaster_jaipur_pink_faded", trim_tex="theme/pl
         # 2: carved sandstone / chajja / pillars / sills / brackets
         {"tex": stone_tex, "color": "#ffffff", "roughness": 0.84, "metalness": 0.0},
         # 3: dark glass window (cool subtle reflection)
-        {"tex": "theme/stone_slate_dark", "color": "#1a2836", "roughness": 0.14, "metalness": 0.45, "emissive": "#7baad6", "emissiveIntensity": 0.12},
+        {"tex": "theme/stone_slate_dark", "color": "#1b242c", "roughness": 0.18, "metalness": 0.35},
         # 4: roof terrace / slab
         {"tex": roof_tex, "color": "#ffffff", "roughness": 0.92, "metalness": 0.0},
         # 5: grounded plinth / base stone
         {"tex": plinth_tex, "color": "#ffffff", "roughness": 0.86, "metalness": 0.0},
         # 6: warm lit interior window / shopfront glow
-        {"tex": "theme/plaster_ochre_fresh", "color": "#fff0cc", "roughness": 0.2, "metalness": 0.05, "emissive": warm_emissive, "emissiveIntensity": warm_int},
+        {"tex": "theme/plaster_ochre_fresh", "color": "#e8c488", "roughness": 0.28, "metalness": 0.05, "emissive": warm_emissive, "emissiveIntensity": warm_int},
         # 7: wrought iron railing / shutter track / awning rods
         {"tex": "theme/metal_wrought_iron_dark", "color": "#2b3036", "roughness": 0.45, "metalness": 0.65},
         # 8: carved teak / painted Rajasthani timber (doors, window shutters, frames)
@@ -124,27 +127,27 @@ def std_materials(wall_tex="theme/plaster_jaipur_pink_faded", trim_tex="theme/pl
 
 
 BANI_VARIANTS = [
-    {"name": "chuna_cream", "partColors": ["#ece3cf", "#ffffff", "#d9c2a3", "#1a2836", "#d4cbb8", "#a87d65", "#fff0cc", "#2b3036", "#7a4e32", "#e8a84a", "#2c6b78", "#7d2e28"]},
-    {"name": "colonial_white", "partColors": ["#f2eee4", "#e3d6be", "#c9a88a", "#1a2836", "#cfc8ba", "#9e7760", "#fff0cc", "#26332c", "#5e3f2b", "#3d7a5a", "#2c3e50", "#2f5d50"]},
-    {"name": "sandstone_buff", "partColors": ["#dfc69f", "#f2ead8", "#c88d6b", "#1a2836", "#cfc5b2", "#9c664f", "#fff0cc", "#2b3036", "#6e4228", "#d6684b", "#38688a", "#8a3629"]},
-    {"name": "soft_salmon", "partColors": ["#e3b5aa", "#f2eadc", "#d6a08b", "#1a2836", "#d1c7b8", "#a36556", "#fff0cc", "#2b3036", "#3d5e66", "#e08e5a", "#2b5c6b", "#7a3030"]},
-    {"name": "mint_civil", "partColors": ["#d3dfd2", "#f2eee4", "#c5b398", "#1a2836", "#c8c4b8", "#8f7d6a", "#fff0cc", "#2b3036", "#664930", "#467085", "#24524a", "#3d5948"]},
+    {"name": "chuna_cream", "partColors": ["#ece3cf", "#ffffff", "#d9c2a3", "#1b242c", "#d4cbb8", "#a87d65", "#e8c488", "#2b3036", "#7a4e32", "#e8a84a", "#2c6b78", "#7d2e28"]},
+    {"name": "colonial_white", "partColors": ["#f2eee4", "#e3d6be", "#c9a88a", "#1b242c", "#cfc8ba", "#9e7760", "#e8c488", "#26332c", "#5e3f2b", "#3d7a5a", "#2c3e50", "#2f5d50"]},
+    {"name": "sandstone_buff", "partColors": ["#dfc69f", "#f2ead8", "#c88d6b", "#1b242c", "#cfc5b2", "#9c664f", "#e8c488", "#2b3036", "#6e4228", "#d6684b", "#38688a", "#8a3629"]},
+    {"name": "soft_salmon", "partColors": ["#e3b5aa", "#f2eadc", "#d6a08b", "#1b242c", "#d1c7b8", "#a36556", "#e8c488", "#2b3036", "#3d5e66", "#e08e5a", "#2b5c6b", "#7a3030"]},
+    {"name": "mint_civil", "partColors": ["#d3dfd2", "#f2eee4", "#c5b398", "#1b242c", "#c8c4b8", "#8f7d6a", "#e8c488", "#2b3036", "#664930", "#467085", "#24524a", "#3d5948"]},
 ]
 
 SPINE_VARIANTS = [
-    {"name": "civic_ochre", "partColors": ["#d9b578", "#eee4cf", "#c79a72", "#1a2836", "#b8b3a8", "#8c6954", "#fff0cc", "#2e3640", "#6e472b", "#d96b38", "#2d6a82", "#8f2c24"]},
-    {"name": "chuna_cream", "partColors": ["#e6dcc5", "#f5efe2", "#cfa987", "#1a2836", "#bdb8ad", "#8f6f5b", "#fff0cc", "#2b3036", "#3b5978", "#c9463d", "#245c4f", "#24476e"]},
-    {"name": "jaipur_pink", "partColors": ["#d98f96", "#f0e6d8", "#c98b79", "#1a2836", "#c2b8ac", "#9c5e54", "#fff0cc", "#2b3036", "#6b3e28", "#e8a43a", "#2e6d7d", "#85282c"]},
-    {"name": "weathered_grey", "partColors": ["#c8c4bc", "#e6e0d4", "#b09982", "#1a2836", "#a8a49c", "#7a6f66", "#fff0cc", "#232a30", "#594330", "#3a7a5c", "#345c7a", "#3b4c63"]},
-    {"name": "mustard_plaster", "partColors": ["#d8a94a", "#f0e6d2", "#bf8d63", "#1a2836", "#bab2a2", "#8a624a", "#fff0cc", "#2b3036", "#5e3622", "#c74238", "#2a5e6b", "#7a2a24"]},
+    {"name": "civic_ochre", "partColors": ["#d9b578", "#eee4cf", "#c79a72", "#1b242c", "#b8b3a8", "#8c6954", "#e8c488", "#2e3640", "#6e472b", "#d96b38", "#2d6a82", "#8f2c24"]},
+    {"name": "chuna_cream", "partColors": ["#e6dcc5", "#f5efe2", "#cfa987", "#1b242c", "#bdb8ad", "#8f6f5b", "#e8c488", "#2b3036", "#3b5978", "#c9463d", "#245c4f", "#24476e"]},
+    {"name": "jaipur_pink", "partColors": ["#d98f96", "#f0e6d8", "#c98b79", "#1b242c", "#c2b8ac", "#9c5e54", "#e8c488", "#2b3036", "#6b3e28", "#e8a43a", "#2e6d7d", "#85282c"]},
+    {"name": "weathered_grey", "partColors": ["#c8c4bc", "#e6e0d4", "#b09982", "#1b242c", "#a8a49c", "#7a6f66", "#e8c488", "#232a30", "#594330", "#3a7a5c", "#345c7a", "#3b4c63"]},
+    {"name": "mustard_plaster", "partColors": ["#d8a94a", "#f0e6d2", "#bf8d63", "#1b242c", "#bab2a2", "#8a624a", "#e8c488", "#2b3036", "#5e3622", "#c74238", "#2a5e6b", "#7a2a24"]},
 ]
 
 BAZAAR_VARIANTS = [
-    {"name": "jaipur_pink", "partColors": ["#d98692", "#f2eadb", "#cf8c7c", "#1a2836", "#c9bfb0", "#a65d50", "#fff0cc", "#3b2620", "#3a5a75", "#eb9c3b", "#2c6b78", "#8f262c"]},
-    {"name": "geru_terracotta", "partColors": ["#c76d5d", "#f0e6d5", "#d4987d", "#1a2836", "#c2b6a6", "#944e41", "#fff0cc", "#33221c", "#6e4124", "#d94a3d", "#2b6b5c", "#7a2420"]},
-    {"name": "faded_salmon", "partColors": ["#dea9a0", "#efe6d6", "#c98f7c", "#1a2836", "#cbc1b2", "#9e5e52", "#fff0cc", "#2e2420", "#2f6b66", "#e08446", "#315b7d", "#8a2d36"]},
-    {"name": "ochre_wash", "partColors": ["#d6a446", "#f2eadb", "#c98d68", "#1a2836", "#c4b9a6", "#965e47", "#fff0cc", "#33251c", "#6b3824", "#d64848", "#285d70", "#7d2622"]},
-    {"name": "chuna_cream", "partColors": ["#e5dac3", "#f5efe2", "#c78b73", "#1a2836", "#c7beb0", "#995c4e", "#fff0cc", "#2b2520", "#593b26", "#e69a35", "#2d695e", "#872e28"]},
+    {"name": "jaipur_pink", "partColors": ["#d98692", "#f2eadb", "#cf8c7c", "#1b242c", "#c9bfb0", "#a65d50", "#e8c488", "#3b2620", "#3a5a75", "#eb9c3b", "#2c6b78", "#8f262c"]},
+    {"name": "geru_terracotta", "partColors": ["#c76d5d", "#f0e6d5", "#d4987d", "#1b242c", "#c2b6a6", "#944e41", "#e8c488", "#33221c", "#6e4124", "#d94a3d", "#2b6b5c", "#7a2420"]},
+    {"name": "faded_salmon", "partColors": ["#dea9a0", "#efe6d6", "#c98f7c", "#1b242c", "#cbc1b2", "#9e5e52", "#e8c488", "#2e2420", "#2f6b66", "#e08446", "#315b7d", "#8a2d36"]},
+    {"name": "ochre_wash", "partColors": ["#d6a446", "#f2eadb", "#c98d68", "#1b242c", "#c4b9a6", "#965e47", "#e8c488", "#33251c", "#6b3824", "#d64848", "#285d70", "#7d2622"]},
+    {"name": "chuna_cream", "partColors": ["#e5dac3", "#f5efe2", "#c78b73", "#1b242c", "#c7beb0", "#995c4e", "#e8c488", "#2b2520", "#593b26", "#e69a35", "#2d695e", "#872e28"]},
 ]
 
 
@@ -367,51 +370,71 @@ def make_building(oid, label, tags, w, d, floors, floor_h, variants,
 def make_meera_hospital():
     w, d = 24.0, 14.0
     parts = []
-    # Grounded plinth + steps
-    parts.append(box(w + 1.0, 0.55, d + 1.0, 0, 0.275, 0, 5))
-    # Main 3-story hospital volume + 4 corner sandstone pilasters
-    parts.append(box(w, 10.8, d, 0, 5.95, 0, 0))
+    # Grounded plinth + broad entrance steps
+    parts.append(box(w + 1.0, 0.58, d + 1.0, 0, 0.29, 0, 5))
+    parts.append(box(8.8, 0.28, 1.8, 0, 0.14, d * 0.5 + 5.8, 2))
+    # Main 3-story hospital volume + 4 corner sandstone pilasters + wing dividers
+    parts.append(box(w, 10.8, d, 0, 5.98, 0, 0))
     for sx in (-1, 1):
         for sz in (-1, 1):
-            parts.append(box(0.55, 10.8, 0.55, sx * (w * 0.5 - 0.1), 5.95, sz * (d * 0.5 - 0.1), 2))
-    # Central projecting atrium + 4-pillar ambulance drive-under portico
-    parts.append(box(9.2, 11.4, 2.2, 0, 6.25, d * 0.5 + 1.0, 1))
-    parts.append(box(9.0, 0.42, 4.8, 0, 4.25, d * 0.5 + 3.6, 1))
+            parts.append(box(0.62, 10.9, 0.62, sx * (w * 0.5 - 0.1), 6.02, sz * (d * 0.5 - 0.1), 2))
+    for wx in (-5.0, 5.0):
+        parts.append(box(0.42, 10.9, 0.32, wx, 6.02, d * 0.5 + 0.08, 2))
+    # Central projecting atrium + crisp sandstone cornice + 4-pillar ambulance portico
+    parts.append(box(9.4, 11.4, 2.2, 0, 6.28, d * 0.5 + 1.0, 1))
+    parts.append(box(9.8, 0.38, 2.6, 0, 12.12, d * 0.5 + 1.1, 2))
+    parts.append(box(9.2, 0.44, 4.8, 0, 4.28, d * 0.5 + 3.6, 1))
+    parts.append(box(9.5, 0.22, 0.32, 0, 4.55, d * 0.5 + 5.92, 2))
     for px in (-4.0, -1.5, 1.5, 4.0):
-        parts.append(box(0.48, 4.0, 0.48, px, 2.25, d * 0.5 + 5.6, 2))
-    # Illuminated entrance lobby + glowing fascia sign + bold Red Cross emblem!
-    parts.append(box(6.4, 3.2, 0.2, 0, 2.15, d * 0.5 + 2.15, 6))
-    parts.append(box(8.0, 1.1, 0.3, 0, 4.90, d * 0.5 + 5.95, 6))
-    parts.append(box(0.55, 2.1, 0.24, 0, 8.2, d * 0.5 + 2.18, 11))
-    parts.append(box(2.1, 0.55, 0.24, 0, 8.2, d * 0.5 + 2.18, 11))
-    # Cornice bands & parapet
-    for y in (4.1, 7.6, 11.2):
+        parts.append(box(0.50, 3.95, 0.50, px, 2.26, d * 0.5 + 5.6, 2))
+        parts.append(box(0.68, 0.28, 0.68, px, 0.42, d * 0.5 + 5.6, 5))
+    # Recessed dark-glass double entrance lobby + wrought-iron mullions (NO flat blue wall!)
+    parts.append(box(6.4, 3.25, 0.22, 0, 2.18, d * 0.5 + 2.12, 3))
+    for mx in (-2.0, 0.0, 2.0):
+        parts.append(box(0.14, 3.25, 0.26, mx, 2.18, d * 0.5 + 2.15, 7))
+    parts.append(box(6.6, 0.20, 0.28, 0, 3.78, d * 0.5 + 2.16, 8))
+    # Canopy teal signboard fascia (non-emissive!) + framed WHITE plaque + TRUE CRIMSON RED CROSS
+    parts.append(box(8.4, 0.92, 0.24, 0, 4.92, d * 0.5 + 5.92, 10))
+    parts.append(box(8.6, 0.14, 0.30, 0, 5.42, d * 0.5 + 5.94, 2))
+    parts.append(box(3.4, 3.2, 0.18, 0, 8.65, d * 0.5 + 2.14, 1))
+    parts.append(box(3.6, 0.18, 0.24, 0, 10.28, d * 0.5 + 2.16, 2))
+    parts.append(box(3.6, 0.18, 0.24, 0, 7.02, d * 0.5 + 2.16, 2))
+    parts.append(box(0.64, 2.25, 0.26, 0, 8.65, d * 0.5 + 2.19, 11))
+    parts.append(box(2.25, 0.64, 0.26, 0, 8.65, d * 0.5 + 2.19, 11))
+    # Cornice bands & crisp slim parapet coping
+    for y in (4.15, 7.65, 11.25):
         parts.append(box(w + 0.45, 0.26, d + 0.45, 0, y, 0, 2))
-    parts.append(box(w + 0.3, 1.1, 0.3, 0, 11.85, d * 0.5, 1))
-    parts.append(box(w + 0.3, 1.1, 0.3, 0, 11.85, -d * 0.5, 1))
+    parts.append(box(w + 0.3, 0.68, 0.3, 0, 11.68, d * 0.5, 1))
+    parts.append(box(w + 0.3, 0.68, 0.3, 0, 11.68, -d * 0.5, 1))
+    parts.append(box(w + 0.45, 0.16, 0.42, 0, 12.06, d * 0.5, 2))
+    parts.append(box(w + 0.45, 0.16, 0.42, 0, 12.06, -d * 0.5, 2))
     # Twin domed heritage chhatris on roof corners
     for sx in (-8.5, 8.5):
-        parts.append(box(2.4, 0.25, 2.4, sx, 11.55, d * 0.32, 2))
-        for ox in (-0.85, 0.85):
-            for oz in (-0.85, 0.85):
-                parts.append(box(0.24, 2.1, 0.24, sx + ox, 12.72, d * 0.32 + oz, 2))
-        parts.append(dome(1.25, sx, 14.1, d * 0.32, 1, segs=10))
-    # Windows across all 3 floors
+        parts.append(box(2.6, 0.28, 2.6, sx, 11.55, d * 0.32, 2))
+        for ox in (-0.95, 0.95):
+            for oz in (-0.95, 0.95):
+                parts.append(box(0.26, 2.1, 0.26, sx + ox, 12.74, d * 0.32 + oz, 2))
+        parts.append(box(2.8, 0.24, 2.8, sx, 13.85, d * 0.32, 2))
+        parts.append(dome(1.18, sx, 14.35, d * 0.32, 1, segs=8))
+        parts.append(cone(0.18, 0.55, sx, 15.62, d * 0.32, 2, segs=6))
+    # Windows across all 3 floors (recessed dark glass + sandstone chhajjas, budgeted <= 3000 tris)
     for f in range(3):
-        add_windows_all_sides(parts, w, d, 0.55 + f * 3.5, 3.5, 6, 3, lit_pattern=f, with_sills=False, with_mullions=False)
+        add_windows_all_sides(parts, w, d, 0.58 + f * 3.5, 3.5, 5, 2, lit_pattern=f, with_sills=True, with_mullions=False)
     # Rooftop lift machine room + twin Sintex tanks
-    parts.append(box(5.0, 2.4, 4.0, 0, 12.55, -2.0, 1))
-    parts.append(cyl(0.65, 0.68, 1.4, 4.0, 12.15, -2.5, 10, segs=8))
-    parts.append(cyl(0.65, 0.68, 1.4, 5.6, 12.15, -2.5, 10, segs=8))
-    mats = std_materials(wall_tex="theme/plaster_chuna_fresh", stone_tex="theme/stone_sandstone_pink_carved", warm_int=1.15)
-    mats[11] = {"tex": "theme/plaster_chuna_fresh", "color": "#cc1f1f", "roughness": 0.4, "metalness": 0.0, "emissive": "#cc1f1f", "emissiveIntensity": 0.35}
-    h_vars = [dict(v, partColors=v["partColors"][:11] + ["#cc1f1f"]) for v in BANI_VARIANTS[:3]]
+    parts.append(box(5.0, 2.3, 4.0, 0, 12.50, -2.0, 1))
+    parts.append(cyl(0.65, 0.68, 1.4, 4.2, 12.15, -2.5, 10, segs=8))
+    parts.append(cyl(0.65, 0.68, 1.4, 5.8, 12.15, -2.5, 10, segs=8))
+    mats = std_materials(wall_tex="theme/plaster_chuna_fresh", stone_tex="theme/stone_sandstone_pink_carved", warm_int=0.95)
+    # TRUE non-emissive crimson red cross & crisp medical teal fascia
+    mats[10] = {"tex": "theme/plaster_teal_fresh", "color": "#265f6b", "roughness": 0.55, "metalness": 0.05}
+    mats[11] = {"tex": "theme/plaster_chuna_fresh", "color": "#c91c1c", "roughness": 0.52, "metalness": 0.0}
+    h_vars = [dict(v, partColors=v["partColors"][:10] + ["#265f6b", "#c91c1c"]) for v in BANI_VARIANTS[:3]]
     return {
         "id": "handmade_p5w22.hero.meera_hospital",
         "label": "Meera Hospital (Kartavya) — Bani Park Hero",
         "category": "handmade_p5w22",
         "tags": ["class:hero", "building", "hospital", "bani_park"],
-        "bbox": [25.5, 15.6, 20.5],
+        "bbox": [25.5, 16.0, 20.5],
         "materials": mats,
         "variants": h_vars,
         "parts": parts,
@@ -423,91 +446,142 @@ def make_meera_hospital():
 def make_pareek_college():
     w, d = 28.0, 14.0
     parts = []
-    # Raised Indo-Saracenic plinth + front grand steps
+    # Raised Indo-Saracenic plinth + grand steps
     parts.append(box(w + 1.2, 0.72, d + 1.6, 0, 0.36, 0, 5))
-    parts.append(box(6.4, 0.40, 1.4, 0, 0.20, d * 0.5 + 2.7, 2))
-    # Main 2-story academic wings + taller central pavilion
+    parts.append(box(7.2, 0.38, 1.6, 0, 0.19, d * 0.5 + 2.7, 2))
+    parts.append(box(6.0, 0.22, 1.0, 0, 0.49, d * 0.5 + 2.3, 2))
+    # Main 2-story academic wings + taller articulated central pavilion
     parts.append(box(w, 8.2, d, 0, 4.82, 0, 0))
-    parts.append(box(10.0, 10.6, d + 1.4, 0, 6.02, 0.4, 1))
-    # Front colonnaded verandah across full width + arched spandrel frieze
+    parts.append(box(10.2, 10.6, d + 1.4, 0, 6.02, 0.4, 1))
+    # Pavilion corner pilasters + cornice + slim parapet
+    for sx in (-5.0, 5.0):
+        parts.append(box(0.55, 10.6, 0.45, sx, 6.02, d * 0.5 + 1.0, 2))
+    parts.append(box(10.8, 0.38, d + 2.0, 0, 11.35, 0.4, 2))
+    parts.append(box(w + 0.4, 0.32, d + 0.4, 0, 9.0, 0, 2))
+    # Front colonnaded verandah across full width
     parts.append(box(w, 0.34, 2.4, 0, 4.65, d * 0.5 + 1.2, 2))
-    parts.append(box(w, 0.55, 0.38, 0, 4.30, d * 0.5 + 2.15, 2))
+    parts.append(box(w, 0.48, 0.36, 0, 4.30, d * 0.5 + 2.15, 2))
     for i in range(9):
         px = -w * 0.46 + (w * 0.92 * i / 8)
-        parts.append(box(0.46, 4.1, 0.46, px, 2.65, d * 0.5 + 2.1, 2))
+        parts.append(box(0.46, 4.0, 0.46, px, 2.65, d * 0.5 + 2.1, 2))
+    # Teak nameplate band on pavilion fascia + upper-floor arched dark-glass windows
+    parts.append(box(7.8, 0.85, 0.20, 0, 9.85, d * 0.5 + 1.16, 8))
+    parts.append(box(8.0, 0.14, 0.26, 0, 10.32, d * 0.5 + 1.18, 2))
+    for wx in (-2.8, 0.0, 2.8):
+        parts.append(box(1.65, 2.45, 0.16, wx, 7.15, d * 0.5 + 1.14, 3))
+        parts.append(box(1.85, 0.16, 0.32, wx, 8.45, d * 0.5 + 1.20, 2))
+        parts.append(box(1.85, 0.14, 0.26, wx, 5.90, d * 0.5 + 1.18, 2))
     # Central jharokha balcony over entrance
-    parts.append(box(5.4, 0.22, 1.4, 0, 5.10, d * 0.5 + 1.6, 2))
-    parts.append(box(5.4, 0.95, 0.14, 0, 5.65, d * 0.5 + 2.25, 7))
-    # Central chhatri dome pavilion on roof + golden finial
-    parts.append(box(5.6, 0.4, 5.6, 0, 11.52, 0.4, 2))
-    for ox in (-2.2, 2.2):
-        for oz in (-2.2, 2.2):
-            parts.append(cyl(0.22, 0.24, 2.4, ox, 12.92, 0.4 + oz, 2, segs=8))
-    parts.append(dome(2.4, 0, 14.12, 0.4, 1, segs=12))
-    parts.append(cone(0.35, 1.1, 0, 16.7, 0.4, 6, segs=6))
-    # Glowing central entrance & windows
-    parts.append(box(4.2, 3.2, 0.25, 0, 2.32, d * 0.5 + 1.15, 6))
+    parts.append(box(5.8, 0.22, 1.4, 0, 5.10, d * 0.5 + 1.6, 2))
+    parts.append(box(5.8, 0.92, 0.14, 0, 5.65, d * 0.5 + 2.25, 7))
+    # Grounded octagonal 8-pillar sandstone chhatri (replaces floating golf ball!)
+    parts.append(box(5.8, 0.48, 5.8, 0, 11.72, 0.4, 2))
+    parts.append(cyl(2.45, 2.55, 0.38, 0, 12.15, 0.4, 5, segs=8))
+    import math as _m
+    for k in range(8):
+        ang = k * (_m.pi / 4.0)
+        ox = 2.05 * _m.cos(ang)
+        oz = 2.05 * _m.sin(ang)
+        parts.append(cyl(0.18, 0.22, 2.45, ox, 13.55, 0.4 + oz, 2, segs=6))
+    # Chhatri chhajja cornice ring + seated octagonal dome + finial
+    parts.append(cyl(2.75, 2.40, 0.28, 0, 14.88, 0.4, 2, segs=8))
+    parts.append(cyl(2.05, 2.22, 0.58, 0, 15.28, 0.4, 1, segs=8))
+    parts.append(cyl(1.42, 2.05, 0.72, 0, 15.92, 0.4, 1, segs=8))
+    parts.append(cyl(0.55, 1.42, 0.56, 0, 16.54, 0.4, 1, segs=8))
+    parts.append(cone(0.24, 0.95, 0, 17.28, 0.4, 2, segs=6))
+    # Recessed dark-glass double entrance with teak frame & mullions
+    parts.append(box(4.4, 3.25, 0.22, 0, 2.34, d * 0.5 + 1.15, 3))
+    parts.append(box(4.6, 0.24, 0.30, 0, 3.98, d * 0.5 + 1.18, 8))
+    parts.append(box(0.16, 3.25, 0.26, 0, 2.34, d * 0.5 + 1.18, 8))
     for f in range(2):
-        add_windows_all_sides(parts, w, d, 0.72 + f * 4.0, 4.0, 7, 3, lit_pattern=f, with_sills=True)
+        add_windows_all_sides(parts, w, d, 0.72 + f * 4.0, 4.0, 6, 2, lit_pattern=f, with_sills=True, with_mullions=False)
     return {
         "id": "handmade_p5w22.hero.pareek_college",
         "label": "SSG Pareek PG College — Indo-Saracenic Hero",
         "category": "handmade_p5w22",
         "tags": ["class:hero", "building", "college", "institutional"],
-        "bbox": [29.5, 17.6, 20.5],
-        "materials": std_materials(wall_tex="theme/plaster_ochre_faded", stone_tex="theme/stone_sandstone_red_carved", warm_int=1.05),
+        "bbox": [29.5, 18.0, 20.5],
+        "materials": std_materials(wall_tex="theme/plaster_ochre_faded", stone_tex="theme/stone_sandstone_red_carved", warm_int=0.95),
         "variants": SPINE_VARIANTS[:3],
         "parts": parts,
-        "lod1": [box(w, 8.6, d, 0, 4.3, 0, 0), box(10.0, 11.2, d + 1.4, 0, 5.6, 0.4, 1), dome(2.4, 0, 13.8, 0.4, 1, segs=8)],
+        "lod1": [box(w, 8.6, d, 0, 4.3, 0, 0), box(10.2, 11.2, d + 1.4, 0, 5.6, 0.4, 1), cyl(1.2, 2.2, 2.4, 0, 14.2, 0.4, 1, segs=8)],
         "lod2": [box(w, 9.0, d, 0, 4.5, 0, 0)],
     }
 
 
 def make_st_andrews_church():
     parts = []
-    # Grounded plinth
+    # Grounded plinth + front steps
     parts.append(box(14.0, 0.75, 22.0, 0, 0.375, 0, 5))
-    # Main nave (red/pink sandstone)
+    parts.append(box(5.4, 0.36, 1.8, 0, 0.18, 12.2, 2))
+    # Main nave (red/pink sandstone) + sandstone cornice
     parts.append(box(11.6, 8.2, 18.5, 0, 4.85, 0, 0))
-    # Stepped pitched slate roof over nave
-    for step in range(5):
-        rw = 12.2 - step * 2.1
-        ry = 9.15 + step * 0.55
-        parts.append(box(rw, 0.6, 19.0, 0, ry, 0, 4))
-    # Entrance porch (+Z) + timber double door + glowing portal
+    parts.append(box(12.1, 0.35, 18.9, 0, 8.98, 0, 2))
+    # Smooth angled pitched slate roof planes (replaces voxel staircase!)
+    parts.append(box(6.75, 0.36, 19.3, -2.92, 10.65, 0, 4, rot=[0.0, 0.0, 28.6]))
+    parts.append(box(6.75, 0.36, 19.3, 2.92, 10.65, 0, 4, rot=[0.0, 0.0, -28.6]))
+    parts.append(box(0.45, 0.42, 19.4, 0, 12.28, 0, 2))
+    # Front & rear sandstone gable pediments filling roof triangle
+    for gz in (9.22, -9.22):
+        parts.append(box(9.6, 1.25, 0.48, 0, 9.60, gz, 0))
+        parts.append(box(6.0, 1.15, 0.48, 0, 10.62, gz, 0))
+        parts.append(box(2.8, 0.95, 0.48, 0, 11.55, gz, 0))
+    # Entrance porch (+Z) + timber double door + subtle dark recessed portal
     parts.append(box(5.6, 5.2, 3.0, 0, 3.35, 10.4, 2))
-    parts.append(box(2.8, 3.4, 0.25, 0, 2.45, 11.95, 6))
-    parts.append(box(2.2, 2.8, 0.14, 0, 2.15, 12.02, 8))
-    # Rose window above porch (warm backlit stained glass!)
-    parts.append(cyl(1.35, 1.35, 0.25, 0, 7.25, 9.3, 6, segs=12))
-    # Gothic lancet windows + stepped sandstone buttresses along nave sides
+    parts.append(box(5.9, 0.30, 3.3, 0, 6.02, 10.4, 1))
+    parts.append(box(2.6, 3.2, 0.18, 0, 2.35, 11.94, 3))
+    parts.append(box(2.2, 2.9, 0.14, 0, 2.20, 12.02, 8))
+    # Forward-facing Gothic rose window above porch (rot=[pi/2,0,0])
+    parts.append(cyl(1.42, 1.42, 0.24, 0, 7.65, 9.32, 2, segs=12, rot=[90.0, 0.0, 0.0]))
+    parts.append(cyl(1.12, 1.12, 0.28, 0, 7.65, 9.36, 3, segs=12, rot=[90.0, 0.0, 0.0]))
+    parts.append(box(2.2, 0.12, 0.32, 0, 7.65, 9.40, 2))
+    parts.append(box(0.12, 2.2, 0.32, 0, 7.65, 9.40, 2))
+    # Gothic lancet windows (dark recessed glass) + stepped sandstone buttresses along nave sides
     for side in (-1, 1):
         for z in (-6.5, -3.2, 0.0, 3.2, 6.5):
-            parts.append(box(0.18, 3.4, 1.0, side * 5.88, 4.65, z, 6))
+            parts.append(box(0.18, 3.4, 1.0, side * 5.86, 4.65, z, 3))
+            parts.append(box(0.24, 0.16, 1.25, side * 5.88, 6.40, z, 2))
             parts.append(box(0.65, 7.8, 0.70, side * 6.02, 4.55, z + 1.6, 2))
-    # Tall Gothic Bell Tower & Spire on front-left corner
+    # Tall Gothic Bell Tower, Clock Face, Louvered Belfry, Pinnacles & Spire (non-emissive!)
     tx, tz = -4.8, 7.6
-    parts.append(box(4.2, 14.5, 4.2, tx, 7.95, tz, 2))
-    parts.append(box(4.6, 0.45, 4.6, tx, 15.25, tz, 1))
-    parts.append(box(3.4, 2.6, 3.4, tx, 16.65, tz, 6))
-    parts.append(cyl(0.15, 1.85, 5.2, tx, 20.45, tz, 4, segs=8))
+    parts.append(box(4.2, 14.2, 4.2, tx, 7.85, tz, 2))
+    parts.append(box(4.6, 0.42, 4.6, tx, 15.05, tz, 1))
+    # Cream clock dial + dark clock hands on front face
+    parts.append(cyl(0.92, 0.92, 0.18, tx, 13.0, tz + 2.14, 1, segs=12, rot=[90.0, 0.0, 0.0]))
+    parts.append(box(0.10, 0.62, 0.22, tx, 13.22, tz + 2.18, 7))
+    parts.append(box(0.46, 0.10, 0.22, tx + 0.18, 13.0, tz + 2.18, 7))
+    # Sandstone belfry stage with dark louver arches + 4 corner pinnacles
+    parts.append(box(3.7, 2.7, 3.7, tx, 16.55, tz, 0))
+    for ox, oz, rot_z in ((0, 1.88, 0), (0, -1.88, 0), (1.88, 0, 1), (-1.88, 0, 1)):
+        if rot_z == 0:
+            parts.append(box(1.3, 1.65, 0.14, tx + ox, 16.6, tz + oz, 7))
+        else:
+            parts.append(box(0.14, 1.65, 1.3, tx + ox, 16.6, tz + oz, 7))
+    parts.append(box(4.1, 0.34, 4.1, tx, 18.02, tz, 1))
+    for px in (-1.75, 1.75):
+        for pz in (-1.75, 1.75):
+            parts.append(cone(0.32, 1.65, tx + px, 19.0, tz + pz, 2, segs=6))
+    # Tall octagonal slate spire + bronze cross finial
+    parts.append(cyl(0.12, 1.82, 5.4, tx, 20.85, tz, 4, segs=8))
+    parts.append(box(0.12, 1.35, 0.12, tx, 24.1, tz, 7))
+    parts.append(box(0.78, 0.12, 0.12, tx, 24.3, tz, 7))
     return {
         "id": "handmade_p5w22.hero.st_andrews_church",
         "label": "St. Andrew's Church (1872) — Gothic Revival Hero",
         "category": "handmade_p5w22",
         "tags": ["class:hero", "building", "church", "heritage"],
-        "bbox": [14.5, 23.4, 24.5],
+        "bbox": [14.5, 25.0, 24.5],
         "materials": std_materials(
             wall_tex="theme/stone_sandstone_pink_carved",
             trim_tex="theme/plaster_chuna_fresh",
             stone_tex="theme/stone_sandstone_red_carved",
             roof_tex="theme/roof_slate_weathered",
             warm_emissive="#ffcf80",
-            warm_int=1.15,
+            warm_int=0.95,
         ),
         "variants": [
-            {"name": "sandstone_1872", "partColors": ["#d49a82", "#f0e7d8", "#b36b56", "#1a2836", "#454c54", "#8f5646", "#ffdf99", "#2b3036", "#5c3924", "#c7483c", "#355c70", "#7d2e28"]},
-            {"name": "warm_buff", "partColors": ["#dec099", "#f2eadb", "#bd7c60", "#1a2836", "#4a5259", "#94624c", "#ffdf99", "#2b3036", "#5c3924", "#c7483c", "#355c70", "#7d2e28"]},
+            {"name": "sandstone_1872", "partColors": ["#d49a82", "#f0e7d8", "#b36b56", "#1b242c", "#454c54", "#8f5646", "#e8c488", "#2b3036", "#5c3924", "#c7483c", "#355c70", "#7d2e28"]},
+            {"name": "warm_buff", "partColors": ["#dec099", "#f2eadb", "#bd7c60", "#1b242c", "#4a5259", "#94624c", "#e8c488", "#2b3036", "#5c3924", "#c7483c", "#355c70", "#7d2e28"]},
         ],
         "parts": parts,
         "lod1": [box(11.6, 9.5, 18.5, 0, 4.75, 0, 0), box(4.2, 16.0, 4.2, tx, 8.0, tz, 2), cyl(0.15, 1.8, 5.0, tx, 18.5, tz, 4, segs=6)],
@@ -520,55 +594,63 @@ def make_temple_hero(oid, label, scale_w=16.0, shikhara_h=10.5):
     # Grand stepped sandstone platform (jagati) + front approach steps
     parts.append(box(scale_w, 0.85, scale_w, 0, 0.425, 0, 5))
     parts.append(box(scale_w - 1.6, 0.60, scale_w - 1.6, 0, 1.15, 0, 2))
-    parts.append(box(4.8, 0.45, 1.2, 0, 0.225, scale_w * 0.5 + 0.55, 2))
-    # Pillared Sabha Mandap (front hall)
+    parts.append(box(5.2, 0.45, 1.4, 0, 0.225, scale_w * 0.5 + 0.55, 2))
+    # Pillared Sabha Mandap (front hall) + carved cornice
     parts.append(box(scale_w * 0.62, 4.6, scale_w * 0.42, 0, 3.7, 2.2, 0))
-    # Warm glowing sanctum doorway + carved timber doorframe
-    parts.append(box(3.2, 3.4, 0.3, 0, 3.1, 2.2 + scale_w * 0.21 + 0.12, 6))
-    parts.append(box(3.6, 0.35, 0.42, 0, 4.95, 2.2 + scale_w * 0.21 + 0.18, 2))
+    parts.append(box(scale_w * 0.66, 0.32, scale_w * 0.46, 0, 6.08, 2.2, 2))
+    # Carved teak sanctum doorway with thin warm lit inner frame (NO flat blue slab!)
+    dz_door = 2.2 + scale_w * 0.21 + 0.10
+    parts.append(box(3.4, 3.6, 0.24, 0, 3.2, dz_door, 2))
+    parts.append(box(2.5, 3.1, 0.28, 0, 2.95, dz_door + 0.05, 8))
+    parts.append(box(2.7, 0.22, 0.32, 0, 4.62, dz_door + 0.08, 6))
+    parts.append(box(3.8, 0.36, 0.42, 0, 5.08, dz_door + 0.12, 2))
     # Front toran pillars & carved lintel
     for sx in (-2.6, 2.6):
         parts.append(cyl(0.24, 0.28, 4.6, sx, 3.7, scale_w * 0.42, 2, segs=8))
     parts.append(box(6.4, 0.65, 0.8, 0, 6.2, scale_w * 0.42, 1))
-    # Mandap roof dome + finial
-    parts.append(dome(2.4, 0, 6.1, 2.2, 1, segs=10))
-    parts.append(cone(0.30, 0.85, 0, 8.7, 2.2, 6, segs=6))
-    # Garbhagriha & tiered Nagara Shikhara spire + corner urushringas
+    # Mandap ribbed roof dome + kalash finial
+    parts.append(cyl(2.45, 2.65, 0.42, 0, 6.42, 2.2, 2, segs=10))
+    parts.append(dome(2.35, 0, 6.72, 2.2, 1, segs=10))
+    parts.append(cone(0.28, 0.90, 0, 9.25, 2.2, 2, segs=6))
+    # Garbhagriha & 10-tier curved parabolic Nagara Shikhara + corner urushringas
     gz = -2.4
-    parts.append(box(6.2, 5.0, 6.2, 0, 3.9, gz, 0))
-    for ux in (-2.5, 2.5):
-        for uz in (-2.5, 2.5):
-            parts.append(cone(0.75, 3.4, ux, 8.1, gz + uz, 2, segs=6))
-    tiers = 6
+    parts.append(box(6.4, 5.0, 6.4, 0, 3.9, gz, 0))
+    for ux in (-2.45, 2.45):
+        for uz in (-2.45, 2.45):
+            parts.append(cyl(0.55, 0.92, 2.4, ux, 7.6, gz + uz, 2, segs=8))
+            parts.append(cone(0.58, 1.85, ux, 9.7, gz + uz, 0, segs=8))
+    tiers = 10
     for t in range(tiers):
         frac = t / float(tiers)
-        tw = 5.8 * (1.0 - 0.68 * frac)
-        th = (shikhara_h / tiers) + 0.1
+        # Parabolic Nagara rekha-prasada curve
+        tw = 6.0 * (1.0 - 0.72 * (frac ** 1.35))
+        th = (shikhara_h / tiers) + 0.08
         ty = 6.4 + t * (shikhara_h / tiers) + th * 0.5
         parts.append(box(tw, th, tw, 0, ty, gz, 2 if t % 2 == 0 else 0))
     top_y = 6.4 + shikhara_h
-    # Amalaka disc & golden kalash finial + saffron dhwaja flag
-    parts.append(cyl(1.1, 1.1, 0.55, 0, top_y + 0.3, gz, 1, segs=10))
-    parts.append(cyl(0.12, 0.45, 1.35, 0, top_y + 1.2, gz, 6, segs=8))
-    parts.append(box(0.08, 2.2, 0.08, 0.6, top_y + 1.6, gz, 7))
-    parts.append(box(1.1, 0.55, 0.06, 1.15, top_y + 2.35, gz, 9))
+    # Ribbed Amalaka disc & golden kalash finial + saffron dhwaja flag
+    parts.append(cyl(1.18, 1.18, 0.55, 0, top_y + 0.28, gz, 2, segs=12))
+    parts.append(cyl(0.65, 0.95, 0.35, 0, top_y + 0.72, gz, 1, segs=10))
+    parts.append(cyl(0.12, 0.45, 1.35, 0, top_y + 1.45, gz, 6, segs=8))
+    parts.append(box(0.08, 2.2, 0.08, 0.6, top_y + 1.8, gz, 7))
+    parts.append(box(1.15, 0.58, 0.06, 1.18, top_y + 2.55, gz, 9))
     return {
         "id": oid,
         "label": label,
         "category": "handmade_p5w22",
         "tags": ["class:hero", "building", "temple", "heritage"],
-        "bbox": [round(scale_w + 0.4, 2), round(top_y + 3.0, 2), round(scale_w + 2.5, 2)],
+        "bbox": [round(scale_w + 0.4, 2), round(top_y + 3.1, 2), round(scale_w + 2.5, 2)],
         "materials": std_materials(
             wall_tex="theme/plaster_jaipur_pink_fresh",
             trim_tex="theme/plaster_chuna_fresh",
             stone_tex="theme/stone_sandstone_red_carved",
             awning_tex="theme/fabric_striped_marigold_pink",
             warm_emissive="#ffae42",
-            warm_int=1.35,
+            warm_int=1.15,
         ),
         "variants": [
-            {"name": "saffron_sandstone", "partColors": ["#db8468", "#f5ebd8", "#c96248", "#1a2836", "#c9bfb0", "#a65442", "#ffcf6e", "#3b2620", "#6e3d24", "#ff7722", "#c96248", "#8f262c"]},
-            {"name": "jaipur_pink", "partColors": ["#df8b9b", "#f5ebd8", "#c76b5e", "#1a2836", "#c9bfb0", "#9e5348", "#ffcf6e", "#3b2620", "#6e3d24", "#ff7722", "#c76b5e", "#8f262c"]},
+            {"name": "saffron_sandstone", "partColors": ["#db8468", "#f5ebd8", "#c96248", "#1b242c", "#c9bfb0", "#a65442", "#e8c488", "#3b2620", "#6e3d24", "#ff7722", "#c96248", "#8f262c"]},
+            {"name": "jaipur_pink", "partColors": ["#df8b9b", "#f5ebd8", "#c76b5e", "#1b242c", "#c9bfb0", "#9e5348", "#e8c488", "#3b2620", "#6e3d24", "#ff7722", "#c76b5e", "#8f262c"]},
         ],
         "parts": parts,
         "lod1": [box(scale_w, 0.85, scale_w, 0, 0.425, 0, 5), box(scale_w * 0.62, 4.6, scale_w * 0.42, 0, 3.7, 2.2, 0), cyl(0.8, 3.0, shikhara_h, 0, 6.4 + shikhara_h * 0.5, gz, 2, segs=8)],
@@ -641,11 +723,11 @@ def make_kota_apron(rid="handmade_p5w22.plinth.kota_apron_10m", size=10.0):
         "tags": ["class:ground", "paving", "plaza"],
         "bbox": [round(size + 0.22, 2), 0.12, round(size + 0.22, 2)],
         "materials": [
-            {"tex": "theme/stone_kota_green_worn", "color": "#ffffff", "roughness": 0.85, "metalness": 0.0},
+            {"tex": "theme/ground_sandstone_cobble", "color": "#cfc1ad", "roughness": 0.88, "metalness": 0.0},
             {"tex": "theme/stone_sandstone_pink_weathered", "color": "#ffffff", "roughness": 0.88, "metalness": 0.0},
         ],
         "variants": [
-            {"name": "kota_green", "partColors": ["#8d998c", "#c99684"]},
+            {"name": "kota_green", "partColors": ["#c7b9a5", "#b89580"]},
             {"name": "sandstone_warm", "partColors": ["#c7a687", "#b07664"]},
             {"name": "paver_grey", "partColors": ["#a39f96", "#c4b6a3"]},
         ],

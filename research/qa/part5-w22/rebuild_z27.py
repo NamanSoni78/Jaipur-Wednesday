@@ -766,7 +766,7 @@ def main():
 
         th = math.radians(h["rotY"])
         co, si = math.cos(th), math.sin(th)
-        for ox, oz in ((-11.0, 15.0), (0.0, 15.0), (11.0, 15.0)):
+        for ox, oz in ((0.0, 14.0),):
             ax = hx + ox * co + oz * si
             az = hz - ox * si + oz * co
             if x0 + 5 < ax < x1 - 5 and z0 + 5 < az < z1 - 5:
@@ -774,11 +774,26 @@ def main():
                     "ref": "handmade_p5w22.plinth.kota_apron_10m",
                     "pos": [round(ax, 3), hf.ground_y(ax, az), round(az, 3)],
                     "rotY": h["rotY"],
-                    "scale": 0.95,
+                    "scale": 0.85,
                     "variant": "kota_green",
                     "src": "new",
-                    "why": f"Kota stone entrance plaza apron for {h['name']}",
+                    "why": f"Sandstone cobble entrance plaza apron for {h['name']}",
                 })
+        if h["ref"] == "handmade_p5w22.hero.meera_hospital" and cat.has("vehicles.ambulance.108.a"):
+            for amb_ox, amb_oz in ((7.5, 16.5), (-7.5, 16.5), (0.0, 19.5)):
+                amx = hx + amb_ox * co + amb_oz * si
+                amz = hz - amb_ox * si + amb_oz * co
+                if x0 + 4 < amx < x1 - 4 and z0 + 4 < amz < z1 - 4:
+                    if try_place(cid, {
+                        "ref": "vehicles.ambulance.108.a",
+                        "pos": [round(amx, 3), hf.ground_y(amx, amz), round(amz, 3)],
+                        "rotY": (h["rotY"] + 90.0) % 360.0,
+                        "scale": 1.0,
+                        "variant": cat.valid_variant("vehicles.ambulance.108.a", None, 0),
+                        "src": "new",
+                        "why": "108 emergency ambulance parked at Meera Hospital portico verge",
+                    }):
+                        break
         for lx_off, lz_off in ((-13.0, 18.0), (13.0, 18.0), (-13.0, -16.0), (13.0, -16.0)):
             lx = hx + lx_off * co + lz_off * si
             lz = hz - lx_off * si + lz_off * co
@@ -953,7 +968,7 @@ def main():
                         hf.surface(bpx + lx * bco + lz * bsi, bpz - lx * bsi + lz * bco)
                         for lx in (-bhw, bhw) for lz in (-bhd, bhd)
                     ]
-                    if bpy - min(corner_ys) > 0.35:
+                    if bpy - min(corner_ys) > 0.15:
                         edges = [
                             (bpx + bhd * bsi, bpz + bhd * bco, bsi, bco, bbb[0] * bsx, rot_y_deg),
                             (bpx - bhd * bsi, bpz - bhd * bco, -bsi, -bco, bbb[0] * bsx, rot_y_deg),
@@ -1027,6 +1042,17 @@ def main():
                 "why": why,
             }
             placed_p = try_place(cid, cand)
+            if cat_name == "signage":
+                near_hero_door = False
+                for _h in HEROES:
+                    _th = math.radians(_h["rotY"])
+                    _dx = px - (_h["x"] + 16.0 * math.sin(_th))
+                    _dz = pz - (_h["z"] + 16.0 * math.cos(_th))
+                    if (_dx * _dx + _dz * _dz) < 18.0 * 18.0:
+                        near_hero_door = True
+                        break
+                if near_hero_door:
+                    continue
             if not placed_p and cat_name in ("vegetation", "vehicles", "lights", "market", "signage", "street", "micro_details", "soft_cloth", "decor", "power_infra"):
                 for ndx, ndz in ((1.2, 0), (-1.2, 0), (0, 1.2), (0, -1.2), (2.4, 0), (-2.4, 0), (0, 2.4), (0, -2.4), (2.4, 2.4), (-2.4, 2.4), (2.4, -2.4), (-2.4, -2.4), (3.8, 0), (-3.8, 0), (0, 3.8), (0, -3.8)):
                     nx, nz = px + ndx, pz + ndz

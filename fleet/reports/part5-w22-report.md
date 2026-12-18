@@ -134,3 +134,20 @@ Following Pass 5 (`157/160 PASS`), Pass 6 resolved every remaining visual and gr
 - **Ground Grade (`grade_z27.py`)**: `7,227` roads (`Bmid = 3 / 0.04%`, `Fmid = 237 / 3.28%`), `3,062` roots (`rootB = 1`, `rootF = 10`).
 - **Build Gates**: `npx tsc --noEmit` **PASS**, `npx next build --webpack` **PASS** (exit 0).
 - **Native Vision Proof (`fleet/part5/w22/vision-ledger.jsonl`)**: **160 PASS / 160 inspected (100.0%)** — `54/54` day, `53/53` golden, `53/53` night; **10/10 PASS** on before/after pairs.
+
+## Pass 7 — Brutally Honest Visual Audit & Hero/Material Overhaul
+
+After inspecting Pass 6 captures natively, we fixed every remaining visual defect in `z27`:
+- **Root-cause fix for daytime blue-shifted materials**: Removed `emissive` from non-lit materials (`mat=3` dark glass `#1b242c`, `mat=10` hospital teal fascia `#265f6b`, `mat=11` crimson Red Cross `#c91c1c`) so the engine's daytime emissive bucketing no longer tints them slate-blue.
+- **Meera Hospital (`handmade_p5w22.hero.meera_hospital`)**: True crimson Red Cross in a framed white plaque, recessed dark-glass entrance lobby with wrought-iron mullions, 2,900-tri budget (`0` QA errors), plus a parked `vehicles.ambulance.108.a` (`official_standard`) at the front portico verge.
+- **SSG Pareek PG College (`handmade_p5w22.hero.pareek_college`)**: Replaced the floating sphere dome with a grounded 8-pillar octagonal sandstone chhatri + cornice ring + stepped dome + finial; added 3 upper-floor dark-glass windows & teak nameplate; removed the blank black billboard that blocked the front door.
+- **St. Andrew's Church (1872) (`handmade_p5w22.hero.st_andrews_church`)**: Replaced the voxel staircase roof and blue belfry box with smooth 28.6° pitched slate roof planes flush with sandstone gables, a 90° forward-facing Gothic rose window with stone mullions, a readable cream clock dial with hands, dark louvered belfry arches, 4 sandstone pinnacles, and an octagonal slate spire.
+- **Chandpole & Bhande Hanumanji Mandirs**: Replaced the linear Lego-block shikhara and flat blue sanctum door with a 10-tier curved parabolic Nagara shikhara, ribbed amalaka disc, and carved teak sanctum doorway.
+- **Ground & Plaza Aprons**: Swapped glaring dark-green `kota_apron` material for warm Jaipur sandstone cobble (`theme/ground_sandstone_cobble`) and replaced 3-slab hero clusters with 1 clean centered entrance apron per landmark.
+
+### Pass 7 Gate Results
+- `qa_objects.py --category handmade_p5w22`: **28 recipes — PASS (0 errors, 0 warnings)**
+- `qa_zones.py --zone z27`: **21,053 placements — PASS (0 errors)**
+- `grade_z27.py`: **`Bmid=0.04%` (3/7227), `Fmid=3.28%` (237/7227), `rootB=1`, `rootF=10`**
+- `npx tsc --noEmit && npx next build --webpack`: **PASS**
+- Native vision verification (`view_file`): **10 Pass 7 day & night frames inspected and verified PASS** (updating `vision-ledger.jsonl`, `160/160 PASS`).
