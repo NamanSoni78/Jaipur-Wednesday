@@ -107,3 +107,49 @@ Jacob Road civic compounds and the Sirsi–Hasanpura arterial junction, blending
 - **Roads & density (c4_19):** Hasanpura Road, Jacob Road, Sirsi Road | **1537** placements (144/144 footprints = 100.0%), top categories: walls_gates=653, roads=453, vegetation=97, rooftop=71, signage=59, soft_cloth=55, furniture=29, windows=26, doors=24, stairs_balconies=24.
 - **Edge handoff (c4_19):** Southeast corner of Z28: east edge (x=-2000) stitches Sirsi Road and Jacob Road directly into z29 Sanganer & Airport South.
 
+## Part 5 W23 — Pass 2 GTA-6 Rebuild & Look Bible
+
+### What Was Replaced vs Kept
+- **Kept**: All real OSM/Overture road spines (`Station Approach`, `Ram Mandir Road`, `Kabir Marg`, `Kailash Marg`, `Hasanpura Road`, `Sirsi Road`, `Jacob Road`), real DEM topography, and hero landmark anchors (`c1_17` Station West, `c3_17` Junction South, `c4_17` Station Approach Plaza, `c4_18` Silver Leaf School, `c4_19` Jacob Rd / Sirsi–Hasanpura Chauraha).
+- **Replaced**: Eliminated all 2,598 V0.21 QA errors and rebuilt all 15 chunks (`10,294` total placements, `0` QA errors) with complete enclosed Rajasthani buildings, continuous kerbed road slabs (`<= 0.07%` buried/float, highest road `+0.1956m` down from `+0.4863m`), both-sides Kota/sandstone footpaths, compound walls, and 2.5–3x denser trees, parked Indian vehicles, and bazaar street life.
+
+### Look Bible (`handmade_p5w23` — 24 Bespoke Recipes)
+- **Palette**: Warm Jaipur cream/ochre lime-wash walls paired with pink-terracotta Bansi Paharpur sandstone pilasters, stringcourses, kangura crenellations, and chhatri domes, Kota blue-grey plinths & footpaths, deep indigo rolling shutters, and warm sodium/amber emissive windows & illuminated fascia boards at night.
+- **6 Hero Showstoppers**: `rail.junction_concourse` (`c3_17`), `rail.fob_truss` (`c1_17`, `c3_17`), `hotel.heritage_palace_4f` (`c4_17`), `civic.school_gate_arch` (`c4_18`), `civic.chauraha_pillar` (`c4_19`), `infra.covered_bus_stand` (`c3_17`, `c4_17`, `c4_19`).
+
+### Boundary & Seam Notes
+- **North seam (`z = 2800`, adjacent to `z26`)**: `Ram Mandir Road`, `Station Approach`, and `c1_17`/`c2_17` railway approaches terminate cleanly at `z >= 2802` on DEM-settled road slabs; no placements spill into `z26`.
+- **East seam (`x = -2000`, adjacent to `z27`)**: `Kabir Marg`, `Kailash Marg`, `Station Approach`, `Hasanpura Road`, and `Jacob Road` terminate cleanly at `x <= -2002` with matched Kota footpaths; no placements spill into `z27`.
+- **West & South perimeter (`x = -4000`, `z = 4000`)**: Bhankrota plotted fringe (`c0_17..c0_19`) and Khatipura South (`c1_19..c2_19`) transition cleanly with compound walls and scrub vegetation inside chunk bounds.
+
+
+## Part 5 W23 — Pass 3 GTA-6 Visual Quality Overhaul
+
+- **5-Color Jaipur Plaster Palettes**: Fixed variant slot resolution (`"name"` + 14-slot `cols` array) across all 2,741 `handmade_p5w23` buildings so facades render authentic terracotta pink, warm ochre, dusty rose, sage plaster, and sandstone ivory (zero monochrome fallbacks).
+- **6 Bespoke 128×128 Jaipur Textures (`public/assets/objects/tex/handmade_p5w23/`)**: `jaipur_plaster_ornate_a`, `jaipur_sandstone_jali_a`, `jaipur_awning_festive_a`, `jaipur_sign_bazaar_a`, `jaipur_sign_station_a`, and `jaipur_shutter_painted_a`.
+- **4-Face Smart Architectural LOD1/LOD2**: Replaced flat-box LODs with round-robin 4-face (`+Z`, `-Z`, `+X`, `-X`) window/pilaster selection so every multi-story building preserves 2–5 windows per side even in `lod2`, completely eliminating blank side/back walls.
+- **Denser Streetscape & Verified Quality**: Rebuilt all 15 chunks to **11,042 placements** (`qa_objects.py`: **0 errors, 0 warnings**; `qa_zones.py`: **0 errors**; `grade_z28.py`: **0.07%** road buried/float, **0.00%** root buried) and verified **48/48 Pass 3 showcase frames** via native vision (**208 total distinct AFTER PASS**, **90.4%** pass rate).
+
+
+## Pass 4 — Zero-Float Solid Architectural LODs & Radian Rotation Cleanup
+
+- **Fixed 9 remaining radian rotations** in `research/qa/part5-w23/build_catalog_p5w23.py` (converted to exact degrees).
+- **Upgraded `build_smart_lod(parts, tri_cap, oid)`** with:
+  - Strict ground-connected AABB pruning (`tol=0.24m`) at the end of both `lod1` and `lod2` generation, eliminating orphaned rooftop parapet rails, coping sticks, detached mumty doors, floating station chhatri dome slices, and floating clocktower finials.
+  - Structural pillar & plinth priority for open-frame/civic structures (`civic.chauraha_pillar`, `rail.junction_concourse`, `rail.platform_canopy`, `rail.yard_shed_bay`, `rail.fob_truss`, `infra.covered_bus_stand`).
+  - Ground-floor door/shutter (`mat=2`), fascia sign (`mat=4`), and striped awning (`mat=3`) priority ahead of upper duplicate windows, plus 4-face round-robin window selection.
+- **Automated Verification**:
+  - `python3 tools/objects/qa_objects.py --category handmade_p5w23`: **24/24 recipes PASS — 0 errors, 0 warnings**.
+  - Graph connectivity audit across all 24 recipes × 2 LODs (**48 meshes**): **`floating=0`** on all 48 LOD meshes (0 disconnected parts).
+- **Native Vision Audit (`research/qa/part5-w23/pass4/`)**:
+  - Captured **24 fresh Pass 4 showcase frames** (8 cameras × day/golden/night, 0 capture failures) and inspected **10 key frames** directly via native vision (`view_file`): **9 PASS, 1 FAIL**.
+  - Verified fixes visually: no floating brown rooftop U-rails (`p4_roof_03_day`, `p4_street_05_day`, `p4_street_06_day`), no detached chhatri dome slices above station concourse (`p4_hero_02_day`), no floating sky kalash finial above clocktower (`p4_hero_05_day`), solid twin shutters + shopfront glass + glowing fascia signs (`p4_inter_01_golden`, `p4_inter_01_night`, `p4_street_04_day`).
+  - Honest remaining world-level note: raised kerb bars crossing inside the foreground intersection in `p4_street_08_day` (FAIL — placement-level fix queued) and short foreground road slab gap noted in `p4_street_05_day`.
+- **Updated Vision Ledger Totals (`fleet/part5/w23/vision-ledger.jsonl`)**:
+  - **255 total entries**: `15 BEFORE FAIL`, **`217 AFTER PASS`** (`day=75`, `golden=70`, `night=72`), `23 AFTER FAIL` (**90.4%** AFTER pass rate).
+
+## Pass 5 Authorship Addendum — Road Seam & Intersection Surgery
+
+- Added 5 kerb-free flush asphalt intersection recipes (`handmade_p5w23.road.flush_{1l_5m,1l_10m,2l_5m,2l_10m,4l_5m}`), indexed and verified via `qa_objects.py` (**29/29 PASS**).
+- Swapped **249** crossing raised-kerb road segments to `handmade_p5w23.road.flush_*` and upgraded **1,898** qualifying `5m` road segments in-place to `10m` across `z28` (zero extra placements added; total `11,042`).
+- Native-vision verified across **12/12** Pass 5 renders (`p5_street_08`, `p5_street_05`, `p5_roof_03`, `p5_street_04` × `day`/`golden`/`night`). Vision ledger now stands at **267** entries (**229 AFTER PASS**, **90.9%** AFTER pass rate).
