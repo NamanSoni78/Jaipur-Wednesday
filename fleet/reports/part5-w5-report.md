@@ -182,3 +182,22 @@ Following owner quality review, Pass 4 upgraded `z08` across all 5 active chunks
 - **Corridor Clearance & Street-Life Composition:** Removed 5 mid-corridor wall stubs in `c14_3` (`street02`), installed 41 continuous lakefront balustrades, 64 raised Kota stone aprons/plazas (SW promenade, Kiari Bagh charbagh, Man Sagar Dam forecourt), dry-land open-sided Baradari pavilions, blooming Amaltas trees, palms, black heritage streetlamps, market shamianas, and parked Jaipur CNG autos / Ambassador taxis.
 - **Native Vision Verification:** Re-captured and visually approved 30 updated frames across 10 key cameras (`skyline01`, `street01`, `street02`, `street04`, `street05`, `street06`, `street07`, `street08`, `street10`, `ground02`). Native vision caught and resolved an early solid-wall water-placement bug on the colonnade before finalizing the dry-land open-sided Baradari layout.
 - **Gates:** `qa_objects.py --category handmade_p5w5` PASS (11/11, 0 errors, 0 warnings); `qa_zones.py --zone z08` PASS (4,612 placements, 0 errors, 3 warnings); `grade_z08.py` `Bmid=0, Ball=0, fpF=0, fpB=0`.
+
+## Pass 5 — Honest Vision Audit & True 26.44 m Waterline Fix
+
+Root causes identified via native vision inspection of Pass-4 screenshots (`skyline01`, `street01`, `street02`, `street04`, `street05`, `street06`, `street07`, `street08`, `street10`, `ground02`, `water01`):
+
+1. **Wrong `WATER_Y` (25.80 m instead of true 26.44 m):** Purged `30` open-water balustrades (`x > 1650`) and `3` flooded chhatris (`x > 1655`, below `26.59 m`) in `c14_4`, plus `20` underwater Pass-4 items and `6` wet shoreline orphans in `c14_3`.
+2. **Crooked footpath overlay slabs:** Removed all `101` misaligned `handmade_p5w5.footpath.kota_promenade_*` slabs in `c14_4` and settled the `11` props that rested on them cleanly onto terrain `h(x, z)`.
+3. **Freestanding dark-slate pads:** Removed all `65` `handmade_p5w5.paving.kota_apron_12m` slabs in `c14_4` and all `10` in `c16_4`.
+4. **Blocky cube bushes:** Removed all `10` `vegetation.hedge.topiary_cube` blocks (`c14_4`: 8, `c15_4`: 2).
+5. **Lakeside clutter & clipping:** Removed the clipping Ambassador taxi at `[1622.8, -2540.1]` in `c14_3` and recolored `5` lakeside `rolling_shutter_small.half_open_220` variants to `terracotta_brown` (preserving wall stacks).
+6. **Chunky balustrade pier tops:** Updated `handmade_p5w5.balustrade.jaipur_promenade_10m.a` to replace `0.24 m` cube tops with `0.34×0.06×0.34 m` plinth caps and slim `0.16×0.18×0.16 m` warm amber lanterns.
+
+### Pass-5 Verification
+- `python3 research/qa/part5-w5/pass5_quality.py` — `c14_3`: `1039 -> 1012`, `c14_4`: `1513 -> 1306`, `c15_4`: `1040 -> 1038`, `c16_4`: `660 -> 650`.
+- `python3 tools/objects/qa_objects.py --category handmade_p5w5` — **11 recipes PASS (0 errors, 0 warnings)**.
+- `python3 tools/objects/build_index.py` — exit 0.
+- `python3 tools/part2/qa_zones.py --zone z08` — **4366 placements PASS (0 errors, 2 warnings)**.
+- `python3 research/qa/part5-w5/grade_z08.py` — `Bmid=0, Ball=0, fpB=0, fpF=0`.
+- **Visual re-capture note:** Pass-5 fixes are gate-verified only in this turn; fresh headless browser screenshots after Pass 5 have not yet been re-captured.
