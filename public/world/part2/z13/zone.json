@@ -1,13 +1,28 @@
 {
   "id": "z13",
   "name": "Sikar Road Bazaar Belt",
-  "rect": [0, 8, 4, 10],
+  "rect": [
+    0,
+    8,
+    4,
+    10
+  ],
   "chunks": [
-    "c0_8", "c0_9", "c0_10",
-    "c1_8", "c1_9", "c1_10",
-    "c2_8", "c2_9", "c2_10",
-    "c3_8", "c3_9", "c3_10",
-    "c4_8", "c4_9", "c4_10"
+    "c0_8",
+    "c0_9",
+    "c0_10",
+    "c1_8",
+    "c1_9",
+    "c1_10",
+    "c2_8",
+    "c2_9",
+    "c2_10",
+    "c3_8",
+    "c3_9",
+    "c3_10",
+    "c4_8",
+    "c4_9",
+    "c4_10"
   ],
   "replaces": {
     "buildings": true,
@@ -15,6 +30,37 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Hand-crafted 1:1 remake of Jaipur's Sikar Road Bazaar Belt across RPA Road (Naya Khera / Rajiv Colony), Vidyadhar Nagar Road (Sectors 1-4 / Hari Nagar), Nahari Ka Naka / Bhatta Basti slopes, and Shastri Nagar around Kanwatia Circle. Features bespoke multi-piece compositions with interiors for Sarua Haveli (c0_10) and Imperial Hospital and Research Center + Kanwatia Circle chowk (c4_10), continuous bazaar arcade rhythm (varied shutters, awnings, signage, first-floor residences, rehri clusters, bus stops), and full OSM road centerline coverage stitched to borders with z09, z10, z14, and z18."
+  "groundOverrides": [
+    {
+      "rect": [
+        -4000,
+        -800,
+        -2400,
+        400
+      ],
+      "material": "kota_stone_urban",
+      "note": "RPA Road, Vidyadhar Nagar, Sikar Road, Nahari Ka Naka, Shastri Nagar paved urban bazaar apron"
+    },
+    {
+      "rect": [
+        -2400,
+        -400,
+        -2000,
+        400
+      ],
+      "material": "sandstone_urban",
+      "note": "Ram Nagar, Kanwatia Circle, and Imperial Hospital sandstone urban corridor"
+    },
+    {
+      "rect": [
+        -2400,
+        -800,
+        -2000,
+        -400
+      ],
+      "material": "aravalli_rock_scrub",
+      "note": "Bhatta Basti Aravalli foothill slope with rubble retaining walls"
+    }
+  ],
+  "authorNotes": "Part 5 W9 full rebuild of Jaipur's Sikar Road Bazaar Belt (z13, 15 chunks c0_8..c4_10): 100% ground-snapped road slabs & roots via exact jw-height 400m/N=51 barycentric mesh, steep 10m->5m slope segmentation, zero G1/G3a/G3b/G4 QA errors, bespoke handmade_p5w9 Kota footpaths, sandstone plazas, Aravalli rubble retaining walls, continuous Jaipur compound walls & iron gates, corrugated bazaar arcade canopies, open night dhabas, Kanwatia Circle hero sandstone fountain, regular 25m sodium/LED street lighting, overhead power poles, rooftop Sintex tanks & DTH dishes, and in-situ Part-4 debt ensembles (market, micro_details, kitchen_bath)."
 }

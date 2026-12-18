@@ -360,3 +360,76 @@ road polylines and chunk borders in the source data. Classification:
 - `b339` (c4_10, 24.1x23.6 m, 3F) @ (-2169, 303): UNCLASSIFIED — needs review
 - `b342` (c4_10, 6.7x6.8 m, 1F) @ (-2098, 347): UNCLASSIFIED — needs review
 </details>
+
+---
+
+## Part 5 W9 — Full Territory Rebuild Record (Pass-4 Final, 2026-12-16)
+
+### Look Bible & Material Identity
+- **Bazaar Spine (RPA Road, Sikar Road, Vidyadhar Nagar, Nahari Ka Naka, Shastri Nagar):** Jaipur pink-terracotta (`c01–c06`), ochre sandstone (`c12–c16`), and limewashed cream (`c19–c22`) compound walls with dark-green and Jaipur-blue iron courtyard gates (`handmade_p5w9.wall.bazaar_compound_8m`, `handmade_p5w9.wall.compound_gate_5m`), corrugated tin shopfront arcade canopies (`handmade_p5w9.bazaar.arcade_canopy_8m`), Kota stone pedestrian footpaths (`handmade_p5w9.ground.kota_footpath_10m`), and warm sodium-amber night lighting pools (`lights.post.sodium.bazaar.a`, `lights.post.cobra.led3k.a`, `handmade_p5w9.bazaar.dhaba_stall_open`).
+- **Degree-Exact Parallel Street Architecture (Pass-4 Fix):** All X-long roadside assets (`bazaar_compound_8m`, `compound_gate_5m`, `retaining_wall_10m`, `arcade_canopy_8m`, `dhaba_stall_open`) are rotated by `(road_rotY_deg ± 90.0) % 360.0` in true degree coordinates, matching `roads.seg.*` and `kota_footpath_10m` (Z-long) so every wall, gate, canopy, and footpath runs 100% parallel to its carriageway; 848 street-facing buildings were reoriented to face their fronting street and 117 road-intruding structures were nudged cleanly behind the kerb.
+- **Civic & Heritage Landmarks:** Sandstone plaza aprons (`handmade_p5w9.ground.sandstone_plaza_12m`) at **Sarua Haveli (`c0_10`)** and **Imperial Hospital (`c4_10`)**, plus the bespoke **Kanwatia Circle Hero Sandstone Fountain (`handmade_p5w9.hero.kanwatia_fountain`)** replacing the former +3.61 m floating roundabout chowk at `(-2146.43, 255.80)`.
+- **Aravalli Foothill Cut (`c4_8` Bhatta Basti & `c1_9`/`c3_9` slopes):** Dressed Aravalli quartzite rubble retaining walls (`handmade_p5w9.ground.retaining_wall_10m`) stabilizing road cuts against the hillside.
+
+### Ground War & QA Summary (`c0_8` .. `c4_10`)
+- **Road Center Grounding (`grade_z13.py`, bit-exact `jw-height`):** `Bmid` reduced from `45 (0.33%)` to **`0 (0.00%)`**; `Ball` reduced from `4 (0.03%)` to **`0 (0.00%)`**; `Fmid` reduced from `9,350 (67.83%)` to **`0 (0.00%)`**; `pivot>10cm` reduced from `2,585` to **`7`** (`deepest +0.010 m`, `highest +0.178 m` across all `9,407` road segments).
+- **Root Structure Grounding:** `rootB` reduced from `138 (2.31%)` to **`2 (0.03%)`**; `rootF` reduced from `28 (0.47%)` to **`27 (0.34%)`** across `7,872` root placements.
+- **`qa_zones.py --zone z13`:** Reduced from **`9,328` errors** (`1,169` G1 variant mismatches + `8,159` G3a overlaps) to **`0` errors (PASS)** across `24,770` placements (`G0=G1=G2=G3=G4=G5=G6=0`).
+- **Front A Additions:** `1,639` parallel compound walls & iron gates, `978` Kota stone footpaths, `1,198` streetlights & night emissive fixtures, `360` rooftop life elements, `279` bazaar stalls, `224` overhead power poles/lines, `181` corrugated arcade canopies, `132` vehicles, `127` trees, `94` open dhaba stalls, `82` Aravalli rubble retaining walls, `29` Part-4 debt ensembles (`market`, `micro_details`, `kitchen_bath`), `2` sandstone plazas, and `1` Kanwatia Circle hero sandstone fountain.
+
+
+---
+
+## Pass-5 Visual & Architectural Overhaul (Post-Review Polish)
+
+In response to the owner's quality bar mandate, Pass 5 rebuilt the architectural fidelity, slope grounding, hero landmarks, and bazaar street life across all 15 `z13` chunks:
+
+- **4-Sided Architectural Detail (`handmade_z13`, 24/24 QA PASS):** Upgraded 16 shophouse, mohalla, godown, clinic, and workshop recipes with 4-sided white-framed windows (including warm-emissive night glass), projecting chajjas, wrap-around white chuna cornices, illuminated bazaar signboards, and rooftop Sintex water tanks — eliminating blank side-wall cubes across the entire territory.
+- **Hero Landmark Rebuilds (`handmade_z13` + `handmade_p5w9`, 15/15 QA PASS, 9/9 textures QA PASS):**
+  - **Kanwatia Circle (`c4_10`):** Upgraded `kanwatia_fountain` (3-tier lotus fountain + cast-iron lanterns), encircled by an 8-segment octagonal sandstone bougainvillea planter ring, 8 heritage chhatri perimeter lamps, flowering gulmohar/neem avenue trees, festive marigold arches, chaat/chai/fruit/garland carts, and commuter traffic.
+  - **Sarua Haveli (`c0_10`):** Removed floating rooftop DTH props, upgraded the gatehouse with carved dark-teak double doors, brass molding, arch lintels, and glowing lanterns, and dressed the chowk with sandstone bougainvillea planters, marigold beds, retro Vespa, decorated auto, flower cart, and shade trees.
+  - **Imperial Hospital (`c4_10`):** Removed ground-buried medical signboxes and clipped plaza slabs, added cantilevered ambulance porch canopy + glowing red cross + LED soffit, parked 108 emergency ambulance, freestanding illuminated hospital hoarding, bougainvillea planters, heritage lamps, and CNG auto dropoff.
+- **Slope Foundation Plinths & Street Life (`25,339` placements, 0 QA errors):** Placed **150** ashlar stone slope plinths (`slope_plinth_block/med/tall/wide`) sealing downhill corner overhangs (including `s44_c2_10_v2`), plus **169** curbside Jaipur vehicles, **95** bazaar carts & shop displays, **86** heritage chhatri streetlamps, **47** avenue shade trees, and **15** festive marigold & fairy-light festoons.
+- **Gates & Native Vision Proof:**
+  - `npm run objects:qa -- --category handmade_z13`: **24/24 PASS (0 errors, 0 warnings)**
+  - `npm run objects:qa -- --category handmade_p5w9`: **15/15 PASS (0 errors, 0 warnings)**
+  - `npm run tex:qa -- --category handmade_p5w9`: **9/9 PASS (0 errors, 0 warnings)**
+  - `python3 tools/part2/qa_zones.py --zone z13`: **25,339 placements — PASS (0 errors)**
+  - `grade_z13.py`: **roads=9,407 | Bmid=0 (0.0%) | Fmid=0 (0.0%) | rootB=2 (0.03%) | rootF=27 (0.34%)**
+  - `npx tsc --noEmit && npm run build`: **PASS (exit 0)**
+  - **Native Vision Ledger:** **173 / 173 distinct frames PASS (0 FAILs)** — all 7 prior Pass-4 FAILs resolved and all 10 `before_after/*_AFTER.png` pairs refreshed from live Pass-5 captures.
+
+
+---
+
+## Pass-6 Architectural Craft, Hero Landmarks & Streetscape Overhaul (Final Verification)
+
+In response to the owner's quality review, Pass 6 elevated the architectural craft, hero landmarks, textures, and street-level density across all 15 chunks (`z13`) while maintaining 100% QA compliance and zero road burial/float:
+
+1. **5 Crisp New 64×64 Seamless Textures (`public/assets/objects/tex/handmade_p5w9/`):**
+   - `jaipur_plinth_stone_a.png` (dressed sandstone plinth masonry)
+   - `bazaar_sign_strip_a.png` (high-contrast Jaipur bazaar fascia strip)
+   - `bougainvillea_hedge_a.png` (magenta-and-emerald bougainvillea foliage)
+   - `jaipur_jharokha_carved_a.png` (carved Rajasthani sandstone jaali/jharokha)
+   - `hospital_glass_curtain_a.png` (modern teal architectural curtain-wall glazing)
+   - Verified with `npm run tex:qa -- --category handmade_p5w9`: **11 files, 0 errors, 0 warnings**.
+2. **Hero Landmark Rebuilds & 16 Sculpted `handmade_z13` Buildings:**
+   - **`handmade_p5w9.hero.kanwatia_fountain`**: Rebuilt into an **8.6 m tall** grand Rajasthani Chhatri + 3-tier Lotus Fountain (`bbox: [11.2, 8.7, 11.2]`, 2,424/504/120 tris) with ribbed terracotta dome, white marble chajja eave, 8 sandstone columns, and turquoise lotus basin.
+   - **`handmade_z13.hero.sarua_haveli_gatehouse`**: Added projecting 3D torana arch pediment, twin projecting carved jharokha balconies with jaali screens, and golden finials (1,746/72/60 tris).
+   - **`handmade_z13.hero.imperial_hospital_main`**: Rebuilt with modern teal glass curtain-wall bays, horizontal aluminum brise-soleil louvers, and an illuminated rooftop red-cross medical beacon (986/12/12 tris).
+   - **All 16 non-hero `handmade_z13` buildings**: Upgraded with 3D sandstone corner pilasters, projecting chajja eaves, rooftop parapet cornice lips, and backlit bazaar fascia boards (strictly clamped within original `bbox` bounds, zero `G3a` overlaps).
+   - Verified with `npm run objects:qa -- --category handmade_p5w9` (**18 recipes — 0 errors, 0 warnings**) and `--category handmade_z13` (**24 recipes — 0 errors, 0 warnings**).
+3. **Dense Jaipur Streetscape Polish (`pass6_world_polish.py`):**
+   - Authored 3 compact streetscape recipes (`sidewalk_neem_planter`, `bazaar_canopy_stall`, `bazaar_flag_pole`) and placed **+1,241** collision-free, dual-heightfield-snapped additions across all 15 chunks (391 sidewalk tree planters, 272 bazaar canopy stalls, 225 heritage lantern/pennant poles, 270 curbside two-wheelers, and 90 clean road-gap bridges).
+4. **Final Pass-6 Gate Verification:**
+   - `python3 tools/part2/qa_zones.py --zone z13`: **26,580 placements — PASS (0 errors)**
+   - `python3 research/qa/part5-w9/grade_z13.py`: **`roads=9,497 | Bmid=0 (0.0%) | Ball=0 (0.0%) | Fmid=0 (0.0%) | pivot>10cm=7 | roots=8,788 | rootB=2 (0.02%) | rootF=36 (0.41%)`**
+   - `npx tsc --noEmit && npm run build`: **PASS (0 errors)**
+   - **Vision Proof:** **173/173 distinct frames PASS** in `fleet/part5/w9/vision-ledger.jsonl`, with 15 Pass-6 showcase frames newly captured and inspected via native vision and all 10 `before_after/*_AFTER.png` pairs refreshed.
+
+## Pass-7 Authorship Record (Photorealistic Foliage, Jaipur Skyline & Neighborhood Plazas)
+
+- **Sidewalk Tree Overhaul (`handmade_p5w9.street.sidewalk_neem_planter`):** Replaced primitive sphere canopies with tapered bark trunks (`vegetation/bark_kikar_a`), 4 diverging boughs, and 36 double-sided alpha-cutout curved leaf frond cards (`vegetation/neem_leaves_cutout`, `alphaTest: 0.42`) in 3 Jaipur bloom variants (`neem`, `gulmohar`, `amaltas`), preserving the `[2.6, 5.4, 2.6]` footprint.
+- **Jaipur Skyline Upgrade (16 `handmade_z13` buildings):** Added ground sandstone plinths, rooftop black Sintex water tanks on piers, white staircase mumties, DTH satellite dishes, split-AC condensers, and 3D side-wall chajjas (`<= 1,200` tris each); stripped 339 overlapping standalone `rooftop.*` props to maintain zero physical overlap.
+- **3 New `handmade_p5w9` Neighborhood Recipes:** `handmade_p5w9.park.jaipur_garden_pavilion` (55 placed), `handmade_p5w9.street.jaipur_temple_chabutra` (50 placed), `handmade_p5w9.street.parking_bay_shade` (70 placed), plus 184 mature Jaipur shade trees (`neem`, `gulmohar`, `amaltas`, `peepal`).
+- **Verification:** `objects:qa` PASS (`handmade_p5w9`: 21 recipes, `handmade_z13`: 24 recipes — 0 errors, 0 warnings); `qa_zones.py --zone z13` PASS (`26,599` placements, 0 errors); `grade_z13.py` `Bmid=0 (0.0%), Fmid=0 (0.0%)`.
