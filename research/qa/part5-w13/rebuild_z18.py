@@ -422,6 +422,7 @@ def main():
     ]
     for fx, fz in flood_coords:
         add_extra("handmade_p5w13.rail.floodlight_tower.a", fx, fz, rotY=0.0, why="NWR north yard 14m floodlight mast")
+        add_extra(street_light_ref, fx + 2.2, fz + 1.5, rotY=0.0, why="NWR floodlight tower real night light pool")
 
     for wx in range(-3180, -2480, 13):
         add_extra("handmade_p5w13.rail.yard_wall_12m.a", wx, 522.0 + ((wx % 5) - 2) * 0.06, rotY=(180.0 if (wx // 13) % 2 else 0.0) + ((wx % 3) - 1) * 0.8, why="NWR north yard boundary masonry wall")
