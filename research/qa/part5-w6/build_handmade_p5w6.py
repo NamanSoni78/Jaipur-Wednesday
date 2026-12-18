@@ -23,96 +23,152 @@ def clamp(v):
 
 def gen_textures():
     rng = random.Random(506)
+    S = 256
 
-    # 1. kiln_brick_soot_a.png (128x128) — Fired red Jaipur kiln bricks with mortar & soot
-    im = Image.new("RGB", (128, 128), (118, 56, 38))
+    # 1. kiln_brick_soot_a.png (256x256) — Fired red Jaipur kiln bricks with mortar & soot
+    im = Image.new("RGB", (S, S), (118, 56, 38))
     px = im.load()
-    for y in range(128):
-        row = y // 8
-        mortar_y = (y % 8 == 0)
-        off = 8 if (row % 2 == 1) else 0
-        for x in range(128):
-            mortar_x = ((x + off) % 16 == 0)
+    for y in range(S):
+        row = y // 12
+        mortar_y = (y % 12 < 2)
+        off = 14 if (row % 2 == 1) else 0
+        for x in range(S):
+            mortar_x = ((x + off) % 28 < 2)
             if mortar_y or mortar_x:
                 n = rng.randint(-10, 10)
-                px[x, y] = (clamp(142 + n), clamp(128 + n), clamp(112 + n))
+                px[x, y] = (clamp(148 + n), clamp(134 + n), clamp(118 + n))
             else:
-                bx = (x + off) // 16
-                seed_v = ((bx * 37 + row * 71) % 23) - 11
-                soot = -24 if (y < 28 or (row + bx) % 7 == 0) else 0
+                bx = (x + off) // 28
+                seed_v = ((bx * 37 + row * 71) % 27) - 13
+                soot = -24 if (y < 48 or (row + bx) % 7 == 0) else 0
                 n = rng.randint(-9, 9) + seed_v + soot
-                px[x, y] = (clamp(142 + n), clamp(66 + n * 0.6), clamp(44 + n * 0.4))
-    im.resize((64, 64), Image.Resampling.LANCZOS).save(TEX_DIR / "kiln_brick_soot_a.png")
+                px[x, y] = (clamp(148 + n), clamp(68 + n * 0.6), clamp(44 + n * 0.4))
+    im.save(TEX_DIR / "kiln_brick_soot_a.png")
 
-    # 2. corrugated_tin_rust_a.png (128x128) — Galvanized corrugated iron with rust streaks
-    im = Image.new("RGB", (128, 128), (120, 124, 126))
+    # 2. corrugated_tin_rust_a.png (256x256) — Galvanized corrugated iron with rust streaks
+    im = Image.new("RGB", (S, S), (120, 124, 126))
     px = im.load()
-    for x in range(128):
-        rib = int(22 * math.sin(x * math.pi / 4.0))
-        rust_col = 1.0 if ((x * 13) % 29 < 6) else 0.0
-        for y in range(128):
-            n = rng.randint(-7, 7)
-            rust = rust_col * (0.45 + 0.55 * (y / 128.0))
-            r = 126 + rib + n + rust * 34
-            g = 128 + rib + n - rust * 24
-            b = 132 + rib + n - rust * 46
+    for x in range(S):
+        rib = int(26 * math.sin(x * math.pi / 6.0))
+        rust_col = 1.0 if ((x * 13) % 37 < 7) else 0.0
+        for y in range(S):
+            n = rng.randint(-6, 6)
+            rust = rust_col * (0.35 + 0.65 * (y / float(S)))
+            r = 128 + rib + n + rust * 42
+            g = 130 + rib + n - rust * 22
+            b = 134 + rib + n - rust * 48
             px[x, y] = (clamp(r), clamp(g), clamp(b))
-    im.resize((64, 64), Image.Resampling.LANCZOS).save(TEX_DIR / "corrugated_tin_rust_a.png")
+    im.save(TEX_DIR / "corrugated_tin_rust_a.png")
 
-    # 3. fodder_bhusa_straw_a.png (128x128) — Golden-ochre packed straw / bhusa
-    im = Image.new("RGB", (128, 128), (176, 146, 86))
+    # 3. fodder_bhusa_straw_a.png (256x256) — Golden-ochre packed straw / bhusa
+    im = Image.new("RGB", (S, S), (176, 146, 86))
     draw = ImageDraw.Draw(im)
-    for _ in range(900):
-        x0 = rng.randint(0, 127)
-        y0 = rng.randint(0, 127)
-        dx = rng.randint(-12, 12)
-        dy = rng.randint(-3, 3)
-        c = rng.randint(-26, 24)
-        draw.line((x0, y0, x0 + dx, y0 + dy), fill=(clamp(178 + c), clamp(146 + c * 0.85), clamp(82 + c * 0.5)), width=1)
-    im.resize((64, 64), Image.Resampling.LANCZOS).save(TEX_DIR / "fodder_bhusa_straw_a.png")
+    for _ in range(3200):
+        x0 = rng.randint(0, S - 1)
+        y0 = rng.randint(0, S - 1)
+        dx = rng.randint(-18, 18)
+        dy = rng.randint(-4, 4)
+        c = rng.randint(-28, 26)
+        draw.line((x0, y0, x0 + dx, y0 + dy), fill=(clamp(180 + c), clamp(148 + c * 0.85), clamp(82 + c * 0.5)), width=1)
+    im.save(TEX_DIR / "fodder_bhusa_straw_a.png")
 
-    # 4. sandstone_plinth_a.png (128x128) — Dressed Jaipur Kota/sandstone ashlar blocks
-    im = Image.new("RGB", (128, 128), (166, 148, 124))
+    # 4. sandstone_plinth_a.png (256x256) — Dressed Jaipur Kota/sandstone ashlar blocks
+    im = Image.new("RGB", (S, S), (166, 148, 124))
     px = im.load()
-    for y in range(128):
-        row = y // 16
-        my = (y % 16 == 0)
-        off = 16 if (row % 2 == 1) else 0
-        for x in range(128):
-            mx = ((x + off) % 32 == 0)
+    for y in range(S):
+        row = y // 24
+        my = (y % 24 < 2)
+        bevel = 8 if (y % 24 == 2) else (-8 if (y % 24 == 23) else 0)
+        off = 24 if (row % 2 == 1) else 0
+        for x in range(S):
+            mx = ((x + off) % 48 < 2)
             if my or mx:
                 n = rng.randint(-8, 8)
-                px[x, y] = (clamp(112 + n), clamp(102 + n), clamp(88 + n))
+                px[x, y] = (clamp(104 + n), clamp(94 + n), clamp(82 + n))
             else:
-                bx = (x + off) // 32
-                tint = ((bx * 29 + row * 53) % 19) - 9
-                n = rng.randint(-7, 7) + tint
-                px[x, y] = (clamp(168 + n), clamp(149 + n * 0.9), clamp(124 + n * 0.8))
-    im.resize((64, 64), Image.Resampling.LANCZOS).save(TEX_DIR / "sandstone_plinth_a.png")
+                bx = (x + off) // 48
+                tint = ((bx * 29 + row * 53) % 23) - 11
+                grime = -16 if y > S - 36 else 0
+                n = rng.randint(-7, 7) + tint + bevel + grime
+                px[x, y] = (clamp(172 + n), clamp(152 + n * 0.9), clamp(126 + n * 0.8))
+    im.save(TEX_DIR / "sandstone_plinth_a.png")
 
-    # 5. tarpaulin_weave_a.png (128x128) — Woven HDPE roadside tarp
-    im = Image.new("RGB", (128, 128), (48, 92, 148))
+    # 5. tarpaulin_weave_a.png (256x256) — Woven HDPE roadside tarp
+    im = Image.new("RGB", (S, S), (48, 92, 148))
     px = im.load()
-    for y in range(128):
-        fold = int(10 * math.sin(y * math.pi / 16.0))
-        for x in range(128):
-            weave = 8 if ((x + y) % 4 < 2) else -6
+    for y in range(S):
+        fold = int(12 * math.sin(y * math.pi / 24.0))
+        for x in range(S):
+            weave = 9 if ((x // 2 + y // 2) % 2 == 0) else -7
             n = rng.randint(-6, 6) + weave + fold
-            px[x, y] = (clamp(46 + n), clamp(94 + n), clamp(152 + n))
-    im.resize((64, 64), Image.Resampling.LANCZOS).save(TEX_DIR / "tarpaulin_weave_a.png")
+            px[x, y] = (clamp(46 + n), clamp(96 + n), clamp(156 + n))
+    im.save(TEX_DIR / "tarpaulin_weave_a.png")
 
-    # 6. shop_fascia_board_a.png (128x128) — Painted Jaipur roadside shop fascia with border bands
-    im = Image.new("RGB", (128, 128), (34, 86, 64))
+    # 6. shop_fascia_board_a.png (256x256) — Crisp Jaipur painted shop fascia board
+    im = Image.new("RGB", (S, S), (32, 86, 62))
     draw = ImageDraw.Draw(im)
-    draw.rectangle((4, 4, 123, 123), outline=(238, 212, 132), width=3)
-    draw.rectangle((10, 10, 117, 117), outline=(245, 240, 224), width=1)
-    # Stylized geometric Hindi/English signboard bar motifs (clean non-garbled blocks)
-    draw.rectangle((18, 28, 110, 34), fill=(246, 232, 176))
-    for i in range(6):
-        bx = 20 + i * 15
-        draw.rectangle((bx, 38, bx + 11, 66), fill=(248, 244, 230))
-    draw.rectangle((24, 82, 104, 96), fill=(238, 186, 72))
-    im.resize((64, 64), Image.Resampling.LANCZOS).save(TEX_DIR / "shop_fascia_board_a.png")
+    draw.rectangle((6, 6, S - 7, S - 7), outline=(244, 214, 122), width=5)
+    draw.rectangle((16, 16, S - 17, S - 17), outline=(248, 244, 228), width=2)
+    # Corner rosettes
+    for cx in (22, S - 23):
+        for cy in (22, S - 23):
+            draw.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), fill=(244, 206, 98))
+    # Devanagari shirorekha headline bar + clean stylized glyph blocks
+    draw.rectangle((30, 52, S - 31, 62), fill=(252, 238, 178))
+    for i in range(8):
+        bx = 34 + i * 24
+        h_blk = 46 if (i % 3 != 1) else 38
+        draw.rectangle((bx, 64, bx + 16, 64 + h_blk), fill=(252, 248, 236))
+        draw.rectangle((bx + 4, 72, bx + 12, 92), fill=(32, 86, 62))
+    # Bottom contrast tagline & phone band
+    draw.rectangle((26, 152, S - 27, 198), fill=(238, 184, 62))
+    for i in range(10):
+        bx = 38 + i * 18
+        draw.rectangle((bx, 166, bx + 11, 184), fill=(36, 48, 42))
+    im.save(TEX_DIR / "shop_fascia_board_a.png")
+
+    # 7. jaipur_plaster_weathered_a.png (256x256) — Weathered chuna lime-plaster with monsoon streaks & damp base
+    im = Image.new("RGB", (S, S), (222, 214, 198))
+    px = im.load()
+    streak_seed = [rng.random() for _ in range(S)]
+    for y in range(S):
+        damp = -24 * max(0.0, (y - (S - 44)) / 44.0)
+        eave_shadow = -18 * max(0.0, (24 - y) / 24.0)
+        for x in range(S):
+            stucco = rng.randint(-8, 8)
+            patch = int(9 * math.sin(x * 0.055) * math.cos(y * 0.048))
+            streak = -14 * max(0.0, 1.0 - y / 110.0) if streak_seed[x] > 0.88 else 0.0
+            v = stucco + patch + damp + eave_shadow + streak
+            px[x, y] = (clamp(224 + v), clamp(216 + v * 0.96), clamp(202 + v * 0.92))
+    im.save(TEX_DIR / "jaipur_plaster_weathered_a.png")
+
+    # 8. shop_awning_striped_a.png (256x256) — Jaipur bazaar striped shopfront awning
+    im = Image.new("RGB", (S, S), (196, 64, 48))
+    px = im.load()
+    for x in range(S):
+        stripe = (x // 24) % 2
+        seam = -22 if (x % 24 in (0, 23)) else 0
+        for y in range(S):
+            fade = int(14 * (y / float(S)))
+            n = rng.randint(-6, 6) + seam
+            if stripe == 0:
+                px[x, y] = (clamp(192 + fade + n), clamp(66 + fade * 0.5 + n), clamp(50 + fade * 0.4 + n))
+            else:
+                px[x, y] = (clamp(242 - fade * 0.4 + n), clamp(234 - fade * 0.4 + n), clamp(214 - fade * 0.4 + n))
+    im.save(TEX_DIR / "shop_awning_striped_a.png")
+
+    # 9. jaali_grille_stone_a.png (256x256) — Rajasthani sandstone/concrete parapet jaali screen
+    im = Image.new("RGB", (S, S), (198, 184, 162))
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((0, 0, S - 1, S - 1), outline=(146, 132, 112), width=10)
+    cell = 32
+    for cy in range(16, S - 16, cell):
+        for cx in range(16, S - 16, cell):
+            # Dark pierced diamond & arch cutout illusion with carved stone bevel
+            pts = [(cx + cell // 2, cy + 4), (cx + cell - 4, cy + cell // 2), (cx + cell // 2, cy + cell - 4), (cx + 4, cy + cell // 2)]
+            draw.polygon(pts, fill=(64, 58, 52), outline=(228, 216, 194))
+            draw.ellipse((cx + 11, cy + 11, cx + cell - 11, cy + cell - 11), fill=(48, 44, 40))
+    im.save(TEX_DIR / "jaali_grille_stone_a.png")
 
 
 def box(size, pos, mat, rot=None):
@@ -136,8 +192,14 @@ def cyl(rTop, rBot, h, pos, mat, seg=10, rot=None):
 
 
 def enrich_bldg_architecture(rec):
-    """Pass-3 GTA-6 architectural enrichment: 4-sided windows & chhajjas, corner pilasters,
-    cornice bands, shopfront awnings, and rooftop Sintex tanks + mumty silhouettes."""
+    """Pass-4 GTA-6 Jaipur architectural enrichment:
+    - Stepped sandstone plinth dado + fluted corner pilasters + multi-stepped cornices
+    - 4-sided 3D multi-pane grilled windows (mullions + twin corbel-bracketed chhajjas + sills)
+    - Wrought-iron vertical baluster railings on balconies (open 3D bars, not solid grey slabs!)
+    - Split-AC outdoor condenser units with fan grilles & conduit pipes
+    - Commercial shopfronts: striped awnings, shutter drum housings, entry steps & display crates
+    - Jaipur rooftops: jaali parapet panels, ribbed Sintex tank on stand + riser pipe, DTH satellite dish, stair mumty
+    """
     rid = rec.get("id", "")
     if not rid.startswith("handmade_p5w6.bldg."):
         return
@@ -145,28 +207,52 @@ def enrich_bldg_architecture(rec):
     mats = rec["materials"]
     bw, bh, bd = rec["bbox"]
 
-    # Ensure we have an emissive warm window material and a dark matte Sintex/iron material
+    # Upgrade primary plaster material to our new 256x256 weathered Jaipur plaster
+    if mats and mats[0].get("tex") == "walls_gates/plaster_chuna_white_a":
+        mats[0]["tex"] = "handmade_p5w6/jaipur_plaster_weathered_a"
+
+    # Helper to append a material cleanly across all variants
+    def add_mat(mat_def, default_col):
+        idx = len(mats)
+        mats.append(mat_def)
+        for v in rec.get("variants", []):
+            v["partColors"].append(default_col)
+        return idx
+
     emissive_idx = None
     for idx, m in enumerate(mats):
         if m.get("emissive"):
             emissive_idx = idx
             break
     if emissive_idx is None:
-        emissive_idx = len(mats)
-        mats.append({"color": "#ffe2a2", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffba58", "emissiveIntensity": 0.95})
-        for v in rec.get("variants", []):
-            v["partColors"].append("#ffe2a2")
+        emissive_idx = add_mat(
+            {"color": "#ffe2a2", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffba58", "emissiveIntensity": 0.95},
+            "#ffe2a2",
+        )
 
-    iron_idx = len(mats)
-    mats.append({"tex": "handmade_p5w6/corrugated_tin_rust_a", "color": "#2b3640", "roughness": 0.58, "metalness": 0.45})
-    for v in rec.get("variants", []):
-        v["partColors"].append("#2b3640")
+    iron_idx = add_mat(
+        {"tex": "handmade_p5w6/corrugated_tin_rust_a", "color": "#263038", "roughness": 0.52, "metalness": 0.58},
+        "#263038",
+    )
+    ac_idx = add_mat(
+        {"color": "#dfd8cc", "roughness": 0.45, "metalness": 0.25},
+        "#dfd8cc",
+    )
+    jaali_idx = add_mat(
+        {"tex": "handmade_p5w6/jaali_grille_stone_a", "color": "#d4c4aa", "roughness": 0.86, "metalness": 0.0},
+        "#d4c4aa",
+    )
+    awning_idx = None
+    if "shop" in rid or "kirana" in rid:
+        awning_idx = add_mat(
+            {"tex": "handmade_p5w6/shop_awning_striped_a", "color": "#d8644c", "roughness": 0.82, "metalness": 0.0},
+            "#d8644c",
+        )
 
     plinth_idx = 1 if len(mats) > 1 else 0
     trim_idx = 3 if len(mats) > 3 else plinth_idx
 
-    # Estimate main wall body half-extents (slightly inside bbox so pilasters & chhajjas fit cleanly)
-    # Find largest box part (main body) to align side windows & pilasters flush to walls
+    # Find main wall body (tallest/largest box > 1.8m)
     body = max(
         (pt for pt in parts if pt.get("op") == "box" and pt["size"][1] > 1.8),
         key=lambda pt: pt["size"][0] * pt["size"][1] * pt["size"][2],
@@ -177,84 +263,217 @@ def enrich_bldg_architecture(rec):
     wx, wy, wz = body["size"]
     bx, by, bz = body["pos"]
     hx, hz = wx * 0.5, wz * 0.5
-    base_y = by - wy * 0.5
-    top_y = by + wy * 0.5
+    # Compute full wall height across stacked floor boxes (builder_flat_2f/3f have separate floor boxes!)
+    wall_boxes = [pt for pt in parts if pt.get("op") == "box" and pt.get("mat") == 0 and pt["size"][0] >= wx * 0.8 and pt["size"][1] >= 2.0]
+    base_y = min(pt["pos"][1] - pt["size"][1] * 0.5 for pt in wall_boxes) if wall_boxes else (by - wy * 0.5)
+    top_y = max(pt["pos"][1] + pt["size"][1] * 0.5 for pt in wall_boxes) if wall_boxes else (by + wy * 0.5)
+    total_h = top_y - base_y
+    mid_y = (base_y + top_y) * 0.5
 
-    # 1. Corner vertical pilasters (4 corners, proud by 0.06m) for crisp 3D shadow relief
-    pw = 0.18
+    # Helper to add a 3D multi-pane grilled window with corbel-bracketed chhajja & sill
+    def add_grilled_window(cx, cy, cz, w, h, axis="x", side=1):
+        if axis == "x":
+            # +X or -X wall
+            parts.append(box([0.09, h + 0.14, w + 0.14], [cx + side * 0.015, cy, cz], iron_idx))
+            parts.append(box([0.10, h - 0.06, w - 0.06], [cx + side * 0.025, cy, cz], emissive_idx))
+            # 3D iron grille mullions (center vertical + 2 horizontal bars)
+            parts.append(box([0.11, h - 0.04, 0.035], [cx + side * 0.035, cy, cz], iron_idx))
+            for my in (-h * 0.18, h * 0.18):
+                parts.append(box([0.11, 0.035, w - 0.04], [cx + side * 0.035, cy + my, cz], iron_idx))
+            # Projecting sloped chhajja + twin corbel brackets + sill
+            parts.append(box([0.24, 0.08, w + 0.26], [cx + side * 0.10, cy + h * 0.5 + 0.10, cz], plinth_idx, rot=[0, 0, -side * 0.16]))
+            for sz_b in (-w * 0.38, w * 0.38):
+                parts.append(box([0.16, 0.14, 0.07], [cx + side * 0.07, cy + h * 0.5 + 0.01, cz + sz_b], plinth_idx))
+            parts.append(box([0.14, 0.07, w + 0.18], [cx + side * 0.05, cy - h * 0.5 - 0.07, cz], plinth_idx))
+        else:
+            # +Z or -Z wall
+            parts.append(box([w + 0.14, h + 0.14, 0.09], [cx, cy, cz + side * 0.015], iron_idx))
+            parts.append(box([w - 0.06, h - 0.06, 0.10], [cx, cy, cz + side * 0.025], emissive_idx))
+            parts.append(box([0.035, h - 0.04, 0.11], [cx, cy, cz + side * 0.035], iron_idx))
+            for my in (-h * 0.18, h * 0.18):
+                parts.append(box([w - 0.04, 0.035, 0.11], [cx, cy + my, cz + side * 0.035], iron_idx))
+            parts.append(box([w + 0.26, 0.08, 0.24], [cx, cy + h * 0.5 + 0.10, cz + side * 0.10], plinth_idx, rot=[side * 0.16, 0, 0]))
+            for sx_b in (-w * 0.38, w * 0.38):
+                parts.append(box([0.07, 0.14, 0.16], [cx + sx_b, cy + h * 0.5 + 0.01, cz + side * 0.07], plinth_idx))
+            parts.append(box([w + 0.18, 0.07, 0.14], [cx, cy - h * 0.5 - 0.07, cz + side * 0.05], plinth_idx))
+
+    # Helper to add an open 3D wrought-iron baluster railing along Z=+z_rail
+    def add_baluster_railing(cx, y_slab, z_front, width, depth, n_bars=9):
+        rh = 0.86
+        # Low concrete plinth kerb on balcony edge
+        parts.append(box([width, 0.14, 0.10], [cx, y_slab + 0.07, z_front], plinth_idx))
+        # Top & bottom horizontal iron handrails
+        parts.append(box([width, 0.045, 0.06], [cx, y_slab + rh, z_front], iron_idx))
+        parts.append(box([width, 0.035, 0.04], [cx, y_slab + 0.20, z_front], iron_idx))
+        # Vertical wrought-iron balusters
+        for i in range(n_bars):
+            t = (i / float(max(1, n_bars - 1))) - 0.5
+            bx_bar = cx + t * (width - 0.16)
+            parts.append(box([0.035, rh - 0.12, 0.035], [bx_bar, y_slab + 0.12 + (rh - 0.12) * 0.5, z_front], iron_idx))
+        # Side return handrails + corner posts
+        for sx in (-1, 1):
+            ex = cx + sx * (width * 0.5 - 0.04)
+            parts.append(box([0.065, rh + 0.04, 0.065], [ex, y_slab + rh * 0.5, z_front], iron_idx))
+            parts.append(box([0.045, 0.045, depth], [ex, y_slab + rh, z_front - depth * 0.5], iron_idx))
+            parts.append(box([0.035, rh - 0.12, 0.035], [ex, y_slab + 0.12 + (rh - 0.12) * 0.5, z_front - depth * 0.5], iron_idx))
+
+    # 1. Stepped plinth dado + corner fluted pilasters with base & capital blocks
+    parts.append(box([wx + 0.14, 0.16, wz + 0.14], [bx, base_y + 0.08, bz], plinth_idx))
+    pw = 0.20
     for sx in (-1, 1):
         for sz in (-1, 1):
-            parts.append(box([pw, wy + 0.08, pw], [bx + sx * (hx - 0.02), by, bz + sz * (hz - 0.02)], trim_idx))
+            px_c = bx + sx * (hx - 0.02)
+            pz_c = bz + sz * (hz - 0.02)
+            parts.append(box([pw, total_h + 0.06, pw], [px_c, mid_y, pz_c], trim_idx))
+            parts.append(box([pw + 0.08, 0.22, pw + 0.08], [px_c, base_y + 0.11, pz_c], plinth_idx))
+            parts.append(box([pw + 0.08, 0.16, pw + 0.08], [px_c, top_y - 0.08, pz_c], plinth_idx))
 
-    # 2. Horizontal mid-floor / cornice stringcourse band wrapping all 4 walls
-    band_y = base_y + min(wy * 0.52, 3.1) if wy > 4.2 else top_y - 0.14
-    parts.append(box([wx + 0.14, 0.14, wz + 0.14], [bx, band_y, bz], plinth_idx))
+    # 2. Multi-stepped horizontal stringcourse cornices at every floor + roof eave
+    floor_ys = [base_y + 3.05] if total_h >= 4.8 else []
+    if total_h >= 7.8:
+        floor_ys.append(base_y + 6.05)
+    for cy_band in floor_ys:
+        parts.append(box([wx + 0.18, 0.14, wz + 0.18], [bx, cy_band, bz], plinth_idx))
+        parts.append(box([wx + 0.24, 0.06, wz + 0.24], [bx, cy_band + 0.09, bz], trim_idx))
+    # Roofline cornice molding
+    parts.append(box([wx + 0.22, 0.12, wz + 0.22], [bx, top_y - 0.04, bz], plinth_idx))
 
-    # 3. 4-sided windows with recessed dark frames, warm glowing glass, and projecting chhajja sunshades
-    floors = [base_y + 1.55]
-    if wy >= 4.8:
-        floors.append(base_y + 4.35)
-    if wy >= 7.8:
-        floors.append(base_y + 7.25)
+    # 3. 4-sided 3D grilled windows with chhajjas & corbels
+    win_floors = [base_y + 1.55]
+    if total_h >= 4.8:
+        win_floors.append(base_y + 4.45)
+    if total_h >= 7.8:
+        win_floors.append(base_y + 7.45)
 
-    win_w = min(1.05, max(0.70, wz * 0.24))
-    win_h = 0.92
-    for fy in floors:
-        if fy + win_h * 0.5 > top_y - 0.25:
+    win_w = min(1.05, max(0.72, wz * 0.22))
+    win_h = 0.96
+    for fy in win_floors:
+        if fy + win_h * 0.5 > top_y - 0.30:
             continue
-        # +X and -X side walls (eliminates blank side cubes!)
+        # Side walls (+X / -X): twin windows if wide enough, else centered
+        z_offsets = (-wz * 0.24, wz * 0.24) if (wz >= 4.8 and fy < base_y + 6.5) else (0.0,)
         for sx in (-1, 1):
-            parts.append(box([0.08, win_h + 0.12, win_w + 0.14], [bx + sx * (hx + 0.01), fy, bz], iron_idx))
-            parts.append(box([0.09, win_h - 0.06, win_w - 0.06], [bx + sx * (hx + 0.025), fy, bz], emissive_idx))
-            # Projecting stone chhajja sunshade + sill
-            parts.append(box([0.16, 0.09, win_w + 0.22], [bx + sx * (hx + 0.05), fy + win_h * 0.5 + 0.08, bz], plinth_idx))
-            parts.append(box([0.12, 0.07, win_w + 0.16], [bx + sx * (hx + 0.03), fy - win_h * 0.5 - 0.06, bz], plinth_idx))
-        # -Z rear wall window + chhajja
-        parts.append(box([win_w + 0.14, win_h + 0.12, 0.08], [bx, fy, bz - (hz + 0.01)], iron_idx))
-        parts.append(box([win_w - 0.06, win_h - 0.06, 0.09], [bx, fy, bz - (hz + 0.025)], emissive_idx))
-        parts.append(box([win_w + 0.22, 0.09, 0.16], [bx, fy + win_h * 0.5 + 0.08, bz - (hz + 0.05)], plinth_idx))
+            for zoff in z_offsets:
+                add_grilled_window(bx + sx * hx, fy, bz + zoff, win_w, win_h, axis="x", side=sx)
+        # Rear wall (-Z): twin windows if wide enough, else centered
+        x_offsets = (-wx * 0.25, wx * 0.25) if (wx >= 5.2 and fy < base_y + 6.5) else (0.0,)
+        for xoff in x_offsets:
+            add_grilled_window(bx + xoff, fy, bz - hz, win_w, win_h, axis="z", side=-1)
 
-    # 4. Shopfront projecting sloped corrugated awning on commercial shops
+    # 4. Upgrade solid balcony slabs on builder_flat_2f / 3f to open wrought-iron baluster railings
+    if "builder_flat_2f" in rid:
+        # Remove old solid grey railing box at y=3.94
+        parts[:] = [pt for pt in parts if not (pt.get("op") == "box" and abs(pt["pos"][1] - 3.94) < 0.05 and pt["size"][2] < 0.15)]
+        add_baluster_railing(0.0, 3.52, 3.33, 4.2, 0.95, n_bars=11)
+        # Front 1F grilled windows
+        add_grilled_window(-1.6, 4.85, 2.60, 1.15, 1.10, axis="z", side=1)
+        add_grilled_window(1.6, 4.85, 2.60, 1.15, 1.10, axis="z", side=1)
+    elif "builder_flat_3f" in rid:
+        parts[:] = [pt for pt in parts if not (pt.get("op") == "box" and pt["size"][2] < 0.15 and (abs(pt["pos"][1] - 4.06) < 0.05 or abs(pt["pos"][1] - 7.06) < 0.05))]
+        add_baluster_railing(0.0, 3.64, 3.76, 5.4, 0.95, n_bars=9)
+        add_baluster_railing(0.0, 6.64, 3.76, 5.4, 0.95, n_bars=9)
+    elif "narrow_house_2f" in rid:
+        # Transform narrow_house_2f from a flat cube into an iconic Jaipur 2F gali rowhouse!
+        # Projecting 1F balcony slab + open wrought-iron baluster railing + balcony door
+        parts.append(box([2.7, 0.15, 0.78], [bx, base_y + 2.95, bz + hz + 0.36], plinth_idx))
+        add_baluster_railing(bx, base_y + 3.02, bz + hz + 0.72, 2.66, 0.72, n_bars=8)
+        # Ground entry steps + awning over shutter
+        parts.append(box([1.9, 0.16, 0.36], [bx, 0.08, bz + hz + 0.18], plinth_idx))
+        parts.append(box([1.7, 0.07, 0.42], [bx, base_y + 2.28, bz + hz + 0.20], iron_idx, rot=[0.20, 0, 0]))
+        # Front 1F grilled window flanking balcony
+        add_grilled_window(bx, base_y + 4.30, bz + hz, 1.05, 1.0, axis="z", side=1)
+
+    # 5. Split-AC outdoor condenser unit + wall brackets + pipe on residential/mixed buildings
+    if "hut" not in rid and "compact_shop" not in rid:
+        ac_y = base_y + (3.65 if total_h >= 4.8 else 2.25)
+        ac_x = bx + hx + 0.18
+        ac_z = bz + hz * 0.45
+        parts.append(box([0.28, 0.52, 0.74], [ac_x, ac_y, ac_z], ac_idx))
+        # Dark circular AC fan louver
+        parts.append(cyl(0.18, 0.18, 0.04, [ac_x + 0.14, ac_y, ac_z - 0.10], iron_idx, seg=10, rot=[0, 0, math.pi / 2.0]))
+        # Twin L-brackets + vertical conduit pipe
+        for dz_b in (-0.28, 0.28):
+            parts.append(box([0.28, 0.04, 0.04], [ac_x - 0.02, ac_y - 0.28, ac_z + dz_b], iron_idx))
+        parts.append(cyl(0.025, 0.025, 0.95, [bx + hx + 0.03, ac_y - 0.45, ac_z + 0.36], iron_idx, seg=6))
+
+    # 6. Commercial shopfront richness (compact_shop_1f & kirana_shop_2f)
     if "shop" in rid or "kirana" in rid:
-        aw_w = min(wx * 0.88, wx - 0.2)
-        aw_y = base_y + 2.38
-        parts.append(box([aw_w, 0.08, 0.42], [bx, aw_y, bz + hz + 0.16], iron_idx, rot=[0.24, 0, 0]))
+        aw_w = min(wx * 0.92, wx - 0.12)
+        aw_y = base_y + (2.42 if "compact" in rid else 2.62)
+        aw_d = 0.78 if "compact" in rid else 1.25
+        # Vibrant striped projecting fabric/tin awning + angled support struts
+        parts.append(box([aw_w, 0.08, aw_d], [bx, aw_y, bz + hz + aw_d * 0.46], awning_idx, rot=[0.26, 0, 0]))
+        # Awning front scalloped valance strip
+        parts.append(box([aw_w, 0.16, 0.04], [bx, aw_y - aw_d * 0.13 - 0.06, bz + hz + aw_d * 0.90], awning_idx))
         for sx in (-1, 1):
-            parts.append(box([0.06, 0.06, 0.36], [bx + sx * (aw_w * 0.44), aw_y - 0.12, bz + hz + 0.14], iron_idx))
-        # Stepped concrete entry threshold in front of shutter
-        parts.append(box([min(wx * 0.72, 2.2), 0.16, 0.24], [bx, 0.08, bz + hz + 0.10], plinth_idx))
+            parts.append(box([0.05, 0.05, aw_d * 0.85], [bx + sx * (aw_w * 0.44), aw_y - 0.18, bz + hz + aw_d * 0.38], iron_idx, rot=[-0.35, 0, 0]))
+        # Rolling shutter housing drum box + side steel guide tracks
+        sh_w = 1.85 if "compact" in rid else 4.25
+        parts.append(box([sh_w + 0.16, 0.24, 0.22], [bx, base_y + 2.18, bz + hz + 0.08], iron_idx))
+        for sx in (-1, 1):
+            parts.append(box([0.07, 2.10, 0.10], [bx + sx * (sh_w * 0.5 + 0.03), base_y + 1.05, bz + hz + 0.04], iron_idx))
+        # Stepped 2-tier sandstone entrance threshold + roadside display crate
+        parts.append(box([min(wx * 0.82, 2.5), 0.18, 0.42], [bx, 0.09, bz + hz + 0.20], plinth_idx))
+        parts.append(box([min(wx * 0.74, 2.2), 0.14, 0.24], [bx, 0.24, bz + hz + 0.11], plinth_idx))
+        # Small wooden display crate / stool beside shop entrance
+        parts.append(box([0.48, 0.42, 0.38], [bx + hx * 0.65, 0.21, bz + hz + 0.24], trim_idx))
 
-    # 5. Rooftop skyline silhouette: parapet coping + Sintex black water tank on brick stand + stair mumty (on >=2F)
+    # 7. Rooftop Jaipur skyline: jaali parapet panels, Sintex tank on 4-leg stand + riser pipe, DTH dish, mumty
     roof_y = max(pt["pos"][1] + (pt["size"][1] * 0.5 if pt.get("op") == "box" else pt["size"][2] * 0.5) for pt in parts)
-    # Only add parapet if building is flat-roofed (skip pitched village hut)
     if "hut" not in rid:
+        # Pierced Rajasthani jaali parapet wall panels on front edge + molded coping
         if "compact_shop" in rid:
-            # Add low parapet coping around compact shop roof
-            parts.append(box([wx + 0.08, 0.30, 0.16], [bx, roof_y + 0.15, bz + hz - 0.04], trim_idx))
-            parts.append(box([wx + 0.08, 0.30, 0.16], [bx, roof_y + 0.15, bz - hz + 0.04], trim_idx))
-            parts.append(box([0.16, 0.30, wz - 0.16], [bx + hx - 0.04, roof_y + 0.15, bz], trim_idx))
-            parts.append(box([0.16, 0.30, wz - 0.16], [bx - hx + 0.04, roof_y + 0.15, bz], trim_idx))
-        # Sintex water tank on brick stand (offset to back-left corner)
-        tx = bx - hx * 0.42
-        tz = bz - hz * 0.42
-        parts.append(box([0.85, 0.32, 0.85], [tx, roof_y + 0.16, tz], plinth_idx))
-        parts.append(cyl(0.38, 0.40, 0.82, [tx, roof_y + 0.32 + 0.41, tz], iron_idx, seg=10))
-        # Thin steel TV / dish mast on opposite corner
-        parts.append(cyl(0.03, 0.03, 1.35, [bx + hx * 0.45, roof_y + 0.675, bz - hz * 0.35], iron_idx, seg=6))
-        # Rooftop stair mumty on 2F/3F buildings
-        if wy >= 5.0 and wx >= 3.2:
-            mw = min(1.5, wx * 0.34)
-            md = min(1.5, wz * 0.34)
-            parts.append(box([mw, 1.15, md], [bx + hx * 0.28, roof_y + 0.575, bz - hz * 0.25], 0))
-            parts.append(box([mw + 0.18, 0.12, md + 0.18], [bx + hx * 0.28, roof_y + 1.21, bz - hz * 0.25], trim_idx))
-    else:
-        # Village stone hut: add front veranda stone pillars, wooden beam, and terracotta chulha/potter ledge
-        parts.append(box([wx * 0.85, 0.10, 0.72], [bx, base_y + 2.15, bz + hz + 0.30], iron_idx, rot=[0.20, 0, 0]))
-        for sx in (-1, 1):
-            parts.append(cyl(0.08, 0.09, 2.15, [bx + sx * (hx * 0.72), base_y + 1.075, bz + hz + 0.52], plinth_idx, seg=8))
-        parts.append(box([wx * 0.92, 0.24, 0.58], [bx, 0.12, bz + hz + 0.28], plinth_idx))
+            parts.append(box([wx + 0.06, 0.46, 0.14], [bx, roof_y + 0.23, bz + hz - 0.04], jaali_idx))
+            parts.append(box([wx + 0.14, 0.08, 0.22], [bx, roof_y + 0.49, bz + hz - 0.04], plinth_idx))
+            parts.append(box([wx + 0.06, 0.36, 0.14], [bx, roof_y + 0.18, bz - hz + 0.04], trim_idx))
+            parts.append(box([0.14, 0.36, wz - 0.16], [bx + hx - 0.04, roof_y + 0.18, bz], trim_idx))
+            parts.append(box([0.14, 0.36, wz - 0.16], [bx - hx + 0.04, roof_y + 0.18, bz], trim_idx))
+        else:
+            # Add decorative jaali insert panel on the front roof parapet
+            parts.append(box([wx * 0.72, 0.42, 0.16], [bx, top_y + 0.48, bz + hz - 0.06], jaali_idx))
+            parts.append(box([wx + 0.12, 0.09, 0.24], [bx, top_y + 0.72, bz + hz - 0.06], plinth_idx))
 
-    # Update bbox Y to fit rooftop tank/mast while keeping X/Z tight
+        # Ribbed Sintex water tank on 4-leg brick stand + vertical PVC riser pipe
+        tx = bx - hx * 0.40
+        tz = bz - hz * 0.38
+        stand_y = top_y + 0.18
+        for dx_l in (-0.28, 0.28):
+            for dz_l in (-0.28, 0.28):
+                parts.append(box([0.14, 0.38, 0.14], [tx + dx_l, stand_y, tz + dz_l], plinth_idx))
+        parts.append(box([0.82, 0.08, 0.82], [tx, stand_y + 0.22, tz], plinth_idx))
+        parts.append(cyl(0.38, 0.40, 0.86, [tx, stand_y + 0.26 + 0.43, tz], iron_idx, seg=12))
+        parts.append(cyl(0.16, 0.16, 0.08, [tx, stand_y + 0.26 + 0.90, tz], iron_idx, seg=10))
+        # Descending water riser pipe along back-left corner
+        parts.append(cyl(0.035, 0.035, total_h * 0.85, [bx - hx - 0.04, base_y + total_h * 0.45, bz - hz * 0.42], ac_idx, seg=6))
+
+        # Rooftop DTH satellite dish (angled dish + steel mast + LNB arm)
+        dx_d = bx + hx * 0.42
+        dz_d = bz - hz * 0.32
+        mast_base = top_y + 0.12
+        parts.append(cyl(0.035, 0.04, 1.25, [dx_d, mast_base + 0.625, dz_d], iron_idx, seg=6))
+        parts.append(cyl(0.36, 0.08, 0.14, [dx_d + 0.08, mast_base + 1.15, dz_d + 0.08], ac_idx, seg=12, rot=[0.55, 0.0, -0.45]))
+        parts.append(cyl(0.02, 0.02, 0.35, [dx_d + 0.20, mast_base + 1.18, dz_d + 0.22], iron_idx, seg=6, rot=[0.6, 0, -0.4]))
+
+        # Staircase mumty on 2F/3F buildings (skip if builder_flat_3f already has one)
+        if total_h >= 5.0 and wx >= 3.2 and "builder_flat_3f" not in rid:
+            mw = min(1.55, wx * 0.36)
+            md = min(1.55, wz * 0.36)
+            mx_m = bx + hx * 0.26
+            mz_m = bz - hz * 0.24
+            parts.append(box([mw, 1.35, md], [mx_m, top_y + 0.675, mz_m], 0))
+            parts.append(box([mw + 0.22, 0.12, md + 0.22], [mx_m, top_y + 1.40, mz_m], plinth_idx))
+            parts.append(box([0.65, 1.05, 0.08], [mx_m, top_y + 0.56, mz_m + md * 0.5 + 0.02], iron_idx))
+    else:
+        # Village stone hut: front veranda stone pillars, timber beam, sloped tin shade, terracotta ledge
+        parts.append(box([wx * 0.88, 0.10, 0.85], [bx, base_y + 2.15, bz + hz + 0.38], iron_idx, rot=[0.22, 0, 0]))
+        for sx in (-1, 0, 1):
+            parts.append(cyl(0.08, 0.09, 2.15, [bx + sx * (hx * 0.74), base_y + 1.075, bz + hz + 0.68], plinth_idx, seg=8))
+        parts.append(box([wx * 0.94, 0.26, 0.72], [bx, 0.13, bz + hz + 0.36], plinth_idx))
+        # Stacked firewood / clay matka pots on veranda
+        parts.append(cyl(0.16, 0.12, 0.36, [bx + hx * 0.58, 0.44, bz + hz + 0.38], trim_idx, seg=10))
+        parts.append(cyl(0.14, 0.10, 0.30, [bx + hx * 0.42, 0.41, bz + hz + 0.42], trim_idx, seg=10))
+
+    # Update bbox Y to fit rooftop tank/dish cleanly
     new_max_y = max(pt["pos"][1] + (pt["size"][1] * 0.5 if pt.get("op") == "box" else pt["size"][2] * 0.5) for pt in parts)
     rec["bbox"] = [round(bw, 2), round(max(bh, new_max_y + 0.05), 2), round(bd, 2)]
 
@@ -320,7 +539,7 @@ def build_recipes():
         "tags": ["building", "residential", "builder_flat", "jhotwara", "exterior", "class:hero"],
         "bbox": [7.2, 7.65, 6.8],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e8dec8", "roughness": 0.86, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#e8dec8", "roughness": 0.86, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#a89882", "roughness": 0.9, "metalness": 0.0},
             {"tex": "walls_gates/shutter_slats_a", "color": "#45525e", "roughness": 0.55, "metalness": 0.65},
             {"tex": "rooftop/sintex_ribbed_a", "color": "#1d2024", "roughness": 0.48, "metalness": 0.05},
@@ -375,7 +594,7 @@ def build_recipes():
         "tags": ["building", "residential", "apartment", "jhotwara", "exterior", "class:hero"],
         "bbox": [8.0, 11.6, 7.6],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ece4d2", "roughness": 0.84, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#ece4d2", "roughness": 0.84, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#9a8f80", "roughness": 0.9, "metalness": 0.0},
             {"tex": "walls_gates/shutter_slats_a", "color": "#3f4e5a", "roughness": 0.52, "metalness": 0.65},
             {"tex": "rooftop/sintex_ribbed_a", "color": "#1a1d20", "roughness": 0.48, "metalness": 0.05},
@@ -417,7 +636,7 @@ def build_recipes():
         "tags": ["building", "commercial", "shop", "kirana", "jhotwara", "exterior", "class:hero"],
         "bbox": [6.6, 6.85, 6.6],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e4dac4", "roughness": 0.86, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#e4dac4", "roughness": 0.86, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#9c907e", "roughness": 0.9, "metalness": 0.0},
             {"tex": "handmade_p5w6/tarpaulin_weave_a", "color": "#2f649c", "roughness": 0.78, "metalness": 0.0},
             {"tex": "handmade_p5w6/shop_fascia_board_a", "color": "#266246", "roughness": 0.5, "metalness": 0.1, "emissive": "#d9f0d8", "emissiveIntensity": 0.75},
@@ -459,7 +678,7 @@ def build_recipes():
         "tags": ["building", "residential", "house", "jhotwara", "exterior", "class:hero"],
         "bbox": [6.0, 4.05, 5.8],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e6deca", "roughness": 0.88, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#e6deca", "roughness": 0.88, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#a29480", "roughness": 0.9, "metalness": 0.0},
             {"tex": "walls_gates/shutter_slats_a", "color": "#5c4636", "roughness": 0.65, "metalness": 0.2},
             {"color": "#3c4b56", "roughness": 0.22, "metalness": 0.18, "emissive": "#ffba64", "emissiveIntensity": 0.9},
@@ -493,7 +712,7 @@ def build_recipes():
         "tags": ["building", "village", "stone", "aravalli", "exterior", "class:hero"],
         "bbox": [5.6, 3.55, 5.0],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#d6be96", "roughness": 0.92, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#d6be96", "roughness": 0.92, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#948472", "roughness": 0.94, "metalness": 0.0},
             {"tex": "handmade_p5w6/corrugated_tin_rust_a", "color": "#8c7a6a", "roughness": 0.72, "metalness": 0.45},
             {"color": "#5e3e28", "roughness": 0.85, "metalness": 0.0},
@@ -624,7 +843,7 @@ def build_recipes():
         "tags": ["village_fringe", "dairy", "fodder", "kishan_bagh", "class:hero"],
         "bbox": [9.0, 3.9, 6.5],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#ddd2bc", "roughness": 0.9, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#ddd2bc", "roughness": 0.9, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#9c8e7a", "roughness": 0.92, "metalness": 0.0},
             {"tex": "handmade_p5w6/corrugated_tin_rust_a", "color": "#8e9296", "roughness": 0.66, "metalness": 0.55},
             {"tex": "handmade_p5w6/fodder_bhusa_straw_a", "color": "#c8a85c", "roughness": 0.96, "metalness": 0.0},
@@ -762,7 +981,7 @@ def build_recipes():
         "tags": ["wall", "compound", "boundary", "jhotwara", "class:structural"],
         "bbox": [6.0, 2.2, 0.44],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e2d8c4", "roughness": 0.88, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#e2d8c4", "roughness": 0.88, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#9a8c7a", "roughness": 0.92, "metalness": 0.0},
         ],
         "variants": [
@@ -784,10 +1003,10 @@ def build_compact_buildings():
         "tags": ["building", "residential", "rowhouse", "jhotwara", "exterior", "class:hero"],
         "bbox": [3.8, 6.5, 3.8],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#e5d7be", "roughness": 0.87, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#e5d7be", "roughness": 0.87, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#9e8e78", "roughness": 0.90, "metalness": 0.0},
             {"tex": "walls_gates/shutter_slats_a", "color": "#3c4b58", "roughness": 0.55, "metalness": 0.6},
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#c97a66", "roughness": 0.85, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#c97a66", "roughness": 0.85, "metalness": 0.0},
             {"color": "#ffe2a2", "roughness": 0.25, "metalness": 0.0, "emissive": "#ffba58", "emissiveIntensity": 0.95},
         ],
         "parts": [
@@ -808,6 +1027,8 @@ def build_compact_buildings():
             {"name": "geru_ochre", "partColors": ["#d4a872", "#96856f", "#34404c", "#a8563c", "#ffe2a2"]},
             {"name": "jaipur_pink", "partColors": ["#d88a76", "#a2927d", "#42505d", "#f0e4d2", "#ffe2a2"]},
             {"name": "weathered_cement", "partColors": ["#b8b0a4", "#8a7e6d", "#4a525a", "#7e786e", "#ffe2a2"]},
+            {"name": "jodhpur_sky", "partColors": ["#a9c4d6", "#968d80", "#30485e", "#e6dcc8", "#ffe2a2"]},
+            {"name": "sage_mint", "partColors": ["#bcd0be", "#948a7a", "#3a4c46", "#c87e64", "#ffe2a2"]},
         ],
     })
 
@@ -819,7 +1040,7 @@ def build_compact_buildings():
         "tags": ["building", "commercial", "shop", "jhotwara", "exterior", "class:hero"],
         "bbox": [3.1, 3.6, 3.1],
         "materials": [
-            {"tex": "walls_gates/plaster_chuna_white_a", "color": "#dfd1b4", "roughness": 0.88, "metalness": 0.0},
+            {"tex": "handmade_p5w6/jaipur_plaster_weathered_a", "color": "#dfd1b4", "roughness": 0.88, "metalness": 0.0},
             {"tex": "handmade_p5w6/sandstone_plinth_a", "color": "#9c8d77", "roughness": 0.90, "metalness": 0.0},
             {"tex": "walls_gates/shutter_slats_a", "color": "#2f5d62", "roughness": 0.55, "metalness": 0.65},
             {"tex": "handmade_p5w6/shop_fascia_board_a", "color": "#266146", "roughness": 0.65, "metalness": 0.1},
@@ -838,6 +1059,8 @@ def build_compact_buildings():
             {"name": "medical_blue", "partColors": ["#e6e2d8", "#9c8d77", "#354b66", "#1e4b8a", "#ffe8ad"]},
             {"name": "chai_marigold", "partColors": ["#e2be84", "#9c8d77", "#5a4232", "#c95b1e", "#ffe8ad"]},
             {"name": "hardware_red", "partColors": ["#ccbca6", "#9c8d77", "#4c3f3d", "#942b24", "#ffe8ad"]},
+            {"name": "tailor_terracotta", "partColors": ["#d9947e", "#9a8976", "#3e4852", "#8e342c", "#ffe8ad"]},
+            {"name": "saras_sky", "partColors": ["#c4d4dc", "#988e7e", "#2d4c68", "#1d5d8c", "#ffe8ad"]},
         ],
     })
 

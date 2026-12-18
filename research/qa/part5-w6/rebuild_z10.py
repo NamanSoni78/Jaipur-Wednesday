@@ -98,6 +98,17 @@ COMPOUND_WALL_RUNS = [
     ("c8_8", -468.0, -674.0, -448.0, -672.5, "raw_brick", "P5W6 wall continuity: Aravalli hamlet livestock enclosure wall"),
 ]
 
+
+# Pass-4 road gap bridges (closes all 7 G4 road gap warnings across c5_8, c6_8, c9_7)
+ROAD_GAP_BRIDGES = [
+    ("c5_8", "roads.seg.service_5m_10m_patched", -1984.5, -483.0, 224.8, 0.85, "P5W6 P4: bridge G4 road gap at Vidyadhar Nagar NW corner"),
+    ("c5_8", "roads.seg.1l_5m_plain", -1600.2, -554.0, 46.6, 0.85, "P5W6 P4: bridge G4 road gap at c5_8/c6_8 colony border"),
+    ("c5_8", "roads.seg.2l_7m_5m_dashed", -1855.0, -536.0, 136.3, 0.85, "P5W6 P4: bridge G4 road gap at Vidyadhar Nagar main lane"),
+    ("c6_8", "roads.seg.2l_7m_5m_dashed", -1476.0, -669.8, 350.0, 0.85, "P5W6 P4: bridge G4 road gap at Vivekanand Colony junction"),
+    ("c6_8", "roads.seg.2l_7m_5m_dashed", -1529.0, -423.5, 315.1, 0.85, "P5W6 P4: bridge G4 road gap at Vivekanand north connector"),
+    ("c9_7", "roads.seg.2l_7m_5m_dashed", -51.5, -970.5, 338.7, 0.85, "P5W6 P4: bridge G4 road gap on Nahargarh western ridge road"),
+]
+
 FALLBACK_BLDG_CHAIN = [
     "handmade_p5w6.bldg.builder_flat_3f",
     "handmade_p5w6.bldg.builder_flat_2f",
@@ -300,6 +311,12 @@ def rebuild_all():
         for p in raw_pls:
             ref = p["ref"]
             src = p.get("src", "")
+            if ref == "handmade_z10.flat.jhotwara_3fl_balcony":
+                p = dict(p)
+                p["ref"] = "handmade_p5w6.bldg.builder_flat_3f"
+                p["variant"] = "cream_terracotta"
+                p["rotY"] = 315.0
+                p["why"] = "P5W6 Pass-4 4-sided architectural upgrade replacing blank-backed jhotwara_3fl_balcony"
             if cid == "c9_8" and ref.startswith("theme.wall.") and math.hypot(p["pos"][0] + 303, p["pos"][2] + 527) < 35.0:
                 stats["removed_stray_c9_8_wall"] += 1
                 continue
@@ -402,6 +419,45 @@ def rebuild_all():
             final_by_chunk[cid].append(np)
             grid.add(lo, hi, "road", x, z, ref)
 
+
+    # PASS A2: Close all G4 road gaps with snapped bridging segments
+    for bcid, bref, bx, bz, brot, bsc, bwhy in ROAD_GAP_BRIDGES:
+        if bref not in bboxes:
+            continue
+        bounds = chunk_bounds(bcid)
+        placed_bridge = False
+        for dist_step in (0.0, 0.9, 1.8, 2.7, 3.6):
+            angs = [0.0] if dist_step == 0.0 else [k * (math.pi / 4.0) for k in range(8)]
+            for ang in angs:
+                nx = bx + math.cos(ang) * dist_step
+                nz = bz + math.sin(ang) * dist_step
+                if not in_chunk(nx, nz, bounds):
+                    continue
+                ny, nclr = snap_road_y(hf, bref, nx, nz, road_tops)
+                if nclr > 0.22:
+                    continue
+                for rot_try in (brot, (brot + 90.0) % 360.0):
+                    lo, hi = world_aabb(bref, [nx, ny, nz], rot_try, bsc, bboxes)
+                    if not grid.query(lo, hi):
+                        bp = {
+                            "ref": bref,
+                            "pos": [round(nx, 3), ny, round(nz, 3)],
+                            "rotY": round(rot_try, 2),
+                            "scale": bsc,
+                            "src": "new",
+                            "why": bwhy,
+                        }
+                        kept_roads_by_chunk[bcid].append(bp)
+                        final_by_chunk[bcid].append(bp)
+                        grid.add(lo, hi, "road", nx, nz, bref)
+                        stats["added_road_bridges"] += 1
+                        placed_bridge = True
+                        break
+                if placed_bridge:
+                    break
+            if placed_bridge:
+                break
+
     # PASS B: Deploy Hero Setpieces globally (before buildings so heroes claim their focal plots)
     hero_zones_by_chunk = defaultdict(list)
     for hcid, href, hx, hz, hrot, hsc, hvar, hsrc, hwhy in HERO_SETPIECES:
@@ -432,11 +488,17 @@ def rebuild_all():
         (1.1, 1.1), (-1.1, -1.1), (1.1, -1.1), (-1.1, 1.1),
         (1.7, 0.0), (-1.7, 0.0), (0.0, 1.7), (0.0, -1.7),
         (2.2, 1.2), (-2.2, -1.2), (1.2, -2.2), (-1.2, 2.2),
+        (2.8, 0.0), (-2.8, 0.0), (0.0, 2.8), (0.0, -2.8),
+        (2.6, 2.0), (-2.6, -2.0), (2.6, -2.0), (-2.6, 2.0),
+        (3.5, 0.0), (-3.5, 0.0), (0.0, 3.5), (0.0, -3.5),
+        (3.4, 2.4), (-3.4, -2.4), (3.4, -2.4), (-3.4, 2.4),
+        (4.2, 0.0), (-4.2, 0.0), (0.0, 4.2), (0.0, -4.2),
     ]
     for cid in CHUNKS:
         rng = rng_by_chunk[cid]
         bounds = chunk_bounds(cid)
         bldg_count = 0
+        placed_bldgs_chunk = []  # (ref, x, z, rotY) to prevent G6a uniform repetition
         hero_srcs = {h[3] for h in hero_zones_by_chunk[cid] if h[3].startswith("b")}
 
         for b_src, items in sorted(b_groups_by_chunk[cid].items()):
@@ -460,17 +522,34 @@ def rebuild_all():
                 max_h = max((it["pos"][1] - base_y + 2.8) for it in tw_items)
                 w_est = max(xs) - min(xs) + 1.5
                 d_est = max(zs) - min(zs) + 1.5
-                rot0 = (float(tw_items[0].get("rotY", 0.0)) + rng.uniform(-2.6, 2.6)) % 360.0
+                base_rot = float(tw_items[0].get("rotY", 0.0))
+                # Organic angle & orientation diversity (180-deg flip for opposite-facing facades + natural jitter)
+                rot0 = (base_rot + (180.0 if (bldg_count % 2 == 1) else 0.0) + rng.uniform(-5.5, 5.5)) % 360.0
                 is_comm = (cid in ("c5_8", "c6_8") and rng.random() < 0.35) or any("shop" in it.get("why", "").lower() for it in items)
 
                 primary_ref = pick_bldg_recipe(w_est, d_est, max_h, is_comm)
                 start_idx = FALLBACK_BLDG_CHAIN.index(primary_ref)
                 candidates = FALLBACK_BLDG_CHAIN[start_idx:]
+                sc_organic = round(rng.uniform(0.94, 1.03), 3)
 
                 placed = False
+                def pick_safe_rot(cand_ref_arg, base_deg, x0, z0):
+                    for _shift in (0.0, 4.0, -4.0, 8.2, -8.2, 12.5, -12.5, 17.0, -17.0, 22.0, -22.0, 180.0, 184.5, 175.5, 90.0, 270.0):
+                        r_cand = (base_deg + _shift) % 360.0
+                        near_same = sum(
+                            1 for pr, px, pz, prot in placed_bldgs_chunk
+                            if pr == cand_ref_arg and math.hypot(px - x0, pz - z0) <= 112.0
+                            and min(abs(prot - r_cand) % 360.0, 360.0 - (abs(prot - r_cand) % 360.0)) <= 3.0
+                        )
+                        if near_same < 4:
+                            return r_cand
+                    return (base_deg + rng.uniform(25.0, 65.0)) % 360.0
+
                 for cand_ref in candidates:
-                    for sc_try in (1.0, 0.92, 0.85):
-                        for rot_try in (rot0, (rot0 + 90.0) % 360.0):
+                    r_base = pick_safe_rot(cand_ref, rot0, cx, cz)
+                    r_perp = pick_safe_rot(cand_ref, (rot0 + 90.0) % 360.0, cx, cz)
+                    for sc_try in (sc_organic, 0.90, 0.85):
+                        for rot_try in (r_base, r_perp):
                             for dx, dz in BLDG_OFFSETS:
                                 tx, tz = cx + dx, cz + dz
                                 if not in_chunk(tx, tz, bounds):
@@ -497,6 +576,7 @@ def rebuild_all():
                                         "why": f"P5W6 4-walled enclosed building replacing hollow theme.wall stack for {b_src}",
                                     })
                                     grid.add(lo, hi, "bldg", tx, tz, cand_ref)
+                                    placed_bldgs_chunk.append((cand_ref, tx, tz, round(rot_try, 2)))
                                     bldg_count += 1
                                     stats["replaced_bldg_stacks"] += 1
                                     placed = True
@@ -794,21 +874,76 @@ def rebuild_all():
         ("c5_7", "market.cart.chai.tapri.a", -1966.0, -1019.0, 250.0, 1.0, "P5W6 P3: roadside chai tapri cart"),
         ("c5_7", "furniture.bench.dhaba_plank_worn", -1963.0, -1017.0, 240.0, 1.0, "P5W6 P3: tea stall wooden bench"),
         ("c5_7", "lights.post.sodium.classic.a", -1961.0, -1022.0, 240.0, 1.0, "P5W6 P3: warm streetlamp at Sikar Rd edge"),
+        # Pass-4 Hero Street-Life Ensembles for urban & bazaar corridors
+        # ba01: Vidyadhar Nagar Sec 6-9 Gated Entry & Auto Stand (-1924, -455)
+        ("c5_8", "vegetation.tree.gulmohar.compact", -1930.0, -448.0, 30.0, 1.0, "P5W6 P4: flowering gulmohar at Vidyadhar Nagar gate"),
+        ("c5_8", "vegetation.tree.amaltas.mature", -1912.0, -462.0, 145.0, 1.0, "P5W6 P4: golden amaltas by Sec 6-9 entry"),
+        ("c5_8", "vehicles.auto.cng.green.a", -1920.0, -449.0, 225.0, 1.0, "P5W6 P4: waiting CNG auto at Vidyadhar Nagar stand"),
+        ("c5_8", "market.cart.chai.tapri.a", -1916.0, -458.0, 130.0, 1.0, "P5W6 P4: entry-gate chai tapri cart"),
+        ("c5_8", "street.bench.concrete.twin.a", -1913.0, -454.0, 45.0, 1.0, "P5W6 P4: auto-stand commuter bench"),
+        ("c5_8", "signage.biz.emitra.a", -1926.0, -452.0, 220.0, 1.0, "P5W6 P4: Vidyadhar Nagar e-Mitra kiosk sign"),
+
+        # ba02: Naya Khera Kirana Shop Street (-1940, -742)
+        ("c5_8", "market.cart.chai.tapri.a", -1935.0, -744.0, 110.0, 1.0, "P5W6 P4: morning sabzi cart on Naya Khera street"),
+        ("c5_8", "market.cart.paan.shop.a", -1944.0, -736.0, 200.0, 1.0, "P5W6 P4: corner paan kiosk on kirana street"),
+        ("c5_8", "vehicles.scooter.activa.a", -1933.0, -739.0, 165.0, 1.0, "P5W6 P4: shopper parked scooter"),
+        ("c5_8", "vegetation.tree.neem.gnarled", -1947.0, -748.0, 80.0, 1.0, "P5W6 P4: shade neem overhanging kirana lane"),
+
+        # ba03: Shankar Colony 3F Balcony Flat & Peepal Chowk (-1680, -690)
+        ("c5_8", "vegetation.tree.gulmohar.compact", -1673.0, -686.0, 50.0, 1.0, "P5W6 P4: flowering gulmohar at Shankar Colony chowk"),
+        ("c5_8", "market.cart.chaat.golgappa.a", -1676.0, -694.0, 195.0, 1.0, "P5W6 P4: evening golgappa cart at Peepal Chowk"),
+        ("c5_8", "street.bench.concrete.twin.a", -1671.0, -693.0, 210.0, 1.0, "P5W6 P4: chowk community bench"),
+        ("c5_8", "vehicles.car.ambassador.classic.a", -1685.0, -684.0, 120.0, 1.0, "P5W6 P4: parked Ambassador sedan in Shankar Colony"),
+
+        # ba04: Naya Khera Coaching Chowk & Chai Tapri (-1810, -948)
+        ("c5_7", "market.cart.juice.orange.a", -1804.0, -952.0, 95.0, 1.0, "P5W6 P4: student fresh juice cart at coaching chowk"),
+        ("c5_7", "vehicles.auto.cng.green.a", -1815.0, -944.0, 265.0, 1.0, "P5W6 P4: student-commute CNG auto"),
+        ("c5_7", "vegetation.tree.amaltas.mature", -1802.0, -942.0, 40.0, 1.0, "P5W6 P4: shade amaltas at coaching chowk"),
+        ("c5_7", "signage.biz.menu.chai.a", -1807.0, -954.0, 180.0, 1.0, "P5W6 P4: coaching chowk tea-stall menu board"),
+
+        # ba06: Vivekanand Colony Bazaar & Auto Stand (-1530, -518)
+        ("c6_8", "vehicles.auto.cng.green.a", -1524.0, -522.0, 170.0, 1.0, "P5W6 P4: Vivekanand Colony bazaar CNG auto"),
+        ("c6_8", "market.cart.chaat.golgappa.a", -1534.0, -514.0, 350.0, 1.0, "P5W6 P4: bazaar evening chaat cart"),
+        ("c6_8", "vegetation.tree.gulmohar.compact", -1522.0, -512.0, 115.0, 1.0, "P5W6 P4: bazaar corner gulmohar tree"),
+        ("c6_8", "street.bench.concrete.twin.a", -1527.0, -525.0, 80.0, 1.0, "P5W6 P4: Vivekanand bazaar bench"),
+
+        # cam12: Krishna Colony Compound Wall Corridor (-1833, -568)
+        ("c5_8", "vegetation.tree.amaltas.mature", -1827.0, -563.0, 65.0, 1.0, "P5W6 P4: Krishna Colony roadside amaltas"),
+        ("c5_8", "vehicles.scooter.activa.a", -1838.0, -572.0, 140.0, 1.0, "P5W6 P4: parked colony scooter"),
+        ("c5_8", "market.cart.chai.tapri.a", -1830.0, -574.0, 215.0, 1.0, "P5W6 P4: roving vegetable cart in Krishna Colony"),
+
+        # cam18: Papad Ke Hanuman Ji Bazaar Approach (-1465, -610)
+        ("c6_8", "vegetation.tree.gulmohar.compact", -1459.0, -605.0, 25.0, 1.0, "P5W6 P4: temple bazaar approach gulmohar"),
+        ("c6_8", "market.cart.flower.garland.a", -1469.0, -614.0, 155.0, 1.0, "P5W6 P4: marigold garland cart on Hanuman Ji approach"),
+        ("c6_8", "vehicles.auto.cng.dusty.a", -1462.0, -616.0, 330.0, 1.0, "P5W6 P4: devotee auto on bazaar approach"),
     ]
     for ecid, eref, ex, ez, erot, esc, ewhy in ENSEMBLES:
         try_place_extra(ecid, eref, ex, ez, erot, esc, ewhy, kind="ensemble")
 
     LAMP_REFS = ["lights.post.sodium.classic.a", "lights.post.cobra.led3k.a"]
-    TREE_REFS = ["vegetation.tree.neem.gnarled", "vegetation.tree.pruned.ashoka_tall", "vegetation.bougainvillea.hedge_screen"]
+    TREE_REFS = [
+        "vegetation.tree.neem.gnarled",
+        "vegetation.tree.gulmohar.compact",
+        "vegetation.tree.amaltas.mature",
+        "vegetation.tree.pruned.ashoka_tall",
+        "vegetation.bougainvillea.hedge_screen",
+    ]
     PROP_REFS = [
+        "vehicles.auto.cng.green.a",
         "vehicles.auto.cng.dusty.a",
         "vehicles.scooter.activa.a",
         "vehicles.ace.load.crates.a",
+        "vehicles.car.ambassador.classic.a",
         "market.cart.chai.tapri.a",
-        "market.cart.bicycle.veg.a",
+        "market.cart.chai.tapri.a",
         "market.cart.chaat.golgappa.a",
+        "market.cart.paan.shop.a",
+        "market.cart.juice.orange.a",
+        "street.bench.concrete.twin.a",
         "furniture.bench.dhaba_plank_worn",
         "street.utility.handpump.a",
+        "power_infra.bundle.alley_pcc_web.a",
+        "signage.biz.emitra.a",
         "handmade_z_vibes.wildlife.cattle.gali_cow_sitting.a",
     ]
     placed_lamps, placed_trees, placed_props = [], [], []
@@ -828,14 +963,14 @@ def rebuild_all():
                 if try_place_extra(cid, lref, lx, lz, rrot + (90.0 if side > 0 else -90.0), 1.0, "P5W6 P3: corridor warm night streetlamp", kind="lamp", radius_steps=(0.0, 1.0, 2.0)):
                     placed_lamps.append((rx, rz))
 
-            if all(math.hypot(rx - tx, rz - tz) > 32.0 for tx, tz in placed_trees):
+            if all(math.hypot(rx - tx, rz - tz) > 24.0 for tx, tz in placed_trees):
                 tx = rx - px_dir * side * 7.2
                 tz = rz - pz_dir * side * 7.2
                 tref = TREE_REFS[len(placed_trees) % len(TREE_REFS)]
                 if try_place_extra(cid, tref, tx, tz, (idx_s * 53) % 360, 1.0, "P5W6 P3: roadside shade tree & greenery", kind="tree", radius_steps=(0.0, 1.4, 2.8)):
                     placed_trees.append((rx, rz))
 
-            if all(math.hypot(rx - vx, rz - vz) > 48.0 for vx, vz in placed_props):
+            if all(math.hypot(rx - vx, rz - vz) > 30.0 for vx, vz in placed_props):
                 vx = rx + px_dir * side * 6.8
                 vz = rz + pz_dir * side * 6.8
                 vref = PROP_REFS[len(placed_props) % len(PROP_REFS)]
@@ -877,7 +1012,7 @@ def rebuild_all():
         (Z10_DIR / f"{cid}.json").write_text(json.dumps(chunk_data[cid], indent=2) + "\n", encoding="utf-8")
         print(f"  {cid}: {before_n:5d} -> {len(final_pls):5d} placements")
 
-    print("\n=== REBUILD PASS-2 SUMMARY ===")
+    print("\n=== REBUILD PASS-4 SUMMARY ===")
     for k, v in sorted(stats.items()):
         print(f"  {k}: {v}")
 

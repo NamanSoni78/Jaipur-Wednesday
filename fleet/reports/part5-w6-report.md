@@ -106,3 +106,33 @@ All 20 PNGs (`ba01_day_before.png`..`ba10_day_after.png`) are stored and verifie
 - 161 `G2` coverage warnings remain in `qa_zones.py` for demolished/merged footprints documented in `public/world/part2/z10/dossier.md`, plus 7 minor `G4` road-gap warnings (`8.0–10.5 m` at chunk borders) and 2 `G6a` repetition warnings in `c5_8`.
 - 1 road segment (`c9_7#21`) sits at `+19.2 cm` clearance (`Fmid=1`, `0.07%`, well under the `1%` threshold).
 - Chunk-load timeout races and steep outer-fringe camera angles discovered during native vision inspection (`x04`, `x10`, `x11`, `cam22` golden/night, and early `cam18`/`cam21`/`cam27`/`cam42`/`cam43` runs) were honestly logged as `iter1` FAIL, moved to `research/qa/part5-w6/iter1_rejected/`, and excluded from the `after` PASS set.
+
+
+---
+
+## Pass-4 Overhaul — GTA-6 Architectural, 256px Texture & Streetscape Upgrade
+
+Following the owner's Pass-3 quality review, Pass-4 rebuilt the `handmade_p5w6` building catalog, textures, road continuity, and street-life ensembles across `z10`:
+
+### 1. Custom 256x256 PBR Textures (9 total, 4x resolution)
+- Upgraded all 6 existing `public/assets/objects/tex/handmade_p5w6/*.png` textures from `64x64` to **256x256** (`kiln_brick_soot_a.png`, `corrugated_tin_rust_a.png`, `fodder_bhusa_straw_a.png`, `sandstone_plinth_a.png`, `tarpaulin_weave_a.png`, `shop_fascia_board_a.png`).
+- Added 3 new 256x256 architectural textures: `jaipur_plaster_weathered_a.png`, `shop_awning_striped_a.png`, and `jaali_grille_stone_a.png`.
+
+### 2. 4-Sided Architectural Detail Across All 7 `handmade_p5w6.bldg.*` Recipes
+- Added stepped sandstone plinth dadoes, fluted corner pilasters, multi-stepped floor and roof cornices, 4-sided 3D multi-pane grilled windows with corbel-bracketed chhajjas, open 3D wrought-iron baluster balcony railings, split-AC outdoor units with conduit pipes, striped shopfront awnings + shutter drums + 2-step entry stairs + display crates, jaali rooftop parapets, 4-leg Sintex tanks with riser pipes, DTH dishes, and staircase mumtys.
+- Expanded `narrow_house_2f` and `compact_shop_1f` to 6 color variants each (`jodhpur_sky`, `sage_mint`, `tailor_terracotta`, `saras_sky` added).
+- Rebuilt LOD0/1/2 cleanly: `builder_flat_3f` (`2928/60/48`), `builder_flat_2f` (`2616/48/36`), `kirana_shop_2f` (`2168/36/36`), `narrow_house_2f` (`1748/24/24`), `colony_house_1f` (`1136/24/24`), `compact_shop_1f` (`1012/36/24`), `village_hut_stone` (`752/24/24`).
+
+### 3. Road-Gap Closure, Street-Life & Vision-Caught Defect Fixes
+- **Closed all 7 `G4` road gaps** (`c5_8`, `c6_8`, `c9_7`) with snapped bridging segments (`G4 roads: 0 errors, 0 warnings`).
+- Tightened roadside tree spacing (`32m -> 24m` across 5 species) and street-prop spacing (`48m -> 30m` across 16 verified prop/vehicle/cart/signage/power_infra recipes), plus 7 hero street-life ensembles (`ba01`, `ba02`, `ba03`, `ba04`, `ba06`, `cam12`, `cam18`).
+- **Native-vision fixes during Pass-4 re-capture**:
+  - Replaced floating/thin-legged `market.cart.bicycle.veg.a` in `ba02` foreground with grounded `market.cart.chai.tapri.a` ("Jaipur Chai" menu signboard).
+  - Replaced blank-backed legacy `handmade_z10.flat.jhotwara_3fl_balcony` at `ba03` center `(-1664.4, -702.1)` with 4-sided windowed `handmade_p5w6.bldg.builder_flat_3f`.
+
+### 4. Verbatim Pass-4 Final Gate Outputs
+- `qa_objects.py --category handmade_p5w6`: `14 recipes — PASS (0 errors), 0 warning(s)`
+- `tools/part2/qa_zones.py --zone z10`: `10531 placements — PASS (0 errors), 167 warning(s)` (`G0=0/0`, `G1=0/0`, `G2=0/166`, `G3=0/0`, `G4=0/0`, `G5=0/0`, `G6=0/0`)
+- `grade_z10.py --zone z10`: `roads=1494 Bmid=0 (0.00%) Ball=0 Fmid=3 (0.20%)`, `roots=3953 rootB=13 (0.33%) rootF=30 (0.76%)`, `unknownIds=0`
+- `vision-ledger.jsonl`: `327` total inspected (`23` fresh Pass-4 native-vision inspections), `181` distinct `after` PASS (`57` night, `60` golden), `0` missing files, `0` hard-rubric fails.
+- `npx tsc --noEmit` & `npm run build`: PASS.
