@@ -1,7 +1,12 @@
 {
   "id": "z27",
   "name": "Ganga Jamuna & C-Scheme South",
-  "rect": [5, 14, 9, 16],
+  "rect": [
+    5,
+    14,
+    9,
+    16
+  ],
   "chunks": [
     "c5_14",
     "c5_15",
@@ -25,6 +30,382 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "Handmade 1:1 rebuild of Jaipur Zone Z27 spanning three distinct urban registers from west to east: Bani Park / Civil Lines / Khasa Kothi shaded colonial bungalow avenues (c5_14..c6_16), the 1970s-90s institutional and office spine along Station Road, Pareek College Road, Banasthali Marg, and Sansar Chandra Road (c7_14..c8_16), and the dense Chandpole / Ganga Jamuna / Topkhana Desh old-quarter galis (c9_14..c9_16). Grounded in real chunk road polylines, theme-bible district palettes, five custom hero landmark compositions (Meera Hospital, SSG Pareek PG College, St. Andrew's Church, Chandpole Hanumanji, Shri Bhande Hanuman Ji Maharaj Ka Mandir) with street-visible interiors, and border-stitched centerlines across all seven neighboring zones."
+  "groundOverrides": [
+    {
+      "chunk": "c5_14",
+      "patches": [
+        {
+          "surface": "paver_concrete",
+          "rect": [
+            -1980.0,
+            1620.0,
+            -1620.0,
+            1980.0
+          ],
+          "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1920.0,
+            1680.0,
+            -1680.0,
+            1920.0
+          ],
+          "why": "Secondary civic/plaza paving in c5_14"
+        }
+      ]
+    },
+    {
+      "chunk": "c5_15",
+      "patches": [
+        {
+          "surface": "paver_concrete",
+          "rect": [
+            -1980.0,
+            2020.0,
+            -1620.0,
+            2380.0
+          ],
+          "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1920.0,
+            2080.0,
+            -1680.0,
+            2320.0
+          ],
+          "why": "Secondary civic/plaza paving in c5_15"
+        }
+      ]
+    },
+    {
+      "chunk": "c5_16",
+      "patches": [
+        {
+          "surface": "paver_concrete",
+          "rect": [
+            -1980.0,
+            2420.0,
+            -1620.0,
+            2780.0
+          ],
+          "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1920.0,
+            2480.0,
+            -1680.0,
+            2720.0
+          ],
+          "why": "Secondary civic/plaza paving in c5_16"
+        }
+      ]
+    },
+    {
+      "chunk": "c6_14",
+      "patches": [
+        {
+          "surface": "paver_concrete",
+          "rect": [
+            -1580.0,
+            1620.0,
+            -1220.0,
+            1980.0
+          ],
+          "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1520.0,
+            1680.0,
+            -1280.0,
+            1920.0
+          ],
+          "why": "Secondary civic/plaza paving in c6_14"
+        }
+      ]
+    },
+    {
+      "chunk": "c6_15",
+      "patches": [
+        {
+          "surface": "paver_concrete",
+          "rect": [
+            -1580.0,
+            2020.0,
+            -1220.0,
+            2380.0
+          ],
+          "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1520.0,
+            2080.0,
+            -1280.0,
+            2320.0
+          ],
+          "why": "Secondary civic/plaza paving in c6_15"
+        }
+      ]
+    },
+    {
+      "chunk": "c6_16",
+      "patches": [
+        {
+          "surface": "paver_concrete",
+          "rect": [
+            -1580.0,
+            2420.0,
+            -1220.0,
+            2780.0
+          ],
+          "why": "Bani Park / Civil Lines paved bungalow driveways, Kota verandahs, and asphalt corridors"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1520.0,
+            2480.0,
+            -1280.0,
+            2720.0
+          ],
+          "why": "Secondary civic/plaza paving in c6_16"
+        }
+      ]
+    },
+    {
+      "chunk": "c7_14",
+      "patches": [
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -1180.0,
+            1620.0,
+            -820.0,
+            1980.0
+          ],
+          "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1120.0,
+            1680.0,
+            -880.0,
+            1920.0
+          ],
+          "why": "Secondary civic/plaza paving in c7_14"
+        }
+      ]
+    },
+    {
+      "chunk": "c7_15",
+      "patches": [
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -1180.0,
+            2020.0,
+            -820.0,
+            2380.0
+          ],
+          "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1120.0,
+            2080.0,
+            -880.0,
+            2320.0
+          ],
+          "why": "Secondary civic/plaza paving in c7_15"
+        }
+      ]
+    },
+    {
+      "chunk": "c7_16",
+      "patches": [
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -1180.0,
+            2420.0,
+            -820.0,
+            2780.0
+          ],
+          "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -1120.0,
+            2480.0,
+            -880.0,
+            2720.0
+          ],
+          "why": "Secondary civic/plaza paving in c7_16"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_14",
+      "patches": [
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -780.0,
+            1620.0,
+            -420.0,
+            1980.0
+          ],
+          "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -720.0,
+            1680.0,
+            -480.0,
+            1920.0
+          ],
+          "why": "Secondary civic/plaza paving in c8_14"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_15",
+      "patches": [
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -780.0,
+            2020.0,
+            -420.0,
+            2380.0
+          ],
+          "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -720.0,
+            2080.0,
+            -480.0,
+            2320.0
+          ],
+          "why": "Secondary civic/plaza paving in c8_15"
+        }
+      ]
+    },
+    {
+      "chunk": "c8_16",
+      "patches": [
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -780.0,
+            2420.0,
+            -420.0,
+            2780.0
+          ],
+          "why": "Station Road / Pareek College / Sansar Chandra Rd asphalt spine and Kota institutional aprons"
+        },
+        {
+          "surface": "kota_stone",
+          "rect": [
+            -720.0,
+            2480.0,
+            -480.0,
+            2720.0
+          ],
+          "why": "Secondary civic/plaza paving in c8_16"
+        }
+      ]
+    },
+    {
+      "chunk": "c9_14",
+      "patches": [
+        {
+          "surface": "sandstone_cobble",
+          "rect": [
+            -380.0,
+            1620.0,
+            -20.0,
+            1980.0
+          ],
+          "why": "Chandpole / Ganga Jamuna / Topkhana Desh sandstone bazaar lanes and stepped chabutra plinths"
+        },
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -320.0,
+            1680.0,
+            -80.0,
+            1920.0
+          ],
+          "why": "Secondary civic/plaza paving in c9_14"
+        }
+      ]
+    },
+    {
+      "chunk": "c9_15",
+      "patches": [
+        {
+          "surface": "sandstone_cobble",
+          "rect": [
+            -380.0,
+            2020.0,
+            -20.0,
+            2380.0
+          ],
+          "why": "Chandpole / Ganga Jamuna / Topkhana Desh sandstone bazaar lanes and stepped chabutra plinths"
+        },
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -320.0,
+            2080.0,
+            -80.0,
+            2320.0
+          ],
+          "why": "Secondary civic/plaza paving in c9_15"
+        }
+      ]
+    },
+    {
+      "chunk": "c9_16",
+      "patches": [
+        {
+          "surface": "sandstone_cobble",
+          "rect": [
+            -380.0,
+            2420.0,
+            -20.0,
+            2780.0
+          ],
+          "why": "Chandpole / Ganga Jamuna / Topkhana Desh sandstone bazaar lanes and stepped chabutra plinths"
+        },
+        {
+          "surface": "asphalt_worn",
+          "rect": [
+            -320.0,
+            2480.0,
+            -80.0,
+            2720.0
+          ],
+          "why": "Secondary civic/plaza paving in c9_16"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 W22 full rebuild of Jaipur Zone Z27 (Ganga Jamuna & C-Scheme South) across three urban registers: Bani Park / Civil Lines / Khasa Kothi bungalows (c5_14..c6_16), Station Road / Pareek College / Sansar Chandra Rd institutional-commercial spine (c7_14..c8_16), and Chandpole / Ganga Jamuna / Topkhana Desh old-quarter galis (c9_14..c9_16). All 15 chunks rebuilt with 4-walled handmade_p5w22 buildings on real Overture footprints, 5 custom hero landmarks on Kota plazas, slope-split 5m terrain-following road slabs (0% buried/floating midpoints & roots), 18 staged kitchen_bath/micro_details/market in-situ vignettes, and surface-material groundOverrides eliminating dirt-as-default."
 }

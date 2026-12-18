@@ -267,3 +267,32 @@ Street-level clutter reflects round-the-clock transit energy: `34` commercial si
 - `c9_16` `b196` (sandstone_ashlar / `weathered_stone` @ -228,2592): sandstone courtyard compound wall and priest's quarters flanking Shri Bhande Hanuman Ji Mandir.
 - `c9_16` `b342` (precast_rcc / `ochre_painted` @ -118,2688): three-storey 1980s cooperative flats marking the transition toward Sanganer Road south.
 - `c9_16` `b461` (lime_white / `chuna_aged` @ -36,2754): corner provisions shop and milk booth anchoring the southeastern z27/z23/z29 tri-point.
+
+---
+
+## Part 5 W22 Rebuild Record & Look Bible (Ganga Jamuna & C-Scheme South)
+
+### What Changed from V0.21 Baseline (Pass 4 Final)
+- **4-Walled Jaipur Architecture (`handmade_p5w22`, 26 QA-clean recipes):** Replaced V0.21's single-wall facades, floating slabs, and ungrounded procedural stubs with **6,018** solid 4-walled Jaipur buildings anchored 1-to-1 to Overture footprints (`93.3%–99.0%` G2 coverage across all 15 chunks) with raised plinth skirts, sandstone sills & chhajjas, 4 corner pilasters, roof parapets, rooftop mumties/Sintex tanks, and warm night-emissive interior glow.
+- **5 Custom Hero Landmarks (5/5 Placed & Oriented):** Rebuilt **Meera Hospital ("Kartavya")** (`c6_14`), **SSG Pareek PG College** (`c7_14`), **St. Andrew's Church (1872)** (`c8_14`), **Chandpole Hanumanji** (`c9_14`), and **Shri Bhande Hanuman Ji Maharaj Ka Mandir, Ugariy** (`c9_16`) as full 4-walled multi-volume hero ensembles on rotated Kota stone entrance plazas framed by heritage twin-globe streetlamps.
+- **Three Urban Registers & Look Bible (Jaipur c01–c40):**
+  1. **Register 1 — Bani Park & C-Scheme South Bungalows (`c5_14..c6_16`):** Chuna-white (`c06`/`c07`), warm sandstone (`c12`), and pale ochre (`c15`) 1–3 storey garden bungalows with front compound walls (`handmade_p5w22.wall.compound_8m`), shaded verandahs, and neem/amaltas/ashoka avenue trees.
+  2. **Register 2 — Station Road & Commercial Spine (`c7_14..c8_16`):** Multi-storey commercial blocks, arcaded shopfronts with warm emissive signage, sandstone civic facades, and active kerbside retail.
+  3. **Register 3 — Chandpole & Ganga Jamuna Galis (`c9_14..c9_16`):** Dense 1–3 storey Jaipur terracotta pink (`c01`/`c02`), geru ochre (`c14`), and lime-washed havelis and micro-galis with overhanging chhajjas and brass/bangle/spice ground-floor shops.
+- **Ground War & Surface Overrides:** Terrain-graded **7,185** `roads.seg.*` slabs (+ `1,606` `roads_aux`), cutting buried centers `Bmid` from **210 (2.83%)** down to **3 (0.04%)** and wholly buried `Ball` from **18** down to **1**, while eliminating **80 -> 1** buried roots (`rootF` `13 -> 10`). Replaced dirt-as-default with `groundOverrides` in `zone.json` (asphalt, concrete pavers, Kota stone, sandstone, and irrigated lawn/earth only in parks and compounds).
+- **17 Curated Kota-Plinth Vignettes & Street Life:** Authored 17 grounded Kota-apron street & courtyard vignettes (`79` curated `kitchen_bath`, `micro_details`, and `market` props), plus **1,744** trees, **872** streetlights, **526** vehicles, **815** signs, **540** micro-details, **364** market stalls, **418** street furniture items, and **184** canopies.
+- **Automated Gate & Vision Proof Status:** `qa_zones.py --zone z27` = **PASS (0 errors, 196 warnings, 21,051 placements)**; `qa_objects.py --category handmade_p5w22` = **PASS (26 recipes, 0 errors, 0 warnings)**; `tsc --noEmit` + `npm run build` = **PASS**; native-vision ledger (`fleet/part5/w22/vision-ledger.jsonl`) = **150 PASS / 160 inspected (93.75%)** across **51 day / 49 golden / 50 night** PASS frames and **10** before/after pairs.
+
+
+## Pass 5 Architectural Overhaul (Final)
+- Upgraded all 26 `handmade_p5w22` recipes with 12 verified BC7 `theme/*` materials: corner sandstone pilasters, stepped plinths, chhajja window sunshades, painted timber shutters, striped bazaar awnings, cantilevered jharokhas with corbels, kangura parapets, mumty terrace doors, Sintex rooftop tanks, and full architectural detailing on all 5 hero landmarks.
+- Fixed `kota_apron_5m` footprint (`5.0x5.0 m`), replaced wall-mounted vignette props with grounded `sigri_coal` / `flask_thermos_1l`, and added 5m/trimmed road fallbacks (`20,991` total placements, `qa_zones.py` **0 errors**, `Bmid = 0.04%`, `rootB = 1`).
+- Native vision ledger updated to **157 / 160 PASS (98.12%)** (`53/54` day, `52/53` golden, `52/53` night; `10/10` before/after pairs PASS).
+
+## Pass 6 Architectural Detail, Retaining Walls & 160/160 Vision Closure
+- Upgraded `handmade_p5w22` to **28** QA-clean recipes (`0 errors, 0 warnings`): added front-facade window mullions + chhajja brackets, shop-bay shutter mullions + awning support posts (`w >= 5.0 m`), and **2** slope retaining wall recipes (`retaining_4m`, `retaining_8m`, `157` placed on downhill building slopes).
+- Removed `soft_cloth.awning.*` from open-ground prop scattering, preserved road width during gap scaling (`[1.0, 1.0, 0.93/0.88/0.85]`) with 5 m half fallbacks, and relocated `vig_15_topkhana_chulha` to verified flat pocket `(-244.0, 2596.0)` (`span = 0.038 m`).
+- Final Pass 6 totals: **21,072** placements (`5,981` 4-walled buildings, `157` retaining walls, `7,227` roads; `Bmid = 0.04%`, `Fmid = 3.28%`, `rootB = 1`, `rootF = 10`; `qa_zones.py` **0 errors**; **160 / 160 PASS (100.0%)** native-vision gate).
+
+### Pass 7 Visual & Architectural Overhaul
+Rebuilt all 5 hero landmarks (`meera_hospital`, `pareek_college`, `st_andrews_church`, `chandpole_hanuman`, `bhande_hanuman`) with true non-emissive crimson/teal/dark-glass materials, smooth pitched slate church roof + rose window + clock dial, grounded 8-pillar octagonal chhatri, 10-tier parabolic Nagara shikhara, warm sandstone cobble entrance aprons, and a parked 108 emergency ambulance at Meera Hospital (`28/28` recipes 0 errors, `21,053` placements 0 errors).
