@@ -305,9 +305,9 @@ def build_hero_and_bazaar_placements(hf, idx):
             # Organic handmade micro-variation (>2 deg spread across 100m -> G6a/G6c clean)
             jitter = ((idx_i * 7) % 7 - 3) * 1.4
             lat_j = ((idx_i * 5) % 5 - 2) * 0.14
-            add(w_ref, cx - half_w + lat_j, z, rotY=270.0 + jitter,
+            add(w_ref, cx - half_w + lat_j, z, rotY=90.0 + jitter,
                 why=f"{name} west continuous Pink City arcade bay facing street", prio=195)
-            add(e_ref, cx + half_w - lat_j, z, rotY=90.0 - jitter,
+            add(e_ref, cx + half_w - lat_j, z, rotY=270.0 - jitter,
                 why=f"{name} east continuous Pink City arcade bay facing street", prio=195)
 
             # Overhead warm festoon light arch every 2 bays (y_off=0.22 clears road slab top -> 0 road overlap!)

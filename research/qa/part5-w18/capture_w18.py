@@ -237,7 +237,7 @@ def run_captures(poses, out_dir, only_first_tod=False, resume=True, batch_size=8
                 alt = round(hf.ground(pose["x"], pose["z"]) + pose["agl"], 2)
                 url0 = (
                     f"{BASE_URL}?auto=1&t={needed[0][0]}&pos={pose['x']},{pose['z']}&alt={alt}"
-                    f"&heading={pose['heading']}&pitch={pose['pitch']}&tier=low&rd=280&pr=0.8&ao=0"
+                    f"&heading={pose['heading']}&pitch={pose['pitch']}&tier=high&rd=280&pr=0.8&ao=0"
                 )
                 page.goto(url0, wait_until="domcontentloaded", timeout=60000)
                 page.wait_for_selector("canvas", timeout=30000)
