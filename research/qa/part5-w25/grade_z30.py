@@ -3,7 +3,7 @@
 import json, math, struct, sys
 from pathlib import Path
 
-ROOT = Path("/dev/shm/jw/Jaipur-Wednesday")
+ROOT = Path(__file__).resolve().parents[3]
 LIFT = 0.02
 ROAD_LOW = -0.01
 ROOT_LOW = -0.12
