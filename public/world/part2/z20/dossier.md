@@ -210,4 +210,65 @@ Chunk `c11_14` (`x = 400..800 m`, `z = 1600..2000 m`) anchors Jaipur's western w
 - **West (`x = 400 m` → `c10_14`) & North (`z = 1600 m` → `c11_13`):** Chandpol Bazaar (`4l_14m`) and Gangauri Bazaar (`2l_7m`) stitch flush to the `0.08 m` internal margin without any cross-chunk AABB overlap.
 
 ---
+## Part 5 — Work Order 15 Rebuild & Look Bible (P5W15)
 
+### What Was Kept vs. Rebuilt
+- **Kept (Grounded Real-World Skeleton):** All 8 chunks (`c10_11`–`c11_14`), all real OSM road centerlines and street names (Chandpol Bazaar, Choti Chaupar, Tripolia Bazaar, Kishanpole link, Gangauri Bazaar, Khajane Walon Ka Rasta, Topkhana Desh, Nahargarh Road, Purani Basti, Brahmpuri Road), all 4,394 real OSM building footprint coordinates/orientations (`src: "b<i>"`), and all four hero monument ensembles (Chandpol Gate `b45` + Hanuman Temple `b50`, Choti Chaupar, Iswari Lat / Sargasuli, Ishwar Singh Ji Chhatri + Jai Niwas West garden).
+- **Rebuilt (Front A — Volumetric Architecture):** Replaced 68,094 fragmented 2D wall-panel cutouts (`walls_gates.wall.*`) and floating rooftop tanks/parapets across 4,335 regular OSM building footprints with solid 4-sided volumetric Jaipur buildings authored in `handmade_p5w15` (`bazaar_shop_2f.a`, `bazaar_haveli_3f.a`, `corner_haveli_3f.a`, `mohalla_house_2f.a`, `pol_kiosk_1f.a`). Each building includes grounded sandstone plinths, colonnaded ground-floor shop arcades or recessed timber doors, white chuna drip cornices, projecting jharokhas, and warm amber emissive windows for night readability. Added the stepped pink-sandstone and marble Choti Chaupar Royal Kund Fountain (`handmade_p5w15.landmark.choti_chaupar_fountain.a`), Chandpol Gate flanking pavilions (`chandpol_pavilion.a`), 53 warm Jaipur heritage streetlamps (`bazaar_lantern_arch.a`), and glowing bazaar fascia signboards (`chandpole_board.a`). Removed 108 orphaned floating landmark/rooftop fragments including the hovering Hanuman Temple trishul and bastion flagpole.
+- **Reshaped (Front B — The Ground):** Snapped all 3,833 road segments to exact rendered ground-mesh elevation (`road Bmid: 2.61% -> 0.00%`, `road Fmid: 3.96% -> 0.03%`, `Ball: 7 -> 0`), grounded all 1,192 roots (`rootB: 3.50% -> 0.34%`, `rootF: 0.22% -> 0.17%`), added Kota stone and red sandstone plazas (`kota_plaza.a`), raised sandstone bazaar footpaths (`bazaar_footpath.a`), and Nahargarh rubble retaining walls (`retaining_wall.a`) along the northern foothill slopes (`c10_11`/`c10_12`/`c11_11`), and populated `zone.json` `groundOverrides` across all 8 chunks to eliminate bare dirt defaults.
+- **Look Bible (Worn Pink Core — West Gate):**
+  - Primary facades: Jaipur Terracotta Pink (`c01`/`c02`), Aged Geru Ochre (`c05`), Warm Chuna Buff (`c08`), and Monsoon-Weathered Sandstone (`c12`), paired with crisp white lime-plaster (`chuna`) drip bands and dark maroon/sandstone plinths.
+  - Night palette: Warm 2700K sodium-amber heritage streetlamps (`bazaar_lantern_arch.a`) casting ground pools, paired with warm amber interior window emissives across 2- and 3-storey facades.
+  - Street-life debt duties: In-situ `micro_details.bundle.*`, `market.cart.*`, and `kitchen_bath.bath.*` ensembles grounded along Chandpole Bazaar, Purani Basti, Choti Chaupar, and Gangauri Bazaar.
+
+## Round 2 Quality Overhaul (Textures, Architecture, Street Life & 100% Vision PASS)
+
+Following the owner's quality review of Round 1, Round 2 overhauled all `handmade_p5w15` architectural recipes, textures, street density, and remaining visual defects:
+
+1. **8 Custom 512×512 Jaipur PBR Textures (`public/assets/objects/tex/handmade_p5w15/*.png`):**
+   - `jaipur_pink_plaster.png` (authentic lime-plaster stucco with subtle masonry courses)
+   - `jaipur_ochre_haveli.png` (warm sandstone-ochre haveli facade plaster)
+   - `jaipur_jaali_screen.png` (perforated Rajasthani carved sandstone lattice)
+   - `jaipur_awning_stripe.png` (Jaipur bazaar striped canvas awning)
+   - `jaipur_sign_fascia.png` (iconic pink-and-white Jaipur bazaar fascia signboard)
+   - `jaipur_carved_plinth.png` (dressed red sandstone ashlar plinth)
+   - `jaipur_kund_water.png` (shimmering turquoise-blue stepped kund water)
+   - `jaipur_kota_paver.png` (honed Kota stone courtyard & plaza flagstones)
+2. **14 Upgraded Volumetric Jaipur Architectural Recipes (`handmade_p5w15`, 0 errors / 0 warnings in `qa_objects.py`):**
+   - Upgraded all 12 Round-1 recipes with PBR textures, arched veranda colonnades, striped canvas awnings, pink-and-white fascia signboards, carved sandstone chhajjas, projecting bangaldar jharokha balconies, perforated jaali screens, crenellated kangura merlon parapets with white chuna coping, and marble-domed rooftop chhatri cupolas.
+   - Added 2 new recipes: `handmade_p5w15.bldg.bazaar_row_wide.a` (10.8m 5-bay continuous bazaar colonnade row closing street-wall gaps on wide footprints) and `handmade_p5w15.prop.bazaar_canopy_stall.a` (lively striped-canopy street stalls).
+   - Replaced the legacy roundabout island at Choti Chaupar (`c11_14`) with `handmade_p5w15.landmark.choti_chaupar_fountain.a` (stepped Kota plinth, Makrana marble coping, shimmering turquoise kund water, and red-sandstone lotus centerpiece).
+3. **Improved Ground & Road Continuity (`9,956` placements, `qa_zones.py` 0 errors):**
+   - Grounded road segments increased to **4,045** (`3,603` kept + `442` gently nudged; `roads_dropped_overlap` reduced from `260` -> `163`, G4 coverage 99–100%).
+   - `grade_z20.py`: **road `Bmid=0.00%` (0/3,930), `Fmid=0.03%` (1/3,930), root `B=0.26%` (3/1,164), root `F=0.17%` (2/1,164)**.
+4. **Native Vision Re-Verification (`162/162` PASS = `100.0%`):**
+   - Re-captured all 10 `640×360` `TIER=low` `RD=420` before/after showcase frames plus all 5 Round-1 failed views (`kb_dhaba_basin_balti` ×3, `ix_gangauri_choti_day`, `sk_out_east_night`) and 3 additional street/market/water closeups, inspecting every PNG with native vision (`view_file`).
+   - All 5 Round-1 defects are resolved; `fleet/part5/w15/vision-ledger.jsonl` now stands at **162/162 PASS (100.0%)**.
+
+## Round 3 Quality Overhaul (True Sunlit Jaipur PBR Albedo, High-Detail Custom LODs & Rich Street Life)
+
+Following Round 2 vision inspection and owner feedback, Round 3 resolved two fundamental visual bottlenecks and elevated street-level richness:
+
+1. **Fixed PBR Albedo Double-Multiplication (`gen_textures_p5w15.py` + `build_recipes_p5w15.py`):**
+   - Converted tintable plaster, sandstone, plinth, and Kota paver textures to high-value (215–248) neutral-warm architectural surface maps with crisp lime-plaster grain, mortar courses, and white chuna filigree borders so Three.js `material.color * map` renders **true sunlit Jaipur Terracotta Pink (`#e69e8c`), Aravalli Sandstone Buff (`#e6c090`), and Chuna Cream (`#f2e4d0`)** instead of oversaturated dark crimson.
+2. **Custom High-Detail `lod1` & `lod2` Across All 14 `handmade_p5w15` Recipes (`qa_objects.py` 0 errors / 0 warnings):**
+   - Replaced auto-stripped 36–96 tri LOD1s with silhouette-preserving smart LODs (`choti_chaupar_fountain.a` `1440/956/320`, `chandpol_pavilion.a` `1192/960/312`, `bazaar_haveli_3f.a` `1548/956/320`, `bazaar_row_wide.a` `828/828/312`).
+   - Result: All 4 marble-domed corner chhatris + sparkling turquoise water jet on Choti Chaupar Royal Kund, triple marble-domed chhatri pavilions flanking Chandpol Gate, and twinkling amber night windows across the entire skyline now render crisply at medium and far distances.
+3. **4-Sided Architectural Detail & Enriched Jaipur Street Life (`9,979` placements):**
+   - Added arched jaali windows, sandstone sills, chuna string courses, and warm night window glow on left, right, and back walls of every building recipe (zero blank box walls from any angle).
+   - Added 25 grounded street-life elements (decorated & CNG auto-rickshaws, scooters, cycle rickshaws, flower/jalebi/bangle/fruit/chai carts, neem & gulmohar trees, and festive fairy-light arches) across Chandpole Bazaar, Choti Chaupar, Iswari Lat, Gangauri Bazaar, and Purani Basti.
+4. **Native Vision Re-Verification (`162/162` PASS = `100.0%`):**
+   - Re-captured and visually verified all 10 `640×360` `TIER=low` `RD=420` showcase frames plus `wg_choti_fountain_day`, `st_chandpole_bazaar_w_day`, and `sk_out_east_night` (`246k` tris), updating `research/qa/part5-w15/before_after/` and `fleet/part5/w15/vision-ledger.jsonl`.
+
+## Round-4 Quality Overhaul (4-Sided Ground-to-Roof Craft, Tripolia Colonnade & Dense Street Life)
+
+- **15th Custom Recipe (`handmade_p5w15.bldg.tripolia_arcade_3f.a`):** Grand 12.4m 3-storey 5-bay royal Jaipur bazaar colonnade (`2424/952/316` tris; variants `tripolia_pink`, `chandpole_rose`, `sargasuli_buff`) with twin rooftop marble-domed chhatris, 3 projecting jharokhas, 5 striped shop awnings, fascia signboard, and kangura parapet — **170 placements** across Chandpole, Choti Chaupar, Tripolia/Iswari Lat, and Gangauri Bazaar.
+- **4-Sided Ground-to-Roof Architectural Craft:** Upgraded all core `handmade_p5w15.bldg.*` recipes with ground-floor carved side/back wooden doors, white sandstone frames, projecting chhajjas, warm terracotta/Kota terrace roofs (`#d8be9e`), and rooftop stairhead mumty cabins (`0` errors, `0` warnings across all 15 recipes in `qa_objects.py`).
+- **Curated Bazaar Street-Wall Infill & Street-Life Enrichment (`rebuild_z20.py`):**
+  - Expanded road overlap recovery (`roads_dropped_overlap` reduced from `163` -> `113`; **3,980** grounded roads at `Bmid=0.00%`, `Ball=0`, `Fmid=0.05%`).
+  - Added royal colonnade infill framing Iswari Lat / Sargasuli, Choti Chaupar, Chandpole Bazaar, and Gangauri Bazaar, plus continuous sandstone footpaths (**28** runs), Kota stone plazas (**13**), striped canopy stalls (**20**), glowing heritage signboards (**6**), warm streetlamps (**50**), and **61** grounded street-life elements (marigold bunting, festive fairy-light arches, auto-rickshaws, cycle rickshaws, scooters, flower/sweet/bangle/chai/chaat/coconut/corn carts, cast-iron garden benches, and neem/gulmohar shade trees).
+- **Verified Round-4 Gate Results:**
+  - `tools/objects/qa_objects.py --category handmade_p5w15`: **15 recipes — PASS (0 errors, 0 warnings)**
+  - `tools/part2/qa_zones.py --zone z20`: **10,055 placements — PASS (0 errors, 0 G6 warnings)**
+  - `grade_z20.py`: **3,980 roads (`Bmid=0.00%`, `Ball=0`, `Fmid=0.05%`), 1,178 roots (`rootB=0.25%`, `rootF=0.17%`)**
+  - `fleet/part5/w15/vision-ledger.jsonl`: **162 / 162 PASS (`100.0%`)**, with all 10 `research/qa/part5-w15/before_after/after_*.png` showcase frames re-captured full-frame (zero HUD/minimap) and native-vision verified.
