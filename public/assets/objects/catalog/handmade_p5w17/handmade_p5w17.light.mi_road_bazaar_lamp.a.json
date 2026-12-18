@@ -1,0 +1,276 @@
+{
+  "id": "handmade_p5w17.light.mi_road_bazaar_lamp.a",
+  "label": "MI Road Heritage Twin-Arm Sodium Streetlamp",
+  "category": "handmade_p5w17",
+  "tags": [
+    "handmade_p5w17",
+    "light",
+    "streetlamp",
+    "mi_road",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#cf767a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#283038",
+      "roughness": 0.42,
+      "metalness": 0.72
+    },
+    {
+      "color": "#d6a442",
+      "roughness": 0.3,
+      "metalness": 0.82
+    },
+    {
+      "color": "#fff0c4",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffc864",
+      "emissiveIntensity": 4.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_sodium",
+      "partColors": [
+        "#cf767a",
+        "#283038",
+        "#d6a442",
+        null
+      ]
+    },
+    {
+      "name": "warm_white",
+      "partColors": [
+        "#c8bfb0",
+        "#262e36",
+        "#d6a442",
+        null
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      5.15,
+      0.0
+    ]
+  },
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.88,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.12,
+        4.1
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        2.93,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "seg": 8,
+      "pos": [
+        -0.72,
+        5.15,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "seg": 8,
+      "pos": [
+        0.72,
+        5.15,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.18,
+        0.18
+      ],
+      "seg": 8,
+      "pos": [
+        -0.72,
+        5.42,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.18,
+        0.18
+      ],
+      "seg": 8,
+      "pos": [
+        0.72,
+        5.42,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.14,
+        0.34
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        5.18,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.88,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.12,
+        4.1
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        2.93,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "seg": 6,
+      "pos": [
+        -0.72,
+        5.15,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "seg": 6,
+      "pos": [
+        0.72,
+        5.15,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        4.9
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        2.45,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.35,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        5.1,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Twin-arm Jaipur streetlamp with warm glowing globes and lightEmit anchor for night light pools.",
+  "bbox": [
+    1.92,
+    5.51,
+    0.62
+  ]
+}

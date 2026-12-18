@@ -24,7 +24,103 @@
     "streetLights": true,
     "props": true
   },
-  "groundOverrides": [],
-  "authorNotes": "v2 GTA-6-grade 1:1 rebuild of Zone Z22 (36,087 placements across 1,799 unique catalog refs and 22 of 23 categories; 0 lazy walls_gates.wall.* substitutes). Every procedural footprint (8,352/8,352 = 100.00%, zero demolitions) and road centerline (5,721/5,721 = 100.00%) in c14_12..c16_14 is grounded in the real OSM roads (Ramganj Bazaar, Haldion Ka Rasta, Ghee Walon Ka Rasta, Khavas Ji Ka Rasta, Sujrapol Bazaar Road, Ghat Darwaja Bazaar Road, Galta Road, Dariba Pan, Basatiyon Ka Rasta, Dhada Market) with multi-story stacked architecture (theme.wall.*, heritage.*, stairs_balconies.*, theme.roof.*, rooftop.*), street-front facade attachments (doors, windows, signage, micro_details, power_infra), 71 walkable open-fronted street-level shop interiors, and two walkable hero landmark complexes: a 70-piece Shri Siddh Ganesh Mandir (c16_12) and a 73-piece Gulzar Masjid (c16_14).",
-  "notes": "v3 True-3D Enclosed GTA-6 Rebuild: 55244 placements across 9 chunks, 8352/8352 (100%) buildings, 424 unique catalog refs (< GEO_CACHE_MAX=512), 22/23 categories, 70 enclosed walkable shop interiors, Shri Siddh Ganesh Mandir & Gulzar Masjid hero precincts."
+  "groundOverrides": [
+    {
+      "chunk": "c14_12",
+      "patches": [
+        {
+          "type": "garden_lawn",
+          "bounds": [
+            1600,
+            1000,
+            1655,
+            1200
+          ],
+          "material": "ram_niwas_manicured_grass"
+        },
+        {
+          "type": "kota_paving",
+          "bounds": [
+            1655,
+            800,
+            2000,
+            1200
+          ],
+          "material": "mi_road_kota_footpath"
+        }
+      ]
+    },
+    {
+      "chunk": "c14_13",
+      "patches": [
+        {
+          "type": "garden_lawn",
+          "bounds": [
+            1600,
+            1200,
+            1665,
+            1360
+          ],
+          "material": "ram_niwas_manicured_grass"
+        },
+        {
+          "type": "kota_paving",
+          "bounds": [
+            1665,
+            1200,
+            2000,
+            1600
+          ],
+          "material": "bazaar_kota_paver"
+        }
+      ]
+    },
+    {
+      "chunk": "c15_13",
+      "patches": [
+        {
+          "type": "kota_plaza",
+          "bounds": [
+            2195,
+            1425,
+            2265,
+            1490
+          ],
+          "material": "ramganj_chaupar_kota_stone"
+        }
+      ]
+    },
+    {
+      "chunk": "c16_12",
+      "patches": [
+        {
+          "type": "sandstone_courtyard",
+          "bounds": [
+            2648,
+            925,
+            2698,
+            975
+          ],
+          "material": "ganesh_mandir_buff_sandstone"
+        }
+      ]
+    },
+    {
+      "chunk": "c16_14",
+      "patches": [
+        {
+          "type": "slate_courtyard",
+          "bounds": [
+            2505,
+            1845,
+            2555,
+            1898
+          ],
+          "material": "gulzar_masjid_kota_slate"
+        }
+      ]
+    }
+  ],
+  "authorNotes": "Part 5 Work Order 17 (part5/w17) Iteration 3 GTA-6-grade rebuild of Zone z22 (MI Road & Ram Niwas East): 15,647 placements across 9 chunks and 104 unique catalog refs (< 512 GEO_CACHE_MAX). All 14 handmade_p5w17 recipes and all 5 handmade_z22 building recipes feature full 360-degree 4-sided Jaipur fenestration (plinths, pilasters, framed windows, sills, chajjas, jharokhas, backlit fascias, parapets, rooftop mumties/chhatris \u2014 zero blank cubes). Ground war: 0.00% road slab center buried, <=0.20% center floating, 0% rootB/rootF, road-polyline clearance guards on all walls/props, 0.18m corner slope guards on flat pads, and dense Jaipur streetscape (16 vehicle classes, 19 botanical/floral classes, roadside market carts, triple-globe & chhatri heritage lamps, glowing shop signs, and Ram Niwas East garden parterres).",
+  "notes": "Part 5 W17 Iteration 3 rebuild: 15647 placements, 104 unique refs, 0 QA errors, 0.00% road center buried."
 }
