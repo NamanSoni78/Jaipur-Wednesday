@@ -482,3 +482,14 @@ Every procedural building footprint from `b332` through `b497` (`95` two-storey 
 
 - **Street Life (`88` props along `rd55`–`rd81` and hotel frontages):** `28` parked scooters/CNG autos/e-rickshaws, `30` cobra LED & Jal Mahal heritage streetlights, `12` steel tubular power poles / JVVNL feeder pillars / pole-mounted transformers, `8` neem/amaltas/bougainvillea shade trees, and `10` tourist shop standees/handicraft racks.
 - **Hard QA Gate (`check_part.py`):** `placements=651 | unique_b=166 | roads=138 | errors=0 | warns=0` (Exit `0`), plus `0` G6a clusters and `0` G6c integer-grid-snapped non-road placements.
+
+---
+
+## Part 5 W3 Rebuild Record (Khazana Valley & Lake North — Ground War & Waterfront Ghats)
+
+- **Look Bible:** Grounded Khazana Mahal (`33A Indrapuri`, `c12_4`) and Man Sagar Lake North Shore (`c13_4`) in warm Jaipur terracotta-geru and buff sandstone masonry, paired with authentic valley bazaar `market`, `kitchen_bath`, and `micro_details` clusters and warm 2200K/3000K night bollards and diya stands.
+- **Key Ensembles Rebuilt:**
+  - **Khazana Mahal (`c12_4`, `(1032.5, -2120.7)`):** Added continuous north haveli compound wall, central garden chhatri, warm night courtyard bollards, `kitchen_bath` wash basin/bucket, and `micro_details` entrance & chulha kitchen bundles.
+  - **Man Sagar Lake North Shore Ghats (`c13_4`, `(1558, -2150)` & `(1560, -2280)`):** Built stepped sandstone ghat flights (`heritage.water.baoli.steps.straight.a`), waterfront chhatris (`heritage.water.ghat.chhatri.a`), ceremonial aarti poles, and warm night diya stands.
+  - **Amer Road Strip (`c13_3`, `c13_4`):** Added grounded `market` fruit/bangle carts and `micro_details` shopfront utility/AC bundles with warm night lighting.
+- **Ground & QA Gates:** Eliminated all `592` baseline `qa_zones.py` errors (`5,600 placements — PASS (0 errors)`). Ground-snapped road slabs and roots (`centerBuried`: `23 -> 0`, `centerFloat`: `34 -> 19`, `rootBuried`: `28 -> 0`, `rootFloat`: `16 -> 13`). Populated `groundOverrides` in `z07/zone.json`.
