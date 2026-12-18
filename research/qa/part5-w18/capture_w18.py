@@ -235,25 +235,16 @@ def run_captures(poses, out_dir, only_first_tod=False, resume=True, batch_size=8
 
             for idx_p, (pose, needed) in enumerate(batch):
                 alt = round(hf.ground(pose["x"], pose["z"]) + pose["agl"], 2)
-                if idx_p == 0:
-                    url0 = (
-                        f"{BASE_URL}?auto=1&t={needed[0][0]}&pos={pose['x']},{pose['z']}&alt={alt}"
-                        f"&heading={pose['heading']}&pitch={pose['pitch']}&tier=low&rd=280&pr=0.8&ao=0"
-                    )
-                    page.goto(url0, wait_until="domcontentloaded", timeout=60000)
-                    page.wait_for_selector("canvas", timeout=30000)
-                    st = wait_settled(page, pose["x"], pose["z"], max_wait=45.0, min_wait=3.0)
-                    hide_hud(page)
-                    time.sleep(0.4)
-                    print(f"[BOOT] {pose['id']} settled={st}", flush=True)
-                else:
-                    page.evaluate(
-                        f"() => {{ window.__jwSky.setCameraPos({pose['x']}, {alt}, {pose['z']}, {pose['heading']}, {pose['pitch']}); window.__jwSky.setTime({needed[0][0]}); }}"
-                    )
-                    time.sleep(2.5)
-                    st = wait_settled(page, pose["x"], pose["z"], max_wait=32.0, min_wait=4.5)
-                    hide_hud(page)
-                    time.sleep(0.3)
+                url0 = (
+                    f"{BASE_URL}?auto=1&t={needed[0][0]}&pos={pose['x']},{pose['z']}&alt={alt}"
+                    f"&heading={pose['heading']}&pitch={pose['pitch']}&tier=low&rd=280&pr=0.8&ao=0"
+                )
+                page.goto(url0, wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_selector("canvas", timeout=30000)
+                st = wait_settled(page, pose["x"], pose["z"], max_wait=42.0, min_wait=3.5)
+                hide_hud(page)
+                time.sleep(0.4)
+                print(f"[BOOT] {pose['id']} settled={st}", flush=True)
 
                 for idx_t, (h, fname, fpath) in enumerate(needed):
                     if idx_t > 0:
