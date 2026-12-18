@@ -2,15 +2,16 @@
 
 - **Branch:** `part5/w14` (branched from V0.21.0 baseline `8d4059dd34`)
 - **Territory:** `z19` — 10 chunks (`c5_12`, `c5_13`, `c6_12`, `c6_13`, `c7_12`, `c7_13`, `c8_12`, `c8_13`, `c9_12`, `c9_13`), rect `[5, 12, 9, 13]`
-- **Final Placement Count:** `12,391` grounded placements across 10 chunks (replacing 39,612 hollow V0.21 cardboard-facade fragments, including `+52` Pass-3 collision-checked street-life & landmark additions)
-- **Custom Namespace:** `handmade_p5w14` — **23 bespoke recipes + 10 procedural textures** (`qa_objects.py --category handmade_p5w14`: PASS, 0 errors, 0 warnings)
+- **Final Placement Count:** `12,671` grounded placements across 10 chunks (replacing 39,612 hollow V0.21 cardboard-facade fragments, including Pass-3 landmark additions and `+281` Pass-4 flat-mesh-verified citywide avenue trees, parked vehicles, and streetscape props)
+- **Custom Namespace:** `handmade_p5w14` — **23 bespoke recipes + 12 procedural textures** (`qa_objects.py --category handmade_p5w14`: PASS, 0 errors, 0 warnings)
 - **Native Vision Gate:** **168 / 168 AFTER frames PASS (100.0%)** + **3 / 3 F4 `GRADE_DEBUG=1` proof frames PASS** + **10 / 10 BEFORE baseline frames FAIL** (`fleet/part5/w14/vision-ledger.jsonl`, 100% 1-to-1 SHA-256 verified, including all 18 Pass-3 hero re-captures)
 
 ## 1. Executive Summary — Three Fronts
 
 ### Front A: The World (Architecture, Landmarks, Street Life & Night)
 - Replaced every hollow V0.21 cardboard-facade strip across all 10 chunks with enclosed, textured 3D Jaipur architecture on stepped dark stone plinths: mullioned/jaali windows, rolling shutters, striped awnings, white lime-plaster parapets, rooftop mumties & water tanks, and warm interior emissives.
-- Authored **23 bespoke recipes + 10 procedural PNG textures** under `public/assets/objects/catalog/handmade_p5w14/` and `public/assets/objects/tex/handmade_p5w14/` (`window_mullion_warm.png`, `jaali_arch_warm.png`, `shop_shutter_rolled.png`, `shop_sign_jaipur.png`, `hotel_sign_jaipur.png`, `pareek_college_sign.png`, `sindhi_camp_sign.png`, `church_stained_glass.png`, `rsrtc_bus_dest.png`, `clock_face_warm.png`).
+- Authored **23 bespoke recipes + 12 procedural PNG textures** under `public/assets/objects/catalog/handmade_p5w14/` and `public/assets/objects/tex/handmade_p5w14/` (`window_mullion_warm.png`, `jaali_arch_warm.png`, `shop_shutter_rolled.png`, `shop_sign_jaipur.png`, `hotel_sign_jaipur.png`, `pareek_college_sign.png`, `sindhi_camp_sign.png`, `church_stained_glass.png`, `rsrtc_bus_dest.png`, `clock_face_warm.png`, `door_teak_carved.png`, `shop_sign_sweets.png`).
+- **Pass-4 Citywide Architectural & Streetscape Overhaul:** Diagnosed and eliminated the `SurfaceTable` blue-pane override across all ~5,000 `z19` buildings (replacing `"building"` tag with `"architecture"` and migrating `shophouse_2f` → `bazaar_shop_2f`, `mohalla_house_2f` → `mohalla_block_2f`) so every single building across all 10 chunks now renders crisp 6-pane mullioned teak windows, Jaipur-pink arched sandstone jaalis, carved Burma-teak double doors (`door_teak_carved.png`), and readable illuminated `"JAIPUR EMPORIUM"`, `"HOTEL PINK PALACE"`, and `"SHARMA SWEETS & CHAI"` signboards. Added corner pilasters, projecting balconies, jharokha corbel brackets, upgraded `compact_mohalla_2f` townhomes, dressed-stone welcome arches, and `+281` flat-mesh-verified avenue trees, parked Jaipur vehicles, RSRTC buses, and grounded chai stalls across all 10 chunks (eliminating 2 vision-caught pre-existing grounding defects in `cam22` and `cam25`).
 - **Pass-3 Hero Landmark & Street-Life Overhaul:** Upgraded all 5 hero landmarks with rich architectural focal detail and added **4 new street-life recipes** (`handmade_p5w14.vehicle.rsrtc_bus.a` with 3 RSRTC interstate bus liveries, `handmade_p5w14.prop.garden_lawn_bed.a`, `handmade_p5w14.prop.bazaar_chai_stall.a` with brass boiler & warm bulb, and `handmade_p5w14.prop.festive_string_arch.a` warm golden festive string-light arch) plus **+52 collision-checked, heightmap-snapped placements** (RSRTC buses, auto-rickshaws, scooters, chai stalls, chaat/fruit carts, cast-iron park benches, festive arches, and landscaped garden beds):
   1. **Colonial Church (`c5_13`, `-1881.8, 1400.4`):** Dressed limestone nave, slate pitched roof, projecting arched Tuscan-column entrance portico with slate gable roof, louvered belfry with glowing warm heritage clock face, spire & cross, stained-glass rose/lancet windows, landscaped garden beds, grounded plinth, and colonnaded parish hall.
   2. **Headgevar Circle (`c6_12`, `-1530.3, 813.2`):** Contiguous Kota stone radial promenade, upgraded circular landscaped garden ring with 4 radial sandstone walkways, pink-terraced monument, red-domed colonnaded pavilion with warm interior night orb, bazaar chai stall, parked scooter, cast-iron benches, globe streetlamps, and flowering amaltas/gulmohar trees (zero trees in road slabs).
@@ -24,17 +25,17 @@
 
 | Chunk | Roads | AFTER Bmid (Buried) | AFTER Ball (Wholly Buried) | AFTER Fmid (Float) | Roots | AFTER rootB | AFTER rootF |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `c5_12` | 369 | 0 | 0 | 2 | 439 | 0 | 0 |
-| `c5_13` | 478 | 0 | 0 | 1 | 568 | 0 | 0 |
-| `c6_12` | 403 | 0 | 0 | 0 | 422 | 0 | 1 |
-| `c6_13` | 334 | 0 | 0 | 0 | 598 | 0 | 0 |
-| `c7_12` | 536 | 0 | 0 | 0 | 968 | 0 | 0 |
-| `c7_13` | 511 | 0 | 0 | 0 | 737 | 0 | 0 |
-| `c8_12` | 253 | 0 | 0 | 0 | 919 | 0 | 0 |
-| `c8_13` | 398 | 0 | 0 | 0 | 490 | 0 | 1 |
-| `c9_12` | 490 | 0 | 0 | 0 | 790 | 0 | 0 |
-| `c9_13` | 492 | 0 | 0 | 0 | 874 | 0 | 0 |
-| **TOTAL** | **4,264** | **0 (0.00%)** | **0 (0.00%)** | **3 (0.07%)** | **6,805** | **0 (0.00%)** | **2 (0.03%)** |
+| `c5_12` | 369 | 0 | 0 | 2 | 444 | 0 | 0 |
+| `c5_13` | 478 | 0 | 0 | 1 | 574 | 0 | 0 |
+| `c6_12` | 403 | 0 | 0 | 0 | 458 | 0 | 1 |
+| `c6_13` | 334 | 0 | 0 | 0 | 630 | 0 | 0 |
+| `c7_12` | 536 | 0 | 0 | 0 | 1,002 | 0 | 0 |
+| `c7_13` | 511 | 0 | 0 | 0 | 769 | 0 | 0 |
+| `c8_12` | 253 | 0 | 0 | 0 | 927 | 0 | 0 |
+| `c8_13` | 398 | 0 | 0 | 0 | 506 | 0 | 1 |
+| `c9_12` | 490 | 0 | 0 | 0 | 796 | 0 | 0 |
+| `c9_13` | 492 | 0 | 0 | 0 | 922 | 0 | 0 |
+| **TOTAL** | **4,264** | **0 (0.00%)** | **0 (0.00%)** | **3 (0.07%)** | **7,028** | **0 (0.00%)** | **2 (0.03%)** |
 
 - **Steep-slope improvement (`c8_12` Nahargarh foothill):** dropped from `rootB=5, rootF=21` and `-0.31 m` buried road to **`Bmid=0, Ball=0, Fmid=0, rootB=0, rootF=0`**.
 - **In-game F4 `GRADE_DEBUG=1` visual proof:**
@@ -82,7 +83,7 @@
 
 ## 5. Gate Verification Summary
 - `python3 tools/objects/qa_objects.py --category handmade_p5w14`: **PASS (23 recipes, 0 errors, 0 warnings)**
-- `python3 tools/part2/qa_zones.py --zone z19`: **PASS (12,391 placements, 0 errors across G0–G6)**
-- `python3 research/qa/part5-w14/grade_z19.py`: **PASS (`Bmid=0`, `Ball=0`, `Fmid=3 (0.07%)`, `rootB=0`, `rootF=2` across 6,805 roots)**
+- `python3 tools/part2/qa_zones.py --zone z19`: **PASS (12,671 placements, 0 errors across G0–G6, 0 warnings on G0/G1/G3/G5/G6)**
+- `python3 research/qa/part5-w14/grade_z19.py`: **PASS (`Bmid=0`, `Ball=0`, `Fmid=3 (0.07%)`, `rootB=0`, `rootF=2` across 7,028 roots)**
 - `fleet/part5/w14/vision-ledger.jsonl`: **PASS (`181` total, `168/168` AFTER `PASS`, `3/3` F4 `PASS`, `10/10` BEFORE `FAIL`, 100% SHA-256 1-to-1)**
 - `npx tsc --noEmit`: **PASS (0 errors)**

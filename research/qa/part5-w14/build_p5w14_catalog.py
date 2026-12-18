@@ -176,6 +176,35 @@ def make_textures() -> None:
     dcf.ellipse([120, 120, 136, 136], fill=(168, 54, 42))
     cf.save(TEX_DIR / "clock_face_warm.png")
 
+    # 11. Carved Jaipur Burma-Teak Double Door with Brass Studs & Sandstone Frame (256x384)
+    dr_im = Image.new("RGB", (256, 384), (78, 46, 28))
+    ddr = ImageDraw.Draw(dr_im)
+    ddr.rectangle([0, 0, 255, 383], outline=(218, 198, 168), width=14)
+    ddr.rectangle([14, 14, 241, 376], outline=(46, 26, 16), width=8)
+    for lx0, lx1 in [(24, 122), (134, 232)]:
+        ddr.rectangle([lx0, 26, lx1, 370], fill=(92, 54, 32), outline=(52, 30, 18), width=4)
+        ddr.pieslice([lx0 + 10, 38, lx1 - 10, 118], 180, 360, fill=(116, 70, 42), outline=(58, 34, 20), width=3)
+        ddr.rectangle([lx0 + 10, 78, lx1 - 10, 188], fill=(112, 66, 38), outline=(58, 34, 20), width=3)
+        ddr.rectangle([lx0 + 10, 210, lx1 - 10, 348], fill=(108, 64, 36), outline=(58, 34, 20), width=3)
+        ddr.rectangle([lx0 + 20, 224, lx1 - 20, 334], outline=(146, 94, 56), width=2)
+        for sy in (198, 356):
+            for sx in range(lx0 + 18, lx1 - 12, 22):
+                ddr.ellipse([sx - 4, sy - 4, sx + 4, sy + 4], fill=(224, 178, 78), outline=(92, 64, 24), width=1)
+    ddr.rectangle([122, 22, 134, 372], fill=(64, 36, 20))
+    for kx in (106, 150):
+        ddr.ellipse([kx - 9, 186, kx + 9, 204], outline=(232, 188, 86), width=4)
+        ddr.ellipse([kx - 5, 176, kx + 5, 186], fill=(214, 166, 68))
+    dr_im.save(TEX_DIR / "door_teak_carved.png")
+
+    # 12. Jaipur Bazaar Sweets & Chai Illuminated Signboard (512x128)
+    sw = Image.new("RGB", (512, 128), (196, 86, 26))
+    dsw = ImageDraw.Draw(sw)
+    dsw.rectangle([4, 4, 507, 123], outline=(255, 236, 184), width=4)
+    dsw.rectangle([12, 12, 499, 115], fill=(166, 52, 24), outline=(248, 204, 96), width=2)
+    dsw.text((256, 46), "SHARMA SWEETS & CHAI", fill=(255, 244, 204), font=font_md, anchor="mm")
+    dsw.text((256, 88), "KACHORI  •  LASSI  •  GHEWAR  •  NAMKEEN", fill=(255, 220, 128), font=font_xs, anchor="mm")
+    sw.save(TEX_DIR / "shop_sign_sweets.png")
+
 
 def compute_bbox(parts: list[dict]) -> list[float]:
     mn = [1e9, 1e9, 1e9]
@@ -293,7 +322,8 @@ MAT_SANDSTONE_BUFF = {"color": "#D4B483", "tex": "heritage/sandstone_buff_a", "r
 MAT_SANDSTONE_RED = {"color": "#A34838", "tex": "heritage/sandstone_red_a", "roughness": 0.86, "metalness": 0.0}
 MAT_PLINTH_STONE = {"color": "#8A8074", "tex": "heritage/stepwell_stone_a", "roughness": 0.90, "metalness": 0.0}
 MAT_CHUNA_WHITE = {"color": "#EFE8D8", "tex": "heritage/marble_makrana_a", "roughness": 0.78, "metalness": 0.0}
-MAT_WOOD_TEAK = {"color": "#5C3A21", "tex": "heritage/wood_carved_haveli_a", "roughness": 0.76, "metalness": 0.0}
+MAT_WOOD_TEAK = {"color": "#FFFFFF", "tex": "handmade_p5w14/door_teak_carved", "roughness": 0.68, "metalness": 0.06}
+MAT_SWEETS_SIGN = {"color": "#FFFFFF", "tex": "handmade_p5w14/shop_sign_sweets", "emissive": "#FFB84D", "emissiveIntensity": 1.55, "roughness": 0.35, "metalness": 0.0}
 MAT_METAL_DARK = {"color": "#384047", "roughness": 0.55, "metalness": 0.55}
 MAT_SLATE_ROOF = {"color": "#4C535B", "roughness": 0.82, "metalness": 0.1}
 MAT_BRASS = {"color": "#D8A64A", "tex": "heritage/brass_gilded_a", "roughness": 0.32, "metalness": 0.82}
@@ -359,7 +389,7 @@ def build_all() -> None:
     save_recipe(
         "handmade_p5w14.bldg.civil_kothi_2f.a",
         "Civil Lines 2F Colonial Kothi",
-        ["class:detail", "building", "civil_lines", "colonial", "night_lit"],
+        ["class:detail", "architecture", "civil_lines", "colonial", "night_lit"],
         [MAT_PLASTER_CREAM, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_WOOD_TEAK, MAT_WIN_MULLION, MAT_SINTEX_TANK],
         parts,
         variants=[
@@ -400,7 +430,7 @@ def build_all() -> None:
     save_recipe(
         "handmade_p5w14.bldg.civil_kothi_1f.a",
         "Civil Lines 1F Colonial Bungalow",
-        ["class:default", "building", "civil_lines", "colonial", "night_lit"],
+        ["class:default", "architecture", "civil_lines", "colonial", "night_lit"],
         [MAT_PLASTER_CREAM, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_WOOD_TEAK, MAT_WIN_MULLION, MAT_SINTEX_TANK],
         parts,
         variants=[
@@ -437,9 +467,9 @@ def build_all() -> None:
         cyl(0.45, 0.45, 0.85, 1.8, 6.95, -1.5, 7, seg=8),
     ]
     save_recipe(
-        "handmade_p5w14.bldg.shophouse_2f.a",
+        "handmade_p5w14.bldg.bazaar_shop_2f.a",
         "Jaipur 2F Commercial Shophouse",
-        ["class:default", "building", "commercial", "night_lit"],
+        ["class:default", "architecture", "commercial", "night_lit"],
         [MAT_SANDSTONE_BUFF, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_SHOP_SHUTTER, MAT_WIN_MULLION, MAT_SHOP_SIGN, MAT_AWNING_STRIPED, MAT_SINTEX_TANK],
         parts,
         variants=[
@@ -467,6 +497,11 @@ def build_all() -> None:
         box(1.5, 1.4, 0.14, 0.0, 5.5, 3.22, 4),
         box(1.5, 1.4, 0.14, 2.7, 5.5, 3.22, 4),
         box(8.95, 0.16, 0.50, 0.0, 6.32, 3.38, 2),
+        box(8.95, 0.20, 0.85, 0.0, 4.68, 3.56, 2),
+        box(8.95, 0.68, 0.14, 0.0, 5.10, 3.92, 2),
+        box(8.95, 0.18, 0.55, 0.0, 8.98, 3.42, 2),
+        box(0.38, 9.4, 0.38, -4.32, 5.18, 3.12, 2),
+        box(0.38, 9.4, 0.38, 4.32, 5.18, 3.12, 2),
         box(1.5, 1.4, 0.14, -2.7, 8.15, 3.22, 4),
         box(1.5, 1.4, 0.14, 0.0, 8.15, 3.22, 4),
         box(1.5, 1.4, 0.14, 2.7, 8.15, 3.22, 4),
@@ -485,7 +520,7 @@ def build_all() -> None:
     save_recipe(
         "handmade_p5w14.bldg.hotel_block_3f.a",
         "Sindhi Camp 3F Transit Hotel Block",
-        ["class:detail", "building", "hotel", "night_lit"],
+        ["class:detail", "architecture", "hotel", "night_lit"],
         [MAT_JAIPUR_PINK, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_WOOD_TEAK, MAT_WIN_MULLION, MAT_HOTEL_SIGN, MAT_SINTEX_TANK],
         parts,
         variants=[
@@ -509,7 +544,11 @@ def build_all() -> None:
         box(1.5, 2.38, 0.16, 0, 1.65, 2.52, 3),
         box(0.95, 1.15, 0.12, -2.0, 1.95, 2.52, 4),
         box(0.95, 1.15, 0.12, 2.0, 1.95, 2.52, 4),
-        # Projecting upper jharokha bay + carved sandstone chhajja + arched jaali
+        box(0.30, 6.2, 0.30, -3.02, 3.58, 2.42, 2),
+        box(0.30, 6.2, 0.30, 3.02, 3.58, 2.42, 2),
+        # Projecting upper jharokha bay + corbel brackets + carved sandstone chhajja + arched jaali
+        box(0.24, 0.45, 0.65, -0.92, 3.92, 2.82, 2),
+        box(0.24, 0.45, 0.65, 0.92, 3.92, 2.82, 2),
         box(2.25, 1.9, 0.74, 0, 5.04, 2.85, 0),
         box(2.58, 0.18, 0.96, 0, 6.06, 2.92, 2),
         box(1.55, 1.2, 0.12, 0, 5.08, 3.24, 4),
@@ -530,7 +569,7 @@ def build_all() -> None:
     save_recipe(
         "handmade_p5w14.bldg.purani_haveli_2f.a",
         "Purani Basti 2F Jaipur Pink Haveli",
-        ["class:detail", "building", "purani_basti", "haveli", "night_lit"],
+        ["class:detail", "architecture", "purani_basti", "haveli", "night_lit"],
         [MAT_JAIPUR_PINK, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_WOOD_TEAK, MAT_JAALI_ARCH],
         parts,
         variants=[
@@ -566,9 +605,9 @@ def build_all() -> None:
         cyl(0.42, 0.42, 0.80, 1.3, 6.30, -1.2, 5, seg=8),
     ]
     save_recipe(
-        "handmade_p5w14.bldg.mohalla_house_2f.a",
+        "handmade_p5w14.bldg.mohalla_block_2f.a",
         "Jaipur 2F Mohalla House",
-        ["class:default", "building", "mohalla", "night_lit"],
+        ["class:default", "architecture", "mohalla", "night_lit"],
         [MAT_PLASTER_CREAM, MAT_PLINTH_STONE, MAT_CHUNA_WHITE, MAT_WOOD_TEAK, MAT_WIN_MULLION, MAT_SINTEX_TANK],
         parts,
         variants=[
@@ -603,7 +642,7 @@ def build_all() -> None:
     save_recipe(
         "handmade_p5w14.bldg.godown_shed.a",
         "Subhash Nagar Industrial Godown",
-        ["class:default", "building", "industrial", "night_lit"],
+        ["class:default", "architecture", "industrial", "night_lit"],
         [MAT_PLASTER_CREAM, MAT_PLINTH_STONE, MAT_SHOP_SHUTTER, MAT_SLATE_ROOF, MAT_WIN_MULLION, MAT_TUBE_GLOW],
         parts,
         variants=[
@@ -938,31 +977,41 @@ def build_all() -> None:
         {"color": "#6E5A4B", "tex": "heritage/stepwell_stone_a", "roughness": 0.90, "metalness": 0.0},
         MAT_WIN_MULLION,
         MAT_SHOP_SHUTTER,
+        MAT_AWNING_STRIPED,
+        MAT_SWEETS_SIGN,
     ]
     cm_parts = [
         box(3.0, 0.35, 2.8, 0.0, 0.175, 0.0, 2),
         box(2.85, 4.75, 2.65, 0.0, 2.725, 0.0, 0),
-        box(3.0, 0.18, 2.8, 0.0, 5.19, 0.0, 1),
-        box(2.9, 0.30, 0.14, 0.0, 5.43, 1.33, 1),
-        box(2.9, 0.30, 0.14, 0.0, 5.43, -1.33, 1),
-        box(0.14, 0.30, 2.6, 1.38, 5.43, 0.0, 1),
-        box(0.14, 0.30, 2.6, -1.38, 5.43, 0.0, 1),
-        box(2.65, 0.12, 0.40, 0.0, 2.82, 1.44, 1),
-        box(1.35, 1.95, 0.10, 0.0, 1.32, 1.35, 4),   # corrugated steel shutter door
-        box(0.70, 0.98, 0.08, -0.68, 3.88, 1.35, 3), # mullioned upper left window
-        box(0.70, 0.98, 0.08, 0.68, 3.88, 1.35, 3),  # mullioned upper right window
-        box(0.70, 0.98, 0.08, 0.0, 3.88, -1.35, 3),  # rear window
+        box(0.24, 4.75, 0.24, -1.34, 2.725, 1.24, 1),
+        box(0.24, 4.75, 0.24, 1.34, 2.725, 1.24, 1),
+        box(3.00, 0.20, 2.80, 0.0, 5.19, 0.0, 1),
+        box(2.9, 0.36, 0.14, 0.0, 5.46, 1.33, 0),
+        box(2.9, 0.36, 0.14, 0.0, 5.46, -1.33, 0),
+        box(0.14, 0.36, 2.6, 1.38, 5.46, 0.0, 0),
+        box(0.14, 0.36, 2.6, -1.38, 5.46, 0.0, 0),
+        box(1.55, 1.98, 0.10, 0.0, 1.34, 1.34, 4),
+        box(2.55, 0.10, 0.44, 0.0, 2.48, 1.42, 5, rot=[18, 0, 0]),
+        box(2.40, 0.44, 0.12, 0.0, 2.84, 1.38, 6),
+        box(2.70, 0.14, 0.34, 0.0, 3.16, 1.45, 1),
+        box(2.70, 0.50, 0.08, 0.0, 3.46, 1.58, 1),
+        box(0.76, 1.05, 0.08, -0.66, 4.18, 1.34, 3),
+        box(0.76, 1.05, 0.08, 0.66, 4.18, 1.34, 3),
+        box(2.65, 0.10, 0.30, 0.0, 4.78, 1.46, 1),
+        box(0.08, 1.00, 0.85, -1.44, 4.15, 0.0, 3),
+        box(0.08, 1.00, 0.85, 1.44, 4.15, 0.0, 3),
+        box(0.76, 1.00, 0.08, 0.0, 4.15, -1.35, 3),
     ]
     cm_vars = [
-        {"name": "jaipur_pink", "partColors": ["#D4848E", "#EFE6D6", "#6E5A4B", None, None]},
-        {"name": "warm_ochre", "partColors": ["#D8B178", "#F2EAD8", "#6E5A4B", None, None]},
-        {"name": "chuna_cream", "partColors": ["#E6DEC8", "#D4B896", "#6E5A4B", None, None]},
-        {"name": "terracotta", "partColors": ["#C27264", "#EFE6D6", "#6E5A4B", None, None]},
+        {"name": "jaipur_pink", "partColors": ["#D4848E", "#EFE6D6", "#6E5A4B", None, None, None, None]},
+        {"name": "warm_ochre", "partColors": ["#D8B178", "#F2EAD8", "#6E5A4B", None, None, None, None]},
+        {"name": "chuna_cream", "partColors": ["#E6DEC8", "#D4B896", "#6E5A4B", None, None, None, None]},
+        {"name": "terracotta", "partColors": ["#C27264", "#EFE6D6", "#6E5A4B", None, None, None, None]},
     ]
     save_recipe(
         "handmade_p5w14.bldg.compact_mohalla_2f.a",
-        "Compact 2F Mohalla House",
-        ["class:default", "building", "purani_basti", "night_lit"],
+        "Compact 2F Mohalla Townhome",
+        ["class:detail", "architecture", "purani_basti", "night_lit"],
         cm_mats,
         cm_parts,
         variants=cm_vars,
@@ -975,26 +1024,27 @@ def build_all() -> None:
         {"color": "#DEC9A8", "tex": "heritage/lime_plaster_aged_a", "roughness": 0.86, "metalness": 0.0},
         {"color": "#9E4E44", "tex": "heritage/sandstone_pink_a", "roughness": 0.84, "metalness": 0.0},
         MAT_SHOP_SHUTTER,
-        MAT_SHOP_SIGN,
+        MAT_SWEETS_SIGN,
+        MAT_AWNING_STRIPED,
     ]
     tk_parts = [
         box(2.1, 0.24, 1.9, 0.0, 0.12, 0.0, 1),
         box(2.0, 2.70, 1.8, 0.0, 1.59, 0.0, 0),
         box(2.1, 0.18, 1.9, 0.0, 3.03, 0.0, 1),
-        box(1.9, 0.10, 0.34, 0.0, 2.58, 1.04, 1),
+        box(1.90, 0.10, 0.36, 0.0, 2.56, 0.96, 4, rot=[18, 0, 0]),
         box(1.40, 1.78, 0.08, 0.0, 1.15, 0.92, 2),   # textured corrugated shutter
         box(1.72, 0.40, 0.08, 0.0, 2.30, 0.94, 3),   # textured illuminated shop sign
     ]
     tk_vars = [
-        {"name": "cream_red", "partColors": ["#DEC9A8", "#9E4E44", None, None]},
-        {"name": "jaipur_pink", "partColors": ["#D68892", "#EFE6D6", None, None]},
-        {"name": "mint_plaster", "partColors": ["#C2D4C8", "#8B6E5B", None, None]},
-        {"name": "ochre_shop", "partColors": ["#D8B474", "#8F4A3E", None, None]},
+        {"name": "cream_red", "partColors": ["#DEC9A8", "#9E4E44", None, None, None]},
+        {"name": "jaipur_pink", "partColors": ["#D68892", "#EFE6D6", None, None, None]},
+        {"name": "mint_plaster", "partColors": ["#C2D4C8", "#8B6E5B", None, None, None]},
+        {"name": "ochre_shop", "partColors": ["#D8B474", "#8F4A3E", None, None, None]},
     ]
     save_recipe(
         "handmade_p5w14.bldg.tiny_kiosk_1f.a",
         "Compact 1F Roadside Shop",
-        ["class:default", "building", "commercial", "night_lit"],
+        ["class:default", "architecture", "commercial", "night_lit"],
         tk_mats,
         tk_parts,
         variants=tk_vars,
@@ -1118,17 +1168,21 @@ def build_all() -> None:
     # 23. PROP: Jaipur Festive Golden String-Light Arch (7.2 x 4.6 x 0.6 m)
     # =========================================================================
     arch_parts = [
-        cyl(0.08, 0.10, 4.4, -3.4, 2.2, 0, 0, seg=6),
-        cyl(0.08, 0.10, 4.4, 3.4, 2.2, 0, 0, seg=6),
-        box(6.9, 0.12, 0.12, 0, 4.35, 0, 0),
-        # Warm glowing golden string-light festoon bulbs across span
-        *[box(0.22, 0.24, 0.22, round(-2.8 + i * 0.7, 2), round(4.12 - 0.32 * math.sin(i * math.pi / 8.0), 2), 0, 1) for i in range(9)],
+        box(0.42, 0.55, 0.42, -3.15, 0.275, 0, 2),
+        box(0.42, 0.55, 0.42, 3.15, 0.275, 0, 2),
+        box(0.38, 3.85, 0.38, -3.15, 2.45, 0, 0),
+        box(0.38, 3.85, 0.38, 3.15, 2.45, 0, 0),
+        box(0.46, 0.28, 0.46, -3.15, 4.48, 0, 2),
+        box(0.46, 0.28, 0.46, 3.15, 4.48, 0, 2),
+        box(6.7, 0.34, 0.30, 0, 4.48, 0, 0),
+        box(6.8, 0.12, 0.36, 0, 4.68, 0, 2),
+        *[box(0.24, 0.28, 0.24, round(-2.6 + i * 0.65, 2), round(4.14 - 0.30 * math.sin(i * math.pi / 8.0), 2), 0, 1) for i in range(9)],
     ]
     save_recipe(
         "handmade_p5w14.prop.festive_string_arch.a",
-        "Jaipur Festive Golden String-Light Arch",
+        "Jaipur Heritage Festive Welcome Arch",
         ["class:default", "prop", "lighting", "night_lit"],
-        [MAT_JAIPUR_PINK, MAT_TUBE_GLOW],
+        [MAT_JAIPUR_PINK, MAT_TUBE_GLOW, MAT_CHUNA_WHITE],
         arch_parts,
     )
 
