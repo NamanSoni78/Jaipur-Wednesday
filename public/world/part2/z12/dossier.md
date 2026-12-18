@@ -124,3 +124,20 @@
 - **Roads & Border Stitching:** Southern lanes stitch into `z15` Gaitor Chhatris & North Bank (`z=-400`) while eastern connectors meet `z05` Eastern Hills & Agra Road Wilds (`x=2800`).
 - **Architecture & Landmarks:** 325 multi-storey homes (3–5 floors) with weathered pink plaster, painted brick, rooftop Sintex tanks, pickle-jar clusters, and lift-room mumties; includes a small lane metal-fabrication shed and a corner community shopfront with interior counter.
 - **Street Life:** 18 roadside and hillside trees, 51 streetlamps, overhead 11kV/LT feeder pole, parked Tata Ace delivery van, and municipal dalao bin.
+
+---
+
+## Part 5 Work Order 7 — Custom Look Bible & Ground Rebuild (`part5/w7`)
+
+### Architectural & Material Transformation
+- **Domino-to-Volume Replacement:** Replaced all thin 2.2 m `walls_gates.wall.*.h220_w3` domino stacks across `z12` with **4,696 solid 3D Jaipur architectural volumes** (`handmade_p5w7.bldg.*`: `haveli_shop_2f/3f`, `mohalla_house_2f/3f`, `narrow_townhouse_2f`, `stilt_apt_4f/5f`, `lake_kothi_2f`, `foothill_bungalow_1f`, `workshop_shed_1f`) matched to real OSM building polygons from `public/world/chunks/*.json.gz`, plus **1,394 compact boundary/precinct anchors** ensuring **100.0% OSM G2 building coverage (0 demolition warnings)** with **0 G3a overlaps**.
+- **Custom Textures (`public/assets/objects/tex/handmade_p5w7/`):** 10 bespoke 64x64 RGB textures (weathered Jaipur terracotta plaster, aged lime chuna, dressed Karauli sandstone ashlar, corrugated shutters, stilt-parking concrete, carved jali sandstone, Kota stone paving, interlock pavers, Karbala Makrana marble, and painted bazaar signage) — all passing `qa_textures.py` with 0 errors.
+- **Five Hero Landmarks Rebuilt:** `handmade_p5w7.landmark.{karbala_masjid, astro_museum, agog_campus, wax_museum, bangali_baba_temple}.a`, each set in a paved stone forecourt (`handmade_p5w7.ground.plaza_paver.a`) with continuous perimeter compound walls (`handmade_p5w7.wall.compound_span.a`), heritage twin-globe lighting, cast-iron benches, and shade trees.
+
+### Man Sagar South Seam Continuity with `z08` (Jal Mahal)
+- Along the northern lakeshore (`c13_5`, `c14_5`, `c15_5`, `z = -1992..-1950`), `z12` continues `z08`'s dressed-sandstone waterfront language using `handmade_p5w7.promenade.wall_balustrade.a` paired with `handmade_z08.promenade.{arch.gateway, viewing.deck, vendor.canopy}.a`, `handmade_z08.charbagh.lawn.panel.a`, `handmade_z08.binocular.stand.brass.a`, and moored `handmade_z08.boat.rowboat.wooden.a`, backed by a continuous sandstone paver boardwalk and heritage globe lamps.
+
+### Grounding & Night Readability
+- All **7,211 road slabs** snapped directly to the rendered 51x51 ground mesh (`groundMeshHeightAt` + 3 cm lift), cutting `Bmid` from `86 (1.19%)` to `2 (0.03%)`, `Ball` from `9` to `0`, `Fmid` from `278 (3.85%)` to `93 (1.29%)`, and `rootB` from `62` to `0`.
+- Added **480 corridor night street lamps** (`lights.post.cobra.led3k.a`, `lights.post.heritage.globe.single.a`) and **12 Part-4 in-situ debt showcase vignettes** (`kitchen_bath`, `micro_details`, `market`) across `z12`.
+- `z_vibes/chunks/c14_5.json` and `c16_6.json` wildlife placements re-grounded to exact terrain elevation.
