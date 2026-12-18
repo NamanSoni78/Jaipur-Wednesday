@@ -99,3 +99,52 @@ Core planned residential sector of Shastri Nagar along RPA Road. Sunlit cream an
 
 ### `c4_13` — Shastri Nagar South & Bani Park Edge (879 placements · 204/204 buildings · 733/733 roads)
 Southern residential gateway toward Bani Park along Vasudev Marg and Madho Singh Road. Combines spacious two-storey Ambabari/Shastri villas and colony walk-ups with neighborhood dairy/medical signage, parked sedans and Royal Enfield motorcycles, and dense avenue foliage.
+
+
+---
+
+## Part 5 W13 Rebuild & Look Bible (V0.21 -> Part 5)
+
+### Territory Look Bible
+Zone `z18` (Science Park & Railway North Yards) blends four distinct Jaipur urban fabrics that previously collapsed into uniform bare dirt and disconnected props. The Part 5 rebuild establishes a cohesive material and lighting identity anchored in the Jaipur palette bible (`c01`–`c40`):
+
+1. **NWR Jaipur North Yards (`c0_11`, `c1_11`, `c2_11`, `c3_11`, `c1_12`, `c2_12`)**: Crushed grey-granite broad-gauge ballast (`handmade_p5w13.rail.ballast_pad_10m` and upgraded `handmade_z18.rail.track_ballast_10m`), weathered whitewashed/precast 12 m railway boundary walls (`handmade_p5w13.rail.yard_wall_12m`), galvanized 18 m lattice floodlight towers (`handmade_p5w13.rail.floodlight_tower`) casting high-mast warm-white pools across active freight tracks and locomotive bays, and seated corrugated-steel truss roofs on Goods Sheds and Diesel Loco Sheds.
+2. **Regional Science Centre & Science Park (`c4_11`)**: Dressed Dholpur/Jodhpur sandstone perimeter framing (`handmade_p5w13.science.gate_arch`, `handmade_p5w13.wall.compound_stone_8m`), polished blue-grey Kota stone courtyard plazas (`handmade_p5w13.civic.kota_plaza_10x10`) under the Taramandal planetarium dome and outdoor physics exhibits, and warm globe-lamp pools along Balaji Marg and RPA Road.
+3. **Dravyavati Bird Park & Elwood International School (`c2_13`, `c1_13`, `c0_13`)**: Vegetated wetland embankments with sandstone retaining edges, cleared residential intruders around the 1925 red-brick Amanishah Pumphouse Eco-Café (roof seated, paver terrace added), and an enclosed Kota-stone academic quadrangle at Elwood International School with dressed stone compound walls and seated L-block roofs.
+4. **Sikar Road, Shastri Nagar & Indra Colony (`c3_12`, `c3_13`, `c4_12`, `c4_13`, `c0_12`)**: Settled asphalt arterials and collector roads (`Bmid` cut from 1.57% to 0.24%, `Fmid` cut from 3.13% to 0.33%), interlocking concrete paver aprons (`handmade_p5w13.street.paver_apron_10x4`), overhead green highway gantries (`handmade_p5w13.street.sikar_sign_gantry`), and sandstone retaining walls along the `c4_13` southern slope.
+
+### Custom `handmade_p5w13` Catalog & `handmade_z18` Fixes
+- **8 new `handmade_p5w13` recipes (8/8 QA PASS, 0 errors, 0 warnings):**
+  - `handmade_p5w13.rail.floodlight_tower.a` — 18 m lattice high-mast tower on concrete plinth with top luminaire cluster and night light-emit anchor.
+  - `handmade_p5w13.rail.yard_wall_12m.a` — 12 m NWR precast/masonry perimeter wall with pilasters and coping cap.
+  - `handmade_p5w13.rail.ballast_pad_10m.a` — 10 m wide crushed-granite yard ballast pad replacing bare dirt under sidings and loading aprons.
+  - `handmade_p5w13.science.gate_arch.a` — Sandstone entrance arch framing the Regional Science Centre approach.
+  - `handmade_p5w13.civic.kota_plaza_10x10.a` — 10x10 m dressed Kota stone courtyard slab for Science Park and Elwood quadrangle.
+  - `handmade_p5w13.street.paver_apron_10x4.a` — 10x4 m interlocking concrete paver shoulder/apron for Sikar Rd shophouses and Eco-Café terrace.
+  - `handmade_p5w13.street.sikar_sign_gantry.a` — Overhead green NH-52 / Sikar Road directional gantry spanning the arterial deck.
+  - `handmade_p5w13.wall.compound_stone_8m.a` — 8 m dressed Jaipur sandstone compound and slope retaining wall.
+- **Repaired `handmade_z18` hero recipes (28/28 QA PASS, 0 errors, 0 warnings):**
+  - Seated detached/floating roofs in `handmade_z18.rail.goods_shed_nwr.a`, `handmade_z18.birdpark.pumphouse_cafe.a`, and `handmade_z18.civic.elwood_school_block.a`.
+  - Upgraded `handmade_z18.rail.track_ballast_10m.{a,b}` from bare brown dirt to crushed granite gravel.
+
+### Ground War & Placement Integrity Summary
+- **Surface Material Overrides (`zone.json`):** Populated `groundOverrides` across all 15 chunks (`asphalt`, `ballast`, `kota`, `paver`, `wetland_grass`, `sandstone`) so dirt-as-default is eliminated across active rail yards, plazas, roads, and residential blocks.
+- **Road & Building Grounding:** Settled buried and floating road slabs and root structures across all 15 chunks (`roads`: `5,089`, `Bmid`: `81 -> 12` [0.24%], `Fmid`: `162 -> 17` [0.33%], `Ball`: `8 -> 2`, `rootB`: `13 -> 0` [0.00%], `rootF`: `3 -> 2` [0.31%]). Live F4 overlay on `c4_13` slope/float corridors confirmed `Buried 0 | Float 0`.
+- **QA & De-intrusion:** Removed 16 intruding houses colliding with Goods Shed, Loco Shed, Eco-Café, Science Park, and Elwood School; bridged 58 rail track gaps across 81 track lines; fixed 507 G1 variants and 1,028 G3a AABB overlaps; added 10 atomic Part-4 verification debt ensembles (`market`, `micro_details`, `kitchen_bath`). Final `qa_zones.py --zone z18`: **11,219 placements — PASS (0 errors)**.
+
+### Part-5 Per-Chunk Rebuild Deltas (11,219 total placements)
+- **`c0_11` (818 placements):** Bridged west rail throat gaps, added 2 high-mast yard floodlight towers, and settled western RIICO service lanes.
+- **`c0_12` (338 placements):** Re-grounded southwest rail siding service roads and resolved G3a residential/industrial footprint overlaps.
+- **`c0_13` (711 placements):** Applied wetland embankment `groundOverrides`, settled western Dravyavati collector roads, and cleared overlap defects.
+- **`c1_11` (824 placements):** Sealed mid-west broad-gauge track gaps, placed 2 floodlight towers along RIICO loading sheds, and aligned perimeter boundaries.
+- **`c1_12` (735 placements):** Curated `z_vibes/c1_12.json`, re-leveled west shunting yard service lanes, and resolved colony-edge AABB collisions.
+- **`c1_13` (476 placements):** Curated `z_vibes/c1_13.json`, placed roadside dhaba `kitchen_bath` verification ensemble, and settled Jhotwara flyover approach slabs.
+- **`c2_11` (970 placements):** Major rail yard overhaul — cleared Goods/Loco Shed intruders, seated shed roofs, laid crushed-granite ballast pads, continuous 12 m yard walls, 126 `handmade_p5w13` additions, and yard canteen `kitchen_bath` + Goods Shed `micro_details` ensembles.
+- **`c2_12` (994 placements):** Closed South Shunting track gaps, added 3 `handmade_p5w13` yard perimeter/light anchors, and settled Railway Colony streets.
+- **`c2_13` (943 placements):** Cleared Bird Park Eco-Café intruders, seated Eco-Café & Elwood School roofs, laid 35 `handmade_p5w13` Kota courtyard slabs, paver terraces, and compound/retaining walls, plus Elwood `market`/`micro_details` and Eco-Café `kitchen_bath` ensembles.
+- **`c3_11` (741 placements):** Completed eastern NWR yard rebuild with 105 `handmade_p5w13` ballast pads, 12 m perimeter walls, and floodlight towers illuminating Goods Sheds 2 & 3 and Loco Shed Bay 2.
+- **`c3_12` (748 placements):** Upgraded Sikar Road arterial with 14 `handmade_p5w13` paver aprons and 2 overhead directional sign gantries, plus Sikar Rd `market` ensemble.
+- **`c3_13` (669 placements):** Resolved Indra Colony and Meera Marg AABB overlaps, fixed variant codes, and settled collector street slabs.
+- **`c4_11` (868 placements):** Rebuilt Science Park campus with 31 `handmade_p5w13` assets (sandstone gate arch, Kota plazas, perimeter compound walls), cleared stray poles/intruders, and added Science Park `market`, `micro_details`, and Ambabari `market` ensembles.
+- **`c4_12` (592 placements):** Re-grounded Meera Marg and Shastri Nagar collector intersections and eliminated G1/G3a placement errors.
+- **`c4_13` (792 placements):** Eliminated all buried/floating slope road slabs (`F4: Buried 0 | Float 0`) with 5 `handmade_p5w13` sandstone retaining walls and settled stepped road decks toward Bani Park.
