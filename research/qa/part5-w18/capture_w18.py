@@ -61,7 +61,7 @@ SKYLINE_POSES = [
 DETAIL_CLOSEUPS = [
     {"id": "d01_wall_base_contact", "cat": "detail", "x": 1337.0, "z": 2195.0, "agl": 1.1, "heading": 75, "pitch": -15, "tods": [10.0], "note": "Wall-base contact on Johari arcade"},
     {"id": "d02_kerb_road_seam", "cat": "detail", "x": 1341.0, "z": 2170.0, "agl": 0.7, "heading": 15, "pitch": -22, "tods": [10.0], "note": "Kerb and road slab seam"},
-    {"id": "d03_ground_material_kota", "cat": "detail", "x": 1188.0, "z": 2982.0, "agl": 1.1, "heading": 190, "pitch": -28, "tods": [17.5], "note": "Kota stone plaza paving material"},
+    {"id": "d03_ground_material_kota", "cat": "detail", "x": 1344.5, "z": 2200.0, "agl": 1.4, "heading": 180, "pitch": -32, "tods": [17.5], "note": "Kota stone plaza paving material"},
     {"id": "d04_shopfront_signage", "cat": "detail", "x": 1342.0, "z": 2188.0, "agl": 2.2, "heading": 80, "pitch": 5, "tods": [10.0, 21.5], "note": "Bazaar shopfront signage fascia day & night"},
     {"id": "d05_night_window_wall", "cat": "detail", "x": 1340.0, "z": 2205.0, "agl": 3.5, "heading": 275, "pitch": 8, "tods": [21.5], "note": "Night glowing jharokha window wall"},
     {"id": "d06_street_light_pool", "cat": "detail", "x": 1344.7, "z": 2190.0, "agl": 2.4, "heading": 0, "pitch": -14, "tods": [21.5], "note": "Night heritage lamp & festoon light pool"},
@@ -92,7 +92,7 @@ PART4_DEBT_POSES = [
     {"id": "q05_p4_micro_details_chaura", "cat": "debt_part4", "x": 679.0, "z": 2065.0, "agl": 1.3, "heading": 270, "pitch": -14, "tods": [17.5, 21.5], "note": "Part 4 debt: micro_details Chaura Rasta sidewalk"},
     {"id": "q06_p4_market_cluster_mi", "cat": "debt_part4", "x": 485.0, "z": 3014.0, "agl": 1.5, "heading": 180, "pitch": -10, "tods": [10.0, 21.5], "note": "Part 4 debt: MI Road market + micro_details cluster"},
     {"id": "q07_p4_kitchen_bath_kishan", "cat": "debt_part4", "x": 287.0, "z": 2195.0, "agl": 1.5, "heading": 270, "pitch": -12, "tods": [10.0, 17.5], "note": "Part 4 debt: kitchen_bath haveli yard Kishanpole"},
-    {"id": "q08_p4_micro_details_albert", "cat": "debt_part4", "x": 1192.0, "z": 2980.0, "agl": 1.3, "heading": 195, "pitch": -14, "tods": [17.5, 21.5], "note": "Part 4 debt: micro_details Albert Hall plaza"},
+    {"id": "q08_p4_micro_details_albert", "cat": "debt_part4", "x": 1161.0, "z": 2955.0, "agl": 1.8, "heading": 135, "pitch": -6, "tods": [17.5, 21.5], "note": "Part 4 debt: micro_details Albert Hall west promenade"},
 ]
 
 EXTRA_SHOWCASE_POSES = [

@@ -210,8 +210,14 @@ def build_hero_and_bazaar_placements(hf, idx):
     add("handmade_p5w18.landmark.albert_hall_pavilion.a", ax, az, rotY=180.0,
         why="Hero Indo-Saracenic Albert Hall Museum replacing exploded V0.21 b21 pieces", prio=260)
     # Formal Kota stone forecourt plaza slabs in front & sides (non-overlapping 11m grid, subtle rotY variation)
+    def slab_flat(cx, cz, half=5.0, max_span=0.14):
+        hs = [hf.height(cx + ox, cz + oz) for ox in (-half, half) for oz in (-half, half)]
+        return (max(hs) - min(hs)) <= max_span
+
     for xi, dx in enumerate((-22.0, -11.0, 0.0, 11.0, 22.0)):
         for zi, dz in enumerate((-28.0, -18.0)):
+            if not slab_flat(ax + dx, az + dz):
+                continue
             rot = float(((xi * 37 + zi * 53) % 4) * 90 + ((xi - zi) * 2.5))
             add("handmade_p5w18.ground.kota_plaza_slab.a", ax + dx, az + dz,
                 rotY=rot,
@@ -241,13 +247,13 @@ def build_hero_and_bazaar_placements(hf, idx):
     ]:
         add("handmade_p5w18.lighting.heritage_lamp_post.a", lx, lz, rotY=lrot,
             why="Warm heritage lamp illuminating Albert Hall Museum plaza at night", prio=190)
-    # Micro-details + market chai cart at Albert Hall plaza (Part-4 debt showcase q08)
-    add("micro_details.bundle.bazaar_entrance_fixtures.a", 1191.5, 2975.0, rotY=15.0,
-        why="Part-4 debt: heritage plaza entrance fixtures at Albert Hall", prio=192)
-    add("micro_details.bundle.pavement_drain_decay.a", 1189.0, 2977.5, rotY=195.0,
-        why="Part-4 debt: stone drain edge detail at Albert Hall forecourt", prio=192)
-    add("handmade_p5w18.market.chai_sweet_cart.a", 1196.5, 2976.5, rotY=210.0,
-        why="Evening kulhad chai cart serving Albert Hall Museum visitors", prio=192)
+    # Micro-details + market chai cart at Albert Hall west promenade (Part-4 debt showcase q08)
+    add("micro_details.bundle.bazaar_entrance_fixtures.a", 1168.0, 2962.0, rotY=135.0,
+        why="Part-4 debt: heritage plaza entrance fixtures at Albert Hall", prio=210)
+    add("micro_details.bundle.pavement_drain_decay.a", 1165.5, 2964.5, rotY=135.0,
+        why="Part-4 debt: stone drain edge detail at Albert Hall forecourt", prio=210)
+    add("handmade_p5w18.market.chai_sweet_cart.a", 1171.5, 2964.5, rotY=140.0,
+        why="Evening kulhad chai cart serving Albert Hall Museum visitors", prio=210)
 
     # ------------------------------------------------------------------
     # 2. FOUR HISTORIC SOUTHERN GATES (Sanganeri, Ajmeri, New, Ghat)
@@ -267,11 +273,21 @@ def build_hero_and_bazaar_placements(hf, idx):
             why=f"West flanking Pink City wall adjoining {gname}", prio=195)
         add("handmade_p5w18.facade.haveli_jharokha_wall.a", gx + 13.5, gz, rotY=grot - 2.5,
             why=f"East flanking Pink City wall adjoining {gname}", prio=195)
-        # Kota stone plaza paving south of gate (outside central road)
-        add("handmade_p5w18.ground.kota_plaza_slab.a", gx - 11.5, gz + 11.5, rotY=4.0,
-            why=f"Kota stone forecourt southwest of {gname}", prio=180)
-        add("handmade_p5w18.ground.kota_plaza_slab.a", gx + 11.5, gz + 11.5, rotY=94.0,
-            why=f"Kota stone forecourt southeast of {gname}", prio=180)
+        # Symmetric stepped red-sandstone retaining fore-plinths on sloped Ghat Gate piers
+        if gname == "Ghat Gate":
+            add("handmade_p5w18.ground.gate_plinth_apron.a", gx - 9.0, gz + 4.5, rotY=0.0,
+                scale=[0.88, 1.0, 1.0], y_off=0.0,
+                why="West pier stepped red-sandstone retaining plinth grounding Ghat Gate on slope", prio=255)
+            add("handmade_p5w18.ground.gate_plinth_apron.a", gx + 8.5, gz + 4.5, rotY=0.0,
+                scale=[0.88, 1.0, 1.0], y_off=0.0,
+                why="East pier stepped red-sandstone retaining plinth grounding Ghat Gate on slope", prio=255)
+        # Kota stone plaza paving south of gate (only where terrain is flat -> zero floating wedges)
+        if slab_flat(gx - 11.5, gz + 11.5):
+            add("handmade_p5w18.ground.kota_plaza_slab.a", gx - 11.5, gz + 11.5, rotY=4.0,
+                why=f"Kota stone forecourt southwest of {gname}", prio=180)
+        if slab_flat(gx + 11.5, gz + 11.5):
+            add("handmade_p5w18.ground.kota_plaza_slab.a", gx + 11.5, gz + 11.5, rotY=94.0,
+                why=f"Kota stone forecourt southeast of {gname}", prio=180)
         # Twin heritage lamps framing the gate arch
         add("handmade_p5w18.lighting.heritage_lamp_post.a", gx - 7.8, gz + 8.5, rotY=12.0,
             why=f"West heritage street lamp lighting {gname} approach", prio=190)

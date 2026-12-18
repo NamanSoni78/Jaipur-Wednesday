@@ -379,3 +379,29 @@ Transparency matters as much as craft. Four real engineering constraints remain 
 2. **Horizontal `rotY`-Only Road Slab Stepping on Steeper Slopes:** Because Part 2 placement schemas encode yaw (`rotY`) without pitch or roll, 10.03 m rigid road modules (`roads.seg.*`) can exhibit minor vertical edge stepping along sloped terrain grades—most noticeably along the southern Johari Bazaar descent toward Sanganeri Gate (`c13_15`) and the curving Ram Niwas Garden / Moti Doongri approaches (`c12_16`, `c13_17`). Until terrain-conforming road ribbons or pitch-enabled placement schemas land, road slabs are snapped cleanly within G3b tolerances (`[-0.02 m, +0.30 m]`).
 3. **Open-Backed Facade Enclosures on Ultra-Narrow Walled City Plots (`< 5 m`):** On tightly packed Row 15 footprints narrower than 5 m—particularly inside *Maniharon Ka Rasta*, *Natanjon Ka Rasta*, and *Ganga Mata Ki Gali*—full four-wall perimeter boxes would violate G3a AABB clearance against adjacent footprints. Those narrow lots therefore use composed street-facing facades plus perpendicular side return wings (`walls_gates.*`), preserving unbroken bazaar colonnades and visible shop alcoves from street level while leaving rear courtyard backs open when viewed from high aerial cameras.
 4. **Two Minor G6c Grid-Alignment Warnings (`c11_16` & `c13_15`):** `qa_zones.py` reports **0 errors** across all seven gates (G0–G6) and only two non-blocking G6c heuristic warnings: 12 placements aligned within 3 cm along `x ≈ 471.59` in `c11_16` (a straight north-south Kishanpole/MI Road building edge) and 12 placements along `z ≈ 2037.47` in `c13_15` (a straight east-west Johari Bazaar street frontage). Both reflect genuinely orthogonal 1727 Jaipur street geometry rather than procedural grids, though a ±4 cm micro-jitter pass in V0.20 will clear even these heuristic flags cleanly.
+
+
+---
+
+## Part 5 — Work Order 18 Rebuild Record (`part5/w18`)
+
+### Look Bible (`handmade_p5w18`)
+Zone `z23` (Johari, Bapu & Walled City South) was rebuilt to establish an unmistakable Jaipur Pink City architectural identity anchored on palette-bible c01-c40 materials with custom high-detail PBR textures in `public/assets/objects/tex/handmade_p5w18/`:
+- **Jaipur Pink City Plaster (`jaipur_pink_plaster.png`)**: Warm terracotta-rose lime plaster (`c02`/`c03`) paired with crisp white chuna (`c25`) cornice bands, scalloped merlons, and arched arcade soffits.
+- **Red Sandstone Ashlar (`red_sandstone_masonry.png`)**: Ground-contact plinths, stepped retaining walls (`stepped_retaining_wall.a`), and sloped gate pier aprons (`gate_plinth_apron.a`) grounding hero structures across Walled City slopes.
+- **Dholpur Cream Sandstone (`dholpur_sandstone.png`)**: Indo-Saracenic ashlar for Albert Hall Museum (`albert_hall_pavilion.a`) and coping caps on retaining walls.
+- **Kota Stone Paving (`kota_plaza_paving.png`)**: Blue-grey Kota stone slab plazas (`kota_plaza_slab.a`) along flat bazaar promenades and gate forecourts (gated by `slab_flat(max_span=0.14m)` to prevent floating corners on slopes).
+- **Hand-Painted Bazaar Fascia (`bazaar_sign_fascia.png`)**: Traditional Jaipur Pink City merchant shop boards on continuous veranda bays (`bazaar_arcade_bay.a`).
+
+### What Was Kept vs. Rebuilt
+- **Kept & Grounded**: Real-world OSM/Overture street network, historic road alignments (Johari Bazaar, Bapu Bazaar, Chaura Rasta, Kishanpole Bazaar, MI Road, JLN Marg), residential haveli footprints across all 16 chunks (`c10_15..c13_18`), and curated `z_vibes` overlays inside `z23`.
+- **Rebuilt Systemically (`research/qa/part5-w18/rebuild_z23.py`)**:
+  - Re-graded all 4,617 road segments (`Bmid` 157 -> 0, `Fmid` 207 -> 0, `Ball` 15 -> 0) and snapped 4,366 building roots (`rootB` 130 -> 0, `rootF` 34 -> 24 [0.55%]).
+  - Authored 11 custom recipes in `public/assets/objects/catalog/handmade_p5w18/` (0 QA errors): `albert_hall_pavilion.a`, `pink_city_gate.a`, `bazaar_arcade_bay.a`, `haveli_jharokha_wall.a`, `stepped_retaining_wall.a`, `gate_plinth_apron.a`, `kota_plaza_slab.a`, `bazaar_festoon_arch.a`, `heritage_lamp_post.a`, `chai_sweet_cart.a`, `jeweller_textile_stall.a`.
+  - Built continuous double-sided Pink City veranda colonnades, warm night festoon arches, twin-globe heritage lamps, and grounded Part-4 debt ensembles (`market`, `kitchen_bath`, `micro_details`) across Johari, Bapu, Chaura Rasta, and Kishanpole.
+  - Grounded Albert Hall Museum with 3.8m red-sandstone retaining podium walls and grounded Ghat Gate's sloped piers with symmetric `gate_plinth_apron.a` plinths.
+  - Resolved all 5,860 V0.21 `qa_zones.py` errors down to **0 errors** (56,119 placements).
+
+### Boundary Seams (for Orchestrator Merge)
+- **North seam (`z=2000`, `c10_15..c13_15`)**: Johari Bazaar, Bapu Bazaar, Chaura Rasta, and Kishanpole Bazaar spines terminate cleanly at `z >= 2002` inside `z23` with continuous arcade bays and graded road slabs ready to meet the Tripolia / Badi Chaupar neighbor zone.
+- **West (`x=0`), East (`x=1600`), South (`z=3600`) seams**: MI Road, Tonk Road, and JLN Marg carriageways are graded flush to heightmap at chunk boundaries without modifying any neighbor chunk.
