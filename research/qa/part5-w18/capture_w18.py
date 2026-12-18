@@ -250,8 +250,8 @@ def run_captures(poses, out_dir, only_first_tod=False, resume=True, batch_size=8
                     page.evaluate(
                         f"() => {{ window.__jwSky.setCameraPos({pose['x']}, {alt}, {pose['z']}, {pose['heading']}, {pose['pitch']}); window.__jwSky.setTime({needed[0][0]}); }}"
                     )
-                    time.sleep(1.8)
-                    st = wait_settled(page, pose["x"], pose["z"], max_wait=28.0, min_wait=2.0)
+                    time.sleep(2.5)
+                    st = wait_settled(page, pose["x"], pose["z"], max_wait=32.0, min_wait=4.5)
                     hide_hud(page)
                     time.sleep(0.3)
 

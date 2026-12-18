@@ -216,17 +216,17 @@ def build_hero_and_bazaar_placements(hf, idx):
             add("handmade_p5w18.ground.kota_plaza_slab.a", ax + dx, az + dz,
                 rotY=rot,
                 why="Formal Kota stone paving apron in front of Albert Hall Museum", prio=185)
-    # Stepped red-sandstone terrace retaining wall ring around Albert Hall knoll (zero east/west/south slope float)
-    for rz in (-5.5, 5.5):
-        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + 19.2, az + rz, rotY=90.0,
-            why="East slope red-sandstone retaining wall anchoring Albert Hall terrace on knoll", prio=196)
-        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax - 19.2, az + rz, rotY=270.0,
-            why="West slope red-sandstone retaining wall anchoring Albert Hall terrace on knoll", prio=196)
-    for rx in (-11.0, 0.0, 11.0):
-        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + rx, az + 12.2, rotY=0.0,
-            why="South slope red-sandstone retaining wall anchoring Albert Hall terrace", prio=196)
-        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + rx, az - 12.2, rotY=180.0,
-            why="North forecourt red-sandstone retaining terrace plinth for Albert Hall", prio=196)
+    # Stepped red-sandstone terrace retaining wall ring tucked tightly under Albert Hall plinth (zero gap on 2.85m E-S drop)
+    for rz in (-6.5, 0.0, 6.5):
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + 17.3, az + rz, rotY=90.0, y_off=-0.15,
+            why="East slope 3.2m red-sandstone retaining wall anchoring Albert Hall terrace on knoll", prio=196)
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax - 17.3, az + rz, rotY=270.0, y_off=-0.15,
+            why="West slope 3.2m red-sandstone retaining wall anchoring Albert Hall terrace on knoll", prio=196)
+    for rx in (-12.0, 0.0, 12.0):
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + rx, az + 10.6, rotY=0.0, y_off=-0.15,
+            why="South slope 3.2m red-sandstone retaining wall anchoring Albert Hall terrace", prio=196)
+        add("handmade_p5w18.ground.stepped_retaining_wall.a", ax + rx, az - 10.6, rotY=180.0, y_off=-0.15,
+            why="North forecourt 3.2m red-sandstone retaining terrace plinth for Albert Hall", prio=196)
     # Bapu Bazaar south-edge retaining wall along gentle slope (e02)
     for bx in (922.0, 945.0, 968.0):
         add("handmade_p5w18.ground.stepped_retaining_wall.a", bx, 2204.5, rotY=180.0,
@@ -305,10 +305,10 @@ def build_hero_and_bazaar_placements(hf, idx):
             # Organic handmade micro-variation (>2 deg spread across 100m -> G6a/G6c clean)
             jitter = ((idx_i * 7) % 7 - 3) * 1.4
             lat_j = ((idx_i * 5) % 5 - 2) * 0.14
-            add(w_ref, cx - half_w + lat_j, z, rotY=90.0 + jitter,
-                why=f"{name} west continuous Pink City arcade bay", prio=195)
-            add(e_ref, cx + half_w - lat_j, z, rotY=270.0 - jitter,
-                why=f"{name} east continuous Pink City arcade bay", prio=195)
+            add(w_ref, cx - half_w + lat_j, z, rotY=270.0 + jitter,
+                why=f"{name} west continuous Pink City arcade bay facing street", prio=195)
+            add(e_ref, cx + half_w - lat_j, z, rotY=90.0 - jitter,
+                why=f"{name} east continuous Pink City arcade bay facing street", prio=195)
 
             # Overhead warm festoon light arch every 2 bays (y_off=0.22 clears road slab top -> 0 road overlap!)
             if idx_i % 2 == 0:
