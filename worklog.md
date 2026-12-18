@@ -34,7 +34,7 @@
 6,598 recipes (62 categories; 25 handmade_p5w* namespaces = 490 new recipes), 1,320 textures, **559,739 placements across 31 zones** (density-system rebuilds), 25 territory dossiers + vision evidence dirs; engine/runtime unchanged from V0.21 (WASM bake, BC7, grade toolkit all live).
 
 ### Handoff — PART 6 (next): ENGINE FIDELITY WAVE
-The world is structurally GTA-6-shaped; the pictures are not yet. Part 6 = the lighting/material/post wave: directional sun commitment + contact shadows, golden-hour color script, exposure/tonemap per time slot, material response (wear/contact-AO), capture discipline at 1280×800 with the grade CLI wired to every territory's anchors. Orders in `fleet/part6/` (to be written next session).
+The world is structurally GTA-6-shaped; the pictures are not yet. Part 6 = the lighting/material/post wave: directional sun commitment + contact shadows, golden-hour color script, exposure/tonemap per time slot, material response (wear/contact-AO), capture discipline at 1280×800 with the grade CLI wired to every territory's anchors. **Order written and dispatched: `fleet/part6/plan6-w1.md`** (GPT ASTRA 6.3, single agent, engine-exclusive scope, ≥400-frame 1280×800 ledger, no-FPS-regression law, world content frozen). A follow-up `part6-w2` territory re-verification sweep (w17 in-situ ledger + all-territory 1280×800 recapture) dispatches ONLY after the engine PR merges — it depends on the new lighting. Agent auth protocol from now on: GitHub credentials are handed to agents in their own chats, NEVER embedded in order files (the leak that killed the last PAT).
 
 ### Residual notes (honest)
 1. Engine day/golden lighting debt (flat ambient, weak directional shadows) — THE blocker for the 1:1 GTA-6 claim; Part-6 scope.
