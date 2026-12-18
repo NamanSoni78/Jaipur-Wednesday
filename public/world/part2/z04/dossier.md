@@ -1757,3 +1757,30 @@ South of Z -2880 m, seventeen road corridors stitch flush into z05 (`c19_3`), ca
 - Southern z05 Stitch Network: Seventeen verified road endpoints along Z -2800 m lock SH-55's dual lanes and 15 collector/mohalla feeds into c19_3.
 - G6c Clearance Audit: Shifting b227 dish (+0.21 m X) and b317 coping (+0.20 m X) plus b237 in c19_0 eliminated the sole zone-wide warning.
 - Southeast Bazaar Sign-Off: 4,136 placements, 329/329 buildings, 557/557 road samples, 100.00% unique why-strings, 0 errors, 0 warnings.
+
+
+---
+
+## Part 5 (Work Order 4) — GTA-6 Ground & World Rebuild Record
+
+### Look Bible & Material Identity (`z04` — Amber & Northeast Ridge Wilds)
+- **Palette & Masonry:** Grounded in Jaipur terracotta plaster (`#c87259` / `c01–c40`), warm weathered Aravalli Dholpur/quartzite rubble (`#a37b58` on `handmade_p5w4.fort.aravalli_bastion_wall.a`), and honed blue-grey/warm buff Kota stone plazas (`#b8a892` on `handmade_p5w4.ground.kota_plaza_slab.a`). Dirt-as-default is eliminated across all urban/promenade blocks via `z04/zone.json` `groundOverrides` and physical Kota/kerb aprons.
+- **Kanak Vrindavan & Jal Mahal Waterfront:** Placed all 6 previously orphaned `handmade_z04` hero recipes (`kanak_marble_fountain`, `kanak_chhatri_pavilion`, `jal_mahal_paal_parapet`, etc.) alongside bespoke `handmade_p5w4.gate.kanak_heritage_arch.a`, turning the empty green lawn into a monumental heritage promenade with continuous lakeside parapets, bougainvillea arches, and warm night lanterns.
+- **Steep-Slope Grounding Discipline:** Every road slab and structural root was re-settled to `Heightfield.heightAt(x, z)`. Following native-vision inspection, all horizontal `kota_plaza_slab` and `road_kerb_apron` placements on terrain slopes `> 6.5%` were removed to prevent hillside overhangs while preserving `0.00%` road `Bmid+Fmid` (`0/1,064`, down from `75.96%`).
+- **Night Readability & Part-4 Debt Props:** Added warm 2200K sodium light pools, hanging string lights, festive diyas, and dense `market` / `kitchen_bath` / `micro_details` bazaar storytelling across Amer Road, Kunda, and Amber village lanes.
+- **Final Verification:** `qa_zones.py --zone z04` = **0 errors** (19,662 placements, down from 4,869 errors); `grade_w4.py` = **0.00% Bmid+Fmid**; native-vision verified across Day (`t=10`), Night (`t=21.5`), and Golden Hour (`t=17.5`).
+
+- **Pass 2 Quality Overhaul:** Upgraded all 8 `handmade_p5w4` hero recipes to 120–336 tris (with `anchors.lightEmit` night pools on 6 recipes), restored `c14_2` b55 for 100.0% building coverage, bridged all 23 `G4` road gaps across `c18_2`/`c19_0`/`c19_2`, cleared all `G6a/b/c` warnings, and enriched Amer/Kanak/Kunda hero corridors with warm lighting, heritage arches, and Aravalli greenery. Final Pass-2 gates: `qa_zones.py --zone z04` = **0 errors, 0 warnings** (19,720 placements, 100% buildings, 100% roads); `grade_w4.py` = **0.00% road `Bmid+Fmid`** (`0/1,087`).
+
+### Pass 3 Quality Overhaul Update
+- Deployed 3 new `handmade_p5w4` hero recipes across `z04`: 15 `jal_mahal_ghat_lamp.a` pillars along the `c14_2`/`c15_2`/`c16_2` waterfront promenade, `chai_tapri_kiosk.a` stalls along Amer Road & Kunda foothills, `amber_stepped_bastion.a` watch-bastions on `c15_0`/`c16_0`/`c17_0` high ridges, and `agra_road_dhaba_sign.a` on `c18_0`.
+- Enriched foothill/waterfront chunks (`c16_2` -> 435, `c18_0` -> 420, `c16_1` -> 420, `c15_1` -> 435) with warm corridor lamps, parked vehicles, and elevation-stratified flora (`19,986` total placements, `qa_zones` 0 errors / 0 warnings).
+- Crushed `z04` root burial/float from `1.79%` -> **`0.46%`** while holding road `Bmid+Fmid` at **`0.00%`** (`1,087` roads).
+
+### Pass 4 Mastercraft Upgrade
+- Upgraded all **6 `handmade_z04` hero recipes** (`biopark.entry_arch`, `biopark.watchtower`, `kanak.govind_deoji_mandapa`, `kanak.parikrama_fountain`, `kanak.terrace_channel`, `quarry.crusher_hopper`) with bespoke 256×256 PBR textures (`tex/handmade_p5w4/*.png`), 3 named color variants each, and warm 2200K `anchors.lightEmit` night pools (`qa_objects.py --category handmade_z04`: 6/6 PASS, 0 errors, 0 warnings).
+- Deployed 26 new Pass-4 hero landmarks across `z04` (`amber_baori_pavilion.a`, `jaipur_auto_stand_shelter.a`, `aravalli_retaining_parapet.a`, `kanak_mughal_chabutra.a`) with dual-gate terrain grounding (`20,012` total placements; `qa_zones.py --zone z04`: **0 errors, 0 warnings**; `grade_w4.py`: **0.00% road `Bmid+Fmid`**, **`0.44%` roots**).
+
+### Pass 5 Mastercraft Upgrade
+- Rebuilt all 6 `tex/handmade_p5w4` Pass-4 textures as high-detail 512×512 weathered multi-octave fBM PBR albedo maps (136–244 KB each).
+- Eliminated **all 3 orphaned `handmade_z04` hero monuments**: placed `biopark.entry_arch.a` (`c15_0`, `c16_0`), `biopark.watchtower.a` (`c15_0`, `c16_0`, `c17_0`, `c17_1`), and `kanak.govind_deoji_mandapa.a` (`c14_1`, `c14_2`, `c15_1`), plus variant-cycled night lanterns, chhatri shrines, and watch-bastions across `c17_0`–`c17_2` (`20,045` total placements; `qa_zones.py --zone z04`: **0 errors, 0 warnings**; `grade_w4.py`: **0.00% road `Bmid+Fmid`**, **`0.44%` roots**).

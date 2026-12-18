@@ -20,13 +20,15 @@
       "color": "#687078",
       "roughness": 0.62,
       "metalness": 0.55,
-      "tex": "windows/rolling_shutter_worn_a"
+      "tex": "windows/rolling_shutter_worn_a",
+      "map": "tex/handmade_p5w4/corrugated_industrial_tin.png"
     },
     {
       "color": "#543d32",
       "roughness": 0.68,
       "metalness": 0.6,
-      "tex": "windows/metal_painted_worn_a"
+      "tex": "windows/metal_painted_worn_a",
+      "map": "tex/handmade_p5w4/amagarh_quartzite_ruin.png"
     },
     {
       "color": "#c89d28",
@@ -332,5 +334,44 @@
       ],
       "mat": 3
     }
-  ]
+  ],
+  "variants": [
+    {
+      "name": "jaipur_default",
+      "partColors": [
+        "#687078",
+        "#543d32",
+        "#c89d28",
+        "#dcd6cc",
+        "#7a7670"
+      ]
+    },
+    {
+      "name": "amber_ochre",
+      "partColors": [
+        "#C99A63",
+        "#543d32",
+        "#c89d28",
+        "#dcd6cc",
+        "#7a7670"
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        "#C77D68",
+        "#543d32",
+        "#c89d28",
+        "#dcd6cc",
+        "#7a7670"
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      4.73,
+      0.0
+    ]
+  }
 }

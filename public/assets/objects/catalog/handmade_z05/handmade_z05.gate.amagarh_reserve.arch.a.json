@@ -21,13 +21,15 @@
       "color": "#8a7e6e",
       "roughness": 0.9,
       "metalness": 0.02,
-      "tex": "windows/sandstone_jaipur_a"
+      "tex": "windows/sandstone_jaipur_a",
+      "map": "tex/handmade_p5w4/jaipur_pink_plaster.png"
     },
     {
       "color": "#c9b392",
       "roughness": 0.85,
       "metalness": 0.02,
-      "tex": "windows/sandstone_jaipur_a"
+      "tex": "windows/sandstone_jaipur_a",
+      "map": "tex/handmade_p5w4/carved_ghat_sandstone.png"
     },
     {
       "color": "#5c3b24",
@@ -487,5 +489,47 @@
       ],
       "mat": 2
     }
-  ]
+  ],
+  "variants": [
+    {
+      "name": "jaipur_default",
+      "partColors": [
+        "#8a7e6e",
+        "#c9b392",
+        "#5c3b24",
+        "#1f5a3e",
+        "#c89b3c",
+        "#d8ccb8"
+      ]
+    },
+    {
+      "name": "amber_ochre",
+      "partColors": [
+        "#C99A63",
+        "#c9b392",
+        "#5c3b24",
+        "#1f5a3e",
+        "#c89b3c",
+        "#d8ccb8"
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        "#C77D68",
+        "#c9b392",
+        "#5c3b24",
+        "#1f5a3e",
+        "#c89b3c",
+        "#d8ccb8"
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      4.34,
+      0.0
+    ]
+  }
 }

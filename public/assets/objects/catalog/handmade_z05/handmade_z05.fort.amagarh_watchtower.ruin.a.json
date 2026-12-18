@@ -21,13 +21,15 @@
       "color": "#9e8768",
       "roughness": 0.9,
       "metalness": 0.02,
-      "tex": "windows/sandstone_jaipur_a"
+      "tex": "windows/sandstone_jaipur_a",
+      "map": "tex/handmade_p5w4/amagarh_quartzite_ruin.png"
     },
     {
       "color": "#c4aa82",
       "roughness": 0.86,
       "metalness": 0.02,
-      "tex": "windows/sandstone_jaipur_a"
+      "tex": "windows/sandstone_jaipur_a",
+      "map": "tex/handmade_p5w4/aravalli_rubble_fort.png"
     },
     {
       "color": "#3a3228",
@@ -485,5 +487,44 @@
       ],
       "mat": 0
     }
-  ]
+  ],
+  "variants": [
+    {
+      "name": "jaipur_default",
+      "partColors": [
+        "#9e8768",
+        "#c4aa82",
+        "#3a3228",
+        "#b82c24",
+        "#543d2b"
+      ]
+    },
+    {
+      "name": "amber_ochre",
+      "partColors": [
+        "#C99A63",
+        "#c4aa82",
+        "#3a3228",
+        "#b82c24",
+        "#543d2b"
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        "#C77D68",
+        "#c4aa82",
+        "#3a3228",
+        "#b82c24",
+        "#543d2b"
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      8.11,
+      0.0
+    ]
+  }
 }

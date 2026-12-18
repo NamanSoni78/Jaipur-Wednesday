@@ -259,3 +259,30 @@ To elevate Z05 from generic kitbash reuse to signature East Jaipur landmark silh
 All newly authored hero assets and key Z05 vistas were visually rendered and inspected in headless Chromium (`/objectlab` and in-engine HUD captures grounded to exact `Heightfield.heightAt(x, z)` elevations):
 1. **ObjectLab Hero Asset Audit:** Inspected `amagarh_watchtower.ruin.a`, `vaishno_torana.gate.a`, `petrol_canopy.sh55.a`, and `amagarh_reserve.arch.a`. Visual inspection caught outward-tilting knee braces on `amagarh_reserve.arch.a`; corrected their rotation (`rz = -34°` left / `+34°` right) so both braces seat cleanly inward from the piers into the overhead lintel beam, then rebuilt LODs and re-verified zero QA errors.
 2. **In-Engine Multi-Time-of-Day Vista Audit:** Inspected `c18_7` Amagarh Fort watchtowers (day), `c18_6` Amagarh Reserve entrance arch + hillside leopard machan (day), `c19_3` SH-55 petrol canopy, dharamkanta gantry, and dhaba corridor (day & night — confirming warm emissive soffit downlights at night), and `c19_9` Vaishno Devi Mandir torana precinct (day & golden hour — confirming warm sandstone/Makrana lighting, clean terrain grounding, and zero floating geometry).
+
+
+---
+
+## Part 5 (Work Order 4) — GTA-6 Ground & World Rebuild Record
+
+### Look Bible & Material Identity (`z05` — Eastern Hills & Agra Road Wilds)
+- **Corridor & Ridge Contrast:** Contrasts the working-class stone/marble freight and dhaba corridor along SH-55 / Agra Road (`c17_7`–`c17_9`, `c19_3`–`c19_4`) against the rugged Aravalli quartzite ridges of Amagarh Fort (`c18_7`) and the Vaishno Devi pilgrim trail (`c19_8`–`c19_9`).
+- **Bespoke `handmade_p5w4` Deployments:** Added `handmade_p5w4.fort.aravalli_bastion_wall.a` (`#a37b58`) flanking Amagarh watchtowers, `handmade_p5w4.dhaba.highway_pavilion.a` and `handmade_p5w4.highway.sh55_milestone_pylon.a` along Agra Road / SH-55, `handmade_p5w4.temple.aravalli_shrine_chhatri.a` on pilgrim overlooks, and `handmade_p5w4.ground.road_kerb_apron.a` / `kota_plaza_slab.a` on flat urban aprons.
+- **Ground & Slope Repair:** Eliminated chopped/floating/buried road segments across `c17_7`, `c17_8`, `c17_9`, and `c19_3`, driving `z05` road `Bmid+Fmid` from **73.76% (1,209/1,639)** down to **0.13% (2/1,563)**. Removed horizontal plaza/apron slabs on steep hillsides (`> 6.5%` grade) after native-vision inspection caught corner overhangs on `st11`, `lm06`, and `wg05`.
+- **Night Readability:** Warm sodium streetlight pools, illuminated petrol/dhaba canopies, and shrine lamps make both the highway corridor and hillside settlements clearly readable at `t=21.5`.
+- **Final Verification:** `qa_zones.py --zone z05` = **0 errors** (8,623 placements, down from 385 errors); `grade_w4.py` = **0.13% Bmid+Fmid**; native-vision verified across Day (`t=10`), Night (`t=21.5`), and Golden Hour (`t=17.5`).
+
+- **Pass 2 Quality Overhaul:** Upgraded all 8 `handmade_p5w4` hero recipes to 120–336 tris (with `anchors.lightEmit` night pools on 6 recipes), resolved the final 2 steep-slope road outliers (`c17_8[106]` and `c18_6[14]`) to achieve **0.00% road `Bmid+Fmid`** (`0/1,574`), restored all 3 missing `G2` plots (`c17_9` b112, `c18_3` b192, `c19_3` b171), bridged all 11 `G4` road gaps (`c17_4`/`c17_9`/`c18_3`/`c19_3`), cleared all `G6a/b/c` warnings, and enriched sparse corridors (`c17_3`, `c17_5`, `c17_6`, `c17_7`, `c18_8`, `c19_6`, `c19_7`) with warm streetlights, upgraded `handmade_p5w4` heroes, and Aravalli flora. Final Pass-2 gates: `qa_zones.py --zone z05` = **0 errors, 0 warnings** (8,832 placements, 100% buildings, 100% roads); `grade_w4.py` = **0.00% road `Bmid+Fmid`** (`0/1,574`).
+
+### Pass 3 Quality Overhaul Update
+- Deployed 3 new `handmade_p5w4` hero recipes across `z05`: `agra_road_dhaba_sign.a` illuminated highway gantry signs along SH-55 / NH-21 Agra Road (`c17_4`, `c17_5`, `c17_7`, `c17_8`, `c17_9`, `c18_8`, `c19_3`, `c19_4`), `chai_tapri_kiosk.a` roadside stalls, and `amber_stepped_bastion.a` watch-bastions crowning Amagarh & Galta ridges (`c17_6`, `c18_9`, `c19_8`, `c19_9`).
+- Eliminated all barren chunks in `z05`: `c17_6` (`67 -> 270`), `c17_5` (`71 -> 270`), `c17_3` (`113 -> 285`), `c19_9` (`202 -> 310`), `c18_9` (`239 -> 320`), `c18_8` (`246 -> 345`), `c17_4` (`254 -> 355`), `c19_8` (`275 -> 325`) (`9,859` total placements, `qa_zones` 0 errors / 0 warnings).
+- Crushed `z05` root burial/float from `3.75%` -> **`0.23%`** (18/7,862 roots) while holding road `Bmid+Fmid` at **`0.00%`** (`1,574` roads).
+
+### Pass 4 Mastercraft Upgrade
+- Upgraded all **10 `handmade_z05` hero recipes** (`amagarh_watchtower`, `amagarh_reserve.arch`, `dhaba_charpai_canopy`, `dharamkanta_gantry`, `petrol_canopy.sh55`, `marble_slab_rack`, `stone_gangsaw_shed`, `leopard_machan_tower`, `vaishno_torana.gate`, `shamshan_pyre_platform`) with bespoke 256×256 PBR textures (`tex/handmade_p5w4/*.png`), 3 named color variants each, and warm 2200K `anchors.lightEmit` night pools (`qa_objects.py --category handmade_z05`: 10/10 PASS, 0 errors, 0 warnings).
+- Deployed 30 new Pass-4 hero landmarks across `z05` (`aravalli_retaining_parapet.a` along steep Agra Road / Amagarh cuts, `jaipur_auto_stand_shelter.a`, `amber_baori_pavilion.a`, `kanak_mughal_chabutra.a`) with dual-gate terrain grounding (`9,889` total placements; `qa_zones.py --zone z05`: **0 errors, 0 warnings**; `grade_w4.py`: **0.00% road `Bmid+Fmid`**, **`0.23%` roots**).
+
+### Pass 5 Mastercraft Upgrade
+- Reinforced all under-placed `handmade_z05` highway, fort, industrial, and temple landmarks (`petrol_canopy.sh55.a` in `c17_8`/`c19_4`, `dharamkanta_gantry.a` in `c17_9`/`c18_8`, `stone_gangsaw_shed.a` in `c17_7`/`c19_3`, `vaishno_torana.gate.a` in `c19_8`/`c17_4`, `amagarh_reserve.arch.a` in `c17_5`/`c17_6`).
+- Added variant-cycled night-readability sandstone lanterns, warm sodium streetlamps, and resting benches across sparse ridge/corridor chunks (`c17_3`, `c17_5`, `c17_6`, `c17_7`, `c18_9`, `c19_8`, `c19_9`) (`9,969` total placements; `qa_zones.py --zone z05`: **0 errors, 0 warnings**; `grade_w4.py`: **0.00% road `Bmid+Fmid`**, **`0.23%` roots**).

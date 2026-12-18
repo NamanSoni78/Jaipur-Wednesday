@@ -21,13 +21,15 @@
       "color": "#d4531c",
       "roughness": 0.48,
       "metalness": 0.18,
-      "tex": "windows/metal_painted_worn_a"
+      "tex": "windows/metal_painted_worn_a",
+      "map": "tex/handmade_p5w4/corrugated_industrial_tin.png"
     },
     {
       "color": "#e8e4dc",
       "roughness": 0.55,
       "metalness": 0.1,
-      "tex": "windows/plaster_worn_cream_a"
+      "tex": "windows/plaster_worn_cream_a",
+      "map": "tex/handmade_p5w4/painted_dhaba_signage.png"
     },
     {
       "color": "#8d969e",
@@ -479,5 +481,47 @@
       ],
       "mat": 0
     }
-  ]
+  ],
+  "variants": [
+    {
+      "name": "jaipur_default",
+      "partColors": [
+        "#d4531c",
+        "#e8e4dc",
+        "#8d969e",
+        "#7c7a76",
+        "#1f4e8c",
+        null
+      ]
+    },
+    {
+      "name": "amber_ochre",
+      "partColors": [
+        "#C99A63",
+        "#e8e4dc",
+        "#8d969e",
+        "#7c7a76",
+        "#1f4e8c",
+        null
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        "#C77D68",
+        "#e8e4dc",
+        "#8d969e",
+        "#7c7a76",
+        "#1f4e8c",
+        null
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      5.05,
+      0.0
+    ]
+  }
 }
