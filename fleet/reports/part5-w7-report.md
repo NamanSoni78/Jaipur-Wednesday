@@ -133,3 +133,19 @@ All 12 matching baseline-vs-rebuilt pairs are committed in `research/qa/part5-w7
 10. `pair_gr01_amer_kerb_day.png` — Ground & kerb flushness restored along Amer Road.
 11. `pair_cu10_worst_spot_fixed_day.png` — Previously worst hillside road burial in `c16_6` completely unburied with sweeping valley vista.
 12. `pair_ex01_from_z08_lake_n_day.png` — External skyline from `z08` across Man Sagar Lake showing the continuous rebuilt `z12` lakefront promenade.
+
+---
+
+## 6. V2 Craft & Architectural Realism Upgrade (Post-Review Polish)
+
+Following owner quality feedback, all 10 custom textures and 18 solid-3D recipes in `handmade_p5w7` were rebuilt to a substantially higher visual bar (verified 0 QA errors across textures, objects, zones, TypeScript, and build):
+
+- **4x Texture Resolution Upgrade (`64x64` -> `128x128`):** Re-authored all 10 procedural textures with chiseled bevel ashlar coursing, carved Dholpur floral friezes, 6-pane wooden window mullions with curtain depth, corrugated steel shutter ribs + lock rails, veined Makrana marble, and weathered plaster grain (`qa_textures.py`: 10 files, 0 errors).
+- **Fixed Stucco Color Multiplication (5 True Jaipur Colorways):** Converted `jaipur_pink_plaster.png` to a true neutral stucco base (`238, 236, 232`) so Three.js `partColors` multiplication renders five genuinely distinct Jaipur hues — pastel Jaipur pink (`#df917e`), sun-washed chuna ivory (`#f2e9d6`), golden Jaisalmer ochre (`#e5bc74`), heritage sage-cream (`#d6e1d5`), and Dholpur rose (`#cf8170`) — eliminating monotonous red-orange blocks.
+- **Realistic Architectural Glass:** Replaced bright-blue daytime window tint with dark-tinted reflective glass (`#586674`) in daylight and warm amber interior glow (`#ffba52`, `emissiveIntensity: 1.25`) at night.
+- **Rajputana Silhouette & Facade Articulation:** Added Jaipur **Kangura crenellated parapet merlons**, **sandstone jharokha corbel brackets**, and **outdoor AC compressor units** across residential and commercial recipes (`qa_objects.py`: 18 recipes, 0 errors, 0 warnings).
+- **4-Sided Showpiece Landmarks:**
+  - **Pratap Celebrity Wax Museum** (`736 -> 2,540 tris`): Eliminated blank side walls; added 4-sided 6-pane mullioned windows with chhajjas, pilasters, Kangura parapet, and 4 corner domed chhatris.
+  - **Astrological Museum** (`408 -> 1,160 tris`): Added 4-sided windows, corner pilasters, twin rooftop chhatris, and circular Ram Yantra alongside the Samrat Yantra and observatory dome.
+  - **Bangali Baba Temple** (`568 -> 760 tris`): Added corner Urushringa miniature spires flanking the Nagara shikhara and glowing side sanctum arch niches.
+- **Re-Captured & Re-Verified:** All 12 Before/After comparison pairs in `research/qa/part5-w7/pairs/` and 14 V2 showcase frames were re-rendered and re-approved via native vision (`final_v2_craft` entries in `fleet/part5/w7/vision-ledger.jsonl`).

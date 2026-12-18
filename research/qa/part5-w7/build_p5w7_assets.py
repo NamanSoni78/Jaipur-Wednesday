@@ -21,103 +21,148 @@ def clamp(v: float) -> int:
 
 def make_textures() -> None:
     rng = random.Random(50707)
+    S = 128
 
     def save_tex(name: str, fn) -> None:
-        img = Image.new("RGB", (64, 64))
+        img = Image.new("RGB", (S, S))
         px = img.load()
-        for y in range(64):
-            for x in range(64):
+        for y in range(S):
+            for x in range(S):
                 r, g, b = fn(x, y, rng)
                 px[x, y] = (clamp(r), clamp(g), clamp(b))
         img.save(TEX_DIR / f"{name}.png", optimize=True)
 
-    # 1. Jaipur pink weathered plaster with subtle horizontal wash & dampness
-    save_tex("jaipur_pink_plaster", lambda x, y, r: (
-        214 + math.sin(y * 0.25) * 8 + math.cos(x * 0.19) * 5 + r.uniform(-12, 12) - (16 if y > 52 else 0),
-        134 + math.sin(y * 0.25) * 6 + math.cos(x * 0.19) * 4 + r.uniform(-10, 10) - (14 if y > 52 else 0),
-        118 + math.sin(y * 0.25) * 5 + math.cos(x * 0.19) * 4 + r.uniform(-9, 9) - (10 if y > 52 else 0),
-    ))
+    # 1. TRUE NEUTRAL STUCCO BASE (238, 236, 232) so all 5 partColors render accurately!
+    # Includes fine trowel grain, subtle plaster mottling, horizontal lime-wash, and plinth weathering.
+    def neutral_stucco(x: int, y: int, r: random.Random):
+        mottle = math.sin(x * 0.09 + math.cos(y * 0.07) * 1.5) * 6 + math.cos(y * 0.14) * 4
+        damp = -22 * ((y - 104) / 24.0) if y > 104 else 0
+        eave = -10 * ((12 - y) / 12.0) if y < 12 else 0
+        grain = r.uniform(-8, 8)
+        base = 236 + mottle + damp + eave + grain
+        return (base + 2, base, base - 3)
+    save_tex("jaipur_pink_plaster", neutral_stucco)
 
-    # 2. Warm chuna cream lime plaster with aged mottling
-    save_tex("chuna_cream_plaster", lambda x, y, r: (
-        232 + math.sin((x + y) * 0.17) * 7 + r.uniform(-11, 11) - (18 if y > 54 else 0),
-        219 + math.sin((x + y) * 0.17) * 7 + r.uniform(-10, 10) - (16 if y > 54 else 0),
-        192 + math.sin((x + y) * 0.17) * 6 + r.uniform(-10, 10) - (14 if y > 54 else 0),
-    ))
+    # 2. Warm chuna cream lime plaster with aged mottling & cornice shadow
+    def chuna_cream(x: int, y: int, r: random.Random):
+        mottle = math.sin((x + y) * 0.08) * 6 + math.cos((x - y) * 0.11) * 4
+        damp = -20 * ((y - 108) / 20.0) if y > 108 else 0
+        g = r.uniform(-8, 8)
+        return (238 + mottle + damp + g, 228 + mottle + damp + g, 204 + mottle + damp + g)
+    save_tex("chuna_cream_plaster", chuna_cream)
 
-    # 3. Ochre / sandstone mustard Jaipur facade plaster
-    save_tex("ochre_haveli_plaster", lambda x, y, r: (
-        220 + math.cos(y * 0.22) * 8 + r.uniform(-12, 12) - (15 if y > 52 else 0),
-        172 + math.cos(y * 0.22) * 7 + r.uniform(-10, 10) - (12 if y > 52 else 0),
-        114 + math.cos(y * 0.22) * 5 + r.uniform(-9, 9) - (10 if y > 52 else 0),
-    ))
+    # 3. Ochre / Jaisalmer sandstone plaster with subtle coursed wash
+    def ochre_plaster(x: int, y: int, r: random.Random):
+        mottle = math.cos(y * 0.11) * 7 + math.sin(x * 0.09) * 5
+        damp = -18 * ((y - 106) / 22.0) if y > 106 else 0
+        g = r.uniform(-8, 8)
+        return (230 + mottle + damp + g, 188 + mottle + damp + g, 128 + mottle + damp + g)
+    save_tex("ochre_haveli_plaster", ochre_plaster)
 
-    # 4. Karauli red sandstone ashlar courses (for promenade, temple, plinths)
+    # 4. Karauli red sandstone ashlar courses (128x128 with bevels & lime mortar)
     def karauli_ashlar(x: int, y: int, r: random.Random):
-        row = y // 16
-        mortar_y = (y % 16) == 0
-        offset = (row % 2) * 16
-        mortar_x = ((x + offset) % 32) == 0
-        if mortar_y or mortar_x:
-            return (110 + r.uniform(-8, 8), 84 + r.uniform(-7, 7), 74 + r.uniform(-7, 7))
-        block_var = ((row * 7 + ((x + offset) // 32) * 13) % 5 - 2) * 6
+        row = y // 24
+        ly = y % 24
+        offset = (row % 2) * 24
+        lx = (x + offset) % 48
+        if ly <= 1 or lx <= 1:
+            return (126 + r.uniform(-6, 6), 106 + r.uniform(-6, 6), 96 + r.uniform(-6, 6))
+        bevel = 10 if (ly == 2 or lx == 2) else (-10 if (ly == 23 or lx == 47) else 0)
+        bvar = ((row * 7 + ((x + offset) // 48) * 13) % 5 - 2) * 7
         return (
-            168 + block_var + r.uniform(-10, 10),
-            92 + block_var * 0.6 + r.uniform(-8, 8),
-            76 + block_var * 0.5 + r.uniform(-7, 7),
+            174 + bvar + bevel + r.uniform(-7, 7),
+            96 + bvar * 0.6 + bevel * 0.6 + r.uniform(-6, 6),
+            80 + bvar * 0.5 + bevel * 0.5 + r.uniform(-6, 6),
         )
     save_tex("karauli_sandstone_ashlar", karauli_ashlar)
 
-    # 5. Dholpur pink-buff carved sandstone blocks
+    # 5. Dholpur pink-buff carved sandstone blocks with decorative relief frieze
     def dholpur_stone(x: int, y: int, r: random.Random):
-        row = y // 16
-        mortar = (y % 16 == 0) or (((x + (row % 2) * 16) % 32) == 0)
-        if mortar:
-            return (148 + r.uniform(-6, 6), 124 + r.uniform(-6, 6), 112 + r.uniform(-6, 6))
-        v = ((row * 11 + x // 16 * 5) % 5 - 2) * 5
-        return (206 + v + r.uniform(-9, 9), 162 + v + r.uniform(-8, 8), 140 + v + r.uniform(-8, 8))
+        row = y // 24
+        ly = y % 24
+        offset = (row % 2) * 24
+        lx = (x + offset) % 48
+        if ly <= 1 or lx <= 1:
+            return (152 + r.uniform(-5, 5), 130 + r.uniform(-5, 5), 118 + r.uniform(-5, 5))
+        # Subtle carved Jaipur scalloped motif in center band of alternating courses
+        carve = 0
+        if row % 2 == 1 and 8 <= ly <= 16:
+            carve = int(math.sin(lx * math.pi / 8.0) * 12)
+        bevel = 8 if (ly == 2 or lx == 2) else (-8 if (ly == 23 or lx == 47) else 0)
+        v = ((row * 11 + ((x + offset) // 48) * 5) % 5 - 2) * 5
+        return (
+            214 + v + bevel + carve + r.uniform(-6, 6),
+            176 + v + bevel + carve + r.uniform(-6, 6),
+            154 + v + bevel + carve + r.uniform(-6, 6),
+        )
     save_tex("dholpur_sandstone_carved", dholpur_stone)
 
-    # 6. Dressed Jaipur plaza paver (red & buff sandstone checkerboard/courses)
+    # 6. Dressed Jaipur interlocking sandstone plaza pavers (128x128)
     def plaza_paver(x: int, y: int, r: random.Random):
-        if x % 16 == 0 or y % 16 == 0:
-            return (104 + r.uniform(-6, 6), 92 + r.uniform(-6, 6), 84 + r.uniform(-6, 6))
-        tile = ((x // 16) + (y // 16)) % 2
+        row = y // 24
+        ly = y % 24
+        offset = (row % 2) * 16
+        lx = (x + offset) % 32
+        if ly <= 1 or lx <= 1:
+            return (112 + r.uniform(-6, 6), 102 + r.uniform(-6, 6), 94 + r.uniform(-6, 6))
+        bevel = 8 if (ly == 2 or lx == 2) else (-8 if (ly == 23 or lx == 31) else 0)
+        tile = (row + (x + offset) // 32) % 3
         if tile == 0:
-            return (182 + r.uniform(-10, 10), 132 + r.uniform(-9, 9), 112 + r.uniform(-8, 8))
-        return (196 + r.uniform(-10, 10), 168 + r.uniform(-9, 9), 142 + r.uniform(-8, 8))
+            return (192 + bevel + r.uniform(-7, 7), 154 + bevel + r.uniform(-6, 6), 134 + bevel + r.uniform(-6, 6))
+        elif tile == 1:
+            return (206 + bevel + r.uniform(-7, 7), 184 + bevel + r.uniform(-6, 6), 160 + bevel + r.uniform(-6, 6))
+        return (180 + bevel + r.uniform(-7, 7), 166 + bevel + r.uniform(-6, 6), 150 + bevel + r.uniform(-6, 6))
     save_tex("jaipur_plaza_paver", plaza_paver)
 
-    # 7. Rolling metal shopfront shutter (corrugated steel slats)
+    # 7. Corrugated rolling steel shopfront shutter (128x128 with slats & lock bar)
     def shutter(x: int, y: int, r: random.Random):
-        rib = math.sin(y * math.pi / 4.0) * 18
-        seam = -22 if (x % 32 == 0) else 0
-        return (94 + rib + seam + r.uniform(-7, 7), 104 + rib + seam + r.uniform(-7, 7), 116 + rib + seam + r.uniform(-7, 7))
+        if y > 116:  # heavy bottom lock rail
+            return (72 + r.uniform(-5, 5), 78 + r.uniform(-5, 5), 86 + r.uniform(-5, 5))
+        rib = math.sin(y * math.pi / 4.0) * 22
+        seam = -24 if (x < 4 or x > 123 or abs(x - 64) < 2) else 0
+        weather = -12 if y > 96 else 0
+        return (
+            106 + rib + seam + weather + r.uniform(-6, 6),
+            116 + rib + seam + weather + r.uniform(-6, 6),
+            126 + rib + seam + weather + r.uniform(-6, 6),
+        )
     save_tex("shop_shutter_steel", shutter)
 
-    # 8. Warm lit residential / commercial window glass (for emissive night glow)
+    # 8. Mullioned 6-pane architectural window glass (128x128, realistic dark frame + warm interior depth)
     def lit_window(x: int, y: int, r: random.Random):
-        frame = (x < 4 or x > 59 or y < 4 or y > 59 or abs(x - 32) < 2 or abs(y - 32) < 2)
-        if frame:
-            return (68 + r.uniform(-5, 5), 48 + r.uniform(-5, 5), 36 + r.uniform(-5, 5))
-        grad = 1.0 - abs(y - 32) / 48.0
-        return (248 * grad + r.uniform(-8, 8), 205 * grad + r.uniform(-8, 8), 128 * grad + r.uniform(-8, 8))
+        outer = (x < 8 or x > 119 or y < 8 or y > 119)
+        mullion = (abs(x - 64) < 3 or abs(y - 44) < 2 or abs(y - 84) < 2)
+        if outer or mullion:
+            return (54 + r.uniform(-5, 5), 36 + r.uniform(-4, 4), 26 + r.uniform(-4, 4))
+        # Subtle curtain drape on sides + warm interior gradient
+        curtain = -28 if (x < 22 or x > 105) else 0
+        grad = 0.85 + 0.15 * (1.0 - abs(y - 64) / 64.0)
+        return (
+            238 * grad + curtain + r.uniform(-6, 6),
+            202 * grad + curtain + r.uniform(-6, 6),
+            142 * grad + curtain + r.uniform(-6, 6),
+        )
     save_tex("warm_window_glass", lit_window)
 
-    # 9. Marble inlay & white mosque stone
+    # 9. Makrana white marble with diagonal grey-gold veining & ashlar joints (128x128)
     def marble_stone(x: int, y: int, r: random.Random):
-        vein = math.sin(x * 0.14 + y * 0.21 + math.sin(x * 0.08) * 2.0) * 10
-        joint = -18 if (y % 32 == 0 or x % 32 == 0) else 0
-        return (236 + vein + joint + r.uniform(-6, 6), 232 + vein + joint + r.uniform(-6, 6), 224 + vein + joint + r.uniform(-6, 6))
+        vein = math.sin(x * 0.08 + y * 0.13 + math.sin(x * 0.05) * 2.5) * 12
+        joint = -20 if (y % 42 <= 1 or (x + (y // 42) * 24) % 64 <= 1) else 0
+        return (
+            240 + vein + joint + r.uniform(-5, 5),
+            236 + vein + joint + r.uniform(-5, 5),
+            228 + vein + joint + r.uniform(-5, 5),
+        )
     save_tex("makrana_marble_ashlar", marble_stone)
 
-    # 10. Striped bazaar shop awning fabric
+    # 10. Woven striped Jaipur bazaar awning with scalloped shadow hem (128x128)
     def awning(x: int, y: int, r: random.Random):
-        stripe = (x // 8) % 2
-        weave = math.sin(y * 0.8) * 5
+        stripe = (x // 16) % 2
+        weave = math.sin(y * 1.1) * 5 + math.cos(x * 1.1) * 3
+        hem = -25 if y > 118 else 0
         if stripe == 0:
-            return (192 + weave + r.uniform(-8, 8), 64 + weave + r.uniform(-7, 7), 58 + weave + r.uniform(-7, 7))
-        return (236 + weave + r.uniform(-8, 8), 224 + weave + r.uniform(-8, 8), 202 + weave + r.uniform(-8, 8))
+            return (196 + weave + hem + r.uniform(-6, 6), 62 + weave + hem + r.uniform(-5, 5), 54 + weave + hem + r.uniform(-5, 5))
+        return (242 + weave + hem + r.uniform(-6, 6), 232 + weave + hem + r.uniform(-5, 5), 210 + weave + hem + r.uniform(-5, 5))
     save_tex("bazaar_awning_stripe", awning)
 
 
@@ -173,33 +218,35 @@ def compute_bbox(parts):
     return [round(mx * 2 + 0.02, 2), round(my + 0.02, 2), round(mz * 2 + 0.02, 2)]
 
 
-def std_bldg_mats(wall_tex="handmade_p5w7/jaipur_pink_plaster", wall_col="#d8927e",
-                  trim_tex="handmade_p5w7/dholpur_sandstone_carved", trim_col="#e0baa4"):
+def std_bldg_mats(wall_tex="handmade_p5w7/jaipur_pink_plaster", wall_col="#df9482",
+                  trim_tex="handmade_p5w7/dholpur_sandstone_carved", trim_col="#e4c2aa"):
     return [
         {"tex": wall_tex, "color": wall_col, "roughness": 0.84, "metalness": 0.0},                         # 0: main wall
-        {"tex": trim_tex, "color": trim_col, "roughness": 0.82, "metalness": 0.0},                         # 1: sandstone trim / chhajja / plinth
-        {"tex": "handmade_p5w7/chuna_cream_plaster", "color": "#efe4ce", "roughness": 0.80, "metalness": 0.0},  # 2: cream cornice / inner wall
-        {"tex": "handmade_p5w7/warm_window_glass", "color": "#ffcf75", "roughness": 0.25, "metalness": 0.1,
-         "emissive": "#ffaa40", "emissiveIntensity": 1.15},                                                # 3: warm lit windows
-        {"tex": "theme/wood_teak_carved", "color": "#5d3a24", "roughness": 0.68, "metalness": 0.0},        # 4: wood doors / frames
-        {"tex": "handmade_p5w7/shop_shutter_steel", "color": "#6d7884", "roughness": 0.45, "metalness": 0.65},  # 5: shop shutters
-        {"tex": "handmade_p5w7/bazaar_awning_stripe", "color": "#d86458", "roughness": 0.85, "metalness": 0.0},  # 6: shop awning
-        {"tex": "theme/metal_wrought_iron_dark", "color": "#2a2d30", "roughness": 0.42, "metalness": 0.82},      # 7: iron railing / AC / gate
-        {"tex": "theme/concrete_raw_weathered", "color": "#8e887f", "roughness": 0.90, "metalness": 0.0},        # 8: roof terrace / plinth base
-        {"tex": "theme/plaster_ochre_fresh", "color": "#ffe29a", "roughness": 0.30, "metalness": 0.0,
-         "emissive": "#ffbe55", "emissiveIntensity": 1.35},                                                # 9: backlit shop fascia
-        {"tex": "theme/metal_tin_fading_blue", "color": "#3d6b94", "roughness": 0.38, "metalness": 0.2},         # 10: rooftop water tank
+        {"tex": trim_tex, "color": trim_col, "roughness": 0.80, "metalness": 0.0},                         # 1: sandstone trim / chhajja / plinth
+        {"tex": "handmade_p5w7/chuna_cream_plaster", "color": "#f3ebd9", "roughness": 0.78, "metalness": 0.0},  # 2: cream cornice / pilasters
+        {"tex": "handmade_p5w7/warm_window_glass", "color": "#586674", "roughness": 0.18, "metalness": 0.25,
+         "emissive": "#ffba52", "emissiveIntensity": 1.25},                                                # 3: realistic dark glass + warm night glow
+        {"tex": "theme/wood_teak_carved", "color": "#553420", "roughness": 0.66, "metalness": 0.0},        # 4: carved teak doors / frames
+        {"tex": "handmade_p5w7/shop_shutter_steel", "color": "#74828f", "roughness": 0.42, "metalness": 0.68},  # 5: corrugated shop shutters
+        {"tex": "handmade_p5w7/bazaar_awning_stripe", "color": "#d96456", "roughness": 0.84, "metalness": 0.0},  # 6: striped bazaar awning
+        {"tex": "theme/metal_wrought_iron_dark", "color": "#282b2e", "roughness": 0.40, "metalness": 0.82},      # 7: wrought iron railing / AC
+        {"tex": "theme/concrete_raw_weathered", "color": "#948d83", "roughness": 0.88, "metalness": 0.0},        # 8: roof terrace / steps
+        {"tex": "theme/plaster_ochre_fresh", "color": "#ffe4a0", "roughness": 0.28, "metalness": 0.0,
+         "emissive": "#ffc25c", "emissiveIntensity": 1.35},                                                # 9: backlit shop fascia
+        {"tex": "theme/metal_tin_fading_blue", "color": "#3d6a92", "roughness": 0.38, "metalness": 0.22},         # 10: rooftop water tank
     ]
 
 
 def bldg_variants():
-    base_tail = ["#d9b095", "#f2ead8", "#ffcf75", "#5a3620", "#687684", "#d95b4e", "#2d3034", "#928b80", "#ffe49e", "#366796"]
+    # Now that jaipur_pink_plaster is a neutral stucco base, all 5 colorways render genuinely distinct Jaipur hues!
+    tail_warm  = ["#e0baa0", "#f4ecd9", "#586674", "#553420", "#707f8d", "#d85c4e", "#282b2e", "#948d83", "#ffe49e", "#366796"]
+    tail_terra = ["#c8745e", "#f6efe0", "#586674", "#553420", "#6a7b88", "#c95044", "#282b2e", "#948d83", "#ffe49e", "#366796"]
     return [
-        {"name": "jaipur_pink", "partColors": ["#d67c68"] + base_tail},
-        {"name": "chuna_cream", "partColors": ["#f0e6d0"] + base_tail},
-        {"name": "ochre_warm", "partColors": ["#e3b568"] + base_tail},
-        {"name": "lime_white", "partColors": ["#d6e3dc"] + base_tail},
-        {"name": "sandstone_rose", "partColors": ["#c47260"] + base_tail},
+        {"name": "jaipur_pink",    "partColors": ["#df917e"] + tail_warm},   # Authentic pastel Jaipur terracotta pink
+        {"name": "chuna_cream",    "partColors": ["#f2e9d6"] + tail_terra},  # Sun-washed ivory chuna with terracotta trim
+        {"name": "ochre_warm",     "partColors": ["#e5bc74"] + tail_warm},   # Golden Jaisalmer sandstone ochre
+        {"name": "lime_white",     "partColors": ["#d6e1d5"] + tail_terra},  # Classic Shastri Nagar heritage sage-cream
+        {"name": "sandstone_rose", "partColors": ["#cf8170"] + tail_warm},   # Warm Dholpur rose sandstone
     ]
 
 
@@ -325,6 +372,21 @@ def make_building(rid: str, label: str, w: float, d: float, floors: int, shopfro
         parts.append(box(w, par_h, 0.24, 0, par_y, -d / 2 + 0.12, 0))
         parts.append(box(0.24, par_h, d - 0.48, w / 2 - 0.12, par_y, 0, 0))
         parts.append(box(0.24, par_h, d - 0.48, -w / 2 + 0.12, par_y, 0, 0))
+        # Jaipur Kangura crenellated parapet merlons along front roofline (stays inside bbox!)
+        n_merl = max(3, int(w / 1.45))
+        for mi in range(n_merl):
+            mx = -w / 2 + 0.55 + (w - 1.1) * (mi / max(1, n_merl - 1))
+            parts.append(box(0.56, 0.34, 0.22, mx, par_y + par_h / 2 + 0.17, d / 2 - 0.12, 2))
+        # Carved sandstone Jharokha projecting bay crown on floor 2+ (adds Jaipur heritage depth!)
+        if floors >= 2 and w >= 6.5:
+            jy = plinth_h + fh + 1.45
+            # Twin sandstone corbel brackets under central balcony/bay
+            parts.append(box(0.24, 0.42, 0.55, -0.95, jy - 1.05, fz + 0.28, 1))
+            parts.append(box(0.24, 0.42, 0.55,  0.95, jy - 1.05, fz + 0.28, 1))
+            # Outdoor AC compressor unit mounted neatly beside top-floor window
+            ac_y = plinth_h + (floors - 1) * fh + 0.72
+            parts.append(box(0.76, 0.52, 0.32, w / 2 - 0.85, ac_y, fz + 0.18, 2))
+            parts.append(box(0.38, 0.36, 0.06, w / 2 - 0.96, ac_y, fz + 0.35, 7))
         # Rooftop stair mumty + blue sintex tank
         if floors >= 2:
             parts.append(box(2.1, 2.2, 2.2, -w * 0.22, total_h + 1.22, -d * 0.18, 2))
@@ -452,6 +514,16 @@ def make_landmarks():
     ]
     for px in (-3.8, -1.4, 1.4, 3.8):
         tp.append(cyl(0.28, 0.32, 4.2, px, 1.6 + 2.1, 5.1, 2, seg=8))
+    # Corner Urushringa miniature spires flanking the main Nagara shikhara
+    for ux in (-2.5, 2.5):
+        for uz in (-3.6, 0.8):
+            tp.append(box(1.5, 2.6, 1.5, ux, 8.2, uz, 0))
+            tp.append(cone(0.85, 1.8, ux, 10.4, uz, 1, seg=6))
+            tp.append(cone(0.22, 0.65, ux, 11.55, uz, 3, seg=6))
+    # Carved stone eaves & side arch niches on sanctum
+    for sx in (1, -1):
+        tp.append(box(0.25, 2.6, 1.8, sx * 3.65, 3.6, -1.4, 4))
+        tp.append(box(0.65, 0.22, 2.4, sx * 3.85, 5.1, -1.4, 0))
     save_recipe(
         "handmade_p5w7.landmark.bangali_baba_temple.a", "Bangali Baba Temple & Nagara Shikhara",
         ["landmark", "heritage", "temple", "class:hero"], t_mats, tp,
@@ -460,42 +532,69 @@ def make_landmarks():
         "Full 3D Bangali Baba Temple with stepped red-sandstone jagati plinth, pillared mandapa, and Nagara shikhara."
     )
 
-    # 3. Pratap Celebrity Wax Museum (20m x 14m x 13m)
-    w_mats = std_bldg_mats("handmade_p5w7/jaipur_pink_plaster", "#d47d6c",
-                           "handmade_p5w7/dholpur_sandstone_carved", "#edd0be")
+    # 3. Pratap Celebrity Wax Museum (20m x 14m x 13.5m — full 4-sided Jaipur Heritage Palace!)
+    w_mats = std_bldg_mats("handmade_p5w7/jaipur_pink_plaster", "#de8a78",
+                           "handmade_p5w7/dholpur_sandstone_carved", "#eed4c0")
     wp = [
-        box(20.6, 0.85, 14.6, 0, 0.425, 0, 1),
-        box(7.2, 0.42, 2.0, 0, 0.21, 8.1, 1),
-        box(19.6, 9.2, 13.4, 0, 0.85 + 4.6, 0, 0),
-        # Central projecting royal portico
-        box(8.2, 9.8, 2.2, 0, 0.85 + 4.9, 7.2, 0),
-        box(8.6, 0.45, 2.6, 0, 10.8, 7.2, 2),
-        # Backlit marquee sign
+        # Stepped sandstone plinth & grand entrance stairs
+        box(20.6, 0.90, 14.6, 0, 0.45, 0, 1),
+        box(7.8, 0.45, 2.1, 0, 0.225, 8.1, 1),
+        # Main palace volume
+        box(19.6, 9.2, 13.4, 0, 0.90 + 4.6, 0, 0),
+        # Horizontal sandstone stringcourses & top cornice
+        box(20.1, 0.28, 13.9, 0, 5.4, 0, 1),
+        box(20.3, 0.42, 14.1, 0, 10.2, 0, 2),
+        # Central projecting royal portico (+Z front)
+        box(8.2, 9.8, 2.2, 0, 0.90 + 4.9, 7.2, 0),
+        box(8.7, 0.45, 2.7, 0, 10.85, 7.2, 2),
+        # Backlit marquee sign & glowing grand arched entrance
         box(7.4, 1.15, 0.25, 0, 5.2, 8.38, 9),
-        # Glowing grand entrance & rhythmic arched windows
-        box(3.8, 3.4, 0.22, 0, 0.85 + 1.7, 8.32, 3),
-        box(20.2, 0.35, 14.0, 0, 10.1, 0, 2),
-        # Parapet
-        box(19.6, 0.9, 0.35, 0, 10.7, 6.5, 0),
-        box(19.6, 0.9, 0.35, 0, 10.7, -6.5, 0),
+        box(4.4, 3.6, 0.25, 0, 0.90 + 1.8, 8.32, 3),
+        # Front upper arched jharokha gallery
+        box(6.6, 0.25, 0.95, 0, 6.2, 8.65, 1),
+        box(6.6, 0.85, 0.16, 0, 6.65, 9.04, 2),
     ]
-    for wx in (-7.2, -4.6, 4.6, 7.2):
-        wp.append(box(1.5, 2.2, 0.18, wx, 2.7, 6.74, 3))
-        wp.append(box(1.5, 2.2, 0.18, wx, 6.9, 6.74, 3))
-        wp.append(box(1.75, 0.18, 0.48, wx, 8.1, 6.9, 1))
-    # Twin corner rooftop heritage chhatris
-    for cx in (-7.8, 7.8):
-        for dx in (-1.0, 1.0):
-            for dz in (-1.0, 1.0):
-                wp.append(cyl(0.14, 0.15, 2.4, cx + dx, 11.4, 4.6 + dz, 2, seg=6))
-        wp.append(box(2.5, 0.25, 2.5, cx, 12.7, 4.6, 1))
-        wp.append(sphere(1.35, 1.15, 1.35, cx, 13.5, 4.6, 2, seg=8))
+    # Vertical cream corner pilasters & mid-wall piers on ALL 4 sides
+    for px in (-9.65, -4.6, 4.6, 9.65):
+        for pz in (-6.55, 6.55):
+            wp.append(box(0.42, 9.2, 0.42, px, 5.5, pz, 2))
+    # Front & Rear illuminated arched windows with chhajja eaves (2 floors)
+    for wy in (3.1, 7.5):
+        for wx in (-7.2, -4.8, 4.8, 7.2):
+            wp.append(box(1.55, 2.05, 0.16, wx, wy, 6.75, 4))
+            wp.append(box(1.28, 1.78, 0.20, wx, wy, 6.79, 3))
+            wp.append(box(1.85, 0.18, 0.55, wx, wy + 1.12, 6.96, 1))
+            # Rear facade windows
+            wp.append(box(1.35, 1.75, 0.18, wx, wy, -6.75, 3))
+            wp.append(box(1.75, 0.16, 0.48, wx, wy + 1.05, -6.92, 1))
+        # SIDE FACADES (+X and -X) — full Jaipur jharokha bays & arched windows (ZERO blank walls!)
+        for wz in (-4.0, 0.0, 4.0):
+            for sx in (1, -1):
+                wp.append(box(0.16, 2.05, 1.55, sx * 9.85, wy, wz, 4))
+                wp.append(box(0.20, 1.78, 1.28, sx * 9.89, wy, wz, 3))
+                wp.append(box(0.55, 0.18, 1.85, sx * 10.06, wy + 1.12, wz, 1))
+                wp.append(box(0.32, 0.16, 1.65, sx * 9.96, wy - 1.02, wz, 2))
+    # Rooftop Kangura parapet merlons on all 4 sides
+    for mx in (-8.4, -6.0, -3.6, -1.2, 1.2, 3.6, 6.0, 8.4):
+        wp.append(box(0.75, 0.65, 0.28, mx, 10.75, 6.65, 2))
+        wp.append(box(0.75, 0.65, 0.28, mx, 10.75, -6.65, 2))
+    for mz in (-4.8, -2.4, 0.0, 2.4, 4.8):
+        wp.append(box(0.28, 0.65, 0.75, 9.65, 10.75, mz, 2))
+        wp.append(box(0.28, 0.65, 0.75, -9.65, 10.75, mz, 2))
+    # 4 corner domed Jaipur Chhatri pavilions on roof
+    for cx in (-7.6, 7.6):
+        for cz in (-4.8, 4.8):
+            for dx in (-0.85, 0.85):
+                for dz in (-0.85, 0.85):
+                    wp.append(cyl(0.12, 0.14, 2.4, cx + dx, 11.6, cz + dz, 2, seg=6))
+            wp.append(box(2.2, 0.25, 2.2, cx, 12.9, cz, 1))
+            wp.append(sphere(1.08, 0.88, 1.08, cx, 13.7, cz, 2, seg=8))
     save_recipe(
         "handmade_p5w7.landmark.wax_museum.a", "Pratap Celebrity Wax Museum Palace",
         ["landmark", "museum", "commercial", "class:hero"], w_mats, wp,
         [box(20.0, 10.5, 14.0, 0, 5.25, 0, 0)],
         [box(20.0, 10.5, 14.0, 0, 5.25, 0, 0)],
-        "Jaipur-pink heritage palace facade for Pratap Celebrity Wax Museum with marquee, portico, and twin chhatris."
+        "Full 4-sided Jaipur-pink heritage palace for Pratap Celebrity Wax Museum with jharokha bays, kangura parapet, marquee, portico, and 4 corner chhatris."
     )
 
     # 4. Astrological Museum (16m x 13m x 11.5m)
@@ -517,6 +616,23 @@ def make_landmarks():
     for wx in (-5.0, -2.0, 2.0, 5.0):
         ap.append(box(1.5, 2.1, 0.16, wx, 2.6, 6.24, 3))
         ap.append(box(1.5, 1.9, 0.16, wx, 6.5, 6.24, 3))
+    # Corner pilasters, Kangura parapet & twin rooftop observatory chhatris
+    for px in (-7.65, 7.65):
+        for pz in (-6.05, 6.05):
+            ap.append(box(0.42, 7.6, 0.42, px, 4.65, pz, 2))
+    for wy in (2.8, 6.0):
+        for wz in (-3.2, 3.2):
+            for sx in (1, -1):
+                ap.append(box(0.18, 1.65, 1.35, sx * 7.85, wy, wz, 3))
+                ap.append(box(0.48, 0.16, 1.65, sx * 8.0, wy + 0.96, wz, 1))
+    for cx in (-5.6, 5.6):
+        for dx in (-0.7, 0.7):
+            for dz in (-0.7, 0.7):
+                ap.append(cyl(0.10, 0.12, 2.0, cx + dx, 9.8, -4.2 + dz, 2, seg=6))
+        ap.append(box(1.85, 0.22, 1.85, cx, 10.9, -4.2, 1))
+        ap.append(sphere(0.88, 0.72, 0.88, cx, 11.55, -4.2, 2, seg=8))
+    # Rooftop circular Ram Yantra stone ring
+    ap.append(cyl(1.45, 1.45, 1.15, -4.4, 9.35, 2.6, 1, seg=10))
     save_recipe(
         "handmade_p5w7.landmark.astro_museum.a", "Astrological Museum & Observatory Pavilion",
         ["landmark", "museum", "heritage", "class:hero"], a_mats, ap,
