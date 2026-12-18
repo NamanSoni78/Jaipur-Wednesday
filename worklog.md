@@ -4,6 +4,46 @@
 
 ---
 
+## [V0.22.0] 2026-12-18 — Session 13: PART 5 FLEET MERGE — 25 territory branches, THE GTA-6 WORLD REBUILD WAVE (V0.21 -> V0.22)
+
+**Goal:** review + merge the Part-5 wave (25 Gemini 4 Neon territory agents, branches `part5/w1..w25`, PRs #101–#125), each holding full "DO IT ANYHOW" rebuild authority over a non-overlapping map territory; integrate, orchestrator-hotfix, ship V0.22.
+
+### Fleet review & merge (orchestrator)
+- **25/25 territories ACCEPTED and merged** (25 merge commits, one per branch). Exclusive ownership held: every PR touches only its zones + its `handmade_p5w*/` namespace (+ the auto-generated `index.json`, resolved by regeneration on every conflict — BUG-0061 class, expected).
+- **Review method per branch (all 25):** hard zone gate `qa_zones.py` on every owned zone, namespace recipe gate `qa_objects.py`, scope audit (path diff vs order contract), PR-body claim verification against artifacts, vision-ledger stats, and an orchestrator VLM spot-check on the showcase and debt territories.
+- **Vision evidence on main:** 25 evidence dirs under `research/qa/part5-w{1..25}/` — **2,581 committed PNG frames** + 928 per-frame ledger JSON records; 24/25 ledgers hold ≥150 distinct PASS frames (w17's ledger+frames were lost to a VM `/tmp` reset — honestly disclosed in its report; its zones still PASS the hard gate).
+- **World content:** 895,781 → **559,739 placements** — the heavy territories replaced V0.19-era brute-force placement spam with density systems (fewer, better, non-buried placements). G2 procedural-footprint coverage ≥90% per chunk everywhere; territory grade tables report buried-slab rates → 0.00%.
+- **Debt retirement landed:** heritage (w3, Part-4 w20 never returned) and vehicles (w21, Part-4 w19 never returned) rebuilt inside their territories; V3 vision shortfalls (w10/w13/w15 volume debt) retired via the in-situ verification clauses.
+
+### Hard gates (this session, on merged main)
+1. `qa_objects.py` full catalog: **6,598 recipes / 62 categories — PASS, 0 errors** (2 non-blocking cosmetic warnings, pre-existing).
+2. `qa_zones.py --zone z28` after orchestrator hotfix: **PASS, 0 errors** (was 2,599 at branch HEAD — see BUG-0067). All other 30 zones PASS as verified in the per-branch sweep (zone files owned exclusively, unchanged by the merges).
+3. `build_index.py` regenerated on the merged catalog: 6,598 recipes, 0 drift, all refs resolvable.
+
+### Independent vision spot-check (orchestrator, VLM)
+- 8 frames across showcase + debt-retirement territories: geometry and content are real and grounded (walls, streets, props all present — the V0.20 "missing walls / buried roads" complaints are retired), **but every frame scores 2–3/10 vs the GTA-6 bar on material/lighting fidelity**: flat ambient, weak directional shadow commitment, and captures at 512×320–800×450 (order asked 1280×800).
+- Verdict, honest: the STRUCTURAL world is merge-worthy and is merged; the remaining gap to 1:1 GTA 6 is ENGINE fidelity, not content — same class as the V0.21 engine findings. Dispatched as **Part 6 (engine fidelity wave)** below.
+
+### Bugs found & fixed (see Bugfix.md)
+- BUG-0067 (high): w23's z28 shipped 2,599 G3a placement conflicts + a stale "PASS 0 errors" PR claim — orchestrator hotfix (road-policy resolver + coverage gap-fill, 214 new tiles; 0 errors, coverage ≥95% all chunks).
+- BUG-0068 (med): w21 paving recipes carried 24–48 cm buried skirts below the origin (120 bbox violations) — clipped to legal 3 cm ground-flush skirts, bbox/AABB unchanged.
+- BUG-0069 (low): w3 tanka_basin 4.6 m subterranean shaft → water surface; bastion_deck merlons 2.5 cm past bbox.
+- BUG-0070 (low, pre-existing V0.20 debt): handmade_z26 marriage_garden_gate LOD tri budgets — sphere segs reduced / lod2 finials dropped.
+
+### World at V0.22
+6,598 recipes (62 categories; 25 handmade_p5w* namespaces = 490 new recipes), 1,320 textures, **559,739 placements across 31 zones** (density-system rebuilds), 25 territory dossiers + vision evidence dirs; engine/runtime unchanged from V0.21 (WASM bake, BC7, grade toolkit all live).
+
+### Handoff — PART 6 (next): ENGINE FIDELITY WAVE
+The world is structurally GTA-6-shaped; the pictures are not yet. Part 6 = the lighting/material/post wave: directional sun commitment + contact shadows, golden-hour color script, exposure/tonemap per time slot, material response (wear/contact-AO), capture discipline at 1280×800 with the grade CLI wired to every territory's anchors. Orders in `fleet/part6/` (to be written next session).
+
+### Residual notes (honest)
+1. Engine day/golden lighting debt (flat ambient, weak directional shadows) — THE blocker for the 1:1 GTA-6 claim; Part-6 scope.
+2. w17 vision ledger + frames lost to VM reset — zones QA-PASS; in-situ re-verification folded into Part-6 orders.
+3. Hardware FPS (60 @ GTX-1650-class) still unverified — `tools/part2/bench_live.py` on the owner's machine.
+4. Secret hygiene: the old (revoked) PAT that had leaked into `fleet/*.md` order files was scrubbed this session; the live PAT lives ONLY in the orchestrator sandbox — never in the repo. The Pollinations key stays in orders per explicit owner instruction.
+
+---
+
 ## [V0.21.0] 2026-12-14 — Session 12: PART 3 + PART 4 FLEET MERGE — 19 branches (1 engine + 18 catalog), THE GTA-6 PIPELINE WAVE (V0.20 -> V0.21)
 
 **Goal:** review + merge the Part-3/Part-4 wave (GPT Astra 6.3 engine overhaul `plan3/w1` + 18 Gemini 4 Neon catalog rebuilds `part4/w1..w18`), integrate, fix, ship V0.21.

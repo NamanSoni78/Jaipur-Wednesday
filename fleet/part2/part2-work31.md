@@ -11,7 +11,7 @@ would sign your work. **Work patiently; subagents welcome; no template output.**
 
 ## 1. Identity and tools
 
-- **Project repo: https://github.com/NamanSoni78/Jaipur-Wednesday** — clone with this PAT (read/write): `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`
+- **Project repo: https://github.com/NamanSoni78/Jaipur-Wednesday** — clone with this PAT (read/write): `[REDACTED-REVOKED-PAT-2026-12-18: credentials never belong in committed orders]`
 - Read: `README.md` → `PLANV1.md` → `worklog.md` → `FILESTRUCTURE.md` →
   `docs/PART2-WORLD-SPEC.md` → `fleet/reports/part1-w22-THEME.md` (the look bible).
 - **Texture key (Pollinations, unrestricted):** `sk_FBjarEC2Nu8NN1g7nB8CCOTWmydkFB2V` — models

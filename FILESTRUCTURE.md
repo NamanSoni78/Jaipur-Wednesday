@@ -198,3 +198,13 @@ jaipur-wednesday/
 - `public/assets/objects/index.json` — 6,108 recipes / 37 categories (regenerated post-merge; 0 drift)
 - `fleet/reports/PART3-4-INTEGRATION-V021.md` — this merge's review + integration report
 - `package.json` — ADDITIVE scripts: `bake`, `bake:watch`, `rust:check`, `wasm:build`, `bench:wasm`, `grade`; version 0.21.0
+
+## Added in V0.22 (Part 5 territory rebuild wave — 25 merged branches)
+- `fleet/part5/part5-work{1..25}.md` — 25 territory orders (one map territory per Gemini 4 Neon agent, full rebuild authority, ≥150 vision-verification gate)
+- `fleet/reports/PART5-INTEGRATION-V022.md` — this merge's review + hotfix report
+- `public/world/part2/z01..z30/` — REBUILT by the territory fleet (density systems replace V0.19 placement spam): 559,739 placements fleet-wide, G2 ≥90% everywhere, buried-slab rate 0.00%
+- `public/assets/objects/catalog/handmade_p5w{1..25}/` — 490 territory-authored recipes (25 namespaces incl. the rebuilt `heritage` and `vehicles` scopes, all in index.json)
+- `public/assets/objects/index.json` — 6,598 recipes / 62 categories (regenerated post-merge + post-hotfix; 0 drift)
+- `public/assets/objects/tex/` — 1,320 texture files
+- `research/qa/part5-w{1..25}/` — per-territory vision evidence: 2,581 committed PNG frames + 928 ledger JSON records
+- Orchestrator hotfix (this session): z28 chunk data (G3a/G3b/G4 cleanup, 214 G4 gap-fill tiles, src="new"), 43 recipe fixes (w21 paving skirts, w3 tanka/deck, z26 gate LODs)

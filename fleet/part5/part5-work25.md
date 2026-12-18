@@ -40,9 +40,9 @@ The owner's standing verdicts:
 - **Repository: https://github.com/NamanSoni78/Jaipur-Wednesday**
 - **Baseline: commit `8d4059dd34` (V0.21.0 production).** Branch from it: `part5/w25`.
 - **PAT (clone / push / PR — never commit it into any file):**
-  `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`
+  `[REDACTED-REVOKED-PAT-2026-12-18: credentials never belong in committed orders]`
   ```bash
-  git clone https://NamanSoni78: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@github.com/NamanSoni78/Jaipur-Wednesday.git
+  git clone https://NamanSoni78:[REDACTED-REVOKED-PAT-2026-12-18: credentials never belong in committed orders]@github.com/NamanSoni78/Jaipur-Wednesday.git
   cd Jaipur-Wednesday && git checkout -b part5/w25
   ```
 - Push your branch, open **ONE PR**: `Part5 W25: Statue Circle, Central Park & Tonk Road South — rebuilt & 150-vision-passed`.

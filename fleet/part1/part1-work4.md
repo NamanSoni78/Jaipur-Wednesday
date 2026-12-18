@@ -23,9 +23,9 @@ that a Part-2 agent can grab it and the scene instantly looks like real Jaipur a
 ## 1) PROJECT & ACCESS
 
 - **Repository: https://github.com/NamanSoni78/Jaipur-Wednesday** (v0.16.0 baseline commit 60ca8ef)
-- **PAT (use for clone / push / PR):** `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`
+- **PAT (use for clone / push / PR):** `[REDACTED-REVOKED-PAT-2026-12-18: credentials never belong in committed orders]`
   ```
-  git clone https://NamanSoni78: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@github.com/NamanSoni78/Jaipur-Wednesday.git
+  git clone https://NamanSoni78:[REDACTED-REVOKED-PAT-2026-12-18: credentials never belong in committed orders]@github.com/NamanSoni78/Jaipur-Wednesday.git
   cd Jaipur-Wednesday
   git checkout -b part1/w4
   ```

@@ -18,7 +18,7 @@ The dossier (per-placement reasoning) is your proof of authorship.
 ## 1. Your identity and tools
 
 - **Project repo: https://github.com/NamanSoni78/Jaipur-Wednesday** — clone it with this PAT (read/write):
-  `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`
+  `[REDACTED-REVOKED-PAT-2026-12-18: credentials never belong in committed orders]`
 - Read `README.md` → `PLANV1.md` → `worklog.md` → `FILESTRUCTURE.md` →
   **`docs/PART2-WORLD-SPEC.md` (YOUR CONTRACT — follow it exactly)** →
   `docs/PART1-OBJECT-SPEC.md` (the object vocabulary) →
