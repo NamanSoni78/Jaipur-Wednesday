@@ -6,7 +6,7 @@ import math
 import os
 import struct
 
-REPO = "/dev/shm/jw_w13"
+REPO = "/tmp/jw_w13"
 CHUNKS = [
     "c0_11", "c0_12", "c0_13",
     "c1_11", "c1_12", "c1_13",

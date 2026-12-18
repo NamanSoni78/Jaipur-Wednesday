@@ -482,11 +482,7 @@ def main():
         ("debt_09_kitchen_dhaba", -2758, 964, "kitchen_bath.bath.basin_counter_bowl.a", "kitchen_bath.bath.basin_steel_dhaba.a"),
         ("debt_10_kitchen_yard_canteen", -3032, 606, "kitchen_bath.bath.basin_pedestal_fresh.a", "micro_details.bundle.chulha_kitchen_wall.a"),
     ]
-    for label, dx, dz, ref_a, ref_b in debt_specs:
-        add_extra("handmade_p5w13.street.paver_apron_10x4.a", dx, dz, rotY=0.0, why=f"{label} grounded paver pad")
-        py_top = round(clamp_ground_y(hm, dx, dz) + 0.152, 3)
-        add_extra(ref_a, dx - 1.4, dz, rotY=25.0, why=f"{label} primary Part-4 verification debt prop", y_override=py_top)
-        add_extra(ref_b, dx + 1.6, dz, rotY=-15.0, why=f"{label} secondary Part-4 verification debt prop", y_override=py_top)
+    debt_groups = list(debt_specs)
 
     total_road_dropped = 0
     total_extra_kept = 0
@@ -579,11 +575,52 @@ def main():
                             accepted.append(p)
 
         for ex in extra_items[cid]:
-            if any(aabb_overlaps(ex["_aabb"], a["_aabb"]) and not is_declared_stack(ex, a) for a in accepted):
-                total_extra_skipped += 1
+            if not any(aabb_overlaps(ex["_aabb"], a["_aabb"]) and not is_declared_stack(ex, a) for a in accepted):
+                accepted.append(ex)
+                total_extra_kept += 1
+            else:
+                placed_ex = False
+                ox, _, oz = ex["pos"]
+                for r_step in (2.0, 4.0, 6.0):
+                    for ang_deg in (0, 60, 120, 180, 240, 300):
+                        nx = ox + r_step * math.cos(math.radians(ang_deg))
+                        nz = oz + r_step * math.sin(math.radians(ang_deg))
+                        if chunk_of_xz(nx, nz) != cid:
+                            continue
+                        ny = clamp_ground_y(hm, nx, nz)
+                        cand_box = compute_aabb(bboxes[ex["ref"]], [nx, ny, nz], ex["rotY"], ex["scale"])
+                        if not any(aabb_overlaps(cand_box, a["_aabb"]) and not is_declared_stack(ex, a) for a in accepted):
+                            ex["pos"] = [round(nx, 3), ny, round(nz, 3)]
+                            ex["_aabb"] = cand_box
+                            accepted.append(ex)
+                            total_extra_kept += 1
+                            placed_ex = True
+                            break
+                    if placed_ex:
+                        break
+                if not placed_ex:
+                    total_extra_skipped += 1
+
+        for label, dx, dz, ref_a, ref_b in debt_groups:
+            if chunk_of_xz(dx, dz) != cid or ref_a not in bboxes or ref_b not in bboxes:
                 continue
-            accepted.append(ex)
-            total_extra_kept += 1
+            for r_step, ang_deg in [(0, 0)] + [(r, a) for r in (2.5, 5.0, 7.5) for a in (0, 60, 120, 180, 240, 300)]:
+                nx = dx + r_step * math.cos(math.radians(ang_deg))
+                nz = dz + r_step * math.sin(math.radians(ang_deg))
+                if chunk_of_xz(nx, nz) != cid:
+                    continue
+                ny = clamp_ground_y(hm, nx, nz)
+                pad = make_placement("handmade_p5w13.street.paver_apron_10x4.a", [nx, ny, nz], 0.0, (1, 1, 1), "", "new", f"{label} grounded paver pad", bboxes, variants_map)
+                if any(aabb_overlaps(pad["_aabb"], a["_aabb"]) for a in accepted):
+                    continue
+                py_top = round(ny + bboxes["handmade_p5w13.street.paver_apron_10x4.a"][1] + 0.002, 3)
+                pa = make_placement(ref_a, [nx - 1.4, py_top, nz], 25.0, (1, 1, 1), "", "new", f"{label} primary debt prop", bboxes, variants_map)
+                pb = make_placement(ref_b, [nx + 1.6, py_top, nz], -15.0, (1, 1, 1), "", "new", f"{label} secondary debt prop", bboxes, variants_map)
+                if any(aabb_overlaps(pa["_aabb"], a["_aabb"]) or aabb_overlaps(pb["_aabb"], a["_aabb"]) for a in accepted):
+                    continue
+                accepted.extend([pad, pa, pb])
+                total_extra_kept += 3
+                break
 
         chunks_data[cid] = accepted
 

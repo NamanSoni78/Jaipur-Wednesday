@@ -200,11 +200,11 @@ def run_capture(shots, target_dir: Path):
                 cdp = ctx.new_cdp_session(page)
                 since_reset = 0
             abs_y = round(hm.heightAt(x, z) + alt, 2)
-            rd_val = 750 if (name.startswith("sky_") or name.startswith("g_ov_")) else 280
+            rd_val = 750 if (name.startswith("sky_") or name.startswith("g_ov_")) else 260
             fog_qs = "&fog=10" if (name.startswith("sky_") or name.startswith("g_ov_")) else ""
             url = (
                 f"{BASE_URL}?pos={x},{z}&alt={abs_y}&heading={hdg}&pitch={pitch}"
-                f"&t={hr}&tier=high&ao=0&shadows=0&rd={rd_val}{fog_qs}&auto=1&pr=0.75"
+                f"&t={hr}&tier=low&rd={rd_val}{fog_qs}&auto=1&pr=0.75"
             )
             for attempt in range(2):
                 try:
@@ -239,6 +239,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["before", "after-pairs", "after-grid"], required=True)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--end", type=int, default=0)
     args = ap.parse_args()
 
     if args.set == "before":
@@ -254,6 +256,8 @@ def main():
                 shots.append((f"{cid}_{t_name}", x, z, alt, hdg, pitch, hr, False))
         target = OUT_DIR / "after"
 
+    if args.start > 0 or args.end > 0:
+        shots = shots[args.start : (args.end if args.end > 0 else None)]
     if args.limit > 0:
         shots = shots[: args.limit]
     run_capture(shots, target)
