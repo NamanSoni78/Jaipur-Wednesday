@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path("/dev/shm/jw/Jaipur-Wednesday")
+ROOT = Path(__file__).resolve().parents[3]
 CAMERAS_FILE = ROOT / "research/qa/part5-w25/cameras.json"
 HEIGHTMAP_FILE = ROOT / "public/world/heightmap.bin"
 OUT_BASE = ROOT / "research/qa/part5-w25"
