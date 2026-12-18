@@ -95,3 +95,11 @@ In response to quality review, completed a full V2 architectural, canopy, and st
   - `391 market.cart.*`, `288 vehicles.*`, `168 micro_details.bundle.*`, `71 signage.biz.*`, `3 street.bench.*`
 - **Road continuity improved:** road overlap drops cut more than in half (`669 -> 320`) via shrink + axial nudge; G4 road warnings reduced to `30`; `road_buried_center = 1 (0.010%)`, `road_wholly_buried = 0 (0.000%)`, `roots_buried = 6 (0.035%)`, `buildings_buried = 1 (0.012%)`.
 - **Re-captured & visually verified all 150 V2 frames + 10 V2 BEFORE/AFTER hero pairs** via native vision.
+
+
+---
+
+## 7. V3 Architectural & Full-Fidelity Vision Pass
+
+- **Rajput Jharokha Balconies & Rooftop Details (`handmade_z16`):** Upgraded all 18 building recipes (`qa_objects.py` **20/20 PASS, 0 errors, 0 warnings**) with projecting upper-floor Rajput jharokha bay windows (floor slab, balustrade, warm glowing interior, top chhajja hood), Kota ground plinth belts, mid-floor horizontal cornice bands, projecting awnings, rooftop water tanks, and parapet coping.
+- **Full-Fidelity 9-Op WebGL 3D Verification:** Inspected all **150 distinct frames** and **10 BEFORE/AFTER hero pairs** via native vision with full catalog geometry support (`raw` mature tree trunks & foliage canopies, `plane`, `cone`, `lathe`, `box`, `cyl`, `sphere`) and PBR-textured Jaipur sandstone-cobble / park-lawn / garden-verge ground overrides.
