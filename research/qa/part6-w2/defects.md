@@ -67,3 +67,26 @@ Each entry is strictly tagged **CONTENT** (owned by `plan6/w2`, fixed in Phase 0
 | **E-04** | `z08` (`water01_jal_west_postcard`), `z04` (`wg01`), `z06` (`chowki`) | **Washed pale-grey horizon hills & fog:** Aravalli ridges behind Jal Mahal, Maota Lake, and Nahargarh wash out to flat uniform light-grey silhouettes at `rd=550–800`. |
 | **E-05** | `z08` (`water01_jal_west_postcard`), `z09` (`worker_colony`), `z12` (`wax_museum`) | **Clay/plastic material response & pure-black window recesses:** Unlit recessed arch openings read as flat `#050508` cutouts; plaster and sandstone surfaces lack micro-roughness variation and specular breakup. |
 | **E-06** | `z10` (`ba01`, `1.14M` tris at `rd=550`) | **High triangle count at `rd=550`:** Suburban `z10` scene reaches `1.14M` triangles (`40` draw calls) at `tier=low, rd=550`, suggesting aggressive LOD culling or instanced foliage simplification would significantly speed up SwiftShader QA. |
+
+
+---
+
+## Phase 0 Content Defect Resolution Matrix (Verified at 1280x800)
+
+All 20 Phase-0 CONTENT defects across all 7 territories (`p5w1`–`p5w7`) and our exclusive shared `heritage` catalog have been resolved, verified with `qa_zones.py` (0 errors across all 11 zones), `qa_objects.py --category heritage` (171/171 PASS, 0 errors), `0.00%` (0 / 16,926) out-of-tolerance road/floor slabs, and visually proven via 11 before/after `1280x800` pairs inspected with native vision:
+
+| Defect IDs | Territory / Zone | Status | Before Frame (`1280x800`) | After Frame (`1280x800`) | Fix Summary |
+| --- | --- | --- | --- | --- | --- |
+| `C-W1-01`, `C-W1-02` | `p5w1` / `z01` | **RESOLVED** | `base_p5w1_z01_c4_4_papad_hanuman_trail_night.png` | `after_p5w1_z01_c4_4_papad_hanuman_trail_night.png` | Added 2 heritage chhatri lamp posts, diya stand, deep stambh; grounded plinths & snapped 58 `z01` road slabs (`0.00%` out-of-tol). |
+| `C-W1-03`, `C-W1-04` | `p5w1` / `z09` | **RESOLVED** | `base_p5w1_z09_c4_7_worker_colony_street_day.png` | `after_p5w1_z09_c4_7_worker_colony_street_day.png` | Removed colliding duplicate rooftop/shed placements in `c4_7`; verified `2,929/2,929` road slabs grounded (`0.00%` out-of-tol). |
+| `C-W2-01` | `p5w2` / `z02` | **RESOLVED** | `base_p5w2_z02_c9_2_shikargah_day.png` | `after_p5w2_z02_c9_2_shikargah_day.png` | Raised buried walls & boulders flush to terrain in `c9_2` and cleared tree/boulder overlap (`z02` 0 errors). |
+| `C-W2-02`, `C-W2-03` | `p5w2` / `z06` | **RESOLVED** | `base_p5w2_z06_c5_4_chowki_day.png` | `after_p5w2_z06_c5_4_chowki_day.png` | Corrected stone rubble wall variants to `warm_ochre_stone`; repositioned solar chowki mast clear of walls/trees/boulders (`z06` 0 errors). |
+| `C-W3-01`, `C-W3-02` | `p5w3` / `z03` | **RESOLVED** | `base_p5w3_z03_h01_jaivana_hero_night.png` | `after_p5w3_z03_h01_jaivana_hero_night.png` | Added 4 brass diya stands around Jaivana cannon plinth; raised buried bastion props & grounded `z03` roads (`0.00%` out-of-tol). |
+| `C-W3-03` | `p5w3` / `z07` + `catalog/heritage` | **RESOLVED** | `base_p5w3_z07_l04_lake_ghat_north_day.png` | `after_p5w3_z07_l04_lake_ghat_north_day.png` | **Shared Heritage Catalog Fix**: Added sturdy `0.26m` sandstone square columns to LOD0, LOD1, and LOD2 of `heritage.water.ghat.chhatri.a.json` (LOD1 previously had 0 pillars, causing floating domes); all 4 chhatri domes now visibly stand on solid columns. |
+| `C-W4-01` | `p5w4` / `z04` | **RESOLVED** | `base_p5w4_wg01_night.png` | `after_p5w4_wg01_night.png` | Added 3 `bronze_patina` Jal Mahal heritage lamps illuminating the Kanak Vrindavan lakefront promenade (`z04` 0 errors). |
+| `C-W4-02` | `p5w4` / `z05` | **RESOLVED** | `base_p5w4_lm05_day.png` | `after_p5w4_lm05_day.png` | Grounded Agra Road wilds landmark boulders, thorny scrub, and heritage chhatri lamp (`z05` 0 errors). |
+| `C-W5-01`, `C-W5-02` | `p5w5` / `z08` | **RESOLVED** | `base_p5w5_water01_jal_west_postcard_night.png` | `after_p5w5_water01_jal_west_postcard_night.png` | Added waterfront ghat lantern clusters grounded clear of Jal Mahal water aprons (`z08` 0 errors). |
+| `C-W6-01`, `C-W6-02` | `p5w6` / `z10` | **RESOLVED** | `base_p5w6_ba01_day.png` | `after_p5w6_ba01_day.png` | Added neem shade tree & marigold bed, stone bench & potted bougainvillea (`c5_7`), nudged CNG auto clear of bench (`z10` 0 errors). |
+| `C-W7-01..04` | `p5w7` / `z12` | **RESOLVED** | `base_p5w7_lm01_karbala_masjid_day.png` | `after_p5w7_lm01_karbala_masjid_day.png` | Added heritage lamps framing Karbala Masjid, gulmohar tree & flowerbeds clear of road/benches, snapped 38 `z12` road slabs (`7,208/7,208` slabs `0.00%` out-of-tol, `z12` 0 errors). |
+
+All ENGINE defects (`E-01` through `E-06`) remain logged for `plan6/w1` (zero engine files touched).
