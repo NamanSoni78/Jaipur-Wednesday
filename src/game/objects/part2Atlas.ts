@@ -264,7 +264,7 @@ float p2N10 = fract(sin(dot(p2Cell + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 4375
 float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);
-float p2BaseAO = mix(0.64, 1.0, smoothstep(0.0, 0.62, p2H));
+float p2BaseAO = mix(0.72, 1.0, smoothstep(0.0, 0.58, p2H));
 if (vPane.x < 0.5) {
   diffuseColor.rgb *= p2BaseAO * (0.93 + 0.12 * p2Wear);
 }`,

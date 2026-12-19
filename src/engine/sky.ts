@@ -479,8 +479,8 @@ const _hGoldenSky = new THREE.Color(0x749ad6);
 const _hDaySky = new THREE.Color(0x86b2e8);
 
 const _hNightGnd = new THREE.Color(0x0f1018);
-const _hGoldenGnd = new THREE.Color(0x5c3c29);
-const _hDayGnd = new THREE.Color(0x5c4c3f);
+const _hGoldenGnd = new THREE.Color(0x764f36);
+const _hDayGnd = new THREE.Color(0x7c6652);
 
 function evaluateAtmosphere(
   elevationDeg: number,
@@ -1776,7 +1776,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   sunNear.target = sunNearTarget;
   group.add(sunNear);
 
-  const hemi = new THREE.HemisphereLight(0x86b2e8, 0x5c4c3f, 0.58);
+  const hemi = new THREE.HemisphereLight(0x86b2e8, 0x7c6652, 0.58);
   group.add(hemi);
 
   // --- State ---

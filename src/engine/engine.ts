@@ -72,13 +72,13 @@ interface LookAnchor {
 const dayGrade: ColorGradeParams = {
   contrast: 1.09, saturation: 1.06, vibrance: 0.08, grain: 0.0035,
   lift: [0.0, 0.002, 0.008], midTint: [1.01, 1.0, 0.985], gain: [1.04, 1.01, 0.97],
-  vignette: 0.085, shadowRecover: 0.04, shoulder: 0.24,
+  vignette: 0.085, shadowRecover: 0.07, shoulder: 0.24,
   pinkGuard: 0.18, greenTame: 0.14, warmth: 0.03,
 };
 const goldGrade: ColorGradeParams = {
   ...dayGrade, contrast: 1.09, saturation: 1.07, vibrance: 0.085, grain: 0.004,
   lift: [-0.002, 0.003, 0.018], midTint: [1.04, 0.995, 0.93], gain: [1.12, 1.00, 0.85],
-  vignette: 0.09, shadowRecover: 0.07, shoulder: 0.30,
+  vignette: 0.09, shadowRecover: 0.09, shoulder: 0.30,
   pinkGuard: 0.20, greenTame: 0.15, warmth: 0.16,
 };
 const nightGrade: ColorGradeParams = {
@@ -102,13 +102,13 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
   { ...nightLook, t: 5.3, exposure: 1.32, hemiI: 1.08, windowsI: 0.92, lightsI: 1.48 },
   { t: 6.3, exposure: 1.02, sunI: 3.15, hemiI: 0.52, envI: 0.36, aoI: 0.72,
     windowsI: 0.30, lightsI: 0.45, bloom: duskBloom, grade: goldGrade },
-  { t: 8.5, exposure: 0.98, sunI: 3.85, hemiI: 0.58, envI: 0.38, aoI: 0.76,
+  { t: 8.5, exposure: 0.98, sunI: 3.95, hemiI: 0.72, envI: 0.46, aoI: 0.74,
     windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
-  { t: 12, exposure: 0.96, sunI: 4.15, hemiI: 0.60, envI: 0.38, aoI: 0.78,
+  { t: 12, exposure: 0.96, sunI: 4.20, hemiI: 0.74, envI: 0.48, aoI: 0.75,
     windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
-  { t: 16.5, exposure: 0.98, sunI: 3.85, hemiI: 0.60, envI: 0.38, aoI: 0.74,
+  { t: 16.5, exposure: 0.98, sunI: 3.95, hemiI: 0.68, envI: 0.46, aoI: 0.74,
     windowsI: 0, lightsI: 0, bloom: duskBloom, grade: goldGrade },
-  { t: 17.4, exposure: 0.98, sunI: 4.05, hemiI: 0.58, envI: 0.38, aoI: 0.76,
+  { t: 17.4, exposure: 0.98, sunI: 4.10, hemiI: 0.66, envI: 0.46, aoI: 0.75,
     windowsI: 0.08, lightsI: 0.12, bloom: duskBloom, grade: goldGrade },
   { t: 19.3, exposure: 1.18, sunI: 1.45, hemiI: 0.82, envI: 0.46, aoI: 0.62,
     windowsI: 0.88, lightsI: 1.35, bloom: duskBloom, grade: goldGrade },

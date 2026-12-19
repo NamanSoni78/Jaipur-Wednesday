@@ -105,6 +105,35 @@ if (existsSync(iter1Golden)) {
   });
 }
 
+// --- Pass 1b: Iteration-2 FAIL -> Iteration-3 fix (crushed dark-stone rampart in shade) ---
+const iter2Nahargarh = "research/qa/plan6/iter2_test/nahargarh__contact_wall__high__day.png";
+if (existsSync(iter2Nahargarh)) {
+  const meta = JSON.parse(readFileSync(iter2Nahargarh.replace(/\.png$/, ".json"), "utf8"));
+  const info = pngInfo(iter2Nahargarh);
+  rows.push({
+    phase: "iter2_fix_loop",
+    frame: iter2Nahargarh,
+    location: meta.location,
+    pose: meta.pose,
+    kind: meta.kind || "contact",
+    slot: meta.slot,
+    preset: meta.preset,
+    verdict: "FAIL",
+    score: 5.8,
+    what_was_wrong:
+      "Iteration-2 shadowed vertical dark-stone Nahargarh fort rampart crushed near-black in midday shade due to dark ground bounce (0x5c4c3f) + hemiI=0.60 + p2BaseAO=0.64.",
+    fix_applied:
+      "Iteration-3: warmed sandstone ground bounce (0x7c6652 day / 0x764f36 golden), lifted hemiI (0.60->0.74 day, 0.58->0.66 golden) & envI (0.38->0.48), lifted shadowRecover (0.04->0.07), and refined p2BaseAO floor (0.64->0.72) while keeping 5.5-6x directional contrast.",
+    size: info.size,
+    sha256: info.sha256,
+    metrics: meta.metrics,
+    drawCalls: meta.drawCalls,
+    triangles: meta.triangles,
+    renderMsPerFrame: meta.renderMsPerFrame,
+    ts: meta.ts,
+  });
+}
+
 // --- Pass 2: Full 432-frame 1280x800 Fidelity Pass Grid ---
 const FRAMES_DIR = "tools/qa/ledger-v022/frames";
 const pngFiles = readdirSync(FRAMES_DIR)
