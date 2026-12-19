@@ -276,8 +276,8 @@ async function runJob(job) {
       await tick(page, nTicks);
       const renderMs = Math.round((Date.now() - t0) / nTicks);
 
-      // Pause rAF cleanly so Playwright screenshot completes instantly without SwiftShader starvation
-      
+      // Pause rAF cleanly so CDP screenshot completes instantly without SwiftShader starvation
+      await page.evaluate(() => window.__qaPause && window.__qaPause());
       const cdpRes = await cdp.send("Page.captureScreenshot", { format: "png" });
       const png = Buffer.from(cdpRes.data, "base64");
       const [w, h] = pngDimensions(png);

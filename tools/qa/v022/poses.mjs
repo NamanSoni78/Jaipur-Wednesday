@@ -22,7 +22,7 @@ export function elev(x, z) {
 }
 
 export const SLOTS = {
-  dawn: 6.35,
+  dawn: 7.55,
   day: 10.5,
   golden: 17.45,
   night: 21.5,
@@ -135,8 +135,8 @@ export const LOCATIONS = [
 ];
 
 export function buildGrid({ mode = "full", locFilter = null, presetFilter = null, slotFilter = null } = {}) {
-  const presets = presetFilter ? [presetFilter] : mode === "baseline" ? ["high"] : PRESETS;
-  const slots = slotFilter ? [slotFilter] : mode === "baseline" ? BASELINE_SLOTS : SLOT_NAMES;
+  const presets = presetFilter ? PRESETS.filter((x) => new RegExp(presetFilter).test(x)) : mode === "baseline" ? ["high"] : PRESETS;
+  const slots = slotFilter ? SLOT_NAMES.filter((x) => new RegExp(slotFilter).test(x)) : mode === "baseline" ? BASELINE_SLOTS : SLOT_NAMES;
   const jobs = [];
   for (const loc of LOCATIONS) {
     if (locFilter && !new RegExp(locFilter).test(loc.id)) continue;
