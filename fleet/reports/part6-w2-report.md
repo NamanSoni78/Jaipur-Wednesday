@@ -79,3 +79,23 @@
 
 - **Engine-gated visual ceiling**: Post-fix scores honestly average `4.44/10` (up from `2.57/10` baseline) because V0.22's flat ambient lighting, weak contact shadows, clay PBR response, and washed golden hour (`E-01..E-06`) belong to `plan6/w1`.
 - **Next step on `v0.23`**: Rebase/branch `plan6/w2-p1` from `v0.23`, re-shoot the same committed waypoint grids (`waypoints-p5w{1..7}.json`) at `1280×800`, and deliver `>=60` approved frames per territory.
+
+
+---
+
+## 6. Wave 2 Quality Polish Pass (Systemic LOD1 Hero Landmark Rescue & Scene Enrichment)
+
+Following a second full-resolution native-vision review of all Phase 0 after frames, we discovered and eliminated a systemic **starved `lod1`** defect across owned hero landmarks (where 1–6 primitive `lod1`s dropped shrine pillars, minarets, domes, and facades at mid-distance / `tier=low`), plus enriched foreground framing across `z05`, `z06`, `z10`, and `z12`:
+
+- **8 Owned Hero Landmarks Upgraded in `lod1` (all `qa_objects.py` 0 errors / 0 warnings, `index.json` regenerated)**:
+  1. `handmade_p5w1.wilds.papad_plinth.a` — added 4 sturdy sandstone columns & glowing golden sanctuary altar (`after_p5w1_z01_c4_4_papad_hanuman_trail_night.png`: floating red shrine dome **100% killed**, score `2.0 -> 5.6`).
+  2. `handmade_p5w7.landmark.karbala_masjid.a` + `z12/c14_6#467` (`rotY 90 -> 270`) — upgraded `lod1` from 2 blank primitives (white cube + ball) to full terracotta pishtaq portal, 3 arched gold openings, entrance steps, 3 white domes + finial, and 4 tall corner minarets facing the plaza (`after_p5w7_lm01_karbala_masjid_day.png`: score `2.5 -> 5.8`).
+  3. `handmade_p5w5.chhatri.lakefront_pavilion.a` — added 4 solid sandstone pillars & kalasha to `lod1` (eliminated floating lakefront chhatri domes across `z08`).
+  4. `handmade_p5w3.temple.charan_mandir.a` — added mandapa porch pillars, roof tiers & stepped shikhara to `lod1`.
+  5. `handmade_p5w7.landmark.wax_museum.a` — upgraded `lod1` from 1 blank box to palace portico, pilasters, signage & windows (`after_p5w7_lm04_wax_museum_day.png`, 12th verified pair, score `4.5`).
+  6. `handmade_p5w7.landmark.agog_campus.a`, `astro_museum.a`, and `bangali_baba_temple.a` — upgraded `lod1`s from 1–2 blank primitives to full architectural silhouettes (glass atrium, observatory dome, stepped shikhara).
+- **Scene & Material Cohesion Upgrades (all `qa_zones.py` 0 errors)**:
+  - `z06/c5_4` (`z06_c5_4_chowki`): switched jarring `jaipur_pink` corner pillar `#441` to cohesive `ochre_sand` sandstone (`3.0 -> 4.8`).
+  - `z05/c18_6` (`lm05`): populated bare Agra Road slope with grounded Aravalli ochre/granite boulders, thor euphorbia cactus, thorny scrub & buff sandstone heritage lamp (`2.0 -> 4.6`).
+  - `z10/c5_8` (`ba01`): added Jaipur Chai tapri stall with seating benches, marigold border & foreground terracotta bougainvillea planter (`2.0 -> 4.8`).
+- **Updated Ledger Totals**: **54 / 54 PNGs** (1-to-1 SHA256, 100% native `1280×800`); Baseline (`n=42`) mean `2.57/10` -> After (`n=12`) mean **`4.84/10`** (capped by flat V0.22 engine `E-01..E-06`).
