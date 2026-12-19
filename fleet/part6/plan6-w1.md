@@ -1,9 +1,13 @@
-# PART 6 — WORK ORDER 1 OF 1 (ENGINE WAVE) — The Fidelity Pass: making the pictures match the world
+# PART 6 — WORK ORDER 1 OF 5 (ENGINE WAVE) — The Fidelity Pass: making the pictures match the world
 
-> **You are GPT ASTRA 6.3 agent instance `plan6/w1` (single agent — the engine is one exclusive
-> territory, parallelism buys nothing here).** The orchestrator (who wrote this order) will review
-> and merge your PR. **This order is your complete world — work autonomously, ask nothing, deliver
-> everything. You have NO time or token budget. The owner pays for quality.**
+> **You are Gemini 4 Neon agent instance 1 of 5.** Five instances (`plan6/w1` … `plan6/w5`) are
+> working IN PARALLEL, each in a fresh chat with no shared context. **You are the ENGINE WAVE.**
+> The other four (`plan6/w2`…`plan6/w5`) are TERRITORY SWEEP agents: they own the world content,
+> they are forbidden to touch the engine, and their final phase is HARD-GATED on your PR merging.
+> **You are the critical path of the entire round — four agents are waiting on you.** The
+> orchestrator (who wrote this order) will review and merge your PR. **This order is your complete
+> world — work autonomously, ask nothing, deliver everything. You have NO time or token budget —
+> this is a multi-hour, multi-session order. The owner pays for quality.**
 
 ---
 
@@ -33,10 +37,16 @@ verdict: "I WANT 1:1 GTA 6 level!"
 | **THE MATERIAL** | Surfaces that respond: wear/contact-AO response in the bake/atlas path, specular separation per material family, ground breakup that reads under directional light. |
 | **THE PROOF** | A 6-location x 3-time x preset capture grid at **1280x800** (the Part-5 fleet ignored this resolution — you may not), VLM-audited, ledger 1-to-1, **>= 400 distinct approved frames**, plus before/after pairs against V0.22 main. |
 
+**Why completeness matters more than usual:** when your PR merges, the orchestrator tags `v0.23`
+and the four sweep agents re-shoot **all 25 territories** through YOUR pipeline at 1280x800. A
+shallow pass will be exposed 25-ways at full resolution within days. Build it like it will be
+audited by a hundred eyes — because it will be.
+
 ## 1) PROJECT & ACCESS
 
 - **Repository: https://github.com/NamanSoni78/Jaipur-Wednesday**
-- **Baseline: commit `0a52d1af` (V0.22.0 production, tag `v0.22`).** Branch from it: `plan6/w1`.
+- **Baseline: commit `7cdb5f2913dec31f29c221f246e4ed85c6b4190d` (V0.22 production + this Part-6
+  dispatch).** Branch from it: `plan6/w1`.
 - **GitHub authentication: use the credential provided to you by the owner in your own chat.
   NEVER write it into ANY file — commit, doc, script, or log.** The previous PAT was revoked
   precisely because an order file embedded it (129 occurrences scrubbed from `fleet/` at V0.22).
@@ -45,9 +55,12 @@ verdict: "I WANT 1:1 GTA 6 level!"
   git clone https://github.com/NamanSoni78/Jaipur-Wednesday.git   # auth via your chat credential / credential helper
   cd Jaipur-Wednesday && git checkout -b plan6/w1
   ```
+- Commit prefix: `P6W1:`. Commit early and often; push at milestones; the ledger JSONL is your
+  resumable state if the sandbox dies.
 - Push your branch, open **ONE PR**: `Part6 W1: The Fidelity Pass — directional light, contact shadows, golden script, material response (engine)`.
-  **NEVER merge your PR. NEVER push to main.** If main moves while you work:
-  `git fetch origin && git rebase origin/main`, re-run your gates, keep going.
+  **NEVER merge your PR. NEVER push to main.** If main moves while you work (sweep agents'
+  Phase-0 content PRs may land — they never touch your files): `git fetch origin && git rebase
+  origin/main`, re-run your gates, keep going.
 
 ## 2) MANDATORY FIRST STEPS (in this order)
 
@@ -59,6 +72,10 @@ verdict: "I WANT 1:1 GTA 6 level!"
    your honest first impressions — that recording is your BEFORE evidence.
 3. Read `tools/qa/v021/` (the battery you must extend, not replace) and `tools/qa/ledger-v021/ledger.jsonl`
    (the ledger schema — yours goes to `tools/qa/ledger-v022/ledger.jsonl`).
+4. Read the sweep orders `fleet/part6/plan6-w2.md` … `plan6-w5.md` (sections 4–5 only) — the four
+   siblings are stress-testing the capture rig at 1280x800 on V0.22 RIGHT NOW and filing rig
+   defect registers on their branches. If their Phase-0 PRs merge while you work, mine those
+   registers for concrete capture-rig failure data — it is free QA input for your rig work.
 
 ## 3) YOUR TERRITORY — THE EXCLUSIVE ZONE (THE LAW)
 
@@ -74,9 +91,14 @@ You own **the engine's light/color/material pipeline** and nothing else:
 - `research/qa/plan6/` — your evidence dir
 
 **You do NOT touch:** `public/world/**`, `public/assets/objects/catalog|tex/**` (except regenerating
-bake outputs via tooling), `fleet/**`, zone chunk data. World content is FROZEN at V0.22 — your job
-is to make it LOOK right, not to change it. If a placement looks wrong, report it in the PR (the
-orchestrator hotfixes content), do not edit chunks.
+bake outputs via tooling), `fleet/part6/wN/**` (the sweep agents' ledgers), `fleet/reports/part6-w*-report.md`,
+zone chunk data. **World content is FROZEN at V0.22 — your job is to make it LOOK right, not to
+change it.** If a placement looks wrong, report it in the PR (the orchestrator dispatches content
+fixes — the sweep wave's Phase 0 is already doing exactly that), do not edit chunks.
+
+The sweep agents own `public/world/**` + their `handmade_p5w*` namespaces; you own the engine.
+**The overlap set between you and them is EMPTY by design — keep it that way** and no merge hell
+can touch this round.
 
 ## 4) THE TECHNICAL PROGRAM (concrete, measured, per-slot)
 
@@ -106,8 +128,8 @@ Calibrate per **time slot** (dawn / day / golden / night) x **preset** (potato/l
 ## 5) THE VISION PROTOCOL — THE HARD GATE (>= 400 APPROVED FRAMES, 1280x800)
 
 - Capture grid: the 6 canonical locations x {dawn, day, golden, night} x {potato, high} — **>= 400
-  DISTINCT frames at 1280x800** (never smaller; the Part-5 fleet shipped 512x320-800x450 and it
-  hid their sins — that loophole is closed).
+  DISTINCT frames at EXACTLY 1280x800** (never smaller; the Part-5 fleet shipped 512x320-800x450 and it
+  hid their sins — that loophole is closed; upscaled frames are rejected on sight).
 - Every frame: ledger record (`tools/qa/ledger-v022/ledger.jsonl`, schema: frame file, location, slot,
   preset, verdict PASS/FAIL, score 0-10, what-was-wrong, fix applied). FAIL -> fix -> recapture.
   The ledger must show the FAIL->fix loop, not a wall of PASSes.
@@ -142,7 +164,9 @@ Calibrate per **time slot** (dawn / day / golden / night) x **preset** (potato/l
 - Title as section 1. Body: mission summary, per-slot calibration table (exposure/sun angle/shadow
   cascade), the 400-frame ledger stats + honest averages, before/after gallery paths, bench deltas,
   FAIL->fix highlights (3 best saves), residual debt list (honest).
-- Mention the orchestrator review criteria explicitly — you know them, meet them.
+- **When your PR merges the orchestrator tags `v0.23` and four waiting agents resume Phase 1 — land
+  it complete, not iteratively.** Mention the orchestrator review criteria explicitly — you know
+  them, meet them.
 
 ## 9) DISCIPLINE
 
