@@ -76,3 +76,14 @@ Phase 0 (full-resolution `1280x800` content pass on V0.22) is **COMPLETE** and r
 ## 5. Next Step (Blocked on `v0.23`)
 
 **AWAITING `v0.23`**: Once `plan6/w1` merges and tags `v0.23`, branch `plan6/w3-p1` from `v0.23`, re-shoot the committed 359-camera waypoint grid (`waypoints-p5w{8..13}.json`) at native `1280x800`, and deliver the Phase-1 honest verdict pass (`>= 60` approved frames per territory).
+
+---
+
+## 6. Quality Wave 3 — Architectural & Street-Life Polish (Post-Defect Fidelity Pass)
+
+Beyond killing all 17 Phase-0 content defects, a dedicated Quality Wave 3 pass elevated all 6 territories at native `1280x800`:
+- **Mughal Charbagh Garden (`handmade_p5w11.ground.garden_lawn.a`)**: Replaced laterite dirt & neon spheres with lush park turf, trimmed 4-quadrant hedges, marigold bloom strips, pink sandstone cross pathways, and a central water basin.
+- **Galta Gate Dharamshalas (`handmade_p5w12.bldg.pilgrim_lodge_2f.a`)**: Added carved wooden ground-floor doorways, red-saffron chhajja awnings, sandstone lintels, and framed windows across side facades, plus CNG auto-rickshaw, prasad kiosk, chaat cart, and pilgrim bench.
+- **Sarua Haveli Royal Crest (`handmade_z13.hero.sarua_haveli_gatehouse`)**: Replaced the smeared dark parapet signboard with a carved pink-sandstone & gilded-brass crest plaque.
+- **Aravalli Biome Restoration (`z14`)**: Swapped all **361** bright cyan `eucalyptus` trees across all 15 chunks of `z14` to authentic arid Rajasthan `neem.dry_sparse` (`summer_dusty`/`winter_olive`/`monsoon_deep`), verified `0` `qa_zones.py` errors and `grade_w3.py` PASS (`rootF=0.98%`).
+- **Jaipur Heritage Streetscapes & Freight Yard Life**: Replaced modern cobra LED poles with twin-globe Jaipur heritage lamps (`handmade_p5w11.street.heritage_lamp.a`), cleared lens-blocking poles at Bilal Masjid and Subhash Chowk, added active Sikar Road & Subhash Chowk bazaar life (lac bangle carts, canopy stall, vegetable cart, Royal Enfield Classic, Jaipur Chai tapri), landscaped Science Park & Gaitor/Brahmapuri courtyards, and populated Railway North Goods Shed with a painted Indian Tata goods truck, crate-loaded cargo auto, and industrial freight drums/pallets.
