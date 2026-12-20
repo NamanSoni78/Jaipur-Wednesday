@@ -398,19 +398,33 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
     vec2 cell = fract(bay);
     float grain = fract(dot(floor(bay),vec2(.618,.382))+seed*13.);
     float shelves = smoothstep(.03,.065,cell.y)*smoothstep(.012,.035,cell.x);
-    float stock = step(.14,cell.x)*step(cell.x,.82)*step(cell.y,.32+.43*grain);
-    vec3 product = mix(vec3(.55,.17,.075),vec3(.12,.37,.38),grain);
-    vec3 display = shelves*mix(vec3(.48,.36,.23),product,stock);
-    vec3 room = mix(vec3(.13,.085,.055)*(.55+wall.y),display,rear);
+    // Recessed stacks of folded cloth. Vary the length, colour and
+    // selvedge on each fold and fade small details before they alias.
+    float row = cell.y*8. + .07*sin(cell.x*7.+grain*25.);
+    float roll = fract(grain*17.31+floor(row)*.75488);
+    vec2 fold = abs(vec2((cell.x-.46-.075*roll)*2.2,fract(row)-.5));
+    float stock = (1.-smoothstep(.81,.86,fold.x+fold.y*fold.y*.38))*
+                  (1.-smoothstep(3.+floor(4.*grain),3.2+floor(4.*grain),row));
+    vec3 dye = roll<.25 ? vec3(.67,.056,.041) : roll<.48 ? vec3(.036,.22,.29) :
+               roll<.69 ? vec3(.84,.45,.09) : roll<.84 ? vec3(.29,.038,.12) : vec3(.83,.72,.49);
+    float thread = smoothstep(.52,.55,fold.x)*(1.-smoothstep(.6,.64,fold.x));
+    vec3 cloth = mix(dye,vec3(.94,.63,.24),thread*.74);
+    cloth *= (.37+.72*smoothstep(.04,.6,fract(row)))*(1.-.65*smoothstep(.63,.84,fold.x));
+    vec3 wood = vec3(.095,.045,.018) * (.36+.64*cell.y);
+    vec3 display = mix(vec3(.19,.094,.043),mix(wood,cloth,stock),shelves);
+    display *= .48+.52*smoothstep(.0,.35,min(cell.x,1.-cell.x));
+    vec3 room = mix(vec3(.14,.09,.055)*(.25+wall.y),display,rear);
+    room *= .61+.39*smoothstep(.0,.35,min(wall.x,1.-wall.x));
+    room = mix(vec3(.17,.095,.053),room,1.-smoothstep(12.,32.,length(vViewPosition)));
     vec2 lightUV = abs(vec2(wall.x-.5,depth-.55));
     float tube = step(.99,wall.y)*step(lightUV.x,.29)*step(lightUV.y,.035);
-    vec3 incoming = room*(.13*(1.-uNight.x)+power*lit*lamp*.82)+tube*lamp*power*lit*2.;
+    vec3 incoming = room*(.23*(1.-uNight.x)+power*lit*lamp*1.08)+tube*lamp*power*lit*2.;
     float mullion = min(edge.y,edge.x);
     if (!broad) mullion=min(mullion,abs(pane.x-.5));
     float frame = 1.-smoothstep(.006,.011,min(mullion,abs(pane.y-.8)));
     bar = max(bar,frame);
     diffuseColor.rgb = mix(diffuseColor.rgb,room*.09,nearPane);
-    skyThrough = mix(skyThrough,incoming+.24*skyThrough,nearPane);
+    skyThrough = mix(skyThrough,incoming+.44*skyThrough,nearPane);
     shape *= 1.-.90*nearPane;
   }
   float reveal=1.-.93*bar*nearPane;

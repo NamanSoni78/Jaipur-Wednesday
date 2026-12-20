@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { basename, join } from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { LOCATIONS } from "../v022/poses.mjs";
@@ -14,7 +15,9 @@ for (const { id } of LOCATIONS)
   for (const slot of ["golden", "night"])
     for (const kind of ["wide", "contact"]) required.add([id, slot, kind].join("/"));
 const paths = new Set(),
-  hashes = new Set();
+  hashes = new Set(),
+  samples = new Map();
+let checked = 0;
 for (const row of rows) {
   const { path, sha256, location, pose, kind, slot, preset, verdict, phase, score_self, telemetry } = row;
   assert.ok(path && location && pose && slot && preset && /^(baseline_v0234|iter\d+)$/.test(phase));
@@ -29,14 +32,26 @@ for (const row of rows) {
   assert.equal(telemetry.rd, 800);
   assert.equal(telemetry.pr, 1);
   for (const key of ["draws", "tris", "renderMs"]) assert.ok(telemetry[key] > 0);
-  if (path.startsWith(root + "/") || process.env.ALL_FRAMES) {
-    const data = readFileSync(path);
+  // The same camera can render byte-identical pixels across independent
+  // experiments. Forbid duplicates across views and within committed proof.
+  const signature = JSON.stringify([location, pose, preset, slot, row.camera]);
+  if (samples.has(sha256)) assert.equal(samples.get(sha256), signature, path);
+  samples.set(sha256, signature);
+  const proof = path.startsWith(root + "/");
+  if (proof || process.env.ALL_FRAMES || process.env.CAPTURE_ROOT) {
+    const file = !proof && process.env.CAPTURE_ROOT
+      ? join(process.env.CAPTURE_ROOT, row.run, basename(path))
+      : path;
+    const data = readFileSync(file);
     assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.equal(data.readUInt32BE(16), 1280);
     assert.equal(data.readUInt32BE(20), 800);
     assert.equal(createHash("sha256").update(data).digest("hex"), sha256);
-    assert.ok(!hashes.has(sha256));
-    hashes.add(sha256);
+    checked++;
+    if (proof) {
+      assert.ok(!hashes.has(sha256));
+      hashes.add(sha256);
+    }
     if (path.startsWith(root + "/calibration/")) assert.ok(required.delete([location, slot, kind].join("/")));
   }
   const key = phase + " " + slot;
@@ -55,7 +70,7 @@ for (const [dir, count] of [
   assert.equal(files.length, count);
   for (const file of files) assert.ok(paths.has(root + "/" + dir + "/" + file));
 }
-assert.ok(rows.length >= 200 && rows.filter((r) => r.verdict === "FAIL").length >= 10);
+assert.ok(samples.size >= 200 && rows.filter((r) => r.verdict === "FAIL").length >= 10);
 for (const [key, { n, sum, fail }] of stats)
   console.log(key, n, "rows", fail, "FAIL", (sum / n).toFixed(2), "mean");
-console.log(rows.length, "rows,", hashes.size, "PNG hashes checked");
+console.log(rows.length, "rows,", samples.size, "distinct hashes,", checked, "PNG hashes checked");

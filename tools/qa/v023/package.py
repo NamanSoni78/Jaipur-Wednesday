@@ -30,7 +30,9 @@ source = {}
 for directory, phase in (("audit", "baseline_v0234"), ("before", "baseline_v0234"),
                          ("trial", "iter1"), ("after", "iter2"), ("final", "iter3"), ("repair", "iter4"),
                          ("tiles", "iter5"), ("iron", "iter5"),
-                         ("warm_before", "baseline_v0234"), ("warm_after", "iter5")):
+                         ("warm_before", "baseline_v0234"), ("warm_after", "iter5"),
+                         ("refresh", "iter6"), ("textiles", "iter7"),
+                         ("latest/warm_before", "baseline_v0234"), ("latest/warm_after", "iter7")):
     for path in sorted((root/directory).glob("*__*.json")):
         data = json.loads(path.read_text())
         name = path.stem
@@ -79,12 +81,12 @@ def strip(file):
 with (proof/"pairs.csv").open("w") as out:
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["name","draws_before","draws_after","tris_before","tris_after","ms_before","ms_after",
-                     "darkPct_before","darkPct_after","delta_pp","luma_before","luma_after","baseline_median","delta_below_median_pp"])
+                     "darkPct_before","darkPct_after","delta_pp","luma_before","luma_after","baseline_median","delta_below_median_pp","after_run"])
     for key, b in source.items():
         if b["run"] != "before":
             continue
         name = key.split("/")[1]
-        a = source.get("final/"+name)
+        a = source.get("textiles/"+name) or source.get("final/"+name)
         if not a:
             continue
         for field in ["camera","preset","slot","pose","location"]:
@@ -97,5 +99,5 @@ with (proof/"pairs.csv").open("w") as out:
             m=next(i for i,n in enumerate(accumulate(h0)) if n*2 >= sum(h0))
             delta=100*(sum(h1[:m])-sum(h0[:m]))/sum(h0)
             numbers.extend(round(v,3) for v in (d0,d1,d1-d0,l0,l1,m,delta))
-        writer.writerow([name,*numbers])
+        writer.writerow([name,*numbers,*([""]*(12-len(numbers))),a["run"]])
 print(len(rows),"reviewed rows")

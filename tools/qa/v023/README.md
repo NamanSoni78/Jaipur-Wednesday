@@ -25,3 +25,7 @@ REPLAY matches a regular expression against ledger paths, reads the recorded cam
 ### Packaging
 
 Keep the JSON sidecar and PNG for each shot. The run name in each ledger row is the relative directory beneath the capture root. The v023 ledger holds the human review. Only the calibration and streetlife directories are required in Git. To repackage original local runs, pass their common root to `python3 tools/qa/v023/package.py`. New or changed captures require a fresh review. The optional second argument is a JSON file mapping run/stem to [verdict, score, finding, fix, proof directory or empty string]. Do not apply old ratings to new compositions. The default verification checks the committed proof set and schema. ALL_FRAMES=1 additionally expects all regenerable PNGs under the ledger paths.
+
+To verify the local sidecar runs in place, set `CAPTURE_ROOT` to their common parent when invoking the verifier. Every committed proof image must have a distinct SHA-256. Identical pixels can recur at a fixed camera across timed repeats or shader changes that affect a different surface. These count once toward the 200 distinct image minimum. The verifier rejects identical pixels at different camera signatures.
+
+The latest calibration and streetlife captures use the `textiles` run. The previous `final` and `repair` runs predate the window and gait revision. The comparison CSV identifies which run supplied each matched view in `after_run`. Use the column only with the corresponding baseline row from `before`.
