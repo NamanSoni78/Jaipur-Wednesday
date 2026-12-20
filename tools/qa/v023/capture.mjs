@@ -32,7 +32,7 @@ const { chromium } = playwright;
 const env = process.env;
 const BASE = env.BASE || "http://127.0.0.1:3155";
 const MODE = env.MODE || "full"; // baseline | quick | full
-const OUT = env.OUT || "tools/qa/ledger-v023/frames/"+MODE;
+const OUT = env.OUT || "tools/qa/ledger-v023/frames/" + MODE;
 const WIDTH = 1280;
 const HEIGHT = 800;
 const FORCE = env.FORCE === "1";
@@ -76,12 +76,13 @@ async function tick(page, n = 2) {
         if (window.__qaResume) window.__qaResume();
         let left = count;
         function step() {
-          if (--left <= 0) { window.__qaPause();
+          if (--left <= 0) {
+            window.__qaPause();
             const canvas = document.querySelector(".jw-root canvas");
             const gl = canvas.getContext("webgl2");
-            gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
-            resolve(); }
-          else window.__qaOrigRAF(step);
+            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+            resolve();
+          } else window.__qaOrigRAF(step);
         }
         window.__qaOrigRAF(step);
       }),
@@ -146,7 +147,9 @@ const summaryRows = [];
 async function runJob(job) {
   const pending = FORCE
     ? job.shots
-    : job.shots.filter((s) => !existsSync(join(OUT, s.name + ".png")) || !existsSync(join(OUT, s.name + ".json")));
+    : job.shots.filter(
+        (s) => !existsSync(join(OUT, s.name + ".png")) || !existsSync(join(OUT, s.name + ".json")),
+      );
   if (!pending.length) {
     skipped += job.shots.length;
     return;
@@ -228,7 +231,8 @@ async function runJob(job) {
         const title = document.querySelector(".jw-loading, .jw-title");
         return { s, p, loading: Boolean(title && getComputedStyle(title).display !== "none") };
       });
-      if (env.DEBUG) console.log(st.s?.triangles,st.s?.queued,st.p?.pendingBuilds,st.loading,pageErrors.slice(0,1));
+      if (env.DEBUG)
+        console.log(st.s?.triangles, st.s?.queued, st.p?.pendingBuilds, st.loading, pageErrors.slice(0, 1));
       if (!st.s || st.loading) continue;
       const chunks = st.s.chunksR1 + st.s.chunksR2 + st.s.chunksR3;
       const sig = `${chunks},${st.s.triangles},${st.p?.activeBatchedMeshes ?? 0},${st.p?.uploadQueueDepth ?? 0},${st.s.uploadQueueDepth}`;
@@ -244,7 +248,7 @@ async function runJob(job) {
         else stableTicks = 0;
         lastSig = sig;
         if (stableTicks >= 1) {
-          await page.evaluate(()=>window.__qaPause());
+          await page.evaluate(() => window.__qaPause());
           settled = true;
           break;
         }
@@ -254,7 +258,7 @@ async function runJob(job) {
       }
     }
     if (!settled) {
-      throw Error("Streaming timeout "+lastSig);
+      throw Error("Streaming timeout " + lastSig);
     }
 
     let lastSlot = null;
@@ -300,12 +304,18 @@ async function runJob(job) {
       }));
       if (pageErrors.length) throw Error(pageErrors.join("\n"));
       if (tele.stats.renderScale !== 1) throw Error("Dynamic resolution");
-      const canvas = await page.evaluate(()=>Array.from(document.querySelectorAll("canvas")).some(c=>c.width===1280 && c.height===800));
+      const canvas = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("canvas")).some((c) => c.width === 1280 && c.height === 800),
+      );
       if (!canvas) throw Error("Wrong canvas resolution");
 
       writeFileSync(join(OUT, shot.name + ".png"), png);
       const meta = {
-        ...shot, rd: RD, pr: 1, life:tele.sky?.life, phase:MODE,
+        ...shot,
+        rd: RD,
+        pr: 1,
+        life: tele.sky?.life,
+        phase: MODE,
         size: [w, h],
         sha256,
         metrics,
@@ -344,7 +354,9 @@ async function worker() {
         await runJob(jobs[idx]);
         break;
       } catch (err) {
-        console.warn(`  [retry ${attempt}/3] ${jobs[idx].location} (${jobs[idx].preset}): ${String(err).slice(0, 140)}`);
+        console.warn(
+          `  [retry ${attempt}/3] ${jobs[idx].location} (${jobs[idx].preset}): ${String(err).slice(0, 140)}`,
+        );
         if (attempt === 3) throw err;
         await new Promise((r) => setTimeout(r, 2500));
       }
@@ -353,6 +365,9 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-writeFileSync(join(OUT, "_summary.json"), JSON.stringify({ mode: MODE, captured, skipped, errorsTotal, rows: summaryRows }, null, 2));
+writeFileSync(
+  join(OUT, "_summary.json"),
+  JSON.stringify({ mode: MODE, captured, skipped, errorsTotal, rows: summaryRows }, null, 2),
+);
 console.log(`[v023-capture] DONE captured=${captured} skipped=${skipped} errors=${errorsTotal}`);
 process.exit(errorsTotal > 0 ? 1 : 0);
