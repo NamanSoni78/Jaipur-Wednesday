@@ -39,9 +39,8 @@ for (const row of rows) {
   samples.set(sha256, signature);
   const proof = path.startsWith(root + "/");
   if (proof || process.env.ALL_FRAMES || process.env.CAPTURE_ROOT) {
-    const file = !proof && process.env.CAPTURE_ROOT
-      ? join(process.env.CAPTURE_ROOT, row.run, basename(path))
-      : path;
+    const file =
+      !proof && process.env.CAPTURE_ROOT ? join(process.env.CAPTURE_ROOT, row.run, basename(path)) : path;
     const data = readFileSync(file);
     assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.equal(data.readUInt32BE(16), 1280);
