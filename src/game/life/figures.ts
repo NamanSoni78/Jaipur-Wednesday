@@ -61,8 +61,9 @@ export class Figures {
         .loadRecipe(id)
         .then((r) => {
           if (this.disposed) return;
-          for (const lod of [1, 2] as const) {
-            const parts = lod === 2 ? r.lod2 : r.lod1;
+          // The cow's LOD1 is six boxes, conspicuous at a kerb.
+          for (const lod of kind === "cow" ? [0, 1, 2] : [1, 2]) {
+            const parts = lod === 0 ? r.parts : lod === 2 ? r.lod2 : r.lod1;
             const model: Model = [];
             // Retain the authored lamps, which are generally stripped from LOD1.
             const selected = [...(parts ?? r.parts)];
@@ -140,7 +141,8 @@ export class Figures {
     const dye = cloth[seed % cloth.length],
       face = skin[(seed >> 2) % skin.length];
     if (kind !== "walker") {
-      const model = this.models.get(kind + (dist > 40 ? 2 : 1));
+      const lod = kind === "cow" && dist < 14 ? 0 : dist > 40 ? 2 : 1;
+      const model = this.models.get(kind + lod);
       if (!model) return false;
       for (const { id, color, wheel } of model) {
         if (wheel) this.local.makeRotationX(travel / wheel[1]).setPosition(0, wheel[1], wheel[2]);

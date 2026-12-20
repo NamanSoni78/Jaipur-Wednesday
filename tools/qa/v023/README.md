@@ -28,4 +28,6 @@ Keep the JSON sidecar and PNG for each shot. The run name in each ledger row is 
 
 To verify the local sidecar runs in place, set `CAPTURE_ROOT` to their common parent when invoking the verifier. Every committed proof image must have a distinct SHA-256. Identical pixels can recur at a fixed camera across timed repeats or shader changes that affect a different surface. These count once toward the 200 distinct image minimum. The verifier rejects identical pixels at different camera signatures.
 
-The latest calibration and streetlife captures use the `textiles` run. The previous `final` and `repair` runs predate the window and gait revision. The comparison CSV identifies which run supplied each matched view in `after_run`. Use the column only with the corresponding baseline row from `before`.
+The latest calibration and streetlife captures use the `textiles` run except for Tonk Road, which uses `closecow` after the close-range cattle update. The previous `final` and `repair` runs predate the window and gait revision. The comparison CSV identifies which run supplied each matched view in `after_run`. Use the column only with the corresponding baseline row from `before`.
+
+Run `node tools/qa/v023/perf.mjs` to compare the recorded single-tick and warmed pairs. It checks camera coordinates, time slot, tier, RD, PR, warmup and tick counts before comparing costs. It exits nonzero for any geometry or potato timing breach. This check currently fails. Its output is independent of the ledger integrity check.
