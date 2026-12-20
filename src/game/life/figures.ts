@@ -159,13 +159,21 @@ export class Figures {
       this.limb(this.box, 0, 1.61, 0, 0.21, 0.26, 0.21, face);
       return true;
     }
-    const sari = seed % 3 === 0,
+    const close = dist < 18,
+      sari = seed % 3 === 0,
       swing = Math.sin(travel * 4.3) * 0.4;
-    const bob = 0.035 * Math.abs(swing);
-    this.limb(this.body, 0, 1.06 + bob, 0, 0.235, 0.82, 0.155, dye);
+    const bob = 0.028 * (1 - (swing / 0.4) ** 2);
+    const build = 0.92 + ((seed >> 3) % 5) * 0.04;
+    const hair = seed % 5 ? 0x241917 : 0x56453c;
+    const trousers = [0x443940, 0x30394d, 0xe7d4b0, 0x40372c][(seed >> 3) % 4];
+    this.limb(this.body, 0, 1.06 + bob, 0, 0.225 * build, 0.82, 0.145, dye);
     this.limb(this.ball, 0, 1.59 + bob, 0.015, 0.125, 0.16, 0.135, face);
-    this.limb(this.ball, 0, 1.69 + bob, -0.01, 0.135, 0.091, 0.14, 0x241917);
-    if (dist < 16) {
+    this.limb(this.ball, 0, 1.69 + bob, -0.01, 0.131, 0.091, 0.139, hair);
+    if (close) {
+      if (sari) this.limb(this.ball, 0, 1.58 + bob, -0.13, 0.084, 0.093, 0.07, hair);
+      if (!sari && seed % 4 === 1) this.limb(this.ball, 0, 1.714 + bob, -0.008, 0.156, 0.1, 0.156, 0xce4928);
+      for (const side of [-1, 1])
+        this.limb(this.ball, side * 0.049, 1.61 + bob, 0.132, 0.015, 0.008, 0.01, hair);
       // A neck and ears break up the spherical silhouette at walking distance.
       this.limb(this.body, 0, 1.49 + bob, 0, 0.072, 0.16, 0.07, face);
       for (const side of [-1, 1])
@@ -173,16 +181,86 @@ export class Figures {
       this.limb(this.ball, 0, 1.58 + bob, 0.14, 0.028, 0.033, 0.027, face);
     }
     const trim = cloth[(seed + 2) % cloth.length];
-    this.limb(this.body, 0, 1.43 + bob, 0, 0.2, 0.09, 0.17, trim);
+    this.limb(this.ball, 0, 1.38 + bob, 0, 0.236 * build, 0.102, 0.134, dye);
+    this.limb(this.body, 0, 1.47 + bob, 0, 0.105, 0.047, 0.093, trim);
+    if (close && (sari || seed % 4 === 2)) {
+      this.local
+        .makeRotationZ(-0.41)
+        .scale(this.scale.set(0.105, 0.8, 0.032))
+        .setPosition(0, 1.07 + bob, 0.13);
+      this.put(this.box, trim);
+    }
     if (sari) {
       this.limb(this.body, 0, 0.45, 0, 0.25, 0.77, 0.21, dye);
       this.limb(this.box, -0.15, 1.09, -0.14, 0.14, 0.84, 0.06, trim, 0.12);
     }
     for (const sign of [-1, 1]) {
       const a = sign * swing;
+      if (close) {
+        // Pivot the forearm at the moving elbow. Bend the knee during
+        // recovery and solve the lower leg from knee to ankle.
+        const x = sign * 0.208 * build;
+        const elbowY = 1.395 + bob - 0.3 * Math.cos(a);
+        const elbowZ = 0.3 * Math.sin(a);
+        const reach = a + 0.28;
+        this.limb(this.body, x, elbowY + 0.15 * Math.cos(a), elbowZ * 0.5, 0.065, 0.32, 0.067, dye, -a);
+        this.limb(
+          this.body,
+          x,
+          elbowY - 0.115 * Math.cos(reach),
+          elbowZ + 0.115 * Math.sin(reach),
+          0.048,
+          0.26,
+          0.049,
+          seed % 2 ? dye : face,
+          -reach,
+        );
+        this.limb(
+          this.ball,
+          x,
+          elbowY - 0.25 * Math.cos(reach),
+          elbowZ + 0.25 * Math.sin(reach),
+          0.044,
+          0.068,
+          0.05,
+          face,
+        );
+        const lift = 0.105 * Math.max(0, -sign * Math.cos(travel * 4.3));
+        const ankle = -0.68 * Math.sin(a);
+        if (!sari) {
+          const knee = ankle * 0.5 + 0.035 + lift * 0.95;
+          const kneeY = 0.435 + lift * 0.5;
+          const dz = ankle - knee,
+            dy = kneeY - 0.09 - lift;
+          this.limb(
+            this.body,
+            sign * 0.096,
+            0.6 + lift * 0.25,
+            knee * 0.5,
+            0.087,
+            0.37,
+            0.09,
+            trousers,
+            -Math.atan2(knee, 0.77 - kneeY),
+          );
+          this.limb(
+            this.body,
+            sign * 0.096,
+            kneeY - dy * 0.5,
+            knee + dz * 0.5,
+            0.071,
+            Math.hypot(dz, dy) + 0.045,
+            0.078,
+            trousers,
+            -Math.atan2(dz, dy),
+          );
+        }
+        this.limb(this.ball, sign * 0.096, 0.06 + lift, 0.04 + ankle, 0.078, 0.061, 0.145, 0x281f19);
+        continue;
+      }
       this.limb(this.body, sign * 0.215, 1.16 + bob, 0.28 * Math.sin(a), 0.069, 0.54, 0.069, dye, -a);
       this.limb(this.ball, sign * 0.215, 0.89 + bob, 0.54 * Math.sin(a), 0.056, 0.085, 0.056, face);
-      if (!sari) this.limb(this.body, sign * 0.1, 0.41, -0.37 * Math.sin(a), 0.084, 0.69, 0.084, 0x443940, a);
+      if (!sari) this.limb(this.body, sign * 0.1, 0.41, -0.37 * Math.sin(a), 0.084, 0.69, 0.084, trousers, a);
       this.limb(
         this.box,
         0.1 * sign,

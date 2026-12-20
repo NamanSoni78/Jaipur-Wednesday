@@ -383,7 +383,37 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   // Glancing reflections still come from the shared sky PMREM. The extra
   // transmitted light is strongest under a clear sky, absent after dusk.
   vec3 skyThrough=vec3(.069,.141,.22)*(.06+.94*horizon)*(1.-uNight.x);
-  float reveal=1.-.8*bar*nearPane;
+  // Look through the glass to a recessed display. The ray terminates at
+  // the first wall of the room, so shelves stay behind the window frame.
+  if (vPane.x > 1.5 && nearPane > 0. && abs(worldN.y)<.5) {
+    vec3 ray = normalize(worldP-cameraPosition);
+    vec3 right = normalize(cross(vec3(0.,1.,0.),worldN));
+    vec2 slope = vec2(dot(ray,right),ray.y)/max(.14,-dot(ray,worldN));
+    slope *= vec2(broad ? 1.1 : .42,.72);
+    vec2 hit = (step(vec2(0.),slope)-pane)/(slope+mix(vec2(-.0001),vec2(.0001),step(vec2(0.),slope)));
+    float depth = clamp(min(hit.x,hit.y),0.,1.);
+    vec2 wall = pane+depth*slope;
+    float rear = smoothstep(.98,1.,depth);
+    vec2 bay = wall*vec2(4.,3.);
+    vec2 cell = fract(bay);
+    float grain = fract(dot(floor(bay),vec2(.618,.382))+seed*13.);
+    float shelves = smoothstep(.03,.065,cell.y)*smoothstep(.012,.035,cell.x);
+    float stock = step(.14,cell.x)*step(cell.x,.82)*step(cell.y,.32+.43*grain);
+    vec3 product = mix(vec3(.55,.17,.075),vec3(.12,.37,.38),grain);
+    vec3 display = shelves*mix(vec3(.48,.36,.23),product,stock);
+    vec3 room = mix(vec3(.13,.085,.055)*(.55+wall.y),display,rear);
+    vec2 lightUV = abs(vec2(wall.x-.5,depth-.55));
+    float tube = step(.99,wall.y)*step(lightUV.x,.29)*step(lightUV.y,.035);
+    vec3 incoming = room*(.13*(1.-uNight.x)+power*lit*lamp*.82)+tube*lamp*power*lit*2.;
+    float mullion = min(edge.y,edge.x);
+    if (!broad) mullion=min(mullion,abs(pane.x-.5));
+    float frame = 1.-smoothstep(.006,.011,min(mullion,abs(pane.y-.8)));
+    bar = max(bar,frame);
+    diffuseColor.rgb = mix(diffuseColor.rgb,room*.09,nearPane);
+    skyThrough = mix(skyThrough,incoming+.24*skyThrough,nearPane);
+    shape *= 1.-.90*nearPane;
+  }
+  float reveal=1.-.93*bar*nearPane;
   diffuseColor.rgb*=reveal;
   totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.34+.49*fract(seed*13.3))));
 } else {
