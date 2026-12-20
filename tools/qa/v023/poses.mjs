@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { triads } from "./triads.mjs";
-import { buildGrid as legacy, elev } from "../v022/poses.mjs";
+import { buildGrid as legacy, elev, SLOTS } from "../v022/poses.mjs";
 
 // Keep historical captures reproducible. Corrections affect the new battery only.
 const fixes = {
@@ -15,6 +16,26 @@ const fixes = {
   statue_circle__contact_plinth: [40.6, 3923, 2, 90, -16],
 };
 export function buildGrid(options) {
+  if (options.replay) {
+    const rows = readFileSync("tools/qa/ledger-v023/ledger.jsonl", "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line));
+    const jobs = new Map();
+    for (const r of rows) {
+      if (!new RegExp(options.replay).test(r.path)) continue;
+      const { location, pose, kind, preset, slot, camera } = r;
+      const name = [location, pose, preset, slot].join("__");
+      const [x, y, z, heading, pitch] = camera;
+      const shot = { location, pose, kind, preset, slot, x, y, z, heading, pitch, name, t: SLOTS[slot] };
+      const key = location + "/" + preset;
+      if (!jobs.has(key)) jobs.set(key, { location, preset, anchor: shot, shots: [] });
+      const group = jobs.get(key);
+      if (group.shots.some((s) => s.name === name)) throw Error("Narrow REPLAY to one run per pose");
+      group.shots.push(shot);
+    }
+    return Array.from(jobs.values());
+  }
   if (options.mode === "triads") return triads(options);
   const jobs = legacy({ ...options, mode: "full" });
   for (const job of jobs) {
@@ -29,8 +50,8 @@ export function buildGrid(options) {
           lane_cross: [2207, 1474, 2.4, 0, -5],
         },
         hawa_mahal: {
-          shop_screen: [1364, 1477, 1.65, 270, -15],
-          shop_screen_oblique: [1364, 1473, 1.7, 241, -13],
+          shop_screen: [1370.6, 1477, 1.85, 270, -12],
+          shop_screen_oblique: [1370.6, 1473, 1.8, 241, -12],
           lane_north: [1399, 1509, 2.25, 353, -4],
           lane_south: [1402, 1449, 2.15, 173, -5],
           lane_center: [1400, 1493, 2.5, 355, -5],
@@ -38,7 +59,7 @@ export function buildGrid(options) {
         },
         tonk_road: { lane_metro: [968, 3674, 2.35, 346, -4], lane_south: [966, 3631, 2.6, 166, -4] },
         statue_circle: { lane_ring: [42, 3920, 2.6, 169, -6] },
-        nahargarh: { lane_fort: [-354, 575, 2.4, 38, -3], shop_palace: [-331.5, 542, 2.3, 73, -9] },
+        nahargarh: { lane_fort: [-354, 575, 2.4, 38, -3], shop_palace: [-317, 547, 2.3, 322, -6] },
         jal_mahal: { lane_lake: [2188, -2140, 2.3, 47, -5] },
       };
       for (const base of job.shots.filter((s) => s.kind === "wide")) {

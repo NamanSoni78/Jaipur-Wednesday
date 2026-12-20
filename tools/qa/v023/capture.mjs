@@ -31,8 +31,8 @@ const { chromium } = playwright;
 
 const env = process.env;
 const BASE = env.BASE || "http://127.0.0.1:3155";
-const MODE = env.MODE || "full"; // baseline | quick | full
-const OUT = env.OUT || "tools/qa/ledger-v023/frames/" + MODE;
+const MODE = env.MODE || "iter3"; // audit | baseline_v0234 | iterN | triads
+const OUT = env.OUT || "tools/qa/ledger-v023/frames/" + (env.RUN || MODE);
 const WIDTH = 1280;
 const HEIGHT = 800;
 const FORCE = env.FORCE === "1";
@@ -62,9 +62,11 @@ const jobs = buildGrid({
   locFilter: env.LOC || null,
   presetFilter: env.PRESET || null,
   slotFilter: env.SLOT || null,
+  replay: env.REPLAY,
 });
 
 const totalShots = jobs.reduce((a, j) => a + j.shots.length, 0);
+if (!totalShots) throw Error("No matching poses");
 console.log(
   `[v023-capture] mode=${MODE} size=${WIDTH}x${HEIGHT} groups=${jobs.length} shots=${totalShots} ticks=${TICKS} workers=${CONCURRENCY} out=${OUT}`,
 );
@@ -91,7 +93,12 @@ async function tick(page, n = 2) {
 }
 
 function pngDimensions(buf) {
-  if (buf.length < 24 || buf[0] !== 0x89 || buf[1] !== 0x50) return [0, 0];
+  if (
+    buf.length < 24 ||
+    buf.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
+    buf.toString("ascii", 12, 16) !== "IHDR"
+  )
+    return [0, 0];
   return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 }
 
