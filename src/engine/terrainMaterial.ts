@@ -87,13 +87,13 @@ field=mix(field,leaves*vec3(.66,.95,.76),grove*(.22+.46*medium));
 float strata=sin(vTerrain.y*1.8 + broad*7. + medium*2.6);
 vec3 quartzite=mix(gritColor*.76,hardpack*.74,.48+.39*strata)*vec3(1.,.982,.967);
 vec3 terrain=mix(field,quartzite,scree);
-vec3 worn=mix(hardpack,gritColor,.44)*vec3(.71,.79,.84);
+vec3 worn=mix(hardpack,gritColor,.44)*vec3(.86,.80,.73);
 vec3 paved=paving(world,gritColor,nearField);
-vec3 urbanGround=mix(worn,paved,smoothstep(.32,.62,cover+.19*shoulder));
+vec3 urbanGround=mix(worn,paved,smoothstep(.30,.60,cover+.22*shoulder));
 terrain=mix(terrain,urbanGround,urban);
-terrain=mix(terrain,mix(gritColor*vec3(.61,.69,.76),paved,urban*.85),shoulder);
-terrain*=.87 + .16*broad + .07*grit*nearField;
-terrain*=1.-.26*shoulder*smoothstep(-.65,-.06,roadMetres);
+terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder);
+terrain*=.84 + .20*broad + .09*grit*nearField;
+terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 // Continue the street aggregate in world space through joints and bends.
 float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;
 float wear=.88+.17*medium+.09*broad+.21*(grit-.5)*nearField;
@@ -163,7 +163,7 @@ totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(v
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = mix(.94-.13*asphalt, .47-.19*asphalt, damp);`,
+roughnessFactor = clamp(mix(.93 - .19*asphalt - .09*medium*asphalt + .05*(broad-.5), .42 - .18*asphalt, damp), .18, .98);`,
       )
       .replace(
         "#include <normal_fragment_maps>",
@@ -179,7 +179,7 @@ roughnessFactor = mix(.94-.13*asphalt, .47-.19*asphalt, damp);`,
   vec3 micro = textureGrad(normalMap,packedUV,uDx*.25,uDy*.25).xyz*2.-1.;
 #endif
   vec3 delta = mat3(viewMatrix)*vec3(micro.x,0.,-micro.y);
-  normal = normalize(normal+delta*(.055+.14*scree+.04*grit)*nearField);
+  normal = normalize(normal+delta*(.11+.18*scree+.08*grit+.06*asphalt)*nearField);
 #endif`,
       );
   };

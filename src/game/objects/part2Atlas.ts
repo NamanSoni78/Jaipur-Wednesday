@@ -230,7 +230,7 @@ vAtlasUv = uv;`,
     float p2Det = dot(p2dPosX, p2R1);
     if (abs(p2Det) > 1e-5) {
       vec3 p2SurfGrad = sign(p2Det) * (p2dHdx * p2R1 + p2dHdy * p2R2) / max(abs(p2Det), 1e-4);
-      float p2BumpScale = 0.045 * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
+      float p2BumpScale = 0.11 * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
       normal = normalize(normal - p2BumpScale * clamp(p2SurfGrad, vec3(-1.5), vec3(1.5)));
     }
   }
@@ -253,7 +253,21 @@ varying vec2 vAtlasUv;`,
         )
         .replace(
           "#include <color_fragment>",
-          `diffuseColor.rgb *= vSurfaceColor;\n${roadStride ? roadColor : ""}`,
+          `diffuseColor.rgb *= vSurfaceColor;\n${roadStride ? roadColor : ""}
+// P6W1 Material response: plinth contact-AO seam darkening + subtle masonry/plaster wear breakup
+float p2H = max(0.0, vFacade.y);
+vec2 p2Cell = floor(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
+vec2 p2F = fract(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
+p2F = p2F * p2F * (3.0 - 2.0 * p2F);
+float p2N00 = fract(sin(dot(p2Cell, vec2(127.1, 311.7))) * 43758.5453);
+float p2N10 = fract(sin(dot(p2Cell + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);
+float p2BaseAO = mix(0.72, 1.0, smoothstep(0.0, 0.58, p2H));
+if (vPane.x < 0.5) {
+  diffuseColor.rgb *= p2BaseAO * (0.93 + 0.12 * p2Wear);
+}`,
         )
         .replace(
           "#include <map_fragment>",
@@ -269,7 +283,16 @@ ${opacityChunk}`,
         .replace(
           "#include <roughnessmap_fragment>",
           `#include <roughnessmap_fragment>
-roughnessFactor = clamp(vPbr.x, 0.04, 1.0);
+float p2BaseRough = clamp(vPbr.x, 0.04, 1.0);
+float p2Met = clamp(vPbr.y, 0.0, 1.0);
+// Specular separation per material family: crisp metallic rooftops/poles vs dusty mineral lime plaster
+if (p2Met > 0.35) {
+  roughnessFactor = clamp(p2BaseRough * 0.78 + (p2Wear - 0.5) * 0.14, 0.14, 0.62);
+} else if (vPane.x > 0.5) {
+  roughnessFactor = clamp(p2BaseRough * 0.65, 0.06, 0.28);
+} else {
+  roughnessFactor = clamp(p2BaseRough + (p2Wear - 0.5) * 0.14 + (1.0 - p2BaseAO) * 0.10, 0.38, 0.98);
+}
 ${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor,.24,uRoadWet);" : ""}`,
         )
         .replace(

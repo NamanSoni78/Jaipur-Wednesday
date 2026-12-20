@@ -66,49 +66,52 @@ interface LookAnchor {
   grade: ColorGradeParams;
 }
 
-// D58 key and cool sky fill at noon. The sun and the emissive materials
-// are responsible for warmth. Keep the display transform close to neutral.
+// P6W1 Fidelity Pass: Directional key commitment, Theme-Bible golden-hour color script
+// (warm key / cool fill split, protected pink plaster highlights), clean ACES filmic toe,
+// and preserved V0.21 night light-pool readability.
 const dayGrade: ColorGradeParams = {
-  contrast: 1.045, saturation: 1.035, vibrance: 0.075, grain: 0.004,
-  lift: [0.021,0.031,0.045], midTint: [1,1.004,1.011], gain: [1,1,1.006],
-  vignette: 0.085, shadowRecover: 0.12, shoulder: 0.16,
-  pinkGuard: 0.16, greenTame: 0.10, warmth: 0,
+  contrast: 1.09, saturation: 1.06, vibrance: 0.08, grain: 0.0035,
+  lift: [0.0, 0.002, 0.008], midTint: [1.01, 1.0, 0.985], gain: [1.04, 1.01, 0.97],
+  vignette: 0.085, shadowRecover: 0.07, shoulder: 0.24,
+  pinkGuard: 0.18, greenTame: 0.14, warmth: 0.03,
 };
 const goldGrade: ColorGradeParams = {
-  ...dayGrade, contrast: 1.04, saturation: 1.015, vibrance: 0.055,
-  midTint: [0.994,1.003,1.02], gain: [1,1,1.008], shoulder: 0.21,
-  lift: [0.029,0.043,0.065], shadowRecover: 0.15,
+  ...dayGrade, contrast: 1.09, saturation: 1.07, vibrance: 0.085, grain: 0.004,
+  lift: [-0.002, 0.003, 0.018], midTint: [1.04, 0.995, 0.93], gain: [1.12, 1.00, 0.85],
+  vignette: 0.09, shadowRecover: 0.09, shoulder: 0.30,
+  pinkGuard: 0.20, greenTame: 0.15, warmth: 0.16,
 };
 const nightGrade: ColorGradeParams = {
-  ...dayGrade, contrast: 1.025, saturation: 1.016, vibrance: 0.054,
-  lift: [0.044,0.055,0.082], midTint: [.997,1,1.012],
-  gain: [1.006,1.001,1.002], vignette: .083, shadowRecover: .22, shoulder: .22,
+  ...dayGrade, contrast: 1.08, saturation: 1.05, vibrance: 0.06, grain: 0.004,
+  lift: [0.010, 0.014, 0.028], midTint: [0.995, 1.0, 1.022], gain: [1.04, 1.01, 0.98],
+  vignette: 0.09, shadowRecover: 0.12, shoulder: 0.24,
+  pinkGuard: 0.16, greenTame: 0.10, warmth: 0.01,
 };
-const clearBloom = { strength: .15, threshold: 2.25, radius: .38, knee: .34, maxInput: 4.5 };
-const duskBloom = { strength: .21, threshold: 1.88, radius: .42, knee: .37, maxInput: 4.0 };
-const nightBloom = { strength: .25, threshold: 1.12, radius: .36, knee: .29, maxInput: 3.25 };
+const clearBloom = { strength: 0.14, threshold: 2.15, radius: 0.38, knee: 0.34, maxInput: 4.5 };
+const duskBloom = { strength: 0.22, threshold: 1.55, radius: 0.44, knee: 0.36, maxInput: 4.0 };
+const nightBloom = { strength: 0.42, threshold: 0.95, radius: 0.40, knee: 0.32, maxInput: 3.5 };
 const nightLook: LookAnchor = {
-  t: 0, exposure: 1.48, sunI: 0.46, hemiI: 1.60, envI: .78, aoI: .32,
-  windowsI: 1.06, lightsI: 1.84, bloom: nightBloom, grade: nightGrade,
+  t: 0, exposure: 1.38, sunI: 0.42, hemiI: 1.15, envI: 0.56, aoI: 0.48,
+  windowsI: 1.25, lightsI: 2.05, bloom: nightBloom, grade: nightGrade,
 };
 
 // These are solar-elevation keys. The Jaipur ephemeris maps local clock
 // time onto them so the onset of dusk follows the season.
 export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
   nightLook,
-  { ...nightLook, t: 5.3, exposure: 1.4, hemiI: 1.53, windowsI: .79, lightsI: 1.28 },
-  { t: 6.3, exposure: 1.18, sunI: 1.65, hemiI: 1.32, envI: .70, aoI: .46,
-    windowsI: .28, lightsI: .42, bloom: duskBloom, grade: goldGrade },
-  { t: 8.5, exposure: 1.08, sunI: 2.98, hemiI: 1.26, envI: .67, aoI: .55,
+  { ...nightLook, t: 5.3, exposure: 1.32, hemiI: 1.08, windowsI: 0.92, lightsI: 1.48 },
+  { t: 6.3, exposure: 1.02, sunI: 3.15, hemiI: 0.52, envI: 0.36, aoI: 0.72,
+    windowsI: 0.30, lightsI: 0.45, bloom: duskBloom, grade: goldGrade },
+  { t: 8.5, exposure: 0.98, sunI: 3.95, hemiI: 0.72, envI: 0.46, aoI: 0.74,
     windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
-  { t: 12, exposure: 1.05, sunI: 3.17, hemiI: 1.32, envI: .65, aoI: .57,
+  { t: 12, exposure: 0.96, sunI: 4.20, hemiI: 0.74, envI: 0.48, aoI: 0.75,
     windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
-  { t: 16.5, exposure: 1.055, sunI: 2.91, hemiI: 1.28, envI: .65, aoI: .53,
-    windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
-  { t: 17.4, exposure: 1.085, sunI: 2.82, hemiI: 1.31, envI: .67, aoI: .48,
-    windowsI: .025, lightsI: 0, bloom: duskBloom, grade: goldGrade },
-  { t: 19.3, exposure: 1.24, sunI: 1.38, hemiI: 1.48, envI: .69, aoI: .42,
-    windowsI: .76, lightsI: 1.09, bloom: duskBloom, grade: goldGrade },
+  { t: 16.5, exposure: 0.98, sunI: 3.95, hemiI: 0.68, envI: 0.46, aoI: 0.74,
+    windowsI: 0, lightsI: 0, bloom: duskBloom, grade: goldGrade },
+  { t: 17.4, exposure: 0.98, sunI: 4.10, hemiI: 0.66, envI: 0.46, aoI: 0.75,
+    windowsI: 0.08, lightsI: 0.12, bloom: duskBloom, grade: goldGrade },
+  { t: 19.3, exposure: 1.18, sunI: 1.45, hemiI: 0.82, envI: 0.46, aoI: 0.62,
+    windowsI: 0.88, lightsI: 1.35, bloom: duskBloom, grade: goldGrade },
   { ...nightLook, t: 21 },
 ];
 
@@ -518,6 +521,7 @@ export async function createEngine(
   if (settings.smaa !== undefined) postfx.setSMAA(settings.smaa);
   if (activeTierCfg) postfx.setGradeEnabled(activeTierCfg.grade);
   sky.setCloudQuality(settings.qualityTier ?? "high");
+  sky.setNearCascadeEnabled((settings.qualityTier ?? "high") !== "potato");
   sky.setShadowsEnabled(settings.shadows);
   if (lab) {
     if (lab.ao !== undefined) postfx.setAO(lab.ao);
@@ -724,12 +728,12 @@ export async function createEngine(
     //  - Night moonlight is dim blue-grey scaled by real lunar phase & altitude (never a second sun)
     const daySunI = currentLook.sunI * (1 - st.overcast * 0.56);
     const moonSunI = 0.095 + 0.56 * st.moonLightFactor;
-    sky.sun.intensity = lerpNum(daySunI, moonSunI, nf);
     if (nf > 0) {
       sky.sun.color.lerp(NIGHT_MOON_COLOR, nf);
       sky.hemi.color.lerp(NIGHT_HEMI_SKY, nf);
       sky.hemi.groundColor.lerp(NIGHT_HEMI_GROUND, nf);
     }
+    sky.setKeyRadiance(lerpNum(daySunI, moonSunI, nf));
     // Slight ambient lift in monsoon overcast so shaded facades stay readable
     sky.hemi.intensity = currentLook.hemiI * (1 + st.overcast * 0.25 * (1 - nf));
     scene.environmentIntensity = currentLook.envI * (1 - st.overcast * 0.25);
@@ -1196,6 +1200,7 @@ export async function createEngine(
         anisotropy: cfg.anisotropy,
       });
       if (settings.shadowMapSize === cfg.shadowMapSize) sky.setShadowMapSize(cfg.shadowMapSize, cfg.shadowBoxHalfM);
+      sky.setNearCascadeEnabled(cfg.id !== "potato" && cfg.shadows);
       shadowDirty = true;
       sky.setCloudQuality(tier);
       postfx.setTier(tier);
@@ -1280,7 +1285,10 @@ export async function createEngine(
         calibration: {
           exposure: renderer.toneMappingExposure,
           sun: sky.sun.color.getHexString(),
-          key: sky.sun.intensity,
+          key: sky.sun.intensity + sky.sunNear.intensity,
+          keyFar: sky.sun.intensity,
+          keyNear: sky.sunNear.intensity,
+          nearCascade: sky.sunNear.castShadow,
           sky: sky.hemi.color.getHexString(),
           ground: sky.hemi.groundColor.getHexString(),
           ambient: sky.hemi.intensity,
@@ -1302,6 +1310,10 @@ export async function createEngine(
         timeOfDay = ((h % 24) + 24) % 24;
         applyTime();
         sky.update(0, camera);
+        shadowDirty = true;
+      },
+      refreshEnv: () => {
+        sky.updateEnvironment(renderer, scene);
         shadowDirty = true;
       },
       setWeather: (mode: AtmosphereMode) => {

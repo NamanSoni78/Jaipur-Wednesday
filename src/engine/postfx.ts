@@ -186,10 +186,12 @@ const ColorGradeShader = {
       c = c * mix(vec3(1.0), uGain, 0.42 + 0.58 * hiMask) + uLift * shadowMask;
       c = max(c, vec3(0.0));
 
-      // Subtle atmospheric golden warmth shift
-      c.r *= (1.0 + uWarmth * 0.36);
-      c.g *= (1.0 + uWarmth * 0.07);
-      c.b *= (1.0 - uWarmth * 0.28);
+      // Atmospheric golden warmth weighted toward sunlit midtones/highlights so
+      // shadowed facades keep cool opposite-sky fill instead of turning muddy red.
+      float warmWeight = mix(0.28, 1.0, smoothstep(0.14, 0.68, luma2));
+      c.r *= (1.0 + uWarmth * 0.34 * warmWeight);
+      c.g *= (1.0 + uWarmth * 0.08 * warmWeight);
+      c.b *= (1.0 - uWarmth * 0.24 * warmWeight);
 
       // 5. Smart Vibrance: lifts muted sandstone, sky, and shadow tones without
       //    over-driving already saturated reds or sunset highlights.
@@ -244,7 +246,7 @@ const ColorGradeShader = {
 
       // A smooth toe after hue operations keeps saturated lamps from
       // crushing their weak channels without flooring every dark colour.
-      c = sqrt(max(c,vec3(0.))*max(c,vec3(0.)) + vec3(.00306));
+      c = sqrt(max(c,vec3(0.))*max(c,vec3(0.)) + vec3(.00018));
       gl_FragColor = vec4(min(c,vec3(1.0)), tex.a);
     }
   `,

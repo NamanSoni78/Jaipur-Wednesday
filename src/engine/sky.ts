@@ -198,7 +198,7 @@ export const LOOK_PRESETS: {
   sun: { maxElevDeg: 58, moonElevDeg: 35, sunriseH: 6, sunsetH: 18.75 },
   shadow: { boxHalfM: 140, farM: 1180, bias: -0.00022, normalBias: 0.036 },
   bloom: { radius: 0.52, threshold: 1.45 },
-  gtao: { radius: 1.45, distanceExponent: 1.75, thickness: 0.95, blendIntensity: 0.62 },
+  gtao: { radius: 1.12, distanceExponent: 1.85, thickness: 1.15, blendIntensity: 0.78 },
   envIntensity: 0.85,
   fogDensity: 0.000175,
 };
@@ -247,6 +247,8 @@ export interface SkyState {
 export interface SkySystem {
   group: THREE.Group;
   sun: THREE.DirectionalLight;
+  /** Near contact-shadow cascade (cm-scale texels at player range on low/high/ultra) */
+  sunNear: THREE.DirectionalLight;
   hemi: THREE.HemisphereLight;
   state: SkyState;
   /** true when PMREM needs a refresh; engine calls maybeUpdateEnvironment() */
@@ -261,6 +263,8 @@ export interface SkySystem {
   updateEnvironment: (renderer: THREE.WebGLRenderer, scene: THREE.Scene) => void;
   setShadowMapSize: (size: number, halfM?: number) => void;
   setShadowsEnabled: (on: boolean) => void;
+  setNearCascadeEnabled: (on: boolean) => void;
+  setKeyRadiance: (totalIntensity: number) => void;
   setCloudQuality: (tier: QualityTier) => void;
   dispose: () => void;
 }
@@ -462,20 +466,21 @@ interface ElevationAtmosphere {
   sunScale: number;
 }
 
-const _cNight = new THREE.Color(0x88a0c2);
-const _cDusk = new THREE.Color(0xff9c72);
-const _cGolden = new THREE.Color(0xffd4a2);
-const _cMorning = new THREE.Color(0xfff7ed);
-const _cNoon = new THREE.Color(0xfffbf4);
+// P6W1 Theme-Bible Rajasthan Palette: warm directional key + cool sky fill + grounded terracotta bounce
+const _cNight = new THREE.Color(0x7e98bf);
+const _cDusk = new THREE.Color(0xff7e3f);
+const _cGolden = new THREE.Color(0xffa652);
+const _cMorning = new THREE.Color(0xfff0d6);
+const _cNoon = new THREE.Color(0xfff8ec);
 
-const _hNightSky = new THREE.Color(0x18233e);
-const _hBlueHrSky = new THREE.Color(0x52648f);
-const _hGoldenSky = new THREE.Color(0xa0bfe8);
-const _hDaySky = new THREE.Color(0xb4d4fa);
+const _hNightSky = new THREE.Color(0x1b2848);
+const _hBlueHrSky = new THREE.Color(0x455c92);
+const _hGoldenSky = new THREE.Color(0x749ad6);
+const _hDaySky = new THREE.Color(0x86b2e8);
 
-const _hNightGnd = new THREE.Color(0x0c0e16);
-const _hGoldenGnd = new THREE.Color(0xb0998b);
-const _hDayGnd = new THREE.Color(0xb1ada7);
+const _hNightGnd = new THREE.Color(0x0f1018);
+const _hGoldenGnd = new THREE.Color(0x764f36);
+const _hDayGnd = new THREE.Color(0x7c6652);
 
 function evaluateAtmosphere(
   elevationDeg: number,
@@ -543,7 +548,7 @@ function evaluateAtmosphere(
   let cloudElevation = 0.50;
 
   // Golden-hour Aravalli rim-lit dust band peaks between 1° and 13°
-  let goldenDust = 0.56 * smoothstep(-2.5, 4.5, elevationDeg) * (1 - smoothstep(10.0, 22.0, elevationDeg));
+  let goldenDust = 0.74 * smoothstep(-2.5, 4.5, elevationDeg) * (1 - smoothstep(11.0, 24.0, elevationDeg));
   let overcast = 0.0;
   let fogScale = fogDensityMultiplier(elevationDeg);
   let sunScale = 1.0;
@@ -1750,7 +1755,28 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   sun.target = sunTarget;
   group.add(sun);
 
-  const hemi = new THREE.HemisphereLight(0xffd4a3, 0x3b2a1e, 0.62);
+  // P6W1 Near Contact-Shadow Cascade (cm-scale texels around camera on low/high/ultra)
+  const sunNear = new THREE.DirectionalLight(0xffa652, 0.0);
+  sunNear.name = "sunNear";
+  sunNear.castShadow = true;
+  sunNear.shadow.mapSize.set(1024, 1024);
+  let nearBoxHalfM = 30;
+  let nearCascadeRequested = true;
+  sunNear.shadow.camera.left = -nearBoxHalfM;
+  sunNear.shadow.camera.right = nearBoxHalfM;
+  sunNear.shadow.camera.top = nearBoxHalfM;
+  sunNear.shadow.camera.bottom = -nearBoxHalfM;
+  sunNear.shadow.camera.near = 15;
+  sunNear.shadow.camera.far = 420;
+  sunNear.shadow.bias = -0.00014;
+  sunNear.shadow.normalBias = 0.012;
+  sunNear.shadow.radius = 1.6;
+  const sunNearTarget = new THREE.Object3D();
+  scene.add(sunNearTarget);
+  sunNear.target = sunNearTarget;
+  group.add(sunNear);
+
+  const hemi = new THREE.HemisphereLight(0x86b2e8, 0x7c6652, 0.58);
   group.add(hemi);
 
   // --- State ---
@@ -1894,6 +1920,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     // Subtle moon shadows: disable directional shadows at night if moon is too dim/down
     const nightMoonCanShadow = state.nightFactor < 0.65 || state.moonLightFactor >= 0.16;
     sun.castShadow = shadowsRequested && nightMoonCanShadow;
+    sunNear.castShadow = shadowsRequested && nearCascadeRequested && state.nightFactor < 0.65;
 
     // 7. Horizon-coupled fog color & density
     const sampleParams: SkySampleParams = {
@@ -1919,7 +1946,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
 
     // 8. Apply to Three.js lights & fog
     sun.color.copy(state.sunColor);
-    sun.intensity = state.sunI;
+    sunNear.color.copy(state.sunColor);
+    setKeyRadiance(state.sunI);
     hemi.color.copy(state.hemiSky);
     hemi.groundColor.copy(state.hemiGround);
     hemi.intensity = state.hemiI;
@@ -2129,6 +2157,25 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     );
     sun.shadow.camera.far = 980 + lowSunStretch * 200;
     sun.shadow.camera.updateProjectionMatrix();
+
+    // Update Near Contact-Shadow Cascade (tight player-range frustum, texel-snapped)
+    if (sunNear.castShadow) {
+      const nearLook = Math.min(nearBoxHalfM * 0.65, 20);
+      const ntX = camera.position.x + sunAltitude.x * nearLook + dir0.x * lowSunStretch * 6;
+      const ntZ = camera.position.z + sunAltitude.z * nearLook + dir0.z * lowSunStretch * 6;
+      const nearTexel = (nearBoxHalfM * 2) / sunNear.shadow.mapSize.x;
+      const nrx = Math.round((right.x * ntX + right.y * camera.position.y + right.z * ntZ) / nearTexel) * nearTexel;
+      const nry = Math.round((trueUp.x * ntX + trueUp.y * camera.position.y + trueUp.z * ntZ) / nearTexel) * nearTexel;
+      const nrz = dir.x * ntX + dir.y * camera.position.y + dir.z * ntZ;
+      const nsX = right.x * nrx + trueUp.x * nry + dir.x * nrz;
+      const nsY = right.y * nrx + trueUp.y * nry + dir.y * nrz;
+      const nsZ = right.z * nrx + trueUp.z * nry + dir.z * nrz;
+      sunNearTarget.position.set(nsX, nsY, nsZ);
+      const nearPull = 160 + lowSunStretch * 60;
+      sunNear.position.set(nsX + dir.x * nearPull, nsY + dir.y * nearPull, nsZ + dir.z * nearPull);
+      sunNear.shadow.camera.far = 360 + lowSunStretch * 120;
+      sunNear.shadow.camera.updateProjectionMatrix();
+    }
   }
 
   function updateEnvironment(renderer: THREE.WebGLRenderer, targetScene: THREE.Scene) {
@@ -2147,22 +2194,55 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
 
   }
 
+  function setKeyRadiance(totalIntensity: number) {
+    sunNear.color.copy(sun.color);
+    if (sunNear.castShadow && sun.castShadow) {
+      sun.intensity = totalIntensity * 0.68;
+      sunNear.intensity = totalIntensity * 0.32;
+    } else {
+      sun.intensity = totalIntensity;
+      sunNear.intensity = 0;
+    }
+  }
+
   function setShadowMapSize(size: number, halfM?: number) {
-    // W34: per-tier shadow frustum + bias + PCF radius calibration
-    currentBoxHalfM = halfM ?? (size <= 1024 ? 96 : size >= 4096 ? 180 : 130);
+    // P6W1: dual-cascade per-tier frustum + bias + PCFSoft calibration.
+    // Total texel budget stays <= V0.22 (e.g. high: 1536^2 far + 768^2 near = 2.95M vs 4.19M).
+    const farSize = nearCascadeRequested && size === 2048 ? 1536 : size;
+    currentBoxHalfM = halfM ?? (size <= 1024 ? 105 : size >= 4096 ? 180 : 135);
     sun.shadow.camera.left = -currentBoxHalfM;
     sun.shadow.camera.right = currentBoxHalfM;
     sun.shadow.camera.top = currentBoxHalfM;
     sun.shadow.camera.bottom = -currentBoxHalfM;
-    sun.shadow.bias = size <= 1024 ? -0.00045 : size >= 4096 ? -0.00014 : -0.00022;
-    sun.shadow.normalBias = size <= 1024 ? 0.065 : size >= 4096 ? 0.020 : 0.036;
-    sun.shadow.radius = size <= 1024 ? 1.5 : size >= 4096 ? 2.2 : 2.0;
+    sun.shadow.bias = size <= 1024 ? -0.00038 : size >= 4096 ? -0.00014 : -0.00024;
+    sun.shadow.normalBias = size <= 1024 ? 0.052 : size >= 4096 ? 0.018 : 0.032;
+    sun.shadow.radius = size <= 1024 ? 1.5 : size >= 4096 ? 2.2 : 1.9;
     sun.shadow.camera.updateProjectionMatrix();
-    if (sun.shadow.mapSize.x === size && sun.shadow.mapSize.y === size) return;
-    sun.shadow.mapSize.set(size, size);
-    if (sun.shadow.map) {
-      sun.shadow.map.dispose();
-      sun.shadow.map = null;
+    if (sun.shadow.mapSize.x !== farSize || sun.shadow.mapSize.y !== farSize) {
+      sun.shadow.mapSize.set(farSize, farSize);
+      if (sun.shadow.map) {
+        sun.shadow.map.dispose();
+        sun.shadow.map = null;
+      }
+    }
+
+    // Near contact-shadow cascade: cm-scale player-range contact grounding
+    const nearSize = size <= 1024 ? 512 : size >= 4096 ? 1536 : 768;
+    nearBoxHalfM = size <= 1024 ? 26 : size >= 4096 ? 34 : 28;
+    sunNear.shadow.camera.left = -nearBoxHalfM;
+    sunNear.shadow.camera.right = nearBoxHalfM;
+    sunNear.shadow.camera.top = nearBoxHalfM;
+    sunNear.shadow.camera.bottom = -nearBoxHalfM;
+    sunNear.shadow.bias = nearSize <= 512 ? -0.00022 : nearSize >= 1536 ? -0.00011 : -0.00015;
+    sunNear.shadow.normalBias = nearSize <= 512 ? 0.018 : nearSize >= 1536 ? 0.010 : 0.013;
+    sunNear.shadow.radius = 1.5;
+    sunNear.shadow.camera.updateProjectionMatrix();
+    if (sunNear.shadow.mapSize.x !== nearSize || sunNear.shadow.mapSize.y !== nearSize) {
+      sunNear.shadow.mapSize.set(nearSize, nearSize);
+      if (sunNear.shadow.map) {
+        sunNear.shadow.map.dispose();
+        sunNear.shadow.map = null;
+      }
     }
   }
 
@@ -2170,6 +2250,12 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     shadowsRequested = on;
     const nightMoonCanShadow = state.nightFactor < 0.65 || state.moonLightFactor >= 0.16;
     sun.castShadow = on && nightMoonCanShadow;
+    sunNear.castShadow = on && nearCascadeRequested && state.nightFactor < 0.65;
+  }
+
+  function setNearCascadeEnabled(on: boolean) {
+    nearCascadeRequested = on;
+    sunNear.castShadow = shadowsRequested && on && state.nightFactor < 0.65;
   }
 
   function dispose() {
@@ -2183,9 +2269,11 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     if (scene.environment === envRT?.texture) scene.environment = null;
     pmrem?.dispose();
     sun.shadow.dispose();
+    sunNear.shadow.dispose();
     if (envRT) envRT.dispose();
     scene.remove(group);
     scene.remove(sunTarget);
+    scene.remove(sunNearTarget);
     envRT = null;
   }
 
@@ -2195,6 +2283,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   const system: SkySystem = {
     group,
     sun,
+    sunNear,
     hemi,
     state,
     get environmentDirty() {
@@ -2209,6 +2298,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     updateEnvironment,
     setShadowMapSize,
     setShadowsEnabled,
+    setNearCascadeEnabled,
+    setKeyRadiance,
     setCloudQuality,
     dispose,
   };
