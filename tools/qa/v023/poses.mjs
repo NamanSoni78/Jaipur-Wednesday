@@ -36,7 +36,7 @@ export function buildGrid(options) {
     }
     return Array.from(jobs.values());
   }
-  if (options.mode === "triads") return triads(options);
+  if (options.mode === "triads" || options.mode === "iron") return triads(options);
   const jobs = legacy({ ...options, mode: "full" });
   for (const job of jobs) {
     if (options.mode !== "audit") {

@@ -90,8 +90,14 @@ export class SurfaceTable {
       data[idx + 13] = half(palace ? (/^#2(81b16|b1d18)$/i.test(m.color ?? "") ? 2 : 1) : 0);
       // Surface family travels with the material, even when the texture is streamed out.
       const texture = m.tex ?? "";
-      data[idx + 14] = half(/sandstone/.test(texture) ? 1 : /plaster|limewash/.test(texture) ? 2 :
-        /glaz|ceramic/.test(texture) ? 3 : 0);
+      // Walkways use metric UVs. Their long boxes otherwise stretch one
+      // square swatch over the whole length of a ceramic channel.
+      const paving = recipe.tags?.includes("walkway");
+      let family = 0;
+      if (/sandstone/.test(texture)) family = paving ? 5 : 1;
+      else if (/plaster|limewash/.test(texture)) family = 2;
+      else if (/glaz|ceramic/.test(texture)) family = paving ? 4 : 3;
+      data[idx + 14] = half(family);
       if (pane || glass) {
         data[idx + 4] = half(backing ? 0.36 : 0.15);
         data[idx + 5] = half(retail ? 0.41 : 0.24);

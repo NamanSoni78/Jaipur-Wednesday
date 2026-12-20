@@ -285,9 +285,27 @@ if (vPane.x < 0.5) {
           `#include <map_fragment>
 float p2TexLuma = -1.0;
 if (abs(vPbr.z) > 0.5) {
-  vec4 p2Sample = sampleLayer(vPbr.z, vAtlasUv);
+  vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
+  vec4 p2Sample = sampleLayer(vPbr.z, atlasCoord);
   diffuseColor *= p2Sample;
   p2TexLuma = dot(p2Sample.rgb, vec3(0.299, 0.587, 0.114));
+}
+float joint = 0.;
+if (vFamily >= 4.) {
+  // Four rows of blue ceramic across a 90 cm channel. Filter the joints
+  // over the pixel footprint before they become subpixel at a distance.
+  vec2 course = vFacade.xz * (vFamily == 4. ? vec2(4.5,4.44444) : vec2(1.25,1.66667));
+  vec2 aa = max(fwidth(course), vec2(.0001));
+  vec2 edge = abs(fract(course) - .5);
+  vec2 grout = smoothstep(.485 - aa*.5, .495 + aa*.5, edge);
+  joint = max(grout.x,grout.y) * (1.-smoothstep(.08,.4,max(aa.x,aa.y)));
+  float kiln = fract(dot(floor(course), vec2(.75488,.56984)));
+  diffuseColor.rgb *= .87 + .26*kiln;
+  if (vFamily == 4.) {
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.24,.30,.27), joint*.75);
+  } else {
+    diffuseColor.rgb *= 1.-joint*.52;
+  }
 }
 ${opacityChunk}`,
         )
@@ -302,9 +320,9 @@ if (vPane.x > .5) {
   roughnessFactor = clamp(.55*p2BaseRough, .065, .16);
 } else if (p2Met > .35) {
   roughnessFactor = clamp(.56*p2BaseRough + .12*p2Polish, .13, .45);
-} else if (vFamily == 3.) {
-  roughnessFactor = .20 + .08*p2Polish;
-} else if (vFamily == 1.) {
+} else if (vFamily == 3. || vFamily == 4.) {
+  roughnessFactor = mix(.20 + .08*p2Polish, .89, joint);
+} else if (vFamily == 1. || vFamily == 5.) {
   roughnessFactor = clamp(.84 + .29*p2Polish, .68, .99);
 } else if (vFamily == 2.) {
   roughnessFactor = .61 + .22*p2Polish;
@@ -329,7 +347,7 @@ ${microNormalChunk}`,
 vec3 beforeIBL = radiance;
 #include <lights_fragment_maps>
 float grazing = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 4.);
-float familyGain = vPane.x > .5 ? 2.65 : p2Met > .35 ? 2.1 : vFamily == 3. ? 1.8 : 1.;
+float familyGain = vPane.x > .5 ? 2.65 : p2Met > .35 ? 2.1 : (vFamily == 3. || vFamily == 4.) ? 1.8 : 1.;
 radiance += (radiance - beforeIBL) * (familyGain - 1.) * (1. + grazing);`,
         )
         .replace(

@@ -1,0 +1,27 @@
+# W6 capture and replay
+
+Run from the repository root. The capture requires Chromium and Playwright or Playwright Core on the Node lookup path. The packager needs Pillow. No project dependency changes are required.
+
+Use a clean browser profile, a production server on the requested port and the same renderer for both sides of a comparison. For the recorded runs the Linux display used Xvfb, Chromium with ANGLE over llvmpipe, and these variables.
+
+```sh
+export MESA=1 LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2
+export BASE=http://127.0.0.1:3158
+node tools/qa/v023/verify.mjs
+REPLAY='/(calibration|streetlife)/' OUT=tools/qa/ledger-v023/frames/replay node tools/qa/v023/capture.mjs
+```
+
+REPLAY matches a regular expression against ledger paths, reads the recorded cameras and reuses one page per location and preset. Use a separate OUT for each run. A replay checks the composition, with no expectation of byte identity across drivers, streaming histories or moving sky and water. The verifier checks the original files byte for byte.
+
+### Experiments
+
+- The unchanged code at 03d3eda2 supplied the baseline. Use MODE=audit SLOT=day PRESET=potato to audit the historical grid and MODE=baseline_v0234 for matched poses. The current code uses the v023 camera overrides. No v022 files change.
+- LOC, SHOT, SLOT and PRESET accept regular expressions on the normal grid. For the contact battery use LOC=ramganj SHOT='^shop_' SLOT='day|golden' on both builds. The script pins 1280×800, PR 1 and RD 800. Day is 10.5, golden is 17.45 and night is 21.5. Life is sampled 12 seconds into the route cycle.
+- MODE=triads captures the garden material candidates on high by default. MODE=iron targets the iron lamps separately. These poses use existing ceramic water channels. They do not inject props.
+- Run `bash tools/qa/v023/bench.sh` with BEFORE and AFTER set to matched servers for two warmup ticks and four timed ticks per pose. The synchronizing pixel read is inside the timed interval. PNG encoding and image analysis are outside it.
+- `node --experimental-strip-types tools/qa/v023/spawns.mjs` computes the route schedule from the slab transforms. In-frustum counts are not a visibility oracle.
+- `node tools/qa/v023/overlay.mjs` checks actual overlay files and the ownership collision count. It does not waive G0.
+
+### Packaging
+
+Keep the JSON sidecar and PNG for each shot. The run name in each ledger row is the relative directory beneath the capture root. The v023 ledger holds the human review. Only the calibration and streetlife directories are required in Git. To repackage original local runs, pass their common root to `python3 tools/qa/v023/package.py`. New or changed captures require a fresh review. The optional second argument is a JSON file mapping run/stem to [verdict, score, finding, fix, proof directory or empty string]. Do not apply old ratings to new compositions. The default verification checks the committed proof set and schema. ALL_FRAMES=1 additionally expects all regenerable PNGs under the ledger paths.

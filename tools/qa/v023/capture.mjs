@@ -31,7 +31,7 @@ const { chromium } = playwright;
 
 const env = process.env;
 const BASE = env.BASE || "http://127.0.0.1:3155";
-const MODE = env.MODE || "iter3"; // audit | baseline_v0234 | iterN | triads
+const MODE = env.MODE || "iter3"; // audit | baseline_v0234 | iterN | triads | iron
 const OUT = env.OUT || "tools/qa/ledger-v023/frames/" + (env.RUN || MODE);
 const WIDTH = 1280;
 const HEIGHT = 800;
@@ -289,6 +289,8 @@ async function runJob(job) {
         if (!hasInstantEnv) await page.waitForTimeout(2200);
         lastSlot = shot.slot;
       }
+      // Bench mode separates the shadow/PMREM refresh from steady frames.
+      if (env.BENCH) await tick(page, 2);
       const t0 = Date.now();
       const nTicks = TICKS;
       await tick(page, nTicks);
@@ -327,6 +329,8 @@ async function runJob(job) {
         sha256,
         metrics,
         renderMsPerFrame: renderMs,
+        warmup: env.BENCH ? 2 : 0,
+        ticks: TICKS,
         drawCalls: tele.stats?.drawCalls ?? null,
         triangles: tele.stats?.triangles ?? null,
         fps: tele.stats?.fps ?? null,
