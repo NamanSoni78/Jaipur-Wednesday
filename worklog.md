@@ -24,6 +24,13 @@
 - Gates on merged main: `tsc --noEmit` 0 errors · v021 battery 15/15 · `qa_zones --zone z28` PASS 0 errors · `qa_objects` 6,598 PASS · `npm run build` PASS. **Tag `v0.23` pushed — the sweep Phase-1 gate is OPEN.**
 - **V0.23.1–.4 — sweep Phase-0 PRs merged in DISPATCH order:** #129 (w2 North & West Rim, 11 zones) → #126 (w3 Old North City, 7 zones) → #130 (w4 Walled City & Core, 6 zones, p5w17 grid rebuilt from scratch) → #127 (w5 South & East Ring, 6 zones, z28 hotfix verification duty). `index.json` conflicts resolved by regeneration; final catalog re-indexed and re-verified.
 
+### Final gates on merged main (V0.23.4)
+- `qa_objects.py` full catalog: **6,598 recipes — PASS, 0 errors** (2 pre-existing cosmetic warnings); `objects:index` drift = timestamp only; `zones:index` drift = none.
+- `npx tsc --noEmit`: 0 errors. `npm run build`: PASS.
+- **NEW standing gate `npm run zones:qa` (--all): 31 zones, 557,498 placements — 30/30 real zones PASS 0 errors; z_vibes (ambient overlay shell) FAILS 3× G0 — pre-existing V0.22 debt untouched by every Part-6 branch, recorded as BUG-0072.** V0.22 never ran `--all`, which is how the shell slipped through; `--all` is now a release gate.
+- Full-stack verification capture on merged main (new engine + all sweep content) at exact 1280×800 — see the audit line below.
+- PR states after push: #128 merged at V0.23.0; #129/#126/#130/#127 merge with the V0.23.4 push (sweep merge commits reference them).
+
 ### Honest verdict (1:1 GTA-6 bar)
 v0.23 is **engine iteration 1 of N, not "fidelity done"**: the washed-out flatness debt is retired (measurable in pixel telemetry and visible in my frames), but the audit bar of ≥6/10 needs contact shadows that read at street level, material specular that survives 1280×800 scrutiny, and street life in captures (the world currently has zero pedestrian/NPC simulation — static dressed scenes only). Phase-1 verdict frames will be scored by the orchestrator's rubric only. Next dispatch (ASTRA 6.3): engine iteration 2 targeting exactly these three fronts.
 
