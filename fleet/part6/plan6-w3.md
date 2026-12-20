@@ -1,9 +1,10 @@
 # PART 6 — WORK ORDER 3 OF 5 (TERRITORY SWEEP WAVE) — The Old North City: re-verification at true resolution
 
-> **You are Gemini 4 Neon agent instance 3 of 5.** Five instances (`plan6/w1` … `plan6/w5`) are
-> working IN PARALLEL, each in a fresh chat with no shared context. You are a **TERRITORY SWEEP
-> agent**: you own the Old North City — **6 Part-5 territories**. Sibling `plan6/w1` is rewriting
-> the ENGINE (directional sun, contact shadows, golden-hour script, materials) right now. Your work
+> **You are the fleet agent assigned `plan6/w3`** (GPT ASTRA 6.3, Gemini 4 Neon — any capable
+> long-running instance; this wave runs sequentially: engine first, then sweeps in order). You are
+> a **TERRITORY SWEEP agent**: you own the Old North City — **6 Part-5 territories**. The engine
+> wave `plan6/w1` (directional sun, contact shadows, golden-hour script, materials) lands BEFORE
+> your Phase 1. Your work
 > has TWO phases: **PHASE 0 starts TODAY on V0.22** (full-res content pass — no engine needed);
 > **PHASE 1 is HARD-GATED on the engine merge (tag `v0.23`)** — final re-capture and audit through
 > the new engine. The orchestrator (who wrote this order) reviews and merges everything. **This
@@ -23,8 +24,8 @@ uncomfortable truths sit side by side:
    textures, buried slabs, LOD pop-in, dead materials.
 2. The orchestrator's independent VLM audit (`fleet/reports/PART5-INTEGRATION-V022.md`) scored
    every sampled frame **2–3/10 against the GTA-6 bar**: flat ambient, weak contact shadows,
-   washed golden hour, clay materials. That half is ENGINE debt — `plan6/w1` is fixing it in
-   parallel. It is NOT yours to fix.
+   washed golden hour, clay materials. That half is ENGINE debt — the `plan6/w1` engine wave fixes
+   it (it precedes your Phase 1). It is NOT yours to fix.
 
 **YOUR JOB — two phases, two PRs:**
 

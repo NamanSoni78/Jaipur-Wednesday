@@ -1,13 +1,12 @@
 # PART 6 — WORK ORDER 1 OF 5 (ENGINE WAVE) — The Fidelity Pass: making the pictures match the world
 
-> **You are Gemini 4 Neon agent instance 1 of 5.** Five instances (`plan6/w1` … `plan6/w5`) are
-> working IN PARALLEL, each in a fresh chat with no shared context. **You are the ENGINE WAVE.**
-> The other four (`plan6/w2`…`plan6/w5`) are TERRITORY SWEEP agents: they own the world content,
-> they are forbidden to touch the engine, and their final phase is HARD-GATED on your PR merging.
-> **You are the critical path of the entire round — four agents are waiting on you.** The
-> orchestrator (who wrote this order) will review and merge your PR. **This order is your complete
-> world — work autonomously, ask nothing, deliver everything. You have NO time or token budget —
-> this is a multi-hour, multi-session order. The owner pays for quality.**
+> **You are GPT ASTRA 6.3 agent instance `plan6/w1` — the ENGINE WAVE.** The engine is ONE
+> exclusive territory: parallelism buys nothing here, and this round runs sequentially by design
+> (the territory sweep wave `plan6/w2`…`plan6/w5` follows your merge, executed in order on the
+> same or future instances). The orchestrator (who wrote this order) will review and merge your
+> PR. **This order is your complete world — work autonomously, ask nothing, deliver everything.
+> You have NO time or token budget — this is a multi-hour, multi-session order. The owner pays for
+> quality.**
 
 ---
 
@@ -38,7 +37,7 @@ verdict: "I WANT 1:1 GTA 6 level!"
 | **THE PROOF** | A 6-location x 3-time x preset capture grid at **1280x800** (the Part-5 fleet ignored this resolution — you may not), VLM-audited, ledger 1-to-1, **>= 400 distinct approved frames**, plus before/after pairs against V0.22 main. |
 
 **Why completeness matters more than usual:** when your PR merges, the orchestrator tags `v0.23`
-and the four sweep agents re-shoot **all 25 territories** through YOUR pipeline at 1280x800. A
+and the sweep wave re-shoots **all 25 territories** through YOUR pipeline at 1280x800. A
 shallow pass will be exposed 25-ways at full resolution within days. Build it like it will be
 audited by a hundred eyes — because it will be.
 
@@ -72,10 +71,10 @@ audited by a hundred eyes — because it will be.
    your honest first impressions — that recording is your BEFORE evidence.
 3. Read `tools/qa/v021/` (the battery you must extend, not replace) and `tools/qa/ledger-v021/ledger.jsonl`
    (the ledger schema — yours goes to `tools/qa/ledger-v022/ledger.jsonl`).
-4. Read the sweep orders `fleet/part6/plan6-w2.md` … `plan6-w5.md` (sections 4–5 only) — the four
-   siblings are stress-testing the capture rig at 1280x800 on V0.22 RIGHT NOW and filing rig
-   defect registers on their branches. If their Phase-0 PRs merge while you work, mine those
-   registers for concrete capture-rig failure data — it is free QA input for your rig work.
+4. Read the sweep orders `fleet/part6/plan6-w2.md` … `plan6-w5.md` (sections 4–5 only) — they run
+   AFTER your merge, sequentially. Their Phase-0 rig stress tests at 1280x800 will exercise your
+   capture rig on the heaviest territories in the game; build the rig so those documented failure
+   modes (memory, timing, settle-detection) stay well inside budget.
 
 ## 3) YOUR TERRITORY — THE EXCLUSIVE ZONE (THE LAW)
 
@@ -164,9 +163,9 @@ Calibrate per **time slot** (dawn / day / golden / night) x **preset** (potato/l
 - Title as section 1. Body: mission summary, per-slot calibration table (exposure/sun angle/shadow
   cascade), the 400-frame ledger stats + honest averages, before/after gallery paths, bench deltas,
   FAIL->fix highlights (3 best saves), residual debt list (honest).
-- **When your PR merges the orchestrator tags `v0.23` and four waiting agents resume Phase 1 — land
-  it complete, not iteratively.** Mention the orchestrator review criteria explicitly — you know
-  them, meet them.
+- **When your PR merges the orchestrator tags `v0.23` and the territory sweep wave (plan6/w2..w5)
+  begins — land it complete, not iteratively.** Mention the orchestrator review criteria
+  explicitly — you know them, meet them.
 
 ## 9) DISCIPLINE
 
