@@ -1,0 +1,283 @@
+# Part 6 W6 • Engine iteration 2
+
+**Draft for independent review.** The orchestrator bar is 5.5 and my honest expectation is 4.2/10. Jaipur has moving street scenes and the shop plinths read more clearly. Simplified buildings, repeated people, broken road continuity, repeated shop displays and flat surfaces still stand out. No claim of GTA 6 parity.
+
+Based on `03d3eda2` (V0.23.4). The branch targets main. No asset recipes, placements, Rust, package versions or historical audit files changed.
+
+The engineering checks still have three failures. The old audit lacks source images, G0 rejects a live overlay, and the latest potato timing median increased 40.4%. Independent evaluation of the material triads and street scene quality is pending.
+
+## Contact shadows
+
+High uses 1536² + 768² = 2,949,120 texels. The 36 m near span gives 4.6875 cm per texel at the snapped anchor. A maximum 5.76 m forward offset plus 2 m low-sun shift leaves more than 10 m to the nearest frustum edge before motion throttling. Near radiance gets 46%, radius 1, bias −0.000055 and normal bias 0.008. Potato retains the shipped single-map configuration with shadows off by default.
+
+The original shadow maps left bright ground next to the shop. A 16 m local receiving mask uses 6.25 cm samples and the bottom course of nearby recipes. It also receives moving feet. The shadowless atlas floor falls from 0.72 to 0.605 only at the foot. The packed fallback estimates a smaller footprint from building bounds. This can miss irregular bases and does not cover every landmark.
+
+Four Ramganj corner shops × two presets × day and golden give 16 exact before/after pairs. The square 5.2 m base is scaled by 1.05. Camera centres are about 3.4 m from the nearest face. The strip is x [350,930), y [410,540) on the original PNG, spanning the base and ground. Dark means Pillow L below 96. The second threshold is the same before-frame median applied to both images, because broad shade saturates the absolute metric. Deltas are after minus before. Negative mean brightness means darker. The strip also includes some of the plinth itself. The high golden threshold saturates on every before frame. All 16 strips are darker on average, with varying seam clarity. These changes include both shading and material effects.
+
+
+| Preset | Slot | Pairs | Dark % before | Dark % after | Δ pp | Δ below median pp | Δ mean L |
+|---|---|---|---|---|---|---|---|
+| high | day | 4 | 66.6 | 70.15 | 3.55 | 8.35 | -8.89 |
+| high | golden | 4 | 100.0 | 100.0 | 0.0 | 14.3 | -5.97 |
+| potato | day | 4 | 25.0 | 28.79 | 3.79 | 23.46 | -22.67 |
+| potato | golden | 4 | 25.6 | 51.65 | 26.05 | 23.1 | -21.01 |
+
+Individual strip readings and draw, triangle and timing measurements are in `research/qa/part6-w6/pairs.csv`. Use `LOC=ramganj SHOT='^shop_' SLOT='day|golden'` on each build with different OUT directories.
+
+## Materials
+
+The atlas scales the existing PMREM specular term by family and grazing angle. Pane, metal and glazed finishes have separate roughness bands. Sandstone has stronger micro-normals than lime plaster. Asphalt keeps the wheel strips and varies with aggregate and wetness. A sky probe cannot reflect local shopfront detail. Several façades still read as uniform panels at distance.
+
+
+The first 14 day probes showed texture stretching over long paving sections. Walkway materials now sample metric UVs with filtered joints. The same 14 poses are in the `tiles` run. The pink chhatri lamps have sandstone shafts, so I also tried 16 angles at two sites with cast-iron lanterns. Use `MODE=iron SLOT=day node tools/qa/v023/capture.mjs` to reproduce the second group.
+
+Eight candidates for the naming test are hillside_garden iron_1, iron_2, iron_3, iron_4, iron_7 and iron_8 plus lakeside_garden iron_3 and iron_4. The clearest are hillside 7–8. The lakeside wall is distant, several poles are small, and two hillside shots expose an apparent wall-to-ground gap. **Eight unambiguous identifications remain unproven.** These probes use existing placements. No material labels or staging objects were added.
+
+In Ramganj, the first iteration left opaque-looking panes and a nearly uniform night glow. The next exposed repetitive boxes. The latest close façades trace the view through the pane to a recessed display with shaded stacks of cloth and shelf dividers. This is a shader approximation using a sky probe. The pattern and depth still repeat.
+
+
+## Street life
+
+A single Three.js batch draws walkers, existing decorated cycle rickshaws, canopy e-rickshaws and standing zebu cows. Road spans come from resident terrain tiles. Candidate selection uses a 150 m radius, a denser bazaar distribution, varied pace and size, jointed knees and elbows inside 18 m, a low-detail walker beyond 43 m the full cattle mesh within 14 m and recipe LOD2 beyond 40 m. Vehicles travel at 11.2 or 16.6 km/h with rolling axles and authored lamp emissives. Crossings use short spans without simulated vehicle routes. Life is skipped for an empty local road set. The camera and tile revision check remains.
+
+I counted at least five visible agents in each of the eight selected street frames. Independent confirmation is pending. The abrupt ends of road segments are particularly visible at Ramganj. The simulation has local turnarounds, no routing through the full city and no right-of-way model. Overlap suppression may cause pop-in. Walkers follow the curb on the road side, sometimes walking in a traffic lane. Buildings, parked vehicles and discontinuous road geometry are not a navigation mesh.
+
+Schedule at the six wide cameras from the authored slab audit, shown as walkers / cycle / electric / cow. See `research/qa/part6-w6/spawns.json`. Loaded tiles, frustum clipping, overlap suppression and the camera position change visible counts. Ledger life data is diagnostic only.
+
+| Location | Potato ≤12 | Low ≤24 | High ≤48 |
+|---|---|---|---|
+| jal_mahal | 10 / 0 / 0 / 0 | 10 / 0 / 0 / 0 | 10 / 0 / 0 / 0 |
+| ramganj | 12 / 0 / 0 / 0 | 23 / 0 / 1 / 0 | 45 / 1 / 1 / 1 |
+| statue_circle | 9 / 0 / 1 / 2 | 20 / 0 / 1 / 3 | 44 / 0 / 1 / 3 |
+| hawa_mahal | 11 / 1 / 0 / 0 | 23 / 1 / 0 / 0 | 46 / 2 / 0 / 0 |
+| nahargarh | 11 / 0 / 0 / 1 | 22 / 1 / 0 / 1 | 46 / 1 / 0 / 1 |
+| tonk_road | 11 / 1 / 0 / 0 | 21 / 1 / 0 / 2 | 42 / 1 / 1 / 4 |
+
+## Pose audit and BUG-0072
+
+The committed v022 grid has six locations × nine poses. All 54 were visually screened on day potato at native resolution. This is a screenshot review, not a geometric intersection proof. The historical path is outside the allowlist, so the fixes live in v023. Coordinates below are x, z and metres above terrain.
+
+| View | Finding and correction |
+|---|---|
+| Statue Circle contact_plinth | Inside the stepped platform. Moved to 40.6, 3923, 2. |
+| Ramganj diagonal_plaza | Foreground sign and roof. 7.5 m still clipped, so lifted to 15 m. |
+| Ramganj contact_corner | Moved to 2215, 1444.5, 1.6. Added four measured shop views. |
+| Tonk Road corridor_wide | Overhang clipped. Raised eye from 8.5 to 17 m. |
+| Nahargarh establishing | Inside the palace. Moved to −346, 554, 7. |
+| Nahargarh stone_rampart | Side obstruction. Moved to −294, 504, 7. |
+| Nahargarh contact_wall | Moved to −332, 538, 1.8. The shaded wall still fills the view, so a second angle uses the southern corner. |
+| Jal Mahal contact_ghat | Open water. Moved to 2163, −2154, 1.8. |
+| Jal Mahal contact_wall | Open water. Moved to the shore lamp at 2164, −2184, 1.8. |
+| Hawa Mahal contact_base | Distant base. Moved to 1374, 1476, 2 and added a closer screen view. The 1364 trial went inside. The corrected screen camera is at x 1370.6. |
+
+**G0 remains unresolved.** `node tools/qa/v023/overlay.mjs` found 53 overlay chunks, 1,625 placements and 53 ownership conflicts if promoted. The runtime reads this overlay. The indexer rejects duplicate ownership, and the gate also requires a fleet entry. Setting the requested ownership fields would break the index. I left the live manifest intact. I recommend a separate overlay-aware G0 check with orchestrator approval. A conditional retirement diff is included in the PR only.
+
+## Evidence and performance
+
+The ledger keeps the original failures through eight iterations. The last update switches cows within 14 m to their full authored mesh. All four Tonk Road images were recaptured after that update. The other 28 proofs and the last timing run use the preceding glazing and walker revision. The tiles and iron garden tests were captured before the shop and gait changes. Early captures exposed water-only contact poses, camera clipping and sparse life. Later runs exposed the additional Hawa screen collision, a possible shop gap and incorrect lane handedness. Some placement defects remain. PASS means usable for the particular check, not a merge recommendation.
+
+**454 rows**, 434 distinct images, 156 FAIL. Scores include failures and are advisory.
+
+| Phase | Day mean (n) | Golden mean (n) | Night mean (n) |
+|---|---|---|---|
+| baseline_v0234 | 3.26 (96) | 3.27 (30) | — |
+| iter1 | 3.50 (9) | — | — |
+| iter2 | 3.92 (30) | 3.94 (24) | 3.94 (24) |
+| iter3 | 3.23 (39) | 3.80 (37) | 3.68 (25) |
+| iter4 | — | 4.00 (2) | 4.00 (2) |
+| iter5 | 3.28 (36) | — | — |
+| iter6 | 3.82 (11) | 3.82 (11) | 3.82 (11) |
+| iter7 | 4.03 (20) | 3.92 (24) | 3.97 (19) |
+| iter8 | — | 4.00 (2) | 4.00 (2) |
+
+All captures use RD 800, PR 1, a 1280×800 viewport and a seeded browser. Life is sampled at 12 s. The first nine Jal Mahal pose screens used SwiftShader with asynchronous timing and are excluded from all comparisons. Matched comparisons used Chromium with Mesa llvmpipe on two CPU cores. I verified the original 66 source and configuration files against the Git objects at 03d3eda2. The baseline server used a production Webpack build and the final server used the production Turbopack build.
+
+The raw single-tick measurements include streaming, shadow updates and shader compilation. Some early runs also shared CPU time with the zone audit. Per-pose deltas can exceed budget even if the median is within it. The rows below include all single-tick pairs. The CSV identifies the after run for each pose. Ramganj shops and street views use the latest pass where available. Other pairs retain earlier measurements. Draws, triangles and milliseconds are medians. The last column counts pairs exceeding +5% in draws or triangles.
+
+| Preset | n | Draws | Triangles | ms | Over 5% |
+|---|---|---|---|---|---|
+| potato | 24 | 36.5 → 33.5 | 296740 → 272031 | 648.5 → 616 | 8 |
+| high | 18 | 76 → 78 | 842984 → 921214 | 1810 → 1292.5 | 4 |
+
+**Gate 8 remains open.** Several raw matched poses breach the 5% draw or triangle limit. Statue Circle plaza_north on potato for example rises from 13 to 14 draws at day. One extra batch alone exceeds the threshold in a scene with so few calls. Streaming differences also affect geometry counts. The low CPU frame rate here cannot predict hardware GPU performance.
+
+### Before the final glass and gait pass
+
+Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four timed ticks, including GPU synchronization. No zone QA running.
+
+|Preset|Pose|Draws|Triangles|ms/frame|Δ ms %|
+|---|---|---|---|---|---|
+|high|establishing|71 → 72|741126 → 742458|1218 → 1026|-15.8%|
+|potato|establishing|41 → 41|493802 → 493802|422 → 720|+70.6%|
+|high|lane_cross|70 → 71|708966 → 713886|1249 → 1152|-7.8%|
+|potato|lane_cross|45 → 45|1199198 → 497252|729 → 667|-8.5%|
+|high|shop_ne|80 → 81|757238 → 761064|1148 → 1021|-11.1%|
+|potato|shop_ne|51 → 49|344372 → 340922|393 → 428|+8.9%|
+
+0/6 warmed views exceeded the geometry limit. Median potato time change across the three matched views was +8.9%. 1/3 were outside ±10%.
+
+### Latest revision
+
+Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four timed ticks, including GPU synchronization. No zone QA running.
+
+|Preset|Pose|Draws|Triangles|ms/frame|Δ ms %|
+|---|---|---|---|---|---|
+|high|establishing|71 → 72|741126 → 742602|970 → 855|-11.9%|
+|potato|establishing|41 → 41|493802 → 493802|394 → 553|+40.4%|
+|high|lane_cross|70 → 72|708966 → 717860|1171 → 1119|-4.4%|
+|potato|lane_cross|51 → 45|545412 → 491238|560 → 769|+37.3%|
+|high|shop_ne|81 → 80|758488 → 760210|937 → 764|-18.5%|
+|potato|shop_ne|50 → 51|343122 → 343458|486 → 688|+41.6%|
+
+0/6 warmed views exceeded the geometry limit. Median potato time change across the three matched views was +40.4%. 3/3 were outside ±10%.
+
+
+## Gate excerpts
+
+```text
+npx tsc --noEmit
+exit=0 (no diagnostics)
+
+npm run build
+✓ Compiled successfully in 1965ms
+  Finished TypeScript in 3.2s ...
+✓ Generating static pages using 1 worker (5/5) in 212ms
+exit=0
+
+node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3847.887381
+exit=0
+
+node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 790.846587
+exit=0
+
+node tools/qa/v022/audit_ledger.mjs tools/qa/ledger-v022/ledger.jsonl
+=== P6W1 V0.22 LEDGER AUDIT (tools/qa/ledger-v022/ledger.jsonl) ===
+Total rows:             446
+FAIL: 450 audit error(s):
+  - Line 1: file missing on disk: research/qa/plan6/before_v022/hawa_mahal__establishing__high__day.png
+  - Line 2: file missing on disk: research/qa/plan6/before_v022/hawa_mahal__establishing__high__golden.png
+exit=1
+
+python3 tools/part2/qa_zones.py --all
+zone z_vibes — Jaipur Ambient Vibes, Shorelines & Wildlife Overlay
+  FAIL zone.json — manifest
+       E  G0: rect must be [x0, y0, x1, y1] numbers (from part2-zones.json)
+       E  G0: replaces.buildings must be true — this is the remake (spec §3)
+       E  G0: chunks must be a non-empty list of "cX_Y" ids
+  OK   dossier.md
+------------------------------------------------------------------------------
+gate                        errors  warnings
+G0 zone.json schema              3        30
+G1 catalog-only                  0         0
+G2 coverage                      0      3309
+G3 physical                      0         0
+G4 roads                         0       345
+G5 dossier                       0         1
+G6 handmade heuristics           0         0
+------------------------------------------------------------------------------
+31 zone(s), 557498 placements — FAIL (3 error(s)), 4153 warning(s)
+exit=1
+
+python3 tools/objects/qa_objects.py
+6598 recipes — PASS (0 errors), 2 warning(s)
+warnings do not block, but fix them before requesting review.
+exit=0
+
+npm run zones:index
+
+[build_zones_index] wrote public/world/part2/zones.json (31 zone(s), 400 chunk(s))
+exit=0
+
+npm run objects:index
+object index -> public/assets/objects/index.json
+exit=0
+
+node tools/qa/v023/perf.mjs
+before matched 42 geometry over 12 potato outside ±10% 21 of 24
+warm_before matched 6 geometry over 0 potato outside ±10% 1 of 3
+latest/warm_before matched 6 geometry over 0 potato outside ±10% 3 of 3
+exit=1
+
+CAPTURE_ROOT=../scratch node tools/qa/v023/verify.mjs
+baseline_v0234 day 96 rows 52 FAIL 3.26 mean
+baseline_v0234 golden 30 rows 30 FAIL 3.27 mean
+iter1 day 9 rows 6 FAIL 3.50 mean
+iter2 day 30 rows 4 FAIL 3.92 mean
+iter2 golden 24 rows 3 FAIL 3.94 mean
+iter2 night 24 rows 3 FAIL 3.94 mean
+iter3 day 39 rows 18 FAIL 3.23 mean
+iter3 golden 37 rows 3 FAIL 3.80 mean
+iter3 night 25 rows 3 FAIL 3.68 mean
+iter4 golden 2 rows 0 FAIL 4.00 mean
+iter4 night 2 rows 0 FAIL 4.00 mean
+iter5 day 36 rows 17 FAIL 3.28 mean
+iter6 day 11 rows 4 FAIL 3.82 mean
+iter6 golden 11 rows 4 FAIL 3.82 mean
+iter6 night 11 rows 4 FAIL 3.82 mean
+iter7 golden 24 rows 2 FAIL 3.92 mean
+iter7 night 19 rows 1 FAIL 3.97 mean
+iter7 day 20 rows 2 FAIL 4.03 mean
+iter8 golden 2 rows 0 FAIL 4.00 mean
+iter8 night 2 rows 0 FAIL 4.00 mean
+454 rows, 434 distinct hashes, 454 PNG hashes checked
+```
+
+The v021 suite and the new suite passed. The object catalog passed with two warnings. The zone gate passed 30 of 31 zones and failed only on the live overlay. The legacy validator failed because all 446 referenced PNGs are absent. The base tree contains only `ledger.jsonl` in the v022 ledger folder. No historical hashes were changed. Zone indexing produced no diff. The only object index change was generatedAt and was restored.
+
+## Committed PNGs
+
+The textile and walker revision is at `4d6327cb` and the cattle update at `838e74d8`. Use `node tools/qa/v023/verify.mjs` to validate the ledger and the native PNG hashes. Replay instructions are in `tools/qa/v023/README.md`.
+
+### Calibration
+
+- [`research/qa/part6-w6/calibration/hawa_mahal__establishing__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/hawa_mahal__establishing__high__golden.png)
+- [`research/qa/part6-w6/calibration/hawa_mahal__establishing__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/hawa_mahal__establishing__high__night.png)
+- [`research/qa/part6-w6/calibration/hawa_mahal__shop_screen__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/hawa_mahal__shop_screen__high__golden.png)
+- [`research/qa/part6-w6/calibration/hawa_mahal__shop_screen__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/hawa_mahal__shop_screen__high__night.png)
+- [`research/qa/part6-w6/calibration/jal_mahal__contact_wall__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/jal_mahal__contact_wall__high__golden.png)
+- [`research/qa/part6-w6/calibration/jal_mahal__contact_wall__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/jal_mahal__contact_wall__high__night.png)
+- [`research/qa/part6-w6/calibration/jal_mahal__establishing__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/jal_mahal__establishing__high__golden.png)
+- [`research/qa/part6-w6/calibration/jal_mahal__establishing__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/jal_mahal__establishing__high__night.png)
+- [`research/qa/part6-w6/calibration/nahargarh__establishing__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/nahargarh__establishing__high__golden.png)
+- [`research/qa/part6-w6/calibration/nahargarh__establishing__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/nahargarh__establishing__high__night.png)
+- [`research/qa/part6-w6/calibration/nahargarh__shop_palace__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/nahargarh__shop_palace__high__golden.png)
+- [`research/qa/part6-w6/calibration/nahargarh__shop_palace__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/nahargarh__shop_palace__high__night.png)
+- [`research/qa/part6-w6/calibration/ramganj__establishing__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/ramganj__establishing__high__golden.png)
+- [`research/qa/part6-w6/calibration/ramganj__establishing__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/ramganj__establishing__high__night.png)
+- [`research/qa/part6-w6/calibration/ramganj__shop_ne__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/ramganj__shop_ne__high__golden.png)
+- [`research/qa/part6-w6/calibration/ramganj__shop_ne__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/ramganj__shop_ne__high__night.png)
+- [`research/qa/part6-w6/calibration/statue_circle__contact_plinth__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/statue_circle__contact_plinth__high__golden.png)
+- [`research/qa/part6-w6/calibration/statue_circle__contact_plinth__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/statue_circle__contact_plinth__high__night.png)
+- [`research/qa/part6-w6/calibration/statue_circle__establishing__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/statue_circle__establishing__high__golden.png)
+- [`research/qa/part6-w6/calibration/statue_circle__establishing__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/statue_circle__establishing__high__night.png)
+- [`research/qa/part6-w6/calibration/tonk_road__contact_pier__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/tonk_road__contact_pier__high__golden.png)
+- [`research/qa/part6-w6/calibration/tonk_road__contact_pier__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/tonk_road__contact_pier__high__night.png)
+- [`research/qa/part6-w6/calibration/tonk_road__establishing__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/tonk_road__establishing__high__golden.png)
+- [`research/qa/part6-w6/calibration/tonk_road__establishing__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/calibration/tonk_road__establishing__high__night.png)
+
+### Streetlife
+
+- [`research/qa/part6-w6/streetlife/hawa_mahal__lane_north__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/hawa_mahal__lane_north__high__night.png)
+- [`research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__day.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__day.png)
+- [`research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__golden.png)
+- [`research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__night.png)
+- [`research/qa/part6-w6/streetlife/ramganj__lane_cross__high__day.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/ramganj__lane_cross__high__day.png)
+- [`research/qa/part6-w6/streetlife/ramganj__lane_cross__high__night.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/ramganj__lane_cross__high__night.png)
+- [`research/qa/part6-w6/streetlife/ramganj__lane_east__high__day.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/ramganj__lane_east__high__day.png)
+- [`research/qa/part6-w6/streetlife/ramganj__lane_east__high__golden.png`](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/ramganj__lane_east__high__golden.png)
