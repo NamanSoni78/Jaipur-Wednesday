@@ -4,7 +4,7 @@ An open-world game set in a 1:1 real-data Jaipur — Nahargarh hills, the Walled
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Three.js 0.187 · (planned: Rapier physics, AI-driven NPCs via any OpenAI-compatible API).
 
-## Quickstart
+## Quickstart.
 
 ```bash
 npm install
