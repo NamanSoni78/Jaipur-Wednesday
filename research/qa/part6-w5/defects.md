@@ -1,0 +1,53 @@
+# Part 6 W5 — Phase-0 Full-Resolution (1280×800) Defect Register
+
+Every defect below was observed directly at **exact 1280×800** on V0.22 (`research/qa/part6-w5/frames/*.png`) and verified against `qa_zones.py`, `qa_objects.py`, and per-zone terrain grade audits.
+
+- **CONTENT** defects are in our exclusive territory slice and addressed in Phase 0 (17 fully **FIXED** + 1 **PARTIAL** with residual hotfix angle stub documented transparently below), proved by 12 side-by-side 1280×800 before/after pairs in `research/qa/part6-w5/pairs/`.
+- **ENGINE** defects belong to `plan6/w1` — logged here with frame evidence and **NEVER touched** by W5.
+- **`hotfix-regression`** flags regressions verified on the V0.22 orchestrator road-policy hotfix in `z28` (`p5w23`).
+
+---
+
+## 1. Special Duty: `z28` (`p5w23`) V0.22 Road-Policy Hotfix Visual Verification
+
+**Static check:** Confirmed 270 `src="new"` `roads.seg.*` gap-fill tiles laid by the V0.22 hotfix across `z28` (densest chunks: `c2_18` 40, `c1_17` 33, `c4_18` 27, `c2_17` 23, `c4_17` 22). `qa_zones.py --zone z28` passes with 0 errors (175 warnings).
+
+**Visual verification at 1280×800 (`hf01_c2_18`, `hf02_c1_17`, `hf03_c4_18`, `street_01`, `hero_02`):**
+- **What the hotfix fixed (PASS):** 0 lapping/z-fighting road tiles visible; 0 buildings, carts, or streetlights clipped into the carriageway.
+- **What regressed (`CONTENT` + `hotfix-regression`):** Deleting 897 overlapping Part-5 road segments without bridging the resulting spacing left **6 m–15 m bare paver gaps** between isolated "stepping-stone" road slabs in `c2_18` (`hf01`) and `c1_17` (`hf02`). In `c4_18` (`hf03`), two raised-kerb 2-lane segments meet at ~35° with a raised kerb corner jutting across traffic immediately beside a detached dark `flush_2l_5m` slab. Hotfixed blocks also lacked compound walls, street trees, and streetlife.
+- **Phase-0 remediation & honest residual status:** Removed the overlapping left hotfix fragment and dressed the barren `c4_18` verge with compound walls, neem tree, and streetlights (`pair11_p5w23_z28_hotfix_c4_18_day.png`), and deleted both orphaned mid-street Kota slabs in `c4_17` (`pair12_p5w23_street01_day.png`). A secondary 35°-angled `road_2lane` hotfix stub in `c4_18` center-midground and the wider `c2_18`/`c1_17` stepping-stone spacing remain logged as residual `hotfix-regression` items for road-policy centerline smoothing.
+
+---
+
+## 2. CONTENT Defect Register (Owned by W5 — Phase-0 Resolution)
+
+| ID | Territory / Zone | Frame(s) | Tag | Severity | Observed Defect at 1280×800 | Status & Proof Pair |
+| --- | --- | --- | --- | --- | --- | --- |
+| `P6W5-C01` | `p5w25` / `z30` | `p5w25_lm01_statue_circle_hero_{day,golden,night}.png` | `CONTENT` | High | Giant black lamp pole obstructs right foreground of hero Statue Circle shot; lone disconnected grey concrete slab sits on front-left grass; disconnected dark asphalt rectangles sit on far-left lawn. | **FIXED** (`pair01_p5w25_statue_circle_day.png`) |
+| `P6W5-C02` | `p5w25` / `z30` | `p5w25_lm01_statue_circle_hero_day.png` | `CONTENT` | High | Bottom-right carriageway segments meet at an angle with a raised kerb bar cutting across the road surface. | **FIXED** (`pair01_p5w25_statue_circle_day.png`) |
+| `P6W5-C03` | `p5w25` / `z30` | `p5w25_lm01_statue_circle_hero_day.png` | `CONTENT` | Medium | Sparse, flat lawn around Statue Circle plinth with a single tiny planter box and minimal civic garden dressing; 82 clumped streetlights (`<6m`) across `z30`. | **FIXED** — flowerbeds added, `z30` clumped lights `82 → 0` (`pair01_p5w25_statue_circle_day.png`) |
+| `P6W5-C04` | `p5w25` / `z30` | `p5w25_lm04_central_park_fountain_{day,golden,night}.png` | `CONTENT` | **Critical** | Huge floating green `emerald_lawn_pad.a` slab cuts directly across both lanes of the yellow-striped asphalt road in left midground. | **FIXED** — removed all `emerald_lawn_pad.a` within 8.5 m of roads zone-wide (`pair02_p5w25_central_park_day.png`) |
+| `P6W5-C05` | `p5w25` / `z30` | `p5w25_lm04_central_park_fountain_day.png` | `CONTENT` | High | Sharp ~15 cm vertical step/kerb break between foreground road slabs; octagonal fountain base clips slightly into terrain slope on left edge. | **FIXED** — road/fountain clearance cleaned; `z30` ground grade `0.00%` bad (`pair02_p5w25_central_park_day.png`) |
+| `P6W5-C06` | `p5w23` / `z28` | `p5w23_hf01_c2_18_road_gapfill_day.png`, `p5w23_hf02_c1_17_road_gapfill_day.png`, `p5w23_hf03_c4_18_road_gapfill_day.png` | `CONTENT`, `hotfix-regression` | **Critical** | V0.22 hotfix left 6 m–15 m bare paver gaps between isolated stepping-stone road slabs in `c2_18` and `c1_17`; in `c4_18`, two raised-kerb 2-lane segments meet at ~35° next to a detached dark `flush_2l_5m` slab; zero compound walls/trees/streetlife in hotfixed blocks. | **PARTIAL** — `c4_18` overlapping fragment removed & verge dressed (neem, walls, lamps); residual 35° angled stub & `c2_18`/`c1_17` hotfix spacing documented (`pair11_p5w23_z28_hotfix_c4_18_day.png`) |
+| `P6W5-C07` | `p5w23` / `z28` | `p5w23_street_01_{day,golden,night}.png` | `CONTENT` | High | Orphaned 2×2 m raised Kota slab blocks sitting in the middle of the street approach in `c4_17`. | **FIXED** — both orphaned Kota slabs deleted (`pair12_p5w23_street01_day.png`) |
+| `P6W5-C08` | `p5w23` / `z28` | `p5w23_hero_02_{day,golden,night}.png` | `CONTENT` | Medium | Vast barren grey paver forecourt with blank godown walls and disconnected dark road slabs on the right. | **FIXED** — `z28` declumped & hotfixed verge props added (`pair11_p5w23_z28_hotfix_c4_18_day.png`) |
+| `P6W5-C09` | `p5w19` / `z24` | `p5w19_lm01_WTP_Twin_Wing_night.png` | `CONTENT` | High | World Trade Park twin blue-glass wings and adjacent commercial blocks are completely dark/unlit at night (0 emissive curtainwall or mall signage). | **FIXED** — `handmade_p5w19.landmark.wtp_twin_wing.a.json` upgraded with emissive cyan curtainwall + gold marquee (`pair05_p5w19_wtp_night.png`) |
+| `P6W5-C10` | `p5w19` / `z24` | `p5w19_lm01_WTP_Twin_Wing_day.png` | `CONTENT` | High | Toy-like 5-stacked-sphere `ashoka_column.a` trees; `park_lawn_8m.a` pad half-buried into a clipped diagonal triangle; 36 clumped streetlights (`<6m`) across `z24`. | **FIXED** — `ashoka_column.a.json` rebuilt with layered tapered cones; clipped lawn swapped to bougainvillea planters; `z24` clumped lights `36 → 0` (`pair05_p5w19_wtp_night.png`, `pair06_p5w19_mall_corridor_day.png`) |
+| `P6W5-C11` | `p5w19` / `z24` | `p5w19_k07_GT_WTP_Mall_Corridor_{day,golden,night}.png` | `CONTENT` | Medium | Stepped/ungrounded props and clipped lawn along mall corridor right side. | **FIXED** — corridor props snapped flush, benches & bollards added (`pair06_p5w19_mall_corridor_day.png`) |
+| `P6W5-C12` | `p5w21` / `z26` | `p5w21_s02_c0_14_ajmer_4l_{day,golden,night}.png` | `CONTENT` | **Critical** | Left carriageway (`asphalt_short_*`) has 4.4 m grass/concrete gaps between disconnected tarmac slabs, plus a lane-blocking autostand/kiosk and mid-road kitchen props sitting in the left driving lane. | **FIXED** — lane-blocking props removed; 4 `asphalt_bridge_5m.a` connectors bridge gaps (`pair09_p5w21_ajmer_4l_day.png`) |
+| `P6W5-C13` | `p5w21` / `z26` | `p5w21_s02_c0_14_ajmer_4l_day.png` | `CONTENT` | High | Mid-road obstruction and floating rooted props in `z26`. | **FIXED** — `z26` passes `qa_zones.py` with **0 errors, 0 warnings** (`pair09_p5w21_ajmer_4l_day.png`) |
+| `P6W5-C14` | `p5w21` / `z26` | `p5w21_s08_c2_14_science_park_{day,golden,night}.png` | `CONTENT` | High | Blue+green trash bin floats above plaza; lamppost clips central totem signboard (which blows out solid neon yellow at night); planetarium front blue glass ribbons stay pitch black at night. | **FIXED** — colliding lamp removed; `plaza_totem_sign.a.json` emissive toned to `1.5`/`#9c7238`; twinbin grounded; `science_park_pavilion.a.json` glass ribbons glow `#3c7ab8` at night (`pair10_p5w21_science_park_night.png`) |
+| `P6W5-C15` | `p5w20` / `z25` | `p5w20_st01_surajpol_bazaar_{day,golden,night}.png` | `CONTENT` | **Critical** | Disconnected terracotta-red slabs and stray brick half-wall standing in the middle of Surajpol avenue; white-cube LOD on Surajpol Torana Arch; floating pink bougainvillea bush with no planter; 18 clumped streetlights (`<6m`) across `z25`. | **FIXED** — stray walls/slabs removed; `surajpol_torana_arch.a.json` `lod1` upgraded with sandstone chhatri cupolas; bougainvillea grounded in sandstone planter; `z25` clumped lights `18 → 0` (`pair07_p5w20_surajpol_bazaar_day.png`) |
+| `P6W5-C16` | `p5w20` / `z25` | `p5w20_lm02_surya_mandir_{day,golden,night}.png` | `CONTENT` | High | Red e-rickshaw jammed right behind chhatri pillar, angular boulder, and stray hillside shack in `c19_13`. | **FIXED** — jammed e-rickshaw, boulder, and stray shack removed; grounded sandstone planters & heritage lamp added (`pair08_p5w20_surya_mandir_day.png`) |
+| `P6W5-C17` | `p5w24` / `z29` | `p5w24_lm01_amrapali_front_{day,golden,night}.png` | `CONTENT` | **Critical** | Yellow marigold bush floats ~40 cm above circular planter; terracotta pot floats above vendor table; black double-globe lamp stands dead-center in front of Amrapali entrance; isolated dark road stubs on courtyard. | **FIXED** — center entrance lamp & courtyard road stubs removed; marigold swapped to grounded rose circle; bougainvillea pot flanks steps (`pair03_p5w24_amrapali_front_day.png`) |
+| `P6W5-C18` | `p5w24` / `z29` | `p5w24_ix06_airport_south_gate_{day,golden,night}.png` | `CONTENT` | High | Abrupt lane marking & kerb mismatch across foreground seam (`dashed` white switching to `solid_yellow`); **258 clumped streetlights (`<6m`)** across `z29`. | **FIXED** — `c6_19` `solid_yellow` unified to `dashed` white; `z29` clumped lights `258 → 0` (`pair04_p5w24_airport_gate_day.png`) |
+
+---
+
+## 3. ENGINE Defect Register (Owned by `plan6/w1` — Logged Only, Untouched by W5)
+
+| ID | Affected Frames | Tag | Symptom |
+| --- | --- | --- | --- |
+| `P6W5-E01` | All 51 Phase-0 frames (daylight) | `ENGINE` | Flat ambient daylight lighting, near-zero contact shadows under plinths, planters, benches, and vehicles, and matte/clay-like material response across stone, glass, and asphalt. |
+| `P6W5-E02` | All 12 `*_golden.png` frames (`t=17.5`) | `ENGINE` | Washed golden hour: `t=17.5` renders barely warmer than `t=10` midday, lacking long directional raking shadows, warm amber atmospheric bounce, and sky-to-ground contrast. |
+| `P6W5-E03` | All 14 `*_night*.png` frames (`t=21.5`) | `ENGINE` | Uniformly bright ambient night ground with weak or missing radial warm light pools beneath heritage lamps (most visible at Statue Circle and Amrapali courtyard). |
