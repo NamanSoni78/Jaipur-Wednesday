@@ -208,3 +208,12 @@ jaipur-wednesday/
 - `public/assets/objects/tex/` — 1,320 texture files
 - `research/qa/part5-w{1..25}/` — per-territory vision evidence: 2,581 committed PNG frames + 928 ledger JSON records
 - Orchestrator hotfix (this session): z28 chunk data (G3a/G3b/G4 cleanup, 214 G4 gap-fill tiles, src="new"), 43 recipe fixes (w21 paving skirts, w3 tanka/deck, z26 gate LODs)
+
+## Added in V0.23 (Part 6: engine fidelity iteration 1 + 4 Phase-0 sweeps)
+
+- `src/engine/` — Fidelity Pass: dual-cascade directional shadows (sun + sunNear contact cascade), Rajasthan hemisphere bounce, luma-weighted warmth grade, ACES black floor 0.00018
+- `src/game/objects/part2Atlas.ts` — plinth contact-AO, masonry wear breakup, per-family specular separation (metal/glass/plaster)
+- `tools/qa/v022/` — 1280×800 headless capture battery (capture/poses/build_ledger/audit_ledger/make_comparisons)
+- `tools/qa/ledger-v022/ledger.jsonl` — 446-row engine ledger (432 PASS + 14 FAIL-loop; frames intentionally regenerable, not committed — BUG-0071)
+- `research/qa/part6-w{2..5}/` — Phase-0 sweep evidence: 201 committed 1280×800 frames + sha256 ledgers, 1,503-camera waypoint grids, defects registers, rig-stress telemetry, before/after pairs
+- `fleet/part6/w{2..5}/vision-ledger.jsonl` + `fleet/reports/part6-w{1..5}-report.md` — sweep vision ledgers + agent reports
