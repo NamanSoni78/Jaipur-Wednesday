@@ -6,22 +6,19 @@
 > and the leak must not repeat. The only intentionally shared secret in the orders is the
 > Pollinations key.
 
-## WAVE STATUS — reset 2026-12-20 (honesty note)
+## WAVE STATUS — 2026-12-20 evening: PART-6 PHASE 0 + ENGINE ITERATION 1 MERGED (V0.23.4)
 
-The first Part-6 dispatch (2026-12-18, five Gemini 4 Neon instances) produced **zero repo
-artifacts**: no `plan6/*` branches, no PRs, no pushes after the dispatch commit `7add96c2` (the
-last repo event is that dispatch push, 2026-12-18T14:39Z). Whatever the five instances believed
-they finished, none of it reached the repository — there is nothing to review, merge, or build on.
-This is recorded here so the round stays honest: **a task is done when its branch and PR exist.**
+The recovered Gemini fleet delivered: all 5 PRs (#126–#130) reviewed under the honesty law and
+merged — engine Fidelity Pass (#128) at **V0.23.0 + tag `v0.23`** (Phase-1 gate open), then the 4
+Phase-0 sweeps (#129/#126/#130/#127) as **V0.23.1–.4**. Review record: 30/30 sweep zones PASS,
+ledger law 100% sha256-clean at exactly 1280×800, placement integrity surgical, BUG-0071 (w1
+score inflation, uncommitted frames, RD-confounded perf table) and BUG-0072 (z_vibes shell) filed.
 
-If any of those five Gemini chats are still reachable, paste this recovery line into each one:
-
-> Your work never reached the repo — no `plan6/wN` branch exists on the remote. Run
-> `git remote -v; git push origin plan6/wN`; then open your PR exactly per section 1 of your order
-> using your chat-provided credential. If the push fails, report the exact error text to the owner.
-> Unpushed local work in a dead sandbox is lost work.
-
-Recovered branches slot straight into the review ladder below, unchanged.
+**Orchestrator VLM audit, honest: engine iteration 1 = 3–4/10.** The wash-out debt is retired, but
+contact shadows don't read at street level, materials still read clay, and the world has zero
+street life. Phase-1 re-shoots through a 3–4/10 engine would burn fleet hours proving a 3–4/10
+engine — so **Phase-1 is DEFERRED until W6 (engine iteration 2) merges**: the operative engine
+gate for Phase-1 verdicts is now **tag `v0.24`** (was `v0.23`).
 
 ## The wave (sequential, current fleet: 1 GPT ASTRA 6.3 instance)
 
@@ -47,17 +44,18 @@ made on the old engine would be evidence of nothing — so Phase 1 waits for `v0
 full-res content pass) is real, engine-independent work: the Part-5 fleet judged its own output at
 512x320-800x450, and at true 1280x800 its content sins are visible and fixable today.
 
-## Merge order (orchestrator-only; agents NEVER merge)
+## Merge order (orchestrator-only; agents NEVER merge) — updated for W6
 
-1. **Engine PR** (`plan6/w1`): review with the full gate set — tsc/build, `tools/qa/v021` battery
-   parity, `tools/qa/v022` battery, `qa_zones.py --zone z28` still 0 errors, benches, **>= 400
-   frames at exactly 1280x800**, honest ledger averages. On merge: bump **0.23.0**, tag **`v0.23`**,
-   push the tag. The sweep Phase-1 gate opens the moment the tag is visible.
-2. **Sweep Phase-0 PRs** (`plan6/w2..w5`) as they pass review: content hotfixes, merged into
-   post-v0.23 main, bumping 0.23.x. They never touch the engine, so they never block it.
-3. **Sweep Phase-1 PRs** (`plan6/wN-p1`): review per slice — pixel-dim check on every ledger frame,
-   sha256 audit, ledger-vs-frames 1-to-1, ENGINE-tag re-audit on a sample, zone/namespace QA green.
-   After the fourth merges: bump **0.24.0**, tag `v0.24`, consolidate worklog/Bugfix/FILESTRUCTURE.
+1. ~~Engine PR (`plan6/w1`)~~ **MERGED — V0.23.0, tag `v0.23` live.**
+2. ~~Sweep Phase-0 PRs (`plan6/w2..w5`)~~ **MERGED — V0.23.1–.4 (PRs #129/#126/#130/#127), tag `v0.23.4`.**
+3. **Engine Iteration 2 PR (`plan6/w6`, ASTRA 6.3 — order `plan6-w6.md`):** the critical path.
+   Review = the w6 gate set + orchestrator VLM re-audit of the 24 committed calibration frames
+   (merge bar: my mean >= 5.5/10, zero hard fails, street life visible). On merge: bump **0.24.0**,
+   tag **`v0.24`** — this tag supersedes `v0.23` as the Phase-1 engine gate.
+4. **Sweep Phase-1 PRs** (`plan6/wN-p1`) after `v0.24`: re-shoot all 25 territories through
+   iteration 2 at exactly 1280×800 — pixel-dim check per ledger frame, sha256 audit 1-to-1,
+   orchestrator-scored verdicts ONLY (agent scores advisory). After the fourth merges: bump
+   **0.25.0**, consolidate worklog/Bugfix/FILESTRUCTURE.
 
 ## Review criteria (applies to every PR in this wave)
 
