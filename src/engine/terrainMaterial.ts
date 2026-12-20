@@ -1,3 +1,4 @@
+import { contactGLSL, type Contact } from "./contact";
 import { lightFieldGLSL, type NightField } from "./nightField";
 import * as THREE from "three";
 
@@ -110,6 +111,7 @@ export function terrainMaterial(
   rain: THREE.IUniform<number>,
   roads: THREE.IUniform<number>,
   night: NightField,
+  contact: Contact,
   groundLayers?: THREE.CompressedArrayTexture,
 ) {
   const material = prototype.clone();
@@ -117,6 +119,7 @@ export function terrainMaterial(
   material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v1" : "jw-ground-splat-v1");
   material.onBeforeCompile = (shader) => {
     night.bind(shader.uniforms);
+    contact.bind(shader.uniforms);
     if (groundLayers) shader.uniforms.uGroundLayers = { value: groundLayers };
     shader.uniforms.uTerrainOrigin = { value: origin };
     shader.uniforms.uRoadDistance = { value: distance };
@@ -151,9 +154,10 @@ vLandUse=vec3(city,forest,shore);`,
         "#include <map_pars_fragment>",
         `#include <map_pars_fragment>
 ${terrainCommon}
+${contactGLSL}
 ${lightFieldGLSL}`,
       )
-      .replace("#include <map_fragment>", terrainColor)
+      .replace("#include <map_fragment>", terrainColor + "\ndiffuseColor.rgb *= groundContact(vTerrain.xz);")
       .replace("#include <color_fragment>", "")
       .replace(
         "#include <emissivemap_fragment>",
@@ -163,7 +167,7 @@ totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(v
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = clamp(mix(.93 - .19*asphalt - .09*medium*asphalt + .05*(broad-.5), .42 - .18*asphalt, damp), .18, .98);`,
+roughnessFactor = clamp(mix(.93 - .26*asphalt - .14*medium*asphalt + .05*(broad-.5), .42 - .18*asphalt, damp), .18, .98);`,
       )
       .replace(
         "#include <normal_fragment_maps>",

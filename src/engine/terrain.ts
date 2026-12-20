@@ -1,3 +1,5 @@
+import { Contact, footprint, type Foot } from "./contact";
+import type { Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
 import * as THREE from "three";
 import { coverRoadJoints } from "./roadJoints";
@@ -19,6 +21,8 @@ interface Tile {
   mask: THREE.DataTexture;
   surface: THREE.Material;
   edge: number;
+  feet: Foot[];
+  streets: Street[];
   spans: Float64Array;
   fringe: Float64Array;
   initialized: boolean;
@@ -188,6 +192,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.rain,
       this.roads,
       this.night,
+      this.contact,
       this.groundLayers,
     );
     mesh.material = surface;
@@ -198,6 +203,8 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       mask,
       surface,
       edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
+      feet: [],
+      streets: [],
       spans: EMPTY,
       fringe: EMPTY,
       initialized: false,
@@ -240,6 +247,12 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const recipe = recipes.get(entry.recipeId);
         if (!recipe) continue;
         const slab = slabDimensions(recipe);
+        if (!slab && layer.layer !== "roads" && tile.edge >= 256) {
+          for(let k=0;k<entry.matrices.length;k+=16){
+            const f=footprint(recipe,entry.matrices,k);
+            if(f)tile.feet.push(f);
+          }
+        }
         if (!slab && !isRoot(recipe)) continue;
         const m = entry.matrices;
         for (let a = 0; a < m.length; a += 16) {
@@ -262,6 +275,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           // floor nor be pulled down by the road vertex shader.
           if (Math.abs(y - this.field.heightAt(x, z)) > 1.25) continue;
           spans.push(x, z, c, s, width, depth);
+          tile.streets.push({x,z,c,s,width,length:depth,lift:slab[1]*m[a+5]});
           const dx = x - tile.origin.x,
             dz = z - tile.origin.y;
           if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)
@@ -272,8 +286,25 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     tile.spans = Float64Array.from(spans);
     tile.fringe = Float64Array.from(fringe);
     tile.initialized = true;
+    this.streetRevision++;
     this.tiles.set(key(tile.i, tile.j), tile);
     this.invalidate(tile);
+  }
+
+  readonly contact=new Contact();
+  updateContact(x:number,z:number){
+    this.contact.begin(x,z,this.streetRevision,this.tiles.values());
+  }
+  streetRevision = 0;
+
+  streetsNear(x:number,z:number) {
+    const out:Street[]=[];
+    for(const tile of this.tiles.values()){
+      if(Math.abs(tile.origin.x+200-x)>370 || Math.abs(tile.origin.y+200-z)>370)continue;
+      for(const road of tile.streets)
+        if((road.x-x)**2+(road.z-z)**2<170**2)out.push(road);
+    }
+    return out;
   }
 
   private invalidate(tile: Tile) {
@@ -329,6 +360,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (!tile) return;
     const id = key(tile.i, tile.j);
     if (this.tiles.get(id) === tile) {
+      this.streetRevision++;
       this.tiles.delete(id);
       this.invalidate(tile);
     }
@@ -341,6 +373,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   }
 
   dispose() {
+    this.contact.dispose();
     for (const tile of this.byGroup.values()) {
       tile.mask.dispose();
       tile.surface.dispose();

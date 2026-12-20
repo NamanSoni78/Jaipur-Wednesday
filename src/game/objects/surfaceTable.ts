@@ -88,6 +88,10 @@ export class SurfaceTable {
       // Fourth lane is render-only. Keep the authored palette in lanes 0-2.
       data[idx + 12] = half(pane ? (retail ? 4 : shop ? 2 : 1) : glass ? 3 : 0);
       data[idx + 13] = half(palace ? (/^#2(81b16|b1d18)$/i.test(m.color ?? "") ? 2 : 1) : 0);
+      // Surface family travels with the material, even when the texture is streamed out.
+      const texture = m.tex ?? "";
+      data[idx + 14] = half(/sandstone/.test(texture) ? 1 : /plaster|limewash/.test(texture) ? 2 :
+        /glaz|ceramic/.test(texture) ? 3 : 0);
       if (pane || glass) {
         data[idx + 4] = half(backing ? 0.36 : 0.15);
         data[idx + 5] = half(retail ? 0.41 : 0.24);

@@ -1,3 +1,4 @@
+import { contactGLSL } from "@/engine/contact";
 import { lightFieldGLSL } from "@/engine/nightField";
 /** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
  * resident 64/128 BC7 arrays. A bounded PNG LRU remains usable without
@@ -168,6 +169,7 @@ export class Part2TextureArray {
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
       if (roadStride && this.terrain) {
+        this.terrain.contact.bind(shader.uniforms);
         shader.uniforms.uGroundGrid = { value: this.terrain.heights };
         shader.uniforms.uGroundStride = { value: roadStride };
         shader.uniforms.uRoadWet = this.terrain.rain;
@@ -183,6 +185,7 @@ export class Part2TextureArray {
 ${styleVertex}
 attribute float aPane;
 flat varying vec3 vPane;
+flat varying float vFamily;
 varying vec3 vFacade;
 ${roadStride ? roadGradeGLSL : ""}
 varying vec4 vPbr;
@@ -193,6 +196,7 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
+vFamily=surface(3).b;
 vPane=vec3(surface(3).r,aPane,surface(3).g);
 vFacade=position;
 #ifdef USE_BATCHING
@@ -230,7 +234,7 @@ vAtlasUv = uv;`,
     float p2Det = dot(p2dPosX, p2R1);
     if (abs(p2Det) > 1e-5) {
       vec3 p2SurfGrad = sign(p2Det) * (p2dHdx * p2R1 + p2dHdy * p2R2) / max(abs(p2Det), 1e-4);
-      float p2BumpScale = 0.11 * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
+      float p2BumpScale = (vFamily == 1. ? .32 : vFamily == 2. ? .13 : .09) * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
       normal = normalize(normal - p2BumpScale * clamp(p2SurfGrad, vec3(-1.5), vec3(1.5)));
     }
   }
@@ -243,7 +247,9 @@ vAtlasUv = uv;`,
           `#include <common>
 ${sampleArray}
 ${lightFieldGLSL}
+${roadStride ? contactGLSL : ""}
 flat varying vec3 vPane;
+flat varying float vFamily;
 varying vec3 vFacade;
 ${roadStride ? "varying vec4 vRoad; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
@@ -264,7 +270,12 @@ float p2N10 = fract(sin(dot(p2Cell + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 4375
 float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);
+// Shadowless tiers need a narrow occlusion foot. Keep horizontal road slabs out.
 float p2BaseAO = mix(0.72, 1.0, smoothstep(0.0, 0.58, p2H));
+#if NUM_DIR_LIGHT_SHADOWS == 0
+  p2BaseAO *= mix(.84, 1., smoothstep(0., .16, p2H));
+#endif
+${roadStride ? "if (vRoad.w > .5) p2BaseAO = .72 * groundContact(vRoad.xy);" : ""}
 if (vPane.x < 0.5) {
   diffuseColor.rgb *= p2BaseAO * (0.93 + 0.12 * p2Wear);
 }`,
@@ -286,10 +297,17 @@ ${opacityChunk}`,
 float p2BaseRough = clamp(vPbr.x, 0.04, 1.0);
 float p2Met = clamp(vPbr.y, 0.0, 1.0);
 // Specular separation per material family: crisp metallic rooftops/poles vs dusty mineral lime plaster
-if (p2Met > 0.35) {
-  roughnessFactor = clamp(p2BaseRough * 0.78 + (p2Wear - 0.5) * 0.14, 0.14, 0.62);
-} else if (vPane.x > 0.5) {
-  roughnessFactor = clamp(p2BaseRough * 0.65, 0.06, 0.28);
+float p2Polish = p2Wear - .5;
+if (vPane.x > .5) {
+  roughnessFactor = clamp(.55*p2BaseRough, .065, .16);
+} else if (p2Met > .35) {
+  roughnessFactor = clamp(.56*p2BaseRough + .12*p2Polish, .13, .45);
+} else if (vFamily == 3.) {
+  roughnessFactor = .20 + .08*p2Polish;
+} else if (vFamily == 1.) {
+  roughnessFactor = clamp(.84 + .29*p2Polish, .68, .99);
+} else if (vFamily == 2.) {
+  roughnessFactor = .61 + .22*p2Polish;
 } else {
   roughnessFactor = clamp(p2BaseRough + (p2Wear - 0.5) * 0.14 + (1.0 - p2BaseAO) * 0.10, 0.38, 0.98);
 }
@@ -304,6 +322,15 @@ metalnessFactor = clamp(vPbr.y, 0.0, 1.0);`,
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
 ${microNormalChunk}`,
+        )
+        .replace(
+          "#include <lights_fragment_maps>",
+          `// Scale only the PMREM specular contribution. Diffuse sky fill stays constant.
+vec3 beforeIBL = radiance;
+#include <lights_fragment_maps>
+float grazing = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 4.);
+float familyGain = vPane.x > .5 ? 2.65 : p2Met > .35 ? 2.1 : vFamily == 3. ? 1.8 : 1.;
+radiance += (radiance - beforeIBL) * (familyGain - 1.) * (1. + grazing);`,
         )
         .replace(
           "#include <emissivemap_fragment>",
