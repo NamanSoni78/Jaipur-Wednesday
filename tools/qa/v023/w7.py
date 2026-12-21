@@ -84,7 +84,21 @@ def verify():
         assert r["rd"] == 800 and r["pr"] == 1 and r["pageErrors"] == 0
         if p.parent.name=="calibration":
             calibration.add((r["location"],r["slot"],r["kind"]))
-    assert len(calibration)==24 and len(paths)>=200
+    expected = {(loc,slot,kind)
+                for loc in ("hawa_mahal","jal_mahal","ramganj","statue_circle","nahargarh","tonk_road")
+                for slot in ("golden","night") for kind in ("wide","contact")}
+    assert calibration == expected and len(paths)>=200
+    assert len(list((root/"calibration").glob("*.png"))) == 24
+    proof = {p.name for p in paths if p.parent.name=="streetlife"}
+    assert {p.name for p in old_life.glob("*.png")} <= proof
+    visitors = [r for r in rows if r["pose"]=="visitors"]
+    assert len(visitors)>=8 and all(r["life"]["nonRoad"]>=5 for r in visitors)
+    with (root/"pairs.csv").open() as f:
+        lookup = {r["path"]:r for r in rows}
+        for pair in csv.DictReader(f):
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert all(b[k]==a[k] for k in ("camera","preset","slot","rd","pr","warmup","ticks"))
+            assert b["phase"]=="baseline_v0235" and a["phase"]=="iter2"
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
