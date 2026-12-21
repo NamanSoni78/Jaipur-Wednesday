@@ -37,3 +37,8 @@ Run `node tools/qa/v023/perf.mjs` to compare the recorded single-tick and warmed
 Reproduce the updated proof from a production build with `MODE=iter14 REPLAY='/(calibration|streetlife)/' OUT=tools/qa/ledger-v023/frames/replay node tools/qa/v023/capture.mjs`. For the recorded load order, use two invocations against fresh pages, streetlife first and calibration second. The road experiments follow commit `8da2dd55`. The historical road comparisons use `textiles` at that commit and `roads10` at `7599f0b4`. Their earlier frames remain at the same filenames under `research/qa/part6-w6/streetlife` in that Git revision. The CSV and original performance battery retain their named historical runs.
 
 To generate the standalone 32-view before/after slider, run `python3 tools/qa/v023/compare.py ../Jaipur-junctions.html` from a checkout with commit `90990ac7` available. Each PNG is embedded unmodified after checking its hash, pose and capture settings against the ledger.
+
+For a smaller viewer with the two measured junction shots, use
+`python3 tools/qa/v023/compare.py --junction-only ../Ramganj.html`.
+Run `python3 tools/qa/v023/kerb.py` with Pillow installed for the corresponding vertical contrast measurements.
+Both tools read the earlier PNGs directly from Git at `90990ac7`.
