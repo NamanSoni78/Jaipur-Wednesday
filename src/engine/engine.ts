@@ -717,6 +717,9 @@ export async function createEngine(
     return isAfternoon ? lerpNum(17.1, 12.0, k) : lerpNum(7.9, 12.0, k);
   }
 
+  // Match water and city extinction, including interactive slider edits.
+  // At 800 m, haze should separate silhouettes without washing out shopfronts.
+  const localHaze = (density:number) => sky.state.fogDensity * (density / LOOK_PRESETS.fogDensity) * 6.5;
   function applyTime(): void {
     sky.setTimeOfDay(timeOfDay);
     const st = sky.state;
@@ -749,8 +752,7 @@ export async function createEngine(
     materials.roads.envMapIntensity = 0.55 + nf * 0.85;
 
     // W32: elevation-scaled 8 km Aravalli haze (user fog slider ratio preserved)
-    const fogUserRatio = LOOK_PRESETS.fogDensity > 0 ? settings.fogDensity / LOOK_PRESETS.fogDensity : 1;
-    const effectiveFogDensity = st.fogDensity * fogUserRatio * 6.5;
+    const effectiveFogDensity = localHaze(settings.fogDensity);
     water.setSky(st.sunDir, sky.sun.color, sky.hemi.color, nf);
     water.setFog(st.fogColor, effectiveFogDensity);
 
@@ -1162,7 +1164,7 @@ export async function createEngine(
         streamer.setRenderDistance(next.renderDistance);
       }
       if (next.fogDensity !== prev.fogDensity) {
-        const effective = sky.state.fogDensity * (next.fogDensity / LOOK_PRESETS.fogDensity) * 6.5;
+        const effective = localHaze(next.fogDensity);
         if (scene.fog instanceof THREE.FogExp2) scene.fog.density = effective;
         water.setFog(sky.state.fogColor, effective);
       }

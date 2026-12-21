@@ -87,11 +87,17 @@ vec3 field=mix(dry,scrub,meadow);
 field=mix(field,leaves*vec3(.66,.95,.76),grove*(.22+.46*medium));
 float strata=sin(vTerrain.y*1.8 + broad*7. + medium*2.6);
 vec3 quartzite=mix(gritColor*.76,hardpack*.74,.48+.39*strata)*vec3(1.,.982,.967);
-vec3 terrain=mix(field,quartzite,scree);
+// Break long, bare slopes into dry grass and darker weathered stone.
+float erosion=smoothstep(.36,.67,medium*.58+broad*.29+grit*.13);
+vec3 bank=mix(scrub*vec3(.74,.79,.57),quartzite,erosion);
+vec3 terrain=mix(field,mix(bank,quartzite,smoothstep(.12,.31,slope)),scree);
 vec3 worn=mix(hardpack,gritColor,.44)*vec3(.86,.80,.73);
 vec3 paved=paving(world,gritColor,nearField);
 vec3 urbanGround=mix(worn,paved,smoothstep(.30,.60,cover+.22*shoulder));
+float vacant=smoothstep(.36,.83,cover+.09*(grit-.5))*(1.-shoulder);
+urbanGround=mix(urbanGround,worn*vec3(.76,.69,.58),.56*vacant);
 terrain=mix(terrain,urbanGround,urban);
+terrain*=.82+.32*medium+.14*(broad-.5);
 terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder);
 // The distance field follows the approach through bends. Dress the
 // footway with a sandstone border and a darker run-off band at its lip.

@@ -79,7 +79,14 @@ export class AmbientLife {
       this.sphere.radius = a.kind === "walker" ? 1 : 2;
       if (!this.frustum.intersectsSphere(this.sphere)) continue;
       if (this.figures.draw(a.kind, pos.x, ground, pos.z, pos.yaw, a.seed, time * a.speed, dist)) {
-        this.terrain.contact.actor(pos.x, pos.z, pos.yaw, a.kind === "walker", time*a.speed, .9+.025*(a.seed%8));
+        this.terrain.contact.actor(
+          pos.x,
+          pos.z,
+          pos.yaw,
+          a.kind === "walker",
+          time * a.speed,
+          0.9 + 0.025 * (a.seed % 8),
+        );
         const index = this.stats.inFrustum++ * 3;
         this.occupied[index] = pos.x;
         this.occupied[index + 1] = pos.z;

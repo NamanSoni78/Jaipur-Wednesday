@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { caps, population, locate, routes } from "../../../src/game/life/routes.ts";
+import { caps, population, locate, routes, outfitSeed } from "../../../src/game/life/routes.ts";
 import { footprint, Contact } from "../../../src/engine/contact.ts";
 
 const road = { x: 1200, z: 1500, s: 0, c: 1, width: 6, lift: 0.12, length: 10 };
@@ -78,22 +78,29 @@ test("frontage walkers use the shoulder height but vehicles stay on the raised r
 });
 
 test("moving contact follows solar direction, stays grounded at night and clears without ghosts", () => {
-  const field = new Contact(512), uniforms = {};
+  const field = new Contact(512),
+    uniforms = {};
   field.bind(uniforms);
-  const sample = (u,v) => uniforms.uFeet.value.image.data[(256+v)*512+256+u];
-  const cast = (x, night=0) => {
-    field.begin(0,0,1,[]);
-    field.setLight({x,y:0.7,z:0},night,0);
-    field.actor(0,0,0,true);
+  const sample = (u, v) => uniforms.uFeet.value.image.data[(256 + v) * 512 + 256 + u];
+  const cast = (x, night = 0) => {
+    field.begin(0, 0, 1, []);
+    field.setLight({ x, y: 0.7, z: 0 }, night, 0);
+    field.actor(0, 0, 0, true);
   };
-  assert.equal(uniforms.uFootSpan.value,32);
-  cast(.7);
-  assert.ok(sample(-16,0)>0 && sample(16,0)===0);
-  cast(-.7);
-  assert.ok(sample(-16,0)===0 && sample(16,0)>0);
-  cast(1,1);
-  assert.ok(sample(-16,0)===0 && sample(16,0)===0 && sample(0,0)>0);
-  field.begin(0,0,1,[]);
-  assert.equal(sample(0,0),0);
+  assert.equal(uniforms.uFootSpan.value, 32);
+  cast(0.7);
+  assert.ok(sample(-16, 0) > 0 && sample(16, 0) === 0);
+  cast(-0.7);
+  assert.ok(sample(-16, 0) === 0 && sample(16, 0) > 0);
+  cast(1, 1);
+  assert.ok(sample(-16, 0) === 0 && sample(16, 0) === 0 && sample(0, 0) > 0);
+  field.begin(0, 0, 1, []);
+  assert.equal(sample(0, 0), 0);
   field.dispose();
+});
+
+test("a sequence of bazaar spawns does not collapse to one clothing palette entry", () => {
+  const outfits = Array.from({ length: 48 }, (_, i) => outfitSeed(300000 + 17 * i) % 8);
+  assert.equal(new Set(outfits).size, 8);
+  assert.notEqual(outfitSeed(300000), outfitSeed(300017));
 });

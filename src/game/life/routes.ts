@@ -104,7 +104,7 @@ export function locate(a: Agent, time: number) {
   // A busy two-lane frontage has a paved strip beyond the raised
   // kerb. Keep variable clearance from the edge and leave crossings free.
   const onFootpath = kind === "walker" && r.shoulder && !a.cross;
-  const verge = r.width / 2 + (onFootpath ? .67 + (a.seed % 5) * .091 : -.42);
+  const verge = r.width / 2 + (onFootpath ? 0.67 + (a.seed % 5) * 0.091 : -0.42);
   // Left-hand traffic. Turn around over the last metre at a dead end.
   const turn = Math.min(1, (span / 2 - Math.abs(along)) / 1.3);
   const lane = vehicle ? dir * r.width * 0.22 * turn : side * verge;
@@ -119,4 +119,12 @@ export function locate(a: Agent, time: number) {
       (vehicle ? (-dir * Math.sign(along) * (1 - turn) * Math.PI) / 2 : 0) +
       (a.cross && Math.abs(along) < verge ? (side * Math.PI) / 4 : 0),
   };
+}
+
+// Spawn seeds advance by 17. Mixing only neighbouring low bits makes
+// whole stretches of the same road select one outfit.
+export function outfitSeed(seed: number) {
+  let x = Math.imul(seed ^ (seed >>> 16), 0x7feb352d);
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+  return (x ^ (x >>> 16)) >>> 0;
 }
