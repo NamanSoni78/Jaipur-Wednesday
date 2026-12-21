@@ -85,10 +85,12 @@
 </style>
 <header>
   <h1>Jaipur city views</h1>
+  <button id="prev">Previous</button>
   <select aria-label="View" id="view"></select>
+  <button id="next">Next</button>
 </header>
 <main id="scene">
-  <img alt="Road update" id="current" /><img alt="Earlier render" id="prior" /><i></i
+  <img alt="Lighting and material update" id="current" /><img alt="Earlier road revision" id="prior" /><i></i
   ><b style="left: 12px">Before</b><b style="right: 12px">After</b>
 </main>
 <footer>
@@ -112,7 +114,13 @@
     "right",
   ].map((id) => document.getElementById(id));
   const shots = /*SHOTS*/ [];
-  shots.forEach(([title], i) => view.add(new Option(title, i)));
+  shots.forEach(([title], i) => view.add(new Option(`${i + 1} / ${shots.length}   ${title}`, i)));
+  function step(delta) {
+    view.selectedIndex = (view.selectedIndex + delta + shots.length) % shots.length;
+    show();
+  }
+  document.getElementById("prev").onclick = () => step(-1);
+  document.getElementById("next").onclick = () => step(1);
   function show() {
     const [, a, b] = shots[view.value];
     prior.src = a;
@@ -120,6 +128,8 @@
   }
   function set(x) {
     cut.value = x;
+    scene.querySelector("b:first-of-type").hidden = Number(cut.value) < 15;
+    scene.querySelector("b:last-of-type").hidden = Number(cut.value) > 85;
     scene.style.setProperty("--cut", cut.value + "%");
   }
   scene.onpointerdown = (e) => {
