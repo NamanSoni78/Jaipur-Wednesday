@@ -4,6 +4,69 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
+## Road and building follow-up
+
+**Review the new images first.** The left image in each pair is W7 at `dedc7bcb`. The right image uses the engine at `80296426`. Both use High, RD 800, PR 1 and the same camera and time. The original comparison with `fa902ff7` follows below.
+
+| View | Before | After |
+|---|---|---|
+| Tonk metro | ![Tonk metro iter2](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter2/tonk_road__pier__high__day.png) | ![Tonk metro iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter4/tonk_road__pier__high__day.png) |
+| Tonk highway | ![Tonk highway iter2](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter2/tonk_road__highway__high__day.png) | ![Tonk highway iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter4/tonk_road__highway__high__day.png) |
+| Western highway | ![Western highway iter2](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter2/west_highway__seam__high__golden.png) | ![Western highway iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter4/west_highway__seam__high__golden.png) |
+| Ramganj | ![Ramganj iter2](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter2/ramganj__corner__high__day.png) | ![Ramganj iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/883bb4bfe7a028a89677e8f422b9e7239c5a4786/research/qa/part6-w7/iter4/ramganj__corner__high__day.png) |
+
+**Roads.** The engine checks the ends of at-grade spans across neighbouring tiles. Facing ends with comparable widths can share pavement. Longer highway links need supporting pavement on both halves. The first pass still left bare ground under Tonk's viaduct because its piers blocked the infill. The second pass allows median supports and retains the building check. The ground and slabs now sample the same world-space aggregate. Polished wheel paths, binder variation and wetness control roughness. Low sunlight can produce strong glare. Lane paint and medians still end at some gaps. Ramganj's plaza approaches remain sparse. These changes affect rendering and leave the traffic graph unchanged.
+
+**Placement.** The offline scan covered 400 chunks in all 30 numbered zones. It found 101,490 at-grade spans and proposed 50,254 links, including 2,072 at least 12 m wide. These counts precede neighbour matching and obstruction checks and include short joints that earlier code may already cover. The scan excludes the separate z_vibes overlay. It checked 98,581 site groups, including fixed obstacles. The runtime adjusts eligible groups within their own chunk before light extraction and rendering. Authored files are unchanged. The solver uses rotated footprints, allows shallow eave overlap and rejects moves that worsen a checked neighbouring conflict. Large complexes, untagged buildings and protected landmarks stay fixed. A chunk boundary limits movement. Building checks do not include neighbours in the next chunk.
+
+- 8,440 distinct groups changed across 269 chunks in 25 zones. 2,973 shifted horizontally (median 0.61 m, maximum 1.99 m) and 5,688 received a grade correction. These sets overlap. All 1,049 adjusted multi-part groups retained their relative positions within 0.3 mm in the audit.
+- Of 2,818 road-clearance conflicts found at solve time, 1,808 cleared. Of 1,627 building conflicts, 757 cleared. Deep overlaps and constrained lots remain. Counts use footprint proxies and include clearance margins. They are not a visual inspection of every building.
+- See [zone totals](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/map.json) and [individual adjustments](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/adjustments.csv). The CSV lists one original member position and the shared offset per site.
+
+**Updated evidence.** 408 native PNGs verified, 190 advisory FAILs. The 24 calibration and 17 streetlife paths listed below now hold iter4 frames. The prior versions remain in `iter2/`. The calibration mean remains 4.17. The 21 failed or provisional first-pass road views remain in `iter3/`. The slider in `tools/qa/v023/w7.html` opens with the follow-up pairs. The [comparison CSV](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/corridors.csv) gives per-camera measurements.
+
+| Additional or updated phase | Day mean (n) | Golden mean (n) | Night mean (n) |
+|---|---|---|---|
+| iter2 including pre-fix roads | 4.05 (62) | 4.05 (62) | 4.04 (52) |
+| iter3 | 3.29 (7) | 3.29 (7) | 3.14 (7) |
+| iter4 | 4.38 (13) | 4.29 (24) | 4.08 (25) |
+
+| High, cold, fixed RD 800 | Pairs | Median draws | Median triangles | Median ms | Geometry over +5% |
+|---|---|---|---|---|---|
+| Road cameras | 21 | 74 → 74 | 788352 → 788352 | 1790 → 2292 | 0 |
+| Calibration and streetlife | 41 | 72 → 72 | 715648 → 712410 | 1891 → 2268 | 11 |
+
+**Performance remains open.** Hawa Mahal, Jal Mahal and Statue Circle account for the 11 exceptions. The replay uses a different shot order from the original full grid. Its cold HUD samples cannot isolate the cause. Software timings increased. No claim of meeting the potato budget. The baseline gates and earlier failures remain recorded below.
+
+```text
+npx tsc --noEmit   (exit 0, no diagnostics)
+npm run build
+✓ Compiled successfully in 3.4s
+  Finished TypeScript in 10.4s ...
+✓ Generating static pages using 1 worker (5/5) in 593ms
+node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0
+node --experimental-strip-types tools/qa/v023/map-audit.mjs /tmp/adjustments.csv
+CORRIDORS=1 MODE=iter4 node tools/qa/v023/capture.mjs
+[v023-capture] DONE captured=21 skipped=0 errors=0
+W7=1 REPLAY='/(calibration|streetlife)/' MODE=iter4 node tools/qa/v023/capture.mjs
+[v023-capture] DONE captured=41 skipped=0 errors=0
+python3 tools/qa/v023/w7.py
+408 verified native PNGs, 24 calibration, 190 FAIL
+```
+
+Use separate fresh OUT directories for the two runs with BASE set to the production server. Both used MESA=1, WAIT=420, LP_NUM_THREADS=2 and LIBGL_ALWAYS_SOFTWARE=1.
+
+## Earlier W7 audit at dedc7bcb
+
+The following figures and gate logs describe the original 304-frame run. Historical comparisons in `pairs.csv` use the archived images.
+
 ## Findings by front
 
 - **A · Partial.** Kept the near receiver and added one cached 512² R8 district texture covering 256 m. Far sunlight receives 78% of the dual-cascade key, up from 54%, with narrower filtering. Mineral wall feet darken over 0.62 m. The effect is clearest at the palace and market. Some thin posts and the open hillside still lack convincing contact. The edge measurements below do not establish twelve unambiguous visual wins.
