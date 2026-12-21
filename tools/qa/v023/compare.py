@@ -11,15 +11,15 @@ ledger = Path("tools/qa/ledger-v023/ledger.jsonl")
 rows = [json.loads(line) for line in ledger.read_text().splitlines()]
 lookup = {(row["run"], Path(row["path"]).name): row for row in rows}
 shots = []
-for path in sorted(proof.glob("*/*.png"), key=lambda p: ("lane_south__high__day" not in p.name, p.parent.name != "streetlife", p.name)):
-    before = lookup["roads10", path.name]
-    after = lookup["pass12", path.name]
+for path in sorted(proof.glob("*/*.png"), key=lambda p: ("lane_east__high__day" not in p.name, p.parent.name != "streetlife", p.name)):
+    before = lookup["pass12", path.name]
+    after = lookup["pass14", path.name]
     for key in ("camera", "slot", "preset", "size", "location", "pose"):
         assert before[key] == after[key], (path.name, key)
     for key in ("rd", "pr", "ticks", "warmup"):
         assert before["telemetry"][key] == after["telemetry"][key]
     images = []
-    original = subprocess.check_output(["git", "show", f"7599f0b4:{path.as_posix()}"])
+    original = subprocess.check_output(["git", "show", f"90990ac7:{path.as_posix()}"])
     for png, row in [(original, before), (path.read_bytes(), after)]:
         assert hashlib.sha256(png).hexdigest() == row["sha256"]
         images.append("data:image/png;base64," + base64.b64encode(png).decode())

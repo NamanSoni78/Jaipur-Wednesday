@@ -97,3 +97,32 @@ test("only an intersecting lane covers the kerb, including across tile boundarie
   assert.ok(mask.texture.image.data.every((x) => x === 0));
   mask.texture.dispose();
 });
+
+test("the Ramganj diagonal kerb lies inside the service road only near its mouth", () => {
+  const interior = new RoadInterior();
+  const span = (x, z, degrees, w, d) => [
+    x,
+    z,
+    Math.cos((degrees * Math.PI) / 180),
+    Math.sin((degrees * Math.PI) / 180),
+    w,
+    d,
+  ];
+  const a = span(2252.03, 1466.24, 358.67, 6.3, 4.5);
+  const b = span(2259.57, 1464.39, 283.8, 5, 10);
+  const tile = (pavement) => ({ origin: new Vector2(2000, 1200), pavement });
+  function kerb(t) {
+    const x = a[0] + (a[2] * a[4]) / 2 + a[3] * t;
+    const z = a[1] - (a[3] * a[4]) / 2 + a[2] * t;
+    const { width, data } = interior.texture.image;
+    const col = Math.floor(((x - interior.origin.x) * width) / interior.span);
+    const row = Math.floor(((z - interior.origin.y) * width) / interior.span);
+    return data[row * width + col] / 255;
+  }
+  interior.update(2253, 1475, 1, [tile(Float64Array.from(a))]);
+  assert.ok(kerb(-1) < 0.09);
+  interior.update(2253, 1475, 2, [tile(junctionAprons(Float64Array.from([...a, ...b])))]);
+  assert.ok(kerb(-1) > 0.32);
+  assert.ok(kerb(2) < 0.09);
+  interior.texture.dispose();
+});

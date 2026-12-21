@@ -37,7 +37,9 @@ for directory, phase in (("audit", "baseline_v0234"), ("before", "baseline_v0234
                          ("roadbench/warm_before", "baseline_v0234"), ("roadbench/warm_after", "iter10"),
                          ("repeat/warm_before", "baseline_v0234"), ("repeat/warm_after", "iter10"),
                          ("pass11", "iter11"), ("pass12", "iter12"),
-                         ("bench12/warm_before", "baseline_v0234"), ("bench12/warm_after", "iter12")):
+                         ("bench12/warm_before", "baseline_v0234"), ("bench12/warm_after", "iter12"),
+                         ("pass13", "iter13"), ("pass14", "iter14"),
+                         ("bench14/warm_before", "baseline_v0234"), ("bench14/warm_after", "iter14")):
     for path in sorted((root/directory).glob("*__*.json")):
         data = json.loads(path.read_text())
         name = path.stem
