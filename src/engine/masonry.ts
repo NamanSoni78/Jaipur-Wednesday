@@ -11,6 +11,7 @@ export interface Backing {
   h: number;
   d: number;
   stone: boolean;
+  finish?: "core" | "ledge";
 }
 interface Panel {
   x: number;
@@ -32,6 +33,7 @@ export function masonry(
 ) {
   const groups = new Map<number, Panel[]>();
   const out: Backing[] = [];
+  if (chunk.terraces) for (const blocks of chunk.terraces.values()) out.push(...blocks);
   for (const layer of chunk.layers) {
     if (layer.layer !== "buildings") continue;
     for (const g of layer.groups) {
@@ -48,7 +50,7 @@ export function masonry(
       const m = g.matrices;
       for (let i = 0; i < g.count; i++) {
         const key = g.sources[i];
-        if (!key || key >= 0x80000000) continue;
+        if (!key || key >= 0x80000000 || chunk.terraces?.has(key)) continue;
         const a = i * 16,
           scale = Math.hypot(m[a], m[a + 2]);
         if (!scale) continue;

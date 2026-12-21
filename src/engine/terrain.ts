@@ -88,16 +88,21 @@ export class TerrainSystem {
     this.plaster.onBeforeCompile = (shader) => {
       shader.uniforms.uNight = { value: this.night.phase };
       shader.vertexShader =
-        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.vertexShader.replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
         wallPos=(instanceMatrix*vec4(position,1.)).xyz;
         wallSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
-        wallLocal=vec3(position.xy+.5,abs(normal.z));`,
+        wallLocal=vec3(position.xy+.5,abs(normal.z));
+        vec2 span=vec2(wallSize.x,length(instanceMatrix[2].xyz));
+        terraceSpan=span;
+        vec2 offset=position.xz*span;
+        terrace=vec3(offset,
+          fract(dot(instanceMatrix[3].xz,vec2(.1231,.3237))));`,
         );
       shader.fragmentShader =
-        "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.fragmentShader
           .replace(
             "#include <color_fragment>",
@@ -106,13 +111,29 @@ export class TerrainSystem {
         vec2 q=abs(fract(bay)-.5);
         float aa=clamp(length(fwidth(bay)),.003,.14);
         float arch=max(q.x-.21,max(.5-fract(bay.y)-.26,length(vec2(q.x,max(fract(bay.y)-.57,0.)))-.21));
-        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r);
+        float upright=step(1.4,wallSize.y);
+        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
         float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
         float band=smoothstep(.455-aa,.49,q.y);
         float grain=fract(dot(floor(wallPos*7.),vec3(.103,.713,.371)));
         diffuseColor.rgb*=.76+.09*grain+.14*wallLocal.y;
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.032,.045),opening);
+        if(wallSize.y<.24 && wallLocal.y>.999){
+          vec2 uv=terrace.xy*vec2(1.66,2.5);
+          uv.x+=.5*mod(floor(uv.y),2.);
+          vec2 joints=abs(fract(uv)-.5);
+          vec2 filterWidth=clamp(fwidth(uv),.002,.3);
+          vec2 line=smoothstep(.483-filterWidth,.495+filterWidth,joints);
+          float tile=fract(dot(floor(uv),vec2(.473,.723)));
+          vec2 rim=terraceSpan*.5-abs(terrace.xy);
+          float border=min(rim.x,rim.y);
+          vec3 fired=mix(vec3(.22,.092,.051),vec3(.51,.39,.29),terrace.z);
+          fired*=.83+.18*tile+.08*grain;
+          fired*=1.-.34*max(line.x,line.y);
+          fired*=.6+.4*smoothstep(.12,.55,border);
+          diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
+        }
         float occupied=fract(dot(floor(bay),vec2(.371,.613))+floor(wallPos.y*.01)*.43+wallSize.x*.719);
         float grille=smoothstep(.009,.009+aa,q.x)*smoothstep(.009,.009+aa,q.y);`,
           )
@@ -233,10 +254,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const batch = new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
-        walls.forEach(({ x, y, z, c, s, w, h, d, stone }, i) => {
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
-          batch.setColorAt(i, tint.set(stone ? 0x85533d : 0xc58269));
+          batch.setColorAt(i, tint.set(finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
         batch.name = "Recessed masonry";
         batch.visible = buildings;

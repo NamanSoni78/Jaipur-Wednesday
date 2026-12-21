@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { Heightfield } from "../../../src/engine/heightfield.ts";
 import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
+import { fitTerraces } from "../../../src/game/objects/terraces.ts";
 import { alignFrontages } from "../../../src/game/objects/frontage.ts";
 const hf = new Heightfield(Uint8Array.from(readFileSync("public/world/heightmap.bin")).buffer, 1024, 8000);
 const root = "public/assets/objects/catalog/";
@@ -94,6 +95,10 @@ for (const zone of readdirSync(world)
       },
     );
     inspect(zone, chunk, originals);
+    Object.assign(
+      result,
+      fitTerraces(chunk, recipes, (x, z) => hf.groundMeshHeightAt(x, z)),
+    );
     for (const [k, v] of Object.entries(result)) stats[k] = (stats[k] ?? 0) + v;
   }
   for (const [k, v] of Object.entries(stats)) total[k] = (total[k] ?? 0) + v;

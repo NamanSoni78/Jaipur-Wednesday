@@ -22,6 +22,8 @@ import type { Lod } from "./interpreter";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
+import { finishElevations } from "./elevations";
+import { fitTerraces } from "./terraces";
 import { alignFrontages } from "./frontage";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
@@ -1094,6 +1096,7 @@ export class Part2Loader {
                 // Every LOD shares the BatchedMesh vertex layout.
                 for (const level of geo.lower) if (level) {
                   for (const g of Object.values(level)) if (g && !g.hasAttribute("aPane")) {
+                    if (g === level.opaque) finishElevations(g, recipe, this.atlas.styles.register(recipe));
                     this.atlas.styles.preparePanes(g);
                   }
                 }
@@ -1592,6 +1595,7 @@ export class Part2Loader {
     this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
     const field = this.terrain?.field;
     if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
+    if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.packed?.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);
@@ -1625,6 +1629,7 @@ export class Part2Loader {
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
       roadGrid(buckets.opaque, lod);
     }
+    if (buckets.opaque) finishElevations(buckets.opaque, recipe, base);
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
