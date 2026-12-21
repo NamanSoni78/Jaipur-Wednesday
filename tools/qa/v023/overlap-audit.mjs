@@ -66,7 +66,16 @@ function lot(chunk, a, zone) {
     d = (front - back) / 2;
   const x = u * c + v * s,
     z = v * c - u * s;
-  const fixed = a.fixed || Math.max(w, d) > 14 || Math.min(w, d) < 0.6 || Math.abs(a.y - ground(x, z)) > 1.8;
+  // The frontage pass protects temple recipes, including a common brass
+  // door. A fitted residential kit with only ordinary structural pieces
+  // does not become a landmark because that door was chosen.
+  const ordinaryKit = core && a.source > 0 && parts.length <= 80 &&
+    parts.some(({ g }) => g.recipeId === "doors.panel.carved.temple_brass_double") &&
+    Math.min(a.w, a.d) >= 0.65 && Math.max(a.w, a.d) <= 14 &&
+    parts.every(({ g }) => /^(walls_gates\.(wall|pillar)|doors|theme\.roof|rooftop)\./.test(g.recipeId)
+      && !recipes.get(g.recipeId).tags?.includes("landmark"));
+  const fixed = (a.fixed && !ordinaryKit) || Math.max(w, d) > 14 ||
+    Math.min(w, d) < 0.6 || Math.abs(a.y - ground(x, z)) > 1.8;
   return {
     x,
     z,
@@ -153,7 +162,7 @@ function measure({ houses, obstacles }) {
       if (!b.obstacle && a.key >= b.key) continue;
       const hit = penetration(a, b, 0);
       if (!hit) continue;
-      const id = a.key + "/" + (b.key ?? [b.x, b.z, b.w, b.d].join(","));
+      const id = a.key + "/" + (b.key ?? [b.x, b.z, b.w, b.d, b.c, b.s].join(","));
       pairs.set(id, { a, b, depth: hit.depth });
     }
   return pairs;
@@ -244,13 +253,16 @@ const encoded =
     .join(",\n") +
   "\n}\n";
 const after = measure(load(plan));
+// Keep the input eligibility for both columns. A narrowed lot may cross
+// the width threshold after fitting, but it was movable during the solve.
+const locked = new Set(baseline.houses.filter((a) => a.fixed).map((a) => a.key));
 const stats = (pairs) => {
   const rr = [...pairs.values()].filter((r) => !r.b.obstacle && r.depth > 0.001);
   return {
     overlaps: rr.length,
     deep: rr.filter((r) => r.depth > 0.32).length,
     seams: rr.filter((r) => r.a.chunk !== r.b.chunk).length,
-    fixed: rr.filter((r) => r.a.fixed && r.b.fixed).length,
+    fixed: rr.filter((r) => locked.has(r.a.key) && locked.has(r.b.key)).length,
     depth: round(rr.reduce((s, r) => s + r.depth, 0)),
   };
 };

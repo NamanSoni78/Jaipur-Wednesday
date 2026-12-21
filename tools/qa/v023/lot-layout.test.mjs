@@ -102,3 +102,20 @@ test("lot scale is bounded and each source appears once per tile", () => {
       assert.ok(row.every(Number.isFinite) && row[6] >= 0.82 && row[6] <= 1 && row[0] > 0);
   }
 });
+test("a brass door does not lock the entire c11_9 house as a temple", () => {
+  const pairs = readFileSync("fleet/part6/w7/overlap.csv", "utf8").split("\n");
+  const row = pairs.find((r) => r.startsWith("z15,c11_9,b253,") && r.includes(",z15,c11_9,b254,"));
+  assert.ok(row);
+  const fields = row.split(",");
+  assert.equal(fields[3], "doors.panel.carved.temple_brass_double");
+  assert.ok(+fields[8] > 4);
+  assert.equal(+fields[9], 0);
+  assert.equal(fields[10], "false");
+  const temples = pairs.filter((r) => r.includes(",heritage.temple."));
+  assert.ok(temples.length > 0);
+  for (const row of temples) {
+    const cols = row.split(",");
+    if (cols[3].startsWith("heritage.temple.")) assert.equal(cols[10], "true");
+    if (cols[7].startsWith("heritage.temple.")) assert.equal(cols[11], "true");
+  }
+});

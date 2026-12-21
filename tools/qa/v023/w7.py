@@ -128,15 +128,25 @@ def verify():
                 assert float(pair[field+"Before"]) == b[field]
                 assert float(pair[field+"After"]) == a[field]
                 assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
-    overlaps = root/"overlaps.csv"
-    if overlaps.exists() or any(r["phase"]=="iter8" for r in rows):
-        with overlaps.open() as f:
+    for name, src, dst, count in (
+        ("overlaps", "iter7", "iter8", 71),
+        ("potato", "baseline_v0235", "iter8", 8),
+        ("brass", "iter8", "iter9", 18),
+    ):
+        sheet = root/(name+".csv")
+        expected = {r["path"] for r in rows if r["phase"]==dst and
+                    bool(r["warmup"])==(name=="potato") and
+                    not (dst=="iter8" and r["location"]=="brass_lane")}
+        if not expected and not sheet.exists():
+            continue
+        with sheet.open() as f:
             checks = list(csv.DictReader(f))
-        assert len(checks) == len(set(p["after"] for p in checks)) == 71
-        assert {p["after"] for p in checks} == {r["path"] for r in rows if r["phase"]=="iter8"}
+        assert len(checks)==len(expected)==count and {p["after"] for p in checks}==expected
         for pair in checks:
             b, a = (lookup[pair[k]] for k in ("before","after"))
-            assert (b["phase"],a["phase"]) == ("iter7","iter8")
+            assert (b["phase"],a["phase"]) == (src,dst)
+            if name=="potato":
+                assert a["preset"]=="potato" and a["ticks"]==a["warmup"]==2
             assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
             for field in ("draws","tris","renderMs","edge","darkPct"):
                 assert float(pair[field+"Before"]) == b[field]

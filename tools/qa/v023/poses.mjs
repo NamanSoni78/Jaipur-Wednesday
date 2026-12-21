@@ -156,6 +156,7 @@ export function visitorGrid(jobs) {
 // Follow-up road inspection. Absolute world positions, heights above the DEM.
 function corridors(options) {
   const routes = {
+    brass_lane: { kits: [554,-107,24,310,-51] },
     north_lots: { bend: [157,325,21,305,-40], pair: [370,255,19,325,-39], facades: [153,315,5,280,-9], ridge: [345,227,10,125,-20] },
     east_seam: { boundary: [2711,2012,19,308,-40], roofs: [2684,1982,11,151,-21] },
     ward15: { roofscape: [157,281,23,254,-32], row: [156,284,3,262,-3], courtyard: [216,394,18,324,-34], stack: [88,405,11,303,-26] },
