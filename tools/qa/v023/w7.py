@@ -117,13 +117,27 @@ def verify():
             checks = list(csv.DictReader(f))
         assert len(checks) == 74
         assert {p["after"] for p in checks} == {
-            r["path"] for r in rows if r["phase"]=="iter7" or
+            r["path"] for r in rows if (r["phase"]=="iter7" and r["location"] not in ("north_lots","east_seam")) or
             (r["phase"]=="iter6" and r["location"]!="ward15")
         }
         for pair in checks:
             b, a = (lookup[pair[k]] for k in ("before","after"))
             assert b["phase"]=="iter4" and a["phase"] in ("iter6","iter7")
             assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Before"]) == b[field]
+                assert float(pair[field+"After"]) == a[field]
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    overlaps = root/"overlaps.csv"
+    if overlaps.exists() or any(r["phase"]=="iter8" for r in rows):
+        with overlaps.open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(checks) == len(set(p["after"] for p in checks)) == 71
+        assert {p["after"] for p in checks} == {r["path"] for r in rows if r["phase"]=="iter8"}
+        for pair in checks:
+            b, a = (lookup[pair[k]] for k in ("before","after"))
+            assert (b["phase"],a["phase"]) == ("iter7","iter8")
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
             for field in ("draws","tris","renderMs","edge","darkPct"):
                 assert float(pair[field+"Before"]) == b[field]
                 assert float(pair[field+"After"]) == a[field]

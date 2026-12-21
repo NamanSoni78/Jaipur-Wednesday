@@ -15,7 +15,17 @@ selection = [
     ("tonk_road","pier","night"),
     ("ward15","courtyard","day"),
 ]
-with (evidence/"buildings.csv").open() as f:
+comparison = "buildings.csv"
+if "--overlaps" in sys.argv[2:]:
+    comparison = "overlaps.csv"
+    selection = [
+        ("north_lots","pair","day"),
+        ("north_lots","bend","golden"),
+        ("north_lots","facades","night"),
+        ("east_seam","roofs","day"),
+        ("east_seam","boundary","day"),
+    ]
+with (evidence/comparison).open() as f:
     pairs = {}
     for entry in csv.DictReader(f):
         b,a = (rows[entry[k]] for k in ("before","after"))

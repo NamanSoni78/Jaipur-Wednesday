@@ -56,35 +56,43 @@ test("unchanged when a tile, source, grade, count or input centre no longer matc
     assert.deepEqual(p.matrices, old);
   }
 });
-test("an east seam pair separates regardless of load order", () => {
-  const data = JSON.parse(readFileSync("src/game/objects/lotFit.json", "utf8"));
-  function run(order) {
-    const homes = [];
-    for (const [key, id, w, d] of order) {
-      const [, count, x, z] = data[key].find((r) => r[0] === id);
-      assert.equal(count, 1);
-      const p = part("city.bldg", id, x, 0, z);
-      assert.equal(
-        applyLayout(chunk(key, p), recipes, () => 0, data),
-        1,
-      );
-      homes.push({
-        x: p.matrices[12],
-        z: p.matrices[14],
-        c: 1,
-        s: 0,
-        w: w * p.matrices[0],
-        d: d * p.matrices[10],
-      });
-    }
-    assert.equal(penetration(...homes, 0), undefined);
-    return homes;
+test("the rotated Ramganj and sector house separate in either chunk order", async () => {
+  const { bake, recipes, hf } = await import("./map-input.mjs");
+  const { alignFrontages } = await import("../../../src/game/objects/frontage.ts");
+  const { fitTerraces } = await import("../../../src/game/objects/terraces.ts");
+  const { carriagewayLinks } = await import("../../../src/engine/roadJoints.ts");
+  const ground = (x, z) => hf.groundMeshHeightAt(x, z);
+  const read = (file) => JSON.parse(readFileSync(file, "utf8"));
+  const data = read("src/game/objects/lotFit.json");
+  function run(order, apply) {
+    return order.map(([zone, key, id]) => {
+      const tile = bake(read(`public/world/part2/${zone}/chunks/${key}.json`));
+      alignFrontages(tile, recipes, ground, carriagewayLinks);
+      fitTerraces(tile, recipes, ground);
+      if (apply) assert.equal(applyLayout(tile, recipes, ground, data), data[key].length);
+      const g = tile.layers[0].groups.find((g) => g.sources.includes(id));
+      const k = 16 * g.sources.indexOf(id);
+      const m = g.matrices;
+      const size = recipes.get(g.recipeId).bbox;
+      const scale = Math.hypot(m[k], m[k + 2]);
+      return {
+        x: m[k + 12],
+        z: m[k + 14],
+        c: m[k] / scale,
+        s: -m[k + 2] / scale,
+        w: (size[0] * scale) / 2,
+        d: (size[2] * Math.hypot(m[k + 8], m[k + 10])) / 2,
+      };
+    });
   }
   const pair = [
-    ["c16_14", 1285, 2.42, 2.38],
-    ["c16_15", 659, 4.47, 5.23],
+    ["z22", "c16_14", 1285],
+    ["z24", "c16_15", 659],
   ];
-  assert.deepEqual(run(pair), run(pair.slice().reverse()).reverse());
+  assert.ok(Math.abs(penetration(...run(pair, false), 0).depth - 5.8306) < 0.001);
+  const fitted = run(pair, true);
+  assert.equal(penetration(...fitted, 0), undefined);
+  assert.deepEqual(fitted, run(pair.slice().reverse(), true).reverse());
 });
 test("lot scale is bounded and each source appears once per tile", () => {
   const data = JSON.parse(readFileSync("src/game/objects/lotFit.json", "utf8"));
