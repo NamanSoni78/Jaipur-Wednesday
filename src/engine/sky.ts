@@ -1768,9 +1768,9 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   sunNear.shadow.camera.bottom = -nearBoxHalfM;
   sunNear.shadow.camera.near = 15;
   sunNear.shadow.camera.far = 420;
-  sunNear.shadow.bias = -0.00014;
-  sunNear.shadow.normalBias = 0.012;
-  sunNear.shadow.radius = 1.6;
+  sunNear.shadow.bias = -0.000055;
+  sunNear.shadow.normalBias = 0.008;
+  sunNear.shadow.radius = 1.0;
   const sunNearTarget = new THREE.Object3D();
   scene.add(sunNearTarget);
   sunNear.target = sunNearTarget;
@@ -2160,9 +2160,9 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
 
     // Update Near Contact-Shadow Cascade (tight player-range frustum, texel-snapped)
     if (sunNear.castShadow) {
-      const nearLook = Math.min(nearBoxHalfM * 0.65, 20);
-      const ntX = camera.position.x + sunAltitude.x * nearLook + dir0.x * lowSunStretch * 6;
-      const ntZ = camera.position.z + sunAltitude.z * nearLook + dir0.z * lowSunStretch * 6;
+      const nearLook = Math.min(nearBoxHalfM * 0.32, 10);
+      const ntX = camera.position.x + sunAltitude.x * nearLook + dir0.x * lowSunStretch * 2;
+      const ntZ = camera.position.z + sunAltitude.z * nearLook + dir0.z * lowSunStretch * 2;
       const nearTexel = (nearBoxHalfM * 2) / sunNear.shadow.mapSize.x;
       const nrx = Math.round((right.x * ntX + right.y * camera.position.y + right.z * ntZ) / nearTexel) * nearTexel;
       const nry = Math.round((trueUp.x * ntX + trueUp.y * camera.position.y + trueUp.z * ntZ) / nearTexel) * nearTexel;
@@ -2197,8 +2197,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   function setKeyRadiance(totalIntensity: number) {
     sunNear.color.copy(sun.color);
     if (sunNear.castShadow && sun.castShadow) {
-      sun.intensity = totalIntensity * 0.68;
-      sunNear.intensity = totalIntensity * 0.32;
+      sun.intensity = totalIntensity * 0.54;
+      sunNear.intensity = totalIntensity * 0.46;
     } else {
       sun.intensity = totalIntensity;
       sunNear.intensity = 0;
@@ -2228,14 +2228,14 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
 
     // Near contact-shadow cascade: cm-scale player-range contact grounding
     const nearSize = size <= 1024 ? 512 : size >= 4096 ? 1536 : 768;
-    nearBoxHalfM = size <= 1024 ? 26 : size >= 4096 ? 34 : 28;
+    nearBoxHalfM = size <= 1024 ? 15 : size >= 4096 ? 32 : 18;
     sunNear.shadow.camera.left = -nearBoxHalfM;
     sunNear.shadow.camera.right = nearBoxHalfM;
     sunNear.shadow.camera.top = nearBoxHalfM;
     sunNear.shadow.camera.bottom = -nearBoxHalfM;
-    sunNear.shadow.bias = nearSize <= 512 ? -0.00022 : nearSize >= 1536 ? -0.00011 : -0.00015;
-    sunNear.shadow.normalBias = nearSize <= 512 ? 0.018 : nearSize >= 1536 ? 0.010 : 0.013;
-    sunNear.shadow.radius = 1.5;
+    sunNear.shadow.bias = -0.000055;
+    sunNear.shadow.normalBias = 0.008;
+    sunNear.shadow.radius = 1.0;
     sunNear.shadow.camera.updateProjectionMatrix();
     if (sunNear.shadow.mapSize.x !== nearSize || sunNear.shadow.mapSize.y !== nearSize) {
       sunNear.shadow.mapSize.set(nearSize, nearSize);

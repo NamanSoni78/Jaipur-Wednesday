@@ -1,0 +1,151 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/><title>Jaipur • City comparisons</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: #181a1b;
+    color: #f9f2e4;
+    margin: 3vh auto;
+    max-width: 1320px;
+    padding: 0 20px;
+    font: 16px system-ui;
+  }
+  header,
+  footer {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 {
+    font: 32px Georgia;
+    margin: 12px 0;
+  }
+  select,
+  button {
+    background: #28292a;
+    color: #faf2e4;
+    border: 1px solid #645846;
+    border-radius: 7px;
+    padding: 10px;
+    font: inherit;
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  main {
+    position: relative;
+    aspect-ratio: 1.6;
+    margin: 16px 0;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    --cut: 50%;
+  }
+  img {
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+    user-select: none;
+  }
+  #prior {
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  }
+  i {
+    position: absolute;
+    left: var(--cut);
+    height: 100%;
+    width: 2px;
+    background: #ffd690;
+    box-shadow: 0 0 4px #232322;
+  }
+  input {
+    flex: 1;
+    accent-color: #ffba68;
+    min-width: 50px;
+  }
+  p {
+    color: #c4beb5;
+    font-size: 14px;
+  }
+  b {
+    position: absolute;
+    top: 12px;
+    padding: 5px 12px;
+    background: #101316c9;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+</style>
+<header>
+  <h1>Jaipur city views</h1>
+  <button id="prev">Previous</button>
+  <select aria-label="View" id="view"></select>
+  <button id="next">Next</button>
+</header>
+<main id="scene">
+  <img alt="Junction update" id="current" /><img alt="Earlier road revision" id="prior" /><i></i
+  ><b style="left: 12px">Before</b><b style="right: 12px">After</b>
+</main>
+<footer>
+  <button id="left">Before only</button
+  ><input type="range" aria-label="Comparison divider" id="cut" value="50" /><button id="right">
+    After only
+  </button>
+</footer>
+<p>
+  Revision 90990ac7 versus the junction update. In Ramganj, check the kerb turning across the centre of the road. Drag across the scene to compare. Each pair uses the same camera, time of day and high preset at 1280 × 800,
+  RD 800, PR 1. Streaming can change distant objects between runs.
+</p>
+<script>
+  const [view, prior, current, cut, scene, left, right] = [
+    "view",
+    "prior",
+    "current",
+    "cut",
+    "scene",
+    "left",
+    "right",
+  ].map((id) => document.getElementById(id));
+  const shots = /*SHOTS*/ [];
+  shots.forEach(([title], i) => view.add(new Option(`${i + 1} / ${shots.length}   ${title}`, i)));
+  function step(delta) {
+    view.selectedIndex = (view.selectedIndex + delta + shots.length) % shots.length;
+    show();
+  }
+  document.getElementById("prev").onclick = () => step(-1);
+  document.getElementById("next").onclick = () => step(1);
+  function show() {
+    const [, a, b] = shots[view.value];
+    prior.src = a;
+    current.src = b;
+  }
+  function set(x) {
+    cut.value = x;
+    scene.querySelector("b:first-of-type").hidden = Number(cut.value) < 15;
+    scene.querySelector("b:last-of-type").hidden = Number(cut.value) > 85;
+    scene.style.setProperty("--cut", cut.value + "%");
+  }
+  scene.onpointerdown = (e) => {
+    scene.setPointerCapture(e.pointerId);
+    drag(e);
+  };
+  function drag(e) {
+    const r = scene.getBoundingClientRect();
+    set((100 * (e.clientX - r.left)) / r.width);
+  }
+  scene.onpointermove = (e) => {
+    if (scene.hasPointerCapture(e.pointerId)) drag(e);
+  };
+  left.onclick = () => set(100);
+  right.onclick = () => set(0);
+  cut.oninput = () => set(cut.value);
+  view.onchange = show;
+  show();
+</script>

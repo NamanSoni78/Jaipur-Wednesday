@@ -1,3 +1,4 @@
+import { contactGLSL, type Contact } from "./contact";
 import { lightFieldGLSL, type NightField } from "./nightField";
 import * as THREE from "three";
 
@@ -73,7 +74,7 @@ vec3 grass=terrainTile(vec2(3.,0.),world*.132);
 vec3 leaves=terrainTile(vec2(1.,1.),turn*world*.24);
 
 float roadMetres=(texture2D(uRoadDistance,(world-uTerrainOrigin)/400.).r*255.-128.)*.03125;
-float asphalt=smoothstep(-.28,.06,roadMetres)*uRoadsEnabled;
+float asphalt=smoothstep(-.60+.42*grit,.08,roadMetres)*uRoadsEnabled;
 float shoulder=smoothstep(-3.5+.85*medium,-.52,roadMetres)*uRoadsEnabled;
 float outcrop=smoothstep(83.,164.,vTerrain.y);
 float scree=smoothstep(.027,.16,slope + .048*(medium-.5)+outcrop*(.025+.14*(broad-.5)));
@@ -86,18 +87,30 @@ vec3 field=mix(dry,scrub,meadow);
 field=mix(field,leaves*vec3(.66,.95,.76),grove*(.22+.46*medium));
 float strata=sin(vTerrain.y*1.8 + broad*7. + medium*2.6);
 vec3 quartzite=mix(gritColor*.76,hardpack*.74,.48+.39*strata)*vec3(1.,.982,.967);
-vec3 terrain=mix(field,quartzite,scree);
+// Break long, bare slopes into dry grass and darker weathered stone.
+float erosion=smoothstep(.36,.67,medium*.58+broad*.29+grit*.13);
+vec3 bank=mix(scrub*vec3(.74,.79,.57),quartzite,erosion);
+vec3 terrain=mix(field,mix(bank,quartzite,smoothstep(.12,.31,slope)),scree);
 vec3 worn=mix(hardpack,gritColor,.44)*vec3(.86,.80,.73);
 vec3 paved=paving(world,gritColor,nearField);
 vec3 urbanGround=mix(worn,paved,smoothstep(.30,.60,cover+.22*shoulder));
+float vacant=smoothstep(.36,.83,cover+.09*(grit-.5))*(1.-shoulder);
+urbanGround=mix(urbanGround,worn*vec3(.76,.69,.58),.56*vacant);
 terrain=mix(terrain,urbanGround,urban);
+terrain*=.82+.32*medium+.14*(broad-.5);
 terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder);
-terrain*=.84 + .20*broad + .09*grit*nearField;
+// The distance field follows the approach through bends. Dress the
+// footway with a sandstone border and a darker run-off band at its lip.
+float margin = -roadMetres + .06*(grit-.5);
+float border = (1.-smoothstep(.08,.18,abs(margin-1.76)))*urban;
+terrain=mix(terrain,paved*vec3(.87,.51,.39),border*.83);
+terrain*=1.-.29*shoulder*(1.-smoothstep(.13,.42,margin))*(1.-asphalt);
+terrain*=.70 + .32*broad + .19*grit*nearField;
 terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 // Continue the street aggregate in world space through joints and bends.
 float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;
 float wear=.88+.17*medium+.09*broad+.21*(grit-.5)*nearField;
-vec3 tar=vec3(.054,.059,.064)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
+vec3 tar=vec3(.052,.054,.056)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
 terrain=mix(terrain,tar,asphalt);
 float damp=clamp(uRain*(.48+medium*.72+asphalt*.3),0.,1.);
 diffuseColor.rgb*=terrain*(1.-.28*damp);
@@ -110,6 +123,7 @@ export function terrainMaterial(
   rain: THREE.IUniform<number>,
   roads: THREE.IUniform<number>,
   night: NightField,
+  contact: Contact,
   groundLayers?: THREE.CompressedArrayTexture,
 ) {
   const material = prototype.clone();
@@ -117,6 +131,7 @@ export function terrainMaterial(
   material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v1" : "jw-ground-splat-v1");
   material.onBeforeCompile = (shader) => {
     night.bind(shader.uniforms);
+    contact.bind(shader.uniforms);
     if (groundLayers) shader.uniforms.uGroundLayers = { value: groundLayers };
     shader.uniforms.uTerrainOrigin = { value: origin };
     shader.uniforms.uRoadDistance = { value: distance };
@@ -151,9 +166,10 @@ vLandUse=vec3(city,forest,shore);`,
         "#include <map_pars_fragment>",
         `#include <map_pars_fragment>
 ${terrainCommon}
+${contactGLSL}
 ${lightFieldGLSL}`,
       )
-      .replace("#include <map_fragment>", terrainColor)
+      .replace("#include <map_fragment>", terrainColor + "\ndiffuseColor.rgb *= groundContact(vTerrain.xz);")
       .replace("#include <color_fragment>", "")
       .replace(
         "#include <emissivemap_fragment>",
@@ -163,7 +179,7 @@ totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(v
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = clamp(mix(.93 - .19*asphalt - .09*medium*asphalt + .05*(broad-.5), .42 - .18*asphalt, damp), .18, .98);`,
+roughnessFactor = clamp(mix(.93 - .26*asphalt - .14*medium*asphalt + .05*(broad-.5), .42 - .18*asphalt, damp), .18, .98);`,
       )
       .replace(
         "#include <normal_fragment_maps>",

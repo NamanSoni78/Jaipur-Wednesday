@@ -247,8 +247,9 @@ export async function createMaterialLibrary(
   const pole = new THREE.MeshStandardMaterial({
     name: "pole",
     color: 0x3c4046,
-    roughness: 0.6,
-    metalness: 0.7,
+    roughness: 0.27,
+    metalness: 0.84,
+    envMapIntensity: 1.8,
   });
   const bulb = new THREE.MeshStandardMaterial({
     name: "bulb",

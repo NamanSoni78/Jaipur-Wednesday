@@ -80,7 +80,12 @@ export function roadGrid(g: THREE.BufferGeometry, lod: number): THREE.BufferGeom
 export const roadGradeGLSL = `
 uniform highp sampler2D uGroundGrid;
 uniform int uGroundStride;
+uniform highp sampler2D uInterior;
+uniform vec2 uInteriorOrigin;
+uniform float uInteriorSpan;
+varying float vCrossing;
 varying vec4 vRoad;
+flat varying float vHalfWidth;
 float gradeAt(vec2 xz) {
   float scale=float(uGroundStride);
   vec2 p=clamp((xz + 4000.) / (8.*scale),vec2(0.),vec2(1000./scale));
@@ -96,7 +101,9 @@ float gradeAt(vec2 xz) {
 }`;
 
 export const gradeVertex = `
+vCrossing=0.;
 vRoad = vec4(0.);
+vHalfWidth=surface(3).a;
 #ifdef USE_BATCHING
   float useRoad = surface(2).a;
   if (useRoad > .5) {
@@ -104,8 +111,20 @@ vRoad = vec4(0.);
     vec2 at = (batchingMatrix*vec4(position,1.)).xz;
     if (abs(pivot.y - gradeAt(pivot.xz)) < 1.25) {
       float centre=gradeAt(at);
+      // Sample at the carriageway edge, including the outer side of a
+      // mirrored kerb. Fade the relief out before the mask boundary.
+      if (abs(position.x) >= vHalfWidth-.01 && vHalfWidth>0.) {
+        vec2 edge=at-batchingMatrix[0].xz*(position.x-sign(position.x)*vHalfWidth);
+        vec2 uv=(edge-uInteriorOrigin)/uInteriorSpan;
+        float border=max(abs(uv.x-.5),abs(uv.y-.5));
+        vCrossing=smoothstep(.085,.32,texture2D(uInterior,uv).r)*(1.-smoothstep(.38,.48,border));
+        if(useRoad>4.5) transformed.y-=vCrossing*max(0.,position.y-surface(3).g-.026);
+      }
       // Retain the vertical profile, including the top of the kerb.
-      float bias=useRoad > 1.5 && position.y > .041 ? .016 : .003;
+      float bias=useRoad > 1.5 && position.y > .041 ? .009 : .003;
+      // Bury the exposed slab skirt. Carry the paint and kerb down by
+      // exactly the same distance. Decks above grade bypass this branch.
+      bias -= surface(3).g * batchingMatrix[1].y;
       transformed.y += (centre - pivot.y + bias) / max(.01,batchingMatrix[1].y);
     }
     vRoad = vec4(at, position.x, useRoad);
@@ -113,15 +132,40 @@ vRoad = vec4(0.);
 #endif`;
 
 export const roadColor = `
-if((vRoad.w>.5 && vRoad.w<1.5) || vRoad.w>2.5) {
-  // Temper the tile-to-tile colour jumps between fresh and worn asphalt.
-  vec2 coord=vRoad.xy;
-  float wheel=1.-smoothstep(.14,.53,abs(abs(vRoad.z)-.92));
-  float base=dot(diffuseColor.rgb,vec3(.23,.65,.12));
-  float grit=fract(52.982*fract(dot(floor(coord*35.),vec2(.06711056,.00583715))))-.5;
-  float detail=1.-smoothstep(9.,56.,length(vViewPosition));
-  vec3 tar=vec3(.059,.065,.071)*(1.+.17*grit*detail-.14*wheel);
-  diffuseColor.rgb=mix(tar,diffuseColor.rgb,.27) + .012*clamp(base-.04,-.04,.16);
-  if(vRoad.w>2.5) diffuseColor.rgb=tar*.79;
-  diffuseColor.rgb*=1.-.27*uRoadWet;
+float trackPolish=0.;
+float roadVariation=.5;
+if(vRoad.w>.5) {
+  vec2 p=vRoad.xy;
+  vec4 wear=texture2D(uRoadWear,p/12.);
+  vec4 aggregate=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*p/3.7);
+  float fleck=.6*(wear.r-.5)+.4*(aggregate.r-.5);
+  roadVariation=wear.g;
+  float binder=wear.g-.5;
+  float detail=1.-smoothstep(14.,65.,length(vViewPosition));
+  float gutter=vHalfWidth-abs(vRoad.z);
+  float sand=1.-smoothstep(.02,.78,gutter+.46*binder+.11*fleck);
+  if(vRoad.w<1.5 || abs(vRoad.w-3.)<.5) {
+    // Axle paths follow each lane, with a shared alignment across slabs.
+    float width=max(2.,vHalfWidth*2.);
+    float pitch=width/max(1.,floor(width/3.35+.5));
+    float lateral=mod(vRoad.z+vHalfWidth,pitch)-pitch*.5;
+    float wheel=abs(abs(lateral+.11*binder)-.78);
+    trackPolish=(1.-smoothstep(.08,.47,wheel))*(.78+.42*binder);
+    float luminance=dot(diffuseColor.rgb,vec3(.25,.63,.12));
+    vec3 tar=vec3(.077,.080,.083)*(1.+.51*binder+.63*fleck+.24*(aggregate.g-.5));
+    tar*=.88+.65*min(.45,luminance);
+    tar*=1.-.21*trackPolish-.42*wear.a-.74*wear.b*detail;
+    tar=mix(tar,vec3(.28,.195,.123)*(.91+fleck),sand*.58*(1.-vCrossing));
+    tar*=mix(.62+.38*smoothstep(0.,.095,gutter),1.,vCrossing);
+    diffuseColor.rgb=tar*(vRoad.w>2.5?.78:1.)*(1.-.31*uRoadWet);
+  } else if(abs(vRoad.w-4.)<.5) {
+    // Faded lime paint exposes the dark substrate at scuffed spots.
+    float intact=smoothstep(-.32,.06,binder+.72*fleck);
+    diffuseColor.rgb=mix(vec3(.073),diffuseColor.rgb*.81,.24+.72*intact);
+  } else if(vRoad.w>4.5) {
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.069,.072,.075),vCrossing);
+    float cut=abs(fract(vFacade.z*1.25)-.5);
+    float joint=(1.-smoothstep(.006,.022,cut))*detail;
+    diffuseColor.rgb*= (.93+.34*binder+.3*fleck)*(1.-joint*.64);
+  }
 }`;

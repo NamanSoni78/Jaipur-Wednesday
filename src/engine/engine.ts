@@ -32,6 +32,7 @@ import { getDelivery, loadKernel } from "@/wasm/runtime";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
 import { TerrainSystem } from "./terrain";
+import { AmbientLife } from "../game/life/ambient";
 import { Heightfield } from "./heightfield";
 import { createMaterialLibrary } from "./materials";
 import { createSkySystem, LOOK_PRESETS, type AtmosphereMode, type SkySystem } from "./sky";
@@ -461,6 +462,7 @@ export async function createEngine(
   const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes, nightLights.field.phase);
 
   const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers);
+  const life = new AmbientLife(scene, terrain);
   const streamer = new ChunkStreamer(
     scene,
     heightfield,
@@ -650,7 +652,7 @@ export async function createEngine(
   // W16 (PERF-A): R1 arrivals no longer force an immediate shadow redraw;
   // the pending flag keeps them queued until the N-frame throttle flushes
   let shadowR1Pending = false;
-  const SHADOW_MOVE_SQ_M = 16; // > 4 m camera move triggers shadow update
+  const SHADOW_MOVE_SQ_M = 4; // Keep the walking camera inside the tighter near cascade.
   const SHADOW_SUN_EPS_RAD = 0.002; // ~0.11 deg sun movement threshold
   const SHADOW_THROTTLE_FRAMES = 4;
   const lastShadowPos = new THREE.Vector3(1e9, 1e9, 1e9);
@@ -715,6 +717,9 @@ export async function createEngine(
     return isAfternoon ? lerpNum(17.1, 12.0, k) : lerpNum(7.9, 12.0, k);
   }
 
+  // Match water and city extinction, including interactive slider edits.
+  // At 800 m, haze should separate silhouettes without washing out shopfronts.
+  const localHaze = (density:number) => sky.state.fogDensity * (density / LOOK_PRESETS.fogDensity) * 6.5;
   function applyTime(): void {
     sky.setTimeOfDay(timeOfDay);
     const st = sky.state;
@@ -743,12 +748,11 @@ export async function createEngine(
     materials.setBulbGlow(currentLook.lightsI);
 
     // W34: Subtle night evening-dew specular response on asphalt so sodium pools & moonlight streak cleanly
-    materials.roads.roughness = 0.94 - nf * 0.46;
+    materials.roads.roughness = 0.78 - nf * 0.34;
     materials.roads.envMapIntensity = 0.55 + nf * 0.85;
 
     // W32: elevation-scaled 8 km Aravalli haze (user fog slider ratio preserved)
-    const fogUserRatio = LOOK_PRESETS.fogDensity > 0 ? settings.fogDensity / LOOK_PRESETS.fogDensity : 1;
-    const effectiveFogDensity = st.fogDensity * fogUserRatio;
+    const effectiveFogDensity = localHaze(settings.fogDensity);
     water.setSky(st.sunDir, sky.sun.color, sky.hemi.color, nf);
     water.setFog(st.fogColor, effectiveFogDensity);
 
@@ -1048,6 +1052,9 @@ export async function createEngine(
     water.update(elapsed);
 
     // post + render
+    terrain.updateContact(camera.position.x,camera.position.z);
+    terrain.contact.setLight(sky.state.sunDir,sky.state.nightFactor,sky.state.overcast);
+    life.update(camera, dt, sky.state.nightFactor, settings.qualityTier ?? "high", settings.layers.roads);
     renderer.info.reset();
     if (settings.layers.water) {
       const tier = settings.qualityTier;
@@ -1157,7 +1164,7 @@ export async function createEngine(
         streamer.setRenderDistance(next.renderDistance);
       }
       if (next.fogDensity !== prev.fogDensity) {
-        const effective = sky.state.fogDensity * (next.fogDensity / LOOK_PRESETS.fogDensity);
+        const effective = localHaze(next.fogDensity);
         if (scene.fog instanceof THREE.FogExp2) scene.fog.density = effective;
         water.setFog(sky.state.fogColor, effective);
       }
@@ -1242,6 +1249,7 @@ export async function createEngine(
       document.removeEventListener("keydown", onIntroKey);
       nightLights.dispose();
       streamer.dispose();
+      life.dispose();
       terrain.dispose();
       minimap.dispose();
       teleport.dispose();
@@ -1267,7 +1275,9 @@ export async function createEngine(
 
   if (typeof window !== "undefined") {
     (window as unknown as Record<string, unknown>).__jwSky = {
+      setLifeTime: (seconds?: number) => { life.fixedTime = seconds; },
       getState: () => ({
+        life: life.stats,
         timeOfDay,
         dayOfYear: sky.state.dayOfYear,
         atmosphereMode: sky.state.atmosphereMode,

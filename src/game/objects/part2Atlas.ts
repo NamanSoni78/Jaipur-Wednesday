@@ -1,3 +1,5 @@
+import { roadWear } from "./roadWear";
+import { contactGLSL } from "@/engine/contact";
 import { lightFieldGLSL } from "@/engine/nightField";
 /** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
  * resident 64/128 BC7 arrays. A bounded PNG LRU remains usable without
@@ -21,6 +23,41 @@ uniform highp sampler2DArray uLarge;
 vec4 sampleLayer(float layer, vec2 uv) {
   if (layer < -0.5) return texture(uLarge, vec3(uv, -layer));
   return texture(uTexArray, vec3(uv, layer));
+}`;
+
+// Keep the same mineral tint on all the faces of a building. Weather
+// streaks and brush marks use metres in recipe space, independent of UVs.
+const facadeFinish = `
+if(vFinish.x>.5){
+  float seed=vFinish.y;
+  float h=vFacade.y;
+  float lateral=vFacade.x+vFacade.z;
+  float nearWall=1.-smoothstep(30.,95.,length(vViewPosition));
+  if(vFinish.x>2.5){
+    float slat=fract(h*11.5);
+    vec3 enamel=mix(vec3(.41,.61,.58),vec3(.95,.62,.38),seed);
+    diffuseColor.rgb*=enamel*(1.-nearWall*.54*(1.-smoothstep(.035,.19,slat)));
+  }else{
+    vec3 mineral=mix(vec3(.68,.63,.59),vec3(1.21,1.08,.99),seed);
+    mineral*=mix(vec3(.89,1.03,1.09),vec3(1.07,.92,.78),fract(seed*17.));
+    diffuseColor.rgb*=mineral;
+    if(nearWall>.01){
+      float drip=.48+.24*sin(12.*lateral+seed*41.+.5*h)+.16*sin(25.*lateral-.15*h)+.12*sin(63.*lateral);
+      float salt=(1.-smoothstep(.23,1.36,h+.38*drip))*nearWall;
+      float run=smoothstep(.52,.88,drip)*(.07+.08*sin(h*.94+seed*8.));
+      diffuseColor.rgb*=1.-nearWall*run;
+      diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.64,.51,.37),salt);
+      if(vFinish.x>1.5 && vFamily==1.){
+        // Thin limewash bands and hand-painted cusps on bazaar walls.
+        float course=mod(h+.16,3.0);
+        float border=abs(course-2.65);
+        float cusp=length(vec2(fract(lateral*1.6)-.5,(course-2.64)*2.35));
+        float line=min(abs(border-.062),abs(cusp-.46)*.55+step(2.64,course));
+        float paint=1.-smoothstep(.008,.028,line);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.49,.31),paint*nearWall*.57);
+      }
+    }
+  }
 }`;
 
 const TEX_BASE = "/assets/objects/tex";
@@ -133,6 +170,7 @@ export class Part2TextureArray {
     }
   }
 
+  private wear?: THREE.DataTexture;
   roadMaterial(stride: 1 | 2) {
     if (!this.terrain) return this.materials.opaque;
     let material = this.streets.get(stride);
@@ -168,8 +206,14 @@ export class Part2TextureArray {
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
       if (roadStride && this.terrain) {
+        this.terrain.contact.bind(shader.uniforms);
+        const interior = this.terrain.interior;
+        shader.uniforms.uInterior = { value: interior.texture };
+        shader.uniforms.uInteriorOrigin = { value: interior.origin };
+        shader.uniforms.uInteriorSpan = { value: interior.span };
         shader.uniforms.uGroundGrid = { value: this.terrain.heights };
         shader.uniforms.uGroundStride = { value: roadStride };
+        shader.uniforms.uRoadWear = { value: (this.wear ??= roadWear()) };
         shader.uniforms.uRoadWet = this.terrain.rain;
       }
       shader.uniforms.uTexArray = { value: texArray };
@@ -183,6 +227,8 @@ export class Part2TextureArray {
 ${styleVertex}
 attribute float aPane;
 flat varying vec3 vPane;
+flat varying float vFamily;
+flat varying vec2 vFinish;
 varying vec3 vFacade;
 ${roadStride ? roadGradeGLSL : ""}
 varying vec4 vPbr;
@@ -193,12 +239,15 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
+vFamily=surface(3).b;
+vFinish=vec2(surface(3).a,0.);
 vPane=vec3(surface(3).r,aPane,surface(3).g);
 vFacade=position;
 #ifdef USE_BATCHING
   vec3 address=fract(batchingMatrix[3].xyz*vec3(.1031,.11369,.13787));
   address+=dot(address,address.yzx+19.19);
-  vPane.y=fract((address.x+address.y)*address.z+aPane);
+  vFinish.y=fract((address.x+address.y)*address.z);
+  vPane.y=fract(vFinish.y+aPane);
 #endif
 ${roadStride ? gradeVertex : ""}`,
         )
@@ -230,7 +279,7 @@ vAtlasUv = uv;`,
     float p2Det = dot(p2dPosX, p2R1);
     if (abs(p2Det) > 1e-5) {
       vec3 p2SurfGrad = sign(p2Det) * (p2dHdx * p2R1 + p2dHdy * p2R2) / max(abs(p2Det), 1e-4);
-      float p2BumpScale = 0.11 * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
+      float p2BumpScale = (vFamily == 1. ? .32 : vFamily == 2. ? .13 : .09) * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
       normal = normalize(normal - p2BumpScale * clamp(p2SurfGrad, vec3(-1.5), vec3(1.5)));
     }
   }
@@ -243,9 +292,12 @@ vAtlasUv = uv;`,
           `#include <common>
 ${sampleArray}
 ${lightFieldGLSL}
+${roadStride ? contactGLSL : ""}
 flat varying vec3 vPane;
+flat varying float vFamily;
+flat varying vec2 vFinish;
 varying vec3 vFacade;
-${roadStride ? "varying vec4 vRoad; uniform float uRoadWet;" : ""}
+${roadStride ? "varying float vCrossing; varying vec4 vRoad; flat varying float vHalfWidth; uniform sampler2D uRoadWear; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
@@ -256,15 +308,20 @@ varying vec2 vAtlasUv;`,
           `diffuseColor.rgb *= vSurfaceColor;\n${roadStride ? roadColor : ""}
 // P6W1 Material response: plinth contact-AO seam darkening + subtle masonry/plaster wear breakup
 float p2H = max(0.0, vFacade.y);
-vec2 p2Cell = floor(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
+${roadStride ? "float p2Wear = roadVariation;" : `vec2 p2Cell = floor(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
 vec2 p2F = fract(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
 p2F = p2F * p2F * (3.0 - 2.0 * p2F);
 float p2N00 = fract(sin(dot(p2Cell, vec2(127.1, 311.7))) * 43758.5453);
 float p2N10 = fract(sin(dot(p2Cell + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
-float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);
+float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);`}
+// Shadowless tiers need a narrow occlusion foot. Keep horizontal road slabs out.
 float p2BaseAO = mix(0.72, 1.0, smoothstep(0.0, 0.58, p2H));
+#if NUM_DIR_LIGHT_SHADOWS == 0
+  p2BaseAO *= mix(.84, 1., smoothstep(0., .16, p2H));
+#endif
+${roadStride ? "if (vRoad.w > .5) p2BaseAO = .72 * groundContact(vRoad.xy);" : ""}
 if (vPane.x < 0.5) {
   diffuseColor.rgb *= p2BaseAO * (0.93 + 0.12 * p2Wear);
 }`,
@@ -274,9 +331,28 @@ if (vPane.x < 0.5) {
           `#include <map_fragment>
 float p2TexLuma = -1.0;
 if (abs(vPbr.z) > 0.5) {
-  vec4 p2Sample = sampleLayer(vPbr.z, vAtlasUv);
+  vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
+  vec4 p2Sample = sampleLayer(vPbr.z, atlasCoord);
   diffuseColor *= p2Sample;
   p2TexLuma = dot(p2Sample.rgb, vec3(0.299, 0.587, 0.114));
+}
+${roadStride ? "" : facadeFinish}
+float joint = 0.;
+if (vFamily >= 4.) {
+  // Four rows of blue ceramic across a 90 cm channel. Filter the joints
+  // over the pixel footprint before they become subpixel at a distance.
+  vec2 course = vFacade.xz * (vFamily == 4. ? vec2(4.5,4.44444) : vec2(1.25,1.66667));
+  vec2 aa = max(fwidth(course), vec2(.0001));
+  vec2 edge = abs(fract(course) - .5);
+  vec2 grout = smoothstep(.485 - aa*.5, .495 + aa*.5, edge);
+  joint = max(grout.x,grout.y) * (1.-smoothstep(.08,.4,max(aa.x,aa.y)));
+  float kiln = fract(dot(floor(course), vec2(.75488,.56984)));
+  diffuseColor.rgb *= .87 + .26*kiln;
+  if (vFamily == 4.) {
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.24,.30,.27), joint*.75);
+  } else {
+    diffuseColor.rgb *= 1.-joint*.52;
+  }
 }
 ${opacityChunk}`,
         )
@@ -286,14 +362,21 @@ ${opacityChunk}`,
 float p2BaseRough = clamp(vPbr.x, 0.04, 1.0);
 float p2Met = clamp(vPbr.y, 0.0, 1.0);
 // Specular separation per material family: crisp metallic rooftops/poles vs dusty mineral lime plaster
-if (p2Met > 0.35) {
-  roughnessFactor = clamp(p2BaseRough * 0.78 + (p2Wear - 0.5) * 0.14, 0.14, 0.62);
-} else if (vPane.x > 0.5) {
-  roughnessFactor = clamp(p2BaseRough * 0.65, 0.06, 0.28);
+float p2Polish = p2Wear - .5;
+if (vPane.x > .5) {
+  roughnessFactor = clamp(.55*p2BaseRough, .065, .16);
+} else if (p2Met > .35) {
+  roughnessFactor = clamp(.56*p2BaseRough + .12*p2Polish, .13, .45);
+} else if (vFamily == 3. || vFamily == 4.) {
+  roughnessFactor = mix(.20 + .08*p2Polish, .89, joint);
+} else if (vFamily == 1. || vFamily == 5.) {
+  roughnessFactor = clamp(.84 + .29*p2Polish, .68, .99);
+} else if (vFamily == 2.) {
+  roughnessFactor = .61 + .22*p2Polish;
 } else {
   roughnessFactor = clamp(p2BaseRough + (p2Wear - 0.5) * 0.14 + (1.0 - p2BaseAO) * 0.10, 0.38, 0.98);
 }
-${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor,.24,uRoadWet);" : ""}`,
+${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor-.21*trackPolish,.27-.1*trackPolish,uRoadWet);" : ""}`,
         )
         .replace(
           "#include <metalnessmap_fragment>",
@@ -304,6 +387,15 @@ metalnessFactor = clamp(vPbr.y, 0.0, 1.0);`,
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
 ${microNormalChunk}`,
+        )
+        .replace(
+          "#include <lights_fragment_maps>",
+          `// Scale only the PMREM specular contribution. Diffuse sky fill stays constant.
+vec3 beforeIBL = radiance;
+#include <lights_fragment_maps>
+float grazing = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 4.);
+float familyGain = vPane.x > .5 ? 2.65 : p2Met > .35 ? 2.1 : (vFamily == 3. || vFamily == 4.) ? 1.8 : 1.;
+radiance += (radiance - beforeIBL) * (familyGain - 1.) * (1. + grazing);`,
         )
         .replace(
           "#include <emissivemap_fragment>",
@@ -338,7 +430,51 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   // Glancing reflections still come from the shared sky PMREM. The extra
   // transmitted light is strongest under a clear sky, absent after dusk.
   vec3 skyThrough=vec3(.069,.141,.22)*(.06+.94*horizon)*(1.-uNight.x);
-  float reveal=1.-.8*bar*nearPane;
+  // Look through the glass to a recessed display. The ray terminates at
+  // the first wall of the room, so shelves stay behind the window frame.
+  if (vPane.x > 1.5 && nearPane > 0. && abs(worldN.y)<.5) {
+    vec3 ray = normalize(worldP-cameraPosition);
+    vec3 right = normalize(cross(vec3(0.,1.,0.),worldN));
+    vec2 slope = vec2(dot(ray,right),ray.y)/max(.14,-dot(ray,worldN));
+    slope *= vec2(broad ? 1.1 : .42,.72);
+    vec2 hit = (step(vec2(0.),slope)-pane)/(slope+mix(vec2(-.0001),vec2(.0001),step(vec2(0.),slope)));
+    float depth = clamp(min(hit.x,hit.y),0.,1.);
+    vec2 wall = pane+depth*slope;
+    float rear = smoothstep(.98,1.,depth);
+    vec2 bay = wall*vec2(4.,3.);
+    vec2 cell = fract(bay);
+    float grain = fract(dot(floor(bay),vec2(.618,.382))+seed*13.);
+    float shelves = smoothstep(.03,.065,cell.y)*smoothstep(.012,.035,cell.x);
+    // Recessed stacks of folded cloth. Vary the length, colour and
+    // selvedge on each fold and fade small details before they alias.
+    float row = cell.y*8. + .07*sin(cell.x*7.+grain*25.);
+    float roll = fract(grain*17.31+floor(row)*.75488);
+    vec2 fold = abs(vec2((cell.x-.46-.075*roll)*2.2,fract(row)-.5));
+    float stock = (1.-smoothstep(.81,.86,fold.x+fold.y*fold.y*.38))*
+                  (1.-smoothstep(3.+floor(4.*grain),3.2+floor(4.*grain),row));
+    vec3 dye = roll<.25 ? vec3(.67,.056,.041) : roll<.48 ? vec3(.036,.22,.29) :
+               roll<.69 ? vec3(.84,.45,.09) : roll<.84 ? vec3(.29,.038,.12) : vec3(.83,.72,.49);
+    float thread = smoothstep(.52,.55,fold.x)*(1.-smoothstep(.6,.64,fold.x));
+    vec3 cloth = mix(dye,vec3(.94,.63,.24),thread*.74);
+    cloth *= (.37+.72*smoothstep(.04,.6,fract(row)))*(1.-.65*smoothstep(.63,.84,fold.x));
+    vec3 wood = vec3(.095,.045,.018) * (.36+.64*cell.y);
+    vec3 display = mix(vec3(.19,.094,.043),mix(wood,cloth,stock),shelves);
+    display *= .48+.52*smoothstep(.0,.35,min(cell.x,1.-cell.x));
+    vec3 room = mix(vec3(.14,.09,.055)*(.25+wall.y),display,rear);
+    room *= .61+.39*smoothstep(.0,.35,min(wall.x,1.-wall.x));
+    room = mix(vec3(.17,.095,.053),room,1.-smoothstep(12.,32.,length(vViewPosition)));
+    vec2 lightUV = abs(vec2(wall.x-.5,depth-.55));
+    float tube = step(.99,wall.y)*step(lightUV.x,.29)*step(lightUV.y,.035);
+    vec3 incoming = room*(.23*(1.-uNight.x)+power*lit*lamp*1.08)+tube*lamp*power*lit*2.;
+    float mullion = min(edge.y,edge.x);
+    if (!broad) mullion=min(mullion,abs(pane.x-.5));
+    float frame = 1.-smoothstep(.006,.011,min(mullion,abs(pane.y-.8)));
+    bar = max(bar,frame);
+    diffuseColor.rgb = mix(diffuseColor.rgb,room*.09,nearPane);
+    skyThrough = mix(skyThrough,incoming+.44*skyThrough,nearPane);
+    shape *= 1.-.90*nearPane;
+  }
+  float reveal=1.-.93*bar*nearPane;
   diffuseColor.rgb*=reveal;
   totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.34+.49*fract(seed*13.3))));
 } else {
@@ -580,6 +716,7 @@ varying vec2 vAtlasUv;`,
     this.freeLayers.length = 0;
     this.pending.length = 0;
     if (!this.packed?.arrays) this.texture.dispose();
+    this.wear?.dispose();
     this.styles.texture.dispose();
     for (const road of this.streets.values()) road.dispose();
     this.streets.clear();

@@ -67,7 +67,14 @@ export class SurfaceTable {
         data[idx + 9] = half(color.g);
         data[idx + 10] = half(color.b);
       }
-      data[idx + 11] = half(recipe.id.startsWith("roads.seg.") ? (i === 0 ? 1 : m.tex?.startsWith("roads/asphalt_") ? 3 : 2) : 0);
+      if (recipe.id.startsWith("roads.seg.")) {
+        const slab = "slab" in recipe ? recipe.slab : recipe.parts[0]?.size;
+        // Lane 15 is free in both packed and streamed material tables.
+        data[idx + 15] = half((slab?.[0] ?? 0) / 2);
+        data[idx + 11] = half(i === 0 ? 1 : m.tex?.startsWith("roads/asphalt_") ? 3 :
+          !m.tex && /^#(e4dfd2|fff|f[0-9a-f]{5})$/i.test(m.color ?? "") ? 4 :
+          m.tex?.includes("kerb") ? 5 : 2);
+      }
       const backing = recipe.category === "windows" && /^#(161210|181614)$/i.test(m.color ?? "");
       const glass = /glass_tinted|glass_pane|glass\/pane/.test(m.tex ?? "");
       // A few authoring palettes use glossy near-black polished stone as
@@ -88,6 +95,27 @@ export class SurfaceTable {
       // Fourth lane is render-only. Keep the authored palette in lanes 0-2.
       data[idx + 12] = half(pane ? (retail ? 4 : shop ? 2 : 1) : glass ? 3 : 0);
       data[idx + 13] = half(palace ? (/^#2(81b16|b1d18)$/i.test(m.color ?? "") ? 2 : 1) : 0);
+      if (recipe.id.startsWith("roads.seg.")) {
+        const slab = "slab" in recipe ? recipe.slab : recipe.parts[0]?.size;
+        const y = "slab" in recipe ? slab?.[1] : (recipe.parts[0]?.pos?.[1] ?? 0) + (slab?.[1] ?? 0) / 2;
+        data[idx + 13] = half(Math.max(0, (y ?? 0) - .048));
+      }
+      // Surface family travels with the material, even when the texture is streamed out.
+      const texture = m.tex ?? "";
+      // Walkways use metric UVs. Their long boxes otherwise stretch one
+      // square swatch over the whole length of a ceramic channel.
+      const paving = recipe.tags?.includes("walkway");
+      let family = 0;
+      if (/sandstone/.test(texture)) family = paving ? 5 : 1;
+      else if (/plaster|limewash/.test(texture)) family = 2;
+      else if (/glaz|ceramic/.test(texture)) family = paving ? 4 : 3;
+      if (building && !recipe.id.startsWith("roads.") && !pane && !glass) {
+        // Only walls and shutters receive local paint variation. Address
+        // lane 15 is otherwise used by the dedicated street material.
+        if (family === 1 || family === 2) data[idx+15] = half(shop ? 2 : 1);
+        if (/shutter_slats/.test(texture)) data[idx+15] = half(3);
+      }
+      data[idx + 14] = half(family);
       if (pane || glass) {
         data[idx + 4] = half(backing ? 0.36 : 0.15);
         data[idx + 5] = half(retail ? 0.41 : 0.24);
