@@ -140,6 +140,8 @@ export type Part2LightStratum = "street" | "shop_interior" | "bazaar_festive" | 
 
 /** World-space light emitter extracted from Ring-1 Part-2 placements. */
 export interface Part2LightEmitter {
+  armX?: number;
+  armZ?: number;
   x: number;
   y: number;
   z: number;
@@ -1681,6 +1683,8 @@ export class Part2Loader {
           const wy = m[j + 13] + oy * m[j + 5];
           const wz = m[j + 14] + ox * m[j + 2] + oz * m[j + 10];
           raw.push({
+            armX: wx - m[j + 12],
+            armZ: wz - m[j + 14],
             x: wx,
             y: wy,
             z: wz,

@@ -88,5 +88,38 @@ export function buildGrid(options) {
       }
     }
   }
-  return jobs;
+  return process.env.W7 ? w7Grid(jobs) : jobs;
+}
+
+// W7 keeps historical replay and every W6 camera intact. New positions are
+// applied to BOTH phases, including the two replacement contact cameras.
+const battery = {
+  jal_mahal: ["contact_wall","ghat_walk","promenade","water_glint"],
+  statue_circle: ["contact_plinth","plaza_north","plaza_south","lane_ring"],
+  nahargarh: ["shop_palace","lane_fort","switchback_low","shadow_ridge"],
+  tonk_road: ["contact_pier","viaduct_north","corridor_wide","lane_metro"],
+  ramganj: ["shop_ne","lane_cross","lane_east","diagonal_plaza"],
+  hawa_mahal: ["shop_screen","lane_south","lane_north","badi_chaupar"],
+};
+const revised = {
+  ramganj__shop_ne: [2239,1447,2,42,-9],
+  nahargarh__shop_palace: [-334,541,2.4,67,-6],
+  hawa_mahal__establishing: [1416,1484,8,261,2],
+  ramganj__establishing: [2228,1512,9,0,-6],
+  statue_circle__establishing: [4,3923,8,90,-6],
+  nahargarh__establishing: [-366,558,10,64,-7],
+};
+function w7Grid(jobs) {
+  for (const job of jobs) {
+    job.shots = job.shots.filter(s => s.pose === "establishing" ?
+      s.preset === "high" || s.slot !== "night" :
+      s.preset === "high" && battery[s.location].includes(s.pose));
+    for (const shot of job.shots) {
+      const coord = revised[shot.location+"__"+shot.pose];
+      if (!coord) continue;
+      const [x,z,h,heading,pitch] = coord;
+      Object.assign(shot,{x,z,y:+(elev(x,z)+h).toFixed(2),heading,pitch});
+    }
+  }
+  return jobs.filter(j => j.shots.length);
 }

@@ -7,6 +7,8 @@ export interface Street {
   length: number;
   lift: number;
   shoulder?: boolean;
+  deck?: number;
+  surface?: "plaza" | "landing" | "ghat" | "shore";
 }
 export type Kind = "walker" | "cycle" | "auto" | "cow";
 export interface Agent {
@@ -30,13 +32,19 @@ export const recipes = {
 export function routes(spans: Street[]) {
   const streets: Street[] = [];
   for (const span of spans.sort((a, b) => a.x - b.x || a.z - b.z)) {
+    // A stair tread has its own world height. Never merge it into
+    // the adjacent road or interpolate across gaps between landings.
+    if (span.surface) {
+      streets.push(span);
+      continue;
+    }
     let run = { ...span };
     for (let i = streets.length - 1; i >= 0; i--) {
       const p = streets[i],
         dx = p.x - run.x,
         dz = p.z - run.z;
       if (
-        Math.abs(p.width - run.width) > 0.8 ||
+        p.surface || Math.abs(p.width - run.width) > 0.8 ||
         Math.abs(p.c * run.c + p.s * run.s) < 0.997 ||
         Math.abs(dx * run.c - dz * run.s) > 0.55
       )
@@ -59,7 +67,7 @@ export function population(spans: Street[], x: number, z: number, cap: number) {
   const candidates: (Agent & { distance: number })[] = [];
   for (const street of routes(spans)) {
     const { width, length, c, s } = street;
-    if (length < 3 || width < 2) continue;
+    if (length < 3 || (!street.surface && width < 2)) continue;
     const bazaar = street.z > 950 && street.z < 2100 && street.x > 180 && street.x < 2550;
     const hash = Math.abs(Math.floor(street.x * 97 + street.z * 113));
     const count = Math.max(1, Math.floor(length / (bazaar ? 2.25 : 3.6)));
@@ -70,6 +78,18 @@ export function population(spans: Street[], x: number, z: number, cap: number) {
       const distance = Math.hypot(dx, dz);
       if (distance <= 150) candidates.push({ street, kind, side, offset, speed, seed, distance, cross });
     };
+    if (street.surface) {
+      const visitors = street.surface === "landing" ? 10 : street.surface === "plaza" ? 3 :
+        street.surface === "shore" ? 1 : 2;
+      for (let i = 0; i < visitors; i++) {
+        const seed = hash + 17 * i;
+        const offset = (length - 1.3) * ((i + .5) / visitors - .5);
+        // Sightseers pause at the water edge. Walkers stay on one tread.
+        add("walker", (i % 2 ? 1 : -1) * (.12 + .68 * ((seed % 11) / 10)),
+          offset, seed % 3 === 0 ? 0 : .68 + .06 * (seed % 6), seed);
+      }
+      continue;
+    }
     for (let i = 0; i < count; i++) {
       const seed = hash + 17 * i;
       const cow = i === 0 && length > 7 && hash % 6 === 0;
@@ -104,7 +124,7 @@ export function locate(a: Agent, time: number) {
   // A busy two-lane frontage has a paved strip beyond the raised
   // kerb. Keep variable clearance from the edge and leave crossings free.
   const onFootpath = kind === "walker" && r.shoulder && !a.cross;
-  const verge = r.width / 2 + (onFootpath ? 0.67 + (a.seed % 5) * 0.091 : -0.42);
+  const verge = r.surface ? Math.max(0, r.width / 2 - .36) : r.width / 2 + (onFootpath ? 0.67 + (a.seed % 5) * 0.091 : -0.42);
   // Left-hand traffic. Turn around over the last metre at a dead end.
   const turn = Math.min(1, (span / 2 - Math.abs(along)) / 1.3);
   const lane = vehicle ? dir * r.width * 0.22 * turn : side * verge;
@@ -127,4 +147,32 @@ export function outfitSeed(seed: number) {
   let x = Math.imul(seed ^ (seed >>> 16), 0x7feb352d);
   x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
   return (x ^ (x >>> 16)) >>> 0;
+}
+
+// Dimensions are in recipe metres. Transform the centre of each usable
+// tread, including its authored elevation, into the streamed tile.
+export function pedestrianSurfaces(out: Street[], id: string, m: Float32Array, k: number) {
+  const sx = Math.hypot(m[k],m[k+2]), sz = Math.hypot(m[k+8],m[k+10]);
+  if (!sx || !sz) return;
+  function deck(surface: Street["surface"], width: number, length: number, h: number, z = 0, across = false) {
+    out.push({
+      x: m[k+12] + z*m[k+8], z: m[k+14] + z*m[k+10],
+      deck: m[k+13] + h*m[k+5], lift: 0, surface,
+      s: across ? m[k]/sx : m[k+8]/sz, c: across ? m[k+2]/sx : m[k+10]/sz,
+      width: width*(across ? sz : sx), length: length*(across ? sx : sz),
+    });
+  }
+  switch (id) {
+    case "handmade_p5w10.ground.plaza_kota.a": deck("landing",10.8,10.8,.28); break;
+    case "handmade_p5w25.plaza.kota_promenade.a": deck("plaza",5.2,5.2,.06); break;
+    case "handmade_p5w5.footpath.kota_promenade_5m.a": deck("shore",1.5,4.8,.32); break;
+    case "handmade_z08.jalmahal.water.apron.a":
+      deck("ghat",1.8,6,1.3,-1.16,true);
+      deck("ghat",1.15,6,.88,.36,true);
+      break;
+    case "heritage.water.ghat.steps.a":
+      deck("ghat",.36,3.5,1.32,-.43,true);
+      deck("ghat",.36,3.5,.66,.65,true);
+      break;
+  }
 }

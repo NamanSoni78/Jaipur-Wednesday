@@ -19,7 +19,7 @@ export class AmbientLife {
     this.captureTime = t;
     this.revision = -1;
   }
-  stats = { walkers: 0, cycle: 0, auto: 0, cow: 0, inFrustum: 0 };
+  stats = { walkers: 0, cycle: 0, auto: 0, cow: 0, inFrustum: 0, nonRoad: 0 };
 
   constructor(
     private scene: T.Scene,
@@ -39,7 +39,7 @@ export class AmbientLife {
       this.cap = cap;
       this.revision = this.terrain.streetRevision;
       this.cast = cap ? population(this.terrain.streetsNear(x, z), x, z, cap) : [];
-      const stats = (this.stats = { walkers: 0, cycle: 0, auto: 0, cow: 0, inFrustum: 0 });
+      const stats = (this.stats = { walkers: 0, cycle: 0, auto: 0, cow: 0, inFrustum: 0, nonRoad: 0 });
       for (const a of this.cast) stats[a.kind === "walker" ? "walkers" : a.kind]++;
     }
     if (!this.cast.length) {
@@ -56,7 +56,7 @@ export class AmbientLife {
     this.frustum.setFromProjectionMatrix(
       this.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
     );
-    this.stats.inFrustum = 0;
+    this.stats.inFrustum = this.stats.nonRoad = 0;
     for (const a of this.cast) {
       const pos = locate(a, time);
       const dist = Math.hypot(pos.x - x, pos.z - z);
@@ -74,7 +74,8 @@ export class AmbientLife {
         }
       }
       if (overlap) continue;
-      const ground = this.terrain.field.groundMeshHeightAt(pos.x, pos.z) + pos.lift + 0.006;
+      const terrain = this.terrain.field.groundMeshHeightAt(pos.x, pos.z);
+      const ground = (a.street.deck === undefined ? terrain + pos.lift : Math.max(terrain, a.street.deck)) + .006;
       this.sphere.center.set(pos.x, ground + 0.9, pos.z);
       this.sphere.radius = a.kind === "walker" ? 1 : 2;
       if (!this.frustum.intersectsSphere(this.sphere)) continue;
@@ -87,6 +88,7 @@ export class AmbientLife {
           time * a.speed,
           0.9 + 0.025 * (a.seed % 8),
         );
+        if (a.street.surface) this.stats.nonRoad++;
         const index = this.stats.inFrustum++ * 3;
         this.occupied[index] = pos.x;
         this.occupied[index + 1] = pos.z;

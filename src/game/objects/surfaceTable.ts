@@ -34,7 +34,7 @@ export class SurfaceTable {
     const variants = "hasVariants" in recipe ? recipe.hasVariants : !!recipe.variants?.length;
     const data = this.data;
     const palace = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./.test(recipe.id);
-    const building = recipe.tags?.includes("building");
+    const building = recipe.tags?.includes("building") || /\.bldg\.|\.building\.|hawamahal|hawa_mahal/.test(recipe.id);
     const retail = /showroom|highway_plaza/.test(recipe.id);
     const shop =
       retail ||
@@ -67,6 +67,9 @@ export class SurfaceTable {
         data[idx + 9] = half(color.g);
         data[idx + 10] = half(color.b);
       }
+      // The unused emissive alpha carries the cornice height for all
+      // materials on a building, including the depth pass.
+      if (building && !recipe.id.startsWith("roads.")) data[idx + 11] = half(recipe.bbox?.[1] ?? 0);
       if (recipe.id.startsWith("roads.seg.")) {
         const slab = "slab" in recipe ? recipe.slab : recipe.parts[0]?.size;
         // Lane 15 is free in both packed and streamed material tables.

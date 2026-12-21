@@ -1,6 +1,6 @@
 import { RoadInterior } from "./roadInterior";
 import { Contact, footprint, type Foot } from "./contact";
-import type { Street } from "../game/life/routes";
+import { pedestrianSurfaces, type Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
 import * as THREE from "three";
 import { coverRoadJoints, junctionAprons } from "./roadJoints";
@@ -250,6 +250,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const recipe = recipes.get(entry.recipeId);
         if (!recipe) continue;
         const slab = slabDimensions(recipe);
+        if (tile.edge >= 256 && /kota_promenade|plaza_kota|water\.apron|water\.ghat\.steps/.test(recipe.id)) {
+          for (let k=0; k<entry.matrices.length; k+=16)
+            pedestrianSurfaces(tile.streets, recipe.id, entry.matrices, k);
+        }
         if (!slab && layer.layer !== "roads" && tile.edge >= 256) {
           for(let k=0;k<entry.matrices.length;k+=16){
             const f=footprint(recipe,entry.matrices,k);

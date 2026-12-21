@@ -73,6 +73,8 @@ export class NightField {
     this.count++;
     const light = this.tint.setHex(e.colorHex);
     const scale = (street ? 0.84 : shop ? 0.41 : 0.33) * 255 * Math.min(1, e.intensity / (street ? 48 : 26));
+    const ax = e.armX ?? 0, az = e.armZ ?? 0;
+    const arm = Math.hypot(ax, az);
     const invR2 = 1 / (radius * radius);
     const invH2 = (street ? 7.8 : 5.8) * invR2;
     const from = Math.max(0, Math.floor(x - radius));
@@ -86,7 +88,16 @@ export class NightField {
         const edge = 1 - d2 * invR2;
         if (edge <= 0) continue;
         // Smooth finite support times inverse-square falloff above grade.
-        const energy = (scale * edge * edge) / (1 + d2 * invH2);
+        // Concentrate the downlight under the head. The post interrupts
+        // the cone on the side opposite the arm, even outside point-light range.
+        let beam = 1;
+        if (street) {
+          const dx = col + .5 - x, dz = row + .5 - z;
+          const back = arm > .1 && dx * ax + dz * az < -arm * arm;
+          const blocked = back && Math.abs(dx * az - dz * ax) < .45 * arm;
+          beam = blocked ? .18 : .69 + 1.7 * Math.max(0, 1 - d2 / 18);
+        }
+        const energy = (scale * edge * edge * beam) / (1 + d2 * invH2);
         const i = (row * EDGE + col) * 4;
         data[i] = Math.min(255, data[i] + energy * light.r + 0.5);
         data[i + 1] = Math.min(255, data[i + 1] + energy * light.g + 0.5);

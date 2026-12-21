@@ -17,6 +17,16 @@ vec4 surface(int lane) {
   int i = int(aStyle);
   return texelFetch(uStyle, ivec2((i % 256)*4 + lane, i / 256), 0);
 }`;
+// Deform the uppermost course continuously so adjacent triangles stay
+// joined. Both colour and depth use the same instance origin and bounds.
+const cornice = `
+#ifdef USE_BATCHING
+  float crown = surface(2).a;
+  if (crown > 4.5) {
+    float seed = fract(dot(batchingMatrix[3].xz,vec2(.173,.319)));
+    transformed.y += (seed-.5)*.76*smoothstep(crown-1.35,crown,position.y);
+  }
+#endif`;
 const sampleArray = `
 uniform highp sampler2DArray uTexArray;
 uniform highp sampler2DArray uLarge;
@@ -239,6 +249,7 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
+${roadStride ? "" : cornice}
 vFamily=surface(3).b;
 vFinish=vec2(surface(3).a,0.);
 vPane=vec3(surface(3).r,aPane,surface(3).g);
@@ -268,7 +279,7 @@ vAtlasUv = uv;`,
       const microNormalChunk = enableMicroNormal
         ? `if (abs(vPbr.z) > 0.5 && p2TexLuma >= 0.0) {
   float p2ViewDist = length(vViewPosition);
-  float p2BumpFade = (1.0 - smoothstep(18.0, 160.0, p2ViewDist)) * (1.0 - metalnessFactor * 0.8);
+  float p2BumpFade = (1.0 - smoothstep(68.0, 170.0, p2ViewDist)) * (1.0 - metalnessFactor * 0.8);
   if (p2BumpFade > 0.01) {
     vec3 p2dPosX = dFdx(vViewPosition);
     vec3 p2dPosY = dFdy(vViewPosition);
@@ -279,7 +290,7 @@ vAtlasUv = uv;`,
     float p2Det = dot(p2dPosX, p2R1);
     if (abs(p2Det) > 1e-5) {
       vec3 p2SurfGrad = sign(p2Det) * (p2dHdx * p2R1 + p2dHdy * p2R2) / max(abs(p2Det), 1e-4);
-      float p2BumpScale = (vFamily == 1. ? .32 : vFamily == 2. ? .13 : .09) * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
+      float p2BumpScale = (vFamily == 1. ? .44 : vFamily == 2. ? .24 : .09) * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
       normal = normalize(normal - p2BumpScale * clamp(p2SurfGrad, vec3(-1.5), vec3(1.5)));
     }
   }
@@ -317,7 +328,7 @@ float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 4375
 float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);`}
 // Shadowless tiers need a narrow occlusion foot. Keep horizontal road slabs out.
-float p2BaseAO = mix(0.72, 1.0, smoothstep(0.0, 0.58, p2H));
+float p2BaseAO = mix(.34, 1., smoothstep(.04, .62, p2H));
 #if NUM_DIR_LIGHT_SHADOWS == 0
   p2BaseAO *= mix(.84, 1., smoothstep(0., .16, p2H));
 #endif
@@ -332,7 +343,15 @@ if (vPane.x < 0.5) {
 float p2TexLuma = -1.0;
 if (abs(vPbr.z) > 0.5) {
   vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
-  vec4 p2Sample = sampleLayer(vPbr.z, atlasCoord);
+  vec4 p2Sample;
+  ${roadStride ? "" : `if (vFamily == 1. || vFamily == 2.) {
+    vec2 shift = fract(vFinish.y*vec2(17.13,39.71));
+    vec2 uvA = atlasCoord + shift;
+    float patchMix = smoothstep(.22,.79,p2Wear);
+    p2Sample = mix(sampleLayer(vPbr.z,uvA),sampleLayer(vPbr.z,uvA*1.21+.43),patchMix);
+    p2Sample.rgb *= mix(vec3(.71,.65,.61),vec3(1.23,1.15,1.06),vFinish.y);
+  } else`}
+  p2Sample = sampleLayer(vPbr.z, atlasCoord);
   diffuseColor *= p2Sample;
   p2TexLuma = dot(p2Sample.rgb, vec3(0.299, 0.587, 0.114));
 }
@@ -414,7 +433,7 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   float seed=fract(vPane.y+floor(panel.x)*.38197);
   float open=vPane.x>1.5 ? .91*uNight.y : .51*uNight.z;
   float lit=1.-smoothstep(open-.035,open+.035,seed);
-  float warmth=fract(seed*27.47);
+  float warmth=fract(seed*27.47+vFinish.y*4.31);
   vec3 lamp=warmth<.55?vec3(1.,.49,.17):warmth<.86?vec3(1.,.75,.44):vec3(.66,.83,1.);
   float nearPane=1.-smoothstep(30.,84.,length(vViewPosition));
   vec2 pane=fract(panel);
@@ -476,7 +495,7 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   }
   float reveal=1.-.93*bar*nearPane;
   diffuseColor.rgb*=reveal;
-  totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.34+.49*fract(seed*13.3))));
+  totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.26+.93*fract(seed*13.3))));
 } else {
   totalEmissiveRadiance+=power*vEmissive/(1.+.48*max(vEmissive.r,max(vEmissive.g,vEmissive.b)));
 }
@@ -530,6 +549,7 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
+${cornice}
 vTexLayer = surface(1).z;
 vAtlasUv = uv;`,
         );
