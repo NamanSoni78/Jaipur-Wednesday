@@ -1,3 +1,5 @@
+import { RoadInterior } from "../../../src/engine/roadInterior.ts";
+import { Vector2 } from "three";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { junctionAprons } from "../../../src/engine/roadJoints.ts";
@@ -65,31 +67,33 @@ test("Ramganj approach meets the diagonal service road through the gap", () => {
   assert.equal(result[16], 5);
 });
 
-import { RoadInterior } from "../../../src/engine/roadInterior.ts";
-
 test("only an intersecting lane covers the kerb, including across tile boundaries", () => {
   const mask = new RoadInterior();
   const a = { x: 0, z: 0, c: 1, s: 0, width: 5, length: 10 };
   const angle = 1.43;
   const b = { ...a, x: 5, z: 1, c: Math.cos(angle), s: Math.sin(angle) };
+  const tile = (r, x) => ({
+    origin: new Vector2(x, -200),
+    pavement: Float64Array.of(r.x, r.z, r.c, r.s, r.width, r.length),
+  });
   function depth(x, z) {
     const { data, width } = mask.texture.image;
     const col = Math.floor(((x - mask.origin.x) * width) / mask.span);
     const row = Math.floor(((z - mask.origin.y) * width) / mask.span);
     return data[row * width + col] / 255;
   }
-  mask.update(0, 0, 1, [{ streets: [a] }]);
+  mask.update(0, 0, 1, [tile(a, -400)]);
   assert.equal(depth(2.5, 1), 0);
-  mask.update(0, 0, 2, [{ streets: [a] }, { streets: [b] }]);
+  mask.update(0, 0, 2, [tile(a, -400), tile(b, 0)]);
   assert.equal(depth(2.5, 1), 1);
   assert.equal(depth(-2.625, 1), 0);
   assert.equal(depth(2.5, -4), 0);
   const version = mask.texture.version;
-  mask.update(1, 0, 2, [{ streets: [a] }, { streets: [b] }]);
+  mask.update(1, 0, 2, [tile(a, -400), tile(b, 0)]);
   assert.equal(mask.texture.version, version);
-  mask.update(0, 0, 3, [{ streets: [a] }]);
+  mask.update(0, 0, 3, [tile(a, -400)]);
   assert.equal(depth(2.5, 1), 0);
-  mask.update(80, 0, 3, [{ streets: [a] }]);
+  mask.update(80, 0, 3, [tile(a, -400)]);
   assert.ok(mask.texture.image.data.every((x) => x === 0));
   mask.texture.dispose();
 });

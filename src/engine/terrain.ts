@@ -25,6 +25,7 @@ interface Tile {
   feet: Foot[];
   streets: Street[];
   spans: Float64Array;
+  pavement: Float64Array;
   fringe: Float64Array;
   initialized: boolean;
 }
@@ -207,6 +208,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       feet: [],
       streets: [],
       spans: EMPTY,
+      pavement: EMPTY,
       fringe: EMPTY,
       initialized: false,
     });
@@ -296,10 +298,11 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.invalidate(tile);
   }
 
+  private pavementRevision = 0;
   readonly interior = new RoadInterior();
   readonly contact=new Contact(512);
   updateContact(x:number,z:number){
-    this.interior.update(x,z,this.streetRevision,this.tiles.values());
+    this.interior.update(x,z,this.pavementRevision,this.tiles.values());
     this.contact.begin(x,z,this.streetRevision,this.tiles.values());
   }
   streetRevision = 0;
@@ -356,7 +359,12 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     }
     const n = tile.edge;
     if (length === 0 && tile.mask.image.width === 1) return;
-    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, junctionAprons(coverRoadJoints(boxes)));
+    const pavement = junctionAprons(coverRoadJoints(boxes));
+    if (tile.edge === 768) {
+      tile.pavement = pavement;
+      this.pavementRevision++;
+    }
+    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, pavement);
     if (tile.mask.image.width !== n) tile.mask.dispose();
     tile.mask.image = { width: n, height: n, data };
     tile.mask.needsUpdate = true;
@@ -369,6 +377,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (this.tiles.get(id) === tile) {
       this.streetRevision++;
       this.tiles.delete(id);
+      this.pavementRevision++;
       this.invalidate(tile);
     }
     this.dirty.delete(tile);

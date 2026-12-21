@@ -117,7 +117,7 @@ vHalfWidth=surface(3).a;
         vec2 edge=at-batchingMatrix[0].xz*(position.x-sign(position.x)*vHalfWidth);
         vec2 uv=(edge-uInteriorOrigin)/uInteriorSpan;
         float border=max(abs(uv.x-.5),abs(uv.y-.5));
-        vCrossing=smoothstep(.09,.46,texture2D(uInterior,uv).r)*(1.-smoothstep(.38,.48,border));
+        vCrossing=smoothstep(.085,.32,texture2D(uInterior,uv).r)*(1.-smoothstep(.38,.48,border));
         if(useRoad>4.5) transformed.y-=vCrossing*max(0.,position.y-surface(3).g-.026);
       }
       // Retain the vertical profile, including the top of the kerb.
@@ -133,11 +133,13 @@ vHalfWidth=surface(3).a;
 
 export const roadColor = `
 float trackPolish=0.;
+float roadVariation=.5;
 if(vRoad.w>.5) {
   vec2 p=vRoad.xy;
   vec4 wear=texture2D(uRoadWear,p/12.);
   vec4 aggregate=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*p/3.7);
   float fleck=.6*(wear.r-.5)+.4*(aggregate.r-.5);
+  roadVariation=wear.g;
   float binder=wear.g-.5;
   float detail=1.-smoothstep(14.,65.,length(vViewPosition));
   float gutter=vHalfWidth-abs(vRoad.z);

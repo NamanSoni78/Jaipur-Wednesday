@@ -308,14 +308,14 @@ varying vec2 vAtlasUv;`,
           `diffuseColor.rgb *= vSurfaceColor;\n${roadStride ? roadColor : ""}
 // P6W1 Material response: plinth contact-AO seam darkening + subtle masonry/plaster wear breakup
 float p2H = max(0.0, vFacade.y);
-vec2 p2Cell = floor(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
+${roadStride ? "float p2Wear = roadVariation;" : `vec2 p2Cell = floor(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
 vec2 p2F = fract(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
 p2F = p2F * p2F * (3.0 - 2.0 * p2F);
 float p2N00 = fract(sin(dot(p2Cell, vec2(127.1, 311.7))) * 43758.5453);
 float p2N10 = fract(sin(dot(p2Cell + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
-float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);
+float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);`}
 // Shadowless tiers need a narrow occlusion foot. Keep horizontal road slabs out.
 float p2BaseAO = mix(0.72, 1.0, smoothstep(0.0, 0.58, p2H));
 #if NUM_DIR_LIGHT_SHADOWS == 0
