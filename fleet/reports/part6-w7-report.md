@@ -1,0 +1,301 @@
+# W7 engine fidelity at distance
+
+**Review requested. Do not merge.** Branch `plan6/w7` starts at `fa902ff75db4b32450e0c00ea3152e442c2c449e`. Main advanced one dispatch commit before checkout. No version, asset, placement or W6 changes.
+
+**Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
+
+## Findings by front
+
+- **A · Partial.** Kept the near receiver and added one cached 512² R8 district texture covering 256 m. Far sunlight receives 78% of the dual-cascade key, up from 54%, with narrower filtering. Mineral wall feet darken over 0.62 m. The effect is clearest at the palace and market. Some thin posts and the open hillside still lack convincing contact. The edge measurements below do not establish twelve unambiguous visual wins.
+- **B · Partial.** Blended two offset texture scales on mineral walls, widened the derivative normal response, varied mineral value, changed window warmth and varied upper courses with the instance transform. The existing directional BRDF supplies sun and shade. Hawa Mahal uses a separate GLB, so its bays have panel-local occlusion, varied red sandstone, selective screen light and a courtyard foot. The existing roof topology limits silhouette changes. Long blank walls on Tonk Road and repeating Ramganj blocks remain obvious. I would not certify eight clear repetition fixes.
+- **C · Working with limits.** Pedestrian-only paths use streamed transforms and explicit tread heights. The fort has a raised Kota landing beside its ramp. This pass does not traverse arbitrary sloping meshes. Some walkers pause and others turn within one tread. No kites added. Cattle retain the road-margin logic. Tier limits remain 12/24/48. Empty routes allocate no figure batch. In my visual count all eight W6 road views and all nine visitor views show five or more people on the relevant surfaces. Frustum counts include occluded people and are shown separately.
+- **D · Partial.** The existing reflection and lamp irradiance systems now use a steeper Fresnel curve, footprint-filtered golden glints, a concentrated lamp core and occlusion opposite a projected post arm. The golden lake remains quite smooth away from the solar path. See the Jal Mahal golden wide and the Ramganj lane-cross and lane-east night pairs. The night effect varies with lamp type and angle.
+- **E · Repaired.** Inspected the 24 native calibration compositions. The two previously obstructed views now include the surrounding ground and building corner. Tonk Road still has sparse side elevations. The tests passed. Geometry and timing exceptions below remain open.
+
+## Camera log
+
+All tuples are x, z, height above terrain in metres, heading and pitch in degrees. The ledger stores absolute world y. The new cameras are identical on the two builds. The failed Nahargarh trial is excluded from paired statistics.
+
+| Camera | W6 | W7 |
+|---|---|---|
+| Ramganj shop_ne | 2243,1442.2,1.6,45,−18 | 2239,1447,2,42,−9 |
+| Nahargarh shop_palace | −317,547,2.3,322,−6 | Trial −334,541,2.4,67,−6 still cropped the wall. Final palace_landing −342,546,3.2,62,−3 |
+| Hawa Mahal wide | 1396,1476,7,269,5 | 1416,1484,8,261,2 |
+| Ramganj wide | 2228,1484,7.5,0,−6 | 2228,1512,9,0,−6 |
+| Statue Circle wide | 18,3923,7,90,−4 | 4,3923,8,90,−6 |
+| Nahargarh wide | −346,554,7,52,−6 | −366,558,10,64,−7 |
+
+Other calibration poses are unchanged. The four wide setbacks put the principal screen, junction, circle and palace at approximately 49, 56, 49 and 49 m. The three new visitor views use the coordinates in `tools/qa/v023/poses.mjs`.
+
+## Evidence and iteration
+
+The initial browser smoke test exposed a GLSL declaration-order error. Fixed in 353fb61a before accepting any W7 frames. The first Nahargarh repair had 51.3% dark pixels in daylight. Its three FAIL rows are retained. Moving onto the landing reduced that figure to 12.1% in the reference build. The plaza route follows the annulus between the coping and bollards. Texture variation and stronger shadows did not resolve all repeated facades. Verdict FAIL includes unsuccessful reference views and gate misses even when the image itself is usable. Scores describe appearance only.
+
+304 native PNGs in `tools/qa/ledger-v023/w7.jsonl`, 132 FAIL, 146 matched pairs. Calibration advisory mean 4.17, establishing 4.17.
+
+| Run | Slot | Rows | FAIL | Mean /10 |
+|---|---|---|---|---|
+| baseline_v0235 | day | 53 | 28 | 3.38 |
+| baseline_v0235 | golden | 53 | 28 | 3.38 |
+| baseline_v0235 | night | 43 | 22 | 3.44 |
+| iter2 | day | 55 | 14 | 4.18 |
+| iter2 | golden | 55 | 21 | 4.18 |
+| iter2 | night | 45 | 19 | 4.2 |
+
+## Fixed RD 800 performance
+
+All shots use PR 1, 1280×800, seed 0x4a575022, life time 12 s and Chromium 156 via ANGLE / Mesa llvmpipe on two CPU cores. Cold rows use one tick per camera. Warm rows use two untimed ticks then two timed ticks. The cold reference overlapped other QA and builds. Cold times include camera changes, PMREM and shadow updates. Do not infer a speedup from them. Geometry counts are the latest engine HUD sample. Software timings are sensitive to system load, which included evidence processing during parts of both runs. Warm probeRenders counts planar renders over both timed ticks. Medians below use matched rows, with per-pair percentages computed before aggregation. All raw values and pixel deltas are in `research/qa/part6-w7/pairs.csv`.
+
+| Run | Tier | n | Draws | Triangles | ms | Median Δ ms | Geometry >5% | Time outside ±10% |
+|---|---|---|---|---|---|---|---|---|
+| Cold | high | 90 | 72.0 → 77.5 | 717847.0 → 792622.0 | 2701.5 → 1490.5 | -42.2% | 26 | 88 |
+| Cold | potato | 12 | 39.0 → 42.0 | 245870.0 → 264292.0 | 3165.5 → 1713.0 | -37.5% | 2 | 10 |
+| Warm | high | 36 | 75.0 → 75.0 | 789597.0 → 786108.0 | 1817.5 → 1651.0 | -7.1% | 10 | 27 |
+| Warm | potato | 8 | 31.5 → 31.5 | 244189.0 → 243683.0 | 982.0 → 902.0 | -6.5% | 0 | 5 |
+
+**Gate 8 remains open.** 28/102 cold pairs exceed 5% in draws or triangles. The follow-up covers 44 pairs. 10 exceed the geometry limit after warmup. Water reflections can add another scene render. Streaming and shadow refresh can also change totals. The measurements below retain outliers even when one pass may explain them.
+
+| Warm pair | Draws | Tris | ms | Probe passes |
+|---|---|---|---|---|
+| hawa_mahal__establishing__potato__day | 32 → 32 | 131410 → 131410 | 957 → 1168 | 0 → 0 |
+| hawa_mahal__establishing__potato__golden | 34 → 34 | 134772 → 134772 | 1248 → 879 | 0 → 0 |
+| jal_mahal__contact_wall__high__day | 64 → 64 | 192744 → 199724 | 914 → 1058 | 0 → 0 |
+| jal_mahal__contact_wall__high__golden | 66 → 66 | 196106 → 203086 | 1467 → 938 | 0 → 0 |
+| jal_mahal__contact_wall__high__night | 122 → 73 | 754912 → 327530 | 1551 → 1487 | 2 → 1 |
+| jal_mahal__establishing__high__day | 65 → 66 | 463959 → 464103 | 2335 → 1593 | 1 → 0 |
+| jal_mahal__establishing__high__golden | 73 → 74 | 481228 → 481372 | 2013 → 1572 | 0 → 0 |
+| jal_mahal__establishing__high__night | 75 → 76 | 791522 → 791666 | 1842 → 1394 | 1 → 0 |
+| jal_mahal__ghat_walk__high__day | 111 → 68 | 892582 → 463977 | 1647 → 1788 | 1 → 1 |
+| jal_mahal__ghat_walk__high__golden | 73 → 74 | 477378 → 478746 | 1897 → 1519 | 0 → 0 |
+| jal_mahal__ghat_walk__high__night | 75 → 78 | 787672 → 851310 | 2154 → 1446 | 0 → 0 |
+| jal_mahal__promenade__high__day | 72 → 132 | 696850 → 1563698 | 1500 → 1896 | 1 → 1 |
+| jal_mahal__promenade__high__golden | 74 → 74 | 700212 → 1010506 | 2324 → 1675 | 0 → 1 |
+| jal_mahal__promenade__high__night | 137 → 85 | 2080464 → 1236396 | 1773 → 2467 | 1 → 1 |
+| jal_mahal__water_glint__high__day | 67 → 68 | 369168 → 370536 | 2451 → 1355 | 0 → 1 |
+| jal_mahal__water_glint__high__golden | 69 → 70 | 372530 → 684974 | 1601 → 1437 | 0 → 1 |
+| jal_mahal__water_glint__high__night | 71 → 161 | 683606 → 1823912 | 1889 → 2025 | 0 → 2 |
+| ramganj__diagonal_plaza__high__day | 77 → 77 | 850456 → 850456 | 1793 → 2026 | 0 → 0 |
+| ramganj__diagonal_plaza__high__golden | 108 → 84 | 2350342 → 1136644 | 1893 → 2161 | 0 → 0 |
+| ramganj__diagonal_plaza__high__night | 86 → 90 | 1136644 → 1825968 | 1788 → 2248 | 0 → 0 |
+| ramganj__establishing__high__day | 78 → 78 | 844986 → 844986 | 1524 → 2279 | 0 → 0 |
+| ramganj__establishing__high__golden | 86 → 82 | 1620986 → 850848 | 1922 → 1771 | 0 → 0 |
+| ramganj__establishing__high__night | 88 → 89 | 1620986 → 2075218 | 2711 → 2263 | 0 → 0 |
+| ramganj__establishing__potato__day | 48 → 48 | 556134 → 556134 | 1585 → 1351 | 0 → 0 |
+| ramganj__establishing__potato__golden | 50 → 50 | 559496 → 559496 | 912 → 912 | 0 → 0 |
+| ramganj__lane_cross__high__day | 75 → 72 | 1487036 → 718148 | 1925 → 1560 | 0 → 0 |
+| ramganj__lane_cross__high__golden | 78 → 77 | 1491648 → 1861754 | 2658 → 2143 | 0 → 0 |
+| ramganj__lane_cross__high__night | 79 → 87 | 1861754 → 1923008 | 2332 → 2318 | 0 → 0 |
+| ramganj__lane_east__high__day | 77 → 74 | 1483798 → 714910 | 1967 → 1519 | 0 → 0 |
+| ramganj__lane_east__high__golden | 80 → 79 | 1488410 → 1874534 | 1778 → 2094 | 0 → 0 |
+| ramganj__lane_east__high__night | 81 → 81 | 1874534 → 1874534 | 2179 → 2039 | 0 → 0 |
+| ramganj__shop_ne__high__day | 79 → 79 | 1029092 → 780550 | 1503 → 1627 | 0 → 0 |
+| ramganj__shop_ne__high__golden | 84 → 83 | 1036204 → 1034954 | 1531 → 1718 | 0 → 0 |
+| ramganj__shop_ne__high__night | 86 → 89 | 1701674 → 1723776 | 1940 → 2200 | 0 → 0 |
+| statue_circle__establishing__potato__day | 27 → 26 | 243014 → 239438 | 961 → 1032 | 0 → 0 |
+| statue_circle__establishing__potato__golden | 29 → 29 | 246376 → 246376 | 1003 → 892 | 0 → 0 |
+| tonk_road__contact_pier__high__day | 51 → 50 | 560726 → 559476 | 1230 → 1104 | 0 → 0 |
+| tonk_road__contact_pier__high__golden | 56 → 52 | 564308 → 562838 | 1713 → 1227 | 0 → 0 |
+| tonk_road__contact_pier__high__night | 58 → 54 | 564308 → 562838 | 1886 → 1460 | 0 → 0 |
+| tonk_road__establishing__high__day | 59 → 59 | 549100 → 549100 | 1402 → 1265 | 0 → 0 |
+| tonk_road__establishing__high__golden | 61 → 61 | 552462 → 552462 | 1594 → 1701 | 0 → 0 |
+| tonk_road__establishing__high__night | 63 → 63 | 552462 → 552462 | 1392 → 1536 | 0 → 0 |
+| tonk_road__establishing__potato__day | 29 → 29 | 242002 → 242002 | 704 → 691 | 0 → 0 |
+| tonk_road__establishing__potato__golden | 31 → 31 | 245364 → 245364 | 1136 → 726 | 0 → 0 |
+
+## Distance checks
+
+Mean absolute vertical luminance difference over x 256–1023 and y 304–639, in 8-bit levels. The central band includes other edges. A positive delta alone cannot establish contact. Each stem below selects the same file in baseline_v0235 and calibration or iter2. The CSV includes both full paths.
+
+| Establishing pair | Before | After | Δ | Dark % before → after |
+|---|---|---|---|---|
+| hawa_mahal__establishing__high__day | 8.8855 | 9.6929 | 0.8074 | 0.3 → 0.3 |
+| hawa_mahal__establishing__high__golden | 6.3873 | 6.5177 | 0.1304 | 6 → 6.3 |
+| hawa_mahal__establishing__potato__day | 8.7001 | 8.9493 | 0.2492 | 0.3 → 0.3 |
+| hawa_mahal__establishing__potato__golden | 7.9001 | 8.2015 | 0.3014 | 0.2 → 0.3 |
+| nahargarh__establishing__high__day | 6.5038 | 6.72 | 0.2162 | 4.3 → 4.4 |
+| nahargarh__establishing__high__golden | 5.2715 | 5.4338 | 0.1623 | 0.9 → 1.1 |
+| nahargarh__establishing__potato__day | 6.9337 | 7.0982 | 0.1645 | 3 → 3.1 |
+| nahargarh__establishing__potato__golden | 6.2318 | 6.3296 | 0.0978 | 2.6 → 2.6 |
+| ramganj__establishing__high__day | 10.8839 | 11.1341 | 0.2502 | 1.1 → 1.1 |
+| ramganj__establishing__high__golden | 7.267 | 7.0496 | -0.2174 | 9.4 → 11.6 |
+| ramganj__establishing__potato__day | 11.4947 | 11.6325 | 0.1378 | 3.3 → 3.4 |
+| ramganj__establishing__potato__golden | 9.6759 | 9.7475 | 0.0716 | 1.5 → 1.8 |
+| statue_circle__establishing__high__day | 11.9322 | 11.9473 | 0.0151 | 0.4 → 0.8 |
+| statue_circle__establishing__high__golden | 8.3333 | 8.217 | -0.1163 | 2.9 → 2.9 |
+| statue_circle__establishing__potato__day | 13.291 | 13.1591 | -0.1319 | 0.3 → 0.4 |
+| statue_circle__establishing__potato__golden | 11.0365 | 10.8669 | -0.1696 | 0.3 → 0.4 |
+
+I also measured narrower crops at the wall and plinth bases, using the coordinates in `bases.csv`. Contrast increased in 8 of 16 crops. It rose in all four Hawa Mahal crops and fell in all four Statue Circle crops. New walkers occlude parts of the plinth. These are mixed results.
+
+| Local crop | Before | After | Δ |
+|---|---|---|---|
+| hawa_mahal__establishing__high__day | 10.2876 | 11.2914 | 1.0038 |
+| hawa_mahal__establishing__high__golden | 6.668 | 7.1319 | 0.4639 |
+| hawa_mahal__establishing__potato__day | 10.6053 | 10.8095 | 0.2042 |
+| hawa_mahal__establishing__potato__golden | 9.6137 | 9.7668 | 0.1531 |
+| nahargarh__establishing__high__day | 5.3729 | 4.9481 | -0.4248 |
+| nahargarh__establishing__high__golden | 5.639 | 6.0123 | 0.3733 |
+| nahargarh__establishing__potato__day | 6.5873 | 6.0581 | -0.5292 |
+| nahargarh__establishing__potato__golden | 5.7572 | 5.2172 | -0.54 |
+| ramganj__establishing__high__day | 6.3564 | 6.5164 | 0.16 |
+| ramganj__establishing__high__golden | 4.8158 | 4.6745 | -0.1413 |
+| ramganj__establishing__potato__day | 8.8454 | 9.8037 | 0.9583 |
+| ramganj__establishing__potato__golden | 6.7397 | 7.1871 | 0.4474 |
+| statue_circle__establishing__high__day | 22.3737 | 17.9874 | -4.3863 |
+| statue_circle__establishing__high__golden | 17.7833 | 12.7614 | -5.0219 |
+| statue_circle__establishing__potato__day | 21.5291 | 18.9344 | -2.5947 |
+| statue_circle__establishing__potato__golden | 18.2614 | 15.1988 | -3.0626 |
+
+Facade comparisons include Hawa Mahal establishing and badi_chaupar, Ramganj establishing and Nahargarh establishing, each on high in day and golden light. For all pairs serve the checkout root over HTTP and open `tools/qa/v023/w7.html`.
+
+## Street life and spawn counts
+
+Per-camera totals before frustum culling. The last two columns count figures submitted after distance, overlap and frustum filtering.
+
+| Location / pose / slot | Walk | Cycle | Auto | Cow | In view | On decks |
+|---|---|---|---|---|---|---|
+| hawa_mahal__lane_north__high__night | 45 | 2 | 0 | 1 | 16 | 0 |
+| hawa_mahal__lane_south__high__day | 45 | 3 | 0 | 0 | 27 | 0 |
+| hawa_mahal__lane_south__high__golden | 45 | 3 | 0 | 0 | 27 | 0 |
+| hawa_mahal__lane_south__high__night | 45 | 3 | 0 | 0 | 27 | 0 |
+| jal_mahal__visitors__high__day | 48 | 0 | 0 | 0 | 25 | 22 |
+| jal_mahal__visitors__high__golden | 48 | 0 | 0 | 0 | 25 | 22 |
+| jal_mahal__visitors__high__night | 48 | 0 | 0 | 0 | 25 | 22 |
+| nahargarh__visitors__high__day | 46 | 1 | 0 | 1 | 36 | 10 |
+| nahargarh__visitors__high__golden | 46 | 1 | 0 | 1 | 36 | 10 |
+| nahargarh__visitors__high__night | 46 | 1 | 0 | 1 | 36 | 10 |
+| ramganj__lane_cross__high__day | 46 | 1 | 1 | 0 | 13 | 0 |
+| ramganj__lane_cross__high__night | 46 | 1 | 1 | 0 | 13 | 0 |
+| ramganj__lane_east__high__day | 46 | 1 | 0 | 1 | 13 | 0 |
+| ramganj__lane_east__high__golden | 46 | 1 | 0 | 1 | 13 | 0 |
+| statue_circle__visitors__high__day | 45 | 0 | 0 | 3 | 16 | 13 |
+| statue_circle__visitors__high__golden | 45 | 0 | 0 | 3 | 16 | 13 |
+| statue_circle__visitors__high__night | 45 | 0 | 0 | 3 | 16 | 13 |
+
+## Calibration paths
+
+~~~text
+research/qa/part6-w7/calibration/hawa_mahal__establishing__high__golden.png
+research/qa/part6-w7/calibration/hawa_mahal__establishing__high__night.png
+research/qa/part6-w7/calibration/hawa_mahal__shop_screen__high__golden.png
+research/qa/part6-w7/calibration/hawa_mahal__shop_screen__high__night.png
+research/qa/part6-w7/calibration/jal_mahal__contact_wall__high__golden.png
+research/qa/part6-w7/calibration/jal_mahal__contact_wall__high__night.png
+research/qa/part6-w7/calibration/jal_mahal__establishing__high__golden.png
+research/qa/part6-w7/calibration/jal_mahal__establishing__high__night.png
+research/qa/part6-w7/calibration/nahargarh__establishing__high__golden.png
+research/qa/part6-w7/calibration/nahargarh__establishing__high__night.png
+research/qa/part6-w7/calibration/nahargarh__palace_landing__high__golden.png
+research/qa/part6-w7/calibration/nahargarh__palace_landing__high__night.png
+research/qa/part6-w7/calibration/ramganj__establishing__high__golden.png
+research/qa/part6-w7/calibration/ramganj__establishing__high__night.png
+research/qa/part6-w7/calibration/ramganj__shop_ne__high__golden.png
+research/qa/part6-w7/calibration/ramganj__shop_ne__high__night.png
+research/qa/part6-w7/calibration/statue_circle__contact_plinth__high__golden.png
+research/qa/part6-w7/calibration/statue_circle__contact_plinth__high__night.png
+research/qa/part6-w7/calibration/statue_circle__establishing__high__golden.png
+research/qa/part6-w7/calibration/statue_circle__establishing__high__night.png
+research/qa/part6-w7/calibration/tonk_road__contact_pier__high__golden.png
+research/qa/part6-w7/calibration/tonk_road__contact_pier__high__night.png
+research/qa/part6-w7/calibration/tonk_road__establishing__high__golden.png
+research/qa/part6-w7/calibration/tonk_road__establishing__high__night.png
+~~~
+
+## Street-life proof paths
+
+~~~text
+research/qa/part6-w7/streetlife/hawa_mahal__lane_north__high__night.png
+research/qa/part6-w7/streetlife/hawa_mahal__lane_south__high__day.png
+research/qa/part6-w7/streetlife/hawa_mahal__lane_south__high__golden.png
+research/qa/part6-w7/streetlife/hawa_mahal__lane_south__high__night.png
+research/qa/part6-w7/streetlife/jal_mahal__visitors__high__day.png
+research/qa/part6-w7/streetlife/jal_mahal__visitors__high__golden.png
+research/qa/part6-w7/streetlife/jal_mahal__visitors__high__night.png
+research/qa/part6-w7/streetlife/nahargarh__visitors__high__day.png
+research/qa/part6-w7/streetlife/nahargarh__visitors__high__golden.png
+research/qa/part6-w7/streetlife/nahargarh__visitors__high__night.png
+research/qa/part6-w7/streetlife/ramganj__lane_cross__high__day.png
+research/qa/part6-w7/streetlife/ramganj__lane_cross__high__night.png
+research/qa/part6-w7/streetlife/ramganj__lane_east__high__day.png
+research/qa/part6-w7/streetlife/ramganj__lane_east__high__golden.png
+research/qa/part6-w7/streetlife/statue_circle__visitors__high__day.png
+research/qa/part6-w7/streetlife/statue_circle__visitors__high__golden.png
+research/qa/part6-w7/streetlife/statue_circle__visitors__high__night.png
+~~~
+
+## Gate output excerpts
+
+~~~text
+$ npx tsc --noEmit
+(no diagnostics, exit 0)
+$ npm run build
+✓ Running next.config.ts took 353ms
+✓ Compiled successfully in 12.1s
+✓ Generating static pages using 1 worker (5/5) in 719ms
+$ node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5402.268709
+$ node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3724.776402
+$ python3 tools/part2/qa_zones.py --all
+zone z_vibes — Jaipur Ambient Vibes, Shorelines & Wildlife Overlay
+       E  G0: rect must be [x0, y0, x1, y1] numbers (from part2-zones.json)
+       E  G0: replaces.buildings must be true — this is the remake (spec §3)
+       E  G0: chunks must be a non-empty list of "cX_Y" ids
+31 zone(s), 557498 placements — FAIL (3 error(s)), 4153 warning(s)
+$ python3 tools/objects/qa_objects.py
+6598 recipes — PASS (0 errors), 2 warning(s)
+$ npm run zones:index
+[build_zones_index] wrote public/world/part2/zones.json (31 zone(s), 400 chunk(s))
+$ npm run objects:index
+object index -> public/assets/objects/index.json
+$ diff ../index/public/assets/objects/index.json public/assets/objects/index.json
+3c3
+<   "generatedAt": "2026-12-21T09:23:04+00:00",
+---
+>   "generatedAt": "2026-12-20T08:56:23+00:00",
+[v023-capture] DONE captured=102 skipped=0 errors=0
+[v023-capture] DONE captured=3 skipped=0 errors=0
+[v023-capture] DONE captured=111 skipped=0 errors=0
+[v023-capture] DONE captured=36 skipped=0 errors=0
+[v023-capture] DONE captured=36 skipped=0 errors=0
+[v023-capture] DONE captured=8 skipped=0 errors=0
+[v023-capture] DONE captured=8 skipped=0 errors=0
+$ python3 tools/qa/v023/w7.py
+304 verified native PNGs, 24 calibration, 132 FAIL
+~~~
+
+BUG-0072 remains documented. Only z_vibes failed, 30/31 zones passed. Its additive overlay still fails the replacement manifest schema. Both index scripts ran on an isolated copy. zones.json was byte-identical and only the object timestamp changed. No Rust or WASM changes.
+
+
+## Same-machine reproduction
+
+Twelve W7 calibration cameras were repeated with warmup, covering the wide and close shots at Jal Mahal, Ramganj and Tonk Road at golden hour and night. Pearson correlation of 80×50 BOX-filtered 8-bit grayscale images was 0.9992 minimum and 1.0000 median to four decimals. This checks composition on this machine. It does not establish independent reproduction.
+
+## Reproduction
+
+Install Playwright Core outside the project and expose it via NODE_PATH. Start production servers for fa902ff7 and the branch. Use the W7 harness from the branch for both. Set BASE to the relevant server, choose a fresh OUT per run and start Xvfb if needed.
+
+~~~sh
+export MESA=1 LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 WAIT=420
+export SLOT='day|golden|night'
+W7=first MODE=baseline_v0235 node tools/qa/v023/capture.mjs
+W7=1 MODE=baseline_v0235 LOC=nahargarh PRESET=high SHOT='^shop_palace$' node tools/qa/v023/capture.mjs
+W7=withLife MODE=iter2 node tools/qa/v023/capture.mjs
+python3 tools/qa/v023/w7.py
+~~~
+
+Use the same reference OUT for the first two commands, then switch BASE and OUT. For selective ledger replay set `W7=1`, `REPLAY='/calibration/'` or `REPLAY='/streetlife/'` and a fresh OUT. The final command checks the committed PNGs against the W7 ledger. For the warm follow-up use W7=1 BENCH=1 TICKS=2, both builds separately. High uses `LOC='jal_mahal|ramganj|tonk_road'` and `SHOT='establishing|ghat_walk|promenade|contact_wall|water_glint|lane_cross|lane_east|diagonal_plaza|shop_ne|contact_pier'`. Potato uses `LOC='ramganj|statue_circle|tonk_road|hawa_mahal'`, `SLOT='day|golden'` and `SHOT=establishing`. Structural reproduction is for independent review. Moving sky, reflection timing and driver differences can change individual pixels.

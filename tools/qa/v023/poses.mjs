@@ -17,7 +17,8 @@ const fixes = {
 };
 export function buildGrid(options) {
   if (options.replay) {
-    const rows = readFileSync("tools/qa/ledger-v023/ledger.jsonl", "utf8")
+    const ledger = process.env.W7 ? "w7.jsonl" : "ledger.jsonl";
+    const rows = readFileSync("tools/qa/ledger-v023/" + ledger, "utf8")
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line));
