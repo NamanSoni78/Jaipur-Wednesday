@@ -1,7 +1,7 @@
 // Exercise the fallback interpreter with the same indexed buffers as the
 // browser. Node strips TS but does not resolve Next's extensionless imports.
 import { registerHooks } from "node:module";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { finishElevations } from "../../../src/game/objects/elevations.ts";
 const hook = registerHooks({
@@ -20,11 +20,17 @@ hook.deregister();
 const catalog = "public/assets/objects/catalog/",
   world = "public/world/part2/";
 const decode = (p) => JSON.parse(readFileSync(p, "utf8"));
-const counts = new Map();
+const counts = new Map(),
+  districts = new Map();
 for (const zone of readdirSync(world).filter((z) => /^z\d\d$/.test(z))) {
   const dir = world + zone + "/chunks/";
+  const local = new Map();
+  districts.set(zone, local);
   for (const f of readdirSync(dir).filter((f) => /^c\d+_\d+\.json$/.test(f))) {
-    for (const { ref } of decode(dir + f).placements) counts.set(ref, (counts.get(ref) ?? 0) + 1);
+    for (const { ref } of decode(dir + f).placements) {
+      counts.set(ref, (counts.get(ref) ?? 0) + 1);
+      local.set(ref, (local.get(ref) ?? 0) + 1);
+    }
   }
 }
 const summary = [];
@@ -82,4 +88,28 @@ for (let lod = 0; lod < 3; lod++) {
       maxTrianglePct: Math.max(...rows.map((r) => (100 * r.added) / r.initial)),
     }),
   );
+}
+
+// Each row evaluates one detail level for the entire zone. The renderer
+// selects levels per instance. Summing levels would triple-count sites.
+if (process.argv[2]) {
+  const lines = [
+    "zone,lod,eligiblePlacements,plinths,windowSites,addedBays,originalTriangles,addedTriangles",
+  ];
+  for (const [zone, local] of districts)
+    for (const lod of [0, 1, 2]) {
+      const agg = [0, 0, 0, 0, 0, 0];
+      for (const r of summary) {
+        if (r.lod !== lod) continue;
+        const n = local.get(r.id) ?? 0;
+        agg[0] += n;
+        if (r.extended) agg[1] += n;
+        if (r.added > 0) agg[2] += n;
+        agg[3] += (n * r.added) / 4;
+        agg[4] += n * r.initial;
+        agg[5] += n * r.added;
+      }
+      lines.push([zone, lod, ...agg].join(","));
+    }
+  writeFileSync(process.argv[2], lines.join("\n") + "\n");
 }

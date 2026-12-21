@@ -68,6 +68,65 @@ function inspect(zone, chunk, originals) {
     );
   }
 }
+// Horizontal distance from the door pivot to the nearest surviving wall
+// rectangle of the same site. This is a clearance proxy, not a collision
+// test for the carved frame, pillars, stairs or legacy decorative backing.
+const doors = ["zone,chunk,source,beforePanels,afterPanels,afterWithCore"];
+function doorAudit(zone, chunk) {
+  if (!chunk.terraces) return;
+  const groups = new Map();
+  for (const g of chunk.layers[0].groups) {
+    const wall = g.recipeId.startsWith("walls_gates.wall.");
+    if (!wall && !g.recipeId.startsWith("doors.")) continue;
+    const box = recipes.get(g.recipeId).bbox,
+      m = g.matrices;
+    for (let i = 0; i < g.count; i++) {
+      const id = g.sources[i],
+        k = i * 16;
+      if (!chunk.terraces.has(id)) continue;
+      if (!groups.has(id)) groups.set(id, { walls: [] });
+      const site = groups.get(id);
+      if (!wall) {
+        site.door = { m, k };
+        continue;
+      }
+      const sx = Math.hypot(m[k], m[k + 2]);
+      site.walls.push({
+        x: m[k + 12],
+        z: m[k + 14],
+        c: m[k] / sx,
+        s: -m[k + 2] / sx,
+        w: sx * box[0],
+        d: Math.hypot(m[k + 8], m[k + 10]) * box[2],
+      });
+    }
+  }
+  for (const [id, { walls, door }] of groups) {
+    if (!door) continue;
+    const { m, k } = door;
+    const ox = m[k + 12],
+      oz = m[k + 14];
+    const beforeX = originalDoors.get(m)[k + 12],
+      beforeZ = originalDoors.get(m)[k + 14];
+    const distance = (x, z) => (box) => {
+      const dx = x - box.x,
+        dz = z - box.z;
+      return Math.hypot(
+        Math.max(0, Math.abs(dx * box.c - dz * box.s) - box.w / 2),
+        Math.max(0, Math.abs(dx * box.s + dz * box.c) - box.d / 2),
+      );
+    };
+    const core = chunk.terraces.get(id).find((b) => b.finish === "core");
+    const before = Math.min(...walls.map(distance(beforeX, beforeZ)));
+    const after = Math.min(...walls.map(distance(ox, oz)));
+    const supported = Math.min(after, distance(ox, oz)(core));
+    assert.ok(Number.isFinite(before + after + supported));
+    doors.push(
+      [zone, chunk.key, "b" + (id - 1), before.toFixed(4), after.toFixed(4), supported.toFixed(4)].join(","),
+    );
+  }
+}
+const originalDoors = new WeakMap();
 const world = "public/world/part2/",
   zones = {},
   total = {};
@@ -95,14 +154,19 @@ for (const zone of readdirSync(world)
       },
     );
     inspect(zone, chunk, originals);
+    for (const g of chunk.layers[0].groups)
+      if (g.recipeId.startsWith("doors.")) originalDoors.set(g.matrices, g.matrices.slice());
     Object.assign(
       result,
       fitTerraces(chunk, recipes, (x, z) => hf.groundMeshHeightAt(x, z)),
     );
+    doorAudit(zone, chunk);
     for (const [k, v] of Object.entries(result)) stats[k] = (stats[k] ?? 0) + v;
   }
   for (const [k, v] of Object.entries(stats)) total[k] = (total[k] ?? 0) + v;
 }
 assert.equal(total.chunks, 400);
 if (process.argv[2]) writeFileSync(process.argv[2], moves.join("\n") + "\n");
+assert.equal(total.doors, doors.length - 1);
+if (process.argv[3]) writeFileSync(process.argv[3], doors.join("\n") + "\n");
 console.log(JSON.stringify({ total, zones }, null, 2));
