@@ -750,7 +750,7 @@ export async function createEngine(
 
     // W32: elevation-scaled 8 km Aravalli haze (user fog slider ratio preserved)
     const fogUserRatio = LOOK_PRESETS.fogDensity > 0 ? settings.fogDensity / LOOK_PRESETS.fogDensity : 1;
-    const effectiveFogDensity = st.fogDensity * fogUserRatio;
+    const effectiveFogDensity = st.fogDensity * fogUserRatio * 6.5;
     water.setSky(st.sunDir, sky.sun.color, sky.hemi.color, nf);
     water.setFog(st.fogColor, effectiveFogDensity);
 
@@ -1051,6 +1051,7 @@ export async function createEngine(
 
     // post + render
     terrain.updateContact(camera.position.x,camera.position.z);
+    terrain.contact.setLight(sky.state.sunDir,sky.state.nightFactor,sky.state.overcast);
     life.update(camera, dt, sky.state.nightFactor, settings.qualityTier ?? "high", settings.layers.roads);
     renderer.info.reset();
     if (settings.layers.water) {
@@ -1161,7 +1162,7 @@ export async function createEngine(
         streamer.setRenderDistance(next.renderDistance);
       }
       if (next.fogDensity !== prev.fogDensity) {
-        const effective = sky.state.fogDensity * (next.fogDensity / LOOK_PRESETS.fogDensity);
+        const effective = sky.state.fogDensity * (next.fogDensity / LOOK_PRESETS.fogDensity) * 6.5;
         if (scene.fog instanceof THREE.FogExp2) scene.fog.density = effective;
         water.setFog(sky.state.fogColor, effective);
       }

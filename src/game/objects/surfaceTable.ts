@@ -109,6 +109,12 @@ export class SurfaceTable {
       if (/sandstone/.test(texture)) family = paving ? 5 : 1;
       else if (/plaster|limewash/.test(texture)) family = 2;
       else if (/glaz|ceramic/.test(texture)) family = paving ? 4 : 3;
+      if (building && !recipe.id.startsWith("roads.") && !pane && !glass) {
+        // Only walls and shutters receive local paint variation. Address
+        // lane 15 is otherwise used by the dedicated street material.
+        if (family === 1 || family === 2) data[idx+15] = half(shop ? 2 : 1);
+        if (/shutter_slats/.test(texture)) data[idx+15] = half(3);
+      }
       data[idx + 14] = half(family);
       if (pane || glass) {
         data[idx + 4] = half(backing ? 0.36 : 0.15);

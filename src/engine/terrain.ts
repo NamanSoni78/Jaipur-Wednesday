@@ -295,7 +295,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.invalidate(tile);
   }
 
-  readonly contact=new Contact();
+  readonly contact=new Contact(512);
   updateContact(x:number,z:number){
     this.contact.begin(x,z,this.streetRevision,this.tiles.values());
   }

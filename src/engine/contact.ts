@@ -36,13 +36,13 @@ export function footprint(r: RenderRecipe, m: Float32Array, i: number): Foot | u
   return f;
 }
 
-const N = 256,
-  step = 1 / 16;
+const step = 1 / 16;
 export const contactGLSL = `
 uniform highp sampler2D uFeet;
 uniform vec2 uFootOrigin;
+uniform float uFootSpan;
 float groundContact(vec2 xz){
-  vec2 uv=(xz-uFootOrigin)/16.;
+  vec2 uv=(xz-uFootOrigin)/uFootSpan;
   float edge=max(abs(uv.x-.5),abs(uv.y-.5));
   return 1.-.64*texture2D(uFeet,uv).r*(1.-smoothstep(.39,.49,edge));
 }`;
@@ -50,29 +50,40 @@ float groundContact(vec2 xz){
 // A local distance falloff on the actual receiving surface. Cached static
 // mask and moving contacts share one R8 texture on all quality tiers.
 export class Contact {
-  private base = new Uint8Array(N * N);
-  private pixels = new Uint8Array(N * N);
-  private texture = new T.DataTexture(this.pixels, N, N, T.RedFormat);
+  private base: Uint8Array;
+  private pixels: Uint8Array;
+  private texture: T.DataTexture;
+  private half: number;
+  private light = new T.Vector2();
+  private opacity = 0;
   private origin = new T.Vector2();
   private revision = -1;
   private moving = false;
-  constructor() {
+  private readonly N: number;
+  constructor(N = 256) {
+    this.N = N;
+    this.half=N*step/2;
+    this.base=new Uint8Array(N*N);
+    const pixels=new Uint8Array(N*N);
+    this.pixels=pixels;
+    this.texture = new T.DataTexture(pixels,N,N,T.RedFormat);
     this.texture.magFilter = this.texture.minFilter = T.LinearFilter;
   }
   bind(u: Record<string, T.IUniform>) {
+    u.uFootSpan = { value: 2*this.half };
     u.uFeet = { value: this.texture };
     u.uFootOrigin = { value: this.origin };
   }
   begin(x: number, z: number, revision: number, tiles: Iterable<{ feet: Foot[] }>) {
-    const ox = Math.round(x) - 8,
-      oz = Math.round(z) - 8;
+    const ox = Math.round(x) - this.half,
+      oz = Math.round(z) - this.half;
     if (this.origin.x !== ox || this.origin.y !== oz || revision !== this.revision) {
       this.origin.set(ox, oz);
       this.revision = revision;
       this.base.fill(0);
       for (const tile of tiles)
         for (const f of tile.feet) {
-          if (Math.abs(f.x - x) > 9 + f.w + f.d || Math.abs(f.z - z) > 9 + f.w + f.d) continue;
+          if (Math.abs(f.x - x) > this.half+1 + f.w + f.d || Math.abs(f.z - z) > this.half+1 + f.w + f.d) continue;
           this.stamp(this.base, f, 0.48);
         }
       this.moving = true;
@@ -83,8 +94,52 @@ export class Contact {
       this.moving = false;
     }
   }
-  actor(x: number, z: number, yaw: number, walker: boolean) {
-    if (Math.abs(x - this.origin.x - 8) > 9 || Math.abs(z - this.origin.y - 8) > 9) return;
+  // Project simplified silhouettes onto the same receiving surface as
+  // the slab contacts. The sun vector points toward the light source.
+  setLight(sun: T.Vector3, night:number, overcast:number) {
+    this.light.set(-sun.x,-sun.z).multiplyScalar(1/Math.max(.26,sun.y));
+    this.opacity = .83*(1-night)*(1-.82*overcast);
+  }
+  private segment(x:number,z:number,endX:number,endZ:number,radius:number,fade:number){
+    const dx=endX-x,dz=endZ-z;
+    const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/Math.max(.07,radius)));
+    const r=(radius+fade)/step;
+    const N=this.N;
+    for(let k=0;k<=count;k++){
+      const cx=(x-this.origin.x+dx*k/count)/step-.5;
+      const cz=(z-this.origin.y+dz*k/count)/step-.5;
+      for(let j=Math.max(0,Math.ceil(cz-r));j<=Math.min(N-1,cz+r);j++)
+        for(let i=Math.max(0,Math.ceil(cx-r));i<=Math.min(N-1,cx+r);i++){
+          const distance=Math.sqrt((i-cx)**2+(j-cz)**2)*step;
+          const coverage=Math.min(1,Math.max(0,1-(distance-radius)/fade));
+          const index=j*N+i;
+          this.pixels[index]=Math.max(this.pixels[index],255*this.opacity*coverage);
+        }
+    }
+  }
+  actor(x: number, z: number, yaw: number, walker: boolean, travel=0, size=1) {
+    const m=this.half;
+    if (Math.abs(x-this.origin.x-m)>m+1 || Math.abs(z-this.origin.y-m)>m+1) return;
+    if(this.opacity>.03){
+      const dx=this.light.x*size,dz=this.light.y*size;
+      if(walker){
+        const c=Math.cos(yaw),s=Math.sin(yaw);
+        const swing=.68*Math.sin(.4*Math.sin(travel*4.3));
+        for(const side of [-1,1]){
+          const footX=x+side*(.096*c-swing*s),footZ=z-side*(.096*s+swing*c);
+          this.segment(footX,footZ,x+.77*dx+side*.09*c,z+.77*dz-side*.09*s,.073,.10);
+          this.segment(x+1.38*dx+side*.19*c,z+1.38*dz-side*.19*s,
+            x+.9*dx+side*(.21*c+swing*s),z+.9*dz+side*(swing*c-.21*s),.056,.16);
+        }
+        this.segment(x+.66*dx,z+.66*dz,x+1.38*dx,z+1.38*dz,.17,.14);
+        this.segment(x+1.51*dx,z+1.51*dz,x+1.7*dx,z+1.7*dz,.105,.16);
+      }else{
+        for(const a of [-.65,0,.65]){
+          const u=x+a*Math.sin(yaw),v=z+a*Math.cos(yaw);
+          this.segment(u,v,u+1.46*dx,v+1.46*dz,.42,.24);
+        }
+      }
+    }
     this.stamp(
       this.pixels,
       { x, z, c: Math.cos(yaw), s: Math.sin(yaw), w: walker ? 0.12 : 0.43, d: walker ? 0.12 : 0.9, sides: 0 },
@@ -94,6 +149,7 @@ export class Contact {
     this.moving = true;
   }
   private stamp(data: Uint8Array, f: Foot, blur: number) {
+    const N=this.N;
     const x = f.x - this.origin.x,
       z = f.z - this.origin.y,
       r = Math.hypot(f.w, f.d) + blur;

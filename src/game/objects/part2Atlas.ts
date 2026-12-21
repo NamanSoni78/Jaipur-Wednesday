@@ -25,6 +25,41 @@ vec4 sampleLayer(float layer, vec2 uv) {
   return texture(uTexArray, vec3(uv, layer));
 }`;
 
+// Keep the same mineral tint on all the faces of a building. Weather
+// streaks and brush marks use metres in recipe space, independent of UVs.
+const facadeFinish = `
+if(vFinish.x>.5){
+  float seed=vFinish.y;
+  float h=vFacade.y;
+  float lateral=vFacade.x+vFacade.z;
+  float nearWall=1.-smoothstep(30.,95.,length(vViewPosition));
+  if(vFinish.x>2.5){
+    float slat=fract(h*11.5);
+    vec3 enamel=mix(vec3(.41,.61,.58),vec3(.95,.62,.38),seed);
+    diffuseColor.rgb*=enamel*(1.-nearWall*.54*(1.-smoothstep(.035,.19,slat)));
+  }else{
+    vec3 mineral=mix(vec3(.68,.63,.59),vec3(1.21,1.08,.99),seed);
+    mineral*=mix(vec3(.89,1.03,1.09),vec3(1.07,.92,.78),fract(seed*17.));
+    diffuseColor.rgb*=mineral;
+    if(nearWall>.01){
+      float drip=.48+.24*sin(12.*lateral+seed*41.+.5*h)+.16*sin(25.*lateral-.15*h)+.12*sin(63.*lateral);
+      float salt=(1.-smoothstep(.23,1.36,h+.38*drip))*nearWall;
+      float run=smoothstep(.52,.88,drip)*(.07+.08*sin(h*.94+seed*8.));
+      diffuseColor.rgb*=1.-nearWall*run;
+      diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.64,.51,.37),salt);
+      if(vFinish.x>1.5 && vFamily==1.){
+        // Thin limewash bands and hand-painted cusps on bazaar walls.
+        float course=mod(h+.16,3.0);
+        float border=abs(course-2.65);
+        float cusp=length(vec2(fract(lateral*1.6)-.5,(course-2.64)*2.35));
+        float line=min(abs(border-.062),abs(cusp-.46)*.55+step(2.64,course));
+        float paint=1.-smoothstep(.008,.028,line);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.49,.31),paint*nearWall*.57);
+      }
+    }
+  }
+}`;
+
 const TEX_BASE = "/assets/objects/tex";
 
 export type Part2Bucket = "opaque" | "cutout" | "transparent";
@@ -189,6 +224,7 @@ ${styleVertex}
 attribute float aPane;
 flat varying vec3 vPane;
 flat varying float vFamily;
+flat varying vec2 vFinish;
 varying vec3 vFacade;
 ${roadStride ? roadGradeGLSL : ""}
 varying vec4 vPbr;
@@ -200,12 +236,14 @@ varying vec2 vAtlasUv;`,
           "#include <begin_vertex>",
           `#include <begin_vertex>
 vFamily=surface(3).b;
+vFinish=vec2(surface(3).a,0.);
 vPane=vec3(surface(3).r,aPane,surface(3).g);
 vFacade=position;
 #ifdef USE_BATCHING
   vec3 address=fract(batchingMatrix[3].xyz*vec3(.1031,.11369,.13787));
   address+=dot(address,address.yzx+19.19);
-  vPane.y=fract((address.x+address.y)*address.z+aPane);
+  vFinish.y=fract((address.x+address.y)*address.z);
+  vPane.y=fract(vFinish.y+aPane);
 #endif
 ${roadStride ? gradeVertex : ""}`,
         )
@@ -253,6 +291,7 @@ ${lightFieldGLSL}
 ${roadStride ? contactGLSL : ""}
 flat varying vec3 vPane;
 flat varying float vFamily;
+flat varying vec2 vFinish;
 varying vec3 vFacade;
 ${roadStride ? "varying vec4 vRoad; flat varying float vHalfWidth; uniform sampler2D uRoadWear; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
@@ -293,6 +332,7 @@ if (abs(vPbr.z) > 0.5) {
   diffuseColor *= p2Sample;
   p2TexLuma = dot(p2Sample.rgb, vec3(0.299, 0.587, 0.114));
 }
+${roadStride ? "" : facadeFinish}
 float joint = 0.;
 if (vFamily >= 4.) {
   // Four rows of blue ceramic across a 90 cm channel. Filter the joints

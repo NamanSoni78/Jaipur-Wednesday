@@ -15,6 +15,7 @@ export class Figures {
   readonly batch = new T.BatchedMesh(2048, 48000, 160000, this.material);
   private readonly ball = this.add(new T.SphereGeometry(1, 6, 4));
   private readonly body = this.add(new T.CylinderGeometry(0.78, 1, 1, 6));
+  private readonly garment = this.add(new T.CylinderGeometry(.78,1,1,10), undefined, true);
   private readonly box = this.add(new T.BoxGeometry());
   private readonly models = new Map<string, Model>();
   private readonly local = new T.Matrix4();
@@ -33,19 +34,30 @@ export class Figures {
     this.material.onBeforeCompile = (shader) => {
       shader.uniforms.uLifeNight = this.night;
       shader.vertexShader =
-        "attribute vec3 lamp; varying vec3 vLamp;\n" +
-        shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvLamp=lamp;");
+        "attribute vec3 lamp; varying vec3 vLamp; varying vec3 vCloth;\n" +
+        shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvLamp=max(lamp,vec3(0.)); vCloth=vec3(uv,step(lamp.x,-.5));");
       shader.fragmentShader =
-        "uniform float uLifeNight; varying vec3 vLamp;\n" +
-        shader.fragmentShader.replace(
+        "uniform float uLifeNight; varying vec3 vLamp; varying vec3 vCloth;\n" +
+        shader.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
+          if(vCloth.z>.5){
+            vec2 p=vCloth.xy;
+            float detail=1.-smoothstep(6.,23.,length(vViewPosition));
+            float folds=sin(p.x*62.83+.93*sin(p.y*4.6))*.12+.085*sin(p.x*113.1+p.y*2.);
+            float hem=1.-smoothstep(.007,.014,abs(p.y-.066));
+            vec2 motif=fract(p*vec2(14.,9.))-.5;
+            float printDot=1.-smoothstep(.06,.14,length(motif));
+            diffuseColor.rgb*=.91+detail*folds;
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.51,.16),detail*(.72*hem+.33*printDot));
+          }`).replace(
           "#include <emissivemap_fragment>",
           "#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vLamp*uLifeNight;",
         );
     };
   }
 
-  private add(g: T.BufferGeometry, lamp?: T.Color) {
+  private add(g: T.BufferGeometry, lamp?: T.Color, cloth=false) {
     const data = new Float32Array(3 * g.attributes.position.count);
+    if (cloth) data.fill(-1);
     if (lamp) for (let i = 0; i < data.length; i += 3) lamp.toArray(data, i);
     g.setAttribute("lamp", new T.BufferAttribute(data, 3));
     const id = this.batch.addGeometry(g);
@@ -138,7 +150,7 @@ export class Figures {
   draw(kind: Kind, x: number, y: number, z: number, yaw: number, seed: number, travel: number, dist: number) {
     const size = kind === "walker" ? 0.9 + 0.025 * (seed % 8) : 1;
     this.pivot.makeRotationY(yaw).scale(this.scale.setScalar(size)).setPosition(x, y, z);
-    const dye = cloth[seed % cloth.length],
+    const dye = cloth[(seed ^ (seed >> 4)) % cloth.length],
       face = skin[(seed >> 2) % skin.length];
     if (kind !== "walker") {
       const lod = kind === "cow" && dist < 14 ? 0 : dist > 40 ? 2 : 1;
@@ -168,7 +180,7 @@ export class Figures {
     const build = 0.92 + ((seed >> 3) % 5) * 0.04;
     const hair = seed % 5 ? 0x241917 : 0x56453c;
     const trousers = [0x443940, 0x30394d, 0xe7d4b0, 0x40372c][(seed >> 3) % 4];
-    this.limb(this.body, 0, 1.06 + bob, 0, 0.225 * build, 0.82, 0.145, dye);
+    this.limb(this.garment, 0, 1.06 + bob, 0, 0.225 * build, 0.82, 0.145, dye);
     this.limb(this.ball, 0, 1.59 + bob, 0.015, 0.125, 0.16, 0.135, face);
     this.limb(this.ball, 0, 1.69 + bob, -0.01, 0.131, 0.091, 0.139, hair);
     if (close) {
@@ -193,7 +205,7 @@ export class Figures {
       this.put(this.box, trim);
     }
     if (sari) {
-      this.limb(this.body, 0, 0.45, 0, 0.25, 0.77, 0.21, dye);
+      this.limb(this.garment, 0, 0.45, 0, 0.25, 0.77, 0.21, dye);
       this.limb(this.box, -0.15, 1.09, -0.14, 0.14, 0.84, 0.06, trim, 0.12);
     }
     for (const sign of [-1, 1]) {
