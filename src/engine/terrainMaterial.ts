@@ -1,3 +1,4 @@
+import { asphaltGLSL } from "../game/objects/roadWear";
 import { contactGLSL, type Contact } from "./contact";
 import { lightFieldGLSL, type NightField } from "./nightField";
 import * as THREE from "three";
@@ -6,6 +7,7 @@ import * as THREE from "three";
 // wrapping. Near the horizon blend toward the tile centre to avoid bleeding
 // into the empty atlas rows in coarse mip levels.
 const terrainCommon = `
+${asphaltGLSL}
 varying vec4 vTerrain;
 varying vec3 vLandUse;
 uniform highp sampler2D uRoadDistance;
@@ -108,12 +110,12 @@ terrain*=1.-.29*shoulder*(1.-smoothstep(.13,.42,margin))*(1.-asphalt);
 terrain*=.70 + .32*broad + .19*grit*nearField;
 terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 // Continue the street aggregate in world space through joints and bends.
-float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;
-float wear=.88+.17*medium+.09*broad+.21*(grit-.5)*nearField;
-vec3 tar=vec3(.052,.054,.056)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
-terrain=mix(terrain,tar,asphalt);
-float damp=clamp(uRain*(.48+medium*.72+asphalt*.3),0.,1.);
-diffuseColor.rgb*=terrain*(1.-.28*damp);
+vec4 roadSample=texture2D(uRoadWear,world/12.);
+float stoneGrain=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*world/3.7).r;
+float fleck=.6*(roadSample.r-.5)+.4*(stoneGrain-.5);
+vec3 tar=asphaltAt(uRain,0.,1.-smoothstep(14.,65.,viewM),roadSample,fleck);
+float damp=clamp(uRain*(.48+medium*.72),0.,1.);
+diffuseColor.rgb*=mix(terrain*(1.-.28*damp),tar,asphalt);
 `;
 
 export function terrainMaterial(
@@ -124,12 +126,14 @@ export function terrainMaterial(
   roads: THREE.IUniform<number>,
   night: NightField,
   contact: Contact,
+  aggregate: THREE.DataTexture,
   groundLayers?: THREE.CompressedArrayTexture,
 ) {
   const material = prototype.clone();
   if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
   material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v1" : "jw-ground-splat-v1");
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.uRoadWear = { value: aggregate };
     night.bind(shader.uniforms);
     contact.bind(shader.uniforms);
     if (groundLayers) shader.uniforms.uGroundLayers = { value: groundLayers };
@@ -179,7 +183,7 @@ totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(v
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = clamp(mix(.93 - .26*asphalt - .14*medium*asphalt + .05*(broad-.5), .42 - .18*asphalt, damp), .18, .98);`,
+roughnessFactor = mix(mix(.93+.05*(broad-.5),.42,damp),asphaltRoughness(uRain,0.,roadSample.g),asphalt);`,
       )
       .replace(
         "#include <normal_fragment_maps>",
@@ -195,7 +199,7 @@ roughnessFactor = clamp(mix(.93 - .26*asphalt - .14*medium*asphalt + .05*(broad-
   vec3 micro = textureGrad(normalMap,packedUV,uDx*.25,uDy*.25).xyz*2.-1.;
 #endif
   vec3 delta = mat3(viewMatrix)*vec3(micro.x,0.,-micro.y);
-  normal = normalize(normal+delta*(.11+.18*scree+.08*grit+.06*asphalt)*nearField);
+  normal = normalize(normal+delta*(.11+.18*scree+.08*grit)*nearField*(1.-.85*asphalt));
 #endif`,
       );
   };

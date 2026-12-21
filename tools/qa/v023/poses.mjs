@@ -16,6 +16,7 @@ const fixes = {
   statue_circle__contact_plinth: [40.6, 3923, 2, 90, -16],
 };
 export function buildGrid(options) {
+  if (process.env.CORRIDORS) return corridors(options);
   if (options.replay) {
     const ledger = process.env.W7 ? "w7.jsonl" : "ledger.jsonl";
     const rows = readFileSync("tools/qa/ledger-v023/" + ledger, "utf8")
@@ -150,4 +151,29 @@ export function visitorGrid(jobs) {
     }));
     return {...j, shots};
   });
+}
+
+// Follow-up road inspection. Absolute world positions, heights above the DEM.
+function corridors(options) {
+  const routes = {
+    tonk_road: { median: [985,3750,4,172,-7], highway: [1015,3800,22,325,-24], pier: [968,3644,3,166,-5] },
+    west_highway: { crossing: [-1080,3017,3,270,-5], seam: [-1180,3006,13,244,-18] },
+    ramganj: { market: [2228,1494,8,0,-8], corner: [2208,1474,15,42,-22] },
+  };
+  const jobs = [];
+  for (const [location, cameras] of Object.entries(routes)) {
+    if (!new RegExp(options.locFilter || ".").test(location)) continue;
+    const preset = options.presetFilter || "high";
+    const shots = [];
+    for (const slot of ["day","golden","night"]) {
+      if (!new RegExp(options.slotFilter || ".").test(slot)) continue;
+      for (const [pose,[x,z,h,heading,pitch]] of Object.entries(cameras)) {
+        if (!new RegExp(process.env.SHOT || ".").test(pose)) continue;
+        shots.push({location,pose,kind:"street",preset,slot,x,z,y:+(elev(x,z)+h).toFixed(2),heading,pitch,
+          name:[location,pose,preset,slot].join("__"),t:SLOTS[slot]});
+      }
+    }
+    if (shots.length) jobs.push({location,preset,anchor:shots[0],shots});
+  }
+  return jobs;
 }

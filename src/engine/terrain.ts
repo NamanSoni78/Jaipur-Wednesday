@@ -3,7 +3,8 @@ import { Contact, footprint, type Foot } from "./contact";
 import { pedestrianSurfaces, type Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
 import * as THREE from "three";
-import { coverRoadJoints, junctionAprons } from "./roadJoints";
+import { roadWear } from "../game/objects/roadWear";
+import { carriagewayLinks, coverRoadJoints, junctionAprons } from "./roadJoints";
 import { masonry } from "./masonry";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
@@ -23,6 +24,7 @@ interface Tile {
   surface: THREE.Material;
   edge: number;
   feet: Foot[];
+  blockers: Foot[];
   streets: Street[];
   spans: Float64Array;
   pavement: Float64Array;
@@ -64,6 +66,7 @@ export class TerrainSystem {
   private readonly stoneBox = new THREE.BoxGeometry();
   private readonly plaster = new THREE.MeshStandardMaterial({ roughness: 0.91 });
   readonly heights: THREE.DataTexture;
+  readonly aggregate = roadWear();
   readonly rain = { value: 0 };
   readonly roads = { value: 1 };
   readonly overlay: GradeOverlay;
@@ -195,6 +198,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.roads,
       this.night,
       this.contact,
+      this.aggregate,
       this.groundLayers,
     );
     mesh.material = surface;
@@ -206,6 +210,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       surface,
       edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
       feet: [],
+      blockers: [],
       streets: [],
       spans: EMPTY,
       pavement: EMPTY,
@@ -254,10 +259,13 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           for (let k=0; k<entry.matrices.length; k+=16)
             pedestrianSurfaces(tile.streets, recipe.id, entry.matrices, k);
         }
-        if (!slab && layer.layer !== "roads" && tile.edge >= 256) {
-          for(let k=0;k<entry.matrices.length;k+=16){
-            const f=footprint(recipe,entry.matrices,k);
-            if(f)tile.feet.push(f);
+        if (!slab && layer.layer !== "roads") {
+          for (let k = 0; k < entry.matrices.length; k += 16) {
+            const f = footprint(recipe, entry.matrices, k);
+            if (!f) continue;
+            if (tile.edge >= 256) tile.feet.push(f);
+            // Metro piers are intentionally planted in highway medians.
+            if (f.w >= 1 && f.d >= 1 && !recipe.id.includes("viaduct_pier")) tile.blockers.push(f);
           }
         }
         if (!slab && !isRoot(recipe)) continue;
@@ -289,7 +297,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           });
           const dx = x - tile.origin.x,
             dz = z - tile.origin.y;
-          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)
+          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 65)
             fringe.push(x, z, c, s, width, depth);
         }
       }
@@ -363,7 +371,21 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     }
     const n = tile.edge;
     if (length === 0 && tile.mask.image.width === 1) return;
-    const pavement = junctionAprons(coverRoadJoints(boxes));
+    const original = junctionAprons(coverRoadJoints(boxes));
+    const links = carriagewayLinks(boxes, (x, z, r) => {
+      const owner = this.tiles.get(key(Math.floor((x + 4000) / SIDE), Math.floor((z + 4000) / SIDE)));
+      if (!owner) return false;
+      for (const f of owner.blockers) {
+        const dx = x - f.x, dz = z - f.z;
+        if (Math.abs(dx * f.c - dz * f.s) < f.w + r && Math.abs(dx * f.s + dz * f.c) < f.d + r) return true;
+      }
+      return false;
+    });
+    const pavement = links.length ? new Float64Array(original.length + links.length) : original;
+    if (links.length) {
+      pavement.set(original);
+      pavement.set(links, original.length);
+    }
     if (tile.edge === 768) {
       tile.pavement = pavement;
       this.pavementRevision++;
@@ -394,6 +416,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
 
   dispose() {
     this.interior.texture.dispose();
+    this.aggregate.dispose();
     this.contact.dispose();
     for (const tile of this.byGroup.values()) {
       tile.mask.dispose();

@@ -61,3 +61,18 @@ export function roadWear() {
   texture.needsUpdate = true;
   return texture;
 }
+
+// The terrain infill and every slab use the same phase and reflectance.
+// Only lane-relative tyre polishing and kerb dust fade at a crossing.
+export const asphaltGLSL = `
+uniform sampler2D uRoadWear;
+vec3 asphaltAt(float wet, float polish, float detail, vec4 wear, float fleck) {
+  float binder = wear.g-.5;
+  float repair = wear.a;
+  vec3 base = vec3(.061,.065,.072)*(1.+.38*binder+.49*fleck);
+  return base*(1.-.15*polish-.34*repair-.65*wear.b*detail)*(1.-.34*wet);
+}
+float asphaltRoughness(float wet, float polish, float binder) {
+  float dry = .61 + .13*(binder-.5) - .205*polish;
+  return clamp(mix(dry,.255-.09*polish,wet),.16,.78);
+}`;

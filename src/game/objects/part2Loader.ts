@@ -21,6 +21,8 @@ import { objectLibrary } from "./library";
 import type { Lod } from "./interpreter";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
+import { carriagewayLinks } from "../../engine/roadJoints";
+import { alignFrontages } from "./frontage";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
 import { roadGrid } from "./roadGrid";
@@ -1588,6 +1590,8 @@ export class Part2Loader {
     let sum = 0;
     for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
     this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
+    const field = this.terrain?.field;
+    if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.packed?.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);

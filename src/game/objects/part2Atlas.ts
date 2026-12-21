@@ -1,4 +1,4 @@
-import { roadWear } from "./roadWear";
+import { asphaltGLSL } from "./roadWear";
 import { contactGLSL } from "@/engine/contact";
 import { lightFieldGLSL } from "@/engine/nightField";
 /** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
@@ -180,7 +180,6 @@ export class Part2TextureArray {
     }
   }
 
-  private wear?: THREE.DataTexture;
   roadMaterial(stride: 1 | 2) {
     if (!this.terrain) return this.materials.opaque;
     let material = this.streets.get(stride);
@@ -223,7 +222,7 @@ export class Part2TextureArray {
         shader.uniforms.uInteriorSpan = { value: interior.span };
         shader.uniforms.uGroundGrid = { value: this.terrain.heights };
         shader.uniforms.uGroundStride = { value: roadStride };
-        shader.uniforms.uRoadWear = { value: (this.wear ??= roadWear()) };
+        shader.uniforms.uRoadWear = { value: this.terrain.aggregate };
         shader.uniforms.uRoadWet = this.terrain.rain;
       }
       shader.uniforms.uTexArray = { value: texArray };
@@ -308,7 +307,8 @@ flat varying vec3 vPane;
 flat varying float vFamily;
 flat varying vec2 vFinish;
 varying vec3 vFacade;
-${roadStride ? "varying float vCrossing; varying vec4 vRoad; flat varying float vHalfWidth; uniform sampler2D uRoadWear; uniform float uRoadWet;" : ""}
+${roadStride ? asphaltGLSL : ""}
+${roadStride ? "varying float vCrossing; varying vec4 vRoad; flat varying float vHalfWidth; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
@@ -338,7 +338,7 @@ ${roadStride ? "" : `if (vFinish.x < -.5) {
 #if NUM_DIR_LIGHT_SHADOWS == 0
   p2BaseAO *= mix(.84, 1., smoothstep(0., .16, p2H));
 #endif
-${roadStride ? "if (vRoad.w > .5) p2BaseAO = .72 * groundContact(vRoad.xy);" : ""}
+${roadStride ? "if (vRoad.w > .5) p2BaseAO = groundContact(vRoad.xy);" : ""}
 if (vPane.x < 0.5) {
   diffuseColor.rgb *= p2BaseAO * (0.93 + 0.12 * p2Wear);
 }`,
@@ -347,7 +347,7 @@ if (vPane.x < 0.5) {
           "#include <map_fragment>",
           `#include <map_fragment>
 float p2TexLuma = -1.0;
-if (abs(vPbr.z) > 0.5) {
+if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5))" : ""}) {
   vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
   vec4 p2Sample;
   ${roadStride ? "" : `if (vFamily == 1. || vFamily == 2.) {
@@ -401,7 +401,7 @@ if (vPane.x > .5) {
 } else {
   roughnessFactor = clamp(p2BaseRough + (p2Wear - 0.5) * 0.14 + (1.0 - p2BaseAO) * 0.10, 0.38, 0.98);
 }
-${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor-.21*trackPolish,.27-.1*trackPolish,uRoadWet);" : ""}`,
+${roadStride ? "if (isAsphalt) roughnessFactor = asphaltRoughness(uRoadWet,trackPolish,roadVariation); else if (vRoad.w>3.5 && vRoad.w<4.5) roughnessFactor=mix(.48,.24,uRoadWet);" : ""}`,
         )
         .replace(
           "#include <metalnessmap_fragment>",
@@ -742,7 +742,7 @@ varying vec2 vAtlasUv;`,
     this.freeLayers.length = 0;
     this.pending.length = 0;
     if (!this.packed?.arrays) this.texture.dispose();
-    this.wear?.dispose();
+
     this.styles.texture.dispose();
     for (const road of this.streets.values()) road.dispose();
     this.streets.clear();
