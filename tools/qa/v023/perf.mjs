@@ -10,6 +10,7 @@ const cases = [
   ["latest/warm_before", ["latest/warm_after"]],
   ["roadbench/warm_before", ["roadbench/warm_after"]],
   ["repeat/warm_before", ["repeat/warm_after"]],
+  ["bench12/warm_before", ["bench12/warm_after"]],
 ];
 const signature = ({ location, pose, slot, preset }) => [location, pose, preset, slot].join("__");
 let failed = false;
