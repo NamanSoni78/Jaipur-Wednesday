@@ -104,12 +104,29 @@ def verify():
         with extra.open() as f:
             checks = list(csv.DictReader(f))
         assert len(checks) == 62
-        assert {p["after"] for p in checks} == {r["path"] for r in rows if r["phase"]=="iter4"}
+        assert {p["after"] for p in checks} == {r["path"] for r in rows if r["phase"]=="iter4" and r["location"]!="ward15"}
         for pair in checks:
             b, a = (lookup[pair[k]] for k in ("before", "after"))
             assert b["phase"]=="iter2" and a["phase"]=="iter4"
             assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks"))
             for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    buildings = root/"buildings.csv"
+    if buildings.exists():
+        with buildings.open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(checks) == 33
+        assert {p["after"] for p in checks} == {
+            r["path"] for r in rows if r["phase"]=="iter7" or
+            (r["phase"]=="iter6" and r["location"]!="ward15")
+        }
+        for pair in checks:
+            b, a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]=="iter4" and a["phase"] in ("iter6","iter7")
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Before"]) == b[field]
+                assert float(pair[field+"After"]) == a[field]
                 assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaipur Wednesday · W7 comparison</title>
 <style>
 body{font:16px system-ui;background:#191821;color:#fff;margin:auto;max-width:1280px}
@@ -10,12 +11,19 @@ img{position:absolute;width:100%;inset:0}
 #after{clip-path:inset(0 0 0 var(--split,50%))}
 input{width:95%;display:block;margin:1rem auto}
 button,select{font:inherit;color:inherit;padding:.45rem;background:#343141;border:1px solid #847f9b}
+#pair{max-width:100%}
+#split{accent-color:#ffbd77}
+#divider{position:absolute;inset:0 auto 0 var(--split,50%);width:2px;background:white;pointer-events:none}
+main{touch-action:pan-y;cursor:ew-resize;user-select:none}
+img{pointer-events:none}
+#versions{color:#ffbd77}
 p{padding:0 1rem;font-variant-numeric:tabular-nums}
 </style>
 <header><strong>Jaipur · W7</strong><button id="prev">Previous</button><select id="pair" aria-label="Camera pair"></select><button id="next">Next</button> <span id="versions"></span></header>
-<main><img id="before" alt="Baseline"><img id="after" alt="Iteration 3"></main>
+<main><img id="before" alt="Baseline"><img id="after" alt="Updated view"><span id="divider"></span></main>
 <input id="split" type="range" value="50" aria-label="Baseline fraction">
 <p id="metrics">Loading matched views…</p>
+<p id="review"></p>
 <script type="module">
 const el=id=>document.getElementById(id);
 const data=await fetch("../ledger-v023/w7.jsonl");
@@ -23,14 +31,19 @@ const rows=(await data.text()).trim().split("\n").map(line=>JSON.parse(line));
 const key=r=>[r.location,r.pose,r.preset,r.slot,r.warmup].join(" / ");
 const base=new Map(rows.filter(r=>r.phase==="baseline_v0235").map(r=>[key(r),r]));
 const previous=new Map(rows.filter(r=>r.phase==="iter2").map(r=>[key(r),r]));
-const pairs=[...rows.filter(r=>r.phase==="iter4"&&previous.has(key(r))),
+const road=new Map(rows.filter(r=>r.phase==="iter4").map(r=>[key(r),r]));
+const building=r=>r.phase==="iter7"||(r.phase==="iter6"&&r.location!=="ward15");
+const priority=r=>r.location==="ward15" ? (r.pose==="roofscape"&&r.slot==="day"?0:1) : 2;
+const pairs=[...rows.filter(r=>building(r)&&road.has(key(r))).sort((a,b)=>priority(a)-priority(b)),
+             ...rows.filter(r=>r.phase==="iter4"&&previous.has(key(r))),
              ...rows.filter(r=>r.phase==="iter2"&&base.has(key(r)))];
 const menu=el("pair");
-for(const r of pairs) menu.add(new Option(r.phase+" / "+key(r)+" warmup ticks"));
+for(const r of pairs) menu.add(new Option([building(r)?"Buildings":r.phase==="iter4"?"Roads":"W7",r.location,r.pose,r.slot,r.preset,r.warmup?"warm":"cold"].join(" · ")));
 function show(offset=0){
  menu.selectedIndex=(menu.selectedIndex+offset+pairs.length)%pairs.length;
- const r=pairs[menu.selectedIndex], b=(r.phase==="iter4"?previous:base).get(key(r));
- el("versions").textContent=r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
+ const r=pairs[menu.selectedIndex], b=(building(r)?road:r.phase==="iter4"?previous:base).get(key(r));
+ el("versions").textContent=building(r)?"Left · fb02748e    Right · building pass":r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
+ el("review").textContent=r.verdict+" · "+r.what_was_wrong+" — "+r.fix_applied;
  el("before").src="../../../"+b.path;
  el("after").src="../../../"+r.path;
  el("metrics").textContent=["edge","darkPct","draws","tris","renderMs"].map(k=>k+" "+b[k]+" → "+r[k]).join("   ·   ");
@@ -38,7 +51,16 @@ function show(offset=0){
 menu.onchange=()=>show();
 el("prev").onclick=()=>show(-1);
 el("next").onclick=()=>show(1);
-el("split").oninput=e=>el("after").style.setProperty("--split",e.target.value+"%");
+const stage=document.querySelector("main");
+const split=el("split");
+split.oninput=()=>stage.style.setProperty("--split",split.value+"%");
+function compare(e){
+ const rect=stage.getBoundingClientRect();
+ split.value=100*(e.clientX-rect.left)/rect.width;
+ split.oninput();
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);compare(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))compare(e)};
 show();
 </script>
 </html>
