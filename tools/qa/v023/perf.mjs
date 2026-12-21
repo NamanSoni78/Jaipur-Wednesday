@@ -8,6 +8,8 @@ const cases = [
   ["before", ["textiles", "final"]],
   ["warm_before", ["warm_after"]],
   ["latest/warm_before", ["latest/warm_after"]],
+  ["roadbench/warm_before", ["roadbench/warm_after"]],
+  ["repeat/warm_before", ["repeat/warm_after"]],
 ];
 const signature = ({ location, pose, slot, preset }) => [location, pose, preset, slot].join("__");
 let failed = false;
@@ -59,7 +61,7 @@ for (const [control, runs] of cases) {
     }
   }
   assert.ok(paired > 0 && potato > 0);
-  if (control.includes("warm")) assert.equal(paired, 6);
+  if (control.includes("warm")) assert.equal(paired, control.startsWith("repeat/") ? 3 : 6);
   console.log(control, "matched", paired, "geometry over", geometry, "potato outside ±10%", time, "of", potato);
   failed ||= Boolean(geometry || time);
 }

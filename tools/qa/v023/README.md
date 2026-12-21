@@ -35,3 +35,5 @@ Run `node tools/qa/v023/perf.mjs` to compare the recorded single-tick and warmed
 ### Road pass
 
 Reproduce the updated proof from a production build with `MODE=iter10 REPLAY='/(calibration|streetlife)/' OUT=tools/qa/ledger-v023/frames/replay node tools/qa/v023/capture.mjs`. For the recorded load order, use two invocations against fresh pages, streetlife first and calibration second. The road experiments follow commit `8da2dd55`. The new street comparisons use `textiles` at that commit and `roads10` at the latest revision. Their earlier frames remain at the same filenames under `research/qa/part6-w6/streetlife` in that Git revision. The CSV and original performance battery retain their named historical runs.
+
+To generate the standalone before/after slider, run `python3 tools/qa/v023/compare.py ../Jaipur-roads.html` from a checkout with commit `8da2dd55` available. Each PNG is embedded unmodified after checking its hash, pose and capture settings against the ledger.

@@ -4,7 +4,30 @@
 
 Based on `03d3eda2` (V0.23.4). The branch targets main. No asset recipes, placements, Rust, package versions or historical audit files changed.
 
-The engineering checks still have three failures. The old audit lacks source images, G0 rejects a live overlay, and the latest potato timing median increased 40.4%. Independent evaluation of the material triads and street scene quality is pending.
+The engineering checks still have three failures. The old audit lacks source images, G0 rejects a live overlay, and performance exceeded budget on several poses. Independent evaluation of the material triads and street scene quality is pending.
+
+
+## Road revision
+
+In the first pass at `841e08dc` the street still ended in a dark rectangle at Ramganj. Hawa Mahal walkers stood on the painted lane line. The second pass at `72d9765a` extended the terrain mask between compatible facing ends and moved walkers to the paved shoulder along eligible two-lane roads. The main changes are visible in [Ramganj before](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/8da2dd55/research/qa/part6-w6/streetlife/ramganj__lane_east__high__day.png) and [after](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/ramganj__lane_east__high__day.png), and [Hawa Mahal before](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/8da2dd55/research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__day.png) and [after](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w6/research/qa/part6-w6/streetlife/hawa_mahal__lane_south__high__day.png).
+
+At grade, the roadway now sits about 5 cm above the terrain instead of 12 cm. Kerbs and markings follow the same displacement. Raised decks keep their original profile. One deterministic 512² texture packs aggregate, binder variation, crack lines and patches. Mipmaps suppress fine marks at distance. Lane position controls tyre wear and roughness. The pavement has a sandstone border and a darker gutter.
+
+The underlay changes appearance only. It creates no vehicle routes or new placements. It can miss isolated ends or bridge unrelated nearby ends. A kerb still extends into the Ramganj crossing, the road surface has a seam by the diagonal approach and bare slopes remain visible. The shoulder selection uses road width and recipe type. It cannot account for every vendor, parked vehicle or pedestrian obstacle.
+
+These single-frame comparisons use high, RD 800, PR 1 at matching cameras. They compare the **pre-road branch** to the road revision. The separate warmed runs below compare against the original main build. The east-facing day sample exceeds the geometry threshold. Streaming variability is substantial, so the differences cannot be attributed to shader cost alone.
+
+| View | Draws | Triangles | ms/frame |
+|---|---|---|---|
+| hawa_mahal lane_north night | 73 → 72 | 950500 → 658826 | 1412 → 2451 |
+| hawa_mahal lane_south day | 81 → 62 | 1122452 → 890336 | 1932 → 2906 |
+| hawa_mahal lane_south golden | 86 → 64 | 1139426 → 893698 | 2086 → 1737 |
+| hawa_mahal lane_south night | 88 → 66 | 1139426 → 893698 | 2308 → 1561 |
+| ramganj lane_cross day | 74 → 74 | 1485498 → 1485498 | 1123 → 3134 |
+| ramganj lane_cross night | 87 → 78 | 1922720 → 1488860 | 1626 → 2367 |
+| ramganj lane_east day | 72 → 76 | 712122 → 1482260 | 1031 → 1832 |
+| ramganj lane_east golden | 86 → 78 | 1546626 → 1485622 | 2030 → 1988 |
+
 
 ## Contact shadows
 
@@ -40,7 +63,7 @@ In Ramganj, the first iteration left opaque-looking panes and a nearly uniform n
 
 A single Three.js batch draws walkers, existing decorated cycle rickshaws, canopy e-rickshaws and standing zebu cows. Road spans come from resident terrain tiles. Candidate selection uses a 150 m radius, a denser bazaar distribution, varied pace and size, jointed knees and elbows inside 18 m, a low-detail walker beyond 43 m the full cattle mesh within 14 m and recipe LOD2 beyond 40 m. Vehicles travel at 11.2 or 16.6 km/h with rolling axles and authored lamp emissives. Crossings use short spans without simulated vehicle routes. Life is skipped for an empty local road set. The camera and tile revision check remains.
 
-I counted at least five visible agents in each of the eight selected street frames. Independent confirmation is pending. The abrupt ends of road segments are particularly visible at Ramganj. The simulation has local turnarounds, no routing through the full city and no right-of-way model. Overlap suppression may cause pop-in. Walkers follow the curb on the road side, sometimes walking in a traffic lane. Buildings, parked vehicles and discontinuous road geometry are not a navigation mesh.
+I counted at least five visible agents in each of the eight selected street frames. Independent confirmation is pending. The abrupt ends of road segments are particularly visible at Ramganj. The simulation has local turnarounds, no routing through the full city and no right-of-way model. Overlap suppression may cause pop-in. Walkers take the shoulder on two-lane 6–8 m road sections. They sometimes walk in traffic on narrow roads. Buildings, parked vehicles and discontinuous road geometry are not a navigation mesh.
 
 Schedule at the six wide cameras from the authored slab audit, shown as walkers / cycle / electric / cow. See `research/qa/part6-w6/spawns.json`. Loaded tiles, frustum clipping, overlap suppression and the camera position change visible counts. Ledger life data is diagnostic only.
 
@@ -74,13 +97,13 @@ The committed v022 grid has six locations × nine poses. All 54 were visually sc
 
 ## Evidence and performance
 
-The ledger keeps the original failures through eight iterations. The last update switches cows within 14 m to their full authored mesh. All four Tonk Road images were recaptured after that update. The other 28 proofs and the last timing run use the preceding glazing and walker revision. The tiles and iron garden tests were captured before the shop and gait changes. Early captures exposed water-only contact poses, camera clipping and sparse life. Later runs exposed the additional Hawa screen collision, a possible shop gap and incorrect lane handedness. Some placement defects remain. PASS means usable for the particular check, not a merge recommendation.
+The ledger keeps the original failures through ten iterations. All 32 proofs were recaptured on the road revision. The preceding capture sets and the measurements from the original branch review remain in the ledger. Repeated identical images count once toward the minimum. The tiles and iron garden tests were captured before the shop and gait changes. Early captures exposed water-only contact poses, camera clipping and sparse life. Later runs exposed the additional Hawa screen collision, a possible shop gap and incorrect lane handedness. Some placement defects remain. PASS means usable for the particular check, not a merge recommendation.
 
-**454 rows**, 434 distinct images, 156 FAIL. Scores include failures and are advisory.
+**512 rows**, 486 distinct images, 173 FAIL. Scores include failures and are advisory.
 
 | Phase | Day mean (n) | Golden mean (n) | Night mean (n) |
 |---|---|---|---|
-| baseline_v0234 | 3.26 (96) | 3.27 (30) | — |
+| baseline_v0234 | 3.28 (105) | 3.27 (30) | — |
 | iter1 | 3.50 (9) | — | — |
 | iter2 | 3.92 (30) | 3.94 (24) | 3.94 (24) |
 | iter3 | 3.23 (39) | 3.80 (37) | 3.68 (25) |
@@ -89,10 +112,12 @@ The ledger keeps the original failures through eight iterations. The last update
 | iter6 | 3.82 (11) | 3.82 (11) | 3.82 (11) |
 | iter7 | 4.03 (20) | 3.92 (24) | 3.97 (19) |
 | iter8 | — | 4.00 (2) | 4.00 (2) |
+| iter9 | 3.50 (3) | 3.25 (2) | 3.67 (3) |
+| iter10 | 4.12 (12) | 4.04 (14) | 4.07 (15) |
 
 All captures use RD 800, PR 1, a 1280×800 viewport and a seeded browser. Life is sampled at 12 s. The first nine Jal Mahal pose screens used SwiftShader with asynchronous timing and are excluded from all comparisons. Matched comparisons used Chromium with Mesa llvmpipe on two CPU cores. I verified the original 66 source and configuration files against the Git objects at 03d3eda2. The baseline server used a production Webpack build and the final server used the production Turbopack build.
 
-The raw single-tick measurements include streaming, shadow updates and shader compilation. Some early runs also shared CPU time with the zone audit. Per-pose deltas can exceed budget even if the median is within it. The rows below include all single-tick pairs. The CSV identifies the after run for each pose. Ramganj shops and street views use the latest pass where available. Other pairs retain earlier measurements. Draws, triangles and milliseconds are medians. The last column counts pairs exceeding +5% in draws or triangles.
+The raw single-tick measurements include streaming, shadow updates and shader compilation. Some early runs also shared CPU time with the zone audit. Per-pose deltas can exceed budget even if the median is within it. The rows below include all single-tick pairs. The CSV identifies the after run for each pose. These historical pairs predate the road pass. The new matched timing run for the roads is shown below. Draws, triangles and milliseconds are medians. The last column counts pairs exceeding +5% in draws or triangles.
 
 | Preset | n | Draws | Triangles | ms | Over 5% |
 |---|---|---|---|---|---|
@@ -116,7 +141,7 @@ Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four time
 
 0/6 warmed views exceeded the geometry limit. Median potato time change across the three matched views was +8.9%. 1/3 were outside ±10%.
 
-### Latest revision
+### Glazing and walker revision
 
 Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four timed ticks, including GPU synchronization. No zone QA running.
 
@@ -131,6 +156,35 @@ Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four time
 
 0/6 warmed views exceeded the geometry limit. Median potato time change across the three matched views was +40.4%. 3/3 were outside ±10%.
 
+The first potato baseline overlapped local evidence packaging. Its 865 ms sample may be inflated. Use the isolated repeat below to assess the potato budget.
+
+### Road and shoulder revision
+
+Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four timed ticks, including GPU synchronization. No zone QA running.
+
+|Preset|Pose|Draws|Triangles|ms/frame|Δ ms %|
+|---|---|---|---|---|---|
+|high|establishing|71 → 72|741126 → 742602|967 → 1009|+4.3%|
+|potato|establishing|41 → 41|493802 → 493802|865 → 406|-53.1%|
+|high|lane_cross|74 → 75|1479104 → 1486748|1569 → 1156|-26.3%|
+|potato|lane_cross|49 → 45|542808 → 491238|593 → 610|+2.9%|
+|high|shop_ne|81 → 79|758488 → 758960|1044 → 854|-18.2%|
+|potato|shop_ne|51 → 50|344372 → 342208|546 → 533|-2.4%|
+
+0/6 warmed views exceeded the geometry limit. Median potato time change across the three matched views was -2.4%. 1/3 were outside ±10%.
+
+### Road revision on potato, isolated repeat
+
+Ramganj day, PR 1 and RD 800. Two warmup ticks followed by the mean of four timed ticks, including GPU synchronization. No zone QA running.
+
+|Preset|Pose|Draws|Triangles|ms/frame|Δ ms %|
+|---|---|---|---|---|---|
+|potato|establishing|41 → 41|493802 → 493802|552 → 520|-5.8%|
+|potato|lane_cross|53 → 45|556372 → 491238|468 → 585|+25.0%|
+|potato|shop_ne|50 → 50|343122 → 342208|454 → 434|-4.4%|
+
+0/3 warmed views exceeded the geometry limit. Median potato time change across the three matched views was -4.4%. 1/3 were outside ±10%.
+
 
 ## Gate excerpts
 
@@ -139,9 +193,9 @@ npx tsc --noEmit
 exit=0 (no diagnostics)
 
 npm run build
-✓ Compiled successfully in 1965ms
-  Finished TypeScript in 3.2s ...
-✓ Generating static pages using 1 worker (5/5) in 212ms
+✓ Compiled successfully in 577ms
+  Finished TypeScript in 4.9s ...
+✓ Generating static pages using 1 worker (5/5) in 200ms
 exit=0
 
 node --experimental-strip-types --test tools/qa/v021/*.test.mjs
@@ -152,18 +206,18 @@ node --experimental-strip-types --test tools/qa/v021/*.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3847.887381
+ℹ duration_ms 3091.354988
 exit=0
 
 node --experimental-strip-types --test tools/qa/v023/*.test.mjs
-ℹ tests 6
+ℹ tests 12
 ℹ suites 0
-ℹ pass 6
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 790.846587
+ℹ duration_ms 1110.267789
 exit=0
 
 node tools/qa/v022/audit_ledger.mjs tools/qa/ledger-v022/ledger.jsonl
@@ -212,10 +266,12 @@ node tools/qa/v023/perf.mjs
 before matched 42 geometry over 12 potato outside ±10% 21 of 24
 warm_before matched 6 geometry over 0 potato outside ±10% 1 of 3
 latest/warm_before matched 6 geometry over 0 potato outside ±10% 3 of 3
+roadbench/warm_before matched 6 geometry over 0 potato outside ±10% 1 of 3
+repeat/warm_before matched 3 geometry over 0 potato outside ±10% 1 of 3
 exit=1
 
 CAPTURE_ROOT=../scratch node tools/qa/v023/verify.mjs
-baseline_v0234 day 96 rows 52 FAIL 3.26 mean
+baseline_v0234 day 105 rows 61 FAIL 3.28 mean
 baseline_v0234 golden 30 rows 30 FAIL 3.27 mean
 iter1 day 9 rows 6 FAIL 3.50 mean
 iter2 day 30 rows 4 FAIL 3.92 mean
@@ -235,14 +291,20 @@ iter7 night 19 rows 1 FAIL 3.97 mean
 iter7 day 20 rows 2 FAIL 4.03 mean
 iter8 golden 2 rows 0 FAIL 4.00 mean
 iter8 night 2 rows 0 FAIL 4.00 mean
-454 rows, 434 distinct hashes, 454 PNG hashes checked
+iter9 night 3 rows 2 FAIL 3.67 mean
+iter9 day 3 rows 2 FAIL 3.50 mean
+iter9 golden 2 rows 2 FAIL 3.25 mean
+iter10 golden 14 rows 0 FAIL 4.04 mean
+iter10 night 15 rows 0 FAIL 4.07 mean
+iter10 day 12 rows 2 FAIL 4.13 mean
+512 rows, 486 distinct hashes, 512 PNG hashes checked
 ```
 
-The v021 suite and the new suite passed. The object catalog passed with two warnings. The zone gate passed 30 of 31 zones and failed only on the live overlay. The legacy validator failed because all 446 referenced PNGs are absent. The base tree contains only `ledger.jsonl` in the v022 ledger folder. No historical hashes were changed. Zone indexing produced no diff. The only object index change was generatedAt and was restored.
+For the road update I reran TypeScript, production build, v021, v023, captures, timing and ledger verification. Legacy audit, zone, object and indexing outputs above come from the preceding run on the same unchanged datasets. The v021 suite and the new suite passed. The object catalog passed with two warnings. The zone gate passed 30 of 31 zones and failed only on the live overlay. The legacy validator failed because all 446 referenced PNGs are absent. The base tree contains only `ledger.jsonl` in the v022 ledger folder. No historical hashes were changed. Zone indexing produced no diff. The only object index change was generatedAt and was restored.
 
 ## Committed PNGs
 
-The textile and walker revision is at `4d6327cb` and the cattle update at `838e74d8`. Use `node tools/qa/v023/verify.mjs` to validate the ledger and the native PNG hashes. Replay instructions are in `tools/qa/v023/README.md`.
+The textile and walker revision is at `4d6327cb`, the cattle update at `838e74d8`, and the road revision at `72d9765a`. Use `node tools/qa/v023/verify.mjs` to validate the ledger and the native PNG hashes. Replay instructions are in `tools/qa/v023/README.md`.
 
 ### Calibration
 
