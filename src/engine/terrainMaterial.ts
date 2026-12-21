@@ -74,7 +74,7 @@ vec3 grass=terrainTile(vec2(3.,0.),world*.132);
 vec3 leaves=terrainTile(vec2(1.,1.),turn*world*.24);
 
 float roadMetres=(texture2D(uRoadDistance,(world-uTerrainOrigin)/400.).r*255.-128.)*.03125;
-float asphalt=smoothstep(-.28,.06,roadMetres)*uRoadsEnabled;
+float asphalt=smoothstep(-.60+.42*grit,.08,roadMetres)*uRoadsEnabled;
 float shoulder=smoothstep(-3.5+.85*medium,-.52,roadMetres)*uRoadsEnabled;
 float outcrop=smoothstep(83.,164.,vTerrain.y);
 float scree=smoothstep(.027,.16,slope + .048*(medium-.5)+outcrop*(.025+.14*(broad-.5)));
@@ -98,7 +98,7 @@ terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 // Continue the street aggregate in world space through joints and bends.
 float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;
 float wear=.88+.17*medium+.09*broad+.21*(grit-.5)*nearField;
-vec3 tar=vec3(.054,.059,.064)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
+vec3 tar=vec3(.052,.054,.056)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
 terrain=mix(terrain,tar,asphalt);
 float damp=clamp(uRain*(.48+medium*.72+asphalt*.3),0.,1.);
 diffuseColor.rgb*=terrain*(1.-.28*damp);

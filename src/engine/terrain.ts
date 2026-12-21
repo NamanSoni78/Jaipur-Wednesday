@@ -2,7 +2,7 @@ import { Contact, footprint, type Foot } from "./contact";
 import type { Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
 import * as THREE from "three";
-import { coverRoadJoints } from "./roadJoints";
+import { coverRoadJoints, junctionAprons } from "./roadJoints";
 import { masonry } from "./masonry";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
@@ -275,7 +275,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           // floor nor be pulled down by the road vertex shader.
           if (Math.abs(y - this.field.heightAt(x, z)) > 1.25) continue;
           spans.push(x, z, c, s, width, depth);
-          tile.streets.push({x,z,c,s,width,length:depth,lift:slab[1]*m[a+5]});
+          tile.streets.push({x,z,c,s,width,length:depth,lift:Math.min(.048,slab[1])*m[a+5]+.003});
           const dx = x - tile.origin.x,
             dz = z - tile.origin.y;
           if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)
@@ -349,7 +349,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     }
     const n = tile.edge;
     if (length === 0 && tile.mask.image.width === 1) return;
-    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, coverRoadJoints(boxes));
+    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, junctionAprons(coverRoadJoints(boxes)));
     if (tile.mask.image.width !== n) tile.mask.dispose();
     tile.mask.image = { width: n, height: n, data };
     tile.mask.needsUpdate = true;

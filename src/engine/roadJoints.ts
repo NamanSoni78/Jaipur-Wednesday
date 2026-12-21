@@ -62,3 +62,63 @@ export function coverRoadJoints(boxes: Float64Array): Float64Array {
   }
   return filled;
 }
+
+// Fill a short approach up to a confirmed cross street or a change of
+// carriageway width. This is a terrain underlay only. Never add a lane,
+// kerb, centre stripe or traffic route through an inferred intersection.
+export function junctionAprons(boxes: Float64Array) {
+  const cells = new Map<number, number[]>();
+  const key = (x: number, z: number) => Math.floor(x / 32) * 1024 + Math.floor(z / 32);
+  for (let i = 0; i < boxes.length; i += 6) {
+    const k = key(boxes[i], boxes[i + 1]);
+    if (!cells.has(k)) cells.set(k, []);
+    cells.get(k)!.push(i);
+  }
+  const additions: number[] = [];
+  for (let i = 0; i < boxes.length; i += 6) {
+    const width = boxes[i + 4],
+      half = boxes[i + 5] / 2;
+    if (width < 3 || width > 9 || half > 12) continue;
+    for (const sign of [-1, 1]) {
+      const c = sign * boxes[i + 2],
+        s = sign * boxes[i + 3];
+      const x = boxes[i] + s * half,
+        z = boxes[i + 1] + c * half;
+      const k = key(x, z);
+      let stop = Infinity,
+        apron = width;
+      for (let u = -1; u <= 1; u++)
+        for (let v = -1; v <= 1; v++) {
+          const near = cells.get(k + u * 1024 + v);
+          if (!near) continue;
+          for (const j of near) {
+            if (i === j) continue;
+            const dx = boxes[j] - x,
+              dz = boxes[j + 1] - z;
+            const along = dx * s + dz * c,
+              across = dx * c - dz * s;
+            const w = boxes[j + 4],
+              h = boxes[j + 5] / 2;
+            if (along <= 0 || w < 3 || h > 12) continue;
+            const dot = Math.abs(c * boxes[j + 2] + s * boxes[j + 3]);
+            const crossing = dot < 0.37 && Math.abs(across) < h - 0.3;
+            const taper =
+              dot > 0.964 && Math.abs(across) < 1.3 && Math.min(width, w) > 0.62 * Math.max(width, w);
+            if (!crossing && !taper) continue;
+            const gap = along - (crossing ? w * 0.5 : h);
+            if (gap > 5.5 || gap > stop) continue;
+            const span = crossing ? width : Math.min(width, w);
+            apron = gap === stop ? Math.min(apron, span) : span;
+            stop = gap;
+          }
+        }
+      if (stop > 0.18 && Number.isFinite(stop))
+        additions.push(x + s * stop * 0.5, z + c * stop * 0.5, c, s, apron, stop + 0.64);
+    }
+  }
+  if (!additions.length) return boxes;
+  const out = new Float64Array(boxes.length + additions.length);
+  out.set(boxes);
+  out.set(additions, boxes.length);
+  return out;
+}

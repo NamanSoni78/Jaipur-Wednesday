@@ -1,3 +1,4 @@
+import { roadWear } from "./roadWear";
 import { contactGLSL } from "@/engine/contact";
 import { lightFieldGLSL } from "@/engine/nightField";
 /** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
@@ -134,6 +135,7 @@ export class Part2TextureArray {
     }
   }
 
+  private wear?: THREE.DataTexture;
   roadMaterial(stride: 1 | 2) {
     if (!this.terrain) return this.materials.opaque;
     let material = this.streets.get(stride);
@@ -172,6 +174,7 @@ export class Part2TextureArray {
         this.terrain.contact.bind(shader.uniforms);
         shader.uniforms.uGroundGrid = { value: this.terrain.heights };
         shader.uniforms.uGroundStride = { value: roadStride };
+        shader.uniforms.uRoadWear = { value: (this.wear ??= roadWear()) };
         shader.uniforms.uRoadWet = this.terrain.rain;
       }
       shader.uniforms.uTexArray = { value: texArray };
@@ -251,7 +254,7 @@ ${roadStride ? contactGLSL : ""}
 flat varying vec3 vPane;
 flat varying float vFamily;
 varying vec3 vFacade;
-${roadStride ? "varying vec4 vRoad; uniform float uRoadWet;" : ""}
+${roadStride ? "varying vec4 vRoad; flat varying float vHalfWidth; uniform sampler2D uRoadWear; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
@@ -329,7 +332,7 @@ if (vPane.x > .5) {
 } else {
   roughnessFactor = clamp(p2BaseRough + (p2Wear - 0.5) * 0.14 + (1.0 - p2BaseAO) * 0.10, 0.38, 0.98);
 }
-${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor,.24,uRoadWet);" : ""}`,
+${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor-.21*trackPolish,.27-.1*trackPolish,uRoadWet);" : ""}`,
         )
         .replace(
           "#include <metalnessmap_fragment>",
@@ -669,6 +672,7 @@ varying vec2 vAtlasUv;`,
     this.freeLayers.length = 0;
     this.pending.length = 0;
     if (!this.packed?.arrays) this.texture.dispose();
+    this.wear?.dispose();
     this.styles.texture.dispose();
     for (const road of this.streets.values()) road.dispose();
     this.streets.clear();
