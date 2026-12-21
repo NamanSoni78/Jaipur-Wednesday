@@ -88,6 +88,7 @@ export function buildGrid(options) {
       }
     }
   }
+  if (process.env.VISITORS) return visitorGrid(jobs);
   return process.env.W7 ? w7Grid(jobs) : jobs;
 }
 
@@ -122,4 +123,19 @@ function w7Grid(jobs) {
     }
   }
   return jobs.filter(j => j.shots.length);
+}
+const visitors = {
+  statue_circle: [36,3932,4,51,-11],
+  nahargarh: [-352,544,3.6,73,-10],
+  jal_mahal: [2180,-2209,4.4,154,-10],
+};
+export function visitorGrid(jobs) {
+  return jobs.filter(j => j.preset === "high" && visitors[j.location]).map(j => {
+    const [x,z,h,heading,pitch] = visitors[j.location];
+    const shots = j.shots.filter(s => s.pose === "establishing").map(s => ({
+      ...s,x,z,y:+(elev(x,z)+h).toFixed(2),heading,pitch,
+      kind:"street",pose:"visitors",name:s.name.replace("establishing","visitors")
+    }));
+    return {...j, shots};
+  });
 }

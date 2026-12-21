@@ -347,7 +347,7 @@ if (abs(vPbr.z) > 0.5) {
   ${roadStride ? "" : `if (vFamily == 1. || vFamily == 2.) {
     vec2 shift = fract(vFinish.y*vec2(17.13,39.71));
     vec2 uvA = atlasCoord + shift;
-    float patchMix = smoothstep(.22,.79,p2Wear);
+    float patchMix = smoothstep(-.8,.8,sin(dot(vFacade,vec3(.73,.52,.86))+shift.x*6.28));
     p2Sample = mix(sampleLayer(vPbr.z,uvA),sampleLayer(vPbr.z,uvA*1.21+.43),patchMix);
     p2Sample.rgb *= mix(vec3(.71,.65,.61),vec3(1.23,1.15,1.06),vFinish.y);
   } else`}
