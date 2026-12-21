@@ -4,6 +4,26 @@
 
 ---
 
+## [V0.23.5] 2026-12-21 — Session 15: PART 6 — ENGINE ITERATION 2 (W6) REVIEWED, MERGED BELOW BAR; ITERATION 3 DISPATCHED (no tag)
+
+**Goal:** review + audit PR #131 (plan6/w6, GPT ASTRA 6.3, engine iteration 2 "MAKE IT VISIBLE": contact-shadow receiving mask, material response pass, ambient street-life system, at-grade road/junction revisions, 39-pose audit, BUG-0071-hardened evidence law), decide the merge, keep the ladder honest.
+
+### Independent audit (orchestrator, BUG-0071 law — never trust pasted gate output)
+- **Gates re-run on my own clone:** tsc 0 errors; build PASS; v021 15/15; v023 16/16 (new suite incl. life/roads tests); objects 6,598/0 errors; zones:qa --all 31 zones, 557,498 placements, 3 errors = z_vibes G0 only (pre-existing BUG-0072, zero regression vs main); zones/objects index zero content drift (generatedAt only); v022 ledger audit still FAIL (pre-existing BUG-0071 debt — w1's 446 PNGs never existed in-repo, not fixable inside w6 scope).
+- **Evidence law 100% satisfied — first in the fleet:** 616 ledger rows, 196 FAIL rows all with what_was_wrong+fix_applied; 32/32 committed PNGs (24 calibration + 8 streetlife) sha256-match the ledger, all exactly 1280x800 IHDR-asserted; **reproduction proof: 3 calibration poses re-captured on my independent rig (fresh clone, SwiftShader, 0 page errors) — structural correlation 1.000 vs committed frames, mean-L delta <= 0.2.** No cherry-picking, no fabrication. This is the standing evidence standard.
+- **Orchestrator VLM audit (glm-5.3 vision, GTA-6 rubric, 24/24 calibration frames):** mean **3.00/10** — BELOW the 5.5 merge bar. Sub-scores: lighting 4.12, **contact shadows 2.38** (worst), materials 2.75, geometry 2.62, street-life-in-view 2.04. Street-life gate **PASS 8/8** (>=5 believable agents, zero hard fails). Camera-in-geometry candidates: ramganj shop_ne night, nahargarh shop_palace golden (both close-wall poses, honestly pre-documented by the agent).
+- Agent self-score 4.2 vs my 3.0 — honest spread, no BUG-0061/0066/0071-class inflation.
+
+### Decision
+**Merged on owner authority (recorded here): V0.23.5, NO tag, Phase-1 re-shoot gate (tag v0.24) stays CLOSED.** Rationale: the branch is a strict, verified improvement over V0.23.4 (measurable contact darkening at shop bases — potato golden dark% 25.6 -> 51.65; at-grade road continuity; a real 8/8 street-life system; honest 4.2 self-expectation vs w1's inflated 8.1). All engineering gates green, scope law clean (66 files, zero violations). Rejecting verified gate-green work because the visual bar is unmet would discard real progress — but the bar's actual job is gating the Phase-1 fleet spend, and that gate holds. Audit record: PR #131 comment (issuecomment-7906584485).
+
+### Honest verdict (1:1 GTA-6 bar)
+Iteration 2 moved the CLOSE-RANGE experience (shop contact strips, junction kerbs, lane life) but the **WIDE shot — the GTA-6 first impression — is still ~3/10: no grounding at wall bases in establishing views, flat placeholder facades with visible tiling, billboard-box mid-distance, empty plazas/ghats (life only spawns on roads), flat water, night lamps with no direction.** BUG-0073/0074 filed. Iteration 3 (plan6-w7, "MAKE IT READ AT DISTANCE") dispatched to a fresh ASTRA 6.3 instance targeting exactly these fronts; merge bar stays 5.5 and v0.24/Phase-1 opens only when it is met.
+
+### Bugs (see Bugfix.md)
+- **BUG-0073 (high):** contact shadows don't read beyond ~32 m — receiving mask is camera-local; establishing views show zero grounding.
+- **BUG-0074 (med):** mid-distance facades/materials read flat (placeholder blocks, tiling, repeated frontage).
+
 ## [V0.23.0 → V0.23.4] 2026-12-20 — Session 14: PART 6 WAVE — ENGINE FIDELITY ITERATION 1 + 4 PHASE-0 SWEEPS MERGED, tag `v0.23` (V0.22 -> V0.23)
 
 **Goal:** review + merge the recovered Part-6 fleet (5 Gemini agents, PRs #126–#130): the engine Fidelity Pass (w1, critical path) plus the four territory Phase-0 full-res sweeps (w2–w5); tag `v0.23` to open the Phase-1 gate; keep the honesty law enforced at every step.
