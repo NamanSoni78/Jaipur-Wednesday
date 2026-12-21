@@ -28,8 +28,8 @@ def capture(meta, review):
     phase = d["phase"]
     assert d["pageErrors"] == 0 and d["pr"] == 1 and d["rd"] == 800
     assert d["size"] == [1280,800] and d["name"] == meta.stem
-    dest = phase
-    if phase == "iter2" and d["preset"] == "high":
+    dest = ("warm_" if d["warmup"] else "")+phase
+    if dest == "iter2" and d["preset"] == "high":
         if d["slot"] in ("golden","night") and d["kind"] in ("wide","contact"):
             dest = "calibration"
         if d["pose"] == "visitors" or (old_life / (meta.stem+".png")).exists():
@@ -42,14 +42,14 @@ def capture(meta, review):
     if not target.exists():
         shutil.copyfile(png,target)
     assert hashlib.sha256(target.read_bytes()).hexdigest() == digest
-    key = phase+"/"+d["name"]
+    key = ("warm_" if d["warmup"] else "")+phase+"/"+d["name"]
     score, verdict, issue, fix = review[key]
     return dict(path=str(target),location=d["location"],pose=d["pose"],kind=d["kind"],
                 slot=d["slot"],preset=d["preset"],phase=phase,camera=[d[k] for k in ("x","y","z","heading","pitch")],
                 rd=800,pr=1,pageErrors=0,sha256=digest,size=d["size"],bytes=target.stat().st_size,
                 score_self=score,verdict=verdict,what_was_wrong=issue,fix_applied=fix,
                 draws=d["drawCalls"],tris=d["triangles"],renderMs=d["renderMsPerFrame"],
-                life=d["life"],darkPct=d["metrics"]["darkPct"],edge=measure(target))
+                life=d["life"],warmup=d["warmup"],ticks=d["ticks"],probeRenders=d.get("probeRenders"),darkPct=d["metrics"]["darkPct"],edge=measure(target))
 
 
 def package():
@@ -58,13 +58,13 @@ def package():
             for meta in sorted(Path(directory).glob("*__*.json"))]
     assert len(rows) == len(review)
     ledger.write_text("".join(json.dumps(r,separators=(",",":"))+"\n" for r in rows))
-    base = {Path(r["path"]).name:r for r in rows if r["phase"]=="baseline_v0235"}
+    base = {(Path(r["path"]).name,r["warmup"]):r for r in rows if r["phase"]=="baseline_v0235"}
     with (root/"pairs.csv").open("w",newline="") as f:
         out = csv.writer(f,lineterminator="\n")
         fields = ["edge","darkPct","draws","tris","renderMs"]
         out.writerow(["before","after"]+[k+s for k in fields for s in ("Before","After","Delta")])
         for r in rows:
-            b = base.get(Path(r["path"]).name)
+            b = base.get((Path(r["path"]).name,r["warmup"]))
             if not b or r["phase"]!="iter2":
                 continue
             assert all(r[k]==b[k] for k in ("camera","preset","slot","location","rd","pr"))

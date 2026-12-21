@@ -291,6 +291,9 @@ async function runJob(job) {
       }
       // Bench mode separates the shadow/PMREM refresh from steady frames.
       if (env.BENCH) await tick(page, 2);
+      const probeBefore = env.BENCH
+        ? await page.evaluate(() => window.__jwSky.getState().planar?.renders)
+        : undefined;
       const t0 = Date.now();
       const nTicks = TICKS;
       await tick(page, nTicks);
@@ -330,6 +333,7 @@ async function runJob(job) {
         metrics,
         renderMsPerFrame: renderMs,
         warmup: env.BENCH ? 2 : 0,
+        probeRenders: probeBefore === undefined ? undefined : tele.sky.planar.renders - probeBefore,
         ticks: TICKS,
         drawCalls: tele.stats?.drawCalls ?? null,
         triangles: tele.stats?.triangles ?? null,

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Jaipur Wednesday · W7 comparison</title>
+<style>
+body{font:16px system-ui;background:#191821;color:#fff;margin:auto;max-width:1280px}
+header{display:flex;align-items:center;gap:1rem;padding:1rem;flex-wrap:wrap}
+main{position:relative;aspect-ratio:1.6;background:#080710}
+img{position:absolute;width:100%;inset:0}
+#after{clip-path:inset(0 0 0 var(--split,50%))}
+input{width:95%;display:block;margin:1rem auto}
+button,select{font:inherit;color:inherit;padding:.45rem;background:#343141;border:1px solid #847f9b}
+p{padding:0 1rem;font-variant-numeric:tabular-nums}
+</style>
+<header><strong>Jaipur · W7</strong><button id="prev">Previous</button><select id="pair" aria-label="Camera pair"></select><button id="next">Next</button> Left · fa902ff7 &nbsp; Right · W7</header>
+<main><img id="before" alt="Baseline"><img id="after" alt="Iteration 3"></main>
+<input id="split" type="range" value="50" aria-label="Baseline fraction">
+<p id="metrics">Loading matched views…</p>
+<script type="module">
+const el=id=>document.getElementById(id);
+const data=await fetch("../ledger-v023/w7.jsonl");
+const rows=(await data.text()).trim().split("\n").map(line=>JSON.parse(line));
+const key=r=>[r.location,r.pose,r.preset,r.slot,r.warmup].join(" / ");
+const base=new Map(rows.filter(r=>r.phase==="baseline_v0235").map(r=>[key(r),r]));
+const pairs=rows.filter(r=>r.phase==="iter2"&&base.has(key(r)));
+const menu=el("pair");
+for(const r of pairs) menu.add(new Option(key(r)+" warmup ticks"));
+function show(offset=0){
+ menu.selectedIndex=(menu.selectedIndex+offset+pairs.length)%pairs.length;
+ const r=pairs[menu.selectedIndex], b=base.get(key(r));
+ el("before").src="../../../"+b.path;
+ el("after").src="../../../"+r.path;
+ el("metrics").textContent=["edge","darkPct","draws","tris","renderMs"].map(k=>k+" "+b[k]+" → "+r[k]).join("   ·   ");
+}
+menu.onchange=()=>show();
+el("prev").onclick=()=>show(-1);
+el("next").onclick=()=>show(1);
+el("split").oninput=e=>el("after").style.setProperty("--split",e.target.value+"%");
+show();
+</script>
+</html>
