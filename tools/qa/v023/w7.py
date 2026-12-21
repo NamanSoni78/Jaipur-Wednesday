@@ -1,0 +1,97 @@
+"""Package native capture.mjs runs with explicit image review and matched telemetry."""
+import csv
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageStat
+
+root = Path("research/qa/part6-w7")
+ledger = Path("tools/qa/ledger-v023/w7.jsonl")
+old_life = Path("research/qa/part6-w6/streetlife")
+
+
+def measure(path):
+    with Image.open(path) as im:
+        assert im.format == "PNG" and im.size == (1280, 800)
+        # Average vertical luminance jump in the middle 60% of width,
+        # between 38% and 80% of height. Includes clutter and water.
+        gray = im.convert("L")
+        edge = ImageChops.difference(gray.crop((256,304,1024,640)), gray.crop((256,305,1024,641)))
+        return round(ImageStat.Stat(edge).mean[0], 4)
+
+
+def capture(meta, review):
+    d = json.loads(meta.read_text())
+    phase = d["phase"]
+    assert d["pageErrors"] == 0 and d["pr"] == 1 and d["rd"] == 800
+    assert d["size"] == [1280,800] and d["name"] == meta.stem
+    dest = phase
+    if phase == "iter2" and d["preset"] == "high":
+        if d["slot"] in ("golden","night") and d["kind"] in ("wide","contact"):
+            dest = "calibration"
+        if d["pose"] == "visitors" or (old_life / (meta.stem+".png")).exists():
+            dest = "streetlife"
+    png = meta.with_suffix(".png")
+    target = root / dest / png.name
+    target.parent.mkdir(parents=True,exist_ok=True)
+    digest = hashlib.sha256(png.read_bytes()).hexdigest()
+    assert digest == d["sha256"]
+    if not target.exists():
+        shutil.copyfile(png,target)
+    assert hashlib.sha256(target.read_bytes()).hexdigest() == digest
+    key = phase+"/"+d["name"]
+    score, verdict, issue, fix = review[key]
+    return dict(path=str(target),location=d["location"],pose=d["pose"],kind=d["kind"],
+                slot=d["slot"],preset=d["preset"],phase=phase,camera=[d[k] for k in ("x","y","z","heading","pitch")],
+                rd=800,pr=1,pageErrors=0,sha256=digest,size=d["size"],bytes=target.stat().st_size,
+                score_self=score,verdict=verdict,what_was_wrong=issue,fix_applied=fix,
+                draws=d["drawCalls"],tris=d["triangles"],renderMs=d["renderMsPerFrame"],
+                life=d["life"],darkPct=d["metrics"]["darkPct"],edge=measure(target))
+
+
+def package():
+    review = json.loads(Path(sys.argv[1]).read_text())
+    rows = [capture(meta,review) for directory in sys.argv[2:]
+            for meta in sorted(Path(directory).glob("*__*.json"))]
+    assert len(rows) == len(review)
+    ledger.write_text("".join(json.dumps(r,separators=(",",":"))+"\n" for r in rows))
+    base = {Path(r["path"]).name:r for r in rows if r["phase"]=="baseline_v0235"}
+    with (root/"pairs.csv").open("w",newline="") as f:
+        out = csv.writer(f,lineterminator="\n")
+        fields = ["edge","darkPct","draws","tris","renderMs"]
+        out.writerow(["before","after"]+[k+s for k in fields for s in ("Before","After","Delta")])
+        for r in rows:
+            b = base.get(Path(r["path"]).name)
+            if not b or r["phase"]!="iter2":
+                continue
+            assert all(r[k]==b[k] for k in ("camera","preset","slot","location","rd","pr"))
+            out.writerow([b["path"],r["path"]]+[v for k in fields for v in (b[k],r[k],round(r[k]-b[k],4))])
+
+
+def verify():
+    rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+    paths = set()
+    calibration = set()
+    for r in rows:
+        p = Path(r["path"])
+        assert p not in paths and p.is_relative_to(root)
+        paths.add(p)
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == r["sha256"]
+        assert p.stat().st_size == r["bytes"] and measure(p) == r["edge"]
+        assert r["rd"] == 800 and r["pr"] == 1 and r["pageErrors"] == 0
+        if p.parent.name=="calibration":
+            calibration.add((r["location"],r["slot"],r["kind"]))
+    assert len(calibration)==24 and len(paths)>=200
+    assert paths == set(root.rglob("*.png"))
+    fails = sum(r["verdict"]=="FAIL" for r in rows)
+    assert fails>=10
+    print(f"{len(paths)} verified native PNGs, {len(calibration)} calibration, {fails} FAIL")
+
+
+if __name__ == "__main__":
+    if len(sys.argv)>1:
+        package()
+    verify()
