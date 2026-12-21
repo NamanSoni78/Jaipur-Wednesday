@@ -6,6 +6,7 @@ export interface Street {
   width: number;
   length: number;
   lift: number;
+  shoulder?: boolean;
 }
 export type Kind = "walker" | "cycle" | "auto" | "cow";
 export interface Agent {
@@ -100,12 +101,16 @@ export function locate(a: Agent, time: number) {
   const phase = (((offset + span / 2 + time * speed) % (2 * span)) + 2 * span) % (2 * span);
   const dir = phase < span ? 1 : -1;
   const along = Math.min(phase, 2 * span - phase) - span / 2;
-  const verge = r.width / 2 - 0.42;
+  // A busy two-lane frontage has a paved strip beyond the raised
+  // kerb. Keep variable clearance from the edge and leave crossings free.
+  const onFootpath = kind === "walker" && r.shoulder && !a.cross;
+  const verge = r.width / 2 + (onFootpath ? .67 + (a.seed % 5) * .091 : -.42);
   // Left-hand traffic. Turn around over the last metre at a dead end.
   const turn = Math.min(1, (span / 2 - Math.abs(along)) / 1.3);
   const lane = vehicle ? dir * r.width * 0.22 * turn : side * verge;
   const lateral = a.cross ? lane * Math.max(-1, Math.min(1, along / verge)) : lane;
   return {
+    lift: onFootpath ? 0 : r.lift,
     x: r.x + r.s * along + r.c * lateral,
     z: r.z + r.c * along - r.s * lateral,
     yaw:

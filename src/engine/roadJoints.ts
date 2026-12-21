@@ -85,6 +85,10 @@ export function junctionAprons(boxes: Float64Array) {
       const x = boxes[i] + s * half,
         z = boxes[i + 1] + c * half;
       const k = key(x, z);
+      let reach = Infinity,
+        turn = -1,
+        turnX = 0,
+        turnZ = 0;
       let stop = Infinity,
         apron = width;
       for (let u = -1; u <= 1; u++)
@@ -101,6 +105,29 @@ export function junctionAprons(boxes: Float64Array) {
               h = boxes[j + 5] / 2;
             if (along <= 0 || w < 3 || h > 12) continue;
             const dot = Math.abs(c * boxes[j + 2] + s * boxes[j + 3]);
+            // A pair of facing ends around a bend, as at Ramganj. Require
+            // both tangents to point into the gap. A perpendicular near
+            // miss or an adjacent parallel road is not a turn.
+            if (dot > 0.28 && dot < 0.92 && w <= 9) {
+              const dc = boxes[j + 2],
+                ds = boxes[j + 3];
+              const dir = Math.sign(dx * ds + dz * dc);
+              const tx = dx - dir * ds * h,
+                tz = dz - dir * dc * h;
+              const d = Math.hypot(tx, tz);
+              if (
+                d > 0.5 &&
+                d < 10.5 &&
+                d < reach &&
+                tx * s + tz * c > 0.65 * d &&
+                dir * (tx * ds + tz * dc) > 0.65 * d
+              ) {
+                reach = d;
+                turn = j;
+                turnX = tx;
+                turnZ = tz;
+              }
+            }
             const crossing = dot < 0.37 && Math.abs(across) < h - 0.3;
             const taper =
               dot > 0.964 && Math.abs(across) < 1.3 && Math.min(width, w) > 0.62 * Math.max(width, w);
@@ -112,6 +139,10 @@ export function junctionAprons(boxes: Float64Array) {
             stop = gap;
           }
         }
+      if (turn >= 0 && !Number.isFinite(stop)) {
+        const span = Math.min(width, boxes[turn + 4]);
+        additions.push(x + turnX * 0.5, z + turnZ * 0.5, turnZ / reach, turnX / reach, span, reach + 1.1);
+      }
       if (stop > 0.18 && Number.isFinite(stop))
         additions.push(x + s * stop * 0.5, z + c * stop * 0.5, c, s, apron, stop + 0.64);
     }

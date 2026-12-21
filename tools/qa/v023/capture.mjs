@@ -31,7 +31,7 @@ const { chromium } = playwright;
 
 const env = process.env;
 const BASE = env.BASE || "http://127.0.0.1:3155";
-const MODE = env.MODE || "iter7"; // audit | baseline_v0234 | iterN | triads | iron
+const MODE = env.MODE || "iter10"; // audit | baseline_v0234 | iterN | triads | iron
 const OUT = env.OUT || "tools/qa/ledger-v023/frames/" + (env.RUN || MODE);
 const WIDTH = 1280;
 const HEIGHT = 800;

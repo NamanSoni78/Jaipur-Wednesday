@@ -5,5 +5,5 @@ export BENCH=1 TICKS=4 SLOT=day LOC=ramganj SHOT='^(establishing|shop_ne|lane_cr
 for PRESET in potato high; do
   export PRESET
   BASE="${BEFORE:-http://127.0.0.1:3155}" OUT="${ROOT:-tools/qa/ledger-v023/frames}/warm_before" MODE=baseline_v0234 node tools/qa/v023/capture.mjs
-  BASE="${AFTER:-http://127.0.0.1:3158}" OUT="${ROOT:-tools/qa/ledger-v023/frames}/warm_after" MODE=iter7 node tools/qa/v023/capture.mjs
+  BASE="${AFTER:-http://127.0.0.1:3158}" OUT="${ROOT:-tools/qa/ledger-v023/frames}/warm_after" MODE=iter10 node tools/qa/v023/capture.mjs
 done

@@ -275,7 +275,11 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           // floor nor be pulled down by the road vertex shader.
           if (Math.abs(y - this.field.heightAt(x, z)) > 1.25) continue;
           spans.push(x, z, c, s, width, depth);
-          tile.streets.push({x,z,c,s,width,length:depth,lift:Math.min(.048,slab[1])*m[a+5]+.003});
+          tile.streets.push({
+            x, z, c, s, width, length: depth,
+            lift: Math.min(.048, slab[1]) * m[a+5] + .003,
+            shoulder: width >= 6 && width <= 8 && recipe.id.startsWith("roads.seg.2l_"),
+          });
           const dx = x - tile.origin.x,
             dz = z - tile.origin.y;
           if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)

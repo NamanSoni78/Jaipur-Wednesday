@@ -74,7 +74,7 @@ export class AmbientLife {
         }
       }
       if (overlap) continue;
-      const ground = this.terrain.field.groundMeshHeightAt(pos.x, pos.z) + a.street.lift + 0.006;
+      const ground = this.terrain.field.groundMeshHeightAt(pos.x, pos.z) + pos.lift + 0.006;
       this.sphere.center.set(pos.x, ground + 0.9, pos.z);
       this.sphere.radius = a.kind === "walker" ? 1 : 2;
       if (!this.frustum.intersectsSphere(this.sphere)) continue;

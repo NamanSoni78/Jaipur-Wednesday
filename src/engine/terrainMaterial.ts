@@ -93,7 +93,13 @@ vec3 paved=paving(world,gritColor,nearField);
 vec3 urbanGround=mix(worn,paved,smoothstep(.30,.60,cover+.22*shoulder));
 terrain=mix(terrain,urbanGround,urban);
 terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder);
-terrain*=.84 + .20*broad + .09*grit*nearField;
+// The distance field follows the approach through bends. Dress the
+// footway with a sandstone border and a darker run-off band at its lip.
+float margin = -roadMetres + .06*(grit-.5);
+float border = (1.-smoothstep(.08,.18,abs(margin-1.76)))*urban;
+terrain=mix(terrain,paved*vec3(.87,.51,.39),border*.83);
+terrain*=1.-.29*shoulder*(1.-smoothstep(.13,.42,margin))*(1.-asphalt);
+terrain*=.70 + .32*broad + .19*grit*nearField;
 terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 // Continue the street aggregate in world space through joints and bends.
 float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;

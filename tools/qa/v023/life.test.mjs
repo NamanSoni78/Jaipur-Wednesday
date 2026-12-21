@@ -65,3 +65,14 @@ test("southbound vehicles keep left of the road centre", () => {
   assert.ok(locate(a, 0).x > road.x);
   assert.ok(locate(a, 39.2 / a.speed).x < road.x);
 });
+
+test("frontage walkers use the shoulder height but vehicles stay on the raised road", () => {
+  const cast = population([{ ...road, width: 7, length: 50, shoulder: true }], 1200, 1500, 48);
+  for (const a of cast) {
+    const pos = locate(a, 12);
+    if (a.kind === "walker") {
+      assert.ok(Math.abs(pos.x - road.x) > 4);
+      assert.equal(pos.lift, 0);
+    } else assert.equal(pos.lift, road.lift);
+  }
+});
