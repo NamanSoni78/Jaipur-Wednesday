@@ -4,9 +4,73 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
-## Road and building follow-up
+## Latest building pass
 
-**Review the new images first.** The left image in each pair is W7 at `dedc7bcb`. The right image uses the engine at `80296426`. Both use High, RD 800, PR 1 and the same camera and time. The original comparison with `fa902ff7` follows below.
+The comparison below uses `fb02748e` on the left and the building pass on the right. North Bank uses the final fitting code at `db67ece6`. Tonk uses the earlier iter6 capture. The subsequent door and sign corrections apply only to the North Bank kits. All images use the same camera, High, RD 800, PR 1 and 1280×800.
+
+| Camera | Before | After |
+|---|---|---|
+| North Bank terraces | ![North Bank terraces iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter4/ward15__roofscape__high__day.png) | ![North Bank terraces iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter7/ward15__roofscape__high__day.png) |
+| Street portal | ![Street portal iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter4/ward15__row__high__day.png) | ![Street portal iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter7/ward15__row__high__day.png) |
+| Roof support | ![Roof support iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter4/ward15__stack__high__golden.png) | ![Roof support iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter7/ward15__stack__high__golden.png) |
+| Upper floors on Tonk Road | ![Upper floors on Tonk Road iter4](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter4/tonk_road__pier__high__night.png) | ![Upper floors on Tonk Road iter6](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/191d2b18c9e919b74014b54a5f16cf035e79365b/research/qa/part6-w7/iter6/tonk_road__pier__high__night.png) |
+
+**Where it helped.** Three-metre panels were stacked at different heights on sloping ground. A single tile could occupy one corner of an otherwise open roof. The first repair tied wall and pier stacks to shared floors and added a supporting core. The iter5 images show the resulting pale terraces merging together. Iter6 added staggered paving, darker edges, rear parapets and projecting courses. Iter7 fitted each doorway to either a surviving wall or the recessed backing and moved only nearby, similarly oriented, untagged business signs and arch windows.
+
+- The scan of all 400 numbered chunks found 1,401 fitted shells and 12 shallow wall runs in z15. It fitted 1,291 roof pieces, 597 rooftop fixtures, 1,401 doors and 153 signs or windows. Internal partitions, mixed complexes and steep sites are skipped. The older placement offsets still reproduce byte for byte before the kit adjustments.
+- [Door measurements](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/doors.csv) compare the horizontal gap in metres between each pivot and the nearest oriented panel footprint from the same source. Median gap fell from 0.854 to 0.0204 m. Of the 1,401 doors, 188 remain over 0.20 m from a panel. Including the new core brings the largest gap to 0.0308 m. This metric ignores height, carved trim and collision. It cannot certify walkable entrances.
+- The [zone audit](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/zones.csv) evaluated 223 single-piece building recipes at three detail levels using the fallback interpreter. In 24 numbered zones the close meshes gained deeper plinths or glazing with projecting sunshades on side or rear walls. 60,157 placements use recipes with deeper plinths and 26,930 use recipes with new windows. These groups overlap. The separate kit repair affects z15. This pass found no compatible new geometry in z04, z05, z08, z11 or z23. The z_vibes overlay is outside these counts.
+- Across all audited close meshes the additional triangles total 0.835% before culling. The largest individual recipe increase at any level was 3.49%. The scan checks index ranges, vertex attributes, palette indices and repeat application. These figures exclude the separate instanced terrace boxes. Window clearance is an approximate check against existing vertices. Some long blank walls, isolated hill structures, conspicuous repeated trim and roof intersections remain. No assets or source placements changed.
+
+**Evidence and limits.** Open `tools/qa/v023/w7.html` from a local HTTP server at the repository root. Drag over a frame to reveal the difference. The [74-pair comparison](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/buildings.csv) includes 12 North Bank frames, 21 road frames, 24 calibration and 17 street-life rechecks. Four new cameras in c10_10 use absolute heights recorded in the ledger. The official calibration and street-life directories now contain iter7. The earlier versions remain in iter4. The original W6 directory is unchanged.
+
+| High, cold, RD 800 | Pairs | Median draws | Median triangles | Median ms | Draws or triangles over +5% |
+|---|---|---|---|---|---|
+| North Bank | 12 | 46.5 → 46.5 | 530409.5 → 533397.5 | 3892 → 2936.5 | 0 |
+| Roads | 21 | 74 → 74 | 788352 → 790594 | 2292 → 2351 | 0 |
+| Calibration and street life | 41 | 72 → 72 | 712410 → 720462 | 2268 → 2652 | 6 |
+
+The 33 targeted views stayed within +5%. Maximum triangle growth was 2.62% and maximum draw growth was 1.32%. **The broader geometry gate remains open.** One cold replay at Hawa Mahal and five at Jal Mahal exceeded the limit. The largest increase was 98.0% in triangles on the Jal Mahal daytime visitor view. Counters include reflection and shadow work. These one-tick captures do not isolate the cause. Warmed and potato tests below belong to the earlier W7 run. The software timings are too variable to claim a speedup.
+
+| Current ledger phase | Day mean (n) | Golden mean (n) | Night mean (n) | FAIL |
+|---|---|---|---|---|
+| iter4 | 3.82 (17) | 3.96 (28) | 3.79 (29) | 31 |
+| iter5 | 3.00 (4) | 3.00 (4) | 3.00 (4) | 12 |
+| iter6 | 4.45 (11) | 4.45 (11) | 4.09 (11) | 9 |
+| iter7 | 4.50 (10) | 4.33 (21) | 4.18 (22) | 13 |
+
+**Reproduction.** Use the earlier capture environment with fresh output directories. The pre-repair ward run used the new camera definitions against the fb02748e production bundle. The only change from iter6 to iter7 that affects appearance is the z15 mounting pass. Source placements and assets remain untouched.
+
+```text
+npx tsc --noEmit (exit 0, no diagnostics)
+npm run build
+✓ Compiled successfully in 4.3s
+  Finished TypeScript in 10.5s ...
+✓ Generating static pages using 1 worker (5/5) in 472ms
+node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 35
+ℹ pass 35
+ℹ fail 0
+node --experimental-strip-types tools/qa/v023/map-audit.mjs /tmp/adjustments.csv /tmp/doors.csv
+node --experimental-strip-types tools/qa/v023/elevation-audit.mjs /tmp/zones.csv
+CORRIDORS=1 MODE=iter6 node tools/qa/v023/capture.mjs
+[v023-capture] DONE captured=33 skipped=0 errors=0
+CORRIDORS=1 LOC=ward15 MODE=iter7 node tools/qa/v023/capture.mjs
+[v023-capture] DONE captured=12 skipped=0 errors=0
+W7=1 REPLAY='/(calibration|streetlife)/' MODE=iter7 node tools/qa/v023/capture.mjs
+[v023-capture] DONE captured=41 skipped=0 errors=0
+python3 tools/qa/v023/building-review.py /tmp/Jaipur-building-review.html
+python3 tools/qa/v023/w7.py
+518 verified native PNGs, 24 calibration, 236 FAIL
+```
+
+## Previous road and building pass at fb02748e
+
+The left image in each pair is W7 at `dedc7bcb`. The right image uses the engine at `80296426`. Both use High, RD 800, PR 1 and the same camera and time. The original comparison with `fa902ff7` follows below.
 
 | View | Before | After |
 |---|---|---|
@@ -23,7 +87,7 @@
 - Of 2,818 road-clearance conflicts found at solve time, 1,808 cleared. Of 1,627 building conflicts, 757 cleared. Deep overlaps and constrained lots remain. Counts use footprint proxies and include clearance margins. They are not a visual inspection of every building.
 - See [zone totals](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/map.json) and [individual adjustments](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/adjustments.csv). The CSV lists one original member position and the shared offset per site.
 
-**Updated evidence.** 408 native PNGs verified, 190 advisory FAILs. The 24 calibration and 17 streetlife paths listed below now hold iter4 frames. The prior versions remain in `iter2/`. The calibration mean remains 4.17. The 21 failed or provisional first-pass road views remain in `iter3/`. The slider in `tools/qa/v023/w7.html` opens with the follow-up pairs. The [comparison CSV](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/corridors.csv) gives per-camera measurements.
+**Updated evidence.** 408 native PNGs verified, 190 advisory FAILs. At this stage the 24 calibration and 17 streetlife paths held iter4 frames. The prior versions remain in `iter2/`. The calibration mean remains 4.17. The 21 failed or provisional first-pass road views remain in `iter3/`. The road comparisons follow the building comparisons in `tools/qa/v023/w7.html`. The [comparison CSV](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/corridors.csv) gives per-camera measurements.
 
 | Additional or updated phase | Day mean (n) | Golden mean (n) | Night mean (n) |
 |---|---|---|---|

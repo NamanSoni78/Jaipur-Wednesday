@@ -115,7 +115,7 @@ def verify():
     if buildings.exists():
         with buildings.open() as f:
             checks = list(csv.DictReader(f))
-        assert len(checks) == 33
+        assert len(checks) == 74
         assert {p["after"] for p in checks} == {
             r["path"] for r in rows if r["phase"]=="iter7" or
             (r["phase"]=="iter6" and r["location"]!="ward15")
