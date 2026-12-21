@@ -23,7 +23,7 @@ def measure(path):
         return round(ImageStat.Stat(edge).mean[0], 4)
 
 
-def capture(meta, review):
+def capture(meta, review, destination=None):
     d = json.loads(meta.read_text())
     phase = d["phase"]
     assert d["pageErrors"] == 0 and d["pr"] == 1 and d["rd"] == 800
@@ -35,7 +35,7 @@ def capture(meta, review):
         if d["pose"] == "visitors" or (old_life / (meta.stem+".png")).exists():
             dest = "streetlife"
     png = meta.with_suffix(".png")
-    target = root / dest / png.name
+    target = root / (destination or dest) / png.name
     target.parent.mkdir(parents=True,exist_ok=True)
     digest = hashlib.sha256(png.read_bytes()).hexdigest()
     assert digest == d["sha256"]
@@ -99,6 +99,18 @@ def verify():
             b,a = (lookup[pair[k]] for k in ("before","after"))
             assert all(b[k]==a[k] for k in ("camera","preset","slot","rd","pr","warmup","ticks"))
             assert b["phase"]=="baseline_v0235" and a["phase"]=="iter2"
+    extra = root/"corridors.csv"
+    if extra.exists():
+        with extra.open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(checks) == 62
+        assert {p["after"] for p in checks} == {r["path"] for r in rows if r["phase"]=="iter4"}
+        for pair in checks:
+            b, a = (lookup[pair[k]] for k in ("before", "after"))
+            assert b["phase"]=="iter2" and a["phase"]=="iter4"
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
