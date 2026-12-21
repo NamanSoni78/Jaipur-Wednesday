@@ -1,3 +1,4 @@
+import { RoadInterior } from "./roadInterior";
 import { Contact, footprint, type Foot } from "./contact";
 import type { Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
@@ -295,8 +296,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.invalidate(tile);
   }
 
+  readonly interior = new RoadInterior();
   readonly contact=new Contact(512);
   updateContact(x:number,z:number){
+    this.interior.update(x,z,this.streetRevision,this.tiles.values());
     this.contact.begin(x,z,this.streetRevision,this.tiles.values());
   }
   streetRevision = 0;
@@ -377,6 +380,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   }
 
   dispose() {
+    this.interior.texture.dispose();
     this.contact.dispose();
     for (const tile of this.byGroup.values()) {
       tile.mask.dispose();

@@ -207,6 +207,10 @@ export class Part2TextureArray {
       this.terrain?.night.bind(shader.uniforms);
       if (roadStride && this.terrain) {
         this.terrain.contact.bind(shader.uniforms);
+        const interior = this.terrain.interior;
+        shader.uniforms.uInterior = { value: interior.texture };
+        shader.uniforms.uInteriorOrigin = { value: interior.origin };
+        shader.uniforms.uInteriorSpan = { value: interior.span };
         shader.uniforms.uGroundGrid = { value: this.terrain.heights };
         shader.uniforms.uGroundStride = { value: roadStride };
         shader.uniforms.uRoadWear = { value: (this.wear ??= roadWear()) };
@@ -293,7 +297,7 @@ flat varying vec3 vPane;
 flat varying float vFamily;
 flat varying vec2 vFinish;
 varying vec3 vFacade;
-${roadStride ? "varying vec4 vRoad; flat varying float vHalfWidth; uniform sampler2D uRoadWear; uniform float uRoadWet;" : ""}
+${roadStride ? "varying float vCrossing; varying vec4 vRoad; flat varying float vHalfWidth; uniform sampler2D uRoadWear; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
