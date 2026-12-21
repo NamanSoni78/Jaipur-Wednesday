@@ -2,8 +2,8 @@ import type { BakedChunkResult, BakedRecipeGroup } from "./part2Worker";
 import type { RenderRecipe } from "./packedCity";
 
 type Member = { group: BakedRecipeGroup; k: number };
-type Box = { x: number; z: number; c: number; s: number; w: number; d: number };
-type Site = Box & { members: Member[]; source: number; y: number; fixed: boolean };
+export type Box = { x: number; z: number; c: number; s: number; w: number; d: number };
+export type Site = Box & { members: Member[]; source: number; y: number; fixed: boolean };
 const wall = /^(walls_gates\.wall\.|theme\.wall\.|heritage\.haveli\.|interior_arch\.wall\.)/;
 const building = /\.(bldg|building|shophouse|house|bazaar|residential|housing|shop|villa|office|apartment)\./;
 const protectedSite =
@@ -14,7 +14,7 @@ const extent = (b: Box, x: number, z: number) =>
 
 // Minimum translation along a separating axis. Work in the actual local
 // frames, so a rotated shop doesn't acquire an oversized axis-aligned lot.
-function penetration(a: Box, b: Box, pad: number) {
+export function penetration(a: Box, b: Box, pad: number) {
   let depth = Infinity,
     nx = 0,
     nz = 0;
@@ -53,6 +53,7 @@ export function alignFrontages(
   recipes: ReadonlyMap<string, RenderRecipe>,
   ground: (x: number, z: number) => number,
   connect: (spans: Float64Array) => number[],
+  inspect?: (sites: Site[], roads: number[]) => void,
 ) {
   const spans: number[] = [];
   const groups = new Map<number, Member[]>(),
@@ -265,6 +266,7 @@ export function alignFrontages(
     if (layer.groups.some((g) => moved.has(g))) layer.sphere[3] += 2.25;
     for (const g of layer.groups) if (moved.delete(g) && g.reach !== undefined) g.reach += 2.25;
   }
+  if (inspect) inspect(sites, spans.concat(links));
   return stats;
 }
 function membersGroundable(a: Site) {

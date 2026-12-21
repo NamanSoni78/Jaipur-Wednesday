@@ -23,6 +23,8 @@ import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
 import { finishElevations } from "./elevations";
+import { applyLayout } from "./lotLayout";
+import lotFit from "./lotFit.json";
 import { fitTerraces } from "./terraces";
 import { alignFrontages } from "./frontage";
 import { joinRoadSpans } from "./roadSpans";
@@ -1596,6 +1598,7 @@ export class Part2Loader {
     const field = this.terrain?.field;
     if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
     if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
+    if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.packed?.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);

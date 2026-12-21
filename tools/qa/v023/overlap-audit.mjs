@@ -1,0 +1,294 @@
+// Compile a sparse, load-order independent fit for close neighbouring houses.
+// Re-run with --write after changes to the world. Default mode verifies the
+// committed offsets against the decoded geometry and every adjacent chunk.
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { hf, recipes, bake } from "./map-input.mjs";
+import { alignFrontages, penetration } from "../../../src/game/objects/frontage.ts";
+import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
+import { fitTerraces } from "../../../src/game/objects/terraces.ts";
+import { centre, applyLayout } from "../../../src/game/objects/lotLayout.ts";
+const world = "public/world/part2/";
+const target = "src/game/objects/lotFit.json";
+const ground = (x, z) => hf.groundMeshHeightAt(x, z);
+const round = (n) => Math.round(n * 10000) / 10000;
+const panel = /^(walls_gates\.(wall|pillar)|theme\.wall|interior_arch\.wall)\./;
+const house = /\.(bldg|building|shophouse|house|bazaar|residential|housing|villa|office|apartment)\./;
+function lot(chunk, a, zone) {
+  const parts = a.members.map(({ group: g, k }) => ({ g, k }));
+  const core = chunk.terraces?.get(a.source);
+  const blocks = [];
+  let solid = false,
+    panels = 0;
+  for (const { g, k } of parts) {
+    const r = recipes.get(g.recipeId),
+      m = g.matrices;
+    if (!r.bbox) continue;
+    if (panel.test(r.id)) panels++;
+    else if (house.test(r.id) || r.tags?.includes("building")) solid = true;
+    else continue;
+    const sx = Math.hypot(m[k], m[k + 2]);
+    blocks.push({
+      x: m[k + 12],
+      z: m[k + 14],
+      w: (sx * r.bbox[0]) / 2,
+      d: (Math.hypot(m[k + 8], m[k + 10]) * r.bbox[2]) / 2,
+      c: m[k] / sx,
+      s: -m[k + 2] / sx,
+    });
+  }
+  if (!solid && !core && panels < 2) {
+    if (!a.fixed || a.w < 1 || a.d < 1) return;
+    return { x: a.x, z: a.z, w: a.w, d: a.d, c: a.c, s: a.s, fixed: true, obstacle: true };
+  }
+  if (core) for (const b of core) blocks.push({ ...b, w: b.w / 2, d: b.d / 2 });
+  const { c, s } = core?.[0] ?? a;
+  let left = Infinity,
+    right = -Infinity,
+    back = Infinity,
+    front = -Infinity;
+  for (const b of blocks) {
+    const du = b.x * c - b.z * s,
+      dv = b.x * s + b.z * c;
+    const cosine = Math.abs(c * b.c + s * b.s),
+      sine = Math.abs(c * b.s - s * b.c);
+    const u = cosine * b.w + sine * b.d,
+      v = sine * b.w + cosine * b.d;
+    left = Math.min(left, du - u);
+    right = Math.max(right, du + u);
+    back = Math.min(back, dv - v);
+    front = Math.max(front, dv + v);
+  }
+  const u = (left + right) / 2,
+    v = (back + front) / 2,
+    origin = centre(parts);
+  const w = (right - left) / 2,
+    d = (front - back) / 2;
+  const x = u * c + v * s,
+    z = v * c - u * s;
+  const fixed = a.fixed || Math.max(w, d) > 14 || Math.min(w, d) < 0.6 || Math.abs(a.y - ground(x, z)) > 1.8;
+  return {
+    x,
+    z,
+    c,
+    s,
+    w,
+    d,
+    origin,
+    name: parts.map((p) => p.g.recipeId).sort()[0],
+    source: a.source,
+    count: parts.length,
+    chunk: chunk.key,
+    zone,
+    fixed,
+    key: chunk.key + ":" + a.source,
+  };
+}
+function load(layout) {
+  const houses = [],
+    obstacles = [];
+  let chunks = 0,
+    applied = 0;
+  for (const zone of readdirSync(world)
+    .filter((z) => /^z\d\d$/.test(z))
+    .sort()) {
+    const dir = world + zone + "/chunks/";
+    for (const f of readdirSync(dir)
+      .filter((f) => /^c\d+_\d+\.json$/.test(f))
+      .sort()) {
+      chunks++;
+      const chunk = bake(JSON.parse(readFileSync(dir + f)));
+      let sites;
+      alignFrontages(chunk, recipes, ground, carriagewayLinks, (all, roads) => {
+        sites = all;
+        for (let i = 0; i < roads.length; i += 6)
+          obstacles.push({
+            x: roads[i],
+            z: roads[i + 1],
+            c: roads[i + 2],
+            s: roads[i + 3],
+            w: roads[i + 4] / 2,
+            d: roads[i + 5] / 2,
+            obstacle: true,
+          });
+      });
+      fitTerraces(chunk, recipes, ground);
+      if (layout) applied += applyLayout(chunk, recipes, ground, layout);
+      for (const site of sites) {
+        const b = lot(chunk, site, zone);
+        if (b) (b.obstacle ? obstacles : houses).push(b);
+      }
+    }
+  }
+  assert.equal(chunks, 400);
+  if (layout) assert.equal(applied, Object.values(layout).flat().length);
+  return { houses, obstacles };
+}
+function index(items) {
+  const grid = new Map();
+  function bins(a, margin, visit) {
+    const rx = Math.abs(a.w * a.c) + Math.abs(a.d * a.s) + margin;
+    const rz = Math.abs(a.w * a.s) + Math.abs(a.d * a.c) + margin;
+    for (let x = Math.floor((a.x - rx) / 16); x <= Math.floor((a.x + rx) / 16); x++)
+      for (let z = Math.floor((a.z - rz) / 16); z <= Math.floor((a.z + rz) / 16); z++) visit(x * 1024 + z);
+  }
+  for (const b of items)
+    bins(b, 0, (k) => {
+      if (!grid.has(k)) grid.set(k, []);
+      grid.get(k).push(b);
+    });
+  return (a, margin) => {
+    const near = new Set();
+    bins(a, margin, (k) => {
+      for (const b of grid.get(k) ?? []) if (b !== a) near.add(b);
+    });
+    return [...near];
+  };
+}
+function measure({ houses, obstacles }) {
+  const near = index([...houses, ...obstacles]),
+    pairs = new Map();
+  for (const a of houses)
+    for (const b of near(a, 0)) {
+      if (!b.obstacle && a.key >= b.key) continue;
+      const hit = penetration(a, b, 0);
+      if (!hit) continue;
+      const id = a.key + "/" + (b.key ?? [b.x, b.z, b.w, b.d].join(","));
+      pairs.set(id, { a, b, depth: hit.depth });
+    }
+  return pairs;
+}
+function solve({ houses, obstacles }) {
+  const near = index([...houses, ...obstacles]);
+  const active = houses.filter(
+    (a) => !a.fixed && near(a, 0.12).some((b) => !b.obstacle && penetration(a, b, 0.12)),
+  );
+  for (const a of active) {
+    a.start = { ...a };
+    a.neighbours = near(a, 13);
+  }
+  // Try a shared displacement first. Only tighten horizontal dimensions
+  // on a later sweep if translation alone failed. Never change storey height.
+  for (let pass = 0; pass < 4; pass++)
+    for (const a of pass % 2 ? [...active].reverse() : active) {
+      const start = a.start;
+      const hits = a.neighbours.map((b) => ({ b, hit: penetration(a, b, b.obstacle ? 0.25 : 0.12) }));
+      const conflicts = hits.filter(({ b, hit }) => hit && !b.obstacle);
+      if (!conflicts.length) continue;
+      let best = Infinity,
+        choice;
+      function trial(dx, dz, scale) {
+        const distance = Math.hypot(dx, dz);
+        if (distance > 6 || Math.abs(ground(start.x + dx, start.z + dz) - ground(start.x, start.z)) > 0.58)
+          return;
+        let score = distance * 0.021 + (1 - scale) * 0.84;
+        const option = {
+          x: start.x + dx,
+          z: start.z + dz,
+          w: start.w * scale,
+          d: start.d * scale,
+          c: start.c,
+          s: start.s,
+        };
+        for (const { b, hit } of hits) {
+          const next = penetration(option, b, b.obstacle ? 0.25 : 0.12);
+          if (!next) continue;
+          if (!hit || next.depth > hit.depth + 0.00001) return;
+          if (!b.obstacle) score += 0.25 + next.depth + next.depth * next.depth * 0.2;
+          if (score >= best) return;
+        }
+        if (score < best) {
+          best = score;
+          choice = { ...option, scale };
+        }
+      }
+      const x = a.x - start.x,
+        z = a.z - start.z;
+      trial(x, z, a.scale ?? 1);
+      for (const scale of pass < 2 ? [1] : [1, 0.94, 0.88, 0.82]) {
+        for (const { hit } of conflicts) {
+          const len = hit.depth + 0.015;
+          for (const f of [1, 0.75, 0.5, 0.25]) trial(x + hit.nx * len * f, z + hit.nz * len * f, scale);
+        }
+        // Diagonal exits are needed when several rotated neighbours meet.
+        const steps = pass < 2 ? 12 : 24;
+        for (let i = 0; i < steps; i++) {
+          const angle = (2 * Math.PI * i) / steps;
+          for (let r = 0; r <= (pass === 0 ? 3 : 6); r += 0.375) {
+            if (r * 0.021 + (1 - scale) * 0.84 >= best) break;
+            trial(Math.cos(angle) * r, Math.sin(angle) * r, scale);
+          }
+        }
+      }
+      if (choice) Object.assign(a, choice);
+    }
+  const plan = {};
+  for (const a of active) {
+    const { origin: o, start } = a,
+      scale = a.scale ?? 1;
+    const dx = round(a.x - start.x + (start.x - o.x) * (1 - scale)),
+      dz = round(a.z - start.z + (start.z - o.z) * (1 - scale));
+    if (!dx && !dz && scale === 1) continue;
+    (plan[a.chunk] ??= []).push([a.source, a.count, round(o.x), round(o.z), dx, dz, scale]);
+  }
+  return plan;
+}
+const baseline = load();
+const before = measure(baseline);
+const plan = solve(baseline);
+// Keep the compiler output diffable, one tile per line.
+const encoded =
+  "{\n" +
+  Object.entries(plan)
+    .map(([key, v]) => "  " + JSON.stringify(key) + ": " + JSON.stringify(v))
+    .join(",\n") +
+  "\n}\n";
+const after = measure(load(plan));
+const stats = (pairs) => {
+  const rr = [...pairs.values()].filter((r) => !r.b.obstacle && r.depth > 0.001);
+  return {
+    overlaps: rr.length,
+    deep: rr.filter((r) => r.depth > 0.32).length,
+    seams: rr.filter((r) => r.a.chunk !== r.b.chunk).length,
+    fixed: rr.filter((r) => r.a.fixed && r.b.fixed).length,
+    depth: round(rr.reduce((s, r) => s + r.depth, 0)),
+  };
+};
+const worse = [...after].filter(([key, r]) => r.depth > (before.get(key)?.depth ?? 0) + 0.002);
+const overview = {
+  sites: baseline.houses.length,
+  adjusted: Object.values(plan).flat().length,
+  scaled: Object.values(plan)
+    .flat()
+    .filter((r) => r[6] < 1).length,
+  before: stats(before),
+  after: stats(after),
+  worse: worse.length,
+};
+console.log(overview);
+if (worse.length) console.log(worse.slice(0, 5).map(([k, r]) => [k, r.depth, before.get(k)?.depth]));
+assert.equal(worse.length, 0);
+const audit = ["zoneA,chunkA,sourceA,exampleA,zoneB,chunkB,sourceB,exampleB,beforeM,afterM,fixedA,fixedB"];
+function describe(b) {
+  return [b.zone, b.chunk, b.source > 0 ? "b" + (b.source - 1) : "anonymous" + b.source, b.name];
+}
+for (const [id, { a, b, depth }] of before) {
+  if (b.obstacle || depth <= 0.001) continue;
+  audit.push(
+    [...describe(a), ...describe(b), round(depth), round(after.get(id)?.depth ?? 0), a.fixed, b.fixed].join(
+      ",",
+    ),
+  );
+}
+const csv = audit.join("\n") + "\n";
+assert.ok(overview.after.overlaps < overview.before.overlaps);
+const report = JSON.stringify(overview, null, 2) + "\n";
+if (process.argv.includes("--write")) {
+  writeFileSync("fleet/part6/w7/overlap.csv", csv);
+  writeFileSync(target, encoded);
+  writeFileSync("fleet/part6/w7/overlap.json", report);
+} else {
+  assert.equal(readFileSync(target, "utf8"), encoded);
+  assert.equal(readFileSync("fleet/part6/w7/overlap.csv", "utf8"), csv);
+  assert.equal(readFileSync("fleet/part6/w7/overlap.json", "utf8"), report);
+}

@@ -334,6 +334,11 @@ ${roadStride ? "" : `if (vFinish.x < -.5) {
   p2BaseAO = groundContact(receiver.xz);
 } else if (vFamily == 1. || vFamily == 2. || vFinish.x > .5) {
   p2BaseAO = mix(.30,1.,smoothstep(.04,.62,p2H));
+  #ifndef FLAT_SHADED
+    vec3 sideNormal=normalize(vNormal*mat3(viewMatrix));
+    vec3 surfacePos=cameraPosition-vViewPosition*mat3(viewMatrix);
+    p2BaseAO*=laneShade(surfacePos.xz,sideNormal,p2H);
+  #endif
 }`}
 #if NUM_DIR_LIGHT_SHADOWS == 0
   p2BaseAO *= mix(.84, 1., smoothstep(0., .16, p2H));

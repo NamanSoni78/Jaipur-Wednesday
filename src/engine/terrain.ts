@@ -1,5 +1,5 @@
 import { RoadInterior } from "./roadInterior";
-import { Contact, footprint, type Foot } from "./contact";
+import { Contact, contactGLSL, footprint, type Foot } from "./contact";
 import { pedestrianSurfaces, type Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
 import * as THREE from "three";
@@ -87,6 +87,7 @@ export class TerrainSystem {
     this.overlay = new GradeOverlay(field, host);
     this.plaster.onBeforeCompile = (shader) => {
       shader.uniforms.uNight = { value: this.night.phase };
+      this.contact.bind(shader.uniforms);
       shader.vertexShader =
         "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.vertexShader.replace(
@@ -94,15 +95,17 @@ export class TerrainSystem {
           `#include <begin_vertex>
         wallPos=(instanceMatrix*vec4(position,1.)).xyz;
         wallSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
-        wallLocal=vec3(position.xy+.5,abs(normal.z));
+        bool side=abs(normal.x)>.9;
+        wallLocal=vec3((side?position.z:position.x)+.5,position.y+.5,1.-abs(normal.y));
         vec2 span=vec2(wallSize.x,length(instanceMatrix[2].xyz));
         terraceSpan=span;
+        if(side)wallSize.x=span.y;
         vec2 offset=position.xz*span;
         terrace=vec3(offset,
           fract(dot(instanceMatrix[3].xz,vec2(.1231,.3237))));`,
         );
       shader.fragmentShader =
-        "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
+        contactGLSL + "\n" + "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.fragmentShader
           .replace(
             "#include <color_fragment>",
@@ -134,8 +137,23 @@ export class TerrainSystem {
           fired*=.6+.4*smoothstep(.12,.55,border);
           diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
         }
-        float occupied=fract(dot(floor(bay),vec2(.371,.613))+floor(wallPos.y*.01)*.43+wallSize.x*.719);
-        float grille=smoothstep(.009,.009+aa,q.x)*smoothstep(.009,.009+aa,q.y);`,
+        // A recessed arch reveals a different part of its jamb at a
+        // glancing angle. Divide the glazed area with a transom and grille.
+        vec3 facing=normalize(vNormal*mat3(viewMatrix));
+        vec3 eye=normalize(cameraPosition-wallPos);
+        vec3 tangent=cross(vec3(0.,1.,0.),facing);
+        vec2 ray=vec2(dot(eye,tangent),eye.y)/max(.3,dot(eye,facing));
+        vec2 glass=fract(bay)-.5-ray*.046;
+        float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-.07,0.)))-.21));
+        float inside=1.-smoothstep(-aa,aa,reveal);
+        float bars=min(abs(glass.x),abs(glass.y-.075));
+        float lattice=smoothstep(.006,.011+aa,bars);
+        vec3 pane=mix(vec3(.023,.035,.048),vec3(.10,.17,.22),smoothstep(-.2,.28,-eye.y));
+        pane*=1.-.7*uNight.x;
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
+        diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);
+        float occupied=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
+        float grille=inside*lattice;`,
           )
           .replace(
             "#include <emissivemap_fragment>",
@@ -259,6 +277,9 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           batch.setMatrixAt(i, matrix);
           batch.setColorAt(i, tint.set(finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
+        for (const b of walls) if (b.finish === "core") {
+          tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});
+        }
         batch.name = "Recessed masonry";
         batch.visible = buildings;
         batch.userData.layer = "buildings";

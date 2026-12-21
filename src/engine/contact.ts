@@ -43,6 +43,15 @@ uniform vec2 uFootOrigin;
 uniform highp sampler2D uDistrictFeet;
 uniform vec2 uDistrictOrigin;
 uniform float uFootSpan;
+// Probe the facing side of the lane, past the current wall's own
+// contact strip. The 256 m receiver fades before the edge of the cache.
+float laneShade(vec2 xz, vec3 outward, float height) {
+  vec2 uv=(xz+outward.xz*2.1-uDistrictOrigin)/256.;
+  vec2 edge=abs(uv-.5);
+  float weight=(1.-smoothstep(.39,.48,max(edge.x,edge.y)))*
+    (1.-smoothstep(.18,.7,abs(outward.y)))*(1.-smoothstep(.35,5.4,height));
+  return 1.-.34*weight*texture2D(uDistrictFeet,uv).r;
+}
 float groundContact(vec2 xz){
   vec2 uv=(xz-uFootOrigin)/uFootSpan;
   float edge=max(abs(uv.x-.5),abs(uv.y-.5));
