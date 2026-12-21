@@ -105,6 +105,7 @@ const battery = {
 const revised = {
   ramganj__shop_ne: [2239,1447,2,42,-9],
   nahargarh__shop_palace: [-334,541,2.4,67,-6],
+  nahargarh__palace_landing: [-342,546,3.2,62,-3],
   hawa_mahal__establishing: [1416,1484,8,261,2],
   ramganj__establishing: [2228,1512,9,0,-6],
   statue_circle__establishing: [4,3923,8,90,-6],
@@ -122,6 +123,10 @@ function w7Grid(jobs) {
       s.preset === "high" || s.slot !== "night" :
       s.preset === "high" && (battery[s.location].includes(s.pose) || s.pose === "visitors"));
     for (const shot of job.shots) {
+      if (shot.pose === "shop_palace" && process.env.W7 !== "first") {
+        shot.name = shot.name.replace("shop_palace", "palace_landing");
+        shot.pose = "palace_landing";
+      }
       const coord = revised[shot.location+"__"+shot.pose];
       if (!coord) continue;
       const [x,z,h,heading,pitch] = coord;
