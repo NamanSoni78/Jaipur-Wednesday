@@ -8,6 +8,7 @@ export interface Street {
   lift: number;
   shoulder?: boolean;
   deck?: number;
+  radius?: number;
   surface?: "plaza" | "landing" | "ghat" | "shore";
 }
 export type Kind = "walker" | "cycle" | "auto" | "cow";
@@ -79,7 +80,7 @@ export function population(spans: Street[], x: number, z: number, cap: number) {
       if (distance <= 150) candidates.push({ street, kind, side, offset, speed, seed, distance, cross });
     };
     if (street.surface) {
-      const visitors = street.surface === "landing" ? 10 : street.surface === "plaza" ? 3 :
+      const visitors = street.radius ? 12 : street.surface === "landing" ? 10 : street.surface === "plaza" ? 3 :
         street.surface === "shore" ? 1 : 2;
       for (let i = 0; i < visitors; i++) {
         const seed = hash + 17 * i;
@@ -116,6 +117,14 @@ export function population(spans: Street[], x: number, z: number, cap: number) {
 
 export function locate(a: Agent, time: number) {
   const { street: r, side, kind, offset, speed } = a;
+  if (r.radius) {
+    const theta = (offset + time * speed * Math.sign(side)) / r.radius;
+    const radius = r.radius + side * .56;
+    return {
+      x: r.x + radius * Math.sin(theta), z: r.z + radius * Math.cos(theta),
+      yaw: theta + Math.sign(side) * Math.PI / 2, lift: 0,
+    };
+  }
   const vehicle = kind === "cycle" || kind === "auto";
   const span = r.length - (vehicle ? 2.8 : 1);
   const phase = (((offset + span / 2 + time * speed) % (2 * span)) + 2 * span) % (2 * span);
@@ -163,6 +172,11 @@ export function pedestrianSurfaces(out: Street[], id: string, m: Float32Array, k
     });
   }
   switch (id) {
+    case "handmade_z30.landmark.statue_circle_plaza.a":
+      // Fountain coping ends at r=5.38. Stay inside the bollards at 7.45.
+      deck("plaza",1.6,2*Math.PI*6.35,.82);
+      out[out.length-1].radius = 6.35*sx;
+      break;
     case "handmade_p5w10.ground.plaza_kota.a": deck("landing",10.8,10.8,.28); break;
     case "handmade_p5w25.plaza.kota_promenade.a": deck("plaza",5.2,5.2,.06); break;
     case "handmade_p5w5.footpath.kota_promenade_5m.a": deck("shore",1.5,4.8,.32); break;

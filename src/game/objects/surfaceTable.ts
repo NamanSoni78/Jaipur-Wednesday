@@ -118,6 +118,8 @@ export class SurfaceTable {
         if (family === 1 || family === 2) data[idx+15] = half(shop ? 2 : 1);
         if (/shutter_slats/.test(texture)) data[idx+15] = half(3);
       }
+      if (/statue_circle_plaza|kota_promenade|plaza_kota|water\.apron|water\.ghat\.steps/.test(recipe.id))
+        data[idx + 15] = half(-1);
       data[idx + 14] = half(family);
       if (pane || glass) {
         data[idx + 4] = half(backing ? 0.36 : 0.15);

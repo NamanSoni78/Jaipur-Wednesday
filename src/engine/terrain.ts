@@ -250,7 +250,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const recipe = recipes.get(entry.recipeId);
         if (!recipe) continue;
         const slab = slabDimensions(recipe);
-        if (tile.edge >= 256 && /kota_promenade|plaza_kota|water\.apron|water\.ghat\.steps/.test(recipe.id)) {
+        if (tile.edge >= 256 && /statue_circle_plaza|kota_promenade|plaza_kota|water\.apron|water\.ghat\.steps/.test(recipe.id)) {
           for (let k=0; k<entry.matrices.length; k+=16)
             pedestrianSurfaces(tile.streets, recipe.id, entry.matrices, k);
         }

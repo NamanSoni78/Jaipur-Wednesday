@@ -215,8 +215,8 @@ export class Part2TextureArray {
     mat.customProgramCacheKey = () => `part2-uber-${bucket}-v6-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
+      this.terrain?.contact.bind(shader.uniforms);
       if (roadStride && this.terrain) {
-        this.terrain.contact.bind(shader.uniforms);
         const interior = this.terrain.interior;
         shader.uniforms.uInterior = { value: interior.texture };
         shader.uniforms.uInteriorOrigin = { value: interior.origin };
@@ -303,7 +303,7 @@ vAtlasUv = uv;`,
           `#include <common>
 ${sampleArray}
 ${lightFieldGLSL}
-${roadStride ? contactGLSL : ""}
+${contactGLSL}
 flat varying vec3 vPane;
 flat varying float vFamily;
 flat varying vec2 vFinish;
@@ -328,7 +328,13 @@ float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 4375
 float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
 float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);`}
 // Shadowless tiers need a narrow occlusion foot. Keep horizontal road slabs out.
-float p2BaseAO = mix(.34, 1., smoothstep(.04, .62, p2H));
+float p2BaseAO = mix(.72, 1., smoothstep(.04, .62, p2H));
+${roadStride ? "" : `if (vFinish.x < -.5) {
+  vec3 receiver = cameraPosition - vViewPosition * mat3(viewMatrix);
+  p2BaseAO = groundContact(receiver.xz);
+} else if (vFamily == 1. || vFamily == 2. || vFinish.x > .5) {
+  p2BaseAO = mix(.30,1.,smoothstep(.04,.62,p2H));
+}`}
 #if NUM_DIR_LIGHT_SHADOWS == 0
   p2BaseAO *= mix(.84, 1., smoothstep(0., .16, p2H));
 #endif

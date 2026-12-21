@@ -111,10 +111,16 @@ const revised = {
   nahargarh__establishing: [-366,558,10,64,-7],
 };
 function w7Grid(jobs) {
+  if (process.env.W7 === "withLife") {
+    for (const v of visitorGrid(jobs)) {
+      const job = jobs.find(j => j.location === v.location && j.preset === v.preset);
+      job.shots.push(...v.shots);
+    }
+  }
   for (const job of jobs) {
     job.shots = job.shots.filter(s => s.pose === "establishing" ?
       s.preset === "high" || s.slot !== "night" :
-      s.preset === "high" && battery[s.location].includes(s.pose));
+      s.preset === "high" && (battery[s.location].includes(s.pose) || s.pose === "visitors"));
     for (const shot of job.shots) {
       const coord = revised[shot.location+"__"+shot.pose];
       if (!coord) continue;
