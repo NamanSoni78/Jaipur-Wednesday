@@ -4,9 +4,96 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
-## Current rendering and residential pass
+## Hillside neighborhoods and rendering at a5f82d00
 
-The earlier lot fixes remain in place. I kept the 800 m render distance, 1280×800 viewport, PR 1, camera coordinates, time slots and quality presets fixed. The current calibration and streetlife directories contain iter12. Earlier images remain under their phase names. The original W6 set is untouched.
+**The visual and performance gates remain open.** The latest calibration and streetlife folders contain iter13. The biggest visual change is on steep residential streets. The six calibration locations look much like iter12. Their 80×50 box-averaged luminance correlation to that revision ranges from 0.9974 to nearly 1, with a median of 0.9998. This checks composition on this machine. Independent reproduction is still pending.
+
+### Housing
+
+- On steep lots, each wall used to start at its own terrain elevation. Roofs broke apart and some rooms were open to the sky. For eligible residential kits, the solver now infers storeys from local grade, levels them relative to the entrance and closes the downhill side. The 400-chunk audit fitted 1,564 shells, up from 1,401. Unsupported strips, mixed sites and extreme slopes still have conservative limits.
+- A regression test caught a door 0.73 m below grade after a setback. I rejected the trial build and kept its four frames as failures. The correction samples the moved door and all four foundation corners. The test covers four real lots in z15. The narrow house in the alley still looks awkward.
+- The expanded spacing pass checks ordinary residential kits by their fitted footprint. It moved 2,996 sites, including 178 with bounded horizontal scaling. The overlap audit counts 2,206 conflicts before the lot pass, 77 after the previous version and **50 after this revision**, including 36 deep and two across tile seams. No measured penetration worsened. These are footprint checks. They cannot rule out all mesh intersections. No authored placements changed.
+
+### Rendering
+
+Masonry now uses per-view visibility for batches of at least 64 boxes on multi-draw drivers. Other drivers keep the instanced path. Shadows use their own visibility. After hidden faces and window attributes are finalized, unreferenced vertices are removed without changing the order of drawn triangles. Residential glazing has recessed walls, curtains, mullions and varying light. Plaster uses four parallel lattice samples in place of four sine hashes. The shader changes were measured together with the geometry changes.
+
+### Review and reproduction
+
+[64 matched pairs](research/qa/part6-w7/neighborhoods.csv) compare iter12 and iter13. [40 original comparisons](research/qa/part6-w7/current.csv) use fa902ff7. The prior direct comparison is now baseline12.csv. The 24 calibration and 17 life paths listed below are unchanged. Archived iter12 images are under iter12 and warm_iter12. Every pair matches camera, pose, slot, preset, RD 800, PR 1, 1280×800 resolution, warmup and ticks. All 64 final captures recorded zero page errors.
+
+Use the production setup below with MODE=iter13 and separate output directories. Add this group to the previous north_lots, potato and canonical commands, changing their mode to iter13. The offline viewer includes the alley failure.
+
+```sh
+W7=1 BENCH=1 TICKS=2 CORRIDORS=1 LOC=hillside MODE=iter13 node tools/qa/v023/capture.mjs
+python3 tools/qa/v023/building-review.py review.html --neighborhoods
+```
+
+### Matched performance
+
+Values are group medians. Percentages are medians of the individual paired percentage changes. The last column counts views that exceed +5% in either draws or triangles. The last two rows compare directly to fa902ff7.
+
+| Group | Views | Draws | Triangles | Paired tris | Software ms | Paired time | Over |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hillside, High warm | 9 | 48 → 45 | 357,978 → 282,338 | -21.5% | 1,317 → 1,291 | -3.6% | 2 |
+| North lots, High warm | 6 | 64 → 58 | 643,611 → 307,246 | -7.7% | 1,299 → 1,083.5 | -9.7% | 0 |
+| Potato warm | 8 | 34.5 → 34 | 192,967 → 192,782 | +0.0% | 773 → 1,103.5 | +43.1% | 0 |
+| Calibration, High cold | 24 | 67 → 65 | 304,234 → 323,148 | +0.0% | 2,193.5 → 1,860 | -18.5% | 1 |
+| Street life, High cold | 17 | 67 → 66 | 454,451 → 454,487 | +0.0% | 1,983 → 1,579 | -31.7% | 0 |
+| Original High cold | 32 | 72.5 → 66.5 | 715,710 → 397,282 | -45.0% | 2,829.5 → 1,749.5 | -37.3% | 3 |
+| Original potato warm | 8 | 31.5 → 34 | 244,189 → 192,782 | -18.0% | 982 → 1,103.5 | +20.1% | 2 |
+
+Timing is wall time in software Chromium on two cores, including browser scheduling. The warm runs use two warm-up and two measured ticks, cold runs one tick. Cold timings can include streamed geometry, environment updates, shadow refresh or reflection work. Geometry exceptions count in full.
+
+
+**Misses against iter12.** Alley day went from 353,286 to 1,195,026 triangles and golden from 356,648 to 1,321,736. Both recorded zero reflection updates. Shadow refreshes and streamed geometry are included in totals and are not individually timed. The cause is unresolved. Hawa Mahal establishing golden also missed. The potato median paired frame time rose 43.1% against iter12 despite almost unchanged triangles. Six of eight potato times fall outside ±10%.
+
+**Misses against fa902ff7.** Hawa Mahal south lane in all three slots and both potato establishing views exceed the geometry allowance. Seven of eight potato frame times fall outside ±10%. Software noise is possible. No hardware speedup is claimed.
+
+### Advisory review
+
+| Phase | Day (n) | Golden (n) | Night (n) | FAIL |
+|---|---:|---:|---:|---:|
+| iter12 | 4.00 (16) | 4.04 (24) | 4.08 (24) | 27 |
+| trial13 | 3.00 (3) | 3.00 (1) | — | 4 |
+| iter13 | 4.31 (16) | 4.25 (24) | 4.29 (24) | 26 |
+
+
+The 24 calibration scores average 4.17, also 4.17 for the 12 wides. All eight original life views have 13–27 agents in the frustum. Ramganj cross at night and east at golden remain advisory failures. Non-road counts at day, golden and night were 22 at Jal Mahal, 10 at Nahargarh and 13 at Statue Circle. Jal Mahal day remains a visual failure. Counts do not measure occlusion or believability.
+
+### Gates
+
+```
+npx tsc --noEmit                          exit 0
+npm run build                             exit 0
+node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 49
+ℹ pass 49
+ℹ fail 0
+node --experimental-strip-types tools/qa/v023/overlap-audit.mjs
+  after: { overlaps: 50, deep: 36, seams: 2, fixed: 22, depth: 46.1813 },
+  worse: 0
+python3 tools/qa/v023/w7.py
+810 verified native PNGs, 24 calibration, 367 FAIL
+5 native pairs, slider works []
+python3 tools/objects/qa_objects.py
+6598 recipes — PASS (0 errors), 2 warning(s)
+npm run zones:index && npm run objects:index
+public/world/part2/zones.json []
+public/assets/objects/index.json ['generatedAt']
+python3 tools/part2/qa_zones.py --all  (previous full run, unchanged inputs)
+31 zone(s), 557498 placements — FAIL (3 error(s)), 4153 warning(s)
+```
+
+30/31 zones pass. BUG-0072 remains confined to z_vibes. Index regeneration used a scratch copy. All sections below describe previous iterations.
+
+## Earlier rendering and residential pass at d166bd23
+
+The earlier lot fixes remain in place. I kept the 800 m render distance, 1280×800 viewport, PR 1, camera coordinates, time slots and quality presets fixed. The calibration and streetlife directories at 55b3398a contained iter12. Earlier images remain under their phase names. The original W6 set is untouched.
 
 - **Shading.** Houses now vary their arch proportions, limewash and joinery. The sill and trim catch a short band of shade. Some windows have timber shutters, with slats fading at distance. The fragment shader skips the detailed glazing calculation outside the openings.
 - **Visibility.** Each camera uses its own instance list. An off-camera building can still cast a shadow. When the camera, matrices, detail and membership are unchanged, the main view can reuse its indirect draw list. Road geometry follows the terrain and keeps its separate bounds handling.
