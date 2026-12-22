@@ -4,7 +4,121 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
-## House spacing and lane shading
+## Current rendering and residential pass
+
+The earlier lot fixes remain in place. I kept the 800 m render distance, 1280×800 viewport, PR 1, camera coordinates, time slots and quality presets fixed. The current calibration and streetlife directories contain iter12. Earlier images remain under their phase names. The original W6 set is untouched.
+
+- **Shading.** Houses now vary their arch proportions, limewash and joinery. The sill and trim catch a short band of shade. Some windows have timber shutters, with slats fading at distance. The fragment shader skips the detailed glazing calculation outside the openings.
+- **Visibility.** Each camera uses its own instance list. An off-camera building can still cast a shadow. When the camera, matrices, detail and membership are unchanged, the main view can reuse its indirect draw list. Road geometry follows the terrain and keeps its separate bounds handling.
+- **JSON delivery.** In this checkout `/jw/manifest` returned `packs: null`. The initial c395a401 change missed that path. At 9c289749 the source catalog began using the existing visibility kernel without requiring binary asset packs. Secondary objects share geometry and use their authored levels of detail. The non-WASM fallback remains available. No Rust or generated WASM changes.
+- **House detail.** The initial optimization exposed a broken Ramganj LOD. Its 71-part bazaar building became a single unglazed box. I rejected that result. At d166bd23 houses retain the shell chosen for their streaming ring. A CPU pass removes complete opaque quads only where another solid box covers the entire face and extends beyond it. Mixed primitives, rotations and large assemblies skip this optimization. The new tests exercise the real Ramganj window and roof positions, coplanar paint, a small gap, an enclosed cube, matrix and LOD changes, a shadow camera and the existing WASM kernel.
+
+
+
+| Subject | Before | Final |
+|---|---|---|
+| Facade shading | ![Facade shading iter9](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter9/north_lots__facades__high__day.png) | ![Facade shading iter12](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter12/north_lots__facades__high__day.png) |
+| Evening shutters | ![Evening shutters iter9](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter9/north_lots__facades__high__night.png) | ![Evening shutters iter12](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter12/north_lots__facades__high__night.png) |
+| Hill view | ![Hill view iter9](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter9/north_lots__ridge__high__day.png) | ![Hill view iter12](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter12/north_lots__ridge__high__day.png) |
+| Rejected LOD and repair | ![Rejected LOD and repair iter11](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter11/ramganj__establishing__potato__day.png) | ![Rejected LOD and repair iter12](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/857e64aa1a46ef865437517e3ef2c491c93cc9fe/research/qa/part6-w7/warm_iter12/ramganj__establishing__potato__day.png) |
+
+The first three pairs start at ba6a5c71, the last at 9c289749. All right-hand views use d166bd23. Open `tools/qa/v023/w7.html` over local HTTP for the full slider. Choose **Compare earlier LOD** for the failed lower-detail model. The reported performance comparison uses the previous build on the left.
+
+
+### Matched performance
+
+Values are group medians. Percentages are medians of the individual paired percentage changes. The last column counts views that exceed +5% in either draws or triangles. The last two rows compare directly to fa902ff7.
+
+| Group | Views | Draws | Triangles | Paired tris | Software ms | Paired time | Over |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| North lots, High warm | 6 | 56.5 → 64 | 477,956 → 643,611 | -36.0% | 1,622 → 1,299 | -26.5% | 1 |
+| Potato warm | 8 | 39 → 34.5 | 245,503 → 192,967 | -17.8% | 870 → 773 | -13.5% | 0 |
+| Calibration, High cold | 24 | 70 → 67 | 604,021 → 304,234 | -49.9% | 2,713.5 → 2,193.5 | -24.5% | 4 |
+| Street life, High cold | 17 | 74 → 67 | 759,150 → 454,451 | -32.6% | 2,404 → 1,983 | -20.4% | 1 |
+| Original High cold | 32 | 72.5 → 67 | 715,710 → 384,694 | -42.2% | 2,829.5 → 2,342 | -14.8% | 5 |
+| Original potato warm | 8 | 31.5 → 34.5 | 244,189 → 192,967 | -17.5% | 982 → 773 | -28.5% | 2 |
+
+Timing is wall time in software Chromium on two cores, including browser scheduling. The warm runs use two warm-up and two measured ticks, cold runs one tick. Cold timings can include streamed geometry, environment updates, shadow refresh or reflection work. Geometry exceptions count in full.
+
+| Warm view | Calls | Triangles | Software ms | Reflection updates |
+|---|---:|---:|---:|---:|
+| hawa_mahal establishing day | 40 → 40 | 159458 → 144108 | 1523 → 819 | 0 → 0 |
+| hawa_mahal establishing golden | 42 → 42 | 162820 → 147470 | 869 → 855 | 0 → 0 |
+| north_lots facades day | 54 → 56 | 465137 → 297287 | 1873 → 1069 | 0 → 0 |
+| north_lots facades night | 59 → 60 | 469749 → 300649 | 1331 → 1196 | 0 → 0 |
+| north_lots pair day | 45 → 68 | 475650 → 1568882 | 1145 → 1197 | 0 → 0 |
+| north_lots pair night | 50 → 50 | 480262 → 396152 | 1371 → 1401 | 0 → 0 |
+| north_lots ridge day | 96 → 86 | 5740188 → 891070 | 8396 → 1930 | 1 → 1 |
+| north_lots ridge night | 100 → 90 | 5743550 → 894432 | 6060 → 1404 | 0 → 0 |
+| ramganj establishing day | 48 → 39 | 556998 → 433300 | 860 → 817 | 0 → 0 |
+| ramganj establishing golden | 50 → 41 | 560360 → 436662 | 871 → 679 | 0 → 0 |
+| statue_circle establishing day | 26 → 23 | 240098 → 168394 | 978 → 606 | 0 → 0 |
+| statue_circle establishing golden | 38 → 26 | 304000 → 175332 | 1028 → 992 | 0 → 0 |
+| tonk_road establishing day | 29 → 28 | 243822 → 210602 | 740 → 547 | 0 → 0 |
+| tonk_road establishing golden | 31 → 30 | 247184 → 213964 | 633 → 729 | 0 → 0 |
+
+### Advisory review
+
+| Phase | Day (n) | Golden (n) | Night (n) | FAIL |
+|---|---:|---:|---:|---:|
+| iter9 | 4.18 (17) | 4.12 (8) | 4.00 (7) | 8 |
+| iter10 | 4.14 (7) | 4.00 (4) | 4.33 (3) | 14 |
+| iter11 | 4.14 (7) | 4.00 (4) | 4.33 (3) | 5 |
+| iter12 | 4.23 (13) | 4.19 (21) | 4.24 (21) | 18 |
+
+Earlier phases below describe their original samples. Iter10 was marked failed because the renderer change missed JSON delivery. Iter11 includes the visibly simplified shop failures. These scores are advisory and the samples differ.
+
+
+**Performance gate still open.** All 24 calibration pairs used fewer triangles than the previous W7 renderer. The median paired reduction was 49.9%. The critical exception in the new warm views is north_lots pair by day, 475650 → 1568882 triangles and 45 → 68 calls. Both recorded zero reflection updates. The cause of the extra pass work is unconfirmed. The four Jal Mahal calibration views and its daytime visitor view exceeded the draw limit. These six failures remain in the ledger. Warm Tonk Road golden exceeded the previous potato time by 15.2%.
+
+Against fa902ff7, five High and two potato comparisons miss the geometry limit. These are Hawa Mahal south lane by day, both Jal Mahal contact and wide slots, and both Hawa Mahal potato views. No potato timing exceeded the original baseline by 10%. Software timing is indicative only. Other checks ran concurrently with parts of the captures. The night ridge comparison includes one reflection update before and zero after, so its timing is not an isolated measure of the optimization.
+
+For a broad visual check I compared luminance at 80×50 using box averaging of the native captures. Pearson correlation to the previous samples had a minimum of 0.994 and a median of 0.9994 on the 24 calibration views. This checks composition only. Roof forms still repeat, flowers and roadside detail are uneven and the close shop view in ward15 remains unresolved. No placement data changed. The full-map audit reproduced the previous 77 remaining intersections. All 17 life views retained 13–36 agents in the frustum, including 22 non-road at Jal Mahal, 10 at Nahargarh and 13 at Statue Circle on the visitor cameras. Counts cannot rule out occlusion.
+
+
+### Evidence and reproduction
+
+The collection includes every attempted scene with a completed capture. The main comparison is `research/qa/part6-w7/rendering.csv` with 14 new warm pairs and 41 canonical rechecks. `shading.csv`, `streaming.csv` and `shells.csv` isolate the intermediate stages. `current.csv` compares 40 matching views to fa902ff7. The last round's direct comparison is archived in `previous.csv`. Warm benchmarks use the previous production build at ba6a5c71 and the current renderer. The High canonical comparisons use the previous committed iter8/iter9 files.
+
+The live harness uses production Next, Chromium via ANGLE/Mesa, two software threads and separate OUT directories. At each engine revision run the commands below with BASE set to that production server, the earlier capture environment, and the matching MODE. The first two commands use bench9, iter10, iter11 and iter12 respectively. The third uses iter12. The ledger calls bench9 iter9.
+
+```sh
+W7=1 BENCH=1 TICKS=2 CORRIDORS=1 LOC=north_lots SLOT='day|night' SHOT='pair|facades|ridge' node tools/qa/v023/capture.mjs
+W7=1 BENCH=1 TICKS=2 REPLAY='/warm_baseline_v0235/.*__potato__' node tools/qa/v023/capture.mjs
+W7=1 REPLAY='/(calibration|streetlife)/' MODE=iter12 node tools/qa/v023/capture.mjs
+python3 tools/qa/v023/building-review.py review.html --rendering
+```
+
+The earlier complete zone check still applies to unchanged public data and validator sources. I stopped a redundant full-zone rerun during the software replay. The three manifest errors in z_vibes remain open. The object and index gates ran again, using a separate copy for index generation. The zone index matched exactly. Only the object index timestamp differed.
+
+
+```text
+npx tsc --noEmit   (exit 0, no diagnostics)
+npm run build
+✓ Compiled successfully in 1575ms
+  Finished TypeScript in 6.0s
+✓ Generating static pages using 1 worker (5/5) in 192ms
+node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 47
+ℹ pass 47
+ℹ fail 0
+python3 tools/objects/qa_objects.py
+6598 recipes — PASS (0 errors), 2 warning(s)
+npm run zones:index && npm run objects:index  (changed fields)
+public/world/part2/zones.json []
+public/assets/objects/index.json ['generatedAt']
+node --experimental-strip-types tools/qa/v023/overlap-audit.mjs
+  after: { overlaps: 77, deep: 60, seams: 2, fixed: 39, depth: 84.758 },
+  worse: 0
+python3 tools/qa/v023/w7.py
+733 verified native PNGs, 24 calibration, 328 FAIL
+```
+
+## Earlier house spacing and lane shading
 
 I measured the buildings after the engine had fitted walls and roofs. A per-tile check missed neighbors across tile boundaries. I now collect oriented footprints from all 400 chunks of the 30 numbered zones, check nearby roads and structures, and compile adjustments by source ID. At load time the same offset applies to each building's floors, backing, roof and aligned attachments. The loader checks the input count, center and grade before applying a change. No neighboring tile needs to be resident. No source placement or recipe changed.
 
@@ -31,11 +145,11 @@ Newly exposed terrace ends now have arched openings, view-dependent recess shadi
 | Eastern seam | ![Eastern seam iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter7/east_seam__roofs__high__day.png) | ![Eastern seam iter8](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter8/east_seam__roofs__high__day.png) |
 | Residential brass door | ![Residential brass door iter8](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter8/brass_lane__kits__high__day.png) | ![Residential brass door iter9](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter9/brass_lane__kits__high__day.png) |
 
-First three pairs compare f346ebbf with c0cd771d. The last compares c0cd771d with 48961791. The last change affects six tiles. I captured all seven Nahargarh views again, plus eight daytime views of the affected neighborhoods and three brass-door views. The remaining canonical cameras are over 1.3 km from the nearest changed building, beyond RD 800. Calibration and streetlife now contain iter8 with Nahargarh at iter9. Older versions are archived under their phase. The close ward15 row camera loses doorway clearance at iter9 and is marked FAIL. All eight historical street-life cameras have 13–27 agents in the frustum. The nine visitor views report 22, 10 and 13 non-road agents at the ghat, landing and plaza respectively. Counts cannot establish visibility through occlusion or believable animation. Two Ramganj road views retain advisory failures.
+First three pairs compare f346ebbf with c0cd771d. The last compares c0cd771d with 48961791. The last change affects six tiles. I captured all seven Nahargarh views again, plus eight daytime views of the affected neighborhoods and three brass-door views. The remaining canonical cameras are over 1.3 km from the nearest changed building, beyond RD 800. Calibration and streetlife at this stage contained iter8 with Nahargarh at iter9. Older versions are archived under their phase. The close ward15 row camera loses doorway clearance at iter9 and is marked FAIL. All eight historical street-life cameras have 13–27 agents in the frustum. The nine visitor views report 22, 10 and 13 non-road agents at the ghat, landing and plaza respectively. Counts cannot establish visibility through occlusion or believable animation. Two Ramganj road views retain advisory failures.
 
 ### Performance and gates
 
-**Budget not met.** All comparisons use the same pose, slot, preset, ticks, warmup, RD 800, PR 1 and native 1280×800. Table entries show medians before and after. Last column counts pairs over +5% draws or triangles. The [direct baseline table](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/current.csv) covers 32 exact matches to the canonical High views and eight warm potato views at fa902ff7. Nine new visitor views have no baseline match.
+**Budget not met.** All comparisons use the same pose, slot, preset, ticks, warmup, RD 800, PR 1 and native 1280×800. Table entries show medians before and after. Last column counts pairs over +5% draws or triangles. The [direct baseline table](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/previous.csv) covers 32 exact matches to the canonical High views and eight warm potato views at fa902ff7. Nine new visitor views have no baseline match.
 
 | Pair group | Pairs | Draws | Triangles | Software ms | Over |
 |---|---:|---:|---:|---:|---:|
