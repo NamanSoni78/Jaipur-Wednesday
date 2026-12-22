@@ -34,6 +34,15 @@ if "--rendering" in sys.argv[2:]:
         ("north_lots","ridge","day"),
         ("ramganj","establishing","day"),
     ]
+if "--neighborhoods" in sys.argv[2:]:
+    comparisons = ["neighborhoods.csv"]
+    selection = [
+        ("hillside","saddle","day"),
+        ("hillside","terraces","golden"),
+        ("hillside","alley","day"),
+        ("hillside","saddle","night"),
+        ("north_lots","facades","night"),
+    ]
 pairs = {}
 for comparison in comparisons:
     with (evidence/comparison).open() as f:

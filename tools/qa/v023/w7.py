@@ -164,7 +164,7 @@ def verify():
             for field in ("draws","tris","renderMs","edge","darkPct"):
                 assert float(pair[field+"Delta"])==round(a[field]-b[field],4)
     for sheet,src,dst in (("streaming","iter9","iter11"),("shells","iter11","iter12")):
-        warm_paths = {r["path"] for r in rows if r["phase"]==dst and r["warmup"]}
+        warm_paths = {r["path"] for r in rows if r["phase"]==dst and r["warmup"] and r["location"]!="hillside"}
         if not warm_paths:
             continue
         with (root/(sheet+".csv")).open() as f:
@@ -176,24 +176,28 @@ def verify():
             assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
             for field in ("draws","tris","renderMs","edge","darkPct"):
                 assert float(pair[field+"Delta"])==round(a[field]-b[field],4)
-    final = {r["path"] for r in rows if r["phase"]=="iter12"}
-    if final:
-        assert len(final)==55
-        for name in ("rendering","current"):
+    for phase, sheet, direct, count, sources in (
+        ("iter12","rendering","baseline12",55,("iter8","iter9")),
+        ("iter13","neighborhoods","current",64,("iter12",)),
+    ):
+        final = {r["path"] for r in rows if r["phase"]==phase and
+                 (phase!="iter12" or r["location"]!="hillside")}
+        assert len(final)==count
+        for name in (sheet,direct):
             with (root/(name+".csv")).open() as f:
                 pairs = list(csv.DictReader(f))
             dest = {p["after"] for p in pairs}
             assert dest <= final and len(dest)==len(pairs)
-            if name=="rendering":
+            if name==sheet:
                 assert dest == final
             else:
                 assert len(dest)==40
             for pair in pairs:
                 b,a = (lookup[pair[k]] for k in ("before","after"))
-                if name=="current":
+                if name==direct:
                     assert b["phase"]=="baseline_v0235"
                 else:
-                    assert b["phase"] in ("iter8","iter9")
+                    assert b["phase"] in sources
                 assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
                 for field in ("draws","tris","renderMs","edge","darkPct"):
                     assert float(pair[field+"Before"]) == b[field]

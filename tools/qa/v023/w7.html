@@ -42,13 +42,18 @@ const fitted=new Map(rows.filter(r=>r.phase==="iter8").map(r=>[key(r),r]));
 const spaced=new Map([...fitted,...rows.filter(r=>r.phase==="iter9").map(r=>[key(r),r])]);
 const reduced=new Map(rows.filter(r=>r.phase==="iter11").map(r=>[key(r),r]));
 const renderPass=r=>r.phase==="iter12";
+const prior=new Map(rows.filter(renderPass).map(r=>[key(r),r]));
+const neighborhood=r=>r.phase==="iter13";
 const brass=r=>r.phase==="iter9"&&!r.warmup;
 const lots=r=>r.phase==="iter8"&&!r.warmup;
 const bench=r=>r.phase==="iter8"&&r.warmup;
 const rank=r=>r.pose==="pair"&&r.slot==="day"?0:r.location==="north_lots"?1:r.location==="east_seam"?2:3;
 const building=r=>r.phase==="iter7"||(r.phase==="iter6"&&r.location!=="ward15");
 const priority=r=>r.location==="ward15" ? (r.pose==="roofscape"&&r.slot==="day"?0:1) : 2;
-const pairs=[...rows.filter(r=>renderPass(r)&&spaced.has(key(r))).sort((a,b)=>rank(a)-rank(b)),
+const pairs=[...rows.filter(r=>neighborhood(r)&&prior.has(key(r))).sort((a,b)=>
+              (a.location==="hillside"?a.pose==="saddle"?-2:-1:rank(a))-
+              (b.location==="hillside"?b.pose==="saddle"?-2:-1:rank(b))),
+             ...rows.filter(r=>renderPass(r)&&spaced.has(key(r))).sort((a,b)=>rank(a)-rank(b)),
              ...rows.filter(r=>lots(r)&&built.has(key(r))).sort((a,b)=>rank(a)-rank(b)),
              ...rows.filter(r=>brass(r)&&fitted.has(key(r))),
              ...rows.filter(r=>bench(r)&&base.has(key(r))),
@@ -56,7 +61,7 @@ const pairs=[...rows.filter(r=>renderPass(r)&&spaced.has(key(r))).sort((a,b)=>ra
              ...rows.filter(r=>r.phase==="iter4"&&previous.has(key(r))),
              ...rows.filter(r=>r.phase==="iter2"&&base.has(key(r)))];
 const menu=el("pair");
-for(const r of pairs) menu.add(new Option([renderPass(r)?"Rendering":brass(r)?"Brass doors":bench(r)?"Potato":lots(r)?"Lot spacing":building(r)?"Buildings":r.phase==="iter4"?"Roads":"W7",r.location,r.pose,r.slot,r.preset,r.warmup?"warm":"cold"].join(" · ")));
+for(const r of pairs) menu.add(new Option([neighborhood(r)?"Neighborhoods":renderPass(r)?"Rendering":brass(r)?"Brass doors":bench(r)?"Potato":lots(r)?"Lot spacing":building(r)?"Buildings":r.phase==="iter4"?"Roads":"W7",r.location,r.pose,r.slot,r.preset,r.warmup?"warm":"cold"].join(" · ")));
 function show(offset=0, compareReduced=false){
  menu.selectedIndex=(menu.selectedIndex+offset+pairs.length)%pairs.length;
  const r=pairs[menu.selectedIndex];
@@ -64,8 +69,8 @@ function show(offset=0, compareReduced=false){
  el("failed").hidden=!alternate;
  el("failed").textContent=compareReduced?"Compare previous build":"Compare earlier LOD";
  el("failed").onclick=()=>show(0,!compareReduced);
- const b=(alternate&&compareReduced?reduced:renderPass(r)?spaced:brass(r)?fitted:lots(r)?built:building(r)?road:r.phase==="iter4"?previous:base).get(key(r));
- el("versions").textContent=renderPass(r)?(compareReduced?"Left · earlier LOD    Right · final":"Left · previous    Right · final"):brass(r)?"Left · lot spacing    Right · door fix":bench(r)?"Left · fa902ff7    Right · lot spacing":lots(r)?"Left · f346ebbf    Right · lot spacing":building(r)?"Left · fb02748e    Right · building pass":r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
+ const b=(neighborhood(r)?prior:alternate&&compareReduced?reduced:renderPass(r)?spaced:brass(r)?fitted:lots(r)?built:building(r)?road:r.phase==="iter4"?previous:base).get(key(r));
+ el("versions").textContent=neighborhood(r)?"Left · iter12    Right · iter13":renderPass(r)?(compareReduced?"Left · earlier LOD    Right · iter12":"Left · previous    Right · iter12"):brass(r)?"Left · lot spacing    Right · door fix":bench(r)?"Left · fa902ff7    Right · lot spacing":lots(r)?"Left · f346ebbf    Right · lot spacing":building(r)?"Left · fb02748e    Right · building pass":r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
  el("review").textContent=r.verdict+" · "+r.what_was_wrong+" — "+r.fix_applied;
  el("before").src="../../../"+b.path;
  el("after").src="../../../"+r.path;
