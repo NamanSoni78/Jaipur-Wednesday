@@ -18,7 +18,8 @@
 
 import * as THREE from "three";
 import { objectLibrary } from "./library";
-import type { Lod } from "./interpreter";
+import { lodParts, type Lod } from "./interpreter";
+import { stripBuriedFaces } from "./shellFaces";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
@@ -1637,6 +1638,13 @@ export class Part2Loader {
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
       roadGrid(buckets.opaque, lod);
     }
+    // Some catalog LODs replace a complete shophouse with a single blank
+    // box. Keep the ring-selected shell and every opening. Reduce only
+    // sealed faces, before the elevation pass adds free-standing shades.
+    const shell = recipe.tags?.includes("building") ||
+      /\.(building|bldg|house|shophouse|apartment|bazaar|residential)\./.test(recipe.id);
+    if (!packed && shell && buckets.opaque && "parts" in recipe)
+      stripBuriedFaces(buckets.opaque, lodParts(recipe, lod));
     if (buckets.opaque) finishElevations(buckets.opaque, recipe, base);
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
     const key = recipe.id + "|" + lod;
@@ -1646,7 +1654,7 @@ export class Part2Loader {
     const entry: CachedRecipeGeo = { key, recipeId: recipe.id, lod, buckets, texIds, bbox: recipe.bbox ?? [1, 1, 1] };
     // Source delivery used to pin every object in a 400 m tile to the
     // nearest ring's detail. Reuse authored steps in the same batch.
-    if (!packed && this.visibility && "parts" in recipe && lod < 2 &&
+    if (!packed && !shell && this.visibility && "parts" in recipe && lod < 2 &&
         recipe.category !== "roads" && !pavilion.test(recipe.id) && !palaceBay.test(recipe.id) &&
         !recipe.tags?.includes("landmark") && !/^handmade_z18\.rail\./.test(recipe.id) &&
         BUCKETS.some(b => (buckets[b]?.index?.count ?? 0) > 126)) {
