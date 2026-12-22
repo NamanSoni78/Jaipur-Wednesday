@@ -63,9 +63,73 @@ export function coverRoadJoints(boxes: Float64Array): Float64Array {
   return filled;
 }
 
-// Fill a short approach up to a confirmed cross street or a change of
-// carriageway width. This is a terrain underlay only. Never add a lane,
-// kerb, centre stripe or traffic route through an inferred intersection.
+// Deterministic coordinate comparison for order-invariant tie-breaking across
+// arbitrary chunk arrival orders.
+function boxPrecedes(boxes: Float64Array, a: number, b: number): boolean {
+  if (a < 0) return false;
+  if (b < 0) return true;
+  if (boxes[a] !== boxes[b]) return boxes[a] < boxes[b];
+  if (boxes[a + 1] !== boxes[b + 1]) return boxes[a + 1] < boxes[b + 1];
+  if (boxes[a + 4] !== boxes[b + 4]) return boxes[a + 4] < boxes[b + 4];
+  return boxes[a + 5] < boxes[b + 5];
+}
+
+// Exact 2D ray-OBB intersection along unit ray (rs, rc) starting at origin
+// relative to target box center (dx, dz) = (box.x - ox, box.z - oz).
+// Returns [tEnter, tExit] in ray distance units, or null on miss.
+function rayObb(
+  dx: number,
+  dz: number,
+  rs: number,
+  rc: number,
+  bc: number,
+  bs: number,
+  hw: number,
+  hh: number,
+): [number, number] | null {
+  const px = -dx * bc + dz * bs;
+  const pz = -dx * bs - dz * bc;
+  const rx = rs * bc - rc * bs;
+  const rz = rs * bs + rc * bc;
+
+  let tMin = -Infinity;
+  let tMax = Infinity;
+  if (Math.abs(rx) < 1e-7) {
+    if (Math.abs(px) > hw) return null;
+  } else {
+    let t1 = (-hw - px) / rx;
+    let t2 = (hw - px) / rx;
+    if (t1 > t2) {
+      const tmp = t1;
+      t1 = t2;
+      t2 = tmp;
+    }
+    if (t1 > tMin) tMin = t1;
+    if (t2 < tMax) tMax = t2;
+    if (tMin > tMax) return null;
+  }
+  if (Math.abs(rz) < 1e-7) {
+    if (Math.abs(pz) > hh) return null;
+  } else {
+    let t1 = (-hh - pz) / rz;
+    let t2 = (hh - pz) / rz;
+    if (t1 > t2) {
+      const tmp = t1;
+      t1 = t2;
+      t2 = tmp;
+    }
+    if (t1 > tMin) tMin = t1;
+    if (t2 < tMax) tMax = t2;
+    if (tMin > tMax) return null;
+  }
+  return [tMin, tMax];
+}
+
+// Fill a short approach up to a confirmed cross street, converging corner hub,
+// or change of carriageway width. Combines exact ray-OBB crossing aprons with
+// bounded connected corner-hub extensions (capped strictly inside each road's
+// outer kerb) so L-corners, skewed X junctions, and T mouths clear blocking
+// kerbs and close exposed ground wedges without leaking past external kerbs.
 export function junctionAprons(boxes: Float64Array) {
   const cells = new Map<number, number[]>();
   const key = (x: number, z: number) => Math.floor(x / 32) * 1024 + Math.floor(z / 32);
@@ -78,7 +142,7 @@ export function junctionAprons(boxes: Float64Array) {
   for (let i = 0; i < boxes.length; i += 6) {
     const width = boxes[i + 4],
       half = boxes[i + 5] / 2;
-    if (width < 3 || width > 18 || half > 12) continue;
+    if (width < 3 || width > 22 || half > 16) continue;
     for (const sign of [-1, 1]) {
       const c = sign * boxes[i + 2],
         s = sign * boxes[i + 3];
@@ -90,7 +154,16 @@ export function junctionAprons(boxes: Float64Array) {
         turnX = 0,
         turnZ = 0;
       let stop = Infinity,
-        apron = width;
+        apron = width,
+        bestCross = -1,
+        bestPen = 0.65,
+        bestIsCross = false;
+      // Converging corner hub (L-corner / skewed 3-way or 4-way corner where
+      // two compatible road ends converge onto a shared hub vertex).
+      let hubReach = Infinity,
+        hubExt = 0,
+        hubPartner = -1;
+
       for (let u = -1; u <= 1; u++)
         for (let v = -1; v <= 1; v++) {
           const near = cells.get(k + u * 1024 + v);
@@ -103,24 +176,71 @@ export function junctionAprons(boxes: Float64Array) {
               across = dx * c - dz * s;
             const w = boxes[j + 4],
               h = boxes[j + 5] / 2;
-            if (along <= 0 || w < 3 || h > 12) continue;
-            const dot = Math.abs(c * boxes[j + 2] + s * boxes[j + 3]);
-            // A pair of facing ends around a bend, as at Ramganj. Require
-            // both tangents to point into the gap. A perpendicular near
-            // miss or an adjacent parallel road is not a turn.
-            if (dot > 0.28 && dot < 0.92 && width <= 9 && w <= 9) {
-              const dc = boxes[j + 2],
-                ds = boxes[j + 3];
-              const dir = Math.sign(dx * ds + dz * dc);
-              const tx = dx - dir * ds * h,
-                tz = dz - dir * dc * h;
+            if (w < 3 || h > 16) continue;
+            const bc = boxes[j + 2],
+              bs = boxes[j + 3];
+            const dot = Math.abs(c * bc + s * bs);
+
+            // A) Converging corner-hub check (non-parallel ends meeting at a shared
+            // corner vertex, e.g. 90° L-corners and 45°–90° skewed hubs in Ramganj).
+            if (dot < 0.80 && width <= 16 && w <= 16) {
+              for (const bSign of [-1, 1]) {
+                const oc = bSign * bc,
+                  os = bSign * bs;
+                const ex = boxes[j] + os * h,
+                  ez = boxes[j + 1] + oc * h;
+                // Solve (x,z) + ta*(s,c) = (ex,ez) + tb*(os,oc)
+                const det = s * oc - c * os;
+                if (Math.abs(det) < 0.55) continue;
+                const rx = ex - x,
+                  rz = ez - z;
+                const ta = (rx * oc - rz * os) / det;
+                const tb = (rx * c - rz * s) / det;
+                // Both approaches must point into the shared hub vertex and be
+                // within the bounded corner envelope (strictly excluding offset
+                // crossings and distant roads).
+                const maxTa = Math.min(5.2, 0.5 * w + 2.0);
+                const maxTb = Math.min(5.2, 0.5 * width + 2.0);
+                if (
+                  ta >= -0.9 &&
+                  ta <= maxTa &&
+                  tb >= -0.9 &&
+                  tb <= maxTb &&
+                  ta * ta + tb * tb <= 6.5 * 6.5
+                ) {
+                  // Bound extension strictly to the outer kerb of partner j:
+                  // outer kerb along ray i lies at ta + (0.5 * w) / |det|.
+                  const sinA = Math.abs(det);
+                  const toOuter = ta + (0.5 * w) / sinA;
+                  // Clamp extension so it stays flush inside partner's outer kerb
+                  const ext = Math.min(toOuter - 0.08, ta + Math.min(0.5 * w, 2.8));
+                  const score = Math.hypot(Math.max(0, ta), Math.max(0, tb));
+                  if (
+                    ext > 0.25 &&
+                    (score < hubReach - 1e-6 ||
+                      (Math.abs(score - hubReach) <= 1e-6 && boxPrecedes(boxes, j, hubPartner)))
+                  ) {
+                    hubReach = score;
+                    hubExt = ext;
+                    hubPartner = j;
+                  }
+                }
+              }
+            }
+
+            // B) A pair of facing ends around a bend, as at Ramganj. Require
+            // both tangents to point into the gap.
+            if (along > 0 && dot > 0.28 && dot < 0.92 && width <= 9 && w <= 9) {
+              const dir = Math.sign(dx * bs + dz * bc);
+              const tx = dx - dir * bs * h,
+                tz = dz - dir * bc * h;
               const d = Math.hypot(tx, tz);
               if (
                 d > 0.5 &&
                 d < 10.5 &&
-                d < reach &&
                 tx * s + tz * c > 0.65 * d &&
-                dir * (tx * ds + tz * dc) > 0.65 * d
+                dir * (tx * bs + tz * bc) > 0.65 * d &&
+                (d < reach - 1e-6 || (Math.abs(d - reach) <= 1e-6 && boxPrecedes(boxes, j, turn)))
               ) {
                 reach = d;
                 turn = j;
@@ -128,23 +248,77 @@ export function junctionAprons(boxes: Float64Array) {
                 turnZ = tz;
               }
             }
-            const crossing = dot < 0.37 && Math.abs(across) < h - 0.3;
+
+            // C) Compatible crossing (perpendicular OR skewed X / oblique T, dot < 0.78):
+            let isCross = false;
+            let gap = Infinity;
+            let pen = 0.65;
+            if (dot < 0.78) {
+              const hhSlack = h < 3.5 ? Math.min(h + 0.9, h + width * 0.2) : Math.max(0.1, h - 0.25);
+              const hit = rayObb(dx, dz, s, c, bc, bs, w * 0.5, hhSlack);
+              if (hit && hit[1] > 0.15 && hit[0] <= 5.5 && hit[0] >= -0.65) {
+                if (along > -w * 0.45) {
+                  isCross = true;
+                  gap = hit[0];
+                  const sinA = Math.sqrt(Math.max(0.25, 1 - dot * dot));
+                  const skewExtra = dot > 0.12 ? Math.min(0.32 * width * (dot / sinA), 0.75) : 0;
+                  const maxSafe = Math.max(0.45, Math.min(hit[1] - hit[0] - 0.35, w * 0.48));
+                  pen = Math.min(maxSafe, Math.max(0.62, 0.52 + skewExtra));
+                }
+              }
+            }
+
+            // D) Collinear width-change taper (dot > 0.964)
             const taper =
-              dot > 0.964 && Math.abs(across) < 1.3 && Math.min(width, w) > 0.62 * Math.max(width, w);
-            if (!crossing && !taper) continue;
-            const gap = along - (crossing ? w * 0.5 : h);
-            if (gap > 5.5 || gap > stop) continue;
-            const span = crossing ? width : Math.min(width, w);
-            apron = gap === stop ? Math.min(apron, span) : span;
-            stop = gap;
+              !isCross &&
+              along > 0 &&
+              dot > 0.964 &&
+              Math.abs(across) < 1.3 &&
+              Math.min(width, w) > 0.62 * Math.max(width, w);
+            if (taper) {
+              gap = along - h;
+              pen = 0.55;
+            }
+
+            if (!isCross && !taper) continue;
+            if (gap > 5.5) continue;
+            if (gap > stop + 1e-6) continue;
+            const span = isCross ? width : Math.min(width, w);
+            if (Math.abs(gap - stop) <= 1e-6) {
+              apron = Math.min(apron, span);
+              if (boxPrecedes(boxes, j, bestCross)) {
+                bestCross = j;
+                bestPen = Math.min(bestPen, pen);
+                bestIsCross = isCross;
+              }
+            } else {
+              apron = span;
+              stop = gap;
+              bestCross = j;
+              bestPen = pen;
+              bestIsCross = isCross;
+            }
           }
         }
-      if (turn >= 0 && !Number.isFinite(stop)) {
+
+      if (Number.isFinite(stop)) {
+        if (stop > 0.18) {
+          additions.push(x + s * stop * 0.5, z + c * stop * 0.5, c, s, apron, stop + 2 * bestPen);
+        } else if (bestIsCross && stop >= -0.65) {
+          const bridgePen = Math.min(bestPen, Math.max(0.48, half * 0.45));
+          additions.push(x + s * stop, z + c * stop, c, s, apron, 2 * bridgePen);
+        }
+      } else if (hubPartner >= 0 && hubExt > 0.25) {
+        // Bounded connected corner-hub extension: starts 0.65m inside slab i
+        // and extends cleanly to hubExt (flush inside partner's outer kerb).
+        const backOverlap = Math.min(0.65, half * 0.45);
+        const totalLen = hubExt + backOverlap;
+        const mid = (hubExt - backOverlap) * 0.5;
+        additions.push(x + s * mid, z + c * mid, c, s, width, totalLen);
+      } else if (turn >= 0) {
         const span = Math.min(width, boxes[turn + 4]);
-        additions.push(x + turnX * 0.5, z + turnZ * 0.5, turnZ / reach, turnX / reach, span, reach + 1.1);
+        additions.push(x + turnX * 0.5, z + turnZ * 0.5, turnZ / reach, turnX / reach, span, reach + 1.35);
       }
-      if (stop > 0.18 && Number.isFinite(stop))
-        additions.push(x + s * stop * 0.5, z + c * stop * 0.5, c, s, apron, stop + 0.64);
     }
   }
   if (!additions.length) return boxes;
@@ -209,11 +383,21 @@ export function carriagewayLinks(
             continue;
           const a = i / 3 + Number(along > 0),
             b = j / 3 + Number(other < 0);
-          if (dist < best[a]) {
+          if (
+            dist < best[a] - 1e-6 ||
+            (Math.abs(dist - best[a]) <= 1e-6 &&
+              next[a] >= 0 &&
+              boxPrecedes(boxes, j, 6 * (next[a] >> 1)))
+          ) {
             best[a] = dist;
             next[a] = b;
           }
-          if (dist < best[b]) {
+          if (
+            dist < best[b] - 1e-6 ||
+            (Math.abs(dist - best[b]) <= 1e-6 &&
+              next[b] >= 0 &&
+              boxPrecedes(boxes, i, 6 * (next[b] >> 1)))
+          ) {
             best[b] = dist;
             next[b] = a;
           }
@@ -253,13 +437,20 @@ export function carriagewayLinks(
       if (evidence !== 3) continue;
     }
     let clear = true;
-    if (blocked && d > 2)
-      for (let t = 1; t < d; t += 2) {
-        if (blocked(x + (t * dx) / d, z + (t * dz) / d, w * 0.44)) {
-          clear = false;
-          break;
+    if (blocked) {
+      const r = w * 0.44;
+      if (d <= 2) {
+        if (blocked(x + dx * 0.5, z + dz * 0.5, r)) clear = false;
+      } else {
+        const step = Math.min(1.5, Math.max(0.75, w * 0.35));
+        for (let t = step * 0.5; t < d; t += step) {
+          if (blocked(x + (t * dx) / d, z + (t * dz) / d, r)) {
+            clear = false;
+            break;
+          }
         }
       }
+    }
     if (!clear) continue;
     // Overlap the end faces by the projected corner distance on bends.
     const overlap =
