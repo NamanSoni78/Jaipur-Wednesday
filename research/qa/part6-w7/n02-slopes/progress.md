@@ -47,3 +47,24 @@
   - `hillside__saddle__potato__day.png` (`baf61837...`, 21 draws, 73,100 tris, 0 err): No regressions on neighboring houses; hillside roofs and walls remain crisp and grounded.
 - **Remaining defect in Try A:** 7 `moved=true` doors still land at `-0.152..-0.169 m` (just over the `≤ 0.15 m` target) because `-0.04 m` sill embedment stacks with `lotLayout.ts`'s `0.14 m` vertical deadband. Also uses fixed `2.2 m` pitch and fixed `0.42 m` slope foundation embedment instead of panel-stack consensus pitch and slope-proportional foundation depth.
 - **Next action:** Implement and test **Try B** (robust panel-stack consensus pitch + consensus floor fallback for roof-only shells + slope-proportional downhill foundation embedment + `-0.015 m` flush sill embedment), plus capture a **Rejected Attempt** (consensus-only without door-plane pre-seating) to prove why door-plane pre-seating is necessary.
+
+## Try B (Final) — Robust panel-stack consensus pitch & floor fallback, relief-scaled downhill foundation, flush -0.015 m sill
+- **Changes over Try A (`src/game/objects/terraces.ts`):**
+  1. Compute robust median inter-panel `pitch` clamped `[1.85, 2.55]` (fallback `2.2 m`) from observed multi-panel stacks for slope course inference and stack spacing checks.
+  2. Compare door-referenced `threshold` against course-0 panel-stack consensus `stackGround` (`datum + clamp(median(p.y - grade), -0.35, 0.35)`): accessible door governs when present; roof-only shells anchor to `stackGround`.
+  3. Relief-scaled downhill foundation embedment: `slope ? clamp(0.36 + relief * 0.08, 0.42, 0.78) : clamp(0.32 + relief * 0.04, 0.32, 0.44)`.
+  4. Flush sill embedment `-0.015 m` (was `-0.04 m`).
+- **Offline 400-chunk results:**
+  - `shells=1565` (+1: `z15/c10_10 id=185`), `strips=12`, `doors=1565`, `roofs=1417`, `fixtures=657`, `mounted=167`, `boxes=7036`.
+  - Pre-`applyLayout` door threshold errors (`n=1565`): `1565/1565 (100.0%)` within `≤ 0.15 m` (`median = 0.0150 m`).
+  - Post-`applyLayout` door threshold errors (`n=1565`): `median = 0.0150 m`, `p95 = 0.0543 m`, `p99 = 0.1078 m`, `worst = 0.1655 m` (`z15/c10_10 id=420`, moved 3.3 m by `lotLayout.ts`), **`>0.15 m: 1 (0.06%)`** (down from 108 in baseline and 7 in Try A), **`>0.30 m: 0`** (down from 30).
+  - Unsupported downhill corners: `0`, low/buried roofs: `0`, `lotFit.json` plan guards preserved: `2996/2996 (100%)`.
+  - `overlap-audit.mjs`: improved `overlaps: 50 → 49`, `depth: 46.1813 → 46.0127`, `worse: 0`.
+  - Tests: `tsc --noEmit` exit 0; `npm run build` exit 0; `v021` (15) + `v023` (49) + `n02-slopes` (4) = **68/68 pass**.
+- **Visual & Perf Verification (Complete):**
+  - Personally inspected all **15 native 1280×800 before/after pairs** (`high` + `potato`, `day`/`golden`/`night`) across 5 real houses (`z15/c10_10 id=185, 194, 196`, Holdout 1 `z15/c11_9 id=474`, Holdout 2 `z15/c10_9 id=124`), 2 canonical controls (`ramganj__shop_ne` night, `nahargarh__palace_landing` golden), 5+5 forward/reverse boundary traverse frames across `z15/c10_10 ↔ z15/c10_9`, and 2 intermediate Try A comparisons.
+  - 5× warm perf repeats (`potato`, `BENCH=1 REPEATS=5`):
+    - `hillside__terraces`: draws `21 → 21 (+0.0%)`, tris `77,752 → 77,788 (+0.05%)`, median `3,041 → 3,311 ms/f (+8.9%)`.
+    - `brass_lane__kits`: draws `21 → 21 (+0.0%)`, tris `79,534 → 79,414 (-0.15%)`, median `3,703 → 3,640 ms/f (-1.7%)`.
+    - `ramganj__shop_ne` (control): draws `40 → 40 (+0.0%)`, tris `241,968 → 241,968 (+0.0%)`, median `5,081 → 5,171 ms/f (+1.8%)`.
+- **Decision:** Keep **Try B** as final candidate; archive evidence, write `report.md`, push `neon/n02-slopes`, open draft PR targeting `plan6/w7`.

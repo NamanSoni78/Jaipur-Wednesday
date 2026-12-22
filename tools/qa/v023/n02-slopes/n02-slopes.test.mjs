@@ -182,3 +182,71 @@ test("synthetic: missing ground-floor column, steep slope, strip, mixed-use and 
   const cliffChunk = { layers: [{ layer: "buildings", groups: cliffGroups, sphere: [0, 0, 0, 15] }] };
   assert.equal(fitTerraces(cliffChunk, r, cliffGrade).shells, 0);
 });
+
+test("synthetic: strip, convex ridge/gully mid-edge support, and attachment after scale/rotation/applyLayout", () => {
+  const wall = "walls_gates.wall.test",
+    pier = "walls_gates.pillar.test",
+    door = "doors.panel.test",
+    roof = "theme.roof.test",
+    tank = "rooftop.tank.test",
+    sign = "signage.biz.test";
+  const r = new Map(
+    [
+      [wall, [3, 2.2, 0.28]],
+      [pier, [0.34, 2.2, 0.34]],
+      [door, [1.4, 2.1, 0.16]],
+      [roof, [3, 0.72, 3]],
+      [tank, [1, 1.1, 1]],
+      [sign, [1.6, 0.55, 0.08]],
+    ].map(([id, bbox]) => [id, { id, bbox }]),
+  );
+  const piece = (recipeId, x, y, z, angle = 0, id = 1) => {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return {
+      recipeId, count: 1, reach: 2, sources: [id],
+      matrices: Float32Array.from([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, x, y, z, 1]),
+    };
+  };
+
+  // 1. Strip elevation (front wall only, no returns) stays shallow strip
+  const stripGroups = [
+    piece(wall, 0, 0, 2), piece(wall, 0, 2.2, 2),
+    piece(pier, 2, 0, 2), piece(pier, -2, 0, 2),
+    piece(door, 0, 0, 2.6),
+  ];
+  const stripChunk = { layers: [{ layer: "buildings", groups: stripGroups, sphere: [0, 0, 0, 12] }] };
+  const stripStats = fitTerraces(stripChunk, r, () => 0);
+  assert.equal(stripStats.strips, 1);
+  assert.equal(stripStats.shells, 0);
+  assert.ok(stripChunk.terraces.get(1)[0].d < 1.5);
+
+  // 2. Concave mid-edge gully: corners at 0m, mid-front dips to -0.8m
+  const gullyGrade = (x, z) => (Math.abs(x) < 0.5 && z > 1.5 ? -0.8 : 0);
+  const gullyGroups = [
+    piece(wall, 0, 0, 2), piece(wall, 0, 2.2, 2),
+    piece(wall, 0, 0, -2, Math.PI), piece(wall, 0, 2.2, -2, Math.PI),
+    piece(pier, 2, 0, 2), piece(pier, -2, 0, 2),
+    piece(door, 0, -0.8, 2.4),
+    piece(roof, 0, 4.4, 0),
+    piece(tank, 0.6, 5.1, 0),
+    piece(sign, 0, 1.9, 2.7, 0, 0),
+  ];
+  const gullyChunk = { key: "c10_10", layers: [{ layer: "buildings", groups: gullyGroups, sphere: [0, 0, 0, 15] }] };
+  const gullyStats = fitTerraces(gullyChunk, r, gullyGrade);
+  assert.equal(gullyStats.shells, 1);
+  assert.equal(gullyStats.mounted, 1);
+  const core = gullyChunk.terraces.get(1).find((b) => b.finish === "core");
+  const ledge = gullyChunk.terraces.get(1).find((b) => b.finish === "ledge");
+  // Core bottom must extend below the -0.8m mid-edge gully
+  assert.ok(core.y - core.h / 2 < -0.8 - 0.3, `core bottom ${core.y - core.h / 2} must embed below -0.8m gully`);
+  // Eave stays inside existing +0.48m envelope
+  assert.ok(ledge.w <= core.w + 0.60 && ledge.d <= core.d + 0.60);
+  // Apply lot move + scale and verify roof, tank, sign remain attached
+  const cx = gullyGroups.slice(0, 9).reduce((s, g) => s + g.matrices[12], 0) / 9;
+  const cz = gullyGroups.slice(0, 9).reduce((s, g) => s + g.matrices[14], 0) / 9;
+  const applied = applyLayout(gullyChunk, r, gullyGrade, { c10_10: [[1, 9, +cx.toFixed(4), +cz.toFixed(4), 1.5, -1.0, 0.9]] });
+  assert.equal(applied, 1);
+  const topAfter = core.y + core.h / 2;
+  assert.ok(Math.abs(gullyGroups[8].matrices[13] - (topAfter + 0.105)) < 0.03, "tank must remain on roof after applyLayout");
+  assert.ok(Math.abs(gullyGroups[9].matrices[14] - (gullyGroups[0].matrices[14] + 0.14 + 0.012)) < 0.05, "sign must remain attached to wall after applyLayout");
+});

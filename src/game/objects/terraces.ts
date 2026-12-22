@@ -18,6 +18,11 @@ type Part = {
   lift?: number;
 };
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(x, hi));
+const median = (xs: number[]) => {
+  const s = xs.slice().sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) * 0.5;
+};
 const isPanel = (p: Part) => p.g.recipeId.startsWith("walls_gates.wall.");
 const isPost = (p: Part) => p.g.recipeId.startsWith("walls_gates.pillar.");
 const isDoor = (p: Part) => p.g.recipeId.startsWith("doors.");
@@ -155,8 +160,20 @@ export function fitTerraces(
       else stacks.push([p]);
     }
     for (const col of stacks) col.sort((a, b) => a.y - b.y);
+    // Derive a robust consensus storey pitch from observed multi-panel stacks
+    // before inferring courses on steep slopes or validating stack spacing.
+    const spacings: number[] = [];
+    for (const col of stacks) {
+      if (!isPanel(col[0])) continue;
+      for (let i = 1; i < col.length; i++) {
+        const dy = col[i].y - col[i - 1].y;
+        if (dy >= 1.4 && dy <= 3.0) spacings.push(dy);
+      }
+    }
+    const pitch = spacings.length ? clamp(median(spacings), 1.85, 2.55) : 2.2;
     // On hills the placement pass draped each column separately. Infer
-    // courses relative to local grade, including missing bottom panels.
+    // courses relative to local grade using the consensus pitch, including
+    // missing bottom panels.
     const slope = Math.abs(datum - floor) > 1.75 || relief > 2.6 ||
       stacks.some(([p]) => p.y - floor > 1.75);
     const offsets = new Map<Part, number>();
@@ -169,8 +186,8 @@ export function fitTerraces(
       for (const col of stacks) {
         const first = col[0];
         const dy = first.y - grade(first.x, first.z);
-        const offset = Math.max(0, Math.round(dy / 2.2));
-        if (Math.abs(dy - offset * 2.2) > .94) valid = false;
+        const offset = Math.max(0, Math.round(dy / pitch));
+        if (Math.abs(dy - offset * pitch) > .94) valid = false;
         offsets.set(first, offset);
         if (isPanel(first)) levels = Math.max(levels, offset + col.length);
       }
@@ -184,7 +201,7 @@ export function fitTerraces(
     if (
       !Number.isFinite(levels) || levels > 4 || levels < 1 ||
       stacks.some((a) => a.length + course(a[0]) > levels ||
-          a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - 2.2) > 0.8)))
+          a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - pitch) > 0.8)))
     ) continue;
 
     // Pre-seat the entrance door against its exterior wall plane so floor
@@ -227,7 +244,14 @@ export function fitTerraces(
     };
 
     const refDoor = doors.length === 1 ? seatDoor(doors[0], slope ? 2.65 : 2.56) : undefined;
-    const doorstep = (refDoor ? refDoor.threshold : datum) - 0.1;
+    // Compare door-referenced grade against a robust consensus of course-0
+    // panel stacks; accessible entrances govern when a door is present, while
+    // roof-only shells fall back to the consensus panel-stack ground level.
+    const basePanels = panels.filter((p) => (partCourse.get(p) ?? 0) === 0);
+    const stackGround = basePanels.length
+      ? datum + clamp(median(basePanels.map((p) => p.y - grade(p.x, p.z))), -0.35, 0.35)
+      : datum;
+    const doorstep = (refDoor ? refDoor.threshold : stackGround) - 0.1;
     const base = slope
       ? clamp(maxH + 0.85 - levels * 2.88, doorstep, doorstep + 0.34)
       : clamp(maxH + 0.85 - levels * 2.88, doorstep, doorstep + 0.24);
@@ -236,8 +260,11 @@ export function fitTerraces(
       ? clamp((maxH + 1 - base) / levels, 2.56, 2.88)
       : clamp((Math.max(panelTop, maxH + 0.95) - base) / levels, 2.42, 2.88);
     if (slope && (base + levels * rise < maxH + 0.55 || base - minH > 6.8)) continue;
-    const top = base + levels * rise,
-      low = Math.min(base, minH) - (slope ? 0.42 : 0.32);
+    const top = base + levels * rise;
+    // Scale foundation embedment with footprint relief so steep downhill edges
+    // stay anchored across triangulated mesh dips while flat lots stay lean.
+    const embed = slope ? clamp(0.36 + relief * 0.08, 0.42, 0.78) : clamp(0.32 + relief * 0.04, 0.32, 0.44);
+    const low = Math.min(base, minH) - embed;
     if (
       parts.some(
         (p) =>
@@ -299,7 +326,7 @@ export function fitTerraces(
       const seated = seatDoor(p, rise);
       if (!seated) continue;
       const { cos, sin, scale, u, v, threshold } = seated;
-      const y = clamp(threshold - 0.04, base - 0.45, base + 0.18);
+      const y = clamp(threshold - 0.015, base - 0.45, base + 0.18);
       place(p, u, v, y, scale, Math.min(scale, (base + rise - y - 0.07) / p.h), 1, cos, sin);
       stats.doors++;
     }
