@@ -11,13 +11,15 @@ interface Span {
   c: number;
   width: number;
   length: number;
-  front: number;
-  back: number;
+  sx: number;
+  sz: number;
+  baseLength: number;
+  groundOffset: number;
 }
 
-// Extend the rendered slab and its paint to the midpoint of short missing
-// stretches. Parent IDs are local to a chunk. Leave the source transforms
-// intact for grade diagnostics, caching and subsequent ring promotions.
+// Fit compatible longitudinal road spans to shared endpoint midpoints across
+// straight and gently curved carriageways. Parent IDs are local to a chunk.
+// Source matrices stay immutable for grade diagnostics, caching and ring changes.
 export function joinRoadSpans(
   chunk: BakedChunkResult,
   recipes: ReadonlyMap<string, RenderRecipe>,
@@ -45,14 +47,17 @@ export function joinRoadSpans(
         const x = m[offset + 12],
           y = m[offset + 13],
           z = m[offset + 14];
-        const scale = Math.hypot(m[offset + 8], m[offset + 10]);
-        const length = size[2] * scale,
-          width = size[0] * Math.hypot(m[offset], m[offset + 2]);
+        const sx = Math.hypot(m[offset], m[offset + 2]);
+        const sz = Math.hypot(m[offset + 8], m[offset + 10]);
+        if (sx < 1e-6 || sz < 1e-6) continue;
+        const length = size[2] * sz,
+          width = size[0] * sx;
+        const groundOffset = y - height(x, z);
         if (
           length < 3 ||
           length > 20 ||
           width < 2.5 ||
-          Math.abs(y - height(x, z)) > 1.25
+          Math.abs(groundOffset) > 1.25
         )
           continue;
         const spans = roads.get(id) ?? [];
@@ -62,58 +67,221 @@ export function joinRoadSpans(
           x,
           y,
           z,
-          s: m[offset + 8] / scale,
-          c: m[offset + 10] / scale,
+          s: m[offset + 8] / sz,
+          c: m[offset + 10] / sz,
           width,
           length,
-          front: Infinity,
-          back: Infinity,
+          sx,
+          sz,
+          baseLength: size[2],
+          groundOffset,
         });
         roads.set(id, spans);
       }
     }
   }
+
+  // Shared tangent / profile fit with reciprocal endpoint matching and mild
+  // overlap relief. Track nearest compatible partner and nearest on-axis
+  // blocker separately so off-axis slivers never block a highway continuation,
+  // while true intervening bends or width changes still block bridging past them.
   const copies = new Map<BakedRecipeGroup, Float32Array>();
   for (const spans of roads.values()) {
-    if (spans.length > 512) continue;
-    for (const a of spans) {
-      for (const b of spans) {
-        if (a === b) continue;
+    const n = spans.length;
+    if (n < 2 || n > 512) continue;
+    const bestPartner = new Int32Array(n * 2).fill(-1);
+    const bestPartnerDist = new Float64Array(n * 2).fill(Infinity);
+    const blockerDist = new Float64Array(n * 2).fill(Infinity);
+
+    for (let i = 0; i < n; i++) {
+      const a = spans[i];
+      for (let j = 0; j < n; j++) {
+        if (i === j) continue;
+        const b = spans[j];
         const dx = b.x - a.x,
           dz = b.z - a.z;
         const along = dx * a.s + dz * a.c;
-        const gap = Math.abs(along) - (a.length + b.length) * 0.5;
+        const absAlong = Math.abs(along);
+        if (absAlong < 0.25) continue;
+        const gap = absAlong - (a.length + b.length) * 0.5;
+        if (gap > 12) continue;
+
+        const minW = Math.min(a.width, b.width);
+        const latTol = Math.min(1.15, 0.35 * minW);
+        const acrossA = Math.abs(dx * a.c - dz * a.s);
+        const signA = along > 0 ? 1 : -1;
+        const endA = i * 2 + (signA > 0 ? 1 : 0);
+
+        const alongB = -dx * b.s - dz * b.c;
+        const signB = alongB > 0 ? 1 : -1;
+        const endB = j * 2 + (signB > 0 ? 1 : 0);
+
+        // Facing endpoint vector E = P_b - P_a
+        const ax = a.x + signA * 0.5 * a.length * a.s;
+        const az = a.z + signA * 0.5 * a.length * a.c;
+        const bx = b.x + signB * 0.5 * b.length * b.s;
+        const bz = b.z + signB * 0.5 * b.length * b.c;
+        const ex = bx - ax,
+          ez = bz - az;
+        const endDist = Math.hypot(ex, ez);
+        const endAcrossA = Math.abs(ex * a.c - ez * a.s);
+        const endAcrossB = Math.abs(ex * b.c - ez * b.s);
+
+        const dot = Math.abs(a.s * b.s + a.c * b.c);
+        const facingGap =
+          endDist <= 0.05 ||
+          (ex * signA * a.s + ez * signA * a.c > 0.65 * endDist &&
+            -ex * signB * b.s - ez * signB * b.c > 0.65 * endDist);
+        // Mild straight overlap on the same carriageway: retract both ends to
+        // their shared midpoint to eliminate overdraw and doubled lane paint.
+        const mildOverlap =
+          gap < -0.02 &&
+          gap >= -0.85 &&
+          dot > 0.985 &&
+          endAcrossA <= 0.5 &&
+          endAcrossB <= 0.5 &&
+          ex * signA * a.s + ez * signA * a.c < 0 &&
+          -ex * signB * b.s - ez * signB * b.c < 0;
+
+        const compatible =
+          Math.abs(a.width - b.width) < 0.08 * minW &&
+          Math.abs(a.y - b.y) < 0.18 * absAlong + 0.25 &&
+          ((gap >= -0.05 &&
+            dot > 0.965 &&
+            facingGap &&
+            endAcrossA <= latTol &&
+            endAcrossB <= latTol) ||
+            mildOverlap);
+
+        if (compatible) {
+          if (absAlong < bestPartnerDist[endA]) {
+            bestPartnerDist[endA] = absAlong;
+            bestPartner[endA] = endB;
+          }
+        } else if (acrossA <= latTol) {
+          // Only truly on-axis incompatible spans act as intervening blockers.
+          if (absAlong < blockerDist[endA]) blockerDist[endA] = absAlong;
+        }
+      }
+    }
+
+    // Collect updated transforms first so span endpoints stay symmetric for
+    // both partners, then commit to matrices and refresh span geometry for the
+    // downstream footpath-culling spatial index.
+    const updates: {
+      span: Span;
+      cx: number;
+      cy: number;
+      cz: number;
+      ns: number;
+      nc: number;
+      newLen: number;
+    }[] = [];
+
+    for (let i = 0; i < n; i++) {
+      const a = spans[i];
+      const origBackX = a.x - 0.5 * a.length * a.s;
+      const origBackZ = a.z - 0.5 * a.length * a.c;
+      const origFrontX = a.x + 0.5 * a.length * a.s;
+      const origFrontZ = a.z + 0.5 * a.length * a.c;
+      let bxTarget = origBackX,
+        bzTarget = origBackZ;
+      let fxTarget = origFrontX,
+        fzTarget = origFrontZ;
+      let changed = false;
+
+      for (const side of [0, 1]) {
+        const endA = i * 2 + side;
+        const endB = bestPartner[endA];
+        if (endB < 0 || bestPartner[endB] !== endA) continue;
+        // Reject if an incompatible on-axis span lies closer than the partner.
         if (
-          gap > 12 ||
-          Math.abs(along) < 0.25 ||
-          Math.abs(dx * a.c - dz * a.s) > 1.15
+          blockerDist[endA] < bestPartnerDist[endA] - 0.05 ||
+          blockerDist[endB] < bestPartnerDist[endB] - 0.05
         )
           continue;
-        const matches =
-          Math.abs(a.s * b.s + a.c * b.c) > 0.995 &&
-          Math.abs(dx * b.c - dz * b.s) < 1.15 &&
-          Math.abs(a.width - b.width) < 0.08 * Math.min(a.width, b.width) &&
-          Math.abs(a.y - b.y) < 0.18 * Math.abs(along) + 0.25;
-        // An intervening bend or change of width blocks extension.
-        const amount = matches ? Math.max(0, gap * 0.5) : 0;
-        if (along > 0) a.front = Math.min(a.front, amount);
-        else a.back = Math.min(a.back, amount);
+
+        const j = endB >> 1;
+        const b = spans[j];
+        const signA = side ? 1 : -1;
+        const signB = endB & 1 ? 1 : -1;
+        const ax = a.x + signA * 0.5 * a.length * a.s;
+        const az = a.z + signA * 0.5 * a.length * a.c;
+        const bx = b.x + signB * 0.5 * b.length * b.s;
+        const bz = b.z + signB * 0.5 * b.length * b.c;
+        if (Math.hypot(bx - ax, bz - az) < 0.02) continue;
+
+        const mx = 0.5 * (ax + bx),
+          mz = 0.5 * (az + bz);
+        if (side) {
+          fxTarget = mx;
+          fzTarget = mz;
+        } else {
+          bxTarget = mx;
+          bzTarget = mz;
+        }
+        changed = true;
       }
-      const f = Number.isFinite(a.front) ? a.front : 0,
-        b = Number.isFinite(a.back) ? a.back : 0;
-      if (f + b < 0.02) continue;
+
+      if (!changed) continue;
+      let vx = fxTarget - bxTarget,
+        vz = fzTarget - bzTarget;
+      let newLen = Math.hypot(vx, vz);
+      if (newLen < a.length * 0.78 || newLen > a.length * 2.6) continue;
+      let ns = vx / newLen,
+        nc = vz / newLen;
+      let cx = 0.5 * (bxTarget + fxTarget),
+        cz = 0.5 * (bzTarget + fzTarget);
+
+      // Bound heading adjustment to <= 8.1 deg; otherwise project onto original axis.
+      if (ns * a.s + nc * a.c < 0.99) {
+        const fExt =
+          (fxTarget - origFrontX) * a.s + (fzTarget - origFrontZ) * a.c;
+        const bExt =
+          (origBackX - bxTarget) * a.s + (origBackZ - bzTarget) * a.c;
+        const nextLen = a.length + fExt + bExt;
+        if (
+          Math.abs(fExt) + Math.abs(bExt) < 0.02 ||
+          nextLen < a.length * 0.78 ||
+          nextLen > a.length * 2.6
+        )
+          continue;
+        newLen = nextLen;
+        ns = a.s;
+        nc = a.c;
+        cx = a.x + (fExt - bExt) * 0.5 * a.s;
+        cz = a.z + (fExt - bExt) * 0.5 * a.c;
+      }
+
+      const cy = height(cx, cz) + a.groundOffset;
+      updates.push({ span: a, cx, cy, cz, ns, nc, newLen });
+    }
+
+    for (const u of updates) {
+      const a = u.span;
       const m = copies.get(a.group) ?? a.group.matrices.slice();
       copies.set(a.group, m);
-      const k = a.offset,
-        scale = 1 + (f + b) / a.length;
-      m[k + 8] *= scale;
-      m[k + 10] *= scale;
-      m[k + 12] += (f - b) * 0.5 * a.s;
-      m[k + 14] += (f - b) * 0.5 * a.c;
+      const k = a.offset;
+      const newSz = u.newLen / a.baseLength;
+      m[k + 0] = a.sx * u.nc;
+      m[k + 2] = -a.sx * u.ns;
+      m[k + 8] = newSz * u.ns;
+      m[k + 10] = newSz * u.nc;
+      m[k + 12] = u.cx;
+      m[k + 13] = u.cy;
+      m[k + 14] = u.cz;
+      a.x = u.cx;
+      a.y = u.cy;
+      a.z = u.cz;
+      a.s = u.ns;
+      a.c = u.nc;
+      a.length = u.newLen;
+      a.sz = newSz;
     }
   }
+
   // Adjacent carriageways sometimes each bring their own inner footpath.
-  // Index the surface spans once. Reject only a parallel module centred
+  // Index the joined surface spans once. Reject only a parallel module centred
   // inside another road at the same grade, never an elevated crossing.
   const cells = new Map<number, Span[]>();
   const cell = (x: number, z: number) =>
