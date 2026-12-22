@@ -59,3 +59,37 @@ test("cornice padding is stable across passes", () => {
     assert.ok(Math.abs(bounds.radius - Math.sqrt(.75) - .39) < 1e-5);
   }
 });
+
+test("unpacked instance data uses the existing kernel for detail and layer visibility", async () => {
+  const { BatchVisibility } = await import("../../../src/game/objects/batchVisibility.ts");
+  const { initSync, Visibility } = await import("../../../src/wasm/pkg/jw_chunk.js");
+  const { readFileSync } = await import("node:fs");
+  initSync({ module: readFileSync("src/wasm/pkg/jw_chunk_bg.wasm") });
+  const state = new BatchVisibility(new Visibility());
+  const { batch, camera, front, rear, box, small, render } = fixture();
+  try {
+    const spheres = new Float32Array([0, 0, -8, 2, 190, 0, 0, 8, 2, 190]);
+    state.add(batch, spheres, new Uint16Array([box, small, small, box, small, small]));
+    state.update(camera, 0);
+    assert.equal(state.visible, 2); // caster halo
+    assert.equal(render(), 1);
+    camera.position.z = 80;
+    state.update(camera, 0);
+    assert.equal(batch.getGeometryIdAt(front), small);
+    assert.equal(batch.getGeometryIdAt(rear), small);
+    assert.equal(render(), 2);
+    camera.position.z = 320;
+    state.update(camera, 0);
+    assert.equal(batch.visible, false);
+    batch.userData.layerOn = false;
+    camera.position.z = 0;
+    state.update(camera, 0);
+    assert.equal(batch.visible, false);
+    assert.equal(batch.getGeometryIdAt(front), box);
+    state.remove(batch);
+    assert.equal(state.visible, 0);
+    assert.equal(state.count, 0);
+  } finally {
+    state.dispose();
+  }
+});

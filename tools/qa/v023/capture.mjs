@@ -312,7 +312,7 @@ async function runJob(job) {
       const tele = await page.evaluate(() => ({
         stats: window.__ENGINE_STATS ?? null,
         sky: window.__jwSky?.getState?.() ?? null,
-        part2: window.__PART2_STATS ?? null,
+        part2: window.__PART2_STATS ?? window.__PART2_DEBUG ?? null,
       }));
       if (pageErrors.length) throw Error(pageErrors.join("\n"));
       if (tele.stats.renderScale !== 1) throw Error("Dynamic resolution");
@@ -337,6 +337,13 @@ async function runJob(job) {
         ticks: TICKS,
         drawCalls: tele.stats?.drawCalls ?? null,
         triangles: tele.stats?.triangles ?? null,
+        visibility: tele.part2 ? {
+          backend: tele.part2.backend,
+          candidates: tele.part2.totalInstances,
+          retained: tele.part2.visibleInstances,
+          cullMs: tele.part2.cullMs,
+          pending: tele.part2.pendingBuilds,
+        } : null,
         fps: tele.stats?.fps ?? null,
         calibration: tele.sky?.calibration ?? null,
         sunElevationDeg: tele.sky?.sunElevationDeg ?? null,

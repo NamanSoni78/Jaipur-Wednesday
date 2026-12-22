@@ -251,6 +251,7 @@ export class ChunkStreamer {
     private readonly terrain: TerrainSystem,
     part2Quality?: Partial<Part2QualityConfig>,
     packed?: PackedCity,
+    visibility = packed?.visibility,
   ) {
     this.scene = scene;
     this.manifest = manifest;
@@ -302,7 +303,7 @@ export class ChunkStreamer {
 
     // P2 (SPEC §9): init() fetches /world/part2/zones.json once — an absent
     // index resolves immediately (zero behavior change when no zones exist).
-    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality, packed, terrain);
+    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality, packed, terrain, visibility);
     void this.part2
       .init()
       .catch(() => undefined)

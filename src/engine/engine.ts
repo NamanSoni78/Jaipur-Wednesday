@@ -29,6 +29,7 @@ import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
 import { createFrameMeter } from "./performance";
 import { ResolutionGovernor } from "./resolution";
 import { getDelivery, loadKernel } from "@/wasm/runtime";
+import { BatchVisibility } from "../game/objects/batchVisibility";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
 import { TerrainSystem } from "./terrain";
@@ -456,6 +457,11 @@ export async function createEngine(
   const packed = part2Settings.enabled
     ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
     : undefined;
+  // The visibility kernel works on world-space bounds, independently of
+  // whether the recipe catalog came from a delivery pack or JSON.
+  const visibility = packed?.visibility ?? (part2Settings.enabled && delivery.wasm
+    ? await loadKernel().then(k => new BatchVisibility(new k.Visibility())).catch(() => undefined)
+    : undefined);
   // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
   // when public/world/heroes/ has no manifest — chunk-data heroes are the
   // baseline system (scripts/pipeline/06_heroes.py).
@@ -491,6 +497,7 @@ export async function createEngine(
         }
       : undefined,
     packed,
+    visibility,
   );
   if (activeTierCfg) {
     streamer.setRingConfig(
@@ -988,7 +995,7 @@ export async function createEngine(
         !document.hidden && resolution.sample(rawFrameMs)) {
       postfx.setPixelRatio(pixelRatio * resolution.scale);
     }
-    packed?.visibility?.update(camera, settings.lodBias ?? 0);
+    visibility?.update(camera, settings.lodBias ?? 0);
     const heroChanged = heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings);
     if (heroChanged) shadowR1Pending = true;
 
