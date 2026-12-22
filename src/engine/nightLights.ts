@@ -152,6 +152,8 @@ export function createNightLightRig(
   const chosen: Part2LightEmitter[] = [];
   const active: (Part2LightEmitter | undefined)[] = [];
   const lastCamera = new THREE.Vector3(Infinity, 0, 0);
+  const forward = new THREE.Vector3(0, 0, -1);
+  const lastForward = new THREE.Vector3(0, 0, -1);
   const color = new THREE.Color();
   const shutterDummy = new THREE.Object3D();
 
@@ -272,16 +274,23 @@ export function createNightLightRig(
   }
 
   // At most six linear scans of a cached local list. Hysteresis keeps a
-  // stationary light from hopping at the bisector between two lamp posts.
-  function choose(p: THREE.Vector3, stratum?: Part2LightStratum) {
+  // stationary light from hopping at the bisector between two lamp posts, while
+  // camera-forward weighting avoids spending tight tier slots behind the viewer.
+  function choose(p: THREE.Vector3, fwd: THREE.Vector3, stratum?: Part2LightStratum) {
     let best: Part2LightEmitter | undefined;
-    let bestScore = 48 * 48;
+    let bestScore = 48 * 48 * 1.6;
     for (let i = 0; i < candidates.length; i++) {
       const e = candidates[i];
       if (stratum && stratum !== e.stratum) continue;
-      const d2 = (p.x - e.x) ** 2 + (p.y - e.y) ** 2 + (p.z - e.z) ** 2;
+      const dx = e.x - p.x;
+      const dy = e.y - p.y;
+      const dz = e.z - p.z;
+      const d2 = dx * dx + dy * dy + dz * dz;
       if (d2 > 48 * 48 || chosen.includes(e)) continue;
-      const score = d2 * (active.includes(e) ? 0.79 : 1);
+      const dist = Math.max(0.5, Math.sqrt(d2));
+      const dot = (dx * fwd.x + dy * fwd.y + dz * fwd.z) / dist;
+      const viewBias = dot >= 0 ? 1 - 0.25 * dot : 1 + 0.55 * -dot;
+      const score = d2 * viewBias * (active.includes(e) ? 0.79 : 1);
       if (score < bestScore) {
         best = e;
         bestScore = score;
@@ -292,13 +301,15 @@ export function createNightLightRig(
     debug.byStratum[best.stratum]++;
     return true;
   }
-  function select(p: THREE.Vector3) {
+  function select(camera: THREE.Camera) {
+    const p = camera.position;
+    camera.getWorldDirection(forward);
     chosen.length = 0;
     for (let k = 0; k < strata.length; k++) {
       debug.byStratum[strata[k]] = 0;
-      for (let n = 0; n < quota[k]; n++) if (!choose(p, strata[k])) break;
+      for (let n = 0; n < quota[k]; n++) if (!choose(p, forward, strata[k])) break;
     }
-    while (chosen.length < debug.poolSize && choose(p)) {
+    while (chosen.length < debug.poolSize && choose(p, forward)) {
       /* spill unused quota */
     }
     active.length = 0;
@@ -312,10 +323,11 @@ export function createNightLightRig(
       }
       lamp.position.set(e.x, e.y, e.z);
       lamp.color.setHex(e.colorHex);
-      lamp.distance = Math.min(e.stratum === "street" ? 19 : 10, e.distance * 0.63);
+      lamp.distance = Math.min(e.stratum === "street" ? 18 : 9.5, e.distance * 0.6);
     }
     debug.activeLights = chosen.length;
     lastCamera.copy(p);
+    lastForward.copy(forward);
   }
 
   return {
@@ -351,8 +363,10 @@ export function createNightLightRig(
         lastScan = now;
         dirty = false;
       }
-      if (repaint || (p.distanceToSquared(lastCamera) > 16 && now - lastSelect >= 160)) {
-        select(p);
+      camera.getWorldDirection(forward);
+      const turned = forward.dot(lastForward) < 0.90;
+      if (repaint || ((p.distanceToSquared(lastCamera) > 16 || turned) && now - lastSelect >= 160)) {
+        select(camera);
         lastSelect = now;
       }
       for (let i = 0; i < active.length; i++) {

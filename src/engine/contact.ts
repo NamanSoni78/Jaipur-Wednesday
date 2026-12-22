@@ -66,7 +66,8 @@ float groundContact(vec2 xz){
 // mask and moving contacts share one R8 texture on all quality tiers.
 export class Contact {
   // Half-metre texels cover an entire block. Rebuild only on tile
-  // changes or an eight metre camera step, independently of moving feet.
+  // changes, an eight metre camera step, or a significant solar angle change,
+  // independently of moving feet.
   private district = new Uint8Array(512 * 512);
   private districtMap = new T.DataTexture(this.district, 512, 512, T.RedFormat);
   private corner = new T.Vector2();
@@ -76,6 +77,9 @@ export class Contact {
   private half: number;
   private light = new T.Vector2();
   private opacity = 0;
+  private lastDistrictLightX = 0;
+  private lastDistrictLightZ = 0;
+  private lastDistrictOpacity = -1;
   private origin = new T.Vector2();
   private revision = -1;
   private moving = false;
@@ -100,31 +104,85 @@ export class Contact {
   begin(x: number, z: number, revision: number, tiles: Iterable<{ feet: Foot[] }>) {
     const ox = Math.round(x) - this.half,
       oz = Math.round(z) - this.half;
-    if (this.origin.x !== ox || this.origin.y !== oz || revision !== this.revision) {
-      const cx = Math.round(x / 8) * 8 - 128, cz = Math.round(z / 8) * 8 - 128;
-      const refresh = cx !== this.corner.x || cz !== this.corner.y || revision !== this.revision;
+    const cx = Math.round(x / 8) * 8 - 128,
+      cz = Math.round(z / 8) * 8 - 128;
+    const lightChanged =
+      this.lastDistrictOpacity >= 0 &&
+      (Math.abs(this.opacity - this.lastDistrictOpacity) > 0.06 ||
+        (this.opacity > 0.03 &&
+          (Math.abs(this.light.x - this.lastDistrictLightX) > 0.1 ||
+            Math.abs(this.light.y - this.lastDistrictLightZ) > 0.1)));
+    const refresh =
+      cx !== this.corner.x || cz !== this.corner.y || revision !== this.revision || lightChanged;
+    const localDirty = this.origin.x !== ox || this.origin.y !== oz || revision !== this.revision;
+    if (localDirty || refresh) {
       if (refresh) {
         this.corner.set(cx, cz);
         this.district.fill(0);
         this.districtMap.needsUpdate = true;
+        this.lastDistrictLightX = this.light.x;
+        this.lastDistrictLightZ = this.light.y;
+        this.lastDistrictOpacity = this.opacity;
       }
-      this.origin.set(ox, oz);
+      if (localDirty) {
+        this.origin.set(ox, oz);
+        this.base.fill(0);
+        this.moving = true;
+      }
       this.revision = revision;
-      this.base.fill(0);
       for (const tile of tiles)
         for (const f of tile.feet) {
-          if (refresh && Math.abs(f.x-x) < 134+f.w+f.d && Math.abs(f.z-z) < 134+f.w+f.d)
-            this.stamp(this.district, f, 1.18, this.corner, .5, 512);
-          if (Math.abs(f.x - x) > this.half + 1 + f.w + f.d || Math.abs(f.z - z) > this.half + 1 + f.w + f.d)
-            continue;
-          this.stamp(this.base, f, 0.48);
+          if (refresh && Math.abs(f.x - x) < 134 + f.w + f.d && Math.abs(f.z - z) < 134 + f.w + f.d) {
+            this.stampDistrict(f);
+          }
+          if (
+            localDirty &&
+            Math.abs(f.x - x) <= this.half + 1 + f.w + f.d &&
+            Math.abs(f.z - z) <= this.half + 1 + f.w + f.d
+          ) {
+            this.stamp(this.base, f, 0.48);
+          }
         }
-      this.moving = true;
     }
     if (this.moving) {
       this.pixels.set(this.base);
       this.texture.needsUpdate = true;
       this.moving = false;
+    }
+  }
+  private stampDistrict(f: Foot) {
+    // Tight isotropic base seam so sun-facing walls avoid dark rings.
+    const maxDim = Math.max(f.w, f.d);
+    const tightBlur = maxDim < 0.6 ? 0.52 : 0.62;
+    this.stamp(this.district, f, tightBlur, this.corner, 0.5, 512, 1);
+
+    // Directional sun-away grounding skirt (active in day/golden, vanishes cleanly at night).
+    if (this.opacity <= 0.03) return;
+    const mag = Math.hypot(this.light.x, this.light.y);
+    if (mag < 0.05) return;
+    const ux = this.light.x / mag,
+      uz = this.light.y / mag;
+    const maxReach = maxDim < 0.6 ? 2.5 : Math.min(5.2, 1.85 + 0.45 * maxDim);
+    const reach = Math.min(maxReach, mag * (maxDim < 0.6 ? 1.65 : 2.1));
+    const strength = (maxDim < 0.6 ? 0.72 : 0.88) * this.opacity;
+    const skirtBlur = maxDim < 0.6 ? 0.62 : 0.88;
+    // Three stepped projections keep continuous contact from the wall base outward.
+    const steps: [number, number][] = [
+      [0.34, 1.0],
+      [0.68, 0.86],
+      [1.0, 0.66],
+    ];
+    for (const [frac, w] of steps) {
+      const shifted: Foot = {
+        x: f.x + ux * reach * frac,
+        z: f.z + uz * reach * frac,
+        c: f.c,
+        s: f.s,
+        w: f.w,
+        d: f.d,
+        sides: f.sides,
+      };
+      this.stamp(this.district, shifted, skirtBlur, this.corner, 0.5, 512, strength * w);
     }
   }
   // Project simplified silhouettes onto the same receiving surface as
@@ -199,11 +257,20 @@ export class Contact {
     this.texture.needsUpdate = true;
     this.moving = true;
   }
-  private stamp(data: Uint8Array, f: Foot, blur: number, origin = this.origin, step = 1/16, N = this.N) {
+  private stamp(
+    data: Uint8Array,
+    f: Foot,
+    blur: number,
+    origin = this.origin,
+    step = 1 / 16,
+    N = this.N,
+    weight = 1,
+  ) {
     const x = f.x - origin.x,
       z = f.z - origin.y,
       r = Math.hypot(f.w, f.d) + blur;
     const sector = (2 * Math.PI) / (f.sides || 1);
+    const scale = 255 * weight;
     for (let j = Math.max(0, Math.floor((z - r) / step)); j < Math.min(N, (z + r) / step); j++)
       for (let i = Math.max(0, Math.floor((x - r) / step)); i < Math.min(N, (x + r) / step); i++) {
         const dx = (i + 0.5) * step - x,
@@ -219,7 +286,7 @@ export class Contact {
         }
         const t = Math.max(0, 1 - Math.max(0, dist) / blur);
         const k = j * N + i;
-        data[k] = Math.max(data[k], 255 * t * t);
+        data[k] = Math.max(data[k], scale * t * t);
       }
   }
   dispose() {
