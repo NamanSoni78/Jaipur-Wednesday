@@ -7,7 +7,7 @@ import * as THREE from "three";
  * mirrored kerbs. Preserve non-quad recipes verbatim.
  */
 export function roadGrid(g: THREE.BufferGeometry, lod: number): THREE.BufferGeometry {
-  if (lod === 2 || g.userData.roadGrid) return g;
+  if (g.userData.roadGrid) return g;
   const idx = g.index?.array;
   if (!idx || idx.length % 6 || idx.length > 3600) return g;
   const src = g.attributes.position.array,
@@ -19,12 +19,16 @@ export function roadGrid(g: THREE.BufferGeometry, lod: number): THREE.BufferGeom
     uvs: number[] = [],
     styles: number[] = [],
     indices: number[] = [];
+  const stepSize = lod === 0 ? 2.6 : lod === 1 ? 5.2 : 5.5;
+  const maxSteps = lod === 2 ? 3 : 14;
   const steps = (a: number, b: number) => {
     // Bottom faces are below the DEM. Preserve their winding and avoid
-    // tessellating hidden area. Share top and side edge step counts.
+    // tessellating hidden area. At LOD2 only subdivide upward-facing road
+    // decks so silhouettes conform across LOD transitions at minimal cost.
     if (normal[3 * a + 1] < -0.5) return 1;
+    if (lod === 2 && normal[3 * a + 1] < 0.5) return 1;
     const m = Math.hypot(src[3 * b] - src[3 * a], src[3 * b + 2] - src[3 * a + 2]);
-    return Math.min(14, Math.max(1, Math.ceil(m / (lod === 0 ? 2.6 : 5.2))));
+    return Math.min(maxSteps, Math.max(1, Math.ceil(m / stepSize)));
   };
   for (let i = 0; i < idx.length; i += 6) {
     let p = -1,
@@ -120,12 +124,12 @@ vHalfWidth=surface(3).a;
         vCrossing=smoothstep(.085,.32,texture2D(uInterior,uv).r)*(1.-smoothstep(.38,.48,border));
         if(useRoad>4.5) transformed.y-=vCrossing*max(0.,position.y-surface(3).g-.026);
       }
-      // Retain the vertical profile, including the top of the kerb.
+      // Normalize slab crown, paint and kerb elevation in world metres so
+      // adjacent spans with differing vertical scale meet without a height step.
+      // Decks above grade bypass this branch.
       float bias=useRoad > 1.5 && position.y > .041 ? .009 : .003;
-      // Bury the exposed slab skirt. Carry the paint and kerb down by
-      // exactly the same distance. Decks above grade bypass this branch.
-      bias -= surface(3).g * batchingMatrix[1].y;
-      transformed.y += (centre - pivot.y + bias) / max(.01,batchingMatrix[1].y);
+      float sy = max(.01, batchingMatrix[1].y);
+      transformed.y = (centre - pivot.y + transformed.y - surface(3).g + bias) / sy;
     }
     vRoad = vec4(at, position.x, useRoad);
   }
