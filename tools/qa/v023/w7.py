@@ -49,7 +49,7 @@ def capture(meta, review, destination=None):
                 rd=800,pr=1,pageErrors=0,sha256=digest,size=d["size"],bytes=target.stat().st_size,
                 score_self=score,verdict=verdict,what_was_wrong=issue,fix_applied=fix,
                 draws=d["drawCalls"],tris=d["triangles"],renderMs=d["renderMsPerFrame"],
-                life=d["life"],warmup=d["warmup"],ticks=d["ticks"],probeRenders=d.get("probeRenders"),darkPct=d["metrics"]["darkPct"],edge=measure(target))
+                life=d["life"],visibility=d.get("visibility"),warmup=d["warmup"],ticks=d["ticks"],probeRenders=d.get("probeRenders"),darkPct=d["metrics"]["darkPct"],edge=measure(target))
 
 
 def package():
@@ -152,6 +152,53 @@ def verify():
                 assert float(pair[field+"Before"]) == b[field]
                 assert float(pair[field+"After"]) == a[field]
                 assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    mid = {r["path"] for r in rows if r["phase"]=="iter10"}
+    if mid:
+        with (root/"shading.csv").open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(mid)==len(checks)==14 and {p["after"] for p in checks}==mid
+        for pair in checks:
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]=="iter9" and a["warmup"]==2
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"])==round(a[field]-b[field],4)
+    for sheet,src,dst in (("streaming","iter9","iter11"),("shells","iter11","iter12")):
+        warm_paths = {r["path"] for r in rows if r["phase"]==dst and r["warmup"]}
+        if not warm_paths:
+            continue
+        with (root/(sheet+".csv")).open() as f:
+            pairs=list(csv.DictReader(f))
+        assert len(warm_paths)==len(pairs)==14 and {p["after"] for p in pairs}==warm_paths
+        for pair in pairs:
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]==src
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"])==round(a[field]-b[field],4)
+    final = {r["path"] for r in rows if r["phase"]=="iter12"}
+    if final:
+        assert len(final)==55
+        for name in ("rendering","current"):
+            with (root/(name+".csv")).open() as f:
+                pairs = list(csv.DictReader(f))
+            dest = {p["after"] for p in pairs}
+            assert dest <= final and len(dest)==len(pairs)
+            if name=="rendering":
+                assert dest == final
+            else:
+                assert len(dest)==40
+            for pair in pairs:
+                b,a = (lookup[pair[k]] for k in ("before","after"))
+                if name=="current":
+                    assert b["phase"]=="baseline_v0235"
+                else:
+                    assert b["phase"] in ("iter8","iter9")
+                assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+                for field in ("draws","tris","renderMs","edge","darkPct"):
+                    assert float(pair[field+"Before"]) == b[field]
+                    assert float(pair[field+"After"]) == a[field]
+                    assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
