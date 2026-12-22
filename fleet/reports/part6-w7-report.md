@@ -4,7 +4,89 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
-## Latest building pass
+## House spacing and lane shading
+
+I measured the buildings after the engine had fitted walls and roofs. A per-tile check missed neighbors across tile boundaries. I now collect oriented footprints from all 400 chunks of the 30 numbered zones, check nearby roads and structures, and compile adjustments by source ID. At load time the same offset applies to each building's floors, backing, roof and aligned attachments. The loader checks the input count, center and grade before applying a change. No neighboring tile needs to be resident. No source placement or recipe changed.
+
+| Full map across 88,212 building groups | Before | First pass | Final |
+|---|---:|---:|---:|
+| Pairs intersecting by more than 1 mm | 2,206 | 142 | 77 |
+| Penetration over 32 cm | 1,107 | 103 | 60 |
+| Across a tile boundary | 111 | 2 | 2 |
+
+**96.5% fewer intersecting footprints.** Of 2,951 adjusted groups in 206 chunks, 181 needed a 6–18% horizontal reduction. Storey heights are unchanged. Median change to the group center was 0.435 m. 310 moved over 3 m. The 6 m search radius applies to the outline center. Scaling an asymmetric group can shift its component centroid slightly further. No measured pair including monitored obstacles got worse by over 2 mm.
+
+The first pass still locked houses fitted with a door named `temple_brass_double`. I allowed this door only on ordinary fitted kits within the size limits, keeping landmark tags and actual temple structures protected. The c11_9 pair b253/b254 went from 4.1952 m penetration to zero. A separate regression test decodes both sides of the c16_14/c16_15 seam in both orders and checks that the original 5.8306 m intersection disappears.
+
+**Limits.** These are oriented horizontal bounds. They can include open courtyards, ignore vertical separation and omit isolated props, balconies or signs. A clean footprint alone cannot prove visual clearance. 39 remaining pairs have two fixed structures. Two boundary cases remain at c4_11/c5_11 and c13_15/c14_15. The [full pair list](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/overlap.csv) gives source IDs and depths. The example recipe is one member of each assembly. The sparse adjustments depend on the current map. Regenerate with `node --experimental-strip-types tools/qa/v023/overlap-audit.mjs --write` if that input changes.
+
+Newly exposed terrace ends now have arched openings, view-dependent recess shading, grille shadows and varied night emission. On vertical mineral surfaces the shader looks outward into the district contact map. Nearby buildings darken the lower storeys across a narrow lane. The effect fades with height and distance. The ridge still has recognizable repeated silhouettes. The high boundary camera still hides some of the separation.
+
+### Matched views
+
+| View | Before | After |
+|---|---|---|
+| Separate terraces | ![Separate terraces iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter7/north_lots__pair__high__day.png) | ![Separate terraces iter8](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter8/north_lots__pair__high__day.png) |
+| Side wall at night | ![Side wall at night iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter7/north_lots__facades__high__night.png) | ![Side wall at night iter8](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter8/north_lots__facades__high__night.png) |
+| Eastern seam | ![Eastern seam iter7](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter7/east_seam__roofs__high__day.png) | ![Eastern seam iter8](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter8/east_seam__roofs__high__day.png) |
+| Residential brass door | ![Residential brass door iter8](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter8/brass_lane__kits__high__day.png) | ![Residential brass door iter9](https://raw.githubusercontent.com/NamanSoni78/Jaipur-Wednesday/b36722104a2d0bbcbc69977b6b16f57331d0158b/research/qa/part6-w7/iter9/brass_lane__kits__high__day.png) |
+
+First three pairs compare f346ebbf with c0cd771d. The last compares c0cd771d with 48961791. The last change affects six tiles. I captured all seven Nahargarh views again, plus eight daytime views of the affected neighborhoods and three brass-door views. The remaining canonical cameras are over 1.3 km from the nearest changed building, beyond RD 800. Calibration and streetlife now contain iter8 with Nahargarh at iter9. Older versions are archived under their phase. The close ward15 row camera loses doorway clearance at iter9 and is marked FAIL. All eight historical street-life cameras have 13–27 agents in the frustum. The nine visitor views report 22, 10 and 13 non-road agents at the ghat, landing and plaza respectively. Counts cannot establish visibility through occlusion or believable animation. Two Ramganj road views retain advisory failures.
+
+### Performance and gates
+
+**Budget not met.** All comparisons use the same pose, slot, preset, ticks, warmup, RD 800, PR 1 and native 1280×800. Table entries show medians before and after. Last column counts pairs over +5% draws or triangles. The [direct baseline table](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/current.csv) covers 32 exact matches to the canonical High views and eight warm potato views at fa902ff7. Nine new visitor views have no baseline match.
+
+| Pair group | Pairs | Draws | Triangles | Software ms | Over |
+|---|---:|---:|---:|---:|---:|
+| High baseline to current | 32 | 72.5 → 72 | 715710 → 665046 | 2829.5 → 2587.5 | 10 |
+| Potato baseline to iter8, warm | 8 | 31.5 → 39 | 244189 → 245503 | 982 → 1504 | 3 |
+| High iter7 to iter8 targeted | 30 | 50 → 49.5 | 533397.5 → 538760.5 | 2968.5 → 3052 | 0 |
+| High iter7 to iter8 canonical | 41 | 72 → 72 | 720462 → 669270 | 2652 → 2470 | 3 |
+| High iter8 to iter9 | 18 | 58 → 64 | 630628 → 799532 | 3052 → 2904 | 1 |
+
+Hawa Mahal south lane exceeded both geometry limits across all three slots in the iter8 replay. Nahargarh golden wide jumped from 628673 to 1250237 triangles in the final replay. The warm potato median paired time change was +27.49%, with six over +10%. Hawa Mahal both slots and Statue Circle golden exceeded geometry limits. Software timing includes contention during verification. I count the geometry failures regardless of timing noise. See `overlaps.csv`, `potato.csv` and `brass.csv` under the W7 evidence directory for per-frame values. The earlier performance tables below describe historical runs.
+
+| Phase including archived captures | Day mean (n) | Golden mean (n) | Night mean (n) | Advisory FAIL |
+|---|---:|---:|---:|---:|
+| iter7 | 3.69 (16) | 3.89 (27) | 3.79 (28) | 31 |
+| iter8 | 4.14 (21) | 4.16 (32) | 4.07 (29) | 29 |
+| iter9 | 4.40 (10) | 4.25 (4) | 4.25 (4) | 2 |
+
+The samples differ by phase. Replayed reviews retain the prior assessment where the visible issue was unchanged. The FAIL total includes earlier iterations and performance checks.
+
+```text
+npx tsc --noEmit  (exit 0, no diagnostics)
+npm run build
+✓ Compiled successfully in 20.1s
+  Finished TypeScript in 18.7s
+✓ Generating static pages using 1 worker (5/5) in 483ms
+node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+node --experimental-strip-types --test tools/qa/v023/*.test.mjs
+ℹ tests 40
+ℹ pass 40
+ℹ fail 0
+python3 tools/qa/v023/w7.py
+636 verified native PNGs, 24 calibration, 285 FAIL
+```
+
+The earlier zone, object and index checks below apply to unchanged world and catalog data. BUG-0072 remains open. The previous map audit reproduced the same placement, door and summary files byte for byte. Run the following from the root with the earlier capture environment and a fresh OUT per command.
+
+```sh
+node --experimental-strip-types tools/qa/v023/overlap-audit.mjs
+CORRIDORS=1 LOC='north_lots|east_seam|ward15' MODE=iter8 node tools/qa/v023/capture.mjs
+W7=1 REPLAY='/(calibration|streetlife)/' MODE=iter8 node tools/qa/v023/capture.mjs
+W7=1 BENCH=1 TICKS=2 REPLAY='/warm_baseline_v0235/.*__potato__' MODE=iter8 node tools/qa/v023/capture.mjs
+CORRIDORS=1 LOC=brass_lane MODE=iter9 node tools/qa/v023/capture.mjs
+W7=1 REPLAY='/(calibration|streetlife)/nahargarh__' MODE=iter9 node tools/qa/v023/capture.mjs
+CORRIDORS=1 LOC='north_lots|ward15' SLOT=day MODE=iter9 node tools/qa/v023/capture.mjs
+python3 tools/qa/v023/building-review.py review.html --overlaps
+```
+
+## Earlier building pass
 
 The comparison below uses `fb02748e` on the left and the building pass on the right. North Bank uses the final fitting code at `db67ece6`. Tonk uses the earlier iter6 capture. The subsequent door and sign corrections apply only to the North Bank kits. All images use the same camera, High, RD 800, PR 1 and 1280×800.
 
@@ -22,7 +104,7 @@ The comparison below uses `fb02748e` on the left and the building pass on the ri
 - The [zone audit](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/zones.csv) evaluated 223 single-piece building recipes at three detail levels using the fallback interpreter. In 24 numbered zones the close meshes gained deeper plinths or glazing with projecting sunshades on side or rear walls. 60,157 placements use recipes with deeper plinths and 26,930 use recipes with new windows. These groups overlap. The separate kit repair affects z15. This pass found no compatible new geometry in z04, z05, z08, z11 or z23. The z_vibes overlay is outside these counts.
 - Across all audited close meshes the additional triangles total 0.835% before culling. The largest individual recipe increase at any level was 3.49%. The scan checks index ranges, vertex attributes, palette indices and repeat application. These figures exclude the separate instanced terrace boxes. Window clearance is an approximate check against existing vertices. Some long blank walls, isolated hill structures, conspicuous repeated trim and roof intersections remain. No assets or source placements changed.
 
-**Evidence and limits.** Open `tools/qa/v023/w7.html` from a local HTTP server at the repository root. Drag over a frame to reveal the difference. The [74-pair comparison](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/buildings.csv) includes 12 North Bank frames, 21 road frames, 24 calibration and 17 street-life rechecks. Four new cameras in c10_10 use absolute heights recorded in the ledger. The official calibration and street-life directories now contain iter7. The earlier versions remain in iter4. The original W6 directory is unchanged.
+**Evidence and limits.** Open `tools/qa/v023/w7.html` from a local HTTP server at the repository root. Drag over a frame to reveal the difference. The [74-pair comparison](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/research/qa/part6-w7/buildings.csv) includes 12 North Bank frames, 21 road frames, 24 calibration and 17 street-life rechecks. Four new cameras in c10_10 use absolute heights recorded in the ledger. The official calibration and street-life directories at that point contained iter7. The earlier versions remain in iter4. The original W6 directory is unchanged.
 
 | High, cold, RD 800 | Pairs | Median draws | Median triangles | Median ms | Draws or triangles over +5% |
 |---|---|---|---|---|---|
