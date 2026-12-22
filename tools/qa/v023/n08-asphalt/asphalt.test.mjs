@@ -26,8 +26,6 @@ function seamRatio(data, channel) {
   return {
     xRatio: xSeamMae / Math.max(xIntMae, 1e-5),
     yRatio: ySeamMae / Math.max(yIntMae, 1e-5),
-    xSeamMae,
-    ySeamMae,
   };
 }
 
@@ -63,7 +61,36 @@ function mipRetention(data, channel) {
   return stdOf(cur) / Math.max(s0, 1e-6);
 }
 
-// Parse asphaltRoughness parameters from GLSL to avoid drifting from roadWear.ts.
+function maxQuarterRepeatCorr(data, channel) {
+  const f = new Float32Array(N * N);
+  let mean = 0;
+  for (let i = 0; i < N * N; i++) {
+    f[i] = data[i * 4 + channel];
+    mean += f[i];
+  }
+  mean /= N * N;
+  let denom = 0;
+  for (let i = 0; i < N * N; i++) {
+    f[i] -= mean;
+    denom += f[i] * f[i];
+  }
+  let worst = 0;
+  for (const shift of [64, 128, 192, 256]) {
+    let sx = 0, sy = 0;
+    for (let y = 0; y < N; y++) {
+      const yShift = ((y + shift) & (N - 1)) * N;
+      const row = y * N;
+      for (let x = 0; x < N; x++) {
+        const v = f[row + x];
+        sx += v * f[row + ((x + shift) & (N - 1))];
+        sy += v * f[yShift + x];
+      }
+    }
+    worst = Math.max(worst, Math.abs(sx / denom), Math.abs(sy / denom));
+  }
+  return worst;
+}
+
 function evalRoughness(wet, polish, binder) {
   const mDry = asphaltGLSL.match(/float dry = ([\d.]+) \+ ([\d.]+)\*\(binder-\.5\) - ([\d.]+)\*polish;/);
   const mMix = asphaltGLSL.match(/clamp\(mix\(dry,([\d.]+)-([\d.]+)\*polish,wet\),([\d.]+),([\d.]+)\)/);
@@ -101,31 +128,35 @@ test("seam wrap transects stay continuous across all four channels (fixes baseli
   tex.dispose();
 });
 
-test("multi-scale aggregate in R retains mip variance instead of white-noise collapse", () => {
+test("multi-scale aggregate in R retains mip variance and G avoids macro-tiling repeat", () => {
   const tex = roadWear();
   const retention = mipRetention(tex.image.data, 0);
   // Baseline white noise collapsed to 0.062 at mip 4.
-  assert.ok(retention > 0.14, `expected mip4 R retention > 0.14, got ${retention.toFixed(4)}`);
+  assert.ok(retention > 0.18, `expected mip4 R retention > 0.18, got ${retention.toFixed(4)}`);
+  // Try B had 0.445 autocorrelation at 64px; refined Try C keeps all quarter-tile shifts < 0.20.
+  const repeat = maxQuarterRepeatCorr(tex.image.data, 1);
+  assert.ok(repeat < 0.20, `expected G quarter-tile repeat corr < 0.20, got ${repeat.toFixed(4)}`);
   tex.dispose();
 });
 
-test("asphaltGLSL keeps exact signatures, uniform, zero fragment loops and bounded roughness", () => {
+test("asphaltGLSL keeps exact signatures, distance fade, zero fragment loops and bounded roughness", () => {
   assert.match(asphaltGLSL, /uniform sampler2D uRoadWear;/);
   assert.match(asphaltGLSL, /vec3 asphaltAt\(float wet, float polish, float detail, vec4 wear, float fleck\)/);
   assert.match(asphaltGLSL, /float asphaltRoughness\(float wet, float polish, float binder\)/);
+  assert.match(asphaltGLSL, /mix\([^)]*detail\)\*fleck/);
   assert.doesNotMatch(asphaltGLSL, /\b(for|while)\s*\(/);
 
   // Dry untracked asphalt should read matte, not glossy plastic.
   const dryUntracked = evalRoughness(0, 0, 0.5);
-  assert.ok(dryUntracked >= 0.78 && dryUntracked <= 0.92, `dry untracked=${dryUntracked}`);
+  assert.ok(dryUntracked >= 0.76 && dryUntracked <= 0.88, `dry untracked=${dryUntracked}`);
   // Dry polished wheel track catches grazing sun/lamp sheen without turning wet.
   const dryRut = evalRoughness(0, 1, 0.5);
-  assert.ok(dryRut >= 0.52 && dryRut <= 0.68, `dry rut=${dryRut}`);
+  assert.ok(dryRut >= 0.50 && dryRut <= 0.65, `dry rut=${dryRut}`);
   assert.ok(dryRut < dryUntracked - 0.18, "wheel polish must visibly lower dry roughness");
   // Wet control stays reflective and bounded.
   const wetRut = evalRoughness(1, 1, 0.5);
-  assert.ok(wetRut >= 0.15 && wetRut <= 0.25, `wet rut=${wetRut}`);
-  // Negative control: extreme inputs stay clamped inside [0.15, 0.94].
+  assert.ok(wetRut >= 0.14 && wetRut <= 0.24, `wet rut=${wetRut}`);
+  // Negative control: extreme inputs stay clamped inside [0.14, 0.94].
   assert.ok(evalRoughness(0, -1, 2) <= 0.94);
-  assert.ok(evalRoughness(1, 3, -1) >= 0.15);
+  assert.ok(evalRoughness(1, 3, -1) >= 0.14);
 });

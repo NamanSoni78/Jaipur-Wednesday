@@ -24,7 +24,7 @@ def render_dry_patch(rgba, model):
         c = base * (1.0 + 0.38 * binder + 0.49 * fleck)[:, :, None]
         c = c * (1.0 - 0.15 * polish - 0.34 * repair - 0.65 * crack)[:, :, None]
     else:
-        base = np.array([0.074, 0.073, 0.075], dtype=np.float32)[None, None, :]
+        base = np.array([0.072, 0.071, 0.074], dtype=np.float32)[None, None, :]
         chip = np.clip((fleck - 0.05) * 2.8, 0.0, 1.0)
         c = base * (1.0 + 0.38 * binder + 0.56 * fleck)[:, :, None]
         c = c * (1.0 + (np.array([1.06, 1.01, 0.93])[None, None, :] - 1.0) * chip[:, :, None] * 0.55)
@@ -45,7 +45,7 @@ def make_compare(base_bin, final_bin, out_png):
     canvas.paste(Image.fromarray(b_img).resize((580, 540), Image.Resampling.BILINEAR), (40, 50))
     canvas.paste(Image.fromarray(f_img).resize((580, 540), Image.Resampling.BILINEAR), (660, 50))
     draw.text((40, 24), "BEFORE · Baseline (522b7284) — static R, boxy patches, 5.87x crack seam", fill=(255, 160, 140))
-    draw.text((660, 24), "AFTER · Final Try B (n08-asphalt) — crushed chips, organic repairs, seamless", fill=(160, 255, 180))
+    draw.text((660, 24), "AFTER · Final Try C (n08-asphalt) — crushed chips, organic repairs, seamless", fill=(160, 255, 180))
     # Seam crosshairs
     for x0 in (40, 660):
         draw.line([(x0 + 290, 50), (x0 + 290, 62)], fill=(255, 190, 90), width=2)
@@ -78,10 +78,10 @@ def make_brdf_chart(out_png):
         w, h = 288, 200
         # Top: Baseline, Bottom: Final
         base_r = np.clip((0.61 - 0.205 * pol) * (1.0 - wet) + (0.255 - 0.09 * pol) * wet, 0.16, 0.78)
-        fin_r = np.clip((0.86 - 0.27 * pol) * (1.0 - wet) + (0.23 - 0.08 * pol) * wet, 0.15, 0.94)
+        fin_r = np.clip((0.80 - 0.25 * pol) * (1.0 - wet) + (0.22 - 0.08 * pol) * wet, 0.14, 0.94)
         for row_i, (r_val, base_rgb, lbl) in enumerate([
             (base_r, np.array([0.061, 0.065, 0.072]), f"Base r={base_r:.2f}"),
-            (fin_r, np.array([0.074, 0.073, 0.075]), f"Final r={fin_r:.2f}"),
+            (fin_r, np.array([0.072, 0.071, 0.074]), f"Final r={fin_r:.2f}"),
         ]):
             ry = y0 + row_i * 102
             u = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
@@ -101,7 +101,7 @@ def make_brdf_chart(out_png):
     draw.text((32, y_cal - 22), "Linear Albedo Calibration (sRGB-displayed @ +1.0 EV) · Dry Asphalt vs Nearby Jaipur Materials", fill=(235, 238, 245))
     swatches = [
         ("Base Asphalt\n(0.061,0.065,0.072)", (0.061, 0.065, 0.072)),
-        ("Final Asphalt\n(0.074,0.073,0.075)", (0.074, 0.073, 0.075)),
+        ("Final Asphalt\n(0.074,0.073,0.075)", (0.072, 0.071, 0.074)),
         ("Wheel Rut Dry\n(-18% albedo)", (0.061, 0.060, 0.061)),
         ("Tar Repair Dry\n(-30% albedo)", (0.052, 0.051, 0.052)),
         ("Jaipur Sandstone\n(0.395,0.306,0.239)", (0.395, 0.306, 0.239)),
@@ -117,13 +117,13 @@ def make_brdf_chart(out_png):
         draw.text((sx + 6, y_cal + 120), label, fill=(215, 220, 228))
 
     # Roughness scale strip
-    draw.text((32, 515), "Roughness Range:  Baseline dry = 0.55–0.68 (rut 0.34–0.47, too glossy)   →   Final dry = 0.79–0.93 (rut 0.52–0.66, tar patch ~0.48–0.60)   |   Wet = 0.15–0.28", fill=(180, 235, 195))
+    draw.text((32, 515), "Roughness Range:  Baseline dry = 0.55–0.68 (rut 0.34–0.47, too glossy)   →   Final dry = 0.73–0.87 (rut 0.51–0.63, tar patch ~0.46–0.58)   |   Wet = 0.14–0.26", fill=(180, 235, 195))
     canvas.save(out_png)
 
 if __name__ == "__main__":
     make_compare(
         "/tmp/n08_baseline_rgba.bin",
-        "/tmp/n08_try_b_rgba.bin",
+        "/tmp/n08_try_c_rgba.bin",
         "research/qa/part6-w7/n08-asphalt/compare_before_after_2x2.png",
     )
     make_brdf_chart("research/qa/part6-w7/n08-asphalt/brdf_calibration_chart.png")
