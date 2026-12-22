@@ -15,23 +15,24 @@ selection = [
     ("tonk_road","pier","night"),
     ("ward15","courtyard","day"),
 ]
-comparison = "buildings.csv"
+comparisons = ["buildings.csv"]
 if "--overlaps" in sys.argv[2:]:
-    comparison = "overlaps.csv"
+    comparisons = ["overlaps.csv", "brass.csv"]
     selection = [
         ("north_lots","pair","day"),
         ("north_lots","bend","golden"),
         ("north_lots","facades","night"),
         ("east_seam","roofs","day"),
-        ("east_seam","boundary","day"),
+        ("brass_lane","kits","day"),
     ]
-with (evidence/comparison).open() as f:
-    pairs = {}
-    for entry in csv.DictReader(f):
-        b,a = (rows[entry[k]] for k in ("before","after"))
-        key = (a["location"],a["pose"],a["slot"])
-        if key in selection:
-            pairs[key] = (b,a)
+pairs = {}
+for comparison in comparisons:
+    with (evidence/comparison).open() as f:
+        for entry in csv.DictReader(f):
+            b,a = (rows[entry[k]] for k in ("before","after"))
+            key = (a["location"],a["pose"],a["slot"])
+            if key in selection and key not in pairs:
+                pairs[key] = (b,a)
 images = {}
 metadata = []
 for key in selection:
