@@ -113,7 +113,12 @@ export class TerrainSystem {
         vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
         vec2 q=abs(fract(bay)-.5);
         float aa=clamp(length(fwidth(bay)),.003,.14);
-        float arch=max(q.x-.21,max(.5-fract(bay.y)-.26,length(vec2(q.x,max(fract(bay.y)-.57,0.)))-.21));
+        // Stable house-wide lintel profile. Adjacent windows share joinery,
+        // while each opening has its own shutters and occupancy.
+        float spring=mix(.07,.165,smoothstep(.58,.76,terrace.z));
+        float rise=fract(bay.y)-.5;
+        float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
+        float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
         float upright=step(1.4,wallSize.y);
         float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
         float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
@@ -121,7 +126,16 @@ export class TerrainSystem {
         float grain=fract(dot(floor(wallPos*7.),vec3(.103,.713,.371)));
         diffuseColor.rgb*=.76+.09*grain+.14*wallLocal.y;
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.032,.045),opening);
+        if (wallLocal.z>.5 && upright>.5) {
+          // Limewash, a sill and a short shadow below the projecting string course.
+          float course=fract(bay.y);
+          float shade=1.-smoothstep(.0,.09+aa,.96-min(course,.96));
+          float sill=(1.-smoothstep(.014,.018+aa,abs(course-.202)))*
+                     (1.-smoothstep(.24,.26+aa,q.x));
+          vec3 wash=mix(vec3(.87,.69,.57),vec3(1.12,1.09,1.04),terrace.z);
+          diffuseColor.rgb*=wash*(1.-.33*shade);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.51,.33),sill*.85);
+        }
         if(wallSize.y<.24 && wallLocal.y>.999){
           vec2 uv=terrace.xy*vec2(1.66,2.5);
           uv.x+=.5*mod(floor(uv.y),2.);
@@ -140,20 +154,28 @@ export class TerrainSystem {
         // A recessed arch reveals a different part of its jamb at a
         // glancing angle. Divide the glazed area with a transom and grille.
         vec3 facing=normalize(vNormal*mat3(viewMatrix));
+        float grille=0.;
+        if(opening>.001){
         vec3 eye=normalize(cameraPosition-wallPos);
         vec3 tangent=cross(vec3(0.,1.,0.),facing);
         vec2 ray=vec2(dot(eye,tangent),eye.y)/max(.3,dot(eye,facing));
         vec2 glass=fract(bay)-.5-ray*.046;
-        float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-.07,0.)))-.21));
+        float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-spring,0.)))-.21));
         float inside=1.-smoothstep(-aa,aa,reveal);
         float bars=min(abs(glass.x),abs(glass.y-.075));
         float lattice=smoothstep(.006,.011+aa,bars);
         vec3 pane=mix(vec3(.023,.035,.048),vec3(.10,.17,.22),smoothstep(-.2,.28,-eye.y));
         pane*=1.-.7*uNight.x;
         diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
+        float closed=1.-smoothstep(.18,.22,room);
+        float slats=1.-smoothstep(.045,.13+aa*8.,abs(fract(glass.y*12.)-.5));
+        vec3 wood=mix(vec3(.037,.105,.092),vec3(.18,.064,.029),terrace.z);
+        wood*=1.-.42*slats*(1.-smoothstep(.018,.06,aa));
+        diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
+        grille=inside*lattice;
+        }
         diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);
-        float occupied=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
-        float grille=inside*lattice;`,
+        float occupied=room;`,
           )
           .replace(
             "#include <emissivemap_fragment>",

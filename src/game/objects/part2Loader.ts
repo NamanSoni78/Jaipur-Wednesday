@@ -23,6 +23,7 @@ import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
 import { finishElevations } from "./elevations";
+import { refineCityBatch } from "./cityBatch";
 import { applyLayout } from "./lotLayout";
 import lotFit from "./lotFit.json";
 import { fitTerraces } from "./terraces";
@@ -1314,6 +1315,8 @@ export class Part2Loader {
     const qTag = layerData.quadrant >= 0 ? `:q${layerData.quadrant}` : "";
     bm.name = `p2:${job.key}:${layerData.layer}${qTag}:${bucket}:r${job.ring}`;
     bm.perObjectFrustumCulled = !this.packed?.visibility;
+    // Road vertices bend onto the heightfield beyond the source bounds.
+    if (this.packed?.visibility && layerData.layer !== "roads") refineCityBatch(bm);
     bm.sortObjects = false;
     bm.frustumCulled = true;
 
