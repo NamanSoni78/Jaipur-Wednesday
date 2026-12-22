@@ -129,14 +129,25 @@ export function fitTerraces(
       continue;
     const world = (u: number, v: number) => ({ x: basis.x + u * c + v * s, z: basis.z - u * s + v * c });
     const centre = world(midU, midV);
-    const heights = [left, right].flatMap((u) =>
+    const cornerHeights = [left, right].flatMap((u) =>
       [back, front].map((v) => {
         const q = world(u, v);
         return grade(q.x, q.z);
       }),
     );
+    // Sample perimeter mid-edges as well as corners so convex ridges or
+    // concave gullies never expose an unsupported foundation or bury a roof.
+    const edgeHeights = [
+      world(midU, back),
+      world(midU, front),
+      world(left, midV),
+      world(right, midV),
+    ].map((q) => grade(q.x, q.z));
     const datum = grade(centre.x, centre.z);
-    const relief = Math.max(...heights) - Math.min(...heights);
+    const allHeights = [...cornerHeights, ...edgeHeights, datum];
+    const minH = Math.min(...allHeights);
+    const maxH = Math.max(...allHeights);
+    const relief = Math.max(...cornerHeights) - Math.min(...cornerHeights);
     const stacks: Part[][] = [];
     for (const p of structure) {
       const col = stacks.find((a) => Math.hypot(p.u - a[0].u, p.v - a[0].v) < 0.08);
@@ -149,6 +160,7 @@ export function fitTerraces(
     const slope = Math.abs(datum - floor) > 1.75 || relief > 2.6 ||
       stacks.some(([p]) => p.y - floor > 1.75);
     const offsets = new Map<Part, number>();
+    const partCourse = new Map<Part, number>();
     let levels = Math.max(...stacks.filter((a) => isPanel(a[0])).map((a) => a.length));
     if (slope) {
       if (strip || relief < 1.2 || relief > 7.5 || doors.length !== 1 || panels.length < 3 ||
@@ -165,24 +177,72 @@ export function fitTerraces(
       if (!valid || levels < 2) continue;
     }
     const course = (p: Part) => offsets.get(p) ?? 0;
+    for (const col of stacks) {
+      const baseCourse = course(col[0]);
+      col.forEach((p, i) => partCourse.set(p, baseCourse + i));
+    }
     if (
       !Number.isFinite(levels) || levels > 4 || levels < 1 ||
       stacks.some((a) => a.length + course(a[0]) > levels ||
           a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - 2.2) > 0.8)))
     ) continue;
-    const doorstep = (slope ? grade(doors[0].x, doors[0].z) : datum) - 0.1;
-    const base = slope ? clamp(Math.max(...heights) + .85 - levels * 2.88, doorstep, doorstep + .34) : doorstep;
-    const rise = slope ? clamp((Math.max(...heights) + 1 - base) / levels, 2.56, 2.88)
-      : clamp((Math.max(...panels.map((p) => p.y + p.h)) - base) / levels, 2.42, 2.88);
-    if (slope && (base + levels * rise < Math.max(...heights) + .55 ||
-        base - Math.min(...heights) > 5.2)) continue;
+
+    // Pre-seat the entrance door against its exterior wall plane so floor
+    // elevation is referenced to the actual seated threshold grade rather than
+    // the lot centre or an unseated doorway offset.
+    const seatDoor = (p: Part, refRise: number) => {
+      const sides = [
+        [0, 1],
+        [0, -1],
+        [1, 0],
+        [-1, 0],
+      ]
+        .map(([a, b]) => {
+          const cos = b * c - a * s,
+            sin = b * s + a * c;
+          const span = a ? d : w;
+          const dist = Math.abs(a * (p.u - midU) + b * (p.v - midV) - (a ? w : d) / 2);
+          return { a, b, cos, sin, span, score: dist + 1.3 * (1 - p.c * cos - p.s * sin) };
+        })
+        .filter((side) => side.span >= p.w * 0.8 + 0.12)
+        .sort((a, b) => a.score - b.score);
+      const side = sides[0];
+      if (!side) return undefined;
+      const { a, b, cos, sin, span } = side;
+      const scale = Math.min(1, (span - 0.12) / p.w, (refRise - 0.07) / p.h);
+      const room = (span - p.w * scale) / 2 - 0.05;
+      const along = clamp(a ? p.v - midV : p.u - midU, -room, room);
+      const backing = panels.find(
+        (t) =>
+          (slope ? (partCourse.get(t) ?? 0) === 0 : t.y - floor < 1.75) &&
+          Math.abs(t.c * cos + t.s * sin) > 0.998 &&
+          Math.abs(a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2) < 0.26 &&
+          Math.abs((a ? t.v - midV : t.u - midU) - along) < t.w * 0.5,
+      );
+      const offset = backing ? backing.d / 2 + 0.018 : -0.045;
+      const u = midU + (a ? a * (w / 2 + offset) : along);
+      const v = midV + (b ? b * (d / 2 + offset) : along);
+      const q = world(u, v);
+      return { a, b, cos, sin, span, scale, u, v, threshold: grade(q.x, q.z) };
+    };
+
+    const refDoor = doors.length === 1 ? seatDoor(doors[0], slope ? 2.65 : 2.56) : undefined;
+    const doorstep = (refDoor ? refDoor.threshold : datum) - 0.1;
+    const base = slope
+      ? clamp(maxH + 0.85 - levels * 2.88, doorstep, doorstep + 0.34)
+      : clamp(maxH + 0.85 - levels * 2.88, doorstep, doorstep + 0.24);
+    const panelTop = Math.max(...panels.map((p) => p.y + p.h));
+    const rise = slope
+      ? clamp((maxH + 1 - base) / levels, 2.56, 2.88)
+      : clamp((Math.max(panelTop, maxH + 0.95) - base) / levels, 2.42, 2.88);
+    if (slope && (base + levels * rise < maxH + 0.55 || base - minH > 6.8)) continue;
     const top = base + levels * rise,
-      low = Math.min(base, ...heights) - 0.32;
+      low = Math.min(base, minH) - (slope ? 0.42 : 0.32);
     if (
       parts.some(
         (p) =>
-          p.y < (slope ? grade(p.x, p.z) : base) - 2 ||
-          p.y > (slope ? grade(p.x, p.z) + levels * rise : top) + 2.5 ||
+          p.y < (slope ? grade(p.x, p.z) : Math.min(base, minH)) - 2 ||
+          p.y > (slope ? grade(p.x, p.z) + levels * rise : Math.max(top, maxH + levels * rise)) + 2.5 ||
           Math.abs(p.u - midU) > w / 2 + 2 ||
           Math.abs(p.v - midV) > d / 2 + 2,
       )
@@ -230,48 +290,15 @@ export function fitTerraces(
     }
     for (const col of stacks) col.forEach((p, i) => place(p, p.u, p.v, base + (course(col[0]) + i) * rise, 1, rise / p.h));
     for (const p of panels) {
-      p.lift = slope ? p.g.matrices[p.k + 13] - p.y : 0;
+      p.lift = p.g.matrices[p.k + 13] - p.y;
       const key = cell(p.x, p.z);
       if (!mounts.has(key)) mounts.set(key, []);
       mounts.get(key)!.push(p);
     }
     for (const p of doors) {
-      // Choose the nearest exterior plane, preferring its original facing.
-      const sides = [
-        [0, 1],
-        [0, -1],
-        [1, 0],
-        [-1, 0],
-      ]
-        .map(([a, b]) => {
-          const cos = b * c - a * s,
-            sin = b * s + a * c;
-          const span = a ? d : w;
-          const dist = Math.abs(a * (p.u - midU) + b * (p.v - midV) - (a ? w : d) / 2);
-          return { a, b, cos, sin, span, score: dist + 1.3 * (1 - p.c * cos - p.s * sin) };
-        })
-        .filter((side) => side.span >= p.w * 0.8 + 0.12)
-        .sort((a, b) => a.score - b.score);
-      const side = sides[0];
-      if (!side) continue;
-      const { a, b, cos, sin, span } = side;
-      const scale = Math.min(1, (span - 0.12) / p.w, (rise - 0.07) / p.h);
-      const room = (span - p.w * scale) / 2 - 0.05;
-      const along = clamp(a ? p.v - midV : p.u - midU, -room, room);
-      // If a ground-floor panel was culled, seat the frame against the
-      // actual recessed core instead of hanging it at the outer wall plane.
-      const backing = panels.find(
-        (t) =>
-          (slope ? t.g.matrices[t.k + 13] - base : t.y - floor) < 1.75 &&
-          Math.abs(t.c * cos + t.s * sin) > 0.998 &&
-          Math.abs(a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2) < 0.26 &&
-          Math.abs((a ? t.v - midV : t.u - midU) - along) < t.w * 0.5,
-      );
-      const offset = backing ? backing.d / 2 + 0.018 : -0.045;
-      const u = midU + (a ? a * (w / 2 + offset) : along);
-      const v = midV + (b ? b * (d / 2 + offset) : along);
-      const q = world(u, v),
-        threshold = grade(q.x, q.z);
+      const seated = seatDoor(p, rise);
+      if (!seated) continue;
+      const { cos, sin, scale, u, v, threshold } = seated;
       const y = clamp(threshold - 0.04, base - 0.45, base + 0.18);
       place(p, u, v, y, scale, Math.min(scale, (base + rise - y - 0.07) / p.h), 1, cos, sin);
       stats.doors++;
