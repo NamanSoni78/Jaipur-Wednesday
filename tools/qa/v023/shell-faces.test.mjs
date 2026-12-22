@@ -43,3 +43,18 @@ test("Ramganj retains each street-facing pane and its complete roof outline", ()
   const y = g.attributes.position;
   assert.equal(Math.max(...Array.from(kept, i => y.getY(i))), Math.fround(recipe.bbox[1]));
 });
+
+test("packing keeps every drawn vertex and normalized style value in triangle order", async () => {
+  const { compactShell } = await import("../../../src/game/objects/shellFaces.ts");
+  const parts = [cube(0), cube(1)];
+  const g = boxes(parts);
+  g.setAttribute("style", new T.BufferAttribute(Uint8Array.from({length:48}, (_, i) => i * 5), 1, true));
+  stripBuriedFaces(g, parts);
+  const stream = () => Array.from(g.index.array, i => Object.values(g.attributes).flatMap(
+    a => Array.from(a.array.slice(i*a.itemSize,(i+1)*a.itemSize))));
+  const before = stream();
+  assert.equal(compactShell(g), 8);
+  assert.equal(g.attributes.style.normalized, true);
+  assert.deepEqual(stream(), before);
+  assert.equal(compactShell(g), 0);
+});

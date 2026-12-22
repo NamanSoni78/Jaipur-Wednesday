@@ -19,7 +19,7 @@
 import * as THREE from "three";
 import { objectLibrary } from "./library";
 import { lodParts, type Lod } from "./interpreter";
-import { stripBuriedFaces } from "./shellFaces";
+import { compactShell, stripBuriedFaces } from "./shellFaces";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
@@ -1643,10 +1643,11 @@ export class Part2Loader {
     // sealed faces, before the elevation pass adds free-standing shades.
     const shell = recipe.tags?.includes("building") ||
       /\.(building|bldg|house|shophouse|apartment|bazaar|residential)\./.test(recipe.id);
-    if (!packed && shell && buckets.opaque && "parts" in recipe)
+    const stripped = !packed && shell && buckets.opaque && "parts" in recipe &&
       stripBuriedFaces(buckets.opaque, lodParts(recipe, lod));
     if (buckets.opaque) finishElevations(buckets.opaque, recipe, base);
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
+    if (stripped && buckets.opaque) compactShell(buckets.opaque);
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
       ? []

@@ -322,11 +322,12 @@ float p2H = max(0.0, vFacade.y);
 ${roadStride ? "float p2Wear = roadVariation;" : `vec2 p2Cell = floor(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
 vec2 p2F = fract(vFacade.xz * 0.42 + vec2(p2H * 0.31, -p2H * 0.19));
 p2F = p2F * p2F * (3.0 - 2.0 * p2F);
-float p2N00 = fract(sin(dot(p2Cell, vec2(127.1, 311.7))) * 43758.5453);
-float p2N10 = fract(sin(dot(p2Cell + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
-float p2N01 = fract(sin(dot(p2Cell + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
-float p2N11 = fract(sin(dot(p2Cell + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
-float p2Wear = mix(mix(p2N00, p2N10, p2F.x), mix(p2N01, p2N11, p2F.x), p2F.y);`}
+// Four lattice corners in parallel. Hash identical integer coordinates
+// identically on either side of a cell boundary.
+vec4 px = fract((p2Cell.x + vec4(0.,1.,0.,1.)) * .1031);
+vec4 py = fract((p2Cell.y + vec4(0.,0.,1.,1.)) * .11369);
+vec4 n = fract((px + py + .31) * (px * py + .27) * 43.731);
+float p2Wear = mix(mix(n.x,n.y,p2F.x),mix(n.z,n.w,p2F.x),p2F.y);`}
 // Shadowless tiers need a narrow occlusion foot. Keep horizontal road slabs out.
 float p2BaseAO = mix(.72, 1., smoothstep(.04, .62, p2H));
 ${roadStride ? "" : `if (vFinish.x < -.5) {
@@ -462,7 +463,7 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   vec3 skyThrough=vec3(.069,.141,.22)*(.06+.94*horizon)*(1.-uNight.x);
   // Look through the glass to a recessed display. The ray terminates at
   // the first wall of the room, so shelves stay behind the window frame.
-  if (vPane.x > 1.5 && nearPane > 0. && abs(worldN.y)<.5) {
+  if (nearPane > 0. && abs(worldN.y)<.5) {
     vec3 ray = normalize(worldP-cameraPosition);
     vec3 right = normalize(cross(vec3(0.,1.,0.),worldN));
     vec2 slope = vec2(dot(ray,right),ray.y)/max(.14,-dot(ray,worldN));
@@ -471,6 +472,21 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
     float depth = clamp(min(hit.x,hit.y),0.,1.);
     vec2 wall = pane+depth*slope;
     float rear = smoothstep(.98,1.,depth);
+    if (vPane.x < 1.5) {
+      // Residential glass. The curtain sits just inside the frame while
+      // the coloured back wall and ceiling move with the viewing ray.
+      vec2 fabric = pane + slope * .075;
+      float width = .09 + .32 * fract(seed * 37.);
+      float drape = 1.-smoothstep(width-.02,width+.02,min(fabric.x,1.-fabric.x));
+      float folds = .7+.18*cos(fabric.x*51.);
+      vec3 plaster = mix(vec3(.45,.31,.19),vec3(.19,.34,.31),warmth);
+      vec3 room = plaster * (.16+.46*rear+.23*wall.y);
+      room = mix(room,vec3(.44,.28,.16)*folds,drape);
+      float joinery = min(abs(pane.x-.5),abs(pane.y-.74));
+      bar = 1.-smoothstep(.009,.027,min(joinery,min(edge.x,edge.y)));
+      skyThrough = mix(skyThrough,skyThrough*.56+room*(.17*(1.-uNight.x)+power*lit*lamp),nearPane);
+      shape *= mix(1.,.48+.34*rear-.26*drape,nearPane);
+    } else {
     vec2 bay = wall*vec2(4.,3.);
     vec2 cell = fract(bay);
     float grain = fract(dot(floor(bay),vec2(.618,.382))+seed*13.);
@@ -503,6 +519,7 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
     diffuseColor.rgb = mix(diffuseColor.rgb,room*.09,nearPane);
     skyThrough = mix(skyThrough,incoming+.44*skyThrough,nearPane);
     shape *= 1.-.90*nearPane;
+    }
   }
   float reveal=1.-.93*bar*nearPane;
   diffuseColor.rgb*=reveal;

@@ -15,6 +15,7 @@ type Part = {
   d: number;
   u: number;
   v: number;
+  lift?: number;
 };
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(x, hi));
 const isPanel = (p: Part) => p.g.recipeId.startsWith("walls_gates.wall.");
@@ -134,11 +135,8 @@ export function fitTerraces(
         return grade(q.x, q.z);
       }),
     );
-    if (
-      Math.abs(grade(centre.x, centre.z) - floor) > 1.75 ||
-      Math.max(...heights) - Math.min(...heights) > 2.6
-    )
-      continue;
+    const datum = grade(centre.x, centre.z);
+    const relief = Math.max(...heights) - Math.min(...heights);
     const stacks: Part[][] = [];
     for (const p of structure) {
       const col = stacks.find((a) => Math.hypot(p.u - a[0].u, p.v - a[0].v) < 0.08);
@@ -146,28 +144,45 @@ export function fitTerraces(
       else stacks.push([p]);
     }
     for (const col of stacks) col.sort((a, b) => a.y - b.y);
-    const levels = Math.max(...stacks.filter((a) => isPanel(a[0])).map((a) => a.length));
+    // On hills the placement pass draped each column separately. Infer
+    // courses relative to local grade, including missing bottom panels.
+    const slope = Math.abs(datum - floor) > 1.75 || relief > 2.6 ||
+      stacks.some(([p]) => p.y - floor > 1.75);
+    const offsets = new Map<Part, number>();
+    let levels = Math.max(...stacks.filter((a) => isPanel(a[0])).map((a) => a.length));
+    if (slope) {
+      if (strip || relief < 1.2 || relief > 7.5 || doors.length !== 1 || panels.length < 3 ||
+          Math.abs(doors[0].y - grade(doors[0].x, doors[0].z)) > .9) continue;
+      let valid = true;
+      for (const col of stacks) {
+        const first = col[0];
+        const dy = first.y - grade(first.x, first.z);
+        const offset = Math.max(0, Math.round(dy / 2.2));
+        if (Math.abs(dy - offset * 2.2) > .94) valid = false;
+        offsets.set(first, offset);
+        if (isPanel(first)) levels = Math.max(levels, offset + col.length);
+      }
+      if (!valid || levels < 2) continue;
+    }
+    const course = (p: Part) => offsets.get(p) ?? 0;
     if (
-      !Number.isFinite(levels) ||
-      levels > 4 ||
-      levels < 1 ||
-      stacks.some(
-        (a) =>
-          a.length > levels ||
-          a[0].y - floor > 1.75 ||
-          a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - 2.2) > 0.8)),
-      )
-    )
-      continue;
-    const base = grade(centre.x, centre.z) - 0.1;
-    const rise = clamp((Math.max(...panels.map((p) => p.y + p.h)) - base) / levels, 2.42, 2.88);
+      !Number.isFinite(levels) || levels > 4 || levels < 1 ||
+      stacks.some((a) => a.length + course(a[0]) > levels ||
+          a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - 2.2) > 0.8)))
+    ) continue;
+    const doorstep = (slope ? grade(doors[0].x, doors[0].z) : datum) - 0.1;
+    const base = slope ? clamp(Math.max(...heights) + .85 - levels * 2.88, doorstep, doorstep + .34) : doorstep;
+    const rise = slope ? clamp((Math.max(...heights) + 1 - base) / levels, 2.56, 2.88)
+      : clamp((Math.max(...panels.map((p) => p.y + p.h)) - base) / levels, 2.42, 2.88);
+    if (slope && (base + levels * rise < Math.max(...heights) + .55 ||
+        base - Math.min(...heights) > 5.2)) continue;
     const top = base + levels * rise,
       low = Math.min(base, ...heights) - 0.32;
     if (
       parts.some(
         (p) =>
-          p.y < base - 2 ||
-          p.y > top + 2.5 ||
+          p.y < (slope ? grade(p.x, p.z) : base) - 2 ||
+          p.y > (slope ? grade(p.x, p.z) + levels * rise : top) + 2.5 ||
           Math.abs(p.u - midU) > w / 2 + 2 ||
           Math.abs(p.v - midV) > d / 2 + 2,
       )
@@ -213,8 +228,9 @@ export function fitTerraces(
       const reach = Math.hypot(x - p.x, y - p.y, z - p.z) + Math.max(0, (sy - 1) * p.h);
       moved.set(p.g, Math.max(reach, moved.get(p.g) ?? 0));
     }
-    for (const col of stacks) col.forEach((p, i) => place(p, p.u, p.v, base + i * rise, 1, rise / p.h));
+    for (const col of stacks) col.forEach((p, i) => place(p, p.u, p.v, base + (course(col[0]) + i) * rise, 1, rise / p.h));
     for (const p of panels) {
+      p.lift = slope ? p.g.matrices[p.k + 13] - p.y : 0;
       const key = cell(p.x, p.z);
       if (!mounts.has(key)) mounts.set(key, []);
       mounts.get(key)!.push(p);
@@ -246,7 +262,7 @@ export function fitTerraces(
       // actual recessed core instead of hanging it at the outer wall plane.
       const backing = panels.find(
         (t) =>
-          t.y - floor < 1.75 &&
+          (slope ? t.g.matrices[t.k + 13] - base : t.y - floor) < 1.75 &&
           Math.abs(t.c * cos + t.s * sin) > 0.998 &&
           Math.abs(a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2) < 0.26 &&
           Math.abs((a ? t.v - midV : t.u - midU) - along) < t.w * 0.5,
@@ -311,7 +327,7 @@ export function fitTerraces(
                 const pm = panel.g.matrices,
                   pk = panel.k;
                 const height = pm[pk + 5] * recipes.get(panel.g.recipeId)!.bbox![1];
-                const centre = y + box[1] * m[k + 5] * 0.5;
+                const centre = y + (panel.lift ?? 0) + box[1] * m[k + 5] * 0.5;
                 if (centre < pm[pk + 13] || centre > pm[pk + 13] + height) continue;
                 const dx = x - panel.x,
                   dz = z - panel.z;
@@ -325,13 +341,14 @@ export function fitTerraces(
               }
             }
           if (!target) continue;
+          m[k + 13] += target.lift ?? 0;
           m[k + 12] -= target.s * shift;
           m[k + 14] -= target.c * shift;
           m[k] = target.c * sx;
           m[k + 2] = -target.s * sx;
           m[k + 8] = target.s * sz;
           m[k + 10] = target.c * sz;
-          moved.set(g, Math.max(moved.get(g) ?? 0, Math.abs(shift)));
+          moved.set(g, Math.max(moved.get(g) ?? 0, Math.hypot(shift, target.lift ?? 0)));
           stats.mounted++;
         }
       }

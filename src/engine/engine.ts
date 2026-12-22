@@ -467,7 +467,7 @@ export async function createEngine(
   // baseline system (scripts/pipeline/06_heroes.py).
   const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes, nightLights.field.phase);
 
-  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers);
+  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers, renderer.extensions.has("WEBGL_multi_draw"));
   const life = new AmbientLife(scene, terrain);
   const streamer = new ChunkStreamer(
     scene,

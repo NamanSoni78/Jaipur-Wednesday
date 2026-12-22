@@ -35,3 +35,26 @@ export function stripBuriedFaces(g: T.BufferGeometry, parts: PartRecipe[]) {
   g.setIndex(new T.BufferAttribute(new Uint32Array(kept), 1));
   return (index.count - kept.length) / 3;
 }
+
+// Run only once all face-indexed elevation and glass attributes are baked.
+// Preserve source order and copy raw values, including normalized byte data.
+export function compactShell(g: T.BufferGeometry) {
+  const index = g.index;
+  const count = g.attributes.position.count;
+  const attributes = Object.entries(g.attributes);
+  if (!index || attributes.some(([, a]) => !(a instanceof T.BufferAttribute) || a.count !== count)) return 0;
+  const map = new Uint32Array(count);
+  for (const i of index.array) map[i] = 1;
+  let size = 0;
+  for (let i = 0; i < count; i++) if (map[i]) map[i] = ++size;
+  if (size === count) return 0;
+  for (const [name, a] of attributes) {
+    const n = a.itemSize;
+    const compact = a.array.slice(0, n * size);
+    for (let i = 0; i < count; i++) if (map[i])
+      for (let j = 0; j < n; j++) compact[(map[i] - 1) * n + j] = a.array[i * n + j];
+    g.setAttribute(name, new T.BufferAttribute(compact, n, a.normalized));
+  }
+  g.setIndex(new T.BufferAttribute(index.array.map(i => map[i] - 1), 1));
+  return count - size;
+}

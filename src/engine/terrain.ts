@@ -1,3 +1,4 @@
+import { refineCityBatch } from "../game/objects/cityBatch";
 import { RoadInterior } from "./roadInterior";
 import { Contact, contactGLSL, footprint, type Foot } from "./contact";
 import { pedestrianSurfaces, type Street } from "../game/life/routes";
@@ -83,6 +84,7 @@ export class TerrainSystem {
     host: HTMLElement,
     readonly night: NightField,
     private readonly groundLayers?: THREE.CompressedArrayTexture,
+    private readonly multiDraw = false,
   ) {
     this.overlay = new GradeOverlay(field, host);
     this.plaster.onBeforeCompile = (shader) => {
@@ -93,16 +95,21 @@ export class TerrainSystem {
         shader.vertexShader.replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
-        wallPos=(instanceMatrix*vec4(position,1.)).xyz;
-        wallSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+        #ifdef USE_BATCHING
+          mat4 wallTransform = batchingMatrix;
+        #else
+          mat4 wallTransform = instanceMatrix;
+        #endif
+        wallPos=(wallTransform*vec4(position,1.)).xyz;
+        wallSize=vec2(length(wallTransform[0].xyz),length(wallTransform[1].xyz));
         bool side=abs(normal.x)>.9;
         wallLocal=vec3((side?position.z:position.x)+.5,position.y+.5,1.-abs(normal.y));
-        vec2 span=vec2(wallSize.x,length(instanceMatrix[2].xyz));
+        vec2 span=vec2(wallSize.x,length(wallTransform[2].xyz));
         terraceSpan=span;
         if(side)wallSize.x=span.y;
         vec2 offset=position.xz*span;
         terrace=vec3(offset,
-          fract(dot(instanceMatrix[3].xz,vec2(.1231,.3237))));`,
+          fract(dot(wallTransform[3].xz,vec2(.1231,.3237))));`,
         );
       shader.fragmentShader =
         contactGLSL + "\n" + "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
@@ -291,7 +298,16 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
       if (walls.length) {
-        const batch = new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
+        // The fallback still submits one draw on drivers without multi-draw.
+        const batch = this.multiDraw && walls.length >= 64
+          ? new THREE.BatchedMesh(walls.length, 24, 36, this.plaster)
+          : new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
+        if (batch instanceof THREE.BatchedMesh) {
+          const box = batch.addGeometry(this.stoneBox);
+          for (let i = 0; i < walls.length; i++) batch.addInstance(box);
+          batch.sortObjects = false;
+          refineCityBatch(batch, 0);
+        }
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
         walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish }, i) => {

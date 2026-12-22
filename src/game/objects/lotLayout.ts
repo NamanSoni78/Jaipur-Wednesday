@@ -128,7 +128,19 @@ export function applyLayout(
       m[k + 2] *= scale;
       m[k + 8] *= scale;
       m[k + 10] *= scale;
-      growth.set(g, Math.max(growth.get(g) ?? 0, Math.hypot(tx, dy, tz)));
+      // A lateral setback on a slope changes grade at the door by a
+      // different amount than at the lot centre. Keep the lintel fixed.
+      let lift = 0;
+      if (chunk.terraces?.has(id) && g.recipeId.startsWith("doors.")) {
+        const h = (recipes.get(g.recipeId)?.bbox?.[1] ?? 0) * m[k + 5];
+        const delta = ground(m[k + 12], m[k + 14]) - .04 - m[k + 13];
+        if (h > 0 && Math.abs(delta) > .14) {
+          lift = Math.max(-.48, Math.min(delta, Math.max(0, h - 1.75)));
+          m[k + 13] += lift;
+          m[k + 5] *= (h - lift) / h;
+        }
+      }
+      growth.set(g, Math.max(growth.get(g) ?? 0, Math.hypot(tx, dy, tz) + Math.abs(lift)));
     }
     for (const b of chunk.terraces?.get(id) ?? []) {
       b.x = x + dx + (b.x - x) * scale;
@@ -136,6 +148,14 @@ export function applyLayout(
       b.y += dy;
       b.w *= scale;
       b.d *= scale;
+      if (b.finish === "core") {
+        let bottom = b.y - b.h / 2;
+        for (const u of [-b.w/2, b.w/2]) for (const v of [-b.d/2, b.d/2])
+          bottom = Math.min(bottom, ground(b.x + b.c*u + b.s*v, b.z - b.s*u + b.c*v) - .2);
+        const extraDepth = b.y - b.h / 2 - bottom;
+        b.y -= extraDepth / 2;
+        b.h += extraDepth;
+      }
     }
   }
   for (const layer of chunk.layers) {

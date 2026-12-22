@@ -119,3 +119,40 @@ test("a brass door does not lock the entire c11_9 house as a temple", () => {
     if (cols[7].startsWith("heritage.temple.")) assert.equal(cols[11], "true");
   }
 });
+
+test("hillside kits have level storeys, a closed downhill foundation and a door at grade", async () => {
+  const { bake, recipes, hf } = await import("./map-input.mjs");
+  const { alignFrontages } = await import("../../../src/game/objects/frontage.ts");
+  const { fitTerraces } = await import("../../../src/game/objects/terraces.ts");
+  const { carriagewayLinks } = await import("../../../src/engine/roadJoints.ts");
+  const ground = (x, z) => hf.groundMeshHeightAt(x, z);
+  const tile = bake(JSON.parse(readFileSync("public/world/part2/z15/chunks/c10_10.json","utf8")));
+  alignFrontages(tile, recipes, ground, carriagewayLinks);
+  fitTerraces(tile, recipes, ground);
+  const plan = JSON.parse(readFileSync("src/game/objects/lotFit.json","utf8"));
+  assert.equal(applyLayout(tile, recipes, ground, plan), plan[tile.key].length);
+  for (const id of [183,189,190,196]) {
+    const [core, roof] = tile.terraces.get(id);
+    assert.ok(Math.abs(core.y + core.h / 2 - roof.y) < .03);
+    const levels = new Set();
+    let doors = 0;
+    for (const g of tile.layers[0].groups) {
+      const m = g.matrices;
+      g.sources.forEach((source,i) => {
+        if (source !== id) return;
+        const k = i*16 + 12;
+        const grade = ground(m[k], m[k+2]);
+        if (g.recipeId.startsWith("doors.")) {
+          doors++;
+          assert.ok(Math.abs(m[k+1]-grade)<.55, id+" threshold "+(m[k+1]-grade));
+        }
+        if (g.recipeId.startsWith("walls_gates.wall.")) {
+          levels.add(m[k+1].toFixed(3));
+          assert.ok(core.y - core.h/2 <= grade, id+" foundation");
+        }
+      });
+    }
+    assert.equal(doors,1);
+    assert.ok(levels.size>=2 && levels.size<=3);
+  }
+});
