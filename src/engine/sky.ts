@@ -1745,8 +1745,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   sun.shadow.camera.right = currentBoxHalfM;
   sun.shadow.camera.top = currentBoxHalfM;
   sun.shadow.camera.bottom = -currentBoxHalfM;
-  sun.shadow.camera.near = 30;
-  sun.shadow.camera.far = LOOK_PRESETS.shadow.farM;
+  sun.shadow.camera.near = 60;
+  sun.shadow.camera.far = 780;
   sun.shadow.bias = LOOK_PRESETS.shadow.bias;
   sun.shadow.normalBias = LOOK_PRESETS.shadow.normalBias;
   sun.shadow.radius = 2.0;
@@ -1762,6 +1762,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   sunNear.shadow.mapSize.set(1024, 1024);
   let nearBoxHalfM = 30;
   let nearCascadeRequested = true;
+  let activeShadowSize = 2048;
   sunNear.shadow.camera.left = -nearBoxHalfM;
   sunNear.shadow.camera.right = nearBoxHalfM;
   sunNear.shadow.camera.top = nearBoxHalfM;
@@ -1920,7 +1921,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     // Subtle moon shadows: disable directional shadows at night if moon is too dim/down
     const nightMoonCanShadow = state.nightFactor < 0.65 || state.moonLightFactor >= 0.16;
     sun.castShadow = shadowsRequested && nightMoonCanShadow;
-    sunNear.castShadow = shadowsRequested && nearCascadeRequested && state.nightFactor < 0.65;
+    sunNear.castShadow = shadowsRequested && nearCascadeRequested && activeShadowSize >= 4096 && state.nightFactor < 0.65;
 
     // 7. Horizon-coupled fog color & density
     const sampleParams: SkySampleParams = {
@@ -2123,7 +2124,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     // W34 (ported): adaptive look-ahead + golden-hour low-sun stretch so long
     // building shadows stay inside the frustum without grazing-angle acne
     const dir0 = state.sunDir;
-    const lookAhead = Math.min(currentBoxHalfM * 0.72, 115);
+    const lookAhead = Math.min(currentBoxHalfM * 0.72, 92);
     const lowSunStretch = !state.isNight ? smoothstep(0.42, 0.14, dir0.y) : 0;
     const targetX = camera.position.x + sunAltitude.x * lookAhead + dir0.x * lowSunStretch * 28;
     const targetZ = camera.position.z + sunAltitude.z * lookAhead + dir0.z * lowSunStretch * 28;
@@ -2141,39 +2142,44 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     const ry =
       Math.round((trueUp.x * targetX + trueUp.y * camera.position.y + trueUp.z * targetZ) / worldUnitsPerTexel) *
       worldUnitsPerTexel;
-    // Restore the depth component after snapping the other two axes.
-    // Otherwise the shadow volume tracks a plane through the world origin
-    // and clips nearby streets several kilometres from the centre.
-    const rz = dir.x * targetX + dir.y * camera.position.y + dir.z * targetZ;
+    // Quantize the depth component as well so tiny sub-texel camera shifts do
+    // not perturb the light-space Z plane and cause depth bias crawl.
+    const depthStep = worldUnitsPerTexel * 2;
+    const rz =
+      Math.round((dir.x * targetX + dir.y * camera.position.y + dir.z * targetZ) / depthStep) * depthStep;
     const snappedX = right.x * rx + trueUp.x * ry + dir.x * rz;
     const snappedY = right.y * rx + trueUp.y * ry + dir.y * rz;
     const snappedZ = right.z * rx + trueUp.z * ry + dir.z * rz;
     sunTarget.position.set(snappedX, snappedY, snappedZ);
-    const pullBack = 580 + lowSunStretch * 100;
+    const pullBack = 300 + lowSunStretch * 100;
     sun.position.set(
       snappedX + dir.x * pullBack,
       snappedY + dir.y * pullBack,
       snappedZ + dir.z * pullBack,
     );
-    sun.shadow.camera.far = 980 + lowSunStretch * 200;
+    sun.shadow.camera.near = 60;
+    sun.shadow.camera.far = 610 + lowSunStretch * 190;
     sun.shadow.camera.updateProjectionMatrix();
 
     // Update Near Contact-Shadow Cascade (tight player-range frustum, texel-snapped)
     if (sunNear.castShadow) {
-      const nearLook = Math.min(nearBoxHalfM * 0.32, 10);
+      const nearLook = Math.min(nearBoxHalfM * 0.36, 12);
       const ntX = camera.position.x + sunAltitude.x * nearLook + dir0.x * lowSunStretch * 2;
       const ntZ = camera.position.z + sunAltitude.z * nearLook + dir0.z * lowSunStretch * 2;
       const nearTexel = (nearBoxHalfM * 2) / sunNear.shadow.mapSize.x;
       const nrx = Math.round((right.x * ntX + right.y * camera.position.y + right.z * ntZ) / nearTexel) * nearTexel;
       const nry = Math.round((trueUp.x * ntX + trueUp.y * camera.position.y + trueUp.z * ntZ) / nearTexel) * nearTexel;
-      const nrz = dir.x * ntX + dir.y * camera.position.y + dir.z * ntZ;
+      const nearDepthStep = nearTexel * 2;
+      const nrz =
+        Math.round((dir.x * ntX + dir.y * camera.position.y + dir.z * ntZ) / nearDepthStep) * nearDepthStep;
       const nsX = right.x * nrx + trueUp.x * nry + dir.x * nrz;
       const nsY = right.y * nrx + trueUp.y * nry + dir.y * nrz;
       const nsZ = right.z * nrx + trueUp.z * nry + dir.z * nrz;
       sunNearTarget.position.set(nsX, nsY, nsZ);
-      const nearPull = 160 + lowSunStretch * 60;
+      const nearPull = 140 + lowSunStretch * 55;
       sunNear.position.set(nsX + dir.x * nearPull, nsY + dir.y * nearPull, nsZ + dir.z * nearPull);
-      sunNear.shadow.camera.far = 360 + lowSunStretch * 120;
+      sunNear.shadow.camera.near = 25;
+      sunNear.shadow.camera.far = 310 + lowSunStretch * 100;
       sunNear.shadow.camera.updateProjectionMatrix();
     }
   }
@@ -2197,8 +2203,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   function setKeyRadiance(totalIntensity: number) {
     sunNear.color.copy(sun.color);
     if (sunNear.castShadow && sun.castShadow) {
-      sun.intensity = totalIntensity * 0.78;
-      sunNear.intensity = totalIntensity * 0.22;
+      sun.intensity = totalIntensity * 0.90;
+      sunNear.intensity = totalIntensity * 0.10;
     } else {
       sun.intensity = totalIntensity;
       sunNear.intensity = 0;
@@ -2206,17 +2212,22 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   }
 
   function setShadowMapSize(size: number, halfM?: number) {
-    // P6W1: dual-cascade per-tier frustum + bias + PCFSoft calibration.
-    // Total texel budget stays <= V0.22 (e.g. high: 1536^2 far + 768^2 near = 2.95M vs 4.19M).
-    const farSize = nearCascadeRequested && size === 2048 ? 1536 : size;
-    currentBoxHalfM = halfM ?? (size <= 1024 ? 105 : size >= 4096 ? 180 : 135);
+    // Unified single high-precision shadow cascade on low/high eliminates far-range
+    // unshadowed sunNear light leak and avoids a second shadow geometry pass while
+    // keeping total shadow resolution strictly within each tier's configured mapSize.
+    activeShadowSize = size;
+    const useNear = nearCascadeRequested && size >= 4096;
+    const farSize = size;
+    currentBoxHalfM = halfM ?? (size <= 1024 ? 96 : size >= 4096 ? 168 : 118);
     sun.shadow.camera.left = -currentBoxHalfM;
     sun.shadow.camera.right = currentBoxHalfM;
     sun.shadow.camera.top = currentBoxHalfM;
     sun.shadow.camera.bottom = -currentBoxHalfM;
-    sun.shadow.bias = size <= 1024 ? -0.00038 : size >= 4096 ? -0.00014 : -0.00024;
-    sun.shadow.normalBias = size <= 1024 ? 0.052 : size >= 4096 ? 0.018 : 0.032;
-    sun.shadow.radius = size <= 1024 ? 1.25 : size >= 4096 ? 1.8 : 1.35;
+    sun.shadow.bias = size <= 1024 ? -0.00024 : size >= 4096 ? -0.00010 : -0.00014;
+    sun.shadow.normalBias = size <= 1024 ? 0.036 : size >= 4096 ? 0.014 : 0.020;
+    sun.shadow.radius = size <= 1024 ? 1.15 : size >= 4096 ? 1.5 : 1.15;
+    sunNear.castShadow = shadowsRequested && useNear && state.nightFactor < 0.65;
+    setKeyRadiance(state.sunI);
     sun.shadow.camera.updateProjectionMatrix();
     if (sun.shadow.mapSize.x !== farSize || sun.shadow.mapSize.y !== farSize) {
       sun.shadow.mapSize.set(farSize, farSize);
@@ -2228,7 +2239,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
 
     // Near contact-shadow cascade: cm-scale player-range contact grounding
     const nearSize = size <= 1024 ? 512 : size >= 4096 ? 1536 : 768;
-    nearBoxHalfM = size <= 1024 ? 15 : size >= 4096 ? 32 : 18;
+    nearBoxHalfM = size <= 1024 ? 16 : size >= 4096 ? 32 : 22;
     sunNear.shadow.camera.left = -nearBoxHalfM;
     sunNear.shadow.camera.right = nearBoxHalfM;
     sunNear.shadow.camera.top = nearBoxHalfM;
@@ -2250,12 +2261,14 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     shadowsRequested = on;
     const nightMoonCanShadow = state.nightFactor < 0.65 || state.moonLightFactor >= 0.16;
     sun.castShadow = on && nightMoonCanShadow;
-    sunNear.castShadow = on && nearCascadeRequested && state.nightFactor < 0.65;
+    sunNear.castShadow = on && nearCascadeRequested && activeShadowSize >= 4096 && state.nightFactor < 0.65;
+    setKeyRadiance(state.sunI);
   }
 
   function setNearCascadeEnabled(on: boolean) {
     nearCascadeRequested = on;
-    sunNear.castShadow = shadowsRequested && on && state.nightFactor < 0.65;
+    sunNear.castShadow = shadowsRequested && on && activeShadowSize >= 4096 && state.nightFactor < 0.65;
+    setKeyRadiance(state.sunI);
   }
 
   function dispose() {
