@@ -5,10 +5,17 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { join, basename } from "node:path";
 
 const CAPROOT = process.env.CAPROOT || "/tmp/caps_n01";
-const PHASES = ["base_n01-lots", "tryA_n01-lots", "tryB_n01-lots", "final_n01-lots"];
+const BUCKETS = [
+  ["base_holdouts", "base_n01-lots", "holdouts"],
+  ["final_holdouts", "final_n01-lots", "holdouts"],
+  ["final_orbits", "final_n01-lots", "orbits"],
+  ["perf_base_high", "base_n01-lots", "perf_high"],
+  ["perf_final_high", "final_n01-lots", "perf_high"],
+  ["perf_base_potato", "base_n01-lots", "perf_potato"],
+  ["perf_final_potato", "final_n01-lots", "perf_potato"],
+];
 
 function ihdr(buf) {
-  // PNG IHDR starts at byte 16 (4-byte width, 4-byte height)
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
 
@@ -37,32 +44,41 @@ function collect(dir, phase, bucket, rows) {
       height: h,
       bytes: statSync(pngPath).size,
       sha256,
-      draws: meta.draws ?? meta.render?.draws ?? null,
-      tris: meta.tris ?? meta.render?.triangles ?? null,
-      frameMs: meta.frameMs ?? meta.ms ?? null,
-      l50: meta.L50 ?? meta.luma?.p50 ?? null,
-      darkPct: meta.darkPct ?? meta.luma?.darkPct ?? null,
-      errors: meta.errors ?? meta.pageErrors ?? 0,
+      draws: meta.drawCalls ?? meta.draws ?? null,
+      tris: meta.triangles ?? meta.tris ?? null,
+      frameMs: meta.renderMsPerFrame ?? meta.frameMs ?? null,
+      l50: meta.metrics?.l50 ?? meta.L50 ?? null,
+      darkPct: meta.metrics?.darkPct ?? meta.darkPct ?? null,
+      errors: meta.pageErrors ?? meta.errors ?? 0,
     });
   }
 }
 
-const rows = [];
-for (const phase of PHASES) {
-  for (const bucket of ["high", "potato", "extra"]) {
-    collect(join(CAPROOT, phase, bucket), phase, bucket, rows);
+// Preserve existing committed ledger rows for earlier phases, then append/upsert new runs
+const existingPath = "research/qa/part6-w7/n01-lots/ledger.jsonl";
+const byKey = new Map();
+if (existsSync(existingPath)) {
+  for (const line of readFileSync(existingPath, "utf8").trim().split("\n")) {
+    if (!line) continue;
+    const r = JSON.parse(line);
+    byKey.set(`${r.phase}/${r.bucket}/${r.viewId}`, r);
   }
 }
 
-writeFileSync(
-  "research/qa/part6-w7/n01-lots/ledger.jsonl",
-  rows.map((r) => JSON.stringify(r)).join("\n") + "\n",
-);
-console.log(`Wrote ${rows.length} rows to research/qa/part6-w7/n01-lots/ledger.jsonl`);
+const fresh = [];
+for (const [sub, phase, bucket] of BUCKETS) {
+  collect(join(CAPROOT, sub), phase, bucket, fresh);
+}
+for (const r of fresh) {
+  byKey.set(`${r.phase}/${r.bucket}/${r.viewId}`, r);
+}
 
-// Print matched baseline vs final summary
-const baseMap = new Map(rows.filter((r) => r.phase === "base_n01-lots").map((r) => [`${r.bucket}/${r.viewId}`, r]));
-const finalRows = rows.filter((r) => r.phase === "final_n01-lots");
+const all = [...byKey.values()];
+writeFileSync(existingPath, all.map((r) => JSON.stringify(r)).join("\n") + "\n");
+console.log(`Wrote ${all.length} total rows (${fresh.length} fresh) to ${existingPath}`);
+
+const baseMap = new Map(all.filter((r) => r.phase === "base_n01-lots").map((r) => [`${r.bucket}/${r.viewId}`, r]));
+const finalRows = all.filter((r) => r.phase === "final_n01-lots");
 let matched = 0,
   maxDrawPct = -Infinity,
   maxTriPct = -Infinity;
@@ -76,5 +92,5 @@ for (const fr of finalRows) {
   if (tPct > maxTriPct) maxTriPct = tPct;
 }
 console.log(
-  `Matched base-vs-final views: ${matched}, maxDrawDeltaPct=${maxDrawPct.toFixed(2)}%, maxTriDeltaPct=${maxTriPct.toFixed(2)}%`,
+  `Matched base-vs-final telemetry views: ${matched}, maxDrawDeltaPct=${maxDrawPct.toFixed(2)}%, maxTriDeltaPct=${maxTriPct.toFixed(2)}%`,
 );

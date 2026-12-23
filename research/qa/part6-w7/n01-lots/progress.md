@@ -93,3 +93,14 @@
   - `north_lots__pair`, `north_lots__bend`, `east_seam__boundary`, `east_seam__roofs` (control): crisp, grounded, zero overlaps/floating kerbs/road gaps/missing walls.
   - `seam_c4_c5__rear__high__day.png` & `seam_c13_c14__front__high__day.png`: both cross-tile seam conflicts (`1.9588m` and `1.2207m`) resolved to `0.0000m` with crisp alleys and zero road encroachment.
 - **Remaining / Unverified Items**: Dedicated 5x repeated warm perf benchmark and unoptimized holdout/orbit/traverse extra captures were cut short by turn budget; matched single-run corridor telemetry (`high` + completed `potato` views) is recorded in `ledger.jsonl` and `report.md`, and exact commands to run the full holdout/orbit/perf suite are provided for the reviewer.
+
+## Holdout, Orbit/Traverse & 5x Warm Perf Pass (Completed)
+- **Holdouts (`holdout_c11_10`, `holdout_c13_3`, `overview` + `ped_close`, base vs final)**:
+  - `holdout_c11_10`: draws `52->52 (0%)` / `72->72 (0%)`, tris `-1.15%` / `-0.80%`, `0` errors. Visually verified: 2-story building moved off the street, reopening both street and pedestrian alley; honestly logged remaining untagged `anonymous-*` gate/jharokha strip in authored world data (`x=560..670, y=355..480`).
+  - `holdout_c13_3`: draws `42->42 (0%)` / `67->67 (0%)`, tris `0.00%` / `-0.69%`, `0` errors. Visually verified: zero regressions.
+- **Orbits & Forward/Reverse 5-Frame Seam Traverse**:
+  - `seam_c4_c5` (`oblique_l`, `oblique_r`, `rear`, `overhead`, `ped_close`, `wide_85m`, `trav_f1..f5`, `trav_r1..r5`): visually verified crisp vertical separation in `trav_f3`, clean overhead clearance off the road, consistent lighting and zero popping/cracks across forward and reverse traverse.
+  - `seam_c13_c14` (`oblique_l`, `oblique_r`, `rear`, `overhead`): visually verified clean alley separation around `corner_plaza_3f.a` (`b248`) and `b691`.
+- **5x Repeated Warm Perf (`research/qa/part6-w7/n01-lots/perf.json`)**:
+  - `0.00%` draw call delta on all 6 views (`high` + `potato` across `hillside__alley`, `north_lots__pair`, `brass_lane__kits`).
+  - Triangle deltas: `-0.67%` to `+0.54%` on `potato`; `-0.63%`, `+0.22%`, `+6.17%` on `high` (`north_lots__pair` unoccluded separated buildings, with `-7.23%` faster median frame time).
