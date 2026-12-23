@@ -17,6 +17,9 @@ const synthRecipes = new Map(
     ["heritage.fort.wall.rampart.a", [4, 3.5, 0.9]],
     ["heritage.fort.merlon.run.b", [3, 1.2, 0.5]],
     ["theme.wall.pink_bazaar.a", [3, 2.5, 0.25]],
+    ["rooftop.parapet.coping.sandstone_2m", [2.04, 1.07, 0.26]],
+    ["heritage.haveli.parapet.jali.a", [2.5, 1.05, 0.24]],
+    ["doors.special.collapsible.shopfront_double", [2.4, 2.5, 0.2]],
   ].map(([id, bbox]) => [id, { id, bbox }]),
 );
 
@@ -310,5 +313,75 @@ test("Real Jaipur chunks: z07/c12_3 arcades and z08/c15_4 wicket gate are unbloc
     fitTerraces(chunkRev, worldRecipes, grade);
     const backsRev = masonry(chunkRev, worldRecipes, grade);
     assert.equal(backsRev.length, backs.length, `${zone}/${file} reload order must produce identical backing count`);
+  }
+});
+
+// --- ROUND 2 REGRESSION TESTS ---
+
+test("Round 2: Parapet-crowned tall ground walls (rooftop & heritage jali) receive backing without poking above parapet", () => {
+  const wall = "walls_gates.wall.pink_fresh.h250_w3";
+  const para = "rooftop.parapet.coping.sandstone_2m";
+  const jali = "heritage.haveli.parapet.jali.a";
+  const chunk = makeChunk([
+    { id: wall, x: 0, y: 0, z: 0, src: 1 },
+    { id: para, x: 0, y: 2.5, z: 0, src: 1 },
+    { id: wall, x: 10, y: 0, z: 0, src: 2 },
+    { id: jali, x: 10, y: 2.5, z: 0, src: 2 },
+  ]);
+  const backs = masonry(chunk, synthRecipes, () => 0);
+  assert.equal(backs.length, 2, "Both parapet-crowned walls should receive 1 backing each");
+  for (const b of backs) {
+    assert.ok(b.y + b.h / 2 <= 3.15, `Backing top (${(b.y + b.h / 2).toFixed(2)}) must stay below parapet crest`);
+    assert.ok(b.y + b.h / 2 >= 2.9, `Backing top (${(b.y + b.h / 2).toFixed(2)}) must reach wall top`);
+  }
+});
+
+test("Round 2: Collapsible shopfront gate stays 100% unblocked", () => {
+  const wall = "walls_gates.wall.pink_fresh.h250_w3";
+  const gate = "doors.special.collapsible.shopfront_double";
+  const chunk = makeChunk([
+    { id: wall, x: -3, y: 0, z: 0 }, { id: wall, x: -3, y: 2.5, z: 0 },
+    { id: gate, x: 0, y: 0, z: 0 }, { id: wall, x: 0, y: 2.5, z: 0 },
+    { id: wall, x: 3, y: 0, z: 0 }, { id: wall, x: 3, y: 2.5, z: 0 },
+  ]);
+  const backs = masonry(chunk, synthRecipes, () => 0);
+  for (const b of backs) {
+    assert.equal(segmentHitsOBB(0, 1.2, 1.0, 0, 1.2, -1.5, b), false, "Collapsible shopfront gate must remain open");
+  }
+});
+
+test("Round 2: Opposed back wall behind wicket gate clamps depth instead of dropping ground floor (z08/c15_4 + z03/c10_1)", () => {
+  const grade = (x, z) => hf.heightAt(x, z);
+  const rawZ08 = JSON.parse(readFileSync("public/world/part2/z08/chunks/c15_4.json", "utf8"));
+  const chunkZ08 = bake(rawZ08);
+  chunkZ08.layers[0].layer = "buildings";
+  fitTerraces(chunkZ08, worldRecipes, grade);
+  const backsZ08 = masonry(chunkZ08, worldRecipes, grade);
+  const backWall = backsZ08.find((b) => Math.hypot(b.x - 2083.1, b.z + 2109.8) < 1.2);
+  assert.ok(backWall, "Back wall behind z08_wicket should retain a depth-clamped backing");
+  assert.ok(backWall.d >= 0.35 && backWall.d <= 0.9, `Expected clamped depth in [0.35, 0.9], got ${backWall.d}`);
+  assert.ok(backWall.y - backWall.h / 2 < 29.0, "Back wall backing must stay grounded on the ground floor");
+
+  const rawZ03 = JSON.parse(readFileSync("public/world/part2/z03/chunks/c10_1.json", "utf8"));
+  const chunkZ03 = bake(rawZ03);
+  chunkZ03.layers[0].layer = "buildings";
+  fitTerraces(chunkZ03, worldRecipes, grade);
+  const backsZ03 = masonry(chunkZ03, worldRecipes, grade);
+  const houseBacks = backsZ03.filter((b) => Math.hypot(b.x - 324, b.z + 3221) < 8);
+  assert.ok(houseBacks.length >= 2, `z03/c10_1 parapet-crowned house should recover >=2 backings, got ${houseBacks.length}`);
+});
+
+test("Round 2: Partial terrace-core overlap is trimmed without altering the existing terrace block", () => {
+  const wall = "walls_gates.wall.pink_fresh.h250_w3";
+  const existingCore = { x: 0, y: 2.2, z: -1.1, c: 1, s: 0, w: 6, h: 5.5, d: 1.0, stone: false, finish: "core" };
+  const chunk = makeChunk([
+    { id: wall, x: 0, y: 0, z: 0, src: 2 },
+    { id: wall, x: 0, y: 2.5, z: 0, src: 2 },
+  ], new Map([[1, [existingCore]]]));
+  const backs = masonry(chunk, synthRecipes, () => 0);
+  assert.strictEqual(backs[0], existingCore, "Existing terrace core must not be altered");
+  if (backs.length > 1) {
+    const overlap = obbOverlapVolume(backs[1], existingCore);
+    assert.ok(overlap < 0.05, `Trimmed fallback backing must not overlap terrace core (got ${overlap.toFixed(3)} m3)`);
   }
 });

@@ -75,3 +75,28 @@ Command: `node --experimental-strip-types tools/qa/v023/n03-shells/diagnose-defe
   - `duplicateFallbackVolM3`: **987.1 m³** (**-73.6% vs baseline** 3,737.3 m³)
   - `duplicateTerraceVolM3`: **407.6 m³** (**-38.0% vs baseline** 656.9 m³)
 - **Next Action**: Complete visual before/after matrix (`main`, `orbit`, `traverse`, `perf`, and rejected `tryA` shots) on Mesa llvmpipe (port 3163), inspect every pair at native 1280×800 via `view_file`, and verify zero visual regressions.
+
+### Round 2 Refine (Try B++) — Parapet-Crowned Walls, Depth-Clamped Opening Clearance, Collapsible Shopfront Portals & Partial Terrace-Core Trimming (FINAL CANDIDATE)
+- **Hypothesis**: Fix 4 concrete remaining defects identified by the 400-chunk differential audit after Round 1:
+  1. Lower parapet height filter (`p.h >= 0.65`) and match `id.includes(".parapet.")` (`rooftop.parapet.*` + `heritage.haveli.parapet.*`) so parapet-crowned tall ground walls (`h >= 1.6m`, e.g., `z03/c10_1 key=1`) retain solid backing without poking above the parapet crest.
+  2. In `clearOpening`, binary-search depth-clamping (`0.35m..cand.d`) before lifting `cand.low` so back walls behind opposed openings (e.g., `z08/c15_4 key=6` behind the wicket gate) keep full-height ground-floor backing (`d = 0.63m`) while leaving the gate 100% open.
+  3. Add `doors.special.collapsible.*` (26 open collapsible shopfront/accordion gates) to `OPENING_RE` and `PORTAL_RE`.
+  4. Trim partial fallback overlaps against `terraceBoxes` (depth & horizontal butt-trimming) before containment culling.
+- **Build & Automated Gates**:
+  - `npx tsc --noEmit`: PASS
+  - `npm run build`: PASS (Next.js 16.5.1 Turbopack)
+  - `v021/masonry.test.mjs`: **1/1 PASS**
+  - `v023/terraces.test.mjs`: **5/5 PASS**
+  - `v023/n03-shells/masonry-n03.test.mjs`: **16/16 PASS** (added 4 Round 2 regression tests)
+- **400-Chunk Audit (`diagnose-defects.mjs`)**:
+  - `totalFallbackBacks`: **17,702** (+1.46% vs baseline 17,447)
+  - `blockedGates`: **0** (-100% vs baseline 34)
+  - `blockedArches`: **0** (-100% vs baseline 296)
+  - `blockedDoors`: **993** (-17.3% vs baseline 1,201; all 26 collapsible shopfront gates cleared)
+  - `unsupportedMultiPanels`: **17,375** (45,242.3 m; -178 panels / -547.1 m recovered vs Round 1's 17,553)
+  - `overlappingFallbackPairs`: **218** (-66.4% vs baseline 648)
+  - `duplicateFallbackVolM3`: **1,057.4 m³** (-71.7% vs baseline 3,737.3 m³)
+  - `duplicateTerraceVolM3`: **193.6 m³** (**-70.5% vs baseline** 656.9 m³, down from 407.6 m³ in Round 1)
+- **Visual & Perf Verification (Mesa llvmpipe, port 3163, 1280×800, `pageErrors=0`)**:
+  - Inspected 7 Round 2 native 1280×800 frames (`z03_parapet` base + Round 2, `z08_wicket` day/night, `z07_arcade`, `z15_lcorner`, `z23_palace_gate`, `ctrl_ward15_row`): confirmed solid grounded masonry on `z03_parapet`, full-height ground-floor back wall + open wicket gate on `z08_wicket` (day & night), and zero visual regressions.
+  - Matched 5× warm `potato` perf: `perf_z15_lcorner` `38 draws / 155,355 tris` (0.00% vs baseline), `perf_z08_shutter` `58 draws / 134,342 tris` (0.00% vs baseline).

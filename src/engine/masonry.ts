@@ -58,8 +58,9 @@ interface Candidate extends Backing {
 const OPAQUE_RE =
   /^(theme\.wall\.|walls_gates\.wall\.|heritage\.(haveli|fort\.(wall|merlon))\.|interior_arch\.wall\.|rooftop\.parapet\.)/;
 const OPENING_RE =
-  /^(walls_gates\.gate\.|heritage\.(arch|haveli\.doorway)\.|interior_arch\.arch\.|doors\.frame\.)/;
-const PORTAL_RE = /^(walls_gates\.gate\.|heritage\.arch\.|interior_arch\.arch\.)/;
+  /^(walls_gates\.gate\.|heritage\.(arch|haveli\.doorway)\.|interior_arch\.arch\.|doors\.frame\.|doors\.special\.collapsible\.)/;
+const PORTAL_RE =
+  /^(walls_gates\.gate\.|heritage\.arch\.|interior_arch\.arch\.|doors\.special\.collapsible\.)/;
 
 function isOpeningRecipe(id: string): boolean {
   return OPENING_RE.test(id) || id.includes(".broken_gap");
@@ -196,6 +197,30 @@ function clearOpening(cand: Candidate, o: Opening): boolean {
   const bz = o.z - 1.5 * o.c;
   if (!segmentHitsOBB(ax, midY, az, bx, midY, bz, cand, 0.04)) return true;
 
+  // If the opening ray only clips the rear of a deeper backing (e.g. an opposed gate
+  // across a narrow alley or room), clamp backing depth before lifting or culling it.
+  if (cand.d > 0.36) {
+    const origD = cand.d;
+    cand.d = 0.35;
+    syncCandidate(cand);
+    if (!segmentHitsOBB(ax, midY, az, bx, midY, bz, cand, 0.05)) {
+      let lo = 0.35;
+      let hi = origD;
+      for (let iter = 0; iter < 6; iter++) {
+        const mid = (lo + hi) * 0.5;
+        cand.d = mid;
+        syncCandidate(cand);
+        if (!segmentHitsOBB(ax, midY, az, bx, midY, bz, cand, 0.05)) lo = mid;
+        else hi = mid;
+      }
+      cand.d = lo;
+      syncCandidate(cand);
+      return true;
+    }
+    cand.d = origD;
+    syncCandidate(cand);
+  }
+
   if (cand.top - (o.y + o.h + 0.06) >= 0.55) {
     cand.low = Math.max(cand.low, o.y + o.h + 0.06);
     syncCandidate(cand);
@@ -277,7 +302,7 @@ export function masonry(
             h,
             d,
             id,
-            parapet: id.startsWith("rooftop.parapet."),
+            parapet: id.includes(".parapet."),
           });
           groups.set(key, list);
         }
@@ -312,7 +337,7 @@ export function masonry(
 
     // Canonical deterministic sort for reload-order invariance.
     const walls = list
-      .filter((p) => !p.id.startsWith("heritage.fort.") && p.h >= 1.2 && p.w >= 0.85)
+      .filter((p) => !p.id.startsWith("heritage.fort.") && (p.parapet ? p.h >= 0.65 : p.h >= 1.2) && p.w >= 0.85)
       .sort((a, b) => a.c - b.c || a.s - b.s || a.x - b.x || a.z - b.z || a.y - b.y || a.id.localeCompare(b.id));
     if (!walls.length) continue;
 
@@ -429,6 +454,11 @@ export function masonry(
               (o) => Math.abs(r.u - o.u) < (r.p.w + o.o.w) * 0.5 + 0.4,
             );
             if (supportedByWall || supportedByOpening) raised = true;
+          } else if (r.p.parapet && r.p.y > baseMinY + 1.4) {
+            const supportedByWall = groundWalls.some(
+              (g) => g.p.h >= 1.6 && Math.abs(r.u - g.u) < (r.p.w + g.p.w) * 0.5 + 0.4,
+            );
+            if (supportedByWall) raised = true;
           }
         }
         if (!raised || !Number.isFinite(top)) continue;
@@ -575,6 +605,39 @@ export function masonry(
       }
     }
     if (blocked || cand.w < 0.4 || cand.h < 0.5) continue;
+    for (const tb of terraceBoxes) {
+      const tbLow = tb.y - tb.h / 2;
+      const tbTop = tb.y + tb.h / 2;
+      const yOverlap = Math.min(cand.top, tbTop) - Math.max(cand.low, tbLow);
+      if (yOverlap < cand.h * 0.65) continue;
+      const maxR = (cand.w + cand.d + tb.w + tb.d) * 0.6;
+      if (Math.abs(cand.x - tb.x) > maxR || Math.abs(cand.z - tb.z) > maxR) continue;
+      const proj = projectCornersInto(tb, cand);
+      if (proj.maxV <= -cand.d / 2 + 0.04 || proj.minV >= cand.d / 2 - 0.04) continue;
+      if (proj.maxU <= -cand.w / 2 + 0.04 || proj.minU >= cand.w / 2 - 0.04) continue;
+      const candMidU = (cand.u0 + cand.u1) / 2;
+      const pMinU = candMidU + proj.minU;
+      const pMaxU = candMidU + proj.maxU;
+      if (
+        proj.minU <= -cand.w * 0.35 &&
+        proj.maxU >= cand.w * 0.35 &&
+        proj.minV <= -cand.d / 2 + 0.06 &&
+        proj.maxV < cand.d / 2 - 0.3
+      ) {
+        const newD = cand.d / 2 - proj.maxV - 0.02;
+        if (newD >= 0.3 && newD < cand.d - 0.02) {
+          cand.d = newD;
+          syncCandidate(cand);
+        }
+      } else if (pMinU <= cand.u0 + 0.08 && pMaxU < cand.u1 - 0.4) {
+        cand.u0 = Math.max(cand.u0, pMaxU + 0.02);
+        syncCandidate(cand);
+      } else if (pMaxU >= cand.u1 - 0.08 && pMinU > cand.u0 + 0.4) {
+        cand.u1 = Math.min(cand.u1, pMinU - 0.02);
+        syncCandidate(cand);
+      }
+    }
+    if (cand.w < 0.4 || cand.h < 0.5) continue;
     const box: Backing = {
       x: cand.x,
       y: cand.y,

@@ -106,6 +106,9 @@ const TARGETS = {
   z23_wood_gate: {
     front: offsetFromTarget(422.7, 54.1, 2529.1, 274.0, 10.5, 2.2, 2.4, 0.5),
   },
+  z03_parapet: {
+    front: offsetFromTarget(324.2, 241.3, -3221.8, 174.0, 11.5, 2.4, 2.4, 1.5),
+  },
   ctrl_ward15_row: {
     front: { x: 156, y: 60.34, z: 284, heading: 262, pitch: -3 },
   },
@@ -192,8 +195,23 @@ function buildJobs(suite) {
     }
     rev.reverse();
     addGroup("traverse_w15", "potato", [...fwd, ...rev]);
+  } else if (suite === "round2") {
+    addGroup("round2_high", "high", [
+      makeShot("z08_wicket", "front", "high", "day", TARGETS.z08_wicket.front),
+      makeShot("z08_wicket", "front", "high", "night", TARGETS.z08_wicket.front),
+      makeShot("z03_parapet", "front", "high", "day", TARGETS.z03_parapet.front),
+      makeShot("z07_arcade", "front", "high", "day", TARGETS.z07_arcade.front),
+      makeShot("z15_lcorner", "front", "high", "day", TARGETS.z15_lcorner.front),
+      makeShot("z23_palace_gate", "front", "high", "day", TARGETS.z23_palace_gate.front),
+      makeShot("ctrl_ward15_row", "front", "high", "day", TARGETS.ctrl_ward15_row.front),
+    ]);
+  } else if (suite === "round2_base_extra") {
+    addGroup("round2_base_extra", "high", [
+      makeShot("z03_parapet", "front", "high", "day", TARGETS.z03_parapet.front),
+    ]);
   } else if (suite === "perf") {
-    for (const preset of ["high", "potato"]) {
+    const presets = env.PRESET_ONLY ? [env.PRESET_ONLY] : ["high", "potato"];
+    for (const preset of presets) {
       const shots = [];
       for (let r = 1; r <= 5; r++) shots.push(makeShot("perf_z15_lcorner", `run${r}`, preset, "day", TARGETS.z15_lcorner.front));
       for (let r = 1; r <= 5; r++) shots.push(makeShot("perf_ctrl_ward15", `run${r}`, preset, "day", TARGETS.ctrl_ward15_row.front));
