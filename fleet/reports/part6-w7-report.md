@@ -4,6 +4,14 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
+## Tonk Road at 0728c50e
+
+[All 10 pairs and reproduction steps](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/divided.md). Independent follow-up against 522b7284. The 400-chunk audit found one qualifying split in z30/c12_19. Four tapered connections carry pavement, kerbs and stripes past a metro pier. The first attempt left a median displaced by 2.152 m. The second aligned it with both neighbors. Asphalt follows the grade and varies polish across wheel paths. A tighter doorway tolerance catches shallow burial. Across 88,212 sites, 50 overlaps remain including 36 deep and two across seams.
+
+**Performance gate remains open.** At RD 800 both potato pairs stayed within budget (driver 1383 → 1027 ms, overhead 924 → 942 ms on software). High reverse day draws rose 80 → 104 and triangles 230196 → 340448. Golden draws rose 94 → 105. The cause is unresolved. Walkers enter traffic and striping bends sharply. Advisory means were 4.5 day and 4.5 golden for the ten final views.
+
+TypeScript and build passed. v021 passed 15/15 and v023 passed 54/54. Ledger verification returned `834 verified native PNGs, 24 calibration, 386 FAIL`. This adds 10 before, four rejected trial and 10 final frames. Canonical and streetlife images below remain from iter13. This targeted pass did not repeat those suites or the content gates.
+
 ## Hillside neighborhoods and rendering at a5f82d00
 
 **The visual and performance gates remain open.** The latest calibration and streetlife folders contain iter13. The biggest visual change is on steep residential streets. The six calibration locations look much like iter12. Their 80×50 box-averaged luminance correlation to that revision ranges from 0.9974 to nearly 1, with a median of 0.9998. This checks composition on this machine. Independent reproduction is still pending.

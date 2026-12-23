@@ -203,6 +203,20 @@ def verify():
                     assert float(pair[field+"Before"]) == b[field]
                     assert float(pair[field+"After"]) == a[field]
                     assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    with (root/"divided.csv").open() as f:
+        pairs = list(csv.DictReader(f))
+    assert len(pairs)==10
+    assert sum(r["phase"]=="trial14" for r in rows)==4
+    for side,phase in (("before","splitbase"),("after","iter14")):
+        expected={r["path"] for r in rows if r["phase"]==phase}
+        assert len(expected)==10 and {p[side] for p in pairs}==expected
+    for pair in pairs:
+        b,a = (lookup[pair[k]] for k in ("before","after"))
+        assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+        for field in ("draws","tris","renderMs","edge","darkPct"):
+            assert float(pair[field+"Before"]) == b[field]
+            assert float(pair[field+"After"]) == a[field]
+            assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
