@@ -18,6 +18,11 @@ type Part = {
   lift?: number;
 };
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(x, hi));
+const median = (xs: number[]) => {
+  const s = xs.slice().sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) * 0.5;
+};
 const isPanel = (p: Part) => p.g.recipeId.startsWith("walls_gates.wall.");
 const isPost = (p: Part) => p.g.recipeId.startsWith("walls_gates.pillar.");
 const isDoor = (p: Part) => p.g.recipeId.startsWith("doors.");
@@ -129,14 +134,25 @@ export function fitTerraces(
       continue;
     const world = (u: number, v: number) => ({ x: basis.x + u * c + v * s, z: basis.z - u * s + v * c });
     const centre = world(midU, midV);
-    const heights = [left, right].flatMap((u) =>
+    const cornerHeights = [left, right].flatMap((u) =>
       [back, front].map((v) => {
         const q = world(u, v);
         return grade(q.x, q.z);
       }),
     );
+    // Sample perimeter mid-edges as well as corners so convex ridges or
+    // concave gullies never expose an unsupported foundation or bury a roof.
+    const edgeHeights = [
+      world(midU, back),
+      world(midU, front),
+      world(left, midV),
+      world(right, midV),
+    ].map((q) => grade(q.x, q.z));
     const datum = grade(centre.x, centre.z);
-    const relief = Math.max(...heights) - Math.min(...heights);
+    const allHeights = [...cornerHeights, ...edgeHeights, datum];
+    const minH = Math.min(...allHeights);
+    const maxH = Math.max(...allHeights);
+    const relief = Math.max(...cornerHeights) - Math.min(...cornerHeights);
     const stacks: Part[][] = [];
     for (const p of structure) {
       const col = stacks.find((a) => Math.hypot(p.u - a[0].u, p.v - a[0].v) < 0.08);
@@ -144,11 +160,24 @@ export function fitTerraces(
       else stacks.push([p]);
     }
     for (const col of stacks) col.sort((a, b) => a.y - b.y);
+    // Derive a robust consensus storey pitch from observed multi-panel stacks
+    // before inferring courses on steep slopes or validating stack spacing.
+    const spacings: number[] = [];
+    for (const col of stacks) {
+      if (!isPanel(col[0])) continue;
+      for (let i = 1; i < col.length; i++) {
+        const dy = col[i].y - col[i - 1].y;
+        if (dy >= 1.4 && dy <= 3.0) spacings.push(dy);
+      }
+    }
+    const pitch = spacings.length ? clamp(median(spacings), 1.85, 2.55) : 2.2;
     // On hills the placement pass draped each column separately. Infer
-    // courses relative to local grade, including missing bottom panels.
+    // courses relative to local grade using the consensus pitch, including
+    // missing bottom panels.
     const slope = Math.abs(datum - floor) > 1.75 || relief > 2.6 ||
       stacks.some(([p]) => p.y - floor > 1.75);
     const offsets = new Map<Part, number>();
+    const partCourse = new Map<Part, number>();
     let levels = Math.max(...stacks.filter((a) => isPanel(a[0])).map((a) => a.length));
     if (slope) {
       if (strip || relief < 1.2 || relief > 7.5 || doors.length !== 1 || panels.length < 3 ||
@@ -157,32 +186,90 @@ export function fitTerraces(
       for (const col of stacks) {
         const first = col[0];
         const dy = first.y - grade(first.x, first.z);
-        const offset = Math.max(0, Math.round(dy / 2.2));
-        if (Math.abs(dy - offset * 2.2) > .94) valid = false;
+        const offset = Math.max(0, Math.round(dy / pitch));
+        if (Math.abs(dy - offset * pitch) > .94) valid = false;
         offsets.set(first, offset);
         if (isPanel(first)) levels = Math.max(levels, offset + col.length);
       }
       if (!valid || levels < 2) continue;
     }
     const course = (p: Part) => offsets.get(p) ?? 0;
+    for (const col of stacks) {
+      const baseCourse = course(col[0]);
+      col.forEach((p, i) => partCourse.set(p, baseCourse + i));
+    }
     if (
       !Number.isFinite(levels) || levels > 4 || levels < 1 ||
       stacks.some((a) => a.length + course(a[0]) > levels ||
-          a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - 2.2) > 0.8)))
+          a.some((p, i) => p.h < 1.3 || p.h > 3.2 || (i > 0 && Math.abs(p.y - a[i - 1].y - pitch) > 0.8)))
     ) continue;
-    const doorstep = (slope ? grade(doors[0].x, doors[0].z) : datum) - 0.1;
-    const base = slope ? clamp(Math.max(...heights) + .85 - levels * 2.88, doorstep, doorstep + .34) : doorstep;
-    const rise = slope ? clamp((Math.max(...heights) + 1 - base) / levels, 2.56, 2.88)
-      : clamp((Math.max(...panels.map((p) => p.y + p.h)) - base) / levels, 2.42, 2.88);
-    if (slope && (base + levels * rise < Math.max(...heights) + .55 ||
-        base - Math.min(...heights) > 5.2)) continue;
-    const top = base + levels * rise,
-      low = Math.min(base, ...heights) - 0.32;
+
+    // Pre-seat the entrance door against its exterior wall plane so floor
+    // elevation is referenced to the actual seated threshold grade rather than
+    // the lot centre or an unseated doorway offset.
+    const seatDoor = (p: Part, refRise: number) => {
+      const sides = [
+        [0, 1],
+        [0, -1],
+        [1, 0],
+        [-1, 0],
+      ]
+        .map(([a, b]) => {
+          const cos = b * c - a * s,
+            sin = b * s + a * c;
+          const span = a ? d : w;
+          const dist = Math.abs(a * (p.u - midU) + b * (p.v - midV) - (a ? w : d) / 2);
+          return { a, b, cos, sin, span, score: dist + 1.3 * (1 - p.c * cos - p.s * sin) };
+        })
+        .filter((side) => side.span >= p.w * 0.8 + 0.12)
+        .sort((a, b) => a.score - b.score);
+      const side = sides[0];
+      if (!side) return undefined;
+      const { a, b, cos, sin, span } = side;
+      const scale = Math.min(1, (span - 0.12) / p.w, (refRise - 0.07) / p.h);
+      const room = (span - p.w * scale) / 2 - 0.05;
+      const along = clamp(a ? p.v - midV : p.u - midU, -room, room);
+      const backing = panels.find(
+        (t) =>
+          (slope ? (partCourse.get(t) ?? 0) === 0 : t.y - floor < 1.75) &&
+          Math.abs(t.c * cos + t.s * sin) > 0.998 &&
+          Math.abs(a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2) < 0.26 &&
+          Math.abs((a ? t.v - midV : t.u - midU) - along) < t.w * 0.5,
+      );
+      const offset = backing ? backing.d / 2 + 0.018 : -0.045;
+      const u = midU + (a ? a * (w / 2 + offset) : along);
+      const v = midV + (b ? b * (d / 2 + offset) : along);
+      const q = world(u, v);
+      return { a, b, cos, sin, span, scale, u, v, threshold: grade(q.x, q.z) };
+    };
+
+    const refDoor = doors.length === 1 ? seatDoor(doors[0], slope ? 2.65 : 2.56) : undefined;
+    // Compare door-referenced grade against a robust consensus of course-0
+    // panel stacks; accessible entrances govern when a door is present, while
+    // roof-only shells fall back to the consensus panel-stack ground level.
+    const basePanels = panels.filter((p) => (partCourse.get(p) ?? 0) === 0);
+    const stackGround = basePanels.length
+      ? datum + clamp(median(basePanels.map((p) => p.y - grade(p.x, p.z))), -0.35, 0.35)
+      : datum;
+    const doorstep = (refDoor ? refDoor.threshold : stackGround) - 0.1;
+    const base = slope
+      ? clamp(maxH + 0.85 - levels * 2.88, doorstep, doorstep + 0.34)
+      : clamp(maxH + 0.85 - levels * 2.88, doorstep, doorstep + 0.24);
+    const panelTop = Math.max(...panels.map((p) => p.y + p.h));
+    const rise = slope
+      ? clamp((maxH + 1 - base) / levels, 2.56, 2.88)
+      : clamp((Math.max(panelTop, maxH + 0.95) - base) / levels, 2.42, 2.88);
+    if (slope && (base + levels * rise < maxH + 0.55 || base - minH > 6.8)) continue;
+    const top = base + levels * rise;
+    // Scale foundation embedment with footprint relief so steep downhill edges
+    // stay anchored across triangulated mesh dips while flat lots stay lean.
+    const embed = slope ? clamp(0.36 + relief * 0.08, 0.42, 0.78) : clamp(0.32 + relief * 0.04, 0.32, 0.44);
+    const low = Math.min(base, minH) - embed;
     if (
       parts.some(
         (p) =>
-          p.y < (slope ? grade(p.x, p.z) : base) - 2 ||
-          p.y > (slope ? grade(p.x, p.z) + levels * rise : top) + 2.5 ||
+          p.y < (slope ? grade(p.x, p.z) : Math.min(base, minH)) - 2 ||
+          p.y > (slope ? grade(p.x, p.z) + levels * rise : Math.max(top, maxH + levels * rise)) + 2.5 ||
           Math.abs(p.u - midU) > w / 2 + 2 ||
           Math.abs(p.v - midV) > d / 2 + 2,
       )
@@ -230,49 +317,16 @@ export function fitTerraces(
     }
     for (const col of stacks) col.forEach((p, i) => place(p, p.u, p.v, base + (course(col[0]) + i) * rise, 1, rise / p.h));
     for (const p of panels) {
-      p.lift = slope ? p.g.matrices[p.k + 13] - p.y : 0;
+      p.lift = p.g.matrices[p.k + 13] - p.y;
       const key = cell(p.x, p.z);
       if (!mounts.has(key)) mounts.set(key, []);
       mounts.get(key)!.push(p);
     }
     for (const p of doors) {
-      // Choose the nearest exterior plane, preferring its original facing.
-      const sides = [
-        [0, 1],
-        [0, -1],
-        [1, 0],
-        [-1, 0],
-      ]
-        .map(([a, b]) => {
-          const cos = b * c - a * s,
-            sin = b * s + a * c;
-          const span = a ? d : w;
-          const dist = Math.abs(a * (p.u - midU) + b * (p.v - midV) - (a ? w : d) / 2);
-          return { a, b, cos, sin, span, score: dist + 1.3 * (1 - p.c * cos - p.s * sin) };
-        })
-        .filter((side) => side.span >= p.w * 0.8 + 0.12)
-        .sort((a, b) => a.score - b.score);
-      const side = sides[0];
-      if (!side) continue;
-      const { a, b, cos, sin, span } = side;
-      const scale = Math.min(1, (span - 0.12) / p.w, (rise - 0.07) / p.h);
-      const room = (span - p.w * scale) / 2 - 0.05;
-      const along = clamp(a ? p.v - midV : p.u - midU, -room, room);
-      // If a ground-floor panel was culled, seat the frame against the
-      // actual recessed core instead of hanging it at the outer wall plane.
-      const backing = panels.find(
-        (t) =>
-          (slope ? t.g.matrices[t.k + 13] - base : t.y - floor) < 1.75 &&
-          Math.abs(t.c * cos + t.s * sin) > 0.998 &&
-          Math.abs(a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2) < 0.26 &&
-          Math.abs((a ? t.v - midV : t.u - midU) - along) < t.w * 0.5,
-      );
-      const offset = backing ? backing.d / 2 + 0.018 : -0.045;
-      const u = midU + (a ? a * (w / 2 + offset) : along);
-      const v = midV + (b ? b * (d / 2 + offset) : along);
-      const q = world(u, v),
-        threshold = grade(q.x, q.z);
-      const y = clamp(threshold - 0.04, base - 0.45, base + 0.18);
+      const seated = seatDoor(p, rise);
+      if (!seated) continue;
+      const { cos, sin, scale, u, v, threshold } = seated;
+      const y = clamp(threshold - 0.015, base - 0.45, base + 0.18);
       place(p, u, v, y, scale, Math.min(scale, (base + rise - y - 0.07) / p.h), 1, cos, sin);
       stats.doors++;
     }
@@ -303,7 +357,7 @@ export function fitTerraces(
     for (const layer of chunk.layers)
       for (const g of layer.groups) {
         const sign = g.recipeId.startsWith("signage.biz.");
-        if (!sign && !g.recipeId.startsWith("windows.arch.")) continue;
+        if (!sign && !/^(windows\.(arch|ac|bay)|stairs_balconies\.jharokhas)\./.test(g.recipeId)) continue;
         const box = recipes.get(g.recipeId)?.bbox;
         if (!box) continue;
         const m = g.matrices;
