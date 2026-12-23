@@ -211,7 +211,7 @@ export class Part2TextureArray {
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
     const enableMicroNormal = bucket !== "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v6-${roadStride}`;
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v7-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
       this.terrain?.contact.bind(shader.uniforms);
@@ -435,6 +435,7 @@ vec3 worldN=normal*mat3(viewMatrix);
 vec3 worldP=cameraPosition-vViewPosition*mat3(viewMatrix);
 float power=uNight.x*uNight.w;
 if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
+  bool isHome = vPane.x < 1.5;
   bool broad = vPane.x > 3.5;
   vec2 panel = vAtlasUv;
   if (broad) {
@@ -443,16 +444,22 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
     panel.x*=5.;
   }
   float seed=fract(vPane.y+floor(panel.x)*.38197);
-  float open=vPane.x>1.5 ? .91*uNight.y : .51*uNight.z;
+  float open=isHome ? .51*uNight.z : .91*uNight.y;
   float lit=1.-smoothstep(open-.035,open+.035,seed);
   float warmth=fract(seed*27.47+vFinish.y*4.31);
-  vec3 lamp=warmth<.55?vec3(1.,.49,.17):warmth<.86?vec3(1.,.75,.44):vec3(.66,.83,1.);
-  float nearPane=1.-smoothstep(30.,84.,length(vViewPosition));
+  vec3 lamp=isHome
+    ? (warmth<.42?vec3(1.,.55,.22):warmth<.74?vec3(1.,.78,.48):warmth<.90?vec3(.74,.88,1.):vec3(.44,.64,.94))
+    : (warmth<.55?vec3(1.,.49,.17):warmth<.86?vec3(1.,.75,.44):vec3(.66,.83,1.));
+  float viewDist=length(vViewPosition);
+  float nearPane=1.-smoothstep(30.,84.,viewDist);
   vec2 pane=fract(panel);
   vec2 edge=min(pane,1.-pane);
   float rim=smoothstep(.01,.08,min(edge.x,edge.y));
   float curtain=.82+.08*sin(pane.x*26.+seed*17.)+.1*pane.y;
-  vec3 reflected = reflect(-normalize(vViewPosition)*mat3(viewMatrix),worldN);
+  vec3 ray=normalize(worldP-cameraPosition);
+  float ndotv=clamp(-dot(ray,worldN),0.,1.);
+  float fresnel=.04+.96*pow(1.-ndotv,4.);
+  vec3 reflected = reflect(ray,worldN);
   float horizon=smoothstep(-.16,.34,reflected.y+(fract(seed*9.3)-.5)*.057);
   float bar = broad ? 1.-smoothstep(.004,.02,edge.x) : 0.;
   float shape=mix(.76,rim*curtain,nearPane);
@@ -461,69 +468,196 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   // Glancing reflections still come from the shared sky PMREM. The extra
   // transmitted light is strongest under a clear sky, absent after dusk.
   vec3 skyThrough=vec3(.069,.141,.22)*(.06+.94*horizon)*(1.-uNight.x);
-  // Look through the glass to a recessed display. The ray terminates at
-  // the first wall of the room, so shelves stay behind the window frame.
+  float brightH=fract(seed*13.73+vFinish.y*8.41);
+  vec3 homeOut=skyThrough*(.32+.95*fresnel)+power*(lamp*lit*(.22+.30*brightH)*(warmth>=.90?.45:1.)+vec3(.024,.042,.072)*(.30+1.25*fresnel)*(1.-lit));
+  // Look through the glass to a recessed display or residential room.
   if (nearPane > 0. && abs(worldN.y)<.5) {
-    vec3 ray = normalize(worldP-cameraPosition);
-    vec3 right = normalize(cross(vec3(0.,1.,0.),worldN));
-    vec2 slope = vec2(dot(ray,right),ray.y)/max(.14,-dot(ray,worldN));
-    slope *= vec2(broad ? 1.1 : .42,.72);
-    vec2 hit = (step(vec2(0.),slope)-pane)/(slope+mix(vec2(-.0001),vec2(.0001),step(vec2(0.),slope)));
-    float depth = clamp(min(hit.x,hit.y),0.,1.);
-    vec2 wall = pane+depth*slope;
-    float rear = smoothstep(.98,1.,depth);
-    if (vPane.x < 1.5) {
-      // Residential glass. The curtain sits just inside the frame while
-      // the coloured back wall and ceiling move with the viewing ray.
-      vec2 fabric = pane + slope * .075;
-      float width = .09 + .32 * fract(seed * 37.);
-      float drape = 1.-smoothstep(width-.02,width+.02,min(fabric.x,1.-fabric.x));
-      float folds = .7+.18*cos(fabric.x*51.);
-      vec3 plaster = mix(vec3(.45,.31,.19),vec3(.19,.34,.31),warmth);
-      vec3 room = plaster * (.16+.46*rear+.23*wall.y);
-      room = mix(room,vec3(.44,.28,.16)*folds,drape);
-      float joinery = min(abs(pane.x-.5),abs(pane.y-.74));
-      bar = 1.-smoothstep(.009,.027,min(joinery,min(edge.x,edge.y)));
-      skyThrough = mix(skyThrough,skyThrough*.56+room*(.17*(1.-uNight.x)+power*lit*lamp),nearPane);
-      shape *= mix(1.,.48+.34*rear-.26*drape,nearPane);
-    } else {
-    vec2 bay = wall*vec2(4.,3.);
-    vec2 cell = fract(bay);
-    float grain = fract(dot(floor(bay),vec2(.618,.382))+seed*13.);
-    float shelves = smoothstep(.03,.065,cell.y)*smoothstep(.012,.035,cell.x);
-    // Recessed stacks of folded cloth. Vary the length, colour and
-    // selvedge on each fold and fade small details before they alias.
-    float row = cell.y*8. + .07*sin(cell.x*7.+grain*25.);
-    float roll = fract(grain*17.31+floor(row)*.75488);
-    vec2 fold = abs(vec2((cell.x-.46-.075*roll)*2.2,fract(row)-.5));
-    float stock = (1.-smoothstep(.81,.86,fold.x+fold.y*fold.y*.38))*
-                  (1.-smoothstep(3.+floor(4.*grain),3.2+floor(4.*grain),row));
-    vec3 dye = roll<.25 ? vec3(.67,.056,.041) : roll<.48 ? vec3(.036,.22,.29) :
-               roll<.69 ? vec3(.84,.45,.09) : roll<.84 ? vec3(.29,.038,.12) : vec3(.83,.72,.49);
-    float thread = smoothstep(.52,.55,fold.x)*(1.-smoothstep(.6,.64,fold.x));
-    vec3 cloth = mix(dye,vec3(.94,.63,.24),thread*.74);
-    cloth *= (.37+.72*smoothstep(.04,.6,fract(row)))*(1.-.65*smoothstep(.63,.84,fold.x));
-    vec3 wood = vec3(.095,.045,.018) * (.36+.64*cell.y);
-    vec3 display = mix(vec3(.19,.094,.043),mix(wood,cloth,stock),shelves);
-    display *= .48+.52*smoothstep(.0,.35,min(cell.x,1.-cell.x));
-    vec3 room = mix(vec3(.14,.09,.055)*(.25+wall.y),display,rear);
-    room *= .61+.39*smoothstep(.0,.35,min(wall.x,1.-wall.x));
-    room = mix(vec3(.17,.095,.053),room,1.-smoothstep(12.,32.,length(vViewPosition)));
-    vec2 lightUV = abs(vec2(wall.x-.5,depth-.55));
-    float tube = step(.99,wall.y)*step(lightUV.x,.29)*step(lightUV.y,.035);
-    vec3 incoming = room*(.23*(1.-uNight.x)+power*lit*lamp*1.08)+tube*lamp*power*lit*2.;
-    float mullion = min(edge.y,edge.x);
-    if (!broad) mullion=min(mullion,abs(pane.x-.5));
-    float frame = 1.-smoothstep(.006,.011,min(mullion,abs(pane.y-.8)));
-    bar = max(bar,frame);
-    diffuseColor.rgb = mix(diffuseColor.rgb,room*.09,nearPane);
-    skyThrough = mix(skyThrough,incoming+.44*skyThrough,nearPane);
-    shape *= 1.-.90*nearPane;
+    vec3 horiz=cross(vec3(0.,1.,0.),worldN);
+    float hLen2=dot(horiz,horiz);
+    if (hLen2 > 1e-4) {
+      vec3 right = horiz * inversesqrt(hLen2);
+      if (vPane.x < 1.5) {
+        // N05 Refined: Analytic 5-plane ray-box residential interior using the
+        // unperturbed geometric normal (razor-crisp room corners), UV-flip &
+        // ceiling coherence, aspect-aware multi-bay/multi-floor subdivision for
+        // wide bands & tall stairwells, backlit bounded Jaipur curtains, AA
+        // mullions, wall-thickness reveal AO, realistic daylight Fresnel glass,
+        // and non-clipping room-driven night lighting.
+        vec3 roomN = normalize(nonPerturbedNormal * mat3(viewMatrix));
+        vec3 rHoriz = cross(vec3(0., 1., 0.), roomN);
+        vec3 rRight = dot(rHoriz, rHoriz) > 1e-4 ? normalize(rHoriz) : right;
+        vec3 up = cross(roomN, rRight);
+        vec3 dPx = dFdx(worldP);
+        vec3 dPy = dFdy(worldP);
+        vec2 dU = vec2(dFdx(vAtlasUv.x), dFdy(vAtlasUv.x));
+        vec2 dV = vec2(dFdx(vAtlasUv.y), dFdy(vAtlasUv.y));
+        vec2 dPr = vec2(dot(dPx, rRight), dot(dPy, rRight));
+        vec2 dPu = vec2(dot(dPx, up), dot(dPy, up));
+        float sx = dot(dU, dPr) < 0. ? -1. : 1.;
+        float sy = dot(dV, dPu) < 0. ? -1. : 1.;
+        vec2 lp = vec2(sx < 0. ? 1. - pane.x : pane.x, sy < 0. ? 1. - pane.y : pane.y);
+
+        // Estimate physical UV tile span (meters) to subdivide wide apartment bands
+        // (>4.8 m) and tall stairwell strips (>4.2 m) into coherent individual rooms.
+        float duLen = length(dU);
+        float dvLen = length(dV);
+        float tileW = duLen > 1e-4 ? clamp(length(dPr) / duLen, .5, 18.) : 2.0;
+        float tileH = dvLen > 1e-4 ? clamp(length(dPu) / dvLen, .5, 14.) : 1.8;
+        float subX = tileW > 4.8 ? clamp(floor(tileW / 3.1 + .5), 2., 5.) : 1.;
+        float subY = tileH > 4.2 ? clamp(floor(tileH / 3.0 + .5), 2., 4.) : 1.;
+        vec2 subCoord = lp * vec2(subX, subY);
+        vec2 cellId = floor(subCoord);
+        vec2 clp = fract(subCoord);
+
+        // Per-room deterministic seed (stable by building, bay, and subdivided cell)
+        float rSeed = fract(seed + cellId.x * .31831 + cellId.y * .19373);
+        float rLit = 1. - smoothstep(open - .035, open + .035, rSeed);
+        float rWarm = fract(rSeed * 27.47 + vFinish.y * 4.31);
+        vec3 rLamp = rWarm < .42 ? vec3(1., .55, .22) :
+                     rWarm < .74 ? vec3(1., .78, .48) :
+                     rWarm < .90 ? vec3(.74, .88, 1.) : vec3(.44, .64, .94);
+        float rBright = fract(rSeed * 13.73 + vFinish.y * 8.41);
+
+        // Analytic 5-plane ray-box intersection in bounded local room space [0,1]^2 x [0,1]
+        float roomNdotV = max(.20, -dot(ray, roomN));
+        float roomDepth = .58 + .24 * fract(rSeed * 19.7 + vFinish.y * 7.13);
+        vec2 rSlope = vec2(dot(ray, rRight), dot(ray, up)) / roomNdotV;
+        rSlope *= vec2(roomDepth, roomDepth * 1.12);
+        vec2 invSlope = 1. / (rSlope + mix(vec2(-1e-4), vec2(1e-4), step(vec2(0.), rSlope)));
+        vec2 tHit = (step(vec2(0.), rSlope) - clp) * invSlope;
+        float tPlane = min(tHit.x, tHit.y);
+        float depth = clamp(tPlane, 0., 1.);
+        vec2 hitUv = clamp(clp + depth * rSlope, 0., 1.);
+        float isBack = smoothstep(.96, 1., depth);
+        float isVert = step(tHit.y, tHit.x) * (1. - isBack);
+        float isCeil = isVert * step(0., rSlope.y);
+        float isFloor = isVert * (1. - step(0., rSlope.y));
+        float isSide = (1. - isBack) * (1. - isVert);
+
+        // Jaipur residential plaster palettes (sandstone cream, sage limewash, terracotta, cool chalk)
+        float palH = fract(rSeed * 11.37 + vFinish.y * 5.91);
+        float curtH = fract(rSeed * 23.19 + vFinish.y * 3.17);
+        vec3 plaster = palH < .28 ? vec3(.78, .66, .52) :
+                       palH < .54 ? vec3(.56, .68, .60) :
+                       palH < .78 ? vec3(.74, .52, .38) : vec3(.74, .75, .73);
+
+        // Back wall: dado band, soft corner AO, distance-faded framed art/alcove cue
+        float cornerAO = smoothstep(0., .24, min(hitUv.x, 1. - hitUv.x)) * smoothstep(0., .20, hitUv.y);
+        float dado = mix(.66, 1., smoothstep(.30, .37, hitUv.y));
+        float detailFade = 1. - smoothstep(18., 52., viewDist);
+        vec2 artP = abs(hitUv - vec2(.5 + (palH - .5) * .22, .60));
+        float artMask = (1. - smoothstep(.11, .14, artP.x)) * (1. - smoothstep(.12, .15, artP.y)) * detailFade * step(.35, palH);
+        vec3 backCol = plaster * dado * (.42 + .58 * cornerAO);
+        backCol = mix(backCol, backCol * vec3(.54, .46, .40), artMask * .55);
+
+        // Ceiling (limewash + fixture glow), floor (dark Kota stone), side walls (jamb-shaded)
+        vec3 ceilCol = vec3(.88, .85, .80) * (.56 + .44 * depth);
+        float fixture = isCeil * exp(-((hitUv.x - .5) * (hitUv.x - .5) * 18. + (depth - .52) * (depth - .52) * 12.));
+        vec3 floorCol = vec3(.22, .18, .15) * (.55 + .45 * (1. - depth));
+        vec3 sideCol = plaster * (.54 + .28 * hitUv.y) * (.46 + .54 * smoothstep(0., .40, depth));
+
+        vec3 room = backCol * isBack + ceilCol * isCeil + floorCol * isFloor + sideCol * isSide;
+        room *= .46 + .54 * smoothstep(.04, .92, hitUv.y);
+
+        // Bounded interior curtains at z = 0.10 (occluded by side jambs at grazing angles)
+        // with backlit translucent inner hem when the room is lit at night.
+        vec2 fab = clp + rSlope * .10;
+        float inFab = step(0., fab.x) * step(fab.x, 1.) * step(0., fab.y) * step(fab.y, 1.) * step(.10, depth);
+        float cOpen = .15 + .25 * fract(curtH * 17.3);
+        float cMode = fract(curtH * 7.13);
+        float edgeDist = cMode < .22 ? 1.0 :
+                         cMode < .62 ? min(fab.x, 1. - fab.x) :
+                         cMode < .82 ? (curtH < .5 ? fab.x : 1. - fab.x) : 0.0;
+        float sheer = step(.82, cMode);
+        float drapeMask = inFab * (sheer > .5 ? .54 : (1. - smoothstep(cOpen - .025, cOpen + .025, edgeDist)));
+        float foldFw = fwidth(fab.x * 8.0);
+        float foldAA = 1. - smoothstep(.18, .68, foldFw);
+        float folds = .80 + .20 * foldAA * cos(fab.x * 46. + rSeed * 19.);
+        vec3 curtCol = curtH < .25 ? vec3(.58, .25, .18) :
+                       curtH < .50 ? vec3(.22, .30, .44) :
+                       curtH < .75 ? vec3(.66, .52, .26) : vec3(.78, .73, .64);
+        float hemGlow = .62 + .48 * smoothstep(cOpen - .10, cOpen + .02, edgeDist);
+        float rodShadow = .72 + .28 * smoothstep(.98, .88, clp.y);
+        vec3 curtShaded = curtCol * folds * rodShadow * mix(.76 + .24 * clp.y, hemGlow, power * rLit);
+        room = mix(room, curtShaded, drapeMask);
+
+        // Outer wall-thickness reveal shadow around each cell perimeter
+        vec2 jambEdge = min(clp, 1. - clp);
+        float jambAO = smoothstep(0., .09, jambEdge.x) * smoothstep(0., .08, jambEdge.y);
+
+        // Anti-aliased residential mullions + cell dividers
+        vec2 uvFw = max(fwidth(subCoord), vec2(.0015));
+        float barW = max(.014, max(uvFw.x, uvFw.y) * .95);
+        float mullFade = 1. - smoothstep(.04, .14, max(uvFw.x, uvFw.y));
+        float joinery = min(abs(clp.x - .5), abs(clp.y - .74));
+        float frameEdge = min(jambEdge.x, jambEdge.y);
+        // Stronger slab/divider mullion on subdivided bands & stairwells
+        float slabBar = (subY > 1.5 ? (1. - smoothstep(.025, .048, jambEdge.y)) : 0.);
+        float bayBar = (subX > 1.5 ? (1. - smoothstep(.018, .036, jambEdge.x)) : 0.);
+        bar = max(max(slabBar, bayBar), (1. - smoothstep(barW * .55, barW * 1.45, min(joinery, frameEdge))) * (.35 + .65 * mullFade));
+
+        // Realistic daylight Fresnel glass + non-clipping room-driven night lighting
+        float tvDim = rWarm >= .90 ? .42 : 1.0;
+        float roomLevel = (.44 + .44 * rBright) * tvDim;
+        vec3 dayRoom = room * jambAO * .115 * (1. - uNight.x);
+        vec3 litRoom = (room * (.86 + .22 * sheer) + vec3(1., .94, .82) * fixture * .65) * jambAO * rLamp * roomLevel * rLit;
+        vec3 unlitRoom = room * jambAO * vec3(.032, .048, .078) * (1. - rLit);
+        vec3 nightRoom = power * (litRoom + unlitRoom);
+        vec3 dayReflect = (skyThrough * (.36 + 1.45 * fresnel) + vec3(.13, .16, .19) * fresnel * (1. - horizon) * (1. - uNight.x));
+        vec3 nightReflect = power * vec3(.026, .046, .080) * (.28 + 1.35 * fresnel) * (.55 + .45 * horizon);
+        float reflMix = clamp(.16 + .76 * fresnel * (1. - .72 * power * rLit), 0., .88);
+        vec3 nearHome = mix(dayRoom + nightRoom, dayReflect + nightReflect, reflMix);
+        diffuseColor.rgb = mix(diffuseColor.rgb, room * jambAO * .05 * (1. - uNight.x * .6), nearPane);
+        homeOut = mix(homeOut, nearHome, nearPane);
+      } else {
+        vec2 slope = vec2(dot(ray,right),ray.y)/max(.14,-dot(ray,worldN));
+        slope *= vec2(broad ? 1.1 : .42,.72);
+        vec2 hit = (step(vec2(0.),slope)-pane)/(slope+mix(vec2(-.0001),vec2(.0001),step(vec2(0.),slope)));
+        float depth = clamp(min(hit.x,hit.y),0.,1.);
+        vec2 wall = pane+depth*slope;
+        float rear = smoothstep(.98,1.,depth);
+        vec2 bay = wall*vec2(4.,3.);
+        vec2 cell = fract(bay);
+        float grain = fract(dot(floor(bay),vec2(.618,.382))+seed*13.);
+        float shelves = smoothstep(.03,.065,cell.y)*smoothstep(.012,.035,cell.x);
+        // Recessed stacks of folded cloth. Vary the length, colour and
+        // selvedge on each fold and fade small details before they alias.
+        float row = cell.y*8. + .07*sin(cell.x*7.+grain*25.);
+        float roll = fract(grain*17.31+floor(row)*.75488);
+        vec2 fold = abs(vec2((cell.x-.46-.075*roll)*2.2,fract(row)-.5));
+        float stock = (1.-smoothstep(.81,.86,fold.x+fold.y*fold.y*.38))*
+                      (1.-smoothstep(3.+floor(4.*grain),3.2+floor(4.*grain),row));
+        vec3 dye = roll<.25 ? vec3(.67,.056,.041) : roll<.48 ? vec3(.036,.22,.29) :
+                   roll<.69 ? vec3(.84,.45,.09) : roll<.84 ? vec3(.29,.038,.12) : vec3(.83,.72,.49);
+        float thread = smoothstep(.52,.55,fold.x)*(1.-smoothstep(.6,.64,fold.x));
+        vec3 cloth = mix(dye,vec3(.94,.63,.24),thread*.74);
+        cloth *= (.37+.72*smoothstep(.04,.6,fract(row)))*(1.-.65*smoothstep(.63,.84,fold.x));
+        vec3 wood = vec3(.095,.045,.018) * (.36+.64*cell.y);
+        vec3 display = mix(vec3(.19,.094,.043),mix(wood,cloth,stock),shelves);
+        display *= .48+.52*smoothstep(.0,.35,min(cell.x,1.-cell.x));
+        vec3 room = mix(vec3(.14,.09,.055)*(.25+wall.y),display,rear);
+        room *= .61+.39*smoothstep(.0,.35,min(wall.x,1.-wall.x));
+        room = mix(vec3(.17,.095,.053),room,1.-smoothstep(12.,32.,viewDist));
+        vec2 lightUV = abs(vec2(wall.x-.5,depth-.55));
+        float tube = step(.99,wall.y)*step(lightUV.x,.29)*step(lightUV.y,.035);
+        vec3 incoming = room*(.23*(1.-uNight.x)+power*lit*lamp*1.08)+tube*lamp*power*lit*2.;
+        float mullion = min(edge.y,edge.x);
+        if (!broad) mullion=min(mullion,abs(pane.x-.5));
+        float frame = 1.-smoothstep(.006,.011,min(mullion,abs(pane.y-.8)));
+        bar = max(bar,frame);
+        diffuseColor.rgb = mix(diffuseColor.rgb,room*.09,nearPane);
+        skyThrough = mix(skyThrough,incoming+.44*skyThrough,nearPane);
+        shape *= 1.-.90*nearPane;
+      }
     }
   }
   float reveal=1.-.93*bar*nearPane;
   diffuseColor.rgb*=reveal;
-  totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.26+.93*fract(seed*13.3))));
+  if (isHome) {
+    totalEmissiveRadiance+=reveal*homeOut;
+  } else {
+    totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.26+.93*fract(seed*13.3))));
+  }
 } else {
   totalEmissiveRadiance+=power*vEmissive/(1.+.48*max(vEmissive.r,max(vEmissive.g,vEmissive.b)));
 }
