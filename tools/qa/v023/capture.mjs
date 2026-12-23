@@ -322,6 +322,7 @@ async function runJob(job) {
       if (!canvas) throw Error("Wrong canvas resolution");
 
       writeFileSync(join(OUT, shot.name + ".png"), png);
+      const submission = tele.sky?.submission;
       const meta = {
         ...shot,
         rd: RD,
@@ -335,13 +336,13 @@ async function runJob(job) {
         warmup: env.BENCH ? 2 : 0,
         probeRenders: probeBefore === undefined ? undefined : tele.sky.planar.renders - probeBefore,
         ticks: TICKS,
-        drawCalls: tele.stats?.drawCalls ?? null,
-        triangles: tele.stats?.triangles ?? null,
+        drawCalls: submission?.draws ?? tele.stats?.drawCalls ?? null,
+        triangles: submission?.triangles ?? tele.stats?.triangles ?? null,
         visibility: tele.part2 ? {
           backend: tele.part2.backend,
-          candidates: tele.part2.totalInstances,
-          retained: tele.part2.visibleInstances,
-          cullMs: tele.part2.cullMs,
+          candidates: submission?.candidates ?? tele.part2.totalInstances,
+          retained: submission?.retained ?? tele.part2.visibleInstances,
+          cullMs: submission?.cullMs ?? tele.part2.cullMs,
           pending: tele.part2.pendingBuilds,
         } : null,
         fps: tele.stats?.fps ?? null,

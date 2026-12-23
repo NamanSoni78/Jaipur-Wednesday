@@ -1285,6 +1285,15 @@ export async function createEngine(
       setLifeTime: (seconds?: number) => { life.fixedTime = seconds; },
       getState: () => ({
         life: life.stats,
+        // QA can pause between the throttled HUD and atlas statistics updates.
+        // Read the completed submission and visibility kernel together.
+        submission: {
+          draws: renderer.info.render.calls,
+          triangles: renderer.info.render.triangles,
+          retained: visibility?.visible,
+          candidates: visibility?.count,
+          cullMs: visibility?.lastMs,
+        },
         timeOfDay,
         dayOfYear: sky.state.dayOfYear,
         atmosphereMode: sky.state.atmosphereMode,

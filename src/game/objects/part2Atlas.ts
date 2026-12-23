@@ -43,16 +43,21 @@ if(vFinish.x>.5){
   float h=vFacade.y;
   float lateral=vFacade.x+vFacade.z;
   float nearWall=1.-smoothstep(30.,95.,length(vViewPosition));
+  // Derivatives of continuous metres, before fract/mod or a distance branch.
+  float dh=fwidth(h);
+  float ds=fwidth(lateral);
   if(vFinish.x>2.5){
     float slat=fract(h*11.5);
     vec3 enamel=mix(vec3(.41,.61,.58),vec3(.95,.62,.38),seed);
-    diffuseColor.rgb*=enamel*(1.-nearWall*.54*(1.-smoothstep(.035,.19,slat)));
+    // Blend to the integrated groove coverage once a pixel spans a rib.
+    float groove=mix(1.-smoothstep(.035,.19,slat),.1125,smoothstep(.12,.85,dh*11.5));
+    diffuseColor.rgb*=enamel*(1.-nearWall*.54*groove);
   }else{
     vec3 mineral=mix(vec3(.68,.63,.59),vec3(1.21,1.08,.99),seed);
     mineral*=mix(vec3(.89,1.03,1.09),vec3(1.07,.92,.78),fract(seed*17.));
     diffuseColor.rgb*=mineral;
     if(nearWall>.01){
-      float drip=.48+.24*sin(12.*lateral+seed*41.+.5*h)+.16*sin(25.*lateral-.15*h)+.12*sin(63.*lateral);
+      float drip=.48+.24*sin(12.*lateral+seed*41.+.5*h)+.16*sin(25.*lateral-.15*h)+.12*sin(63.*lateral)*(1.-smoothstep(.018,.05,ds));
       float salt=(1.-smoothstep(.23,1.36,h+.38*drip))*nearWall;
       float run=smoothstep(.52,.88,drip)*(.07+.08*sin(h*.94+seed*8.));
       diffuseColor.rgb*=1.-nearWall*run;
@@ -63,7 +68,10 @@ if(vFinish.x>.5){
         float border=abs(course-2.65);
         float cusp=length(vec2(fract(lateral*1.6)-.5,(course-2.64)*2.35));
         float line=min(abs(border-.062),abs(cusp-.46)*.55+step(2.64,course));
-        float paint=1.-smoothstep(.008,.028,line);
+        float footprint=max(dh,ds*.88);
+        float radius=.018+max(.01,footprint*.5);
+        float paint=(1.-smoothstep(max(0.,.036-radius),radius,line))
+                    *min(1.,.036/radius)*(1.-smoothstep(.14,.34,footprint));
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.49,.31),paint*nearWall*.57);
       }
     }
