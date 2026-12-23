@@ -68,3 +68,22 @@
     - `brass_lane__kits`: draws `21 → 21 (+0.0%)`, tris `79,534 → 79,414 (-0.15%)`, median `3,703 → 3,640 ms/f (-1.7%)`.
     - `ramganj__shop_ne` (control): draws `40 → 40 (+0.0%)`, tris `241,968 → 241,968 (+0.0%)`, median `5,081 → 5,171 ms/f (+1.8%)`.
 - **Decision:** Keep **Try B** as final candidate; archive evidence, write `report.md`, push `neon/n02-slopes`, open draft PR targeting `plan6/w7`.
+
+---
+
+## Experiment 3 — Try C (Facade Attachment Polish + Expanded `high`-Preset Visual Proof)
+- **Date:** 2026-12-23
+- **Base SHA:** `7ac062edd55c2f7fe4f1206c0acd5dcb3167c795` (Try B)
+- **Hypothesis:** Visual inspection of Try B's `hillside__h185_overhead__high__day.png` exposed an untagged (`source === 0`) white AC unit (`windows.ac.drip.pipe`) floating detached in the grass (`x=0.39, y=0.71`, `4.01 m` below its lifted host wall panel). Scanning all 400 chunks showed `88` untagged `windows.ac.*`, `8` `windows.bay.*`, and `41` `stairs_balconies.jharokhas.*` (36 of which `lotLayout.ts` already tracks when within `0.35 m` of the wall face) were missed by `terraces.ts` line 360. Expanding the untagged mount filter to `/^(windows\.(arch|ac|bay)|stairs_balconies\.jharokhas)\./` (with existing `0.23 * box[2]` wall seating and `target.lift` elevation propagation) should seat all 137 facade attachments cleanly with zero guard or overlap regressions.
+- **Regression test added first:** `n02-slopes.test.mjs` test #5 (`windows.ac.drip.pipe` on `z15/c10_10 id=185`) — confirmed RED (`y=82.26`) before Try C, GREEN (`y>85.5, x>269.1`) after Try C.
+- **Results:**
+  - `map-audit.mjs` (400 chunks): `mounted: 166 (base) → 167 (Try B) → 304 (Try C, +137)`. All other counts preserved (`shells=1565`, `strips=12`, `doors=1565`, `roofs=1417`, `fixtures=657`, `boxes=7036`).
+  - Door errors unchanged (`pre-applyLayout >0.15 m: 0/1565`, `post-applyLayout >0.15 m: 1/1565`, `median=0.0150 m`, `p95=0.0543 m`, `worst=0.1655 m`), `0` unsupported corners, `0` buried roofs, `2996/2996` `lotFit.json` guards preserved, `overlap-audit.mjs` `worse=0`.
+  - Tests: `tsc --noEmit` exit 0; `npm run build` exit 0; **69/69 unit & regression tests pass**.
+  - **Expanded `high`-preset visual verification (personally inspected via multimodal viewer):**
+    - `hillside__h185_overhead__high__day` (Try B archived to `frames/intermediate/tryb__hillside__h185_overhead__high__day.png` vs Try C final): white AC unit lifted from grass shadow `(0.39, 0.71)` and seated flush on the 2nd-storey west wall `(0.38, 0.62)`.
+    - `hillside__terraces__high__day`, `golden`, `night`: complete 3-storey `id=185` across all 3 lighting slots, detached AC unit gone from grass, zero light leaks.
+    - `brass_lane__h474_door__high__day` (Holdout 1): blue double doors lifted from `-0.536 m` buried to `-0.015 m` flush with brass kickplates uncovered.
+    - `holdout_c10_9__h124_door__high__day` (Holdout 2): sliding veranda doors lifted from `-0.511 m` buried to `-0.015 m` flush with continuous downhill masonry core.
+    - `ramganj__shop_ne__high__night` (Control 1) & `nahargarh__palace_landing__high__golden` (Control 2): exact pixel and draw/tri parity (`77 / 652,714` and `66 / 318,809`).
+- **Decision:** Keep **Try C** as final candidate; commit & push to `neon/n02-slopes` and update Draft PR #135.

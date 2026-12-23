@@ -250,3 +250,25 @@ test("synthetic: strip, convex ridge/gully mid-edge support, and attachment afte
   assert.ok(Math.abs(gullyGroups[8].matrices[13] - (topAfter + 0.105)) < 0.03, "tank must remain on roof after applyLayout");
   assert.ok(Math.abs(gullyGroups[9].matrices[14] - (gullyGroups[0].matrices[14] + 0.14 + 0.012)) < 0.05, "sign must remain attached to wall after applyLayout");
 });
+
+test("regression: untagged AC unit on hillside house z15/c10_10 id=185 mounts flush and lifts with its host panel", () => {
+  const { tile } = loadChunk("z15", "c10_10");
+  // Find the untagged windows.ac.drip.pipe next to id=185's west wall
+  const acGroup = tile.layers[0].groups.find((g) => g.recipeId === "windows.ac.drip.pipe");
+  assert.ok(acGroup, "z15/c10_10 should contain windows.ac.drip.pipe");
+  let found = null;
+  for (let i = 0; i < acGroup.count; i++) {
+    if (acGroup.sources?.[i]) continue;
+    const k = i * 16;
+    const x = acGroup.matrices[k + 12], y = acGroup.matrices[k + 13], z = acGroup.matrices[k + 14];
+    if (Math.hypot(x - 269.3, z - 59.7) < 2.0) {
+      found = { x, y, z };
+      break;
+    }
+  }
+  assert.ok(found, "id=185 west-wall AC unit must exist");
+  // Before Try C it sat at y=82.26 (4.01m below the lifted wall panel) and x=268.85 (0.64m detached).
+  // After mounting it should lift above y=85.5 and seat onto the wall plane (x > 269.1).
+  assert.ok(found.y > 85.5, `id=185 AC unit should lift with host wall, got y=${found.y.toFixed(2)}`);
+  assert.ok(found.x > 269.1, `id=185 AC unit should seat flush against west wall, got x=${found.x.toFixed(2)}`);
+});

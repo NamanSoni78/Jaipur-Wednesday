@@ -357,7 +357,7 @@ export function fitTerraces(
     for (const layer of chunk.layers)
       for (const g of layer.groups) {
         const sign = g.recipeId.startsWith("signage.biz.");
-        if (!sign && !g.recipeId.startsWith("windows.arch.")) continue;
+        if (!sign && !/^(windows\.(arch|ac|bay)|stairs_balconies\.jharokhas)\./.test(g.recipeId)) continue;
         const box = recipes.get(g.recipeId)?.bbox;
         if (!box) continue;
         const m = g.matrices;

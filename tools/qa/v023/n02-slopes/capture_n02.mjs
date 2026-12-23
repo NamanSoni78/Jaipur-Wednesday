@@ -17,7 +17,7 @@ if (!playwright) throw new Error("playwright-core not found");
 const { chromium } = playwright;
 
 const env = process.env;
-const BASE = env.BASE || "http://127.0.0.2:3256";
+const BASE = env.BASE || `http://127.0.0.2:${env.PORT || 3256}`;
 const OUT = env.OUT || "/dev/shm/n02-caps/run";
 const GROUP_FILTER = env.GROUP || ".";
 const SHOT_FILTER = env.SHOT || ".";
