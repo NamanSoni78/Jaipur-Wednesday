@@ -135,11 +135,11 @@ export const roadColor = `
 bool isAsphalt=vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5);
 float trackPolish=0.;
 float roadVariation=.5;
+vec2 aggregateSlope=vec2(0.);
 if(vRoad.w>.5) {
   vec2 p=vRoad.xy;
   vec4 wear=texture2D(uRoadWear,p/12.);
-  vec4 aggregate=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*p/3.7);
-  float fleck=.6*(wear.r-.5)+.4*(aggregate.r-.5);
+  float fleck=wear.r-.5;
   roadVariation=wear.g;
   float binder=wear.g-.5;
   float detail=1.-smoothstep(14.,65.,length(vViewPosition));
@@ -147,9 +147,17 @@ if(vRoad.w>.5) {
   float sand=1.-smoothstep(.02,.78,gutter+.46*binder+.11*fleck);
   if(isAsphalt) {
     // Axle paths follow each lane, with a shared alignment across slabs.
-    float width=max(2.,vHalfWidth*2.);
+    // Both samples are anchored in world metres. Vary the glint with
+    // aggregate size and let mipmaps extinguish it in distant views.
+    vec4 aggregate=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*p/3.7);
+    fleck=mix(fleck,aggregate.r-.5,.4);
+    aggregateSlope=(vec2(wear.r,aggregate.r)-.5)*detail*(.068-.04*uRoadWet);
+    roadVariation=clamp(wear.g+.24*fleck-.22*max(wear.a,wear.b)*detail,0.,1.);
+    // 15 m divided slabs include a 1 m median. Measure from the
+    // outer stripe to match the two 7 m roads on the other side.
+    float width=abs(vHalfWidth-7.5)<.01 ? 7. : max(2.,vHalfWidth*2.);
     float pitch=width/max(1.,floor(width/3.35+.5));
-    float lateral=mod(vRoad.z+vHalfWidth,pitch)-pitch*.5;
+    float lateral=mod(vHalfWidth-abs(vRoad.z),pitch)-pitch*.5;
     float wheel=abs(abs(lateral+.11*binder)-.78);
     trackPolish=(1.-smoothstep(.08,.47,wheel))*(.78+.42*binder);
     vec3 tar=asphaltAt(uRoadWet,trackPolish,detail,wear,fleck);

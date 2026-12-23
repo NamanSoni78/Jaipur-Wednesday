@@ -156,3 +156,13 @@ test("hillside kits have level storeys, a closed downhill foundation and a door 
     assert.ok(levels.size>=2 && levels.size<=3);
   }
 });
+
+test("grade correction catches a 16 cm buried doorway without shifting its lintel", () => {
+  const door = part("doors.test", 1, 0, -.16, 0);
+  const home = chunk("c0_1", door);
+  home.terraces = new Map([[1, []]]);
+  const catalog = new Map([["doors.test", { bbox: [1, 2.25, .1] }]]);
+  assert.equal(applyLayout(home, catalog, () => 0, { c0_1: [[1, 1, 0, 0, .5, 0, 1]] }), 1);
+  assert.ok(Math.abs(door.matrices[13] + .04) < 1e-5);
+  assert.ok(Math.abs(door.matrices[13] + 2.25 * door.matrices[5] - 2.09) < 1e-5);
+});

@@ -417,7 +417,16 @@ metalnessFactor = clamp(vPbr.y, 0.0, 1.0);`,
         .replace(
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
-${microNormalChunk}`,
+${microNormalChunk}
+${roadStride ? `if(isAsphalt) {
+  // The vertex shader grades the deck after the source normals were baked.
+  // Recover the actual face slope, retaining the solid slab side normals.
+  vec3 deck=cross(dFdx(vViewPosition),dFdy(vViewPosition));
+  if(dot(deck,deck)>1e-14 && abs((normal*mat3(viewMatrix)).y)>.85) {
+    vec3 grit=mat3(viewMatrix)*vec3(aggregateSlope.x,0.,aggregateSlope.y);
+    normal=normalize(normalize(deck)+grit);
+  }
+}` : ""}`,
         )
         .replace(
           "#include <lights_fragment_maps>",

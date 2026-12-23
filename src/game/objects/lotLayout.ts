@@ -134,7 +134,9 @@ export function applyLayout(
       if (chunk.terraces?.has(id) && g.recipeId.startsWith("doors.")) {
         const h = (recipes.get(g.recipeId)?.bbox?.[1] ?? 0) * m[k + 5];
         const delta = ground(m[k + 12], m[k + 14]) - .04 - m[k + 13];
-        if (h > 0 && Math.abs(delta) > .14) {
+        // Target is 4 cm below grade. Keep a 10 cm dead band so the
+        // worst untouched threshold is within the 15 cm entrance limit.
+        if (h > 0 && Math.abs(delta) > .10) {
           lift = Math.max(-.48, Math.min(delta, Math.max(0, h - 1.75)));
           m[k + 13] += lift;
           m[k + 5] *= (h - lift) / h;
