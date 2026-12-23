@@ -78,7 +78,7 @@ export function applyLayout(
         }
     for (const layer of chunk.layers)
       for (const g of layer.groups) {
-        if (!/^(signage\.biz|windows\.arch|stairs_balconies\.jharokhas)\./.test(g.recipeId)) continue;
+        if (!/^(signage\.(biz|shop|hoarding|reg)|windows\.(arch|ac|bay)|stairs_balconies\.jharokhas)\./.test(g.recipeId) || g.recipeId.startsWith("signage.shop.arch.bazaar.")) continue;
         const m = g.matrices;
         for (let i = 0; i < g.count; i++) {
           if (g.sources?.[i]) continue;
