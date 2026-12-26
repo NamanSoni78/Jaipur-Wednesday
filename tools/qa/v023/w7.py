@@ -217,6 +217,25 @@ def verify():
             assert float(pair[field+"Before"]) == b[field]
             assert float(pair[field+"After"]) == a[field]
             assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    # Check warm four-tick benchmarks separately from one-tick pose replays.
+    for sheet,source,count,warmup,ticks in (
+        ("output-warm","pre15",6,2,4),
+        ("output","iter13",41,0,1),
+        ("baseline15","baseline_v0235",32,0,1),
+    ):
+        with (root/(sheet+".csv")).open() as f:
+            pairs = list(csv.DictReader(f))
+        expected = {r["path"] for r in rows if r["phase"]=="iter15" and r["warmup"]==warmup
+                    and (sheet!="baseline15" or r["pose"]!="visitors")}
+        assert len(expected)==len(pairs)==count and {p["after"] for p in pairs}==expected
+        for pair in pairs:
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]==source and a["ticks"]==ticks
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Before"]) == b[field]
+                assert float(pair[field+"After"]) == a[field]
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10

@@ -52,7 +52,10 @@ const building=r=>r.phase==="iter7"||(r.phase==="iter6"&&r.location!=="ward15");
 const priority=r=>r.location==="ward15" ? (r.pose==="roofscape"&&r.slot==="day"?0:1) : 2;
 const dividedBase=new Map(rows.filter(r=>r.phase==="splitbase").map(r=>[key(r),r]));
 const divided=r=>r.phase==="iter14";
-const pairs=[...rows.filter(r=>divided(r)&&dividedBase.has(key(r))).sort((a,b)=>
+const outputBase=new Map(rows.filter(r=>r.phase==="pre15"||neighborhood(r)).map(r=>[key(r),r]));
+const outputPass=r=>r.phase==="iter15";
+const pairs=[...rows.filter(r=>outputPass(r)&&outputBase.has(key(r))),
+             ...rows.filter(r=>divided(r)&&dividedBase.has(key(r))).sort((a,b)=>
               Number(b.pose==="driver")-Number(a.pose==="driver")),
              ...rows.filter(r=>neighborhood(r)&&prior.has(key(r))).sort((a,b)=>
               (a.location==="hillside"?a.pose==="saddle"?-2:-1:rank(a))-
@@ -65,7 +68,7 @@ const pairs=[...rows.filter(r=>divided(r)&&dividedBase.has(key(r))).sort((a,b)=>
              ...rows.filter(r=>r.phase==="iter4"&&previous.has(key(r))),
              ...rows.filter(r=>r.phase==="iter2"&&base.has(key(r)))];
 const menu=el("pair");
-for(const r of pairs) menu.add(new Option([divided(r)?"Tonk Road":neighborhood(r)?"Neighborhoods":renderPass(r)?"Rendering":brass(r)?"Brass doors":bench(r)?"Potato":lots(r)?"Lot spacing":building(r)?"Buildings":r.phase==="iter4"?"Roads":"W7",r.location,r.pose,r.slot,r.preset,r.warmup?"warm":"cold"].join(" · ")));
+for(const r of pairs) menu.add(new Option([outputPass(r)?"Shader pass":divided(r)?"Tonk Road":neighborhood(r)?"Neighborhoods":renderPass(r)?"Rendering":brass(r)?"Brass doors":bench(r)?"Potato":lots(r)?"Lot spacing":building(r)?"Buildings":r.phase==="iter4"?"Roads":"W7",r.location,r.pose,r.slot,r.preset,r.warmup?"warm":"cold"].join(" · ")));
 function show(offset=0, compareReduced=false){
  menu.selectedIndex=(menu.selectedIndex+offset+pairs.length)%pairs.length;
  const r=pairs[menu.selectedIndex];
@@ -73,8 +76,8 @@ function show(offset=0, compareReduced=false){
  el("failed").hidden=!alternate;
  el("failed").textContent=compareReduced?"Compare previous build":"Compare earlier LOD";
  el("failed").onclick=()=>show(0,!compareReduced);
- const b=(divided(r)?dividedBase:neighborhood(r)?prior:alternate&&compareReduced?reduced:renderPass(r)?spaced:brass(r)?fitted:lots(r)?built:building(r)?road:r.phase==="iter4"?previous:base).get(key(r));
- el("versions").textContent=divided(r)?"Left · 522b7284    Right · 0728c50e":neighborhood(r)?"Left · iter12    Right · iter13":renderPass(r)?(compareReduced?"Left · earlier LOD    Right · iter12":"Left · previous    Right · iter12"):brass(r)?"Left · lot spacing    Right · door fix":bench(r)?"Left · fa902ff7    Right · lot spacing":lots(r)?"Left · f346ebbf    Right · lot spacing":building(r)?"Left · fb02748e    Right · building pass":r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
+ const b=(outputPass(r)?outputBase:divided(r)?dividedBase:neighborhood(r)?prior:alternate&&compareReduced?reduced:renderPass(r)?spaced:brass(r)?fitted:lots(r)?built:building(r)?road:r.phase==="iter4"?previous:base).get(key(r));
+ el("versions").textContent=outputPass(r)?(r.warmup?"Left · 4801e540    Right · b36e2d67":"Left · iter13    Right · iter15"):divided(r)?"Left · 522b7284    Right · 0728c50e":neighborhood(r)?"Left · iter12    Right · iter13":renderPass(r)?(compareReduced?"Left · earlier LOD    Right · iter12":"Left · previous    Right · iter12"):brass(r)?"Left · lot spacing    Right · door fix":bench(r)?"Left · fa902ff7    Right · lot spacing":lots(r)?"Left · f346ebbf    Right · lot spacing":building(r)?"Left · fb02748e    Right · building pass":r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
  el("review").textContent=r.verdict+" · "+r.what_was_wrong+" — "+r.fix_applied;
  el("before").src="../../../"+b.path;
  el("after").src="../../../"+r.path;

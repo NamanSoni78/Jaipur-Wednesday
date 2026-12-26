@@ -4,17 +4,30 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
+## Shader and rendering pass at b36e2d67
+
+[Measurements and replay instructions](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/output.md). Combined AO compositing and final output passes, filtered fine facade details and sampled the last completed submission directly.
+
+| View at RD 800 | Draws | Triangles | Software ms/frame |
+|---|---|---|---|
+| driver day high | 47 → 45 | 160622 → 160620 | 1870 → 1855 |
+| driver golden high | 59 → 47 | 309150 → 163330 | 2121 → 1802 |
+| driver day potato | 20 → 19 | 136214 → 136213 | 1657 → 1126 |
+| overhead day potato | 15 → 14 | 60740 → 60739 | 969 → 861 |
+| reverse day high | 80 → 78 | 230748 → 230746 | 2100 → 1794 |
+| reverse golden high | 86 → 81 | 237996 → 235358 | 1877 → 1837 |
+
+**Performance remains open.** Both potato views passed this rerun. An earlier run measured overhead at 643 → 870 ms before a workspace restart cleared its temporary evidence. The linked report records the uncertainty. The geometry ceiling failed in 4 of 32 original pairs. All 24 calibration and 17 streetlife paths now show iter15. TypeScript and build passed. v021 passed 15/15 and v023 passed 56/56. Ledger verification returned `887 verified native PNGs, 24 calibration, 413 FAIL`.
+
 ## Tonk Road at 0728c50e
 
 [All 10 pairs and reproduction steps](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/divided.md). Independent follow-up against 522b7284. The 400-chunk audit found one qualifying split in z30/c12_19. Four tapered connections carry pavement, kerbs and stripes past a metro pier. The first attempt left a median displaced by 2.152 m. The second aligned it with both neighbors. Asphalt follows the grade and varies polish across wheel paths. A tighter doorway tolerance catches shallow burial. Across 88,212 sites, 50 overlaps remain including 36 deep and two across seams.
 
 **Performance gate remains open.** At RD 800 both potato pairs stayed within budget (driver 1383 → 1027 ms, overhead 924 → 942 ms on software). High reverse day draws rose 80 → 104 and triangles 230196 → 340448. Golden draws rose 94 → 105. The cause is unresolved. Walkers enter traffic and striping bends sharply. Advisory means were 4.5 day and 4.5 golden for the ten final views.
 
-TypeScript and build passed. v021 passed 15/15 and v023 passed 54/54. Ledger verification returned `834 verified native PNGs, 24 calibration, 386 FAIL`. This adds 10 before, four rejected trial and 10 final frames. Canonical and streetlife images below remain from iter13. This targeted pass did not repeat those suites or the content gates.
+TypeScript and build passed. v021 passed 15/15 and v023 passed 54/54. Ledger verification returned `834 verified native PNGs, 24 calibration, 386 FAIL`. This adds 10 before, four rejected trial and 10 final frames. This earlier round retained iter13 images. This targeted pass did not repeat those suites or the content gates.
 
-## Hillside neighborhoods and rendering at a5f82d00
-
-**The visual and performance gates remain open.** The latest calibration and streetlife folders contain iter13. The biggest visual change is on steep residential streets. The six calibration locations look much like iter12. Their 80×50 box-averaged luminance correlation to that revision ranges from 0.9974 to nearly 1, with a median of 0.9998. This checks composition on this machine. Independent reproduction is still pending.
+## Earlier hillside neighborhoods and rendering at a5f82d00
 
 ### Housing
 
@@ -698,10 +711,6 @@ $ python3 tools/qa/v023/w7.py
 
 BUG-0072 remains documented. Only z_vibes failed, 30/31 zones passed. Its additive overlay still fails the replacement manifest schema. Both index scripts ran on an isolated copy. zones.json was byte-identical and only the object timestamp changed. No Rust or WASM changes.
 
-
-## Same-machine reproduction
-
-Twelve W7 calibration cameras were repeated with warmup, covering the wide and close shots at Jal Mahal, Ramganj and Tonk Road at golden hour and night. Pearson correlation of 80×50 BOX-filtered 8-bit grayscale images was 0.9992 minimum and 1.0000 median to four decimals. This checks composition on this machine. It does not establish independent reproduction.
 
 ## Reproduction
 
