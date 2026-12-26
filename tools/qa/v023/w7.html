@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaipur Wednesday · W7 comparison</title>
+<style>
+body{font:16px system-ui;background:#191821;color:#fff;margin:auto;max-width:1280px}
+header{display:flex;align-items:center;gap:1rem;padding:1rem;flex-wrap:wrap}
+main{position:relative;aspect-ratio:1.6;background:#080710}
+img{position:absolute;width:100%;inset:0}
+#after{clip-path:inset(0 0 0 var(--split,50%))}
+input{width:95%;display:block;margin:1rem auto}
+button,select{font:inherit;color:inherit;padding:.45rem;background:#343141;border:1px solid #847f9b}
+#pair{max-width:100%}
+#split{accent-color:#ffbd77}
+#divider{position:absolute;inset:0 auto 0 var(--split,50%);width:2px;background:white;pointer-events:none}
+main{touch-action:pan-y;cursor:ew-resize;user-select:none}
+img{pointer-events:none}
+#versions{color:#ffbd77}
+p{padding:0 1rem;font-variant-numeric:tabular-nums}
+#metrics{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+#metrics span{background:#282634;padding:.7rem;border-radius:.4rem;flex:auto}
+#metrics strong{margin-left:.7rem}
+#detail{font-size:.9rem;color:#cac5da}
+</style>
+<header><strong>Jaipur · W7</strong><button id="prev">Previous</button><select id="pair" aria-label="Camera pair"></select><button id="next">Next</button> <button id="failed" hidden>Compare earlier LOD</button><span id="versions"></span></header>
+<main><img id="before" alt="Baseline"><img id="after" alt="Updated view"><span id="divider"></span></main>
+<input id="split" type="range" value="50" aria-label="Baseline fraction">
+<p id="metrics">Loading matched views…</p>
+<p id="detail"></p>
+<p id="review"></p>
+<script type="module">
+const el=id=>document.getElementById(id);
+const data=await fetch("../ledger-v023/w7.jsonl");
+const rows=(await data.text()).trim().split("\n").map(line=>JSON.parse(line));
+const key=r=>[r.location,r.pose,r.preset,r.slot,r.warmup].join(" / ");
+const base=new Map(rows.filter(r=>r.phase==="baseline_v0235").map(r=>[key(r),r]));
+const previous=new Map(rows.filter(r=>r.phase==="iter2").map(r=>[key(r),r]));
+const road=new Map(rows.filter(r=>r.phase==="iter4").map(r=>[key(r),r]));
+const built=new Map(rows.filter(r=>r.phase==="iter7").map(r=>[key(r),r]));
+const fitted=new Map(rows.filter(r=>r.phase==="iter8").map(r=>[key(r),r]));
+const spaced=new Map([...fitted,...rows.filter(r=>r.phase==="iter9").map(r=>[key(r),r])]);
+const reduced=new Map(rows.filter(r=>r.phase==="iter11").map(r=>[key(r),r]));
+const renderPass=r=>r.phase==="iter12";
+const prior=new Map(rows.filter(renderPass).map(r=>[key(r),r]));
+const neighborhood=r=>r.phase==="iter13";
+const brass=r=>r.phase==="iter9"&&!r.warmup;
+const lots=r=>r.phase==="iter8"&&!r.warmup;
+const bench=r=>r.phase==="iter8"&&r.warmup;
+const rank=r=>r.pose==="pair"&&r.slot==="day"?0:r.location==="north_lots"?1:r.location==="east_seam"?2:3;
+const building=r=>r.phase==="iter7"||(r.phase==="iter6"&&r.location!=="ward15");
+const priority=r=>r.location==="ward15" ? (r.pose==="roofscape"&&r.slot==="day"?0:1) : 2;
+const dividedBase=new Map(rows.filter(r=>r.phase==="splitbase").map(r=>[key(r),r]));
+const divided=r=>r.phase==="iter14";
+const outputBase=new Map(rows.filter(r=>r.phase==="pre15"||neighborhood(r)).map(r=>[key(r),r]));
+const outputPass=r=>r.phase==="iter15";
+const pairs=[...rows.filter(r=>outputPass(r)&&outputBase.has(key(r))),
+             ...rows.filter(r=>divided(r)&&dividedBase.has(key(r))).sort((a,b)=>
+              Number(b.pose==="driver")-Number(a.pose==="driver")),
+             ...rows.filter(r=>neighborhood(r)&&prior.has(key(r))).sort((a,b)=>
+              (a.location==="hillside"?a.pose==="saddle"?-2:-1:rank(a))-
+              (b.location==="hillside"?b.pose==="saddle"?-2:-1:rank(b))),
+             ...rows.filter(r=>renderPass(r)&&spaced.has(key(r))).sort((a,b)=>rank(a)-rank(b)),
+             ...rows.filter(r=>lots(r)&&built.has(key(r))).sort((a,b)=>rank(a)-rank(b)),
+             ...rows.filter(r=>brass(r)&&fitted.has(key(r))),
+             ...rows.filter(r=>bench(r)&&base.has(key(r))),
+             ...rows.filter(r=>building(r)&&road.has(key(r))).sort((a,b)=>priority(a)-priority(b)),
+             ...rows.filter(r=>r.phase==="iter4"&&previous.has(key(r))),
+             ...rows.filter(r=>r.phase==="iter2"&&base.has(key(r)))];
+const menu=el("pair");
+for(const r of pairs) menu.add(new Option([outputPass(r)?"Shader pass":divided(r)?"Tonk Road":neighborhood(r)?"Neighborhoods":renderPass(r)?"Rendering":brass(r)?"Brass doors":bench(r)?"Potato":lots(r)?"Lot spacing":building(r)?"Buildings":r.phase==="iter4"?"Roads":"W7",r.location,r.pose,r.slot,r.preset,r.warmup?"warm":"cold"].join(" · ")));
+function show(offset=0, compareReduced=false){
+ menu.selectedIndex=(menu.selectedIndex+offset+pairs.length)%pairs.length;
+ const r=pairs[menu.selectedIndex];
+ const alternate=renderPass(r)&&reduced.has(key(r));
+ el("failed").hidden=!alternate;
+ el("failed").textContent=compareReduced?"Compare previous build":"Compare earlier LOD";
+ el("failed").onclick=()=>show(0,!compareReduced);
+ const b=(outputPass(r)?outputBase:divided(r)?dividedBase:neighborhood(r)?prior:alternate&&compareReduced?reduced:renderPass(r)?spaced:brass(r)?fitted:lots(r)?built:building(r)?road:r.phase==="iter4"?previous:base).get(key(r));
+ el("versions").textContent=outputPass(r)?(r.warmup?"Left · 4801e540    Right · b36e2d67":"Left · iter13    Right · iter15"):divided(r)?"Left · 522b7284    Right · 0728c50e":neighborhood(r)?"Left · iter12    Right · iter13":renderPass(r)?(compareReduced?"Left · earlier LOD    Right · iter12":"Left · previous    Right · iter12"):brass(r)?"Left · lot spacing    Right · door fix":bench(r)?"Left · fa902ff7    Right · lot spacing":lots(r)?"Left · f346ebbf    Right · lot spacing":building(r)?"Left · fb02748e    Right · building pass":r.phase==="iter4"?"Left · dedc7bcb    Right · road pass":"Left · fa902ff7    Right · dedc7bcb";
+ el("review").textContent=r.verdict+" · "+r.what_was_wrong+" — "+r.fix_applied;
+ el("before").src="../../../"+b.path;
+ el("after").src="../../../"+r.path;
+ const changes={draws:"Draw calls",tris:"Triangles",renderMs:"Software ms/frame"};
+ el("metrics").replaceChildren(...Object.entries(changes).map(([k,label])=>{
+   const item=document.createElement("span"), delta=100*(r[k]/b[k]-1);
+   const number=n=>n.toLocaleString("en-US");
+   item.textContent=label+"   "+number(b[k])+" → "+number(r[k]);
+   const badge=document.createElement("strong");
+   badge.textContent=(delta>0?"+":"")+delta.toFixed(1)+"%";
+   badge.style.color=delta>0?"#ffbb91":delta<0?"#83e3bf":"#cfcee5";
+   item.append(badge);
+   return item;
+ }));
+ el("detail").textContent="RD "+r.rd+" m · PR "+r.pr+" · "+r.size.join(" × ")+
+   " · Edge "+b.edge+" → "+r.edge+" · Dark pixels "+b.darkPct+"% → "+r.darkPct+"%";
+}
+menu.onchange=()=>show();
+el("prev").onclick=()=>show(-1);
+el("next").onclick=()=>show(1);
+const stage=document.querySelector("main");
+const split=el("split");
+split.oninput=()=>stage.style.setProperty("--split",split.value+"%");
+function compare(e){
+ const rect=stage.getBoundingClientRect();
+ split.value=100*(e.clientX-rect.left)/rect.width;
+ split.oninput();
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);compare(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))compare(e)};
+show();
+</script>
+</html>

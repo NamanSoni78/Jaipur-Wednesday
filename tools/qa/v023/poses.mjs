@@ -16,8 +16,10 @@ const fixes = {
   statue_circle__contact_plinth: [40.6, 3923, 2, 90, -16],
 };
 export function buildGrid(options) {
+  if (process.env.CORRIDORS) return corridors(options);
   if (options.replay) {
-    const rows = readFileSync("tools/qa/ledger-v023/ledger.jsonl", "utf8")
+    const ledger = process.env.W7 ? "w7.jsonl" : "ledger.jsonl";
+    const rows = readFileSync("tools/qa/ledger-v023/" + ledger, "utf8")
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line));
@@ -87,6 +89,97 @@ export function buildGrid(options) {
         Object.assign(shot, { x, z, y: +(elev(x, z) + h).toFixed(2), heading, pitch });
       }
     }
+  }
+  if (process.env.VISITORS) return visitorGrid(jobs);
+  return process.env.W7 ? w7Grid(jobs) : jobs;
+}
+
+// W7 keeps historical replay and every W6 camera intact. New positions are
+// applied to BOTH phases, including the two replacement contact cameras.
+const battery = {
+  jal_mahal: ["contact_wall","ghat_walk","promenade","water_glint"],
+  statue_circle: ["contact_plinth","plaza_north","plaza_south","lane_ring"],
+  nahargarh: ["shop_palace","lane_fort","switchback_low","shadow_ridge"],
+  tonk_road: ["contact_pier","viaduct_north","corridor_wide","lane_metro"],
+  ramganj: ["shop_ne","lane_cross","lane_east","diagonal_plaza"],
+  hawa_mahal: ["shop_screen","lane_south","lane_north","badi_chaupar"],
+};
+const revised = {
+  ramganj__shop_ne: [2239,1447,2,42,-9],
+  nahargarh__shop_palace: [-334,541,2.4,67,-6],
+  nahargarh__palace_landing: [-342,546,3.2,62,-3],
+  hawa_mahal__establishing: [1416,1484,8,261,2],
+  ramganj__establishing: [2228,1512,9,0,-6],
+  statue_circle__establishing: [4,3923,8,90,-6],
+  nahargarh__establishing: [-366,558,10,64,-7],
+};
+function w7Grid(jobs) {
+  if (process.env.W7 === "withLife") {
+    for (const v of visitorGrid(jobs)) {
+      const job = jobs.find(j => j.location === v.location && j.preset === v.preset);
+      job.shots.push(...v.shots);
+    }
+  }
+  for (const job of jobs) {
+    job.shots = job.shots.filter(s => s.pose === "establishing" ?
+      s.preset === "high" || s.slot !== "night" :
+      s.preset === "high" && (battery[s.location].includes(s.pose) || s.pose === "visitors"));
+    for (const shot of job.shots) {
+      if (shot.pose === "shop_palace" && process.env.W7 !== "first") {
+        shot.name = shot.name.replace("shop_palace", "palace_landing");
+        shot.pose = "palace_landing";
+      }
+      const coord = revised[shot.location+"__"+shot.pose];
+      if (!coord) continue;
+      const [x,z,h,heading,pitch] = coord;
+      Object.assign(shot,{x,z,y:+(elev(x,z)+h).toFixed(2),heading,pitch});
+    }
+  }
+  return jobs.filter(j => j.shots.length);
+}
+const visitors = {
+  statue_circle: [36,3932,4,51,-11],
+  nahargarh: [-352,544,3.6,73,-10],
+  jal_mahal: [2180,-2209,4.4,154,-10],
+};
+export function visitorGrid(jobs) {
+  return jobs.filter(j => j.preset === "high" && visitors[j.location]).map(j => {
+    const [x,z,h,heading,pitch] = visitors[j.location];
+    const shots = j.shots.filter(s => s.pose === "establishing").map(s => ({
+      ...s,x,z,y:+(elev(x,z)+h).toFixed(2),heading,pitch,
+      kind:"street",pose:"visitors",name:s.name.replace("establishing","visitors")
+    }));
+    return {...j, shots};
+  });
+}
+
+// Follow-up road inspection. Absolute world positions, heights above the DEM.
+function corridors(options) {
+  const routes = {
+    divided: { driver: [985,3750,4,172,-7], overhead: [968,3744,35,129,-47], reverse: [1001,3789,3.2,348,-6], approach: [985,3743,1.8,170,-3] },
+    hillside: { saddle: [270,53,24,318,-48], terraces: [276,91,25,326,-48], alley: [157,359,17,355,-37] },
+    brass_lane: { kits: [554,-107,24,310,-51] },
+    north_lots: { bend: [157,325,21,305,-40], pair: [370,255,19,325,-39], facades: [153,315,5,280,-9], ridge: [345,227,10,125,-20] },
+    east_seam: { boundary: [2711,2012,19,308,-40], roofs: [2684,1982,11,151,-21] },
+    ward15: { roofscape: [157,281,23,254,-32], row: [156,284,3,262,-3], courtyard: [216,394,18,324,-34], stack: [88,405,11,303,-26] },
+    tonk_road: { median: [985,3750,4,172,-7], highway: [1015,3800,22,325,-24], pier: [968,3644,3,166,-5] },
+    west_highway: { crossing: [-1080,3017,3,270,-5], seam: [-1180,3006,13,244,-18] },
+    ramganj: { market: [2228,1494,8,0,-8], corner: [2208,1474,15,42,-22] },
+  };
+  const jobs = [];
+  for (const [location, cameras] of Object.entries(routes)) {
+    if (!new RegExp(options.locFilter || ".").test(location)) continue;
+    const preset = options.presetFilter || "high";
+    const shots = [];
+    for (const slot of ["day","golden","night"]) {
+      if (!new RegExp(options.slotFilter || ".").test(slot)) continue;
+      for (const [pose,[x,z,h,heading,pitch]] of Object.entries(cameras)) {
+        if (!new RegExp(process.env.SHOT || ".").test(pose)) continue;
+        shots.push({location,pose,kind:"street",preset,slot,x,z,y:+(elev(x,z)+h).toFixed(2),heading,pitch,
+          name:[location,pose,preset,slot].join("__"),t:SLOTS[slot]});
+      }
+    }
+    if (shots.length) jobs.push({location,preset,anchor:shots[0],shots});
   }
   return jobs;
 }

@@ -1,0 +1,248 @@
+"""Package native capture.mjs runs with explicit image review and matched telemetry."""
+import csv
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageStat
+
+root = Path("research/qa/part6-w7")
+ledger = Path("tools/qa/ledger-v023/w7.jsonl")
+old_life = Path("research/qa/part6-w6/streetlife")
+
+
+def measure(path):
+    with Image.open(path) as im:
+        assert im.format == "PNG" and im.size == (1280, 800)
+        # Average vertical luminance jump in the middle 60% of width,
+        # between 38% and 80% of height. Includes clutter and water.
+        gray = im.convert("L")
+        edge = ImageChops.difference(gray.crop((256,304,1024,640)), gray.crop((256,305,1024,641)))
+        return round(ImageStat.Stat(edge).mean[0], 4)
+
+
+def capture(meta, review, destination=None):
+    d = json.loads(meta.read_text())
+    phase = d["phase"]
+    assert d["pageErrors"] == 0 and d["pr"] == 1 and d["rd"] == 800
+    assert d["size"] == [1280,800] and d["name"] == meta.stem
+    dest = ("warm_" if d["warmup"] else "")+phase
+    if dest == "iter2" and d["preset"] == "high":
+        if d["slot"] in ("golden","night") and d["kind"] in ("wide","contact"):
+            dest = "calibration"
+        if d["pose"] == "visitors" or (old_life / (meta.stem+".png")).exists():
+            dest = "streetlife"
+    png = meta.with_suffix(".png")
+    target = root / (destination or dest) / png.name
+    target.parent.mkdir(parents=True,exist_ok=True)
+    digest = hashlib.sha256(png.read_bytes()).hexdigest()
+    assert digest == d["sha256"]
+    if not target.exists():
+        shutil.copyfile(png,target)
+    assert hashlib.sha256(target.read_bytes()).hexdigest() == digest
+    key = ("warm_" if d["warmup"] else "")+phase+"/"+d["name"]
+    score, verdict, issue, fix = review[key]
+    return dict(path=str(target),location=d["location"],pose=d["pose"],kind=d["kind"],
+                slot=d["slot"],preset=d["preset"],phase=phase,camera=[d[k] for k in ("x","y","z","heading","pitch")],
+                rd=800,pr=1,pageErrors=0,sha256=digest,size=d["size"],bytes=target.stat().st_size,
+                score_self=score,verdict=verdict,what_was_wrong=issue,fix_applied=fix,
+                draws=d["drawCalls"],tris=d["triangles"],renderMs=d["renderMsPerFrame"],
+                life=d["life"],visibility=d.get("visibility"),warmup=d["warmup"],ticks=d["ticks"],probeRenders=d.get("probeRenders"),darkPct=d["metrics"]["darkPct"],edge=measure(target))
+
+
+def package():
+    review = json.loads(Path(sys.argv[1]).read_text())
+    rows = [capture(meta,review) for directory in sys.argv[2:]
+            for meta in sorted(Path(directory).glob("*__*.json"))]
+    assert len(rows) == len(review)
+    ledger.write_text("".join(json.dumps(r,separators=(",",":"))+"\n" for r in rows))
+    base = {(Path(r["path"]).name,r["warmup"]):r for r in rows if r["phase"]=="baseline_v0235"}
+    with (root/"pairs.csv").open("w",newline="") as f:
+        out = csv.writer(f,lineterminator="\n")
+        fields = ["edge","darkPct","draws","tris","renderMs"]
+        out.writerow(["before","after"]+[k+s for k in fields for s in ("Before","After","Delta")])
+        for r in rows:
+            b = base.get((Path(r["path"]).name,r["warmup"]))
+            if not b or r["phase"]!="iter2":
+                continue
+            assert all(r[k]==b[k] for k in ("camera","preset","slot","location","rd","pr"))
+            out.writerow([b["path"],r["path"]]+[v for k in fields for v in (b[k],r[k],round(r[k]-b[k],4))])
+
+
+def verify():
+    rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+    paths = set()
+    calibration = set()
+    for r in rows:
+        p = Path(r["path"])
+        assert p not in paths and p.is_relative_to(root)
+        paths.add(p)
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == r["sha256"]
+        assert p.stat().st_size == r["bytes"] and measure(p) == r["edge"]
+        assert r["rd"] == 800 and r["pr"] == 1 and r["pageErrors"] == 0
+        if p.parent.name=="calibration":
+            calibration.add((r["location"],r["slot"],r["kind"]))
+    expected = {(loc,slot,kind)
+                for loc in ("hawa_mahal","jal_mahal","ramganj","statue_circle","nahargarh","tonk_road")
+                for slot in ("golden","night") for kind in ("wide","contact")}
+    assert calibration == expected and len(paths)>=200
+    assert len(list((root/"calibration").glob("*.png"))) == 24
+    proof = {p.name for p in paths if p.parent.name=="streetlife"}
+    assert {p.name for p in old_life.glob("*.png")} <= proof
+    visitors = [r for r in rows if r["pose"]=="visitors"]
+    assert len(visitors)>=8 and all(r["life"]["nonRoad"]>=5 for r in visitors)
+    with (root/"pairs.csv").open() as f:
+        lookup = {r["path"]:r for r in rows}
+        for pair in csv.DictReader(f):
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert all(b[k]==a[k] for k in ("camera","preset","slot","rd","pr","warmup","ticks"))
+            assert b["phase"]=="baseline_v0235" and a["phase"]=="iter2"
+    extra = root/"corridors.csv"
+    if extra.exists():
+        with extra.open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(checks) == 62
+        assert {p["after"] for p in checks} == {r["path"] for r in rows if r["phase"]=="iter4" and r["location"]!="ward15"}
+        for pair in checks:
+            b, a = (lookup[pair[k]] for k in ("before", "after"))
+            assert b["phase"]=="iter2" and a["phase"]=="iter4"
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    buildings = root/"buildings.csv"
+    if buildings.exists():
+        with buildings.open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(checks) == 74
+        assert {p["after"] for p in checks} == {
+            r["path"] for r in rows if (r["phase"]=="iter7" and r["location"] not in ("north_lots","east_seam")) or
+            (r["phase"]=="iter6" and r["location"]!="ward15")
+        }
+        for pair in checks:
+            b, a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]=="iter4" and a["phase"] in ("iter6","iter7")
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Before"]) == b[field]
+                assert float(pair[field+"After"]) == a[field]
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    for name, src, dst, count in (
+        ("overlaps", "iter7", "iter8", 71),
+        ("potato", "baseline_v0235", "iter8", 8),
+        ("brass", "iter8", "iter9", 18),
+    ):
+        sheet = root/(name+".csv")
+        expected = {r["path"] for r in rows if r["phase"]==dst and
+                    bool(r["warmup"])==(name=="potato") and
+                    not (dst=="iter8" and r["location"]=="brass_lane")}
+        if not expected and not sheet.exists():
+            continue
+        with sheet.open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(checks)==len(expected)==count and {p["after"] for p in checks}==expected
+        for pair in checks:
+            b, a = (lookup[pair[k]] for k in ("before","after"))
+            assert (b["phase"],a["phase"]) == (src,dst)
+            if name=="potato":
+                assert a["preset"]=="potato" and a["ticks"]==a["warmup"]==2
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Before"]) == b[field]
+                assert float(pair[field+"After"]) == a[field]
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    mid = {r["path"] for r in rows if r["phase"]=="iter10"}
+    if mid:
+        with (root/"shading.csv").open() as f:
+            checks = list(csv.DictReader(f))
+        assert len(mid)==len(checks)==14 and {p["after"] for p in checks}==mid
+        for pair in checks:
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]=="iter9" and a["warmup"]==2
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"])==round(a[field]-b[field],4)
+    for sheet,src,dst in (("streaming","iter9","iter11"),("shells","iter11","iter12")):
+        warm_paths = {r["path"] for r in rows if r["phase"]==dst and r["warmup"] and r["location"]!="hillside"}
+        if not warm_paths:
+            continue
+        with (root/(sheet+".csv")).open() as f:
+            pairs=list(csv.DictReader(f))
+        assert len(warm_paths)==len(pairs)==14 and {p["after"] for p in pairs}==warm_paths
+        for pair in pairs:
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]==src
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Delta"])==round(a[field]-b[field],4)
+    for phase, sheet, direct, count, sources in (
+        ("iter12","rendering","baseline12",55,("iter8","iter9")),
+        ("iter13","neighborhoods","current",64,("iter12",)),
+    ):
+        final = {r["path"] for r in rows if r["phase"]==phase and
+                 (phase!="iter12" or r["location"]!="hillside")}
+        assert len(final)==count
+        for name in (sheet,direct):
+            with (root/(name+".csv")).open() as f:
+                pairs = list(csv.DictReader(f))
+            dest = {p["after"] for p in pairs}
+            assert dest <= final and len(dest)==len(pairs)
+            if name==sheet:
+                assert dest == final
+            else:
+                assert len(dest)==40
+            for pair in pairs:
+                b,a = (lookup[pair[k]] for k in ("before","after"))
+                if name==direct:
+                    assert b["phase"]=="baseline_v0235"
+                else:
+                    assert b["phase"] in sources
+                assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+                for field in ("draws","tris","renderMs","edge","darkPct"):
+                    assert float(pair[field+"Before"]) == b[field]
+                    assert float(pair[field+"After"]) == a[field]
+                    assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    with (root/"divided.csv").open() as f:
+        pairs = list(csv.DictReader(f))
+    assert len(pairs)==10
+    assert sum(r["phase"]=="trial14" for r in rows)==4
+    for side,phase in (("before","splitbase"),("after","iter14")):
+        expected={r["path"] for r in rows if r["phase"]==phase}
+        assert len(expected)==10 and {p[side] for p in pairs}==expected
+    for pair in pairs:
+        b,a = (lookup[pair[k]] for k in ("before","after"))
+        assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+        for field in ("draws","tris","renderMs","edge","darkPct"):
+            assert float(pair[field+"Before"]) == b[field]
+            assert float(pair[field+"After"]) == a[field]
+            assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    # Check warm four-tick benchmarks separately from one-tick pose replays.
+    for sheet,source,count,warmup,ticks in (
+        ("output-warm","pre15",6,2,4),
+        ("output","iter13",41,0,1),
+        ("baseline15","baseline_v0235",32,0,1),
+    ):
+        with (root/(sheet+".csv")).open() as f:
+            pairs = list(csv.DictReader(f))
+        expected = {r["path"] for r in rows if r["phase"]=="iter15" and r["warmup"]==warmup
+                    and (sheet!="baseline15" or r["pose"]!="visitors")}
+        assert len(expected)==len(pairs)==count and {p["after"] for p in pairs}==expected
+        for pair in pairs:
+            b,a = (lookup[pair[k]] for k in ("before","after"))
+            assert b["phase"]==source and a["ticks"]==ticks
+            assert all(b[k]==a[k] for k in ("camera","location","pose","preset","slot","rd","pr","warmup","ticks","kind"))
+            for field in ("draws","tris","renderMs","edge","darkPct"):
+                assert float(pair[field+"Before"]) == b[field]
+                assert float(pair[field+"After"]) == a[field]
+                assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    assert paths == set(root.rglob("*.png"))
+    fails = sum(r["verdict"]=="FAIL" for r in rows)
+    assert fails>=10
+    print(f"{len(paths)} verified native PNGs, {len(calibration)} calibration, {fails} FAIL")
+
+
+if __name__ == "__main__":
+    if len(sys.argv)>1:
+        package()
+    verify()

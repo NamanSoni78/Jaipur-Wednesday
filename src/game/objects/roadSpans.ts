@@ -76,6 +76,7 @@ export function joinRoadSpans(
   const copies = new Map<BakedRecipeGroup, Float32Array>();
   for (const spans of roads.values()) {
     if (spans.length > 512) continue;
+    straightenMedians(spans, copies);
     for (const a of spans) {
       for (const b of spans) {
         if (a === b) continue;
@@ -125,6 +126,7 @@ export function joinRoadSpans(
       bucket.push(span);
       cells.set(key, bucket);
     }
+  const extras = connectDividedRoads(roads, cells, cell, copies, height);
   const filtered = new Map<BakedRecipeGroup, BakedRecipeGroup>();
   for (const layer of chunk.layers) {
     if (layer.layer !== "roads") continue;
@@ -190,6 +192,29 @@ export function joinRoadSpans(
       });
     }
   }
+  for (const [g, pieces] of extras) {
+    const count = g.count + pieces.length;
+    const matrices = new Float32Array(count * 16);
+    const colors = new Float32Array(count * 3);
+    const sources = new Uint32Array(count);
+    matrices.set(copies.get(g)!);
+    colors.set(g.colors);
+    sources.set(g.sources!);
+    pieces.forEach(({ span, matrix }, i) => {
+      const from = span.offset / 16;
+      matrices.set(matrix, (g.count + i) * 16);
+      colors.set(g.colors.subarray(from * 3, from * 3 + 3), (g.count + i) * 3);
+      sources[g.count + i] = g.sources![from];
+    });
+    filtered.set(g, {
+      ...g,
+      count,
+      matrices,
+      colors,
+      sources,
+      reach: g.reach === undefined ? undefined : g.reach + 16,
+    });
+  }
   if (!copies.size && !filtered.size) return chunk;
   return {
     ...chunk,
@@ -198,6 +223,14 @@ export function joinRoadSpans(
         ? layer
         : {
             ...layer,
+            sphere: layer.groups.some((g) => extras.has(g))
+              ? ([
+                  layer.sphere[0],
+                  layer.sphere[1],
+                  layer.sphere[2],
+                  layer.sphere[3] + 16,
+                ] as typeof layer.sphere)
+              : layer.sphere,
             totalInstances: layer.groups.reduce(
               (n, g) => n + (filtered.get(g) ?? g).count,
               0,
@@ -212,4 +245,211 @@ export function joinRoadSpans(
           },
     ),
   };
+}
+
+// A divided arterial can split into two independent carriageways around
+// a central obstruction. Require both matching mouths and both detached
+// flanks. Extending one wide slab would put a lane through the pier.
+function connectDividedRoads(
+  roads: Map<number, Span[]>,
+  cells: Map<number, Span[]>,
+  cell: (x: number, z: number) => number,
+  copies: Map<BakedRecipeGroup, Float32Array>,
+  height: (x: number, z: number) => number,
+) {
+  const extras = new Map<
+    BakedRecipeGroup,
+    { span: Span; matrix: number[] }[]
+  >();
+  const claimed = new Set<Span>();
+  const median = (a: Span) =>
+    Math.abs(a.width - 15) < 0.01 && a.group.recipeId.includes("_median");
+  for (const list of roads.values()) {
+    if (list.length > 512) continue;
+    for (const a of list) {
+      if (!median(a)) continue;
+      for (const b of list) {
+        if (!median(b) || a.c * b.c + a.s * b.s < 0.998) continue;
+        const along = (b.x - a.x) * a.s + (b.z - a.z) * a.c;
+        const gap = along - (a.length + b.length) / 2;
+        if (
+          gap < 17 ||
+          gap > 32 ||
+          Math.abs((b.x - a.x) * a.c - (b.z - a.z) * a.s) > 0.7
+        )
+          continue;
+        const key = cell((a.x + b.x) / 2, (a.z + b.z) / 2);
+        const sides: Span[] = [];
+        let blocked = false;
+        for (let u = -1; u <= 1; u++)
+          for (let v = -1; v <= 1; v++) {
+            for (const t of cells.get(key + 1024 * u + v) ?? []) {
+              const z = (t.x - a.x) * a.s + (t.z - a.z) * a.c;
+              const x = (t.x - a.x) * a.c - (t.z - a.z) * a.s;
+              if (
+                z <= a.length / 2 ||
+                z >= along - b.length / 2 ||
+                Math.abs(x) > 11
+              )
+                continue;
+              // A short central filler is compatible. Any other intervening
+              // lane, junction or competing continuation makes this ambiguous.
+              if (
+                t.width < 4 &&
+                Math.abs(x) < 1 &&
+                t.length < 6 &&
+                t.group.sources![t.offset / 16] ===
+                  a.group.sources![a.offset / 16]
+              )
+                continue;
+              if (
+                t.group.recipeId !== "roads.seg.2l_7m_10m_dashed" ||
+                Math.abs(x) < 6.4 ||
+                Math.abs(x) > 8.2 ||
+                Math.abs(t.length - 10) > 0.01 ||
+                Math.abs(t.width - 7) > 0.01 ||
+                a.c * t.c + a.s * t.s < 0.9998 ||
+                t.front < Infinity ||
+                t.back < Infinity ||
+                claimed.has(t)
+              ) {
+                blocked = true;
+                continue;
+              }
+              sides.push(t);
+            }
+          }
+        if (blocked || sides.length !== 2) continue;
+        const [l, r] = sides;
+        if (
+          Math.abs((l.x - r.x) * a.s + (l.z - r.z) * a.c) > 0.35 ||
+          Math.hypot(l.x - r.x, l.z - r.z) < 12
+        )
+          continue;
+        const pieces: { span: Span; matrix: number[] }[] = [];
+        for (const t of sides) {
+          const sign = Math.sign((t.x - a.x) * a.c - (t.z - a.z) * a.s);
+          for (const end of [-1, 1]) {
+            const mouth = end < 0 ? a : b;
+            const x =
+              mouth.x + sign * 4 * mouth.c - end * mouth.length * 0.5 * mouth.s;
+            const z =
+              mouth.z - sign * 4 * mouth.s - end * mouth.length * 0.5 * mouth.c;
+            const innerX = t.x + end * 2.5 * t.s,
+              innerZ = t.z + end * 2.5 * t.c;
+            const dx = (x - innerX) * end,
+              dz = (z - innerZ) * end;
+            const run = dx * t.s + dz * t.c;
+            const cx = (x + innerX) / 2,
+              cz = (z + innerZ) / 2;
+            const y = height(cx, cz);
+            if (
+              run < 5 ||
+              run > 14 ||
+              Math.abs(dx * t.c - dz * t.s) > 0.62 * run ||
+              Math.abs(y - t.y) > 1.2 ||
+              Math.abs(y - mouth.y) > 1.2
+            )
+              continue;
+            // Keep the transverse axis parallel to the end cuts. A small
+            // overlap covers the skew at the slightly rotated far mouth.
+            const overlap =
+              (0.012 + 3.7 * Math.abs(t.c * mouth.s - t.s * mouth.c)) / run;
+            pieces.push({
+              span: t,
+              matrix: [
+                t.c,
+                0,
+                -t.s,
+                0,
+                0,
+                1,
+                0,
+                0,
+                (dx * (1 + overlap)) / 10,
+                0,
+                (dz * (1 + overlap)) / 10,
+                0,
+                cx + end * dx * overlap * 0.5,
+                y,
+                cz + end * dz * overlap * 0.5,
+                1,
+              ],
+            });
+          }
+        }
+        if (pieces.length !== 4) continue;
+        for (const t of sides) {
+          claimed.add(t);
+          const m = copies.get(t.group) ?? t.group.matrices.slice();
+          m[t.offset + 8] *= 0.5;
+          m[t.offset + 10] *= 0.5;
+          copies.set(t.group, m);
+        }
+        for (const piece of pieces) {
+          const g = piece.span.group;
+          if (!extras.has(g)) extras.set(g, []);
+          extras.get(g)!.push(piece);
+        }
+      }
+    }
+  }
+  return extras;
+}
+
+// Realign a displaced short median only if the two adjacent full modules
+// independently predict the same straight centreline. Work on the temporary
+// spans, so the ordinary end matcher extends the repaired run as a unit.
+function straightenMedians(
+  spans: Span[],
+  copies: Map<BakedRecipeGroup, Float32Array>,
+) {
+  for (const a of spans) {
+    if (!a.group.recipeId.endsWith("_median") || a.length > 5.1 || a.width < 12)
+      continue;
+    let left: number | undefined,
+      right: number | undefined,
+      ambiguous = false;
+    for (const b of spans) {
+      if (a === b) continue;
+      const dx = b.x - a.x,
+        dz = b.z - a.z;
+      const along = dx * a.s + dz * a.c,
+        lateral = dx * a.c - dz * a.s;
+      if (Math.abs(along) > 12 || Math.abs(lateral) > 3) continue;
+      if (
+        Math.abs(along) < 8 ||
+        b.length < 9 ||
+        !b.group.recipeId.includes("_median") ||
+        Math.abs(a.width - b.width) > 0.05 ||
+        a.s * b.s + a.c * b.c < 0.99999 ||
+        Math.abs(a.y - b.y) > 1.25
+      ) {
+        ambiguous = true;
+        break;
+      }
+      if (along < 0) {
+        if (left !== undefined) ambiguous = true;
+        left = lateral;
+      } else {
+        if (right !== undefined) ambiguous = true;
+        right = lateral;
+      }
+    }
+    if (
+      ambiguous ||
+      left === undefined ||
+      right === undefined ||
+      Math.abs(left - right) > 0.08
+    )
+      continue;
+    const shift = (left + right) / 2;
+    if (Math.abs(shift) < 0.15 || Math.abs(shift) > 2.5) continue;
+    const m = copies.get(a.group) ?? a.group.matrices.slice();
+    copies.set(a.group, m);
+    a.x += a.c * shift;
+    a.z -= a.s * shift;
+    m[a.offset + 12] = a.x;
+    m[a.offset + 14] = a.z;
+  }
 }

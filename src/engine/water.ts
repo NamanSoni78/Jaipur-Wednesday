@@ -292,7 +292,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         reflCol = mix(reflCol, vec3(0.025, 0.042, 0.082), nightFactor * 0.90);
 
         reflCol=mirrorSurface(reflCol,N);
-        float reflWeight = .055 + .765*pow(1.-clamp(NdotV,0.,1.),3.);
+        float reflWeight = .028 + .945*pow(1.-clamp(NdotV,0.,1.),4.2);
         vec3 col = mix(bodyLit, reflCol, reflWeight);
 
         // Dual-lobe sun glitter path (warm broad sheen + diamond sparkle) by day/golden hour
@@ -301,6 +301,10 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         float sunBroad = pow(ndh, 32.0) * 0.14 * dayLight;
         float sunCrisp = pow(ndh, 280.0) * 0.75 * dayLight;
         float glitterNoise = 0.72 + 0.56 * vnoise(vWorldPos.xz * 2.4 + N.xz * 8.0);
+        // Resolve glints on individual wave slopes, broadening at long range.
+        float footprint = clamp(fwidth(ndh)*160.,0.,1.);
+        float glint = pow(ndh,mix(1150.,220.,footprint)) * (1.-.78*footprint);
+        col += vec3(1.,.59,.22)*goldenFactor*(glint*4.2 + .25*pow(ndh,14.))*glitterNoise;
         col += uSunColor * (sunBroad + sunCrisp * glitterNoise) * mix(0.62, 1.18, gust);
 
         if (nightFactor > 0.05) {

@@ -29,6 +29,7 @@ import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
 import { createFrameMeter } from "./performance";
 import { ResolutionGovernor } from "./resolution";
 import { getDelivery, loadKernel } from "@/wasm/runtime";
+import { BatchVisibility } from "../game/objects/batchVisibility";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
 import { TerrainSystem } from "./terrain";
@@ -456,12 +457,17 @@ export async function createEngine(
   const packed = part2Settings.enabled
     ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
     : undefined;
+  // The visibility kernel works on world-space bounds, independently of
+  // whether the recipe catalog came from a delivery pack or JSON.
+  const visibility = packed?.visibility ?? (part2Settings.enabled && delivery.wasm
+    ? await loadKernel().then(k => new BatchVisibility(new k.Visibility())).catch(() => undefined)
+    : undefined);
   // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
   // when public/world/heroes/ has no manifest — chunk-data heroes are the
   // baseline system (scripts/pipeline/06_heroes.py).
   const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes, nightLights.field.phase);
 
-  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers);
+  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers, renderer.extensions.has("WEBGL_multi_draw"));
   const life = new AmbientLife(scene, terrain);
   const streamer = new ChunkStreamer(
     scene,
@@ -491,6 +497,7 @@ export async function createEngine(
         }
       : undefined,
     packed,
+    visibility,
   );
   if (activeTierCfg) {
     streamer.setRingConfig(
@@ -988,7 +995,7 @@ export async function createEngine(
         !document.hidden && resolution.sample(rawFrameMs)) {
       postfx.setPixelRatio(pixelRatio * resolution.scale);
     }
-    packed?.visibility?.update(camera, settings.lodBias ?? 0);
+    visibility?.update(camera, settings.lodBias ?? 0);
     const heroChanged = heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings);
     if (heroChanged) shadowR1Pending = true;
 
@@ -1278,6 +1285,15 @@ export async function createEngine(
       setLifeTime: (seconds?: number) => { life.fixedTime = seconds; },
       getState: () => ({
         life: life.stats,
+        // QA can pause between the throttled HUD and atlas statistics updates.
+        // Read the completed submission and visibility kernel together.
+        submission: {
+          draws: renderer.info.render.calls,
+          triangles: renderer.info.render.triangles,
+          retained: visibility?.visible,
+          candidates: visibility?.count,
+          cullMs: visibility?.lastMs,
+        },
         timeOfDay,
         dayOfYear: sky.state.dayOfYear,
         atmosphereMode: sky.state.atmosphereMode,

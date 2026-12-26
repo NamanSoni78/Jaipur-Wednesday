@@ -40,16 +40,36 @@ const step = 1 / 16;
 export const contactGLSL = `
 uniform highp sampler2D uFeet;
 uniform vec2 uFootOrigin;
+uniform highp sampler2D uDistrictFeet;
+uniform vec2 uDistrictOrigin;
 uniform float uFootSpan;
+// Probe the facing side of the lane, past the current wall's own
+// contact strip. The 256 m receiver fades before the edge of the cache.
+float laneShade(vec2 xz, vec3 outward, float height) {
+  vec2 uv=(xz+outward.xz*2.1-uDistrictOrigin)/256.;
+  vec2 edge=abs(uv-.5);
+  float weight=(1.-smoothstep(.39,.48,max(edge.x,edge.y)))*
+    (1.-smoothstep(.18,.7,abs(outward.y)))*(1.-smoothstep(.35,5.4,height));
+  return 1.-.34*weight*texture2D(uDistrictFeet,uv).r;
+}
 float groundContact(vec2 xz){
   vec2 uv=(xz-uFootOrigin)/uFootSpan;
   float edge=max(abs(uv.x-.5),abs(uv.y-.5));
-  return 1.-.64*texture2D(uFeet,uv).r*(1.-smoothstep(.39,.49,edge));
+  float local = texture2D(uFeet,uv).r;
+  vec2 farUV = (xz-uDistrictOrigin)/256.;
+  vec2 border = abs(farUV-.5);
+  float district = texture2D(uDistrictFeet,farUV).r*(1.-smoothstep(.42,.49,max(border.x,border.y)));
+  return 1.-.64*mix(district,local,1.-smoothstep(.39,.49,edge));
 }`;
 
 // A local distance falloff on the actual receiving surface. Cached static
 // mask and moving contacts share one R8 texture on all quality tiers.
 export class Contact {
+  // Half-metre texels cover an entire block. Rebuild only on tile
+  // changes or an eight metre camera step, independently of moving feet.
+  private district = new Uint8Array(512 * 512);
+  private districtMap = new T.DataTexture(this.district, 512, 512, T.RedFormat);
+  private corner = new T.Vector2();
   private base: Uint8Array;
   private pixels: Uint8Array;
   private texture: T.DataTexture;
@@ -61,6 +81,7 @@ export class Contact {
   private moving = false;
   private readonly N: number;
   constructor(N = 256) {
+    this.districtMap.magFilter = this.districtMap.minFilter = T.LinearFilter;
     this.N = N;
     this.half = (N * step) / 2;
     this.base = new Uint8Array(N * N);
@@ -70,6 +91,8 @@ export class Contact {
     this.texture.magFilter = this.texture.minFilter = T.LinearFilter;
   }
   bind(u: Record<string, T.IUniform>) {
+    u.uDistrictFeet = { value: this.districtMap };
+    u.uDistrictOrigin = { value: this.corner };
     u.uFootSpan = { value: 2 * this.half };
     u.uFeet = { value: this.texture };
     u.uFootOrigin = { value: this.origin };
@@ -78,11 +101,20 @@ export class Contact {
     const ox = Math.round(x) - this.half,
       oz = Math.round(z) - this.half;
     if (this.origin.x !== ox || this.origin.y !== oz || revision !== this.revision) {
+      const cx = Math.round(x / 8) * 8 - 128, cz = Math.round(z / 8) * 8 - 128;
+      const refresh = cx !== this.corner.x || cz !== this.corner.y || revision !== this.revision;
+      if (refresh) {
+        this.corner.set(cx, cz);
+        this.district.fill(0);
+        this.districtMap.needsUpdate = true;
+      }
       this.origin.set(ox, oz);
       this.revision = revision;
       this.base.fill(0);
       for (const tile of tiles)
         for (const f of tile.feet) {
+          if (refresh && Math.abs(f.x-x) < 134+f.w+f.d && Math.abs(f.z-z) < 134+f.w+f.d)
+            this.stamp(this.district, f, 1.18, this.corner, .5, 512);
           if (Math.abs(f.x - x) > this.half + 1 + f.w + f.d || Math.abs(f.z - z) > this.half + 1 + f.w + f.d)
             continue;
           this.stamp(this.base, f, 0.48);
@@ -167,10 +199,9 @@ export class Contact {
     this.texture.needsUpdate = true;
     this.moving = true;
   }
-  private stamp(data: Uint8Array, f: Foot, blur: number) {
-    const N = this.N;
-    const x = f.x - this.origin.x,
-      z = f.z - this.origin.y,
+  private stamp(data: Uint8Array, f: Foot, blur: number, origin = this.origin, step = 1/16, N = this.N) {
+    const x = f.x - origin.x,
+      z = f.z - origin.y,
       r = Math.hypot(f.w, f.d) + blur;
     const sector = (2 * Math.PI) / (f.sides || 1);
     for (let j = Math.max(0, Math.floor((z - r) / step)); j < Math.min(N, (z + r) / step); j++)
@@ -192,6 +223,7 @@ export class Contact {
       }
   }
   dispose() {
+    this.districtMap.dispose();
     this.texture.dispose();
   }
 }

@@ -78,7 +78,7 @@ export function junctionAprons(boxes: Float64Array) {
   for (let i = 0; i < boxes.length; i += 6) {
     const width = boxes[i + 4],
       half = boxes[i + 5] / 2;
-    if (width < 3 || width > 9 || half > 12) continue;
+    if (width < 3 || width > 18 || half > 12) continue;
     for (const sign of [-1, 1]) {
       const c = sign * boxes[i + 2],
         s = sign * boxes[i + 3];
@@ -108,7 +108,7 @@ export function junctionAprons(boxes: Float64Array) {
             // A pair of facing ends around a bend, as at Ramganj. Require
             // both tangents to point into the gap. A perpendicular near
             // miss or an adjacent parallel road is not a turn.
-            if (dot > 0.28 && dot < 0.92 && w <= 9) {
+            if (dot > 0.28 && dot < 0.92 && width <= 9 && w <= 9) {
               const dc = boxes[j + 2],
                 ds = boxes[j + 3];
               const dir = Math.sign(dx * ds + dz * dc);
@@ -152,4 +152,124 @@ export function junctionAprons(boxes: Float64Array) {
   out.set(boxes);
   out.set(additions, boxes.length);
   return out;
+}
+
+// Link facing ends in the terrain receiver, including neighbouring chunks.
+// A median, zebra or bus bay must never stretch across an inferred junction.
+// Width is measured at the asphalt slab rather than the outer kerb.
+export function carriagewayLinks(
+  boxes: Float64Array,
+  blocked?: (x: number, z: number, r: number) => boolean,
+) {
+  const cells = new Map<number, number[]>();
+  const cell = (x: number, z: number) => Math.floor(x / 64) * 1024 + Math.floor(z / 64);
+  const next = new Int32Array(boxes.length / 3).fill(-1);
+  const best = new Float64Array(next.length).fill(Infinity);
+  for (let i = 0; i < boxes.length; i += 6) {
+    if (boxes[i + 4] < 2.5 || boxes[i + 5] > 20) continue;
+    const k = cell(boxes[i], boxes[i + 1]);
+    if (!cells.has(k)) cells.set(k, []);
+    cells.get(k)!.push(i);
+  }
+  for (let i = 0; i < boxes.length; i += 6) {
+    const x = boxes[i],
+      z = boxes[i + 1],
+      c = boxes[i + 2],
+      s = boxes[i + 3],
+      w = boxes[i + 4];
+    if (w < 2.5 || boxes[i + 5] > 20) continue;
+    const k = cell(x, z);
+    for (let u = -1; u <= 1; u++)
+      for (let v = -1; v <= 1; v++) {
+        const near = cells.get(k + u * 1024 + v);
+        if (!near) continue;
+        for (const j of near) {
+          if (j <= i) continue;
+          const width = Math.min(w, boxes[j + 4]);
+          if (Math.max(w, boxes[j + 4]) > width * 1.28) continue;
+          const bc = boxes[j + 2],
+            bs = boxes[j + 3],
+            dx = boxes[j] - x,
+            dz = boxes[j + 1] - z;
+          const along = dx * s + dz * c,
+            other = dx * bs + dz * bc;
+          const dist = Math.hypot(dx, dz),
+            gap = dist - (boxes[i + 5] + boxes[j + 5]) * 0.5;
+          // Both tangents must face the same corridor. A narrow inset slab
+          // between two divided sections must not block the full-width link.
+          const tolerance = Math.min(width * 0.37, 0.55 + dist * 0.16);
+          if (
+            dist < 0.25 ||
+            dist > 64 ||
+            gap > (width >= 12 ? 55 : width >= 6 ? 16 : 9) ||
+            Math.abs(c * bc + s * bs) < 0.93 ||
+            Math.max(Math.abs(dx * c - dz * s), Math.abs(dx * bc - dz * bs)) > tolerance ||
+            Math.min(Math.abs(along), Math.abs(other)) < 0.94 * dist
+          )
+            continue;
+          const a = i / 3 + Number(along > 0),
+            b = j / 3 + Number(other < 0);
+          if (dist < best[a]) {
+            best[a] = dist;
+            next[a] = b;
+          }
+          if (dist < best[b]) {
+            best[b] = dist;
+            next[b] = a;
+          }
+        }
+      }
+  }
+  const links: number[] = [];
+  for (let a = 0; a < next.length; a++) {
+    const b = next[a];
+    if (b <= a || next[b] !== a) continue;
+    const i = 6 * (a >> 1),
+      j = 6 * (b >> 1),
+      w = Math.min(boxes[i + 4], boxes[j + 4]);
+    const h = ((a % 2) - 0.5) * boxes[i + 5],
+      k = ((b % 2) - 0.5) * boxes[j + 5];
+    const x = boxes[i] + h * boxes[i + 3],
+      z = boxes[i + 1] + h * boxes[i + 2];
+    const dx = boxes[j] + k * boxes[j + 3] - x,
+      dz = boxes[j + 1] + k * boxes[j + 2] - z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.15 || Math.sign(h) * (dx * boxes[i + 3] + dz * boxes[i + 2]) < 0.55 * d) continue;
+    // For long divided roads, require intervening aligned pavement on
+    // both halves. This preserves real breaks between unrelated roads.
+    if (d > 28 && w >= 12) {
+      let evidence = 0;
+      const mid = cell(x + dx / 2, z + dz / 2);
+      for (let u = -1; u <= 1; u++)
+        for (let v = -1; v <= 1; v++)
+          for (const t of cells.get(mid + u * 1024 + v) ?? []) {
+            if (t === i || t === j) continue;
+            const rx = boxes[t] - x,
+              rz = boxes[t + 1] - z;
+            const along = (rx * dx + rz * dz) / (d * d);
+            if (along < 0.09 || along > 0.91 || Math.abs(rx * dz - rz * dx) > 2 * d) continue;
+            if (Math.abs(boxes[t + 2] * dz + boxes[t + 3] * dx) > 0.975 * d) evidence |= along < 0.5 ? 1 : 2;
+          }
+      if (evidence !== 3) continue;
+    }
+    let clear = true;
+    if (blocked && d > 2)
+      for (let t = 1; t < d; t += 2) {
+        if (blocked(x + (t * dx) / d, z + (t * dz) / d, w * 0.44)) {
+          clear = false;
+          break;
+        }
+      }
+    if (!clear) continue;
+    // Overlap the end faces by the projected corner distance on bends.
+    const overlap =
+      (w *
+        Math.max(
+          Math.abs(dx * boxes[i + 2] - dz * boxes[i + 3]),
+          Math.abs(dx * boxes[j + 2] - dz * boxes[j + 3]),
+        )) /
+      d;
+    links.push(x + dx * 0.5, z + dz * 0.5, dz / d, dx / d, w, d + 0.6 + overlap);
+  }
+  return links;
 }

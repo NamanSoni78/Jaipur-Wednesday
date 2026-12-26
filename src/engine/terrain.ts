@@ -1,9 +1,11 @@
+import { refineCityBatch } from "../game/objects/cityBatch";
 import { RoadInterior } from "./roadInterior";
-import { Contact, footprint, type Foot } from "./contact";
-import type { Street } from "../game/life/routes";
+import { Contact, contactGLSL, footprint, type Foot } from "./contact";
+import { pedestrianSurfaces, type Street } from "../game/life/routes";
 import type { NightField } from "./nightField";
 import * as THREE from "three";
-import { coverRoadJoints, junctionAprons } from "./roadJoints";
+import { roadWear } from "../game/objects/roadWear";
+import { carriagewayLinks, coverRoadJoints, junctionAprons } from "./roadJoints";
 import { masonry } from "./masonry";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
@@ -23,6 +25,7 @@ interface Tile {
   surface: THREE.Material;
   edge: number;
   feet: Foot[];
+  blockers: Foot[];
   streets: Street[];
   spans: Float64Array;
   pavement: Float64Array;
@@ -64,6 +67,7 @@ export class TerrainSystem {
   private readonly stoneBox = new THREE.BoxGeometry();
   private readonly plaster = new THREE.MeshStandardMaterial({ roughness: 0.91 });
   readonly heights: THREE.DataTexture;
+  readonly aggregate = roadWear();
   readonly rain = { value: 0 };
   readonly roads = { value: 1 };
   readonly overlay: GradeOverlay;
@@ -80,21 +84,35 @@ export class TerrainSystem {
     host: HTMLElement,
     readonly night: NightField,
     private readonly groundLayers?: THREE.CompressedArrayTexture,
+    private readonly multiDraw = false,
   ) {
     this.overlay = new GradeOverlay(field, host);
     this.plaster.onBeforeCompile = (shader) => {
       shader.uniforms.uNight = { value: this.night.phase };
+      this.contact.bind(shader.uniforms);
       shader.vertexShader =
-        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.vertexShader.replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
-        wallPos=(instanceMatrix*vec4(position,1.)).xyz;
-        wallSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
-        wallLocal=vec3(position.xy+.5,abs(normal.z));`,
+        #ifdef USE_BATCHING
+          mat4 wallTransform = batchingMatrix;
+        #else
+          mat4 wallTransform = instanceMatrix;
+        #endif
+        wallPos=(wallTransform*vec4(position,1.)).xyz;
+        wallSize=vec2(length(wallTransform[0].xyz),length(wallTransform[1].xyz));
+        bool side=abs(normal.x)>.9;
+        wallLocal=vec3((side?position.z:position.x)+.5,position.y+.5,1.-abs(normal.y));
+        vec2 span=vec2(wallSize.x,length(wallTransform[2].xyz));
+        terraceSpan=span;
+        if(side)wallSize.x=span.y;
+        vec2 offset=position.xz*span;
+        terrace=vec3(offset,
+          fract(dot(wallTransform[3].xz,vec2(.1231,.3237))));`,
         );
       shader.fragmentShader =
-        "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        contactGLSL + "\n" + "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.fragmentShader
           .replace(
             "#include <color_fragment>",
@@ -102,16 +120,69 @@ export class TerrainSystem {
         vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
         vec2 q=abs(fract(bay)-.5);
         float aa=clamp(length(fwidth(bay)),.003,.14);
-        float arch=max(q.x-.21,max(.5-fract(bay.y)-.26,length(vec2(q.x,max(fract(bay.y)-.57,0.)))-.21));
-        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r);
+        // Stable house-wide lintel profile. Adjacent windows share joinery,
+        // while each opening has its own shutters and occupancy.
+        float spring=mix(.07,.165,smoothstep(.58,.76,terrace.z));
+        float rise=fract(bay.y)-.5;
+        float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
+        float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
+        float upright=step(1.4,wallSize.y);
+        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
         float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
         float band=smoothstep(.455-aa,.49,q.y);
         float grain=fract(dot(floor(wallPos*7.),vec3(.103,.713,.371)));
         diffuseColor.rgb*=.76+.09*grain+.14*wallLocal.y;
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band));
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.032,.045),opening);
-        float occupied=fract(dot(floor(bay),vec2(.371,.613))+floor(wallPos.y*.01)*.43+wallSize.x*.719);
-        float grille=smoothstep(.009,.009+aa,q.x)*smoothstep(.009,.009+aa,q.y);`,
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
+        if (wallLocal.z>.5 && upright>.5) {
+          // Limewash, a sill and a short shadow below the projecting string course.
+          float course=fract(bay.y);
+          float shade=1.-smoothstep(.0,.09+aa,.96-min(course,.96));
+          float sill=(1.-smoothstep(.014,.018+aa,abs(course-.202)))*
+                     (1.-smoothstep(.24,.26+aa,q.x));
+          vec3 wash=mix(vec3(.87,.69,.57),vec3(1.12,1.09,1.04),terrace.z);
+          diffuseColor.rgb*=wash*(1.-.33*shade);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.51,.33),sill*.85);
+        }
+        if(wallSize.y<.24 && wallLocal.y>.999){
+          vec2 uv=terrace.xy*vec2(1.66,2.5);
+          uv.x+=.5*mod(floor(uv.y),2.);
+          vec2 joints=abs(fract(uv)-.5);
+          vec2 filterWidth=clamp(fwidth(uv),.002,.3);
+          vec2 line=smoothstep(.483-filterWidth,.495+filterWidth,joints);
+          float tile=fract(dot(floor(uv),vec2(.473,.723)));
+          vec2 rim=terraceSpan*.5-abs(terrace.xy);
+          float border=min(rim.x,rim.y);
+          vec3 fired=mix(vec3(.22,.092,.051),vec3(.51,.39,.29),terrace.z);
+          fired*=.83+.18*tile+.08*grain;
+          fired*=1.-.34*max(line.x,line.y);
+          fired*=.6+.4*smoothstep(.12,.55,border);
+          diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
+        }
+        // A recessed arch reveals a different part of its jamb at a
+        // glancing angle. Divide the glazed area with a transom and grille.
+        vec3 facing=normalize(vNormal*mat3(viewMatrix));
+        float grille=0.;
+        if(opening>.001){
+        vec3 eye=normalize(cameraPosition-wallPos);
+        vec3 tangent=cross(vec3(0.,1.,0.),facing);
+        vec2 ray=vec2(dot(eye,tangent),eye.y)/max(.3,dot(eye,facing));
+        vec2 glass=fract(bay)-.5-ray*.046;
+        float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-spring,0.)))-.21));
+        float inside=1.-smoothstep(-aa,aa,reveal);
+        float bars=min(abs(glass.x),abs(glass.y-.075));
+        float lattice=smoothstep(.006,.011+aa,bars);
+        vec3 pane=mix(vec3(.023,.035,.048),vec3(.10,.17,.22),smoothstep(-.2,.28,-eye.y));
+        pane*=1.-.7*uNight.x;
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
+        float closed=1.-smoothstep(.18,.22,room);
+        float slats=1.-smoothstep(.045,.13+aa*8.,abs(fract(glass.y*12.)-.5));
+        vec3 wood=mix(vec3(.037,.105,.092),vec3(.18,.064,.029),terrace.z);
+        wood*=1.-.42*slats*(1.-smoothstep(.018,.06,aa));
+        diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
+        grille=inside*lattice;
+        }
+        diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);
+        float occupied=room;`,
           )
           .replace(
             "#include <emissivemap_fragment>",
@@ -195,6 +266,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.roads,
       this.night,
       this.contact,
+      this.aggregate,
       this.groundLayers,
     );
     mesh.material = surface;
@@ -206,6 +278,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       surface,
       edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
       feet: [],
+      blockers: [],
       streets: [],
       spans: EMPTY,
       pavement: EMPTY,
@@ -225,14 +298,26 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
       if (walls.length) {
-        const batch = new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
+        // The fallback still submits one draw on drivers without multi-draw.
+        const batch = this.multiDraw && walls.length >= 64
+          ? new THREE.BatchedMesh(walls.length, 24, 36, this.plaster)
+          : new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
+        if (batch instanceof THREE.BatchedMesh) {
+          const box = batch.addGeometry(this.stoneBox);
+          for (let i = 0; i < walls.length; i++) batch.addInstance(box);
+          batch.sortObjects = false;
+          refineCityBatch(batch, 0);
+        }
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
-        walls.forEach(({ x, y, z, c, s, w, h, d, stone }, i) => {
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
-          batch.setColorAt(i, tint.set(stone ? 0x85533d : 0xc58269));
+          batch.setColorAt(i, tint.set(finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
+        for (const b of walls) if (b.finish === "core") {
+          tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});
+        }
         batch.name = "Recessed masonry";
         batch.visible = buildings;
         batch.userData.layer = "buildings";
@@ -250,10 +335,17 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const recipe = recipes.get(entry.recipeId);
         if (!recipe) continue;
         const slab = slabDimensions(recipe);
-        if (!slab && layer.layer !== "roads" && tile.edge >= 256) {
-          for(let k=0;k<entry.matrices.length;k+=16){
-            const f=footprint(recipe,entry.matrices,k);
-            if(f)tile.feet.push(f);
+        if (tile.edge >= 256 && /statue_circle_plaza|kota_promenade|plaza_kota|water\.apron|water\.ghat\.steps/.test(recipe.id)) {
+          for (let k=0; k<entry.matrices.length; k+=16)
+            pedestrianSurfaces(tile.streets, recipe.id, entry.matrices, k);
+        }
+        if (!slab && layer.layer !== "roads") {
+          for (let k = 0; k < entry.matrices.length; k += 16) {
+            const f = footprint(recipe, entry.matrices, k);
+            if (!f) continue;
+            if (tile.edge >= 256) tile.feet.push(f);
+            // Metro piers are intentionally planted in highway medians.
+            if (f.w >= 1 && f.d >= 1 && !recipe.id.includes("viaduct_pier")) tile.blockers.push(f);
           }
         }
         if (!slab && !isRoot(recipe)) continue;
@@ -285,7 +377,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           });
           const dx = x - tile.origin.x,
             dz = z - tile.origin.y;
-          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)
+          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 65)
             fringe.push(x, z, c, s, width, depth);
         }
       }
@@ -359,7 +451,21 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     }
     const n = tile.edge;
     if (length === 0 && tile.mask.image.width === 1) return;
-    const pavement = junctionAprons(coverRoadJoints(boxes));
+    const original = junctionAprons(coverRoadJoints(boxes));
+    const links = carriagewayLinks(boxes, (x, z, r) => {
+      const owner = this.tiles.get(key(Math.floor((x + 4000) / SIDE), Math.floor((z + 4000) / SIDE)));
+      if (!owner) return false;
+      for (const f of owner.blockers) {
+        const dx = x - f.x, dz = z - f.z;
+        if (Math.abs(dx * f.c - dz * f.s) < f.w + r && Math.abs(dx * f.s + dz * f.c) < f.d + r) return true;
+      }
+      return false;
+    });
+    const pavement = links.length ? new Float64Array(original.length + links.length) : original;
+    if (links.length) {
+      pavement.set(original);
+      pavement.set(links, original.length);
+    }
     if (tile.edge === 768) {
       tile.pavement = pavement;
       this.pavementRevision++;
@@ -390,6 +496,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
 
   dispose() {
     this.interior.texture.dispose();
+    this.aggregate.dispose();
     this.contact.dispose();
     for (const tile of this.byGroup.values()) {
       tile.mask.dispose();

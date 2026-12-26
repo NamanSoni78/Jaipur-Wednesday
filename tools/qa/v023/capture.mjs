@@ -291,6 +291,9 @@ async function runJob(job) {
       }
       // Bench mode separates the shadow/PMREM refresh from steady frames.
       if (env.BENCH) await tick(page, 2);
+      const probeBefore = env.BENCH
+        ? await page.evaluate(() => window.__jwSky.getState().planar?.renders)
+        : undefined;
       const t0 = Date.now();
       const nTicks = TICKS;
       await tick(page, nTicks);
@@ -309,7 +312,7 @@ async function runJob(job) {
       const tele = await page.evaluate(() => ({
         stats: window.__ENGINE_STATS ?? null,
         sky: window.__jwSky?.getState?.() ?? null,
-        part2: window.__PART2_STATS ?? null,
+        part2: window.__PART2_STATS ?? window.__PART2_DEBUG ?? null,
       }));
       if (pageErrors.length) throw Error(pageErrors.join("\n"));
       if (tele.stats.renderScale !== 1) throw Error("Dynamic resolution");
@@ -319,6 +322,7 @@ async function runJob(job) {
       if (!canvas) throw Error("Wrong canvas resolution");
 
       writeFileSync(join(OUT, shot.name + ".png"), png);
+      const submission = tele.sky?.submission;
       const meta = {
         ...shot,
         rd: RD,
@@ -330,9 +334,17 @@ async function runJob(job) {
         metrics,
         renderMsPerFrame: renderMs,
         warmup: env.BENCH ? 2 : 0,
+        probeRenders: probeBefore === undefined ? undefined : tele.sky.planar.renders - probeBefore,
         ticks: TICKS,
-        drawCalls: tele.stats?.drawCalls ?? null,
-        triangles: tele.stats?.triangles ?? null,
+        drawCalls: submission?.draws ?? tele.stats?.drawCalls ?? null,
+        triangles: submission?.triangles ?? tele.stats?.triangles ?? null,
+        visibility: tele.part2 ? {
+          backend: tele.part2.backend,
+          candidates: submission?.candidates ?? tele.part2.totalInstances,
+          retained: submission?.retained ?? tele.part2.visibleInstances,
+          cullMs: submission?.cullMs ?? tele.part2.cullMs,
+          pending: tele.part2.pendingBuilds,
+        } : null,
         fps: tele.stats?.fps ?? null,
         calibration: tele.sky?.calibration ?? null,
         sunElevationDeg: tele.sky?.sunElevationDeg ?? null,
