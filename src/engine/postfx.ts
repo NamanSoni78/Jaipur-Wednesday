@@ -3,7 +3,7 @@
  * RenderPass -> GTAOPass (try/catch, silently skippable)
  *   -> UnrealBloomPass (Jimenez soft-knee excess-only + HDR firefly clamp)
  *   -> SMAAPass (linear-srgb, pre-OutputPass per Three.js contract)
- *   -> OutputPass (ACESFilmic tone mapping + sRGB transfer, single pass)
+ *   -> OutputPass only when grading is disabled (otherwise fused below)
  *   -> ColorGradePass (W32 V2 GTA-6 Filmic LUT: smart vibrance, shadow detail
  *      recovery, Kodak-style S-curve & highlight shoulder, split-tone 3-way
  *      lift/mid/gain, surgical Bible pink & green harmonizers, 35mm micro-grain)
@@ -153,7 +153,12 @@ const ColorGradeShader = {
     }
 
     void main() {
-      vec4 tex = texture2D(tDiffuse, vUv);
+      // This is the final screen pass. Use the active renderer exposure and
+      // transfer function before the display-referred grade, exactly once.
+      gl_FragColor = texture2D(tDiffuse, vUv);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      vec4 tex = gl_FragColor;
       vec3 c = max(tex.rgb, vec3(0.0));
 
       // 1. Multiplicative shadow detail recovery (0.04..0.34 luma):
@@ -271,6 +276,19 @@ export function createPostFX(
     },
   );
   const composer = new EffectComposer(renderer, target);
+  // Only RenderPass needs a depth attachment. Keep the scene in the
+  // depth-backed buffer at frame start, regardless of last frame's swaps.
+  // The other target only receives opaque fullscreen shader output.
+  const sceneBuffer = composer.readBuffer;
+  const colorBuffer = composer.writeBuffer;
+  colorBuffer.depthTexture?.dispose();
+  colorBuffer.depthTexture = null;
+  colorBuffer.depthBuffer = false;
+  const renderFrame = () => {
+    composer.readBuffer = sceneBuffer;
+    composer.writeBuffer = colorBuffer;
+    composer.render();
+  };
   composer.setPixelRatio(pixelRatio);
   composer.setSize(width, height);
 
@@ -278,8 +296,7 @@ export function createPostFX(
 
   // Reconstruct normals from the opaque depth already written by RenderPass.
   // This avoids a second city submission (including skinning and batching).
-  // Designate the actual read buffer every frame since optional passes change
-  // the parity of composer swaps. Never sample the current write attachment.
+  // AO reads the scene color and depth while writing only to the color target.
   let aoScale = 0.5;
   let bloomScale = 0.65;
   let gtao: GTAOPass | null = null;
@@ -295,10 +312,29 @@ export function createPostFX(
     });
     ao.updatePdMaterial({ samples: 6, radius: 4, rings: 2 });
     ao.blendIntensity = 0.72;
+    // Denoise outputs the filtered occlusion into the other composer target.
+    // Multiply by the scene here, saving the default full-resolution copy
+    // followed by a destination blend. Preserve the original alpha product.
+    ao.output = GTAOPass.OUTPUT.Denoise;
+    const composite = ao.copyMaterial;
+    composite.uniforms.sceneColor = { value: null };
+    composite.uniforms.strength = { value: ao.blendIntensity };
+    composite.fragmentShader = /* glsl */ `
+      uniform sampler2D tDiffuse;
+      uniform sampler2D sceneColor;
+      uniform float strength;
+      varying vec2 vUv;
+      void main() {
+        vec4 ao = texture2D(tDiffuse, vUv);
+        gl_FragColor = texture2D(sceneColor, vUv) * vec4(mix(vec3(1.), ao.rgb, strength), ao.a);
+      }
+    `;
     const resize = ao.setSize.bind(ao);
     ao.setSize = (w, h) => resize(Math.max(2, Math.ceil(w * aoScale)), Math.max(2, Math.ceil(h * aoScale)));
     const render = ao.render.bind(ao);
     ao.render = (r, write, read, dt, mask) => {
+      composite.uniforms.sceneColor.value = read.texture;
+      composite.uniforms.strength.value = ao.blendIntensity;
       const depth = read.depthTexture!;
       if (depth !== ao.depthTexture) {
         ao.depthTexture = depth;
@@ -338,6 +374,7 @@ export function createPostFX(
   composer.addPass(smaaPass);
 
   const output = new OutputPass();
+  output.enabled = false;
   composer.addPass(output);
 
   const gradePass = new ShaderPass(ColorGradeShader);
@@ -354,12 +391,12 @@ export function createPostFX(
     },
     render() {
       try {
-        composer.render();
+        renderFrame();
       } catch (err) {
         if (gtao && gtao.enabled) {
           console.warn("[postfx] GTAO render failed, disabling AO:", (err as Error).message);
           gtao.enabled = false;
-          composer.render();
+          renderFrame();
         } else {
           throw err;
         }
@@ -421,6 +458,7 @@ export function createPostFX(
       smaaPass.enabled = on;
     },
     setGradeEnabled(on: boolean) {
+      output.enabled = !on;
       gradePass.enabled = on;
     },
     dispose() {
