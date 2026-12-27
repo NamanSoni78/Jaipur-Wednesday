@@ -218,14 +218,18 @@ def verify():
             assert float(pair[field+"After"]) == a[field]
             assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
     # Check warm four-tick benchmarks separately from one-tick pose replays.
-    for sheet,source,count,warmup,ticks in (
-        ("output-warm","pre15",6,2,4),
-        ("output","iter13",41,0,1),
-        ("baseline15","baseline_v0235",32,0,1),
+    for phase in ("pre17","iter17","iter18","iter19","iter20"):
+        assert sum(r["phase"]==phase for r in rows)==6
+    for sheet,source,target,count,warmup,ticks in (
+        ("bays-first","pre17","iter19",6,2,2),
+        ("bays","pre17","iter20",6,2,2),
+        ("output-warm","pre15","iter15",6,2,4),
+        ("output","iter13","iter15",41,0,1),
+        ("baseline15","baseline_v0235","iter15",32,0,1),
     ):
         with (root/(sheet+".csv")).open() as f:
             pairs = list(csv.DictReader(f))
-        expected = {r["path"] for r in rows if r["phase"]=="iter15" and r["warmup"]==warmup
+        expected = {r["path"] for r in rows if r["phase"]==target and r["warmup"]==warmup
                     and (sheet!="baseline15" or r["pose"]!="visitors")}
         assert len(expected)==len(pairs)==count and {p["after"] for p in pairs}==expected
         for pair in pairs:

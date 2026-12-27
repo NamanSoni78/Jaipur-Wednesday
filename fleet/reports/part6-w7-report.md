@@ -4,7 +4,15 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
-Main sync a46ac1ec includes #142 and passed 72 tests. The images below predate the depth allocation change.
+Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
+
+## Residential placement and facade shaders at 61cf59d6
+
+[Map audit, six matched views and both performance runs](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/bays.md)
+
+The map audit found 39 footprint conflicts remaining (50 previously), 30 deep. Across 400 chunks the renderer can replace 15,188 upper wall panels with shaded bays and seat 94 detached doors. Courtyard and junction structures still need repair. No human or animal changes.
+
+Two views exceeded the geometry budget on the first run. The repeat used 18–27% fewer triangles than db539f24 but median software frame time rose from 839.5 to 900 ms. Performance remains open. TypeScript and production build passed, v021 passed 15/15 and v023 passed 61/61. The ledger now holds 917 frames with 427 FAILs, including both final runs. Earlier calibration remains historical.
 
 ## Shader and rendering pass at b36e2d67
 
@@ -31,26 +39,7 @@ TypeScript and build passed. v021 passed 15/15 and v023 passed 54/54. Ledger ver
 
 ## Earlier hillside neighborhoods and rendering at a5f82d00
 
-### Housing
-
-- On steep lots, each wall used to start at its own terrain elevation. Roofs broke apart and some rooms were open to the sky. For eligible residential kits, the solver now infers storeys from local grade, levels them relative to the entrance and closes the downhill side. The 400-chunk audit fitted 1,564 shells, up from 1,401. Unsupported strips, mixed sites and extreme slopes still have conservative limits.
-- A regression test caught a door 0.73 m below grade after a setback. I rejected the trial build and kept its four frames as failures. The correction samples the moved door and all four foundation corners. The test covers four real lots in z15. The narrow house in the alley still looks awkward.
-- The expanded spacing pass checks ordinary residential kits by their fitted footprint. It moved 2,996 sites, including 178 with bounded horizontal scaling. The overlap audit counts 2,206 conflicts before the lot pass, 77 after the previous version and **50 after this revision**, including 36 deep and two across tile seams. No measured penetration worsened. These are footprint checks. They cannot rule out all mesh intersections. No authored placements changed.
-
-### Rendering
-
-Masonry now uses per-view visibility for batches of at least 64 boxes on multi-draw drivers. Other drivers keep the instanced path. Shadows use their own visibility. After hidden faces and window attributes are finalized, unreferenced vertices are removed without changing the order of drawn triangles. Residential glazing has recessed walls, curtains, mullions and varying light. Plaster uses four parallel lattice samples in place of four sine hashes. The shader changes were measured together with the geometry changes.
-
-### Review and reproduction
-
-[64 matched pairs](research/qa/part6-w7/neighborhoods.csv) compare iter12 and iter13. [40 original comparisons](research/qa/part6-w7/current.csv) use fa902ff7. The prior direct comparison is now baseline12.csv. The 24 calibration and 17 life paths listed below are unchanged. Archived iter12 images are under iter12 and warm_iter12. Every pair matches camera, pose, slot, preset, RD 800, PR 1, 1280×800 resolution, warmup and ticks. All 64 final captures recorded zero page errors.
-
-Use the production setup below with MODE=iter13 and separate output directories. Add this group to the previous north_lots, potato and canonical commands, changing their mode to iter13. The offline viewer includes the alley failure.
-
-```sh
-W7=1 BENCH=1 TICKS=2 CORRIDORS=1 LOC=hillside MODE=iter13 node tools/qa/v023/capture.mjs
-python3 tools/qa/v023/building-review.py review.html --neighborhoods
-```
+[Earlier implementation and replay notes](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/db539f24/fleet/reports/part6-w7-report.md#earlier-hillside-neighborhoods-and-rendering-at-a5f82d00)
 
 ### Matched performance
 
