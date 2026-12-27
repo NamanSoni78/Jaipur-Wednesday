@@ -276,6 +276,19 @@ export function createPostFX(
     },
   );
   const composer = new EffectComposer(renderer, target);
+  // Only RenderPass needs a depth attachment. Keep the scene in the
+  // depth-backed buffer at frame start, regardless of last frame's swaps.
+  // The other target only receives opaque fullscreen shader output.
+  const sceneBuffer = composer.readBuffer;
+  const colorBuffer = composer.writeBuffer;
+  colorBuffer.depthTexture?.dispose();
+  colorBuffer.depthTexture = null;
+  colorBuffer.depthBuffer = false;
+  const renderFrame = () => {
+    composer.readBuffer = sceneBuffer;
+    composer.writeBuffer = colorBuffer;
+    composer.render();
+  };
   composer.setPixelRatio(pixelRatio);
   composer.setSize(width, height);
 
@@ -283,8 +296,7 @@ export function createPostFX(
 
   // Reconstruct normals from the opaque depth already written by RenderPass.
   // This avoids a second city submission (including skinning and batching).
-  // Designate the actual read buffer every frame since optional passes change
-  // the parity of composer swaps. Never sample the current write attachment.
+  // AO reads the scene color and depth while writing only to the color target.
   let aoScale = 0.5;
   let bloomScale = 0.65;
   let gtao: GTAOPass | null = null;
@@ -379,12 +391,12 @@ export function createPostFX(
     },
     render() {
       try {
-        composer.render();
+        renderFrame();
       } catch (err) {
         if (gtao && gtao.enabled) {
           console.warn("[postfx] GTAO render failed, disabling AO:", (err as Error).message);
           gtao.enabled = false;
-          composer.render();
+          renderFrame();
         } else {
           throw err;
         }

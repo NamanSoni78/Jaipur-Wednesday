@@ -64,6 +64,33 @@ test("AO uses three draws and follows both composer buffers without texture feed
     assert.equal(u.tDiffuse.value, ao.pdRenderTarget.texture);
     assert.equal(u.strength.value, .41);
     assert.equal(ao.depthTexture, readBuffer.depthTexture);
-    fx.composer.swapBuffers();
+    fx.setSize(1024, 640);
   }
+});
+
+test("the scene starts with depth after odd swaps, resizes and an AO retry", (t) => {
+  const fx = stack(t);
+  const composer = fx.composer;
+  const depth = composer.readBuffer.depthTexture;
+  assert.ok(depth);
+  let attempts = 0;
+  t.mock.method(console, "warn", () => {});
+  fx.setAO(true);
+  composer.render = () => {
+    assert.equal(composer.readBuffer.depthTexture, depth);
+    assert.equal(composer.readBuffer.depthBuffer, true);
+    assert.equal(composer.writeBuffer.depthTexture, null);
+    assert.equal(composer.writeBuffer.depthBuffer, false);
+    assert.equal(composer.readBuffer.width, composer.writeBuffer.width);
+    composer.swapBuffers();
+    if (++attempts === 1) throw new Error("simulate AO failure");
+  };
+  fx.render();
+  assert.equal(fx.aoActive, false);
+  fx.setSMAA(false);
+  fx.setPixelRatio(.75);
+  fx.setSize(1200, 800);
+  fx.render();
+  assert.equal(attempts, 3);
+  assert.equal(composer.writeBuffer.width, 900);
 });
