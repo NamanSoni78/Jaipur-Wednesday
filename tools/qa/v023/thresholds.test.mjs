@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fitThresholds, approach } from "../../../src/game/objects/thresholds.ts";
+import { fitThresholds, approach, blocksEntry } from "../../../src/game/objects/thresholds.ts";
 
 const recipeId="doors.panel.house";
 const recipes=new Map([[recipeId,{bbox:[2,2.3,.19]}]]);
@@ -34,4 +34,39 @@ test("only a nearby front approach at eye level can activate a fitted home",()=>
   assert.equal(approach(e,14,1.6,8,-1,0),4);
   for (const [x,y,fx] of [[10,1.6,1],[14,1.6,1],[14,5,-1],[19,1.6,-1]])
     assert.equal(approach(e,x,y,8,fx,0),Infinity);
+});
+
+test("headroom-limited slopes lift the matching kit with a fixed foundation bottom",()=>{
+  const {chunk,matrices:m}=fixture();
+  const core={finish:"core",y:1.5,h:5};
+  const ledge={finish:"ledge",y:2.5};
+  chunk.terraces.set(1,[core,ledge]);
+  const roof={recipeId:"roof",count:2,sources:[1,2],matrices:Float32Array.of(...m,...m),reach:1};
+  chunk.layers[0].groups.push(roof);
+  const [e]=fitThresholds(chunk,recipes,()=>.75);
+  assert.ok(Math.abs(.75-e.y-.04)<1e-5);
+  assert.ok(Math.abs(m[13]-e.y)<1e-5);
+  assert.ok(Math.abs(m[5]*2.3-1.75)<1e-5);
+  assert.ok(Math.abs(core.y-core.h/2+1)<1e-5);
+  assert.ok(Math.abs(ledge.y-2.66)<1e-5);
+  assert.ok(Math.abs(roof.matrices[13]-.16)<1e-5 && roof.reach>1.15);
+  assert.equal(roof.matrices[29],0);
+});
+
+test("preparation range does not grant entry from the street",()=>{
+  const {chunk}=fixture();
+  const [e]=fitThresholds(chunk,recipes,()=>0);
+  assert.equal(approach(e,20,1.6,8,-1,0,10),64);
+  assert.equal(approach(e,20,1.6,8,-1,0),Infinity);
+});
+
+test("reject side-on interaction around a corner and test a rotated intervening building",()=>{
+  const e={x:0,z:0,y:0,nx:0,nz:1,key:"a"};
+  assert.equal(approach(e,2,1.5,.25,-1,0),Infinity);
+  const c=Math.SQRT1_2;
+  const wall={x:0,z:1.4,w:1,d:.15,c,s:c};
+  assert.equal(blocksEntry(wall,0,3,e),true);
+  assert.equal(blocksEntry({...wall,x:2},0,3,e),false);
+  assert.equal(blocksEntry({...wall,z:-1,c:1,s:0,d:1},0,3,e),false);
+  assert.equal(blocksEntry({...wall,c:1,s:0},0,3,e),true);
 });

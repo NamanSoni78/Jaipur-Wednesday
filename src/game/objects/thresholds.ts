@@ -20,6 +20,7 @@ export function fitThresholds(
 ) {
   const entries: Entrance[] = [];
   if (!chunk.terraces?.size) return entries;
+  const lifts = new Map<number, number>();
   for (const layer of chunk.layers) {
     let growth = 0;
     for (const g of layer.groups) {
@@ -59,6 +60,23 @@ export function fitThresholds(
           sill = m[k + 13];
           extra = Math.max(extra, Math.abs(delta));
         }
+        // When no more headroom remains under the lintel, lift the entire
+        // fitted kit and extend its solid foundation down to its old bottom.
+        const lift = centre - sill - 0.04;
+        if (
+          lift > 0.12 &&
+          lift <= 0.25 &&
+          blocks.some((b) => b.finish === "core")
+        ) {
+          lifts.set(id, lift);
+          sill += lift;
+          for (const b of blocks) {
+            if (b.finish === "core") {
+              b.h += lift;
+              b.y += lift / 2;
+            } else b.y += lift;
+          }
+        }
         const depth = Math.min(0.48, box[2] * sz + 0.18);
         const low = Math.min(
           centre,
@@ -94,6 +112,23 @@ export function fitThresholds(
     }
     layer.sphere[3] += growth;
   }
+  if (lifts.size)
+    for (const layer of chunk.layers) {
+      let radius = 0;
+      for (const g of layer.groups) {
+        if (!g.sources) continue;
+        let growth = 0;
+        for (let i = 0; i < g.count; i++) {
+          const lift = lifts.get(g.sources[i]);
+          if (!lift) continue;
+          g.matrices[i * 16 + 13] += lift;
+          growth = Math.max(growth, lift);
+        }
+        if (g.reach !== undefined) g.reach += growth;
+        radius = Math.max(radius, growth);
+      }
+      layer.sphere[3] += radius;
+    }
   return entries;
 }
 
@@ -105,17 +140,57 @@ export function approach(
   z: number,
   fx: number,
   fz: number,
+  range = 4,
 ) {
   const dx = x - e.x,
     dz = z - e.z,
     d2 = dx * dx + dz * dz;
   if (
-    d2 > 16 ||
+    d2 > range * range ||
     y < e.y + 0.25 ||
     y > e.y + 2.95 ||
-    dx * e.nx + dz * e.nz < 0.16 ||
+    dx * e.nx + dz * e.nz < Math.max(0.16, 0.52 * Math.sqrt(d2)) ||
     -(dx * fx + dz * fz) < 0.78 * Math.sqrt(d2)
   )
     return Infinity;
   return d2;
+}
+
+// Segment vs rotated building footprint. End just short of the jamb so
+// recessed entries don't reject their own backing masonry.
+export function blocksEntry(
+  f: { x: number; z: number; c: number; s: number; w: number; d: number },
+  x: number,
+  z: number,
+  e: Entrance,
+) {
+  const ox = x - f.x,
+    oz = z - f.z,
+    span = f.w + f.d + 4;
+  if (Math.abs(ox) > span || Math.abs(oz) > span) return false;
+  const dx = e.x - x,
+    dz = e.z - z;
+  const u = ox * f.c - oz * f.s,
+    v = ox * f.s + oz * f.c;
+  const du = dx * f.c - dz * f.s,
+    dv = dx * f.s + dz * f.c;
+  let lo = 0,
+    hi = 1 - 0.15 / Math.max(0.16, Math.hypot(dx, dz));
+  if (Math.abs(du) < 1e-6) {
+    if (Math.abs(u) >= f.w) return false;
+  } else {
+    const a = (-f.w - u) / du,
+      b = (f.w - u) / du;
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  }
+  if (Math.abs(dv) < 1e-6) {
+    if (Math.abs(v) >= f.d) return false;
+  } else {
+    const a = (-f.d - v) / dv,
+      b = (f.d - v) / dv;
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  }
+  return lo < hi;
 }
