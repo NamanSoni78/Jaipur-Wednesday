@@ -4,6 +4,8 @@
 
 **Self-audit** — The orchestrator bar is 5.5 overall + 5.0 establishing. My honest expectation is about 4/10 overall and 4/10 establishing. Repeated block silhouettes, empty stretches of ground and stiff walkers still limit realism. I would keep Phase 1 closed pending the independent audit. No claim of GTA 6 parity.
 
+Main sync a46ac1ec includes #142 and passed 72 tests. The images below predate the depth allocation change.
+
 ## Shader and rendering pass at b36e2d67
 
 [Measurements and replay instructions](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/output.md). Combined AO compositing and final output passes, filtered fine facade details and sampled the last completed submission directly.
