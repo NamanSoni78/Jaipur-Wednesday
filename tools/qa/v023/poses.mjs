@@ -156,6 +156,9 @@ export function visitorGrid(jobs) {
 // Follow-up road inspection. Absolute world positions, heights above the DEM.
 function corridors(options) {
   const routes = {
+    ...(process.env.VISIT ? {
+      home: Object.fromEntries(["outside","inside","shut","dark","return","again","walk"].map(p=>[p,[157.75,342.1,1.56,358,-7]])),
+    } : {}),
     brahmapuri: {
       shopfront: [156,284,3,262,-3],
       upper: [157,325,6,305,-2],

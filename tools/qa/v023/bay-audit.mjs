@@ -7,6 +7,7 @@ import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
 import { fitTerraces } from "../../../src/game/objects/terraces.ts";
 import { applyLayout } from "../../../src/game/objects/lotLayout.ts";
 import { seatEntrances } from "../../../src/game/objects/entrances.ts";
+import { fitThresholds } from "../../../src/game/objects/thresholds.ts";
 import { upperStoreys } from "../../../src/engine/upperStoreys.ts";
 
 const world = "public/world/part2/";
@@ -14,6 +15,19 @@ const layout = JSON.parse(readFileSync("src/game/objects/lotFit.json"));
 const ground = (x,z) => hf.groundMeshHeightAt(x,z);
 const zones = {};
 const totals = {chunks:0, bays:0, doors:0};
+const keys=new Set();
+const report={doors:0,eligible:0,thresholds:0,before:[],after:[]};
+function scan(chunk,rows){
+  for(const layer of chunk.layers)for(const g of layer.groups){
+    if(!g.recipeId.startsWith("doors."))continue;
+    g.sources.forEach((id,i)=>{
+      if(!chunk.terraces?.has(id))return;
+      const m=g.matrices,k=i*16,box=recipes.get(g.recipeId).bbox;
+      const grade=u=>ground(m[k+12]+u*m[k],m[k+14]+u*m[k+2])-m[k+13];
+      rows.push({centre:grade(0),edge:Math.max(grade(-box[0]/2),grade(box[0]/2)),height:box[1]*m[k+5]});
+    });
+  }
+}
 for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
   const dir = world + zone + "/chunks/";
   const stats = zones[zone] = {chunks:0, bays:0, doors:0};
@@ -33,6 +47,19 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
     fitTerraces(chunk, recipes, ground);
     applyLayout(chunk, recipes, ground, layout);
     stats.doors += seatEntrances(chunk, recipes, ground);
+    if(process.argv.includes("--thresholds")){
+      scan(chunk,report.before);
+      const count=()=>[...chunk.terraces?.values()??[]].reduce((n,b)=>n+b.length,0);
+      const start=count();
+      const entries=fitThresholds(chunk,recipes,ground);
+      for(const e of entries){
+        assert.ok(!keys.has(e.key));
+        keys.add(e.key);
+      }
+      report.eligible+=entries.length;
+      report.thresholds+=count()-start;
+      scan(chunk,report.after);
+    }
     const walls = [];
     const view = upperStoreys(chunk, recipes, walls);
     const bays = chunk.totalPlacements - view.totalPlacements;
@@ -49,4 +76,20 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
 }
 assert.equal(totals.chunks,400);
 assert.ok(totals.bays && totals.doors);
-console.log(JSON.stringify({totals,zones},null,2));
+if(process.argv.includes("--thresholds")){
+  report.doors=report.before.length;
+  assert.equal(report.after.length,report.doors);
+  for (const phase of ["before","after"]){
+    const doors=report[phase];
+    report[phase]={
+      centreBuriedOver16cm:doors.filter(d=>d.centre>.16).length,
+      centreRaisedOver15cm:doors.filter(d=>d.centre<-.15).length,
+      edgeBuriedOver16cm:doors.filter(d=>d.edge>.16).length,
+      worstCentreMetres:Math.max(...doors.map(d=>d.centre)),
+      minHeightMetres:Math.min(...doors.map(d=>d.height))
+    };
+  }
+  assert.ok(report.after.minHeightMetres>1.749);
+  assert.ok(report.after.centreBuriedOver16cm<report.before.centreBuriedOver16cm);
+  console.log(JSON.stringify({chunks:totals.chunks,...report},null,2));
+}else console.log(JSON.stringify({totals,zones},null,2));

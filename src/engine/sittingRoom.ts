@@ -1,0 +1,366 @@
+import * as T from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+
+// One reusable room in local metres. Static pieces share geometry and one
+// instanced draw per shape, independent of the number of entrances streamed.
+export function sittingRoom() {
+  const scene = new T.Scene();
+  const material = new T.MeshLambertMaterial();
+  const sun = { value: 1 };
+  // Room-space grain and analytical occlusion for this fixed layout.
+  // Reuse the Lambert pass, including on low tiers without screen-space AO.
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.roomSun = sun;
+    shader.vertexShader =
+      "varying vec3 roomPos;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `
+      #include <begin_vertex>
+      roomPos=(instanceMatrix*vec4(position,1.)).xyz;
+    `,
+      );
+    shader.fragmentShader =
+      `
+      varying vec3 roomPos;
+      uniform float roomSun;
+      float fibre(vec2 p){
+        vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+        q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }
+      float shadeBox(vec2 p,vec2 extent,float softness){
+        return 1.-smoothstep(0.,softness,length(max(abs(p)-extent,0.)));
+      }
+    ` +
+      shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `
+      #include <color_fragment>
+      vec3 p=roomPos;
+      vec2 st=vec2(p.x+p.z,p.y+p.z*.73);
+      float grain=fibre(floor(st*285.));
+      float fleck=fibre(floor(st*89.));
+      float weave=sin(st.y*310.)*sin(st.x*230.);
+      diffuseColor.rgb*=.81+.24*grain+.13*fleck+.055*weave;
+      vec2 wall=vec2(3.2,3.6)-abs(p.xz);
+      float corner=min(max(wall.x,wall.y),min(max(wall.x,min(p.y,3.4-p.y)),max(wall.y,min(p.y,3.4-p.y))));
+      diffuseColor.rgb*=.58+.42*smoothstep(.02,.5,corner);
+      if(p.y<.08){
+        float table=shadeBox(p.xz,vec2(.61,.89),.48);
+        float feet=shadeBox(abs(p.xz)-vec2(.53,.73),vec2(.05),.16);
+        float seat=shadeBox(vec2(abs(p.x)-2.45,p.z+.46),vec2(.54,1.86),.32);
+        float shade=(1.-.66*table)*(1.-.84*feet)*(1.-.82*seat);
+        vec2 light=vec2(p.x-.29*(p.z+3.43),(p.z+3.43)*.52);
+        light.x-=1.7*clamp(floor(light.x/1.7+.5),-1.,1.);
+        vec2 grid=abs(fract((light-vec2(0.,1.64))/vec2(.158,.185)+.5)-.5);
+        float beam=shadeBox(light-vec2(0.,1.65),vec2(.54,.79),.09)*smoothstep(.03,.22,min(grid.x,grid.y));
+        diffuseColor.rgb*=shade*(1.+roomSun*beam*vec3(1.5,1.26,.84));
+      }
+      if(p.y>.53&&p.y<.57)
+        diffuseColor.rgb*=.35+.65*smoothstep(.36,.48,length(p.xz-vec2(0.,-.16)));
+    `,
+      );
+  };
+  const shapes = {
+    block: new T.BoxGeometry(),
+    soft: new RoundedBoxGeometry(1, 1, 1, 2, 0.13),
+    round: new T.CylinderGeometry(0.5, 0.5, 1, 24),
+    pot: new T.SphereGeometry(0.5, 20, 12),
+    cone: new T.CylinderGeometry(0.27, 0.5, 1, 20),
+  };
+  const batches = new Map<
+    T.BufferGeometry,
+    { matrix: T.Matrix4; color: number }[]
+  >();
+  const o = new T.Object3D();
+  function part(
+    color: number,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    type: keyof typeof shapes = "block",
+    rz = 0,
+    ry = 0,
+  ) {
+    const shape = shapes[type];
+    if (!batches.has(shape)) batches.set(shape, []);
+    o.position.set(x, y, z);
+    o.scale.set(w, h, d);
+    o.rotation.set(0, ry, rz);
+    o.updateMatrix();
+    batches.get(shape)!.push({ color, matrix: o.matrix.clone() });
+  }
+  const walnut = 0x50281e,
+    teak = 0x884627,
+    cream = 0xffe4b8,
+    brass = 0xd19a44,
+    rose = 0xc6654c,
+    blue = 0x124954;
+  // Sandstone floor, lime plaster and hand-painted dados.
+  part(0x765540, 0, -0.06, 0, 6.4, 0.1, 7.2);
+  for (let i = 0; i < 8; i++)
+    for (let j = 0; j < 9; j++)
+      part(
+        [0xceb28d, 0xdabb93, 0xd6b48b][(i * 7 + j * 13 + i * j) % 3],
+        i * 0.8 - 2.8,
+        -0.012,
+        j * 0.8 - 3.2,
+        0.792,
+        0.024,
+        0.792,
+      );
+  part(0xffe8c5, 0, 3.46, 0, 6.6, 0.12, 7.4);
+  for (const side of [-1, 1]) {
+    for (const [y, h, depth, color] of [
+      [1.7, 3.4, 0, 0xe9af87],
+      [0.43, 0.86, 0.02, rose],
+      [0.1, 0.2, 0.06, walnut],
+      [0.84, 0.06, 0.05, cream],
+      [0.92, 0.035, 0.04, teak],
+      [3.23, 0.19, 0.11, walnut],
+      [3.08, 0.065, 0.06, cream],
+      [3.01, 0.03, 0.04, rose],
+    ]) {
+      part(color, 0, y, side * (3.65 - depth), 6.55, h, 0.1);
+      part(color, side * (3.25 - depth), y, 0, 0.1, h, 7.22);
+    }
+    for (let j = -5; j <= 5; j++) {
+      part(cream, side * 3.165, 0.49, j * 0.6, 0.025, 0.43, 0.48);
+      part(rose, side * 3.15, 0.49, j * 0.6, 0.025, 0.36, 0.41);
+    }
+    for (let j = -2; j <= 2; j++)
+      part(teak, side * 1.6, 3.36, j * 1.35, 3.2, 0.09, 0.14);
+  }
+  // Three scalloped arch surrounds with individual stone voussoirs and lattice.
+  const windowMat = new T.MeshBasicMaterial({ color: 0xffe6b6 });
+  const timber = new T.MeshLambertMaterial({ color: walnut });
+  const shutters = new T.InstancedMesh(shapes.block, timber, 6);
+  const panes = new T.InstancedMesh(shapes.block, windowMat, 3);
+  scene.add(panes);
+  let arch = 0,
+    leaf = 0;
+  scene.add(shutters);
+  for (const x of [-1.7, 0, 1.7]) {
+    part(walnut, x, 1.59, -3.51, 1.32, 1.94, 0.13);
+    const pane = new T.Object3D();
+    pane.scale.set(1.18, 1.72, 0.025);
+    pane.position.set(x, 1.65, -3.435);
+    pane.updateMatrix();
+    panes.setMatrixAt(arch++, pane.matrix);
+    for (let j = -3; j <= 3; j++)
+      part(teak, x + j * 0.158, 1.65, -3.406, 0.026, 1.74, 0.045);
+    for (let j = -4; j <= 4; j++)
+      part(teak, x, 1.64 + j * 0.185, -3.405, 1.2, 0.026, 0.04);
+    for (const sign of [-1, 1]) {
+      part(cream, x + sign * 0.67, 1.47, -3.39, 0.145, 1.6, 0.3);
+      part(brass, x + sign * 0.67, 2.21, -3.36, 0.23, 0.095, 0.34);
+      const panel = new T.Object3D();
+      panel.scale.set(0.586, 1.73, 0.05);
+      panel.position.set(x + sign * 0.3, 1.65, -3.345);
+      panel.updateMatrix();
+      shutters.setMatrixAt(leaf++, panel.matrix);
+    }
+    for (let i = 0; i <= 20; i++) {
+      const a = (i * Math.PI) / 20;
+      part(
+        i % 2 ? 0xffd9a4 : cream,
+        x + 0.678 * Math.cos(a),
+        2.23 + 0.625 * Math.sin(a),
+        -3.37,
+        0.163,
+        0.107,
+        0.33,
+        "block",
+        a,
+      );
+    }
+    part(teak, x, 0.735, -3.37, 1.53, 0.095, 0.44);
+  }
+  // Framed block-print rug with diamond medallions.
+  for (const [i, color] of [walnut, cream, blue, brass, 0x9a3027].entries())
+    part(
+      color,
+      0,
+      0.012 + i * 0.004,
+      0,
+      3.85 - i * 0.16,
+      0.016,
+      4.9 - i * 0.16,
+    );
+  for (let j = -4; j <= 4; j++)
+    for (let i = -3; i <= 3; i++) {
+      const x = i * 0.44,
+        z = j * 0.45;
+      part(
+        (i + j) % 2 ? 0xf0b567 : 0xe98a4b,
+        x,
+        0.04,
+        z,
+        0.24,
+        0.008,
+        0.24,
+        "block",
+        0,
+        Math.PI / 4,
+      );
+      part(blue, x, 0.046, z, 0.16, 0.007, 0.16, "block", 0, Math.PI / 4);
+      part(cream, x, 0.052, z, 0.075, 0.006, 0.075, "block", 0, Math.PI / 4);
+    }
+  // Carved divan, bolster cushions, reading bench and low tea table.
+  for (const sign of [-1, 1]) {
+    const x = sign * 2.45;
+    part(walnut, x, 0.21, -0.46, 1.12, 0.26, 3.72);
+    part(teak, x, 0.33, -0.46, 1.16, 0.08, 3.75);
+    part(
+      sign === 1 ? 0x883e2e : blue,
+      x,
+      0.47,
+      -0.46,
+      1.07,
+      0.26,
+      3.66,
+      "soft",
+    );
+    part(walnut, sign * 2.97, 0.8, -0.46, 0.17, 1.23, 3.68, "soft");
+    for (let j = -2; j <= 2; j++) {
+      part(
+        j % 2 ? 0xeebb72 : 0x22636b,
+        sign * 2.68,
+        0.91,
+        j * 0.7 - 0.46,
+        0.32,
+        0.76,
+        0.69,
+        "soft",
+        -sign * 0.19,
+      );
+      if (j % 2 === 0)
+        part(
+          j ? rose : cream,
+          sign * 2.44,
+          0.81,
+          j * 0.71 - 0.46,
+          0.24,
+          0.54,
+          0.51,
+          "soft",
+          -sign * 0.31,
+          0.13 * j,
+        );
+    }
+    for (const end of [-1, 1]) {
+      part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12, "soft");
+      part(walnut, 0.53 * sign, 0.24, end * 0.73, 0.095, 0.41, 0.095, "round");
+    }
+    // Side wall paintings with gilt borders and geometric sun motifs.
+    for (const [i, col] of [walnut, brass, cream, blue].entries())
+      part(
+        col,
+        sign * (3.13 - i * 0.015),
+        2.02,
+        -0.45,
+        0.05,
+        1.46 - i * 0.09,
+        1.81 - i * 0.09,
+      );
+    part(brass, sign * 3.045, 2.12, -0.45, 0.06, 0.69, 0.69, "pot");
+    for (let j = -4; j <= 4; j++)
+      part(
+        rose,
+        sign * 3.015,
+        1.62,
+        j * 0.15 - 0.45,
+        0.048,
+        0.2 + 0.23 * Math.cos(j * 1.8),
+        0.135,
+      );
+  }
+  part(teak, 0, 0.46, 0, 1.36, 0.13, 1.95, "soft");
+  part(walnut, 0, 0.518, 0, 1.27, 0.035, 1.86);
+  part(brass, 0, 0.56, -0.16, 0.78, 0.049, 0.78, "round");
+  part(0x217683, 0, 0.728, -0.23, 0.32, 0.31, 0.32, "pot");
+  part(brass, 0, 0.89, -0.23, 0.155, 0.07, 0.155, "round");
+  for (const s of [-1, 1]) {
+    part(cream, 0.213 * s, 0.64, 0.01, 0.118, 0.12, 0.118, "round");
+    part(0x522413, 0.213 * s, 0.701, 0.01, 0.1, 0.006, 0.1, "round");
+  }
+  // Door surround and brass pendant.
+  part(walnut, 0, 1.26, 3.5, 1.67, 2.52, 0.16);
+  for (const s of [-1, 1]) {
+    part(teak, 0.36 * s, 1.16, 3.4, 0.69, 2.32, 0.1);
+    for (let j = 0; j < 3; j++)
+      part(walnut, 0.36 * s, 0.46 + 0.71 * j, 3.325, 0.52, 0.55, 0.06);
+    part(brass, 0.12 * s, 1.13, 3.25, 0.1, 0.11, 0.15, "pot");
+  }
+  part(brass, 0, 3.13, 0, 0.04, 0.55, 0.04, "round");
+  part(brass, 0, 2.79, 0, 0.63, 0.32, 0.63, "cone");
+  const bulb = new T.Mesh(shapes.pot, new T.MeshBasicMaterial());
+  bulb.scale.set(0.36, 0.32, 0.36);
+  bulb.position.y = 2.625;
+  scene.add(bulb);
+  const lamp = new T.PointLight(0xffbb70, 21, 6);
+  lamp.position.set(0, 2.41, 0);
+  const daylight = new T.PointLight(0xffecd1, 19, 8);
+  daylight.position.set(0, 2, -2.7);
+  const fill = new T.HemisphereLight(0xffefdf, 0xd1967a, 1.25);
+  scene.add(lamp, daylight, fill);
+  const meshes: T.InstancedMesh[] = [];
+  for (const [shape, items] of batches) {
+    const batch = new T.InstancedMesh(shape, material, items.length);
+    items.forEach(({ matrix, color }, i) => {
+      batch.setMatrixAt(i, matrix);
+      batch.setColorAt(i, new T.Color(color));
+    });
+    scene.add(batch);
+    meshes.push(batch);
+  }
+  const dusk = new T.Color(0x243451);
+  const textiles = [
+    [blue, rose, 0x9a3027],
+    [0x493660, 0xc99455, 0x144350],
+    [0x4b5937, 0xb84928, 0x703044],
+  ];
+  return {
+    scene,
+    furnish(key: string) {
+      let hash = 0;
+      for (const ch of key)
+        hash = (Math.imul(hash, 31) + ch.charCodeAt(0)) >>> 0;
+      const palette = textiles[hash % textiles.length];
+      let index = 0;
+      for (const items of batches.values()) {
+        const mesh = meshes[index++];
+        items.forEach(({ color }, i) => {
+          const slot = textiles[0].indexOf(color);
+          if (slot >= 0) mesh.setColorAt(i, new T.Color(palette[slot]));
+        });
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      }
+    },
+    light(on: boolean, closed: boolean, night: number) {
+      sun.value = closed ? 0 : 1 - night;
+      panes.visible = !closed;
+      shutters.visible = closed;
+      bulb.material.color.set(on ? 0xffeed2 : 0x6e5548);
+      lamp.intensity = on ? 12 : 0;
+      daylight.intensity = closed ? 0 : 10 * (1 - night);
+      fill.intensity =
+        0.68 + (closed ? 0 : 0.72 * (1 - night)) + (on ? 0.48 : 0);
+      windowMat.color.set(0xffe7c0).lerp(dusk, night);
+    },
+    dispose() {
+      for (const mesh of meshes) mesh.dispose();
+      for (const geo of Object.values(shapes)) geo.dispose();
+      material.dispose();
+      windowMat.dispose();
+      bulb.material.dispose();
+      shutters.dispose();
+      panes.dispose();
+      timber.dispose();
+    },
+  };
+}

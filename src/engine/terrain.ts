@@ -1,3 +1,4 @@
+import { approach, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
 import { RoadInterior } from "./roadInterior";
 import { Contact, contactGLSL, footprint, type Foot } from "./contact";
@@ -25,6 +26,7 @@ interface Tile {
   mask: THREE.DataTexture;
   surface: THREE.Material;
   edge: number;
+  entries?: Entrance[];
   feet: Foot[];
   blockers: Foot[];
   streets: Street[];
@@ -296,6 +298,20 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     });
   }
 
+  doorway(p: THREE.Vector3, direction: THREE.Vector3) {
+    let best = Infinity, door: Entrance | undefined;
+    for (let i = Math.floor((p.x+3994)/SIDE); i <= Math.floor((p.x+4006)/SIDE); i++)
+      for (let j = Math.floor((p.z+3994)/SIDE); j <= Math.floor((p.z+4006)/SIDE); j++) {
+        const entries = this.tiles.get(key(i,j))?.entries;
+        if (!entries) continue;
+        for (const e of entries) {
+          const distance = approach(e,p.x,p.y,p.z,direction.x,direction.z);
+          if (distance < best) { best = distance; door = e; }
+        }
+      }
+    return door;
+  }
+
   populate(
     group: THREE.Object3D,
     baked: BakedChunkResult,
@@ -304,6 +320,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   ) {
     const tile = this.byGroup.get(group);
     if (!tile || tile.initialized) return;
+    tile.entries = baked.entries;
     let visual = baked;
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));

@@ -1,3 +1,4 @@
+import { fitThresholds } from "./thresholds";
 /**
  * part2Loader.ts — Part-2 handmade-world runtime (PART2-WORLD-SPEC §9, W31 v3 Scale Architecture).
  *
@@ -1607,6 +1608,7 @@ export class Part2Loader {
     if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
     if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);
     if (field) seatEntrances(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
+    if (field) baked.entries = fitThresholds(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);

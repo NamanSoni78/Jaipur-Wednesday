@@ -1,3 +1,4 @@
+import { houseVisit } from "./houseVisit";
 /**
  * engine.ts — orchestrator (SPEC-ENGINE §1/§3/§4).
  *
@@ -539,7 +540,9 @@ export async function createEngine(
   }
 
   /* ---------------- camera systems ---------------- */
+  const visit = houseVisit(canvas, renderer);
   const freeCam: FreeCamSystem = createFreeCam(canvas, camera, {
+    suspended: () => visit.inside,
     onLockChange: (locked) => bus.emit("lock", locked),
   });
   const teleport: TeleportSystem = createTeleport(camera, heightAt, () => {
@@ -787,6 +790,7 @@ export async function createEngine(
     intro.active = false;
     intro.done = true;
     freeCam.exitLock();
+    visit.exit();
     const ok = teleport.start(x, z, hoverM);
     if (!ok) return;
     if (label) console.info(`[engine] fast travel: ${label}`);
@@ -948,6 +952,19 @@ export async function createEngine(
     elapsed += dt;
     fps = fps * 0.92 + (1000 / rawFrameMs) * 0.08;
 
+    if (visit.inside && !settings.layers.buildings) visit.exit();
+    if (visit.inside) {
+      freeCam.syncFromCamera(camera);
+      visit.render(dt, camera.aspect, sky.state.nightFactor);
+      frameCount++;
+      if (now - lastStatsT >= 250) {
+        fps = frameCount * 1000 / Math.max(1,now-lastStatsT);
+        frameCount=0;
+        lastStatsT=now;
+        emitStats();
+      }
+      return;
+    }
     // camera control: bench > teleport > intro > freecam
     if (bench.active && readyFired) {
       bench.elapsedS += rawFrameMs / 1000;
@@ -980,6 +997,8 @@ export async function createEngine(
 
     // streaming + adaptive frame-time-aware geometry upload
     camera.getWorldDirection(tmpDir);
+    visit.approach(freeCam.locked && readyFired && settings.layers.buildings && !intro.active && !bench.active && !teleport.active
+      ? terrain.doorway(camera.position,tmpDir) : undefined);
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads(rawFrameMs);
     // The DOM loading art covers the entire canvas. Spend the initial
@@ -1260,6 +1279,7 @@ export async function createEngine(
       terrain.dispose();
       minimap.dispose();
       teleport.dispose();
+      visit.dispose();
       freeCam.dispose();
       postfx.dispose();
       sky.dispose();
@@ -1284,6 +1304,7 @@ export async function createEngine(
     (window as unknown as Record<string, unknown>).__jwSky = {
       setLifeTime: (seconds?: number) => { life.fixedTime = seconds; },
       getState: () => ({
+        house: visit.stats(),
         life: life.stats,
         // QA can pause between the throttled HUD and atlas statistics updates.
         // Read the completed submission and visibility kernel together.

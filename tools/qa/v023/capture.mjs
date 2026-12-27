@@ -152,7 +152,7 @@ let errorsTotal = 0;
 const summaryRows = [];
 
 async function runJob(job) {
-  const pending = FORCE
+  const pending = FORCE || job.location === "home"
     ? job.shots
     : job.shots.filter(
         (s) => !existsSync(join(OUT, s.name + ".png")) || !existsSync(join(OUT, s.name + ".json")),
@@ -289,6 +289,20 @@ async function runJob(job) {
         if (!hasInstantEnv) await page.waitForTimeout(2200);
         lastSlot = shot.slot;
       }
+      if (job.location === "home") {
+        if (shot.pose === "outside") {
+          await page.mouse.click(640,400);
+          await page.waitForFunction(()=>!!document.pointerLockElement,null,{polling:100,timeout:5000});
+        }
+        const key = {inside:"g",shut:"b",dark:"l",return:"g",again:"g"}[shot.pose];
+        if (key) await page.keyboard.press(key);
+        if (shot.pose==="walk") {
+          await page.keyboard.press("b");
+          await page.keyboard.down("d");
+          await tick(page,10);
+          await page.keyboard.up("d");
+        }
+      }
       // Bench mode separates the shadow/PMREM refresh from steady frames.
       if (env.BENCH) await tick(page, 2);
       const probeBefore = env.BENCH
@@ -322,12 +336,21 @@ async function runJob(job) {
       if (!canvas) throw Error("Wrong canvas resolution");
 
       writeFileSync(join(OUT, shot.name + ".png"), png);
+      if (job.location==="home") {
+        const h=tele.sky?.house;
+        console.log("visit", shot.pose,h);
+        const inside=!["outside","return"].includes(shot.pose);
+        if(!h?.warm || !!h.active!==inside || !h.door ||
+           (inside && (h.state.closed!==["shut","dark","again"].includes(shot.pose) ||
+            h.state.lamp!==["inside","shut"].includes(shot.pose)))) throw Error("Wrong visit state");
+      }
       const submission = tele.sky?.submission;
       const meta = {
         ...shot,
         rd: RD,
         pr: 1,
         life: tele.sky?.life,
+        house: tele.sky?.house,
         phase: MODE,
         size: [w, h],
         sha256,
