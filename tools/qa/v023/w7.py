@@ -240,6 +240,26 @@ def verify():
                 assert float(pair[field+"Before"]) == b[field]
                 assert float(pair[field+"After"]) == a[field]
                 assert float(pair[field+"Delta"]) == round(a[field]-b[field],4)
+    for phase in ("iter21","iter22"):
+        visits = [r for r in rows if r["phase"] == phase]
+        v = {r["pose"]: r for r in visits}
+        assert len(visits)==7 and set(v)=={"outside","inside","shut","dark","return","again","walk"}
+        assert v["outside"]["house"]["frames"]==0
+        assert v["return"]["house"]["frames"]==v["dark"]["house"]["frames"]
+        assert v["again"]["sha256"]==v["dark"]["sha256"]
+        for pose,r in v.items():
+            h = r["house"]
+            assert h["warm"] and h["door"]=="c10_10/75"
+            assert r["warmup"]==r["ticks"]==2
+            if pose in ("outside","return"):
+                assert not h.get("active") and r["tris"]>100000
+                continue
+            assert h["active"]==h["door"]
+            assert h["state"]=={"lamp":pose in ("inside","shut"),"closed":pose in ("shut","dark","again")}
+            if phase=="iter22":
+                assert r["draws"]<=7 and r["tris"]<18000
+        if phase=="iter22":
+            assert v["walk"]["house"]["position"][0]>.2
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
