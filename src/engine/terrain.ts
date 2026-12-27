@@ -6,6 +6,7 @@ import type { NightField } from "./nightField";
 import * as THREE from "three";
 import { roadWear } from "../game/objects/roadWear";
 import { carriagewayLinks, coverRoadJoints, junctionAprons } from "./roadJoints";
+import { upperStoreys } from "./upperStoreys";
 import { masonry } from "./masonry";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
@@ -88,6 +89,7 @@ export class TerrainSystem {
   ) {
     this.overlay = new GradeOverlay(field, host);
     this.plaster.onBeforeCompile = (shader) => {
+      shader.uniforms.uPlasterGrain = { value: this.aggregate };
       shader.uniforms.uNight = { value: this.night.phase };
       this.contact.bind(shader.uniforms);
       shader.vertexShader =
@@ -112,7 +114,7 @@ export class TerrainSystem {
           fract(dot(wallTransform[3].xz,vec2(.1231,.3237))));`,
         );
       shader.fragmentShader =
-        contactGLSL + "\n" + "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
+        contactGLSL + "\n" + "uniform sampler2D uPlasterGrain; uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.fragmentShader
           .replace(
             "#include <color_fragment>",
@@ -126,12 +128,16 @@ export class TerrainSystem {
         float rise=fract(bay.y)-.5;
         float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
         float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
-        float upright=step(1.4,wallSize.y);
+        float upright=step(1.4,wallSize.y)*step(.7,wallSize.x);
         float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
         float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
         float band=smoothstep(.455-aa,.49,q.y);
-        float grain=fract(dot(floor(wallPos*7.),vec3(.103,.713,.371)));
-        diffuseColor.rgb*=.76+.09*grain+.14*wallLocal.y;
+        vec2 renderUv=vec2(wallPos.x+wallPos.z,wallPos.y);
+        vec2 mineral=texture2D(uPlasterGrain,renderUv*.21).rg;
+        float grain=clamp(.54*mineral.r+.78*mineral.g-.16,0.,1.);
+        diffuseColor.rgb*=.68+.21*grain+.15*wallLocal.y;
+        float streaks=texture2D(uPlasterGrain,renderUv*vec2(.83,.066)).g;
+        diffuseColor.rgb*=1.-.23*max(0.,streaks-.42)*smoothstep(.13,.5,q.y);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
         if (wallLocal.z>.5 && upright>.5) {
           // Limewash, a sill and a short shadow below the projecting string course.
@@ -170,9 +176,12 @@ export class TerrainSystem {
         float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-spring,0.)))-.21));
         float inside=1.-smoothstep(-aa,aa,reveal);
         float bars=min(abs(glass.x),abs(glass.y-.075));
+        if(room>.38) bars=min(bars,min(abs(abs(glass.x)-.11),abs(glass.y+.095)));
         float lattice=smoothstep(.006,.011+aa,bars);
         vec3 pane=mix(vec3(.023,.035,.048),vec3(.10,.17,.22),smoothstep(-.2,.28,-eye.y));
-        pane*=1.-.7*uNight.x;
+        float floorGlow=smoothstep(-.12,.24,glass.y);
+        pane*=mix(.28,1.18,floorGlow)*(.82+.28*room)*(1.-.7*uNight.x);
+        pane+=vec3(.09,.115,.14)*pow(1.-clamp(dot(eye,facing),0.,1.),3.)*(1.-uNight.x);
         diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
         float closed=1.-smoothstep(.18,.22,room);
         float slats=1.-smoothstep(.045,.13+aa*8.,abs(fract(glass.y*12.)-.5));
@@ -295,8 +304,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   ) {
     const tile = this.byGroup.get(group);
     if (!tile || tile.initialized) return;
+    let visual = baked;
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
+      visual = upperStoreys(baked, recipes, walls);
       if (walls.length) {
         // The fallback still submits one draw on drivers without multi-draw.
         const batch = this.multiDraw && walls.length >= 64
@@ -310,10 +321,11 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         }
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
-        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish }, i) => {
+        const limewash = [0xd59972, 0xcb8368, 0xe4b386, 0xc87e59];
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
-          batch.setColorAt(i, tint.set(finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
+          batch.setColorAt(i, tint.set(finish === "bay" ? limewash[palette ?? 0] : finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
         for (const b of walls) if (b.finish === "core") {
           tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});
@@ -388,6 +400,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.streetRevision++;
     this.tiles.set(key(tile.i, tile.j), tile);
     this.invalidate(tile);
+    return visual;
   }
 
   private pavementRevision = 0;

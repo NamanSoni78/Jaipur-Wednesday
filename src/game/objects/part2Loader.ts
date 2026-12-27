@@ -25,6 +25,7 @@ import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCi
 import { carriagewayLinks } from "../../engine/roadJoints";
 import { finishElevations } from "./elevations";
 import { refineCityBatch } from "./cityBatch";
+import { seatEntrances } from "./entrances";
 import { applyLayout } from "./lotLayout";
 import lotFit from "./lotFit.json";
 import { fitTerraces } from "./terraces";
@@ -879,11 +880,11 @@ export class Part2Loader {
       if (!entry || entry.baked.layers.length === 0) return false;
       if (this.disposed || !parent.parent) return false;
 
-      this.terrain?.populate(parent, entry.baked, entry.recipes, this.layerVisible("buildings"));
+      const city = this.terrain?.populate(parent, entry.baked, entry.recipes, this.layerVisible("buildings")) ?? entry.baked;
       const terrain = this.terrain;
       const visual = terrain && ring === 1
-        ? joinRoadSpans(entry.baked, entry.recipes, (x,z) => terrain.field.heightAt(x,z))
-        : entry.baked;
+        ? joinRoadSpans(city, entry.recipes, (x,z) => terrain.field.heightAt(x,z))
+        : city;
       const baked = this.visibility ? residentGroups(visual, minimum) : visual;
       const lod = this.lodForRing(ring);
       let recipes = entry.recipes;
@@ -1605,6 +1606,7 @@ export class Part2Loader {
     if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
     if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
     if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);
+    if (field) seatEntrances(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);

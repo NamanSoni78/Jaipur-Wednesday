@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { upperStoreys } from "../../../src/engine/upperStoreys.ts";
+import { seatEntrances } from "../../../src/game/objects/entrances.ts";
+
+const wall = "walls_gates.wall.brick_red.h220_w3";
+const door = "doors.special.barn.godown_double";
+const recipes = new Map([[wall, {bbox:[3,2.2,.3]}],[door, {bbox:[2.24,2.4,.18]}]]);
+function fixture() {
+  const group = (recipeId, id, ...points) => ({
+    recipeId, sources:new Uint32Array(points.map(()=>id)), count:points.length,
+    matrices:Float32Array.from(points.flatMap(([x,y,z])=>[0,0,-1,0,0,1,0,0,1,0,0,0,x,y,z,1])),
+    colors:Float32Array.from(points.flatMap((_,i)=>[i+1,i+2,i+3])), reach:5,
+  });
+  const panel=group(wall,1,[2,2.2,0],[2,0,0]);
+  const frame=group(door,1,[3.8,0,1.1]);
+  const chunk={totalPlacements:3,layers:[{groups:[panel,frame],totalInstances:3,sphere:[0,0,0,6]}]};
+  return {chunk,panel,frame};
+}
+test("a rotated upper panel becomes one supported bay, leaving the ground course and cache intact",()=>{
+  const {chunk,panel,frame}=fixture();
+  chunk.terraces = new Map([[1,[{x:0,z:0,finish:"core"},{y:4.4,finish:"ledge"},{y:2.2,finish:"ledge"}]]]);
+  const walls=[];
+  const view=upperStoreys(chunk,recipes,walls);
+  assert.equal(walls.length,2);
+  assert.equal(walls[0].finish,"bay");
+  assert.ok(walls[1].x>2 && walls[1].x-walls[1].d/2<2.15);
+  assert.equal(view.layers[0].groups[1],frame);
+  assert.equal(view.layers[0].totalInstances,2);
+  assert.equal(view.totalPlacements,2);
+  assert.deepEqual([...view.layers[0].groups[0].colors],[2,3,4]);
+  assert.equal(panel.count,2);
+  assert.equal(chunk.totalPlacements,3);
+  assert.equal(seatEntrances(chunk,recipes,()=>0),0);
+});
+test("a detached doorway seats at grade and within its own wall returns",()=>{
+  const {chunk,frame}=fixture();
+  assert.equal(seatEntrances(chunk,recipes,()=>0),1);
+  const m=frame.matrices;
+  assert.ok(Math.abs(m[12]-2.166)<1e-5 && Math.abs(m[13]+.04)<1e-5);
+  assert.ok(Math.abs(m[14])+1.12<1.5);
+  assert.ok(frame.reach>6 && chunk.layers[0].sphere[3]>7);
+  assert.equal(seatEntrances(chunk,recipes,()=>0),0);
+});
+test("no guessed mounting on a different house, single panel, landmark or steep plot",()=>{
+  for (const mode of ["foreign","one","landmark","steep"]) {
+    const {chunk,panel,frame}=fixture();
+    if(mode==="foreign")frame.sources[0]=2;
+    if(mode==="one")panel.sources[0]=2;
+    const catalog=new Map(recipes);
+    if(mode==="landmark")catalog.set(wall,{bbox:[3,2.2,.3],tags:["landmark"]});
+    const before=frame.matrices.slice();
+    assert.equal(seatEntrances(chunk,catalog,x=>mode==="steep"?x-3.8:0),0);
+    assert.deepEqual(frame.matrices,before);
+    assert.equal(upperStoreys(chunk,catalog,[]),chunk);
+  }
+});
+test("deep setbacks require a third aligned course and centered entrance",()=>{
+  const {chunk,frame,panel}=fixture();
+  frame.matrices[12]=6.3;
+  frame.matrices[14]=0;
+  assert.equal(seatEntrances(chunk,recipes,()=>0),0);
+  const third=structuredClone(panel);
+  third.count=1;
+  third.matrices[13]=4.4;
+  chunk.layers[0].groups.push(third);
+  frame.matrices[14]=0.4;
+  assert.equal(seatEntrances(chunk,recipes,()=>0),0);
+  frame.matrices[14]=0;
+  assert.equal(seatEntrances(chunk,recipes,()=>0),1);
+});

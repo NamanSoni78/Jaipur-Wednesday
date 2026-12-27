@@ -229,6 +229,109 @@ function solve({ houses, obstacles }) {
       }
       if (choice) Object.assign(a, choice);
     }
+  // A coarse radial sweep can miss a narrow opening between two lots.
+  // Revisit only unresolved sites, keeping the size, road buffer, grade
+  // and original six metre displacement limit. Do not trade one collision
+  // for another or increase penetration into an existing obstacle.
+  for (const a of active) {
+    const clashes = a.neighbours.filter(
+      (b) => !b.obstacle && penetration(a, b, 0),
+    );
+    if (!clashes.length) continue;
+    const { start } = a;
+    const floor = ground(start.x, start.z);
+    const limits = a.neighbours.map((b) => {
+      const pad = b.obstacle ? 0.25 : 0.04;
+      return { b, pad, depth: penetration(a, b, pad)?.depth ?? 0 };
+    });
+    const candidate = { ...a };
+    let best = Infinity,
+      move;
+    for (let i = -75; i <= 75; i++)
+      for (let j = -75; j <= 75; j++) {
+        if (i * i + j * j > 75 * 75) continue;
+        candidate.x = start.x + i * 0.08;
+        candidate.z = start.z + j * 0.08;
+        const cost = (candidate.x - a.x) ** 2 + (candidate.z - a.z) ** 2;
+        if (
+          cost >= best ||
+          Math.abs(ground(candidate.x, candidate.z) - floor) > 0.58
+        )
+          continue;
+        if (
+          limits.some(({ b, pad, depth }) => {
+            const hit = penetration(candidate, b, pad);
+            return hit && (!b.obstacle || hit.depth > depth);
+          })
+        )
+          continue;
+        move = { x: candidate.x, z: candidate.z };
+        best = cost;
+      }
+    if (move) Object.assign(a, move);
+  }
+  // Tight rows sometimes have space only if two neighbours give way
+  // together. Pre-filter each set of moves against all other obstacles,
+  // then pick the closest pair that clears both lots in the same step.
+  function exits(a, other) {
+    const { start } = a,
+      choices = [];
+    const nearby = a.neighbours
+      .filter((b) => b !== other)
+      .map((b) => {
+        const pad = b.obstacle ? 0.25 : 0.04;
+        return { b, pad, limit: penetration(a, b, pad)?.depth ?? 0 };
+      });
+    const floor = ground(start.x, start.z);
+    for (let i = -15; i <= 15; i++)
+      for (let j = -15; j <= 15; j++) {
+        const cost = i * i + j * j;
+        if (cost > 225) continue;
+        const x = a.x + i * 0.14,
+          z = a.z + j * 0.14;
+        if (
+          Math.hypot(x - start.x, z - start.z) > 6 ||
+          Math.abs(ground(x, z) - floor) > 0.58
+        )
+          continue;
+        const option = { x, z, c: a.c, s: a.s, w: a.w, d: a.d, cost };
+        if (
+          nearby.some(({ b, pad, limit }) => {
+            const hit = penetration(option, b, pad);
+            return hit && (hit.depth > limit || !b.obstacle);
+          })
+        )
+          continue;
+        choices.push(option);
+      }
+    return choices.sort((a, b) => a.cost - b.cost);
+  }
+  for (const a of active) {
+    if (!a.neighbours.some((b) => !b.obstacle && penetration(a, b, 0)))
+      continue;
+    let best = Infinity,
+      move;
+    for (const b of a.neighbours) {
+      if (!b.start || !penetration(a, b, 2.2)) continue;
+      const left = exits(a, b),
+        right = exits(b, a);
+      for (const p of left) {
+        if (p.cost >= best) break;
+        for (const q of right) {
+          if (p.cost + q.cost >= best) break;
+          if (penetration(p, q, 0.04)) continue;
+          best = p.cost + q.cost;
+          move = { p, q, b };
+        }
+      }
+    }
+    if (move) {
+      a.x = move.p.x;
+      a.z = move.p.z;
+      move.b.x = move.q.x;
+      move.b.z = move.q.z;
+    }
+  }
   const plan = {};
   for (const a of active) {
     const { origin: o, start } = a,
