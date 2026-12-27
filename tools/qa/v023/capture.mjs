@@ -152,7 +152,8 @@ let errorsTotal = 0;
 const summaryRows = [];
 
 async function runJob(job) {
-  const pending = FORCE || job.location === "home"
+  const planVisit=["salon","study","bedroom"].includes(job.location);
+  const pending = FORCE || planVisit || job.location === "home"
     ? job.shots
     : job.shots.filter(
         (s) => !existsSync(join(OUT, s.name + ".png")) || !existsSync(join(OUT, s.name + ".json")),
@@ -268,6 +269,7 @@ async function runJob(job) {
       throw Error("Streaming timeout " + lastSig);
     }
 
+    if (env.PROBE_HOMES) console.log("HOUSES",JSON.stringify(await page.evaluate(()=>window.__jwSky.houseProbes())));
     let lastSlot = null;
     for (const shot of pending) {
       const slotChanged = shot.slot !== lastSlot;
@@ -288,6 +290,14 @@ async function runJob(job) {
         const hasInstantEnv = await page.evaluate(() => typeof window.__jwSky?.refreshEnv === "function");
         if (!hasInstantEnv) await page.waitForTimeout(2200);
         lastSlot = shot.slot;
+      }
+      if(planVisit){
+        if(shot===pending[0]){
+          await page.mouse.click(640,400);
+          await page.waitForFunction(()=>!!document.pointerLockElement,null,{polling:100,timeout:5000});
+        }
+        if(["inside","return"].includes(shot.pose))await page.keyboard.press("g");
+        if(["seat","stand"].includes(shot.pose))await page.keyboard.press("r");
       }
       if (job.location === "home") {
         if (shot.pose === "outside") {
@@ -336,6 +346,13 @@ async function runJob(job) {
       if (!canvas) throw Error("Wrong canvas resolution");
 
       writeFileSync(join(OUT, shot.name + ".png"), png);
+      if(planVisit){
+        const h=tele.sky?.house;
+        const interior=["inside","seat","stand"].includes(shot.pose);
+        console.log("room",shot.pose,JSON.stringify(h));
+        if(!h?.warm || !!h.active!==interior || !!h.door!==(shot.pose!=="approach") ||
+          (interior && (h.plan!==job.location || h.seated!==(shot.pose==="seat")))) throw Error("Unexpected room or camera state");
+      }
       if (job.location==="home") {
         const h=tele.sky?.house;
         console.log("visit", shot.pose,h);

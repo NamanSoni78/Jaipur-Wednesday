@@ -1,3 +1,4 @@
+import { canStand, type Plan } from "./roomPlan";
 import * as T from "three";
 import type { Entrance } from "../game/objects/thresholds";
 import { sittingRoom } from "./sittingRoom";
@@ -19,9 +20,16 @@ export function houseVisit(
     door: Entrance | undefined,
     active: string | undefined;
   let frames = 0;
+  let plan: Plan = "salon",
+    seated = false,
+    startedAt = 0,
+    firstSubmitMs = 0;
+  const standing = new T.Vector3(),
+    looking = new T.Euler();
   function updateHint() {
     const message = active
-      ? "WASD · Walk    /    L · Lamp    /    B · Shutters    /    G · Leave"
+      ? (seated ? "R · Stand" : "WASD · Walk  /  R · Sit") +
+        "  /  L · Lamp  /  B · Shutters  /  G · Leave"
       : door
         ? "G · Enter home"
         : "";
@@ -30,6 +38,8 @@ export function houseVisit(
   }
   function exit() {
     active = undefined;
+    seated = false;
+    startedAt = 0;
     door = undefined;
     keys.clear();
     updateHint();
@@ -47,7 +57,8 @@ export function houseVisit(
       if (active) exit();
       else if (door && room) {
         active = door.key;
-        room.furnish(active);
+        startedAt = performance.now();
+        plan = room.furnish(active);
         if (!states.has(active))
           states.set(active, { lamp: true, closed: false });
         camera.position.set(0, 1.57, 2.82);
@@ -57,6 +68,21 @@ export function houseVisit(
       return;
     }
     if (!active) return;
+    if (e.code === "KeyR") {
+      if (seated) {
+        camera.position.copy(standing);
+        camera.rotation.copy(looking);
+      } else {
+        standing.copy(camera.position);
+        looking.copy(camera.rotation);
+        camera.position.set(-2.16, 1.33, -0.42);
+        camera.rotation.set(-0.18, -1.32, 0);
+      }
+      seated = !seated;
+      keys.clear();
+      updateHint();
+      return;
+    }
     keys.add(e.code);
     const state = states.get(active)!;
     if (e.code === "KeyL") state.lamp = !state.lamp;
@@ -84,12 +110,18 @@ export function houseVisit(
   document.addEventListener("mousemove", move);
   document.addEventListener("pointerlockchange", lock);
   return {
+    get warm() {
+      return !!room;
+    },
     get inside() {
       return !!active;
     },
     stats() {
       return {
         active,
+        plan: active ? plan : undefined,
+        seated,
+        firstSubmitMs,
         door: door?.key,
         warm: !!room,
         position: active ? camera.position.toArray() : undefined,
@@ -97,11 +129,16 @@ export function houseVisit(
         state: active ? states.get(active) : undefined,
       };
     },
-    approach(next?: Entrance) {
-      if (door === next) return;
-      door = next;
+    approach(next: Entrance | undefined, eye: T.Vector3) {
+      const target =
+        next && (eye.x - next.x) ** 2 + (eye.z - next.z) ** 2 <= 16
+          ? next
+          : undefined;
+      if (door === target && (!next || room)) return;
+      door = target;
       if (next && !room) {
         room = sittingRoom();
+        room.furnish(next.key);
         // Prepare programs once on approach. Never submit a room draw outdoors.
         renderer.compile(room.scene, camera);
       }
@@ -122,13 +159,17 @@ export function houseVisit(
       const c = Math.cos(camera.rotation.y),
         s = Math.sin(camera.rotation.y);
       const p = camera.position;
-      const x = T.MathUtils.clamp(p.x + speed * (c * r - s * f), -1.66, 1.66);
+      const x = p.x + speed * (c * r - s * f);
       const z = T.MathUtils.clamp(p.z - speed * (s * r + c * f), -3.02, 3.01);
-      if (Math.abs(x) > 0.9 || Math.abs(p.z) > 1.19) p.x = x;
-      if (Math.abs(p.x) > 0.9 || Math.abs(z) > 1.19) p.z = z;
+      if (!seated && canStand(plan, x, p.z)) p.x = x;
+      if (!seated && canStand(plan, p.x, z)) p.z = z;
       renderer.info.reset();
       renderer.setRenderTarget(null);
       renderer.render(room.scene, camera);
+      if (startedAt) {
+        firstSubmitMs = performance.now() - startedAt;
+        startedAt = 0;
+      }
       frames++;
     },
     dispose() {

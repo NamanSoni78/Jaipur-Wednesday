@@ -998,7 +998,7 @@ export async function createEngine(
     // streaming + adaptive frame-time-aware geometry upload
     camera.getWorldDirection(tmpDir);
     visit.approach(freeCam.locked && readyFired && settings.layers.buildings && !intro.active && !bench.active && !teleport.active
-      ? terrain.doorway(camera.position,tmpDir) : undefined);
+      ? terrain.doorway(camera.position,tmpDir,visit.warm?4:10) : undefined, camera.position);
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads(rawFrameMs);
     // The DOM loading art covers the entire canvas. Spend the initial
@@ -1302,6 +1302,7 @@ export async function createEngine(
 
   if (typeof window !== "undefined") {
     (window as unknown as Record<string, unknown>).__jwSky = {
+      houseProbes: () => terrain.houseProbes(camera.position),
       setLifeTime: (seconds?: number) => { life.fixedTime = seconds; },
       getState: () => ({
         house: visit.stats(),

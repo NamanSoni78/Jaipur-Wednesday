@@ -156,6 +156,15 @@ export function visitorGrid(jobs) {
 // Follow-up road inspection. Absolute world positions, heights above the DEM.
 function corridors(options) {
   const routes = {
+    ...(process.env.PLANS ? Object.fromEntries(Object.entries({
+      salon:[157.75,342.1,1.56,358,-7],
+      study:[148.48,336.18,1.55,42.4,-7],
+      bedroom:[159.06,332.6,1.55,98.4,-7],
+    }).map(([name,pose])=>[name,{
+      ...(name==="salon"?{approach:[157.63,345.8,1.56,358,-7]}:{}),
+      outside:pose,inside:pose,seat:pose,stand:pose,return:pose
+    }])) : {}),
+    ...(process.env.SILLS ? { slope: { east: [279.91,41.68,1.55,30,-9], west:[128.82,216.62,1.55,239,-9] } } : {}),
     ...(process.env.VISIT ? {
       home: Object.fromEntries(["outside","inside","shut","dark","return","again","walk"].map(p=>[p,[157.75,342.1,1.56,358,-7]])),
     } : {}),

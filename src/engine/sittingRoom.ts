@@ -1,3 +1,4 @@
+import { plans, houseStyle, type Plan } from "./roomPlan";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -6,10 +7,12 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 export function sittingRoom() {
   const scene = new T.Scene();
   const material = new T.MeshLambertMaterial();
+  const layout = { value: 0 };
   const sun = { value: 1 };
   // Room-space grain and analytical occlusion for this fixed layout.
   // Reuse the Lambert pass, including on low tiers without screen-space AO.
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.layoutId = layout;
     shader.uniforms.roomSun = sun;
     shader.vertexShader =
       "varying vec3 roomPos;\n" +
@@ -23,7 +26,7 @@ export function sittingRoom() {
     shader.fragmentShader =
       `
       varying vec3 roomPos;
-      uniform float roomSun;
+      uniform float roomSun,layoutId;
       float fibre(vec2 p){
         vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
         q+=dot(q,q.yzx+33.33);
@@ -50,6 +53,17 @@ export function sittingRoom() {
         float table=shadeBox(p.xz,vec2(.61,.89),.48);
         float feet=shadeBox(abs(p.xz)-vec2(.53,.73),vec2(.05),.16);
         float seat=shadeBox(vec2(abs(p.x)-2.45,p.z+.46),vec2(.54,1.86),.32);
+        if(layoutId>.5){
+          seat=shadeBox(vec2(p.x+2.45,p.z+.46),vec2(.54,1.86),.32);
+          if(layoutId<1.5){
+            vec2 desk=p.xz+vec2(0.,.67);
+            table=max(shadeBox(desk,vec2(.92,.38),.51),shadeBox(p.xz-vec2(2.87,-.44),vec2(.23,2.09),.24));
+            feet=shadeBox(abs(desk)-vec2(.86,.32),vec2(.05),.16);
+          }else{
+            table=shadeBox(p.xz-vec2(1.91,-.96),vec2(1.17,1.09),.26);
+            feet=shadeBox(p.xz-vec2(2.72,.96),vec2(.33,.34),.18);
+          }
+        }
         float shade=(1.-.66*table)*(1.-.84*feet)*(1.-.82*seat);
         vec2 light=vec2(p.x-.29*(p.z+3.43),(p.z+3.43)*.52);
         light.x-=1.7*clamp(floor(light.x/1.7+.5),-1.,1.);
@@ -57,21 +71,22 @@ export function sittingRoom() {
         float beam=shadeBox(light-vec2(0.,1.65),vec2(.54,.79),.09)*smoothstep(.03,.22,min(grid.x,grid.y));
         diffuseColor.rgb*=shade*(1.+roomSun*beam*vec3(1.5,1.26,.84));
       }
-      if(p.y>.53&&p.y<.57)
+      if(layoutId<.5&&p.y>.53&&p.y<.57)
         diffuseColor.rgb*=.35+.65*smoothstep(.36,.48,length(p.xz-vec2(0.,-.16)));
     `,
       );
   };
   const shapes = {
     block: new T.BoxGeometry(),
-    soft: new RoundedBoxGeometry(1, 1, 1, 2, 0.13),
-    round: new T.CylinderGeometry(0.5, 0.5, 1, 24),
-    pot: new T.SphereGeometry(0.5, 20, 12),
+    soft: new RoundedBoxGeometry(1, 1, 1, 1, 0.13),
+    round: new T.CylinderGeometry(0.5, 0.5, 1, 14),
+    pot: new T.SphereGeometry(0.5, 14, 9),
     cone: new T.CylinderGeometry(0.27, 0.5, 1, 20),
   };
+  let only: Plan | undefined;
   const batches = new Map<
     T.BufferGeometry,
-    { matrix: T.Matrix4; color: number }[]
+    { matrix: T.Matrix4; color: number; only?: Plan }[]
   >();
   const o = new T.Object3D();
   function part(
@@ -92,7 +107,7 @@ export function sittingRoom() {
     o.scale.set(w, h, d);
     o.rotation.set(0, ry, rz);
     o.updateMatrix();
-    batches.get(shape)!.push({ color, matrix: o.matrix.clone() });
+    batches.get(shape)!.push({ color, only, matrix: o.matrix.clone() });
   }
   const walnut = 0x50281e,
     teak = 0x884627,
@@ -137,6 +152,56 @@ export function sittingRoom() {
   }
   // Three scalloped arch surrounds with individual stone voussoirs and lattice.
   const windowMat = new T.MeshBasicMaterial({ color: 0xffe6b6 });
+  // Two virtual distances behind the glass give the hills and parapets
+  // different parallax. No extra world view, render target or texture fetch.
+  const skyNight = { value: 0 },
+    district = { value: 0 };
+  windowMat.onBeforeCompile = (shader) => {
+    shader.uniforms.skyNight = skyNight;
+    shader.uniforms.district = district;
+    shader.vertexShader =
+      "varying vec3 panePos;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `
+      #include <begin_vertex>
+      panePos=(instanceMatrix*vec4(position,1.)).xyz;
+    `,
+      );
+    shader.fragmentShader =
+      `
+      varying vec3 panePos;
+      uniform float skyNight,district;
+      float roofSeed(float i){return fract(sin(i*27.619+district)*4321.7);}
+    ` +
+      shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `
+      #include <color_fragment>
+      vec3 ray=panePos-cameraPosition;
+      vec2 slope=ray.xy/max(.1,-ray.z);
+      vec2 farView=slope+.002*panePos.xy;
+      float ridge=.048+.013*sin(24.*farView.x+district)+.018*sin(9.*farView.x)+.004*sin(84.*farView.x);
+      vec3 skyTint=mix(vec3(1.75,1.36,.96),vec3(.49,.87,1.27),smoothstep(.01,.22,farView.y));
+      vec3 viewTint=mix(skyTint,vec3(.045,.082,.19),skyNight);
+      vec3 hills=mix(vec3(.78,.64,.53),vec3(.016,.025,.065),skyNight);
+      viewTint=mix(hills,viewTint,smoothstep(ridge-.003,ridge+.003,farView.y));
+      vec2 street=(slope+.026*panePos.xy)*vec2(8.,11.);
+      float cell=floor(street.x),u=fract(street.x),id=roofSeed(cell);
+      float line=.12+.49*id+.15*step(.68,id)*step(abs(u-.43),.20);
+      float below=line-street.y;
+      float aa=max(fwidth(street.y),.006);
+      vec3 plaster=mix(vec3(.68,.27,.16),vec3(1.16,.74,.49),id);
+      plaster*=.68+.29*step(.17,u)+.22*(1.-smoothstep(.03,.05,below));
+      vec2 opening=abs(fract(vec2(u*4.,(below-.085)*2.5))-.5);
+      float glass=(1.-smoothstep(.13,.2,opening.x))*(1.-smoothstep(.19,.26,opening.y))*step(.1,below);
+      vec3 facade=mix(plaster,vec3(.10,.054,.059),skyNight);
+      facade=mix(facade,mix(vec3(.18,.135,.128),vec3(1.6,.65,.18),skyNight*step(.44,roofSeed(cell+floor(u*4.)*7.))),glass);
+      viewTint=mix(viewTint,facade,smoothstep(-aa,aa,below));
+      diffuseColor.rgb=viewTint+vec3(.075,.055,.04)*(1.-skyNight);
+    `,
+      );
+  };
   const timber = new T.MeshLambertMaterial({ color: walnut });
   const shutters = new T.InstancedMesh(shapes.block, timber, 6);
   const panes = new T.InstancedMesh(shapes.block, windowMat, 3);
@@ -212,6 +277,7 @@ export function sittingRoom() {
     }
   // Carved divan, bolster cushions, reading bench and low tea table.
   for (const sign of [-1, 1]) {
+    only = sign === 1 ? "salon" : undefined;
     const x = sign * 2.45;
     part(walnut, x, 0.21, -0.46, 1.12, 0.26, 3.72);
     part(teak, x, 0.33, -0.46, 1.16, 0.08, 3.75);
@@ -254,7 +320,6 @@ export function sittingRoom() {
     }
     for (const end of [-1, 1]) {
       part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12, "soft");
-      part(walnut, 0.53 * sign, 0.24, end * 0.73, 0.095, 0.41, 0.095, "round");
     }
     // Side wall paintings with gilt borders and geometric sun motifs.
     for (const [i, col] of [walnut, brass, cream, blue].entries())
@@ -279,6 +344,10 @@ export function sittingRoom() {
         0.135,
       );
   }
+  only = "salon";
+  for (const sign of [-1, 1])
+    for (const end of [-1, 1])
+      part(walnut, 0.53 * sign, 0.24, end * 0.73, 0.095, 0.41, 0.095, "round");
   part(teak, 0, 0.46, 0, 1.36, 0.13, 1.95, "soft");
   part(walnut, 0, 0.518, 0, 1.27, 0.035, 1.86);
   part(brass, 0, 0.56, -0.16, 0.78, 0.049, 0.78, "round");
@@ -288,6 +357,98 @@ export function sittingRoom() {
     part(cream, 0.213 * s, 0.64, 0.01, 0.118, 0.12, 0.118, "round");
     part(0x522413, 0.213 * s, 0.701, 0.01, 0.1, 0.006, 0.1, "round");
   }
+  only = "study";
+  // Rosewood wall library, brass bookends, writing desk and open ledger.
+  part(walnut, 3.06, 1.44, -0.43, 0.13, 2.86, 4.18);
+  for (const z of [-2.48, -1.12, 0.24, 1.6])
+    part(teak, 2.89, 1.45, z, 0.43, 2.9, 0.082);
+  const spines = [blue, rose, 0xa06c28, 0x364230, 0x893a21, 0x543551, cream];
+  for (let i = 0; i <= 5; i++) {
+    const y = 0.29 + i * 0.495;
+    part(teak, 2.87, y, -0.44, 0.47, 0.06, 4.19);
+    if (i === 5) break;
+    for (let j = 0; j < 3; j++) {
+      const start = -2.37 + j * 1.36;
+      for (let k = 0; k < 8; k++) {
+        const n = i * 17 + j * 23 + k * 13,
+          h = 0.23 + 0.018 * (n % 10);
+        const z = start + 0.125 * k;
+        part(
+          spines[n % spines.length],
+          2.84,
+          y + 0.03 + h / 2,
+          z,
+          0.3,
+          h,
+          0.118,
+        );
+        if (k % 3 === 0) part(brass, 2.686, y + 0.112, z, 0.012, 0.022, 0.11);
+      }
+    }
+  }
+  part(teak, 0, 0.78, -0.67, 2, 0.11, 0.94, "soft");
+  part(walnut, 0, 0.655, -0.67, 1.86, 0.18, 0.79);
+  for (const sign of [-1, 1]) {
+    for (const end of [-1, 1])
+      part(teak, 0.86 * sign, 0.3, -0.67 + end * 0.32, 0.095, 0.6, 0.095);
+    part(brass, 0.46 * sign, 0.655, -0.24, 0.12, 0.04, 0.06);
+    part(cream, 0.143 * sign, 0.859, -0.52, 0.28, 0.05, 0.38);
+    for (let i = 0; i < 4; i++)
+      part(
+        0x845539,
+        0.145 * sign,
+        0.885,
+        -0.62 + i * 0.049,
+        0.19,
+        0.002,
+        0.007,
+      );
+  }
+  for (let i = 0; i < 4; i++)
+    part(
+      spines[i],
+      0.66,
+      0.87 + i * 0.074,
+      -0.76,
+      0.4,
+      0.07,
+      0.29,
+      "block",
+      0,
+      0.07 * i,
+    );
+  part(brass, -0.72, 0.87, -0.84, 0.28, 0.075, 0.28, "round");
+  part(brass, -0.72, 1.09, -0.84, 0.04, 0.4, 0.04, "round");
+  part(blue, -0.72, 1.36, -0.84, 0.47, 0.27, 0.47, "cone");
+  only = "bedroom";
+  // Carved headboard, stitched quilt, bolsters and bedside cabinet.
+  part(walnut, 1.91, 0.24, -0.96, 2.35, 0.4, 2.18);
+  part(teak, 2.98, 0.87, -0.96, 0.17, 1.63, 2.26, "soft");
+  for (let i = -4; i <= 4; i++)
+    part(brass, 2.876, 1.16, -0.96 + i * 0.229, 0.06, 0.51, 0.036);
+  part(cream, 1.87, 0.58, -0.96, 2.26, 0.32, 2.12, "soft");
+  part(blue, 1.47, 0.754, -0.96, 1.5, 0.145, 2.17, "soft");
+  for (let k = 0; k < 3; k++)
+    part(
+      k === 1 ? rose : brass,
+      1.06 + 0.13 * k,
+      0.829,
+      -0.96,
+      0.094,
+      0.018,
+      2.09,
+    );
+  for (const end of [-1, 1])
+    part(cream, 2.53, 0.87, -0.96 + end * 0.51, 0.53, 0.3, 0.94, "soft", 0.18);
+  part(teak, 2.72, 0.39, 0.96, 0.66, 0.78, 0.68);
+  for (const y of [0.24, 0.56]) {
+    part(walnut, 2.378, y, 0.96, 0.04, 0.27, 0.6);
+    part(brass, 2.339, y, 0.96, 0.07, 0.065, 0.065, "pot");
+  }
+  part(blue, 2.7, 0.986, 0.96, 0.29, 0.42, 0.29, "pot");
+  part(brass, 2.7, 1.19, 0.96, 0.12, 0.15, 0.12, "round");
+  part(cream, 2.7, 1.4, 0.96, 0.48, 0.34, 0.48, "cone");
+  only = undefined;
   // Door surround and brass pendant.
   part(walnut, 0, 1.26, 3.5, 1.67, 2.52, 0.16);
   for (const s of [-1, 1]) {
@@ -311,35 +472,49 @@ export function sittingRoom() {
   const meshes: T.InstancedMesh[] = [];
   for (const [shape, items] of batches) {
     const batch = new T.InstancedMesh(shape, material, items.length);
-    items.forEach(({ matrix, color }, i) => {
-      batch.setMatrixAt(i, matrix);
-      batch.setColorAt(i, new T.Color(color));
-    });
+    batch.count = 0;
+    // Allocate the instance color attribute before warming shader programs.
+    batch.setColorAt(0, new T.Color());
     scene.add(batch);
     meshes.push(batch);
   }
-  const dusk = new T.Color(0x243451);
+
   const textiles = [
     [blue, rose, 0x9a3027],
     [0x493660, 0xc99455, 0x144350],
     [0x4b5937, 0xb84928, 0x703044],
   ];
+  let current = "";
+  const tint = new T.Color();
   return {
     scene,
     furnish(key: string) {
-      let hash = 0;
-      for (const ch of key)
-        hash = (Math.imul(hash, 31) + ch.charCodeAt(0)) >>> 0;
-      const palette = textiles[hash % textiles.length];
+      const style = houseStyle(key);
+      const variant = style.plan + style.palette;
+      if (current === variant) return style.plan;
+      current = variant;
+      district.value = style.palette * 4 + plans.indexOf(style.plan);
+      layout.value =
+        style.plan === "salon" ? 0 : style.plan === "study" ? 1 : 2;
+      const palette = textiles[style.palette];
       let index = 0;
       for (const items of batches.values()) {
         const mesh = meshes[index++];
-        items.forEach(({ color }, i) => {
+        mesh.count = 0;
+        for (const { matrix, color, only } of items) {
+          if (only && only !== style.plan) continue;
           const slot = textiles[0].indexOf(color);
-          if (slot >= 0) mesh.setColorAt(i, new T.Color(palette[slot]));
-        });
-        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+          mesh.setMatrixAt(mesh.count, matrix);
+          mesh.setColorAt(
+            mesh.count++,
+            tint.set(slot < 0 ? color : palette[slot]),
+          );
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.instanceColor!.needsUpdate = true;
+        mesh.boundingSphere = null;
       }
+      return style.plan;
     },
     light(on: boolean, closed: boolean, night: number) {
       sun.value = closed ? 0 : 1 - night;
@@ -350,7 +525,7 @@ export function sittingRoom() {
       daylight.intensity = closed ? 0 : 10 * (1 - night);
       fill.intensity =
         0.68 + (closed ? 0 : 0.72 * (1 - night)) + (on ? 0.48 : 0);
-      windowMat.color.set(0xffe7c0).lerp(dusk, night);
+      skyNight.value = night;
     },
     dispose() {
       for (const mesh of meshes) mesh.dispose();

@@ -1,4 +1,4 @@
-import { approach, type Entrance } from "../game/objects/thresholds";
+import { approach, blocksEntry, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
 import { RoadInterior } from "./roadInterior";
 import { Contact, contactGLSL, footprint, type Foot } from "./contact";
@@ -27,6 +27,7 @@ interface Tile {
   surface: THREE.Material;
   edge: number;
   entries?: Entrance[];
+  coreCount?: number;
   feet: Foot[];
   blockers: Foot[];
   streets: Street[];
@@ -298,15 +299,42 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     });
   }
 
-  doorway(p: THREE.Vector3, direction: THREE.Vector3) {
+  private obstructed(p: THREE.Vector3, e: Entrance) {
+    for (let i = Math.floor((p.x+3984)/SIDE); i <= Math.floor((p.x+4016)/SIDE); i++)
+      for (let j = Math.floor((p.z+3984)/SIDE); j <= Math.floor((p.z+4016)/SIDE); j++) {
+        const tile = this.tiles.get(key(i,j));
+        if (!tile) continue;
+        for (let k=0; k<(tile.coreCount ?? 0); k++)
+          if (blocksEntry(tile.feet[k],p.x,p.z,e)) return true;
+        for (const f of tile.blockers)
+          if (blocksEntry(f,p.x,p.z,e)) return true;
+      }
+    return false;
+  }
+
+  // QA enumerates the loaded, post-layout placements. Never use the
+  // source coordinates as camera targets after lot adjustments.
+  houseProbes(p: THREE.Vector3, radius=35) {
+    const probes=[];
+    for(const tile of this.tiles.values())for(const e of tile.entries ?? []){
+      if (Math.hypot(p.x-e.x,p.z-e.z)>radius)continue;
+      const eye=new THREE.Vector3(e.x+2.45*e.nx,0,e.z+2.45*e.nz);
+      eye.y=this.field.heightAt(eye.x,eye.z)+1.55;
+      const selected=this.doorway(eye,new THREE.Vector3(-e.nx,0,-e.nz));
+      if(selected===e) probes.push({key:e.key,x:eye.x,y:eye.y,z:eye.z,heading:Math.atan2(e.nx,e.nz)*180/Math.PI});
+    }
+    return probes;
+  }
+
+  doorway(p: THREE.Vector3, direction: THREE.Vector3, range=4) {
     let best = Infinity, door: Entrance | undefined;
-    for (let i = Math.floor((p.x+3994)/SIDE); i <= Math.floor((p.x+4006)/SIDE); i++)
-      for (let j = Math.floor((p.z+3994)/SIDE); j <= Math.floor((p.z+4006)/SIDE); j++) {
+    for (let i = Math.floor((p.x+3994-range)/SIDE); i <= Math.floor((p.x+4006+range)/SIDE); i++)
+      for (let j = Math.floor((p.z+3994-range)/SIDE); j <= Math.floor((p.z+4006+range)/SIDE); j++) {
         const entries = this.tiles.get(key(i,j))?.entries;
         if (!entries) continue;
         for (const e of entries) {
-          const distance = approach(e,p.x,p.y,p.z,direction.x,direction.z);
-          if (distance < best) { best = distance; door = e; }
+          const distance = approach(e,p.x,p.y,p.z,direction.x,direction.z,range);
+          if (distance < best && (distance > 16 || !this.obstructed(p,e))) { best = distance; door = e; }
         }
       }
     return door;
@@ -347,6 +375,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         for (const b of walls) if (b.finish === "core") {
           tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});
         }
+        tile.coreCount = tile.feet.length;
         batch.name = "Recessed masonry";
         batch.visible = buildings;
         batch.userData.layer = "buildings";
