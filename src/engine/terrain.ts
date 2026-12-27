@@ -1,4 +1,4 @@
-import { approach, blocksEntry, type Entrance } from "../game/objects/thresholds";
+import { approach, blocksEntry, entranceHeading, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
 import { RoadInterior } from "./roadInterior";
 import { Contact, contactGLSL, footprint, type Foot } from "./contact";
@@ -321,7 +321,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       const eye=new THREE.Vector3(e.x+2.45*e.nx,0,e.z+2.45*e.nz);
       eye.y=this.field.heightAt(eye.x,eye.z)+1.55;
       const selected=this.doorway(eye,new THREE.Vector3(-e.nx,0,-e.nz));
-      if(selected===e) probes.push({key:e.key,x:eye.x,y:eye.y,z:eye.z,heading:Math.atan2(e.nx,e.nz)*180/Math.PI});
+      if(selected===e) probes.push({key:e.key,x:eye.x,y:eye.y,z:eye.z,heading:entranceHeading(e)});
     }
     return probes;
   }

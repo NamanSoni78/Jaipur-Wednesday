@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fitThresholds, approach, blocksEntry } from "../../../src/game/objects/thresholds.ts";
+import { fitThresholds, approach, blocksEntry, entranceHeading } from "../../../src/game/objects/thresholds.ts";
 
 const recipeId="doors.panel.house";
 const recipes=new Map([[recipeId,{bbox:[2,2.3,.19]}]]);
@@ -69,4 +69,13 @@ test("reject side-on interaction around a corner and test a rotated intervening 
   assert.equal(blocksEntry({...wall,x:2},0,3,e),false);
   assert.equal(blocksEntry({...wall,z:-1,c:1,s:0,d:1},0,3,e),false);
   assert.equal(blocksEntry({...wall,c:1,s:0},0,3,e),true);
+});
+
+test("camera probes face the entrance in each quadrant",()=>{
+  for(const a of [-2.32,-1.46,.74,2.5]){
+    const e={x:0,y:0,z:0,nx:Math.sin(a),nz:Math.cos(a),key:"test"};
+    const yaw=entranceHeading(e)*Math.PI/180;
+    const d2=approach(e,2*e.nx,1.55,2*e.nz,Math.sin(yaw),-Math.cos(yaw));
+    assert.ok(Math.abs(d2-4)<1e-6);
+  }
 });

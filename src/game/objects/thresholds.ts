@@ -194,3 +194,9 @@ export function blocksEntry(
   }
   return lo < hi;
 }
+
+// FreeCam looks down -Z at heading zero. The door normal points
+// outwards, so the target direction is its negative.
+export function entranceHeading(e:Entrance){
+  return -Math.atan2(e.nx,e.nz)*180/Math.PI;
+}
