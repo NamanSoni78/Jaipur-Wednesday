@@ -6,21 +6,13 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Home visits and slopes at 52182656
+## Home layouts and hillside fixes
 
-[Controls, limitations, map audit and interaction captures](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/homes.md)
+[Controls, frame paths, replay commands and limits](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/rooms.md) · [Previous two passes](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/f58472ef/fleet/reports/part6-w7-report.md#home-visits-and-slopes-at-52182656)
 
-G enters or leaves an eligible home. WASD walks, L switches the lamp, B toggles shutters. The 400-chunk scan found 1,562 eligible doors sharing a single room layout. Door centres buried over 16 cm fell from 75 to 6. Terrain and roads are unchanged.
+Three different homes in Brahmapuri passed entry, sit, stand and exit checks. Interior frames stayed at zero on approach. Standing views used 7 draws and 9,988–11,112 triangles. G enters or leaves, R sits or stands, B operates shutters and L switches the lamp. The skyline through the lattice is procedural. Entry is a scene change. First submission took 60–183 ms under software rendering.
 
-One tested approach showed zero interior frames before entry and no further interior frames on the street after exit. The room now uses 7 draws, down from 9 open and 15 closed. Cold transition latency remains unmeasured. TypeScript and production build passed. v021 passed 15/15 and v023 passed 64/64. The ledger now contains 931 native images with 432 FAILs. Earlier city performance and quality blockers remain open.
-
-## Residential placement and facade shaders at 61cf59d6
-
-[Map audit, six matched views and both performance runs](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/bays.md)
-
-The map audit found 39 footprint conflicts remaining (50 previously), 30 deep. Across 400 chunks the renderer can replace 15,188 upper wall panels with shaded bays and seat 94 detached doors. Courtyard and junction structures still need repair. No human or animal changes.
-
-Two views exceeded the geometry budget on the first run. The repeat used 18–27% fewer triangles than db539f24 but median software frame time rose from 839.5 to 900 ms. Performance remains open. TypeScript and production build passed, v021 passed 15/15 and v023 passed 61/61. That run brought the ledger to 917 frames with 427 FAILs, including both final runs. Earlier calibration remains historical.
+Of 1,564 fitted thresholds, none now have their centre buried over 16 cm. There are 77 remaining buried edges. The prior 39 footprint conflicts and city performance blockers remain open. A failed early camera pair exceeded the geometry limit. TypeScript and production build passed, v021 passed 15/15 and v023 passed 70/70. The ledger has 963 frames, including 444 FAILs. Earlier calibration and streetlife sets predate these changes. No human or animal edits.
 
 ## Shader and rendering pass at b36e2d67
 

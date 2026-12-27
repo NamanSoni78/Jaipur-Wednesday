@@ -164,6 +164,7 @@ function corridors(options) {
       ...(name==="salon"?{approach:[157.63,345.8,1.56,358,-7]}:{}),
       outside:pose,inside:pose,seat:pose,stand:pose,return:pose
     }])) : {}),
+    ...(process.env.STEP ? { doorstep: { west: [128.82,216.62,1.55,121,-34] } } : {}),
     ...(process.env.SILLS ? { slope: { east: [279.91,41.68,1.55,330,-9], west:[128.82,216.62,1.55,121,-9] } } : {}),
     ...(process.env.VISIT ? {
       home: Object.fromEntries(["outside","inside","shut","dark","return","again","walk"].map(p=>[p,[157.75,342.1,1.56,358,-7]])),

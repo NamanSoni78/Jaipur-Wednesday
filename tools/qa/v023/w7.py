@@ -260,6 +260,35 @@ def verify():
                 assert r["draws"]<=7 and r["tris"]<18000
         if phase=="iter22":
             assert v["walk"]["house"]["position"][0]>.2
+    for phase,room,door in (("iter25","salon",75),("iter26","study",73),("iter26","bedroom",77)):
+        v={r["pose"]:r for r in rows if r["phase"]==phase and r["location"]==room}
+        if room=="salon":
+            h=v["approach"]["house"]
+            assert h["warm"] and not h.get("door") and h["frames"]==0
+        for name in ("outside","inside","seat","stand","return"):
+            r=v[name]
+            h=r["house"]
+            assert h["door"]==f"c10_10/{door}" and h["warm"]
+            assert r["ticks"]==r["warmup"]==2
+            if name in ("outside","return"):
+                assert not h.get("active")
+                continue
+            assert h["plan"]==room and h["active"]==h["door"]
+            assert h["seated"]==(name=="seat") and h["firstSubmitMs"]>0
+            assert r["draws"]<=7 and r["tris"]<12000
+        assert v["outside"]["house"]["frames"]==0
+        assert v["stand"]["house"]["frames"]==v["return"]["house"]["frames"]
+        assert v["inside"]["sha256"]==v["stand"]["sha256"]!=v["seat"]["sha256"]
+    for phase in ("pre23","iter25","pre26","iter26"):
+        s=[r for r in rows if r["phase"]==phase and r["location"]=="slope"]
+        assert len(s)==2 and {r["pose"] for r in s}=={"east","west"}
+        if phase in ("pre23","pre26"):
+            cameras={r["pose"]:r["camera"] for r in s}
+        else:
+            assert all(cameras[r["pose"]]==r["camera"] for r in s)
+    step=[r for r in rows if r["location"]=="doorstep"]
+    assert len(step)==2 and {r["phase"] for r in step}=={"pre27","iter27"}
+    assert step[0]["camera"]==step[1]["camera"] and step[0]["camera"][-1]==-34
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
