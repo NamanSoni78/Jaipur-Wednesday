@@ -1,6 +1,7 @@
 import { canStand, type Plan } from "./roomPlan";
 import * as T from "three";
 import type { Entrance } from "../game/objects/thresholds";
+import { RoomRefresh } from "./roomRefresh";
 import { sittingRoom } from "./sittingRoom";
 
 export function houseVisit(
@@ -19,6 +20,7 @@ export function houseVisit(
   let room: ReturnType<typeof sittingRoom> | undefined,
     door: Entrance | undefined,
     active: string | undefined;
+  const refresh = new RoomRefresh();
   let frames = 0;
   let plan: Plan = "salon",
     seated = false,
@@ -56,6 +58,7 @@ export function houseVisit(
     if (e.code === "KeyG") {
       if (active) exit();
       else if (door && room) {
+        refresh.invalidate();
         active = door.key;
         startedAt = performance.now();
         plan = room.furnish(active);
@@ -68,6 +71,7 @@ export function houseVisit(
       return;
     }
     if (!active) return;
+    refresh.invalidate();
     if (e.code === "KeyR") {
       if (seated) {
         camera.position.copy(standing);
@@ -93,6 +97,7 @@ export function houseVisit(
   }
   function move(e: MouseEvent) {
     if (active && document.pointerLockElement === canvas) {
+      refresh.invalidate();
       camera.rotation.y -= e.movementX * 0.0022;
       camera.rotation.x = T.MathUtils.clamp(
         camera.rotation.x - e.movementY * 0.0022,
@@ -105,6 +110,9 @@ export function houseVisit(
     keys.clear();
     updateHint();
   }
+  window.addEventListener("resize", refresh.invalidate);
+  document.addEventListener("visibilitychange", refresh.invalidate);
+  canvas.addEventListener("webglcontextrestored", refresh.invalidate);
   document.addEventListener("keydown", down);
   document.addEventListener("keyup", up);
   document.addEventListener("mousemove", move);
@@ -126,6 +134,7 @@ export function houseVisit(
         warm: !!room,
         position: active ? camera.position.toArray() : undefined,
         frames,
+        skipped: refresh.skipped,
         state: active ? states.get(active) : undefined,
       };
     },
@@ -148,8 +157,9 @@ export function houseVisit(
     render(dt: number, aspect: number, night: number) {
       if (!active || !room) return;
       const { lamp, closed } = states.get(active)!;
-      room.light(lamp, closed, night);
+
       if (camera.aspect !== aspect) {
+        refresh.invalidate();
         camera.aspect = aspect;
         camera.updateProjectionMatrix();
       }
@@ -161,8 +171,20 @@ export function houseVisit(
       const p = camera.position;
       const x = p.x + speed * (c * r - s * f);
       const z = T.MathUtils.clamp(p.z - speed * (s * r + c * f), -3.02, 3.01);
+      const oldX = p.x,
+        oldZ = p.z;
       if (!seated && canStand(plan, x, p.z)) p.x = x;
       if (!seated && canStand(plan, p.x, z)) p.z = z;
+      if (oldX !== p.x || oldZ !== p.z) refresh.invalidate();
+      if (
+        !refresh.needsDraw(
+          performance.now(),
+          night,
+          renderer.toneMappingExposure,
+        )
+      )
+        return;
+      room.light(lamp, closed, night);
       renderer.info.reset();
       renderer.setRenderTarget(null);
       renderer.render(room.scene, camera);
@@ -173,6 +195,9 @@ export function houseVisit(
       frames++;
     },
     dispose() {
+      window.removeEventListener("resize", refresh.invalidate);
+      document.removeEventListener("visibilitychange", refresh.invalidate);
+      canvas.removeEventListener("webglcontextrestored", refresh.invalidate);
       document.removeEventListener("keydown", down);
       document.removeEventListener("keyup", up);
       document.removeEventListener("mousemove", move);

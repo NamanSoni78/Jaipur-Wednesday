@@ -24,3 +24,28 @@ test("each layout blocks its own furniture and preserves a path to the windows",
   assert.ok(!canStand("bedroom",2.6,1));
   assert.ok(canStand("bedroom",0,0));
 });
+
+import {RoomRefresh} from "../../../src/engine/roomRefresh.ts";
+
+test("an idle room reuses its presented image and keeps a bounded refresh interval",()=>{
+  const refresh=new RoomRefresh();
+  let submissions=0;
+  for(let t=0;t<1000;t+=10) if(refresh.needsDraw(t,0,1))submissions++;
+  assert.equal(submissions,2);
+  assert.equal(refresh.skipped,98);
+});
+
+test("input, re-entry, exposure and sky changes bypass the idle timer",()=>{
+  const refresh=new RoomRefresh();
+  assert.equal(refresh.needsDraw(0,.5,1),true);
+  assert.equal(refresh.needsDraw(1,.5,1),false);
+  refresh.invalidate();
+  assert.equal(refresh.needsDraw(2,.5,1),true);
+  assert.equal(refresh.needsDraw(3,.51,1),true);
+  assert.equal(refresh.needsDraw(4,.51,.98),true);
+  for(let t=5;t<20;t++) {
+    refresh.invalidate();
+    assert.equal(refresh.needsDraw(t,.51,.98),true);
+  }
+  assert.equal(refresh.needsDraw(21,.51,.98),false);
+});

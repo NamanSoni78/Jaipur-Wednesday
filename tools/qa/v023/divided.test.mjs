@@ -88,3 +88,21 @@ test("real Tonk corridor closes the 4→2+2 split and re-centres the next divide
     .findIndex((p) => p.pos[0] === 998.198);
   assert.ok(Math.abs(view(short).matrices[i * 16 + 12] - 996.06) < 0.03);
 });
+
+test("split easing preserves the end cuts, road width and clearance around the island",()=>{
+  const g=layout(sample)(flank);
+  for(let i=2;i<6;i++) {
+    const m=g.matrices.subarray(16*i,16*i+16);
+    const shear=m[0]*m[8]+m[2]*m[10];
+    const track=(t,x)=>m[12]+m[0]*(x+10*shear*(t*t*(3-2*t)-t))+m[8]*(10*t-5);
+    assert.ok(Math.abs(shear)>.01);
+    assert.equal(track(0,0),m[12]-5*m[8]);
+    assert.equal(track(1,0),m[12]+5*m[8]);
+    assert.ok(Math.abs(track(.25,0)-track(0,0))<Math.abs(shear)*2);
+    for(let j=0;j<=16;j++) {
+      const t=j/16;
+      assert.ok(Math.abs(track(t,0))>3.98);
+      assert.ok(Math.abs(track(t,3.5)-track(t,-3.5)-7)<.00001);
+    }
+  }
+});
