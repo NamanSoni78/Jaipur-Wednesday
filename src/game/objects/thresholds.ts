@@ -73,7 +73,7 @@ export function fitThresholds(
         const steep = high - sill > 0.145 && crossSlope;
         const originalLift = centre - sill - 0.04;
         const lift = steep
-          ? Math.min(0.54, centre + 0.41 - sill, high + 0.016 - sill)
+          ? Math.min(0.74, centre + 0.6 - sill, high + 0.016 - sill)
           : originalLift > 0.12 && originalLift <= 0.25
             ? originalLift
             : 0;
@@ -95,7 +95,9 @@ export function fitThresholds(
           const top = sill + 0.002;
           // The ground moves with the end of the flight. Fit equal
           // risers to the actual nosing, including its 9 mm overhang.
-          let count = 1, run = 0.275, rise = 0;
+          let count = 1,
+            run = 0.275,
+            rise = 0;
           let best = Infinity;
           fit: for (let n = 1; n <= 5; n++) {
             for (const depth of [0.275, 0.25, 0.3, 0.23]) {
@@ -203,6 +205,97 @@ export function fitThresholds(
         radius = Math.max(radius, growth);
       }
       layer.sphere[3] += radius;
+    }
+  // Some untagged projecting windows were authored at street level.
+  // Only remount one when it obstructs an entry and there is a real
+  // upper panel on that same face, large enough to take the full bay.
+  for (const layer of chunk.layers)
+    for (const g of layer.groups) {
+      if (!g.recipeId.startsWith("stairs_balconies.jharokhas.")) continue;
+      const box = recipes.get(g.recipeId)?.bbox;
+      if (!box || !g.sources) continue;
+      const m = g.matrices;
+      let growth = 0;
+      for (let i = 0; i < g.count; i++) {
+        if (g.sources[i]) continue;
+        const k = 16 * i,
+          x = m[k + 12],
+          y = m[k + 13],
+          z = m[k + 14];
+        const sx = Math.hypot(m[k], m[k + 2]),
+          sz = Math.hypot(m[k + 8], m[k + 10]);
+        const width = box[0] * sx,
+          height = box[1] * m[k + 5];
+        if (!width || !height || !sz) continue;
+        let best = Infinity,
+          target: Omit<Entrance, "key"> | undefined;
+        for (const e of entries) {
+          const { nx, nz } = e;
+          const front = (x - e.x) * nx + (z - e.z) * nz;
+          if (
+            front < 0 ||
+            front > 1.3 ||
+            Math.abs(y - e.y) > 1 ||
+            Math.abs((x - e.x) * nz - (z - e.z) * nx) > width / 2 + 0.65 ||
+            Math.abs(m[k + 8] * nx + m[k + 10] * nz) < 0.9 * sz
+          )
+            continue;
+          const id = Number(e.key.split("/").pop());
+          for (const l of chunk.layers)
+            for (const panel of l.groups) {
+              if (
+                !panel.recipeId.startsWith("walls_gates.wall.") ||
+                !panel.sources
+              )
+                continue;
+              const size = recipes.get(panel.recipeId)?.bbox;
+              if (!size) continue;
+              const p = panel.matrices;
+              for (let j = 0; j < panel.count; j++) {
+                if (panel.sources[j] !== id) continue;
+                const t = 16 * j,
+                  px = p[t + 12],
+                  py = p[t + 13],
+                  pz = p[t + 14];
+                const depth = Math.hypot(p[t + 8], p[t + 10]);
+                if (
+                  py - e.y < 1.9 ||
+                  py - e.y > 3.3 ||
+                  size[1] * p[t + 5] < height + 0.08 ||
+                  Math.hypot(p[t], p[t + 2]) * size[0] < width + 0.1 ||
+                  Math.abs(p[t + 8] * nx + p[t + 10] * nz) < 0.998 * depth ||
+                  Math.abs((px - e.x) * nx + (pz - e.z) * nz) > 0.45
+                )
+                  continue;
+                const distance = Math.hypot(px - x, pz - z);
+                if (distance > 2 || distance >= best) continue;
+                best = distance;
+                const shift = (depth * size[2]) / 2 + sz * box[2] * 0.35;
+                target = {
+                  x: px + nx * shift,
+                  y: py + 0.07,
+                  z: pz + nz * shift,
+                  nx,
+                  nz,
+                };
+              }
+            }
+        }
+        if (!target) continue;
+        growth = Math.max(
+          growth,
+          Math.hypot(target.x - x, target.y - y, target.z - z),
+        );
+        m[k] = target.nz * sx;
+        m[k + 2] = -target.nx * sx;
+        m[k + 8] = target.nx * sz;
+        m[k + 10] = target.nz * sz;
+        m[k + 12] = target.x;
+        m[k + 13] = target.y;
+        m[k + 14] = target.z;
+      }
+      if (g.reach !== undefined) g.reach += growth;
+      layer.sphere[3] += growth;
     }
   return entries;
 }

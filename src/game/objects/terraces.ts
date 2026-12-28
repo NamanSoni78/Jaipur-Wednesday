@@ -260,14 +260,18 @@ export function fitTerraces(
       const along = clamp(a ? p.v - midV : p.u - midU, -room, room);
       // If a ground-floor panel was culled, seat the frame against the
       // actual recessed core instead of hanging it at the outer wall plane.
-      const backing = panels.find(
-        (t) =>
-          (slope ? t.g.matrices[t.k + 13] - base : t.y - floor) < 1.75 &&
-          Math.abs(t.c * cos + t.s * sin) > 0.998 &&
-          Math.abs(a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2) < 0.26 &&
-          Math.abs((a ? t.v - midV : t.u - midU) - along) < t.w * 0.5,
-      );
-      const offset = backing ? backing.d / 2 + 0.018 : -0.045;
+      // A seam can land exactly on the centre of a wide door. Seat
+      // against the outermost panel intersecting either jamb, including
+      // the small offsets between nominally coplanar wall segments.
+      let offset = -0.045;
+      for (const t of panels) {
+        if ((slope ? t.g.matrices[t.k + 13] - base : t.y - floor) >= 1.75 ||
+            Math.abs(t.c * cos + t.s * sin) <= 0.998) continue;
+        const normal = a * (t.u - midU) + b * (t.v - midV) - (a ? w : d) / 2;
+        const across = (a ? t.v - midV : t.u - midU) - along;
+        if (Math.abs(normal) < 0.26 && Math.abs(across) < (t.w + p.w * scale) / 2)
+          offset = Math.max(offset, normal + t.d / 2 + 0.018);
+      }
       const u = midU + (a ? a * (w / 2 + offset) : along);
       const v = midV + (b ? b * (d / 2 + offset) : along);
       const q = world(u, v),

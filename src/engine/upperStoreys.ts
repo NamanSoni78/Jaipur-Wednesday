@@ -38,12 +38,30 @@ export function upperStoreys(
           base = m[k + 13];
         // Intermediate ledges are the only reliable floor markers on
         // slopes. Exclude the cap and parapet, and leave doors untouched.
-        if (
-          !blocks ||
-          !blocks
-            .slice(2)
-            .some((b) => b.finish === "ledge" && Math.abs(b.y - base) < 0.02)
-        ) {
+        if (!blocks) {
+          keep.push(i);
+          continue;
+        }
+        const upper = blocks.some(
+          (b, j) =>
+            j >= 2 && b.finish === "ledge" && Math.abs(b.y - base) < 0.02,
+        );
+        // The painted brick boundary kit includes freestanding triangular
+        // corbels. On fitted houses these cut across the entrance. Only
+        // replace the bottom course directly below a verified floor slab.
+        const lower =
+          !upper &&
+          blocks[0]?.finish === "core" &&
+          /^walls_gates\.wall\.(brick_painted|mixed_patch)\./.test(
+            g.recipeId,
+          ) &&
+          blocks.some(
+            (b, j) =>
+              j >= 2 &&
+              b.finish === "ledge" &&
+              Math.abs(b.y - base - m[k + 5] * size[1]) < 0.02,
+          );
+        if (!upper && !lower) {
           keep.push(i);
           continue;
         }
@@ -70,9 +88,12 @@ export function upperStoreys(
           h,
           d,
           stone: false,
-          finish: "bay",
+          finish: lower ? "dado" : "bay",
           palette: id % 4,
         });
+        // The shallow ground-floor band is shaded on the face. Keep
+        // the original depth and avoid a second box behind each door.
+        if (lower) continue;
         // Chajja anchored into the wall above the arched light. Keep
         // the projection inside the existing roof overhang.
         const offset = Math.sign(side) * (d / 2 + 0.045);

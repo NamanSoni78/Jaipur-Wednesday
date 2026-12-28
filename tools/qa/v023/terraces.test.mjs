@@ -109,3 +109,13 @@ test("rotation and translation preserve the fitted dimensions", () => {
   assert.equal(rotated.boxes[0].w, local.boxes[0].w);
   assert.ok(Math.abs(g[6].matrices[12] - 147.158) < 0.001);
 });
+
+test("a doorway spanning a joint clears both panel faces",()=>{
+  const g=kit();
+  g[0]=piece(wall,-1.56,0,1.99);
+  g[1]=piece(wall,-1.56,2,1.99);
+  g.push(piece(wall,1.56,0,2.01));
+  const {stats}=solve(g);
+  assert.equal(stats.doors,1);
+  assert.ok(Math.abs(g[6].matrices[14]-(2.01+.14+.018))<1e-5);
+});

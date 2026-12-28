@@ -55,7 +55,7 @@ function checkSteps(chunk) {
     });
   }
 }
-const report={doors:0,eligible:0,thresholds:0,before:[],after:[]};
+const report={panels:0,doors:0,eligible:0,thresholds:0,before:[],after:[]};
 function scan(chunk,rows){
   for(const layer of chunk.layers)for(const g of layer.groups){
     if(!g.recipeId.startsWith("doors."))continue;
@@ -103,14 +103,18 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
     const walls = [];
     const view = upperStoreys(chunk, recipes, walls);
     const bays = chunk.totalPlacements - view.totalPlacements;
-    assert.equal(walls.length, bays*2);
-    for (let i=0; i<walls.length; i+=2) {
-      const bay=walls[i], shade=walls[i+1];
+    const panels=walls.filter(b=>b.finish==="dado");
+    report.panels+=panels.length;
+    for(const panel of panels)assert.ok(panel.w>=2 && panel.h>=2.2 && panel.d>0);
+    const upper=walls.filter(b=>b.finish!=="dado");
+    assert.equal(upper.length,(bays-panels.length)*2);
+    for (let i=0; i<upper.length; i+=2) {
+      const bay=upper[i], shade=upper[i+1];
       assert.equal(bay.finish,"bay");
       assert.equal(shade.finish,"ledge");
       assert.ok(Math.hypot(bay.x-shade.x,bay.z-shade.z) < (bay.d+shade.d)/2);
     }
-    stats.bays += bays;
+    stats.bays += bays-panels.length;
   }
   for (const k of Object.keys(totals)) totals[k] += stats[k];
 }
@@ -129,6 +133,8 @@ if(process.argv.includes("--thresholds")){
       minHeightMetres:Math.min(...doors.map(d=>d.height))
     };
   }
+  assert.equal(report.after.edgeBuriedOver16cm,0);
+  assert.ok(report.panels>0);
   assert.ok(report.after.minHeightMetres>1.749);
   assert.ok(report.after.centreBuriedOver16cm<report.before.centreBuriedOver16cm);
   assert.equal(steps.unsupported,0);

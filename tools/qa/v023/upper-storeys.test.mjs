@@ -69,3 +69,19 @@ test("deep setbacks require a third aligned course and centered entrance",()=>{
   frame.matrices[14]=0;
   assert.equal(seatEntrances(chunk,recipes,()=>0),1);
 });
+
+test("a painted boundary panel under a verified slab becomes solid plaster with a shallow stone course",()=>{
+  const {chunk,panel}=fixture();
+  panel.recipeId=wall.replace("brick_red","brick_painted");
+  const catalog=new Map([[panel.recipeId,recipes.get(wall)]]);
+  const blocks=[{x:0,z:0,finish:"core"},{y:4.4,finish:"ledge"}];
+  chunk.terraces=new Map([[1,blocks]]);
+  assert.equal(upperStoreys(chunk,catalog,[]),chunk);
+  blocks.push({y:2.2,finish:"ledge"});
+  const walls=[];
+  const view=upperStoreys(chunk,catalog,walls);
+  assert.deepEqual(walls.map(b=>b.finish),["bay","ledge","dado"]);
+  assert.equal(walls[2].d,recipes.get(wall).bbox[2]);
+  assert.equal(view.totalPlacements,1);
+  assert.equal(chunk.totalPlacements,3);
+});

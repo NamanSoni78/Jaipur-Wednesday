@@ -102,3 +102,21 @@ test("a downhill approach fits the last riser to grade and keeps the foundation 
   const drop=last-grade(end.x+end.d/2,end.z);
   assert.ok(drop>.069 && drop<.171);
 });
+
+test("only unowned projecting windows obstructing a portal move to a matching upper panel",()=>{
+  for (const [owner,wallId,expected] of [[0,1,true],[0,2,false],[3,1,false]]) {
+    const {chunk,matrices}=fixture();
+    const arch="stairs_balconies.jharokhas.test",wall="walls_gates.wall.test";
+    const catalog=new Map([...recipes,[arch,{bbox:[1.8,2.3,.76]}],[wall,{bbox:[3,2.6,.28]}]]);
+    const group=(recipeId,id,x,y)=>{
+      const m=matrices.slice();
+      m[12]=x; m[13]=y;
+      return {recipeId,count:1,sources:[id],matrices:m,reach:1};
+    };
+    const bay=group(arch,owner,12.8,0);
+    chunk.layers[0].groups.push(bay,group(wall,wallId,11.84,2.5));
+    fitThresholds(chunk,catalog,()=>0);
+    assert.ok(Math.abs(bay.matrices[13]-(expected?2.57:0))<.001);
+    assert.equal(bay.reach>3,expected);
+  }
+});

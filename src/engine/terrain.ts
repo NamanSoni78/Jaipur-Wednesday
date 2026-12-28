@@ -122,6 +122,10 @@ export class TerrainSystem {
           .replace(
             "#include <color_fragment>",
             `#include <color_fragment>
+        // Blue is reserved for solid entrance panels. Swap channels
+        // back to warm limewash before applying the ordinary lighting.
+        bool solidPanel=diffuseColor.b>diffuseColor.r;
+        if(solidPanel) diffuseColor.rgb=diffuseColor.bgr;
         vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
         vec2 q=abs(fract(bay)-.5);
         float aa=clamp(length(fwidth(bay)),.003,.14);
@@ -132,7 +136,7 @@ export class TerrainSystem {
         float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
         float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
         float upright=step(1.4,wallSize.y)*step(.7,wallSize.x);
-        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
+        float opening=solidPanel ? 0. : (1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
         float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
         float band=smoothstep(.455-aa,.49,q.y);
         vec2 renderUv=vec2(wallPos.x+wallPos.z,wallPos.y);
@@ -141,7 +145,7 @@ export class TerrainSystem {
         diffuseColor.rgb*=.68+.21*grain+.15*wallLocal.y;
         float streaks=texture2D(uPlasterGrain,renderUv*vec2(.83,.066)).g;
         diffuseColor.rgb*=1.-.23*max(0.,streaks-.42)*smoothstep(.13,.5,q.y);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
+        if(!solidPanel) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
         if (wallLocal.z>.5 && upright>.5) {
           // Limewash, a sill and a short shadow below the projecting string course.
           float course=fract(bay.y);
@@ -150,7 +154,27 @@ export class TerrainSystem {
                      (1.-smoothstep(.24,.26+aa,q.x));
           vec3 wash=mix(vec3(.87,.69,.57),vec3(1.12,1.09,1.04),terrace.z);
           diffuseColor.rgb*=wash*(1.-.33*shade);
-          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.51,.33),sill*.85);
+          if(solidPanel) {
+            vec2 p=wallLocal.xy*wallSize;
+            vec2 edge=min(p,wallSize-p);
+            float filterSize=clamp(aa*.95,.002,.12);
+            float border=min(edge.x-.13,min(p.y-.49,edge.y-.24));
+            float keyline=abs(abs(border)-.028);
+            float ink=1.-smoothstep(.006,.011+filterSize,keyline);
+            float fade=1.-smoothstep(.015,.082,filterSize);
+            diffuseColor.rgb*=.66+.34*smoothstep(.22,.65,p.y);
+            diffuseColor.rgb*=1.-.24*(1.-smoothstep(.0,.13,edge.x));
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.92,.69,.41),ink*.86*fade);
+            float dado=1.-smoothstep(.047,.061+filterSize,abs(p.y-.29));
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.41,.23)*(.85+.18*grain),dado);
+            diffuseColor.rgb*=1.-.26*(1.-smoothstep(.005,.024+filterSize,abs(p.y-.226)));
+            // Scalloped frieze along the head of the panel.
+            float petals=floor(wallSize.x/.26+.5);
+            vec2 bud=vec2(fract(wallLocal.x*petals)-.5,(edge.y-.08)*4.);
+            float arc=abs(length(vec2(bud.x,max(bud.y,0.)))-.36);
+            float motif=1.-smoothstep(.023,.045+filterSize*3.,arc);
+            if(wallLocal.y>.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.99,.78,.53),motif*.78*fade);
+          } else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.51,.33),sill*.85);
         }
         if(wallSize.y<.24 && wallLocal.y>.999){
           vec2 uv=terrace.xy*vec2(1.66,2.5);
@@ -370,6 +394,11 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
+          if (finish === "dado") {
+            tint.set(limewash[palette ?? 0]);
+            batch.setColorAt(i, tint.setRGB(tint.b, tint.g, tint.r));
+            return;
+          }
           batch.setColorAt(i, tint.set(finish === "step" ? (palette ? 0xd9b28e : 0x926650) : finish === "bay" ? limewash[palette ?? 0] : finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
         for (const b of walls) if (b.finish === "core") {
