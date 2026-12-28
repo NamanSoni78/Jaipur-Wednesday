@@ -101,3 +101,20 @@ test("a fitted corner retains full vertical support and freestanding striped pos
   assert.deepEqual([...view.layers[0].groups[0].sources],[2]);
   assert.equal(panel.count,2);
 });
+
+test("lime and peeling infill keep their support, door and palette family",()=>{
+  for(const kind of ["lime_white","pink_peeling"]){
+    const {chunk,panel,frame}=fixture();
+    panel.recipeId=wall.replace("brick_red",kind);
+    const catalog=new Map([[panel.recipeId,recipes.get(wall)]]);
+    chunk.terraces=new Map([[1,[{x:0,z:0,finish:"core"},{y:4.4,finish:"ledge"},{y:2.2,finish:"ledge"}]]]);
+    const walls=[];
+    const view=upperStoreys(chunk,catalog,walls);
+    assert.equal(view.layers[0].groups[0],frame);
+    const base=walls.find(w=>w.finish==="dado");
+    assert.equal(base.palette>=4,kind==="lime_white");
+    assert.equal(base.y-base.h/2,0);
+    assert.equal(base.d,.3);
+    assert.equal(walls.filter(w=>w.finish==="bay").length,1);
+  }
+});

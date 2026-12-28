@@ -162,7 +162,9 @@ function corridors(options) {
       bedroom:[159.06,332.6,1.55,261.6,-7],
     }).map(([name,pose])=>[name,{
       ...(name==="salon"?{approach:[157.63,345.8,1.56,358,-7]}:{}),
-      outside:pose,inside:pose,seat:pose,stand:pose,return:pose
+      outside:pose,inside:pose,
+      ...(process.env.READING && name==="study" ? {reading:pose,unlit:pose} : {}),
+      seat:pose,stand:pose,return:pose
     }])) : {}),
     ...(process.env.STEP ? { doorstep: { west: [128.82,216.62,1.55,121,-34] } } : {}),
     // Independent streaming anchors for sites up to 870 m apart.

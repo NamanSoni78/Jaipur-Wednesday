@@ -9,12 +9,14 @@ export function sittingRoom() {
   const material = new T.MeshLambertMaterial();
   const rugBlue = { value: new T.Color() };
   const layout = { value: 0 };
+  const reading = { value: 0 };
   const sun = { value: 1 };
   // Room-space grain and analytical occlusion for this fixed layout.
   // Reuse the Lambert pass, including on low tiers without screen-space AO.
   material.onBeforeCompile = (shader) => {
     shader.uniforms.rugBlue = rugBlue;
     shader.uniforms.layoutId = layout;
+    shader.uniforms.readingLamp = reading;
     shader.uniforms.roomSun = sun;
     shader.vertexShader =
       "varying vec3 roomPos; flat varying float decor; varying vec2 motif;\n" +
@@ -31,6 +33,9 @@ export function sittingRoom() {
       if(normal.y>.99 && abs(size.x-6.4)<.001 && abs(size.z-7.2)<.001) decor=2.;
       if(abs(normal.x)>.99 && abs(size.y-1.19)<.001 && abs(size.z-1.54)<.001) decor=3.;
       if(abs(size.x-.24)<.001 && abs(size.y-.54)<.001 && abs(size.z-.51)<.001) decor=4.;
+      // Exposed binding faces only. Side covers keep the base dye.
+      if(normal.x<-.99 && abs(size.x-.30)<.001 && abs(size.z-.118)<.001) decor=5.;
+      if(abs(size.x-.47)<.001 && abs(size.y-.27)<.001 && abs(size.z-.47)<.001) decor=6.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -38,7 +43,7 @@ export function sittingRoom() {
       `
       varying vec3 roomPos; flat varying float decor; varying vec2 motif;
       uniform vec3 rugBlue;
-      uniform float roomSun,layoutId;
+      uniform float roomSun,layoutId,readingLamp;
       float fibre(vec2 p){
         vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
         q+=dot(q,q.yzx+33.33);
@@ -48,9 +53,10 @@ export function sittingRoom() {
         return 1.-smoothstep(0.,softness,length(max(abs(p)-extent,0.)));
       }
     ` +
-      shader.fragmentShader.replace(
-        "#include <color_fragment>",
-        `
+      shader.fragmentShader
+        .replace(
+          "#include <color_fragment>",
+          `
       #include <color_fragment>
       vec3 p=roomPos;
       // Block print on the continuous inner rug. Marker is per instance,
@@ -111,6 +117,27 @@ export function sittingRoom() {
         diffuseColor.rgb*=.68+.32*smoothstep(.0,.13,.5-max(uv.x,uv.y));
         diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.78*(1.-smoothstep(.007,.011+aa,ink)));
       }
+      if(decor==5.){
+        vec2 uv=abs(motif);
+        float aa=clamp(fwidth(motif.y),.002,.08);
+        float ribs=min(abs(uv.y-.38),abs(uv.y-.32));
+        float gild=1.-smoothstep(.009,.014+aa,ribs);
+        float inset=1.-smoothstep(.21,.28,uv.x);
+        float plate=inset*(1.-smoothstep(.08,.1+aa,abs(motif.y-.122)));
+        vec3 leather=diffuseColor.rgb*(.52+.6*(1.-smoothstep(.14,.49,uv.x)));
+        leather*=.67+.33*smoothstep(-.5,-.24,motif.y);
+        diffuseColor.rgb=mix(leather,vec3(.89,.49,.135),.81*max(gild,plate));
+      }
+      if(layoutId==1. && p.x>2.62 && p.x<3.14 && p.z>-2.55 && p.z<1.66){
+        float shelf=fract((p.y-.29)/.495);
+        float shade=smoothstep(.63,1.,shelf);
+        diffuseColor.rgb*=1.-.45*shade-.16*smoothstep(2.65,2.97,p.x);
+      }
+      if(layoutId==1. && p.y>.61 && p.y<.84 && abs(p.x)<1.01 && abs(p.z+.67)<.48){
+        float grain=sin(p.z*164.+sin(p.x*9.)*.7+sin(p.z*31.)*1.9);
+        float foot=smoothstep(.125,.188,length(p.xz-vec2(-.72,-.84)));
+        diffuseColor.rgb*=(.94+.075*grain)*(.36+.64*foot);
+      }
       vec2 st=vec2(p.x+p.z,p.y+p.z*.73);
       float grain=fibre(floor(st*285.));
       float fleck=fibre(floor(st*89.));
@@ -144,7 +171,26 @@ export function sittingRoom() {
       if(layoutId<.5&&p.y>.53&&p.y<.57)
         diffuseColor.rgb*=.35+.65*smoothstep(.36,.48,length(p.xz-vec2(0.,-.16)));
     `,
-      );
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#include <emissivemap_fragment>
+        if(readingLamp>.5){
+          // The shade is translucent. The cone below it stops at the
+          // desk surface, keeping light off the rug under the table.
+          if(decor==6.){
+            float seam=abs(fract(atan(roomPos.x+.72,roomPos.z+.84)*3.1831)-.5);
+            totalEmissiveRadiance+=vec3(1.55,.61,.14)*(.74+.26*smoothstep(.0,.12,seam));
+          }
+          if(roomPos.y>.831 && roomPos.y<1.21){
+            vec2 delta=roomPos.xz-vec2(-.72,-.84);
+            float r=length(delta);
+            float cone=1.-smoothstep(.23,.87,r+.47*(roomPos.y-.84));
+            float base=smoothstep(.125,.17,r);
+            totalEmissiveRadiance+=diffuseColor.rgb*vec3(2.4,1.15,.32)*base*cone;
+          }
+        }`,
+        );
   };
   const shapes = {
     block: new T.BoxGeometry(),
@@ -455,7 +501,6 @@ export function sittingRoom() {
           h,
           0.118,
         );
-        if (k % 3 === 0) part(brass, 2.686, y + 0.112, z, 0.012, 0.022, 0.11);
       }
     }
   }
@@ -590,7 +635,8 @@ export function sittingRoom() {
       }
       return style.plan;
     },
-    light(on: boolean, closed: boolean, night: number) {
+    light(on: boolean, closed: boolean, night: number, desk: boolean) {
+      reading.value = layout.value === 1 && desk ? 1 : 0;
       sun.value = closed ? 0 : 1 - night;
       panes.visible = !closed;
       shutters.visible = closed;

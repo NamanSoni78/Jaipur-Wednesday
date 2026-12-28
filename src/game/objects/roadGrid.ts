@@ -6,7 +6,7 @@ import * as THREE from "three";
  * interpolate authored UVs, flat normals, winding and material ids, including
  * mirrored kerbs. Preserve non-quad recipes verbatim.
  */
-export function roadGrid(g: THREE.BufferGeometry, lod: number): THREE.BufferGeometry {
+export function roadGrid(g: THREE.BufferGeometry, lod: number, splitLane = false): THREE.BufferGeometry {
   if (lod === 2 || g.userData.roadGrid) return g;
   const idx = g.index?.array;
   if (!idx || idx.length % 6 || idx.length > 3600) return g;
@@ -24,6 +24,9 @@ export function roadGrid(g: THREE.BufferGeometry, lod: number): THREE.BufferGeom
     // tessellating hidden area. Share top and side edge step counts.
     if (normal[3 * a + 1] < -0.5) return 1;
     const m = Math.hypot(src[3 * b] - src[3 * a], src[3 * b + 2] - src[3 * a + 2]);
+    // Four bends use this shared 10 m recipe. Match the longitudinal
+    // knots on kerb, line and deck without subdividing across the lane.
+    if (splitLane && Math.abs(src[3*b+2]-src[3*a+2])>9.9) return lod===0 ? 8 : 4;
     return Math.min(14, Math.max(1, Math.ceil(m / (lod === 0 ? 2.6 : 5.2))));
   };
   for (let i = 0; i < idx.length; i += 6) {

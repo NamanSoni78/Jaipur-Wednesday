@@ -48,14 +48,18 @@ vec3 terrainTile(vec2 tile, vec2 q) { return vec3(.39,.34,.27); }
 // replacement slabs. Fade the joint lines once smaller than a pixel.
 vec3 paving(vec2 p, vec3 aggregate, float detail) {
   vec2 tile=mat2(.959,.283,-.283,.959)*p/vec2(.76,.42);
+  // Derivatives across a staggered seam include a half-tile jump.
+  // Sample the continuous grid first so joints survive oblique views.
+  vec2 footprint=max(fwidth(tile),vec2(.001));
   tile.x+=mod(floor(tile.y),2.)*.5;
   float grain=jwHash(floor(tile));
   vec2 dist=abs(fract(tile)-.5);
-  vec2 footprint=max(fwidth(tile),vec2(.001));
   vec2 rim=smoothstep(vec2(.481)-footprint*.42,vec2(.495)+footprint*.42,dist);
   float joint=max(rim.x,rim.y)*(1.-smoothstep(.08,.65,max(footprint.x,footprint.y)));
   vec3 stone=mix(vec3(.26,.258,.241),vec3(.395,.306,.239),grain*detail);
-  return stone*(.78+aggregate*.62)*(1.-joint*.34);
+  float relief=1.-smoothstep(.05,.29,max(footprint.x,footprint.y));
+  float edge=smoothstep(.42,.49,dist.y)*sign(fract(tile.y)-.5);
+  return stone*(.78+aggregate*.62)*(1.-joint*.51+.12*edge*relief);
 }
 `;
 
@@ -105,7 +109,9 @@ terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder);
 // footway with a sandstone border and a darker run-off band at its lip.
 float margin = -roadMetres + .06*(grit-.5);
 float border = (1.-smoothstep(.08,.18,abs(margin-1.76)))*urban;
+float edging=1.-smoothstep(.02,.066,abs(abs(margin-1.76)-.17));
 terrain=mix(terrain,paved*vec3(.87,.51,.39),border*.83);
+terrain*=1.-.27*edging*urban*nearField;
 terrain*=1.-.29*shoulder*(1.-smoothstep(.13,.42,margin))*(1.-asphalt);
 terrain*=.70 + .32*broad + .19*grit*nearField;
 terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);

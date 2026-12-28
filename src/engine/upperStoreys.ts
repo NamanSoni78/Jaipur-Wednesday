@@ -89,7 +89,7 @@ export function upperStoreys(
         const lower =
           !upper &&
           blocks[0]?.finish === "core" &&
-          /^walls_gates\.wall\.(brick_painted|mixed_patch)\./.test(
+          /^walls_gates\.wall\.(brick_painted|mixed_patch|pink_peeling|lime_white)\./.test(
             g.recipeId,
           ) &&
           blocks.some(
@@ -126,7 +126,7 @@ export function upperStoreys(
           d,
           stone: false,
           finish: lower ? "dado" : "bay",
-          palette: id % 4,
+          palette: lower && g.recipeId.includes(".lime_white.") ? 4 + id % 2 : id % 4,
         });
         // The shallow ground-floor band is shaded on the face. Keep
         // the original depth and avoid a second box behind each door.

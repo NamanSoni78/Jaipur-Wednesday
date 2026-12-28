@@ -11,7 +11,10 @@ export function houseVisit(
   const camera = new T.PerspectiveCamera(73, 1, 0.04, 20);
   camera.rotation.order = "YXZ";
   const keys = new Set<string>();
-  const states = new Map<string, { lamp: boolean; closed: boolean }>();
+  const states = new Map<
+    string,
+    { lamp: boolean; closed: boolean; desk: boolean }
+  >();
   const hint = document.createElement("div");
   hint.style.cssText =
     "position:absolute;bottom:14%;left:50%;transform:translateX(-50%);padding:10px 16px;background:#211912e6;color:#ffe6ba;font:600 14px system-ui;pointer-events:none;z-index:6;border-radius:5px;text-align:center";
@@ -31,6 +34,7 @@ export function houseVisit(
   function updateHint() {
     const message = active
       ? (seated ? "R · Stand" : "WASD · Walk  /  R · Sit") +
+        (plan === "study" ? "  /  T · Desk lamp" : "") +
         "  /  L · Lamp  /  B · Shutters  /  G · Leave"
       : door
         ? "G · Enter home"
@@ -63,7 +67,7 @@ export function houseVisit(
         startedAt = performance.now();
         plan = room.furnish(active);
         if (!states.has(active))
-          states.set(active, { lamp: true, closed: false });
+          states.set(active, { lamp: true, closed: false, desk: false });
         camera.position.set(0, 1.57, 2.82);
         camera.rotation.set(-0.13, 0, 0);
         updateHint();
@@ -89,6 +93,7 @@ export function houseVisit(
     }
     keys.add(e.code);
     const state = states.get(active)!;
+    if (plan === "study" && e.code === "KeyT") state.desk = !state.desk;
     if (e.code === "KeyL") state.lamp = !state.lamp;
     if (e.code === "KeyB") state.closed = !state.closed;
   }
@@ -150,13 +155,15 @@ export function houseVisit(
         room.furnish(next.key);
         // Prepare programs once on approach. Never submit a room draw outdoors.
         renderer.compile(room.scene, camera);
+      } else if (room && target) {
+        room.furnish(target.key);
       }
       updateHint();
     },
     exit,
     render(dt: number, aspect: number, night: number) {
       if (!active || !room) return;
-      const { lamp, closed } = states.get(active)!;
+      const { lamp, closed, desk } = states.get(active)!;
 
       if (camera.aspect !== aspect) {
         refresh.invalidate();
@@ -184,7 +191,7 @@ export function houseVisit(
         )
       )
         return;
-      room.light(lamp, closed, night);
+      room.light(lamp, closed, night, desk);
       renderer.info.reset();
       renderer.setRenderTarget(null);
       renderer.render(room.scene, camera);

@@ -1640,7 +1640,7 @@ export class Part2Loader {
     if (!packed && !("parts" in recipe)) throw Error("Missing geometry " + recipe.id);
     const buckets = packed ?? sourceGeometry(recipe as PlaceableRecipe, lod, base);
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
-      roadGrid(buckets.opaque, lod);
+      roadGrid(buckets.opaque, lod, recipe.id === "roads.seg.2l_7m_10m_dashed");
     }
     // Some catalog LODs replace a complete shophouse with a single blank
     // box. Keep the ring-selected shell and every opening. Reduce only

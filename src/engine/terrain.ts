@@ -126,116 +126,145 @@ export class TerrainSystem {
         // back to warm limewash before applying the ordinary lighting.
         bool solidPanel=diffuseColor.b>diffuseColor.r;
         if(solidPanel) diffuseColor.rgb=diffuseColor.bgr;
-        vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
-        vec2 q=abs(fract(bay)-.5);
-        float aa=clamp(length(fwidth(bay)),.003,.14);
-        // Stable house-wide lintel profile. Adjacent windows share joinery,
-        // while each opening has its own shutters and occupancy.
-        float spring=mix(.07,.165,smoothstep(.58,.76,terrace.z));
-        float rise=fract(bay.y)-.5;
-        float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
-        float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
-        float upright=step(1.4,wallSize.y)*step(.7,wallSize.x);
-        float opening=solidPanel ? 0. : (1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r)*upright;
-        float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
-        float band=smoothstep(.455-aa,.49,q.y);
-        vec2 renderUv=vec2(wallPos.x+wallPos.z,wallPos.y);
+        bool chuna=solidPanel && diffuseColor.g>.49;
+        vec3 facing=normalize(vNormal*mat3(viewMatrix));
+        float opening=0., grille=0., occupied=0.;
+        // Keep roof, step and ledge faces out of the window lighting
+        // path. Top surfaces use both horizontal axes for grain.
+        vec2 renderUv=wallLocal.z<.5 ? wallPos.xz : vec2(wallPos.x+wallPos.z,wallPos.y);
         vec2 mineral=texture2D(uPlasterGrain,renderUv*.21).rg;
         float grain=clamp(.54*mineral.r+.78*mineral.g-.16,0.,1.);
         diffuseColor.rgb*=.68+.21*grain+.15*wallLocal.y;
-        float streaks=texture2D(uPlasterGrain,renderUv*vec2(.83,.066)).g;
-        diffuseColor.rgb*=1.-.23*max(0.,streaks-.42)*smoothstep(.13,.5,q.y);
-        if(!solidPanel) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band)*upright);
-        if (wallLocal.z>.5 && upright>.5) {
-          // Limewash, a sill and a short shadow below the projecting string course.
-          float course=fract(bay.y);
-          float shade=1.-smoothstep(.0,.09+aa,.96-min(course,.96));
-          float sill=(1.-smoothstep(.014,.018+aa,abs(course-.202)))*
-                     (1.-smoothstep(.24,.26+aa,q.x));
-          vec3 wash=mix(vec3(.87,.69,.57),vec3(1.12,1.09,1.04),terrace.z);
-          diffuseColor.rgb*=wash*(1.-.33*shade);
-          if(solidPanel) {
-            vec2 p=wallLocal.xy*wallSize;
-            vec2 edge=min(p,wallSize-p);
-            float filterSize=clamp(aa*.95,.002,.12);
-            float border=min(edge.x-.13,min(p.y-.49,edge.y-.24));
-            float keyline=abs(abs(border)-.028);
-            float ink=1.-smoothstep(.006,.011+filterSize,keyline);
-            float fade=1.-smoothstep(.015,.082,filterSize);
-            diffuseColor.rgb*=.66+.34*smoothstep(.22,.65,p.y);
-            diffuseColor.rgb*=1.-.24*(1.-smoothstep(.0,.13,edge.x));
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.92,.69,.41),ink*.86*fade);
-            float dado=1.-smoothstep(.047,.061+filterSize,abs(p.y-.29));
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.41,.23)*(.85+.18*grain),dado);
-            diffuseColor.rgb*=1.-.26*(1.-smoothstep(.005,.024+filterSize,abs(p.y-.226)));
-            // Scalloped frieze along the head of the panel.
-            float petals=floor(wallSize.x/.26+.5);
-            vec2 bud=vec2(fract(wallLocal.x*petals)-.5,(edge.y-.08)*4.);
-            float arc=abs(length(vec2(bud.x,max(bud.y,0.)))-.36);
-            float motif=1.-smoothstep(.023,.045+filterSize*3.,arc);
-            if(wallLocal.y>.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.99,.78,.53),motif*.78*fade);
-          } else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.51,.33),sill*.85);
-        }
-        if(wallSize.y<.24 && wallLocal.y>.999){
+        if(wallSize.y<.24 && wallLocal.y>.999 && wallLocal.z<.5){
           vec2 uv=terrace.xy*vec2(1.66,2.5);
+          vec2 filterWidth=clamp(fwidth(uv),.002,.3);
           uv.x+=.5*mod(floor(uv.y),2.);
           vec2 joints=abs(fract(uv)-.5);
-          vec2 filterWidth=clamp(fwidth(uv),.002,.3);
           vec2 line=smoothstep(.483-filterWidth,.495+filterWidth,joints);
           float tile=fract(dot(floor(uv),vec2(.473,.723)));
           vec2 rim=terraceSpan*.5-abs(terrace.xy);
           float border=min(rim.x,rim.y);
           vec3 fired=mix(vec3(.22,.092,.051),vec3(.51,.39,.29),terrace.z);
-          fired*=.83+.18*tile+.08*grain;
-          fired*=1.-.34*max(line.x,line.y);
+          fired*=.80+.21*tile+.13*grain;
+          fired*=1.-.39*max(line.x,line.y);
+          // Terracotta diamonds and paired lime borders on full roof
+          // slabs. Keep narrow treads, sills and cornices plain.
+          if(min(terraceSpan.x,terraceSpan.y)>1.8 && abs(wallSize.y-.2)<.002){
+            // Anchor the repeat at both corners to prevent half diamonds.
+            float span=rim.x<rim.y ? terraceSpan.y : terraceSpan.x;
+            float along=rim.x<rim.y ? rim.y : rim.x;
+            float count=max(1.,floor((span-.67)/.31+.5));
+            float pixel=clamp(max(filterWidth.x,filterWidth.y)*.46,.002,.075);
+            float band=1.-smoothstep(.094,.1+pixel,abs(border-.335));
+            float diamond=abs(fract((along-.335)*count/(span-.67))-.5)*.25+abs(border-.335);
+            float ink=1.-smoothstep(.063-pixel,.068+pixel,diamond);
+            float stripe=1.-smoothstep(.009,.015+pixel,abs(abs(border-.335)-.136));
+            vec3 clay=mix(vec3(.24,.068,.033),vec3(.79,.6,.39),ink);
+            fired=mix(fired,clay*(.81+.25*grain),band*.87);
+            fired=mix(fired,vec3(.81,.62,.39),stripe*.88);
+            fired*=.84+.22*mineral.g;
+          }
           fired*=.6+.4*smoothstep(.12,.55,border);
           diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
+        } else if(wallLocal.z>.5 && wallSize.y>=1.4 && wallSize.x>=.7){
+          vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
+          vec2 q=abs(fract(bay)-.5);
+          float aa=clamp(length(fwidth(bay)),.003,.14);
+          // Stable house-wide lintel profile. Adjacent windows share joinery,
+          // while each opening has its own shutters and occupancy.
+          float spring=mix(.07,.165,smoothstep(.58,.76,terrace.z));
+          float rise=fract(bay.y)-.5;
+          float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
+          float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
+          opening=solidPanel ? 0. : (1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r);
+          float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
+          float band=smoothstep(.455-aa,.49,q.y);
+          float streaks=texture2D(uPlasterGrain,renderUv*vec2(.83,.066)).g;
+          diffuseColor.rgb*=1.-.23*max(0.,streaks-.42)*smoothstep(.13,.5,q.y);
+          if(!solidPanel) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band));
+          {
+            // Limewash, a sill and a short shadow below the projecting string course.
+            float course=fract(bay.y);
+            float shade=1.-smoothstep(.0,.09+aa,.96-min(course,.96));
+            float sill=(1.-smoothstep(.014,.018+aa,abs(course-.202)))*
+                       (1.-smoothstep(.24,.26+aa,q.x));
+            vec3 wash=mix(vec3(.87,.69,.57),vec3(1.12,1.09,1.04),terrace.z);
+            diffuseColor.rgb*=wash*(1.-.33*shade);
+            if(solidPanel) {
+              vec2 p=wallLocal.xy*wallSize;
+              vec2 edge=min(p,wallSize-p);
+              float filterSize=clamp(aa*.95,.002,.12);
+              float border=min(edge.x-.13,min(p.y-.49,edge.y-.24));
+              float keyline=abs(abs(border)-.028);
+              float ink=1.-smoothstep(.006,.011+filterSize,keyline);
+              float fade=1.-smoothstep(.015,.082,filterSize);
+              diffuseColor.rgb*=.66+.34*smoothstep(.22,.65,p.y);
+              diffuseColor.rgb*=1.-.24*(1.-smoothstep(.0,.13,edge.x));
+              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.92,.69,.41),ink*.86*fade);
+              // A narrow painted rosette band below the string course.
+              // Limewash compound panels used to depict a false entrance.
+              if(chuna){
+                vec2 centre=vec2(fract(wallLocal.x*6.)-.5,(edge.y-.39)*2.);
+                float radius=abs(centre.x)+abs(centre.y);
+                float lozenge=1.-smoothstep(.021,.04+filterSize,abs(radius-.19));
+                diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.29,.104,.05),lozenge*fade*step(.5,wallLocal.y));
+              }
+              float dado=1.-smoothstep(.047,.061+filterSize,abs(p.y-.29));
+              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.41,.23)*(.85+.18*grain),dado);
+              diffuseColor.rgb*=1.-.26*(1.-smoothstep(.005,.024+filterSize,abs(p.y-.226)));
+              // Scalloped frieze along the head of the panel.
+              float petals=floor(wallSize.x/.26+.5);
+              vec2 bud=vec2(fract(wallLocal.x*petals)-.5,(edge.y-.08)*4.);
+              float arc=abs(length(vec2(bud.x,max(bud.y,0.)))-.36);
+              float motif=1.-smoothstep(.023,.045+filterSize*3.,arc);
+              if(wallLocal.y>.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.99,.78,.53),motif*.78*fade);
+            } else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.51,.33),sill*.85);
+          }
+          // A recessed arch reveals a different part of its jamb at a
+          // glancing angle. Divide the glazed area with a transom and grille.
+
+          if(opening>.001){
+          vec3 eye=normalize(cameraPosition-wallPos);
+          vec3 tangent=cross(vec3(0.,1.,0.),facing);
+          vec2 ray=vec2(dot(eye,tangent),eye.y)/max(.3,dot(eye,facing));
+          vec2 glass=fract(bay)-.5-ray*.046;
+          float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-spring,0.)))-.21));
+          float inside=1.-smoothstep(-aa,aa,reveal);
+          float bars=min(abs(glass.x),abs(glass.y-.075));
+          if(room>.38) bars=min(bars,min(abs(abs(glass.x)-.11),abs(glass.y+.095)));
+          float lattice=smoothstep(.006,.011+aa,bars);
+          vec3 pane=mix(vec3(.023,.035,.048),vec3(.10,.17,.22),smoothstep(-.2,.28,-eye.y));
+          float floorGlow=smoothstep(-.12,.24,glass.y);
+          pane*=mix(.28,1.18,floorGlow)*(.82+.28*room)*(1.-.7*uNight.x);
+          pane+=vec3(.09,.115,.14)*pow(1.-clamp(dot(eye,facing),0.,1.),3.)*(1.-uNight.x);
+          diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
+          // Patterned lower shutters and projecting lintel shadows.
+          // Leave the crown open to reflect the sky above each screen.
+          float shutterTop=mix(-.22,.117,step(.49,room));
+          float closed=1.-smoothstep(shutterTop-aa,shutterTop+aa,glass.y);
+          if(room<.18) closed=1.;
+          float slats=1.-smoothstep(.045,.13+aa*8.,abs(fract(glass.y*12.)-.5));
+          vec3 wood=mix(vec3(.037,.105,.092),vec3(.18,.064,.029),terrace.z);
+          float join=min(abs(glass.x),abs(abs(glass.x)-.19));
+          float rail=min(abs(glass.y+.233),abs(glass.y-shutterTop+.016));
+          float trimEdge=1.-smoothstep(.008,.012+aa,min(join,rail));
+          wood*=1.-.51*slats*(1.-smoothstep(.018,.06,aa));
+          wood=mix(wood,vec3(.20,.112,.05),trimEdge*.85);
+          float knob=length(vec2(abs(glass.x)-.029,glass.y+.128));
+          wood=mix(wood,vec3(.98,.61,.19),1.-smoothstep(.005,.009+aa,knob));
+          diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
+          grille=inside*lattice*(1.-closed);
+          }
+          if(!solidPanel){
+            float lip=fract(bay.y)-.202;
+            float below=(1.-smoothstep(.0,.069,-lip))*step(lip,0.);
+            float span=1.-smoothstep(.229,.274,q.x);
+            float cornice=1.-smoothstep(.0,.102,abs(fract(bay.y)-.913));
+            diffuseColor.rgb*=1.-.32*below*span-.29*cornice;
+          }
+          occupied=room;
         }
-        // A recessed arch reveals a different part of its jamb at a
-        // glancing angle. Divide the glazed area with a transom and grille.
-        vec3 facing=normalize(vNormal*mat3(viewMatrix));
-        float grille=0.;
-        if(opening>.001){
-        vec3 eye=normalize(cameraPosition-wallPos);
-        vec3 tangent=cross(vec3(0.,1.,0.),facing);
-        vec2 ray=vec2(dot(eye,tangent),eye.y)/max(.3,dot(eye,facing));
-        vec2 glass=fract(bay)-.5-ray*.046;
-        float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-spring,0.)))-.21));
-        float inside=1.-smoothstep(-aa,aa,reveal);
-        float bars=min(abs(glass.x),abs(glass.y-.075));
-        if(room>.38) bars=min(bars,min(abs(abs(glass.x)-.11),abs(glass.y+.095)));
-        float lattice=smoothstep(.006,.011+aa,bars);
-        vec3 pane=mix(vec3(.023,.035,.048),vec3(.10,.17,.22),smoothstep(-.2,.28,-eye.y));
-        float floorGlow=smoothstep(-.12,.24,glass.y);
-        pane*=mix(.28,1.18,floorGlow)*(.82+.28*room)*(1.-.7*uNight.x);
-        pane+=vec3(.09,.115,.14)*pow(1.-clamp(dot(eye,facing),0.,1.),3.)*(1.-uNight.x);
-        diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
-        // Patterned lower shutters and projecting lintel shadows.
-        // Leave the crown open to reflect the sky above each screen.
-        float shutterTop=mix(-.22,.117,step(.49,room));
-        float closed=1.-smoothstep(shutterTop-aa,shutterTop+aa,glass.y);
-        if(room<.18) closed=1.;
-        float slats=1.-smoothstep(.045,.13+aa*8.,abs(fract(glass.y*12.)-.5));
-        vec3 wood=mix(vec3(.037,.105,.092),vec3(.18,.064,.029),terrace.z);
-        float join=min(abs(glass.x),abs(abs(glass.x)-.19));
-        float rail=min(abs(glass.y+.233),abs(glass.y-shutterTop+.016));
-        float trimEdge=1.-smoothstep(.008,.012+aa,min(join,rail));
-        wood*=1.-.51*slats*(1.-smoothstep(.018,.06,aa));
-        wood=mix(wood,vec3(.20,.112,.05),trimEdge*.85);
-        float knob=length(vec2(abs(glass.x)-.029,glass.y+.128));
-        wood=mix(wood,vec3(.98,.61,.19),1.-smoothstep(.005,.009+aa,knob));
-        diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
-        grille=inside*lattice*(1.-closed);
-        }
-        if(!solidPanel && upright>.5 && wallLocal.z>.5){
-          float lip=fract(bay.y)-.202;
-          float below=(1.-smoothstep(.0,.069,-lip))*step(lip,0.);
-          float span=1.-smoothstep(.229,.274,q.x);
-          float cornice=1.-smoothstep(.0,.102,abs(fract(bay.y)-.913));
-          diffuseColor.rgb*=1.-.32*below*span-.29*cornice;
-        }
-        diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);
-        float occupied=room;`,
+        diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);`,
           )
           .replace(
             "#include <emissivemap_fragment>",
@@ -407,7 +436,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         }
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
-        const limewash = [0xd59972, 0xcb8368, 0xe4b386, 0xc87e59];
+        const limewash = [0xd59972, 0xcb8368, 0xe4b386, 0xc87e59, 0xe3c7a0, 0xeacba4];
         walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
