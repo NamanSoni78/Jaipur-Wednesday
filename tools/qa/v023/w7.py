@@ -286,9 +286,32 @@ def verify():
             cameras={r["pose"]:r["camera"] for r in s}
         else:
             assert all(cameras[r["pose"]]==r["camera"] for r in s)
-    step=[r for r in rows if r["location"]=="doorstep"]
+    step=[r for r in rows if r["location"]=="doorstep" and r["phase"] in ("pre27","iter27")]
     assert len(step)==2 and {r["phase"] for r in step}=={"pre27","iter27"}
     assert step[0]["camera"]==step[1]["camera"] and step[0]["camera"][-1]==-34
+    comparisons = {
+        ("iter28","home","outside"): ("iter25","salon"),
+        ("iter28","home","inside"): ("iter25","salon"),
+        ("iter28","home","shut"): ("iter22","home"),
+        ("iter28","home","dark"): ("iter22","home"),
+        ("iter29","slope","east"): ("iter26","slope"),
+        ("iter29","slope","west"): ("iter26","slope"),
+        ("iter29","doorstep","west"): ("iter27","doorstep"),
+    }
+    def frame(phase,location,pose):
+        result, = [r for r in rows if (r["phase"],r["location"],r["pose"])==(phase,location,pose)]
+        return result
+    for key,source in comparisons.items():
+        new,old=frame(*key),frame(*source,key[2])
+        assert all(new[k]==old[k] for k in ("camera","slot","preset","warmup","ticks"))
+        assert new["draws"]<=old["draws"]*1.05 and new["tris"]<=old["tris"]*1.05
+        if key[1]=="home":
+            h=new["house"]
+            if key[2]=="outside":
+                assert h["warm"] and h["frames"]==0
+            else:
+                assert h["active"]=="c10_10/75" and h["frames"]>0
+                assert new["draws"]<=7 and new["tris"]<=8820
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10

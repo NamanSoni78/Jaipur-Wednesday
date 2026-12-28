@@ -6,6 +6,12 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
+## Steps and shutter lighting
+
+[Map audit, matched frame paths, timing and replay](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/steps.md)
+
+Of 1,564 fitted doors, 77 previously had an edge buried over 16 cm. Three remain. All 72 raised centres over 15 cm have stairs. The worst final drop fell from 29.17 to 16.94 cm after refitting the runs. The open salon fell from 11,052 to 8,784 triangles at seven draws. No room frames outside in the entry probe. The pink wall and cramped alley still need repair. Build and type check passed, v021 15/15 and v023 71/71. Ledger verified 970 PNGs including 446 FAIL and 24 historical calibration frames. No new potato benchmark. Keep draft.
+
 ## Home layouts and hillside fixes
 
 [Controls, frame paths, replay commands and limits](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/rooms.md) · [Previous two passes](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/f58472ef/fleet/reports/part6-w7-report.md#home-visits-and-slopes-at-52182656)
