@@ -290,6 +290,10 @@ def verify():
     assert len(step)==2 and {r["phase"] for r in step}=={"pre27","iter27"}
     assert step[0]["camera"]==step[1]["camera"] and step[0]["camera"][-1]==-34
     comparisons = {
+        ("iter32","bank_north","north"): ("pre31","bank_north"),
+        ("iter32","bank_ridge","ridge"): ("pre31","bank_ridge"),
+        ("iter32","banks","south"): ("pre30","banks"),
+        ("iter32","slope","east"): ("iter29","slope"),
         ("iter28","home","outside"): ("iter25","salon"),
         ("iter28","home","inside"): ("iter25","salon"),
         ("iter28","home","shut"): ("iter22","home"),
@@ -312,6 +316,9 @@ def verify():
             else:
                 assert h["active"]=="c10_10/75" and h["frames"]>0
                 assert new["draws"]<=7 and new["tris"]<=8820
+    trial=frame("iter31","bank_north","north")
+    assert trial["verdict"]=="FAIL" and trial["camera"]==frame("iter32","bank_north","north")["camera"]
+    assert trial["tris"]>frame("pre31","bank_north","north")["tris"]*1.05
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10

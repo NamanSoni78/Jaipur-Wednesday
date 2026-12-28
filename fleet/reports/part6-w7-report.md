@@ -6,11 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Steps and shutter lighting
+## Hillside doors and plaster
 
-[Map audit, matched frame paths, timing and replay](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/steps.md)
+[Frame pairs, map scan and timings](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/banks.md) · [Previous steps and interiors](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/steps.md)
 
-Of 1,564 fitted doors, 77 previously had an edge buried over 16 cm. Three remain. All 72 raised centres over 15 cm have stairs. The worst final drop fell from 29.17 to 16.94 cm after refitting the runs. The open salon fell from 11,052 to 8,784 triangles at seven draws. No room frames outside in the entry probe. The pink wall and cramped alley still need repair. Build and type check passed, v021 15/15 and v023 71/71. Ledger verified 970 PNGs including 446 FAIL and 24 historical calibration frames. No new potato benchmark. Keep draft.
+Three remaining jambs buried over 16 cm fell to zero across 1,564 fitted doors. The 72 raised centres have steps. Full-width seating uncovered the north portal. A projecting window no longer blocks the ridge door. Two boundary-wall styles became 2,146 solid plaster panels. Shader trim reduced the north triangle increase from 5.05% to 2.07%. Three of four software samples slowed. No new potato or hardware timing. The stairs still intersect uphill banks. Build and type check passed, v021 15/15, v023 74/74. Ledger spans 978 PNGs including 450 FAIL and 24 historical calibration frames. Keep draft.
 
 ## Home layouts and hillside fixes
 
