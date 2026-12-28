@@ -60,14 +60,25 @@ export function fitThresholds(
           sill = m[k + 13];
           extra = Math.max(extra, Math.abs(delta));
         }
-        // When no more headroom remains under the lintel, lift the entire
-        // fitted kit and extend its solid foundation down to its old bottom.
-        const lift = centre - sill - 0.04;
-        if (
-          lift > 0.12 &&
-          lift <= 0.25 &&
-          blocks.some((b) => b.finish === "core")
-        ) {
+        // Use the uphill jamb and lip as well as the centre. Move the
+        // entire kit when its lintel leaves no room to shorten the frame.
+        const half = width / 2;
+        const high = Math.max(
+          left,
+          right,
+          grade(-half, 0.14),
+          grade(half, 0.14),
+        );
+        const crossSlope = Math.abs(left - right) > 0.12;
+        const steep = high - sill > 0.145 && crossSlope;
+        const originalLift = centre - sill - 0.04;
+        const lift = steep
+          ? Math.min(0.54, centre + 0.41 - sill, high + 0.016 - sill)
+          : originalLift > 0.12 && originalLift <= 0.25
+            ? originalLift
+            : 0;
+        const fitted = blocks.some((b) => b.finish === "core");
+        if (lift > 0.005 && fitted) {
           lifts.set(id, lift);
           sill += lift;
           for (const b of blocks) {
@@ -77,34 +88,98 @@ export function fitThresholds(
             } else b.y += lift;
           }
         }
-        const depth = Math.min(0.48, box[2] * sz + 0.18);
-        const low = Math.min(
-          centre,
-          left,
-          right,
-          grade(-width / 2, depth / 2),
-          grade(width / 2, depth / 2),
-        );
-        if (sill - low > 0.065) {
-          const bottom = low - 0.12;
-          const top = Math.max(
-            sill + 0.01,
-            Math.min(sill + 0.13, Math.max(left, right, centre) + 0.035),
+        const stepped = steep && fitted && sill - centre > 0.1;
+        if (stepped) {
+          // Solid, independently founded sandstone courses. The uphill
+          // end dies into the bank and the lower end always meets grade.
+          const top = sill + 0.002;
+          // The ground moves with the end of the flight. Fit equal
+          // risers to the actual nosing, including its 9 mm overhang.
+          let count = 1, run = 0.275, rise = 0;
+          let best = Infinity;
+          fit: for (let n = 1; n <= 5; n++) {
+            for (const depth of [0.275, 0.25, 0.3, 0.23]) {
+              const drop = (top - grade(0, n * depth + 0.009)) / n;
+              const error = Math.max(0, drop - 0.17, 0.07 - drop);
+              if (error < best) {
+                best = error;
+                count = n;
+                run = depth;
+                rise = Math.max(0.07, Math.min(0.17, drop));
+                if (!error) break fit;
+              }
+            }
+          }
+          for (let j = 0; j < count; j++) {
+            const front = (j + 1) * run;
+            const back = j === 0 ? -0.16 : j * run;
+            const mid = (front + back) / 2;
+            const tread = top - j * rise;
+            const w = width + 0.22 + j * 0.08;
+            const low =
+              Math.min(
+                tread - 0.08,
+                ...[-w / 2, 0, w / 2].flatMap((u) => [
+                  grade(u, back),
+                  grade(u, front),
+                ]),
+              ) - 0.1;
+            const base = {
+              x: x + nx * mid,
+              z: z + nz * mid,
+              c: nz,
+              s: nx,
+              stone: true,
+              finish: "step" as const,
+            };
+            blocks.push(
+              {
+                ...base,
+                w,
+                h: tread - 0.055 - low,
+                d: front - back,
+                y: (tread - 0.055 + low) / 2,
+              },
+              {
+                ...base,
+                w: w + 0.036,
+                h: 0.055,
+                d: front - back + 0.018,
+                y: tread - 0.0275,
+                palette: 1,
+              },
+            );
+          }
+        } else {
+          const depth = Math.min(0.48, box[2] * sz + 0.18);
+          const low = Math.min(
+            centre,
+            left,
+            right,
+            grade(-width / 2, depth / 2),
+            grade(width / 2, depth / 2),
           );
-          blocks.push({
-            x,
-            y: (top + bottom) / 2,
-            z,
-            w: width + 0.08,
-            h: top - bottom,
-            d: depth,
-            c: nz,
-            s: nx,
-            stone: true,
-            finish: "ledge",
-          });
+          if (sill - low > 0.065) {
+            const bottom = low - 0.12;
+            const top = Math.max(
+              sill + 0.01,
+              Math.min(sill + 0.13, Math.max(left, right, centre) + 0.035),
+            );
+            blocks.push({
+              x,
+              y: (top + bottom) / 2,
+              z,
+              w: width + 0.08,
+              h: top - bottom,
+              d: depth,
+              c: nz,
+              s: nx,
+              stone: true,
+              finish: "ledge",
+            });
+          }
         }
-        if (Math.abs(centre - sill) < 0.24 && h - delta >= 1.74)
+        if ((stepped || Math.abs(centre - sill) < 0.24) && h - delta >= 1.74)
           entries.push({ key: chunk.key + "/" + id, x, y: sill, z, nx, nz });
       }
       if (g.reach !== undefined) g.reach += extra;
@@ -197,6 +272,6 @@ export function blocksEntry(
 
 // FreeCam looks down -Z at heading zero. The door normal points
 // outwards, so the target direction is its negative.
-export function entranceHeading(e:Entrance){
-  return -Math.atan2(e.nx,e.nz)*180/Math.PI;
+export function entranceHeading(e: Entrance) {
+  return (-Math.atan2(e.nx, e.nz) * 180) / Math.PI;
 }

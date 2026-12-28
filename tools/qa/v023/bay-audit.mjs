@@ -16,6 +16,45 @@ const ground = (x,z) => hf.groundMeshHeightAt(x,z);
 const zones = {};
 const totals = {chunks:0, bays:0, doors:0};
 const keys=new Set();
+const steps={entrances:0,treads:0,raisedSupported:0,unsupported:0,maxDrop:0,over20cm:0,buriedLast:0};
+function checkSteps(chunk) {
+  for (const layer of chunk.layers) for (const g of layer.groups) {
+    if(!g.recipeId.startsWith("doors."))continue;
+    g.sources.forEach((id,i)=>{
+      const kit=chunk.terraces?.get(id);
+      if(!kit)return;
+      const blocks=kit.filter(b=>b.finish==="step");
+      const m=g.matrices,k=i*16;
+      const raised=m[k+13]-ground(m[k+12],m[k+14])>.15;
+      if(!blocks.length) {
+        if(raised)steps.unsupported++;
+        return;
+      }
+      assert.equal(blocks.length%2,0);
+      let previous=m[k+13]+.002;
+      for(let j=0;j<blocks.length;j+=2) {
+        const b=blocks[j],cap=blocks[j+1], top=cap.y+cap.h/2;
+        assert.ok(Math.abs(cap.y-cap.h/2-b.y-b.h/2)<.0001);
+        assert.ok(Math.abs(top-previous)<.171);
+        assert.ok(b.y-b.h/2<=ground(b.x,b.z)+.001);
+        for(const u of [-b.w/2,b.w/2])for(const v of [-b.d/2,b.d/2]){
+          assert.ok(b.y-b.h/2<=ground(b.x+b.c*u+b.s*v,b.z-b.s*u+b.c*v)+.001);
+        }
+        assert.ok(cap.w>b.w && cap.d>b.d && cap.x===b.x && cap.z===b.z);
+        if(!j)assert.ok(Math.abs(top-m[k+13])<.004);
+        previous=top;
+      }
+      const last=blocks.at(-1);
+      const drop=previous-ground(last.x+last.s*last.d/2,last.z+last.c*last.d/2);
+      steps.maxDrop=Math.max(steps.maxDrop,drop);
+      if(drop>.20)steps.over20cm++;
+      if(drop<0)steps.buriedLast++;
+      if(raised)steps.raisedSupported++;
+      steps.treads+=blocks.length/2;
+      steps.entrances++;
+    });
+  }
+}
 const report={doors:0,eligible:0,thresholds:0,before:[],after:[]};
 function scan(chunk,rows){
   for(const layer of chunk.layers)for(const g of layer.groups){
@@ -59,6 +98,7 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
       report.eligible+=entries.length;
       report.thresholds+=count()-start;
       scan(chunk,report.after);
+      checkSteps(chunk);
     }
     const walls = [];
     const view = upperStoreys(chunk, recipes, walls);
@@ -91,5 +131,10 @@ if(process.argv.includes("--thresholds")){
   }
   assert.ok(report.after.minHeightMetres>1.749);
   assert.ok(report.after.centreBuriedOver16cm<report.before.centreBuriedOver16cm);
-  console.log(JSON.stringify({chunks:totals.chunks,...report},null,2));
+  assert.equal(steps.unsupported,0);
+  assert.equal(steps.over20cm,0);
+  assert.equal(steps.buriedLast,0);
+  assert.ok(steps.maxDrop<=.171);
+  assert.equal(steps.raisedSupported,report.after.centreRaisedOver15cm);
+  console.log(JSON.stringify({chunks:totals.chunks,steps,...report},null,2));
 }else console.log(JSON.stringify({totals,zones},null,2));

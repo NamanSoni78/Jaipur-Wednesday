@@ -7,25 +7,29 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 export function sittingRoom() {
   const scene = new T.Scene();
   const material = new T.MeshLambertMaterial();
+  const rugBlue = { value: new T.Color() };
   const layout = { value: 0 };
   const sun = { value: 1 };
   // Room-space grain and analytical occlusion for this fixed layout.
   // Reuse the Lambert pass, including on low tiers without screen-space AO.
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.rugBlue = rugBlue;
     shader.uniforms.layoutId = layout;
     shader.uniforms.roomSun = sun;
     shader.vertexShader =
-      "varying vec3 roomPos;\n" +
+      "varying vec3 roomPos; varying float rugFace;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
         `
       #include <begin_vertex>
+      rugFace=normal.y>.99 && abs(instanceMatrix[0].x-3.21)<.001 && abs(instanceMatrix[2].z-4.26)<.001?1.:0.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
     shader.fragmentShader =
       `
-      varying vec3 roomPos;
+      varying vec3 roomPos; varying float rugFace;
+      uniform vec3 rugBlue;
       uniform float roomSun,layoutId;
       float fibre(vec2 p){
         vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
@@ -41,6 +45,23 @@ export function sittingRoom() {
         `
       #include <color_fragment>
       vec3 p=roomPos;
+      // Block print on the continuous inner rug. Marker is per instance,
+      // so adjacent floor slabs and furniture never receive the pattern.
+      if(rugFace>.5){
+        vec2 cell=p.xz/vec2(.44,.45);
+        vec2 index=floor(cell+.5);
+        vec2 uv=abs(cell-index);
+        float diamond=uv.x+uv.y;
+        float aa=clamp(fwidth(diamond)*.52,.004,.09);
+        vec3 dye=mix(vec3(.89,.47,.14),vec3(.78,.25,.069),mod(index.x+index.y,2.));
+        vec3 thread=mix(dye,rugBlue,1.-smoothstep(.26-aa,.26+aa,diamond));
+        float petal=length(uv-vec2(.076,.076));
+        float stitch=min(diamond-.081,petal-.043);
+        thread=mix(thread,vec3(1.,.76,.47),1.-smoothstep(-aa,aa,stitch));
+        float outline=1.-smoothstep(.008,.008+aa,abs(diamond-.447));
+        vec3 field=mix(diffuseColor.rgb,dye,.64*outline);
+        diffuseColor.rgb=mix(field,thread,1.-smoothstep(.376-aa,.376+aa,diamond));
+      }
       vec2 st=vec2(p.x+p.z,p.y+p.z*.73);
       float grain=fibre(floor(st*285.));
       float fleck=fibre(floor(st*89.));
@@ -202,7 +223,51 @@ export function sittingRoom() {
     `,
       );
   };
-  const timber = new T.MeshLambertMaterial({ color: walnut });
+  const timber = new T.MeshLambertMaterial({ color: 0x995137 });
+  // Raised rails and inset slatted fields on each of six leaves.
+  // Keep one instanced draw, including hardware and light at the seams.
+  const shutterLight = { value: 1 };
+  timber.onBeforeCompile = (shader) => {
+    shader.uniforms.shutterLight = shutterLight;
+    shader.vertexShader =
+      "varying vec2 leafUV;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `
+      #include <begin_vertex>
+      leafUV=position.xy+.5;
+    `,
+      );
+    shader.fragmentShader =
+      "varying vec2 leafUV; uniform float shutterLight;\n" +
+      shader.fragmentShader
+        .replace(
+          "#include <color_fragment>",
+          `
+      #include <color_fragment>
+      vec2 a=abs(leafUV-.5);
+      vec2 panel=vec2(a.x,abs(a.y-.25));
+      float lip=min((.402-panel.x)*.586,(.205-panel.y)*1.73);
+      float grain=sin(leafUV.x*173.+sin(leafUV.y*17.)*.61+sin(leafUV.x*71.));
+      float inset=smoothstep(.002,.01,lip);
+      float bevel=smoothstep(-.015,-.008,lip)*(1.-smoothstep(-.008,.002,lip));
+      float row=fract(leafUV.y*26.);
+      float board=.62+.33*row-.51*smoothstep(.90,.985,row);
+      vec3 wood=diffuseColor.rgb*(1.+grain*.066+.36*bevel)*mix(1.,board,inset);
+      float stud=1.-smoothstep(.009,.014,length(vec2((a.x-.44)*.586,(a.y-.21)*1.73)));
+      diffuseColor.rgb=mix(wood,vec3(.92,.51,.16),stud);
+    `,
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          `
+      #include <emissivemap_fragment>
+      float seam=smoothstep(.955,.99,row)*inset;
+      totalEmissiveRadiance+=shutterLight*(seam*vec3(.32,.155,.057)+wood*.19);
+    `,
+        );
+  };
+
   const shutters = new T.InstancedMesh(shapes.block, timber, 6);
   const panes = new T.InstancedMesh(shapes.block, windowMat, 3);
   scene.add(panes);
@@ -256,25 +321,6 @@ export function sittingRoom() {
       0.016,
       4.9 - i * 0.16,
     );
-  for (let j = -4; j <= 4; j++)
-    for (let i = -3; i <= 3; i++) {
-      const x = i * 0.44,
-        z = j * 0.45;
-      part(
-        (i + j) % 2 ? 0xf0b567 : 0xe98a4b,
-        x,
-        0.04,
-        z,
-        0.24,
-        0.008,
-        0.24,
-        "block",
-        0,
-        Math.PI / 4,
-      );
-      part(blue, x, 0.046, z, 0.16, 0.007, 0.16, "block", 0, Math.PI / 4);
-      part(cream, x, 0.052, z, 0.075, 0.006, 0.075, "block", 0, Math.PI / 4);
-    }
   // Carved divan, bolster cushions, reading bench and low tea table.
   for (const sign of [-1, 1]) {
     only = sign === 1 ? "salon" : undefined;
@@ -497,6 +543,7 @@ export function sittingRoom() {
       layout.value =
         style.plan === "salon" ? 0 : style.plan === "study" ? 1 : 2;
       const palette = textiles[style.palette];
+      rugBlue.value.set(palette[0]);
       let index = 0;
       for (const items of batches.values()) {
         const mesh = meshes[index++];
@@ -522,10 +569,11 @@ export function sittingRoom() {
       shutters.visible = closed;
       bulb.material.color.set(on ? 0xffeed2 : 0x6e5548);
       lamp.intensity = on ? 12 : 0;
-      daylight.intensity = closed ? 0 : 10 * (1 - night);
+      daylight.intensity = (closed ? 1.7 : 10) * (1 - night);
       fill.intensity =
-        0.68 + (closed ? 0 : 0.72 * (1 - night)) + (on ? 0.48 : 0);
+        0.68 + (closed ? 0.32 : 0.72) * (1 - night) + (on ? 0.48 : 0);
       skyNight.value = night;
+      shutterLight.value = 1 - night;
     },
     dispose() {
       for (const mesh of meshes) mesh.dispose();

@@ -79,3 +79,26 @@ test("camera probes face the entrance in each quadrant",()=>{
     assert.ok(Math.abs(d2-4)<1e-6);
   }
 });
+
+test("a downhill approach fits the last riser to grade and keeps the foundation seated",()=>{
+  const {chunk,matrices}=fixture();
+  const core={finish:"core",h:4,y:1};
+  const blocks=[core];
+  chunk.terraces.set(1,blocks);
+  const grade=(x,z)=>.4*(z-8)-.18*(x-12);
+  const [door]=fitThresholds(chunk,recipes,grade);
+  assert.ok(door.y>.38 && Math.abs(matrices[13]-door.y)<1e-5);
+  assert.ok(Math.abs(core.y-core.h/2+1)<1e-5);
+  const caps=blocks.filter(b=>b.finish==="step" && b.palette===1);
+  assert.ok(caps.length>=3 && caps.length<=5);
+  let last=door.y+.002;
+  for(const [i,cap] of caps.entries()){
+    const top=cap.y+cap.h/2;
+    if(i===0)assert.ok(Math.abs(top-last)<1e-5);
+    else assert.ok(last-top>.069 && last-top<=.171);
+    last=top;
+  }
+  const end=caps.at(-1);
+  const drop=last-grade(end.x+end.d/2,end.z);
+  assert.ok(drop>.069 && drop<.171);
+});

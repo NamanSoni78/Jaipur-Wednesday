@@ -370,7 +370,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
-          batch.setColorAt(i, tint.set(finish === "bay" ? limewash[palette ?? 0] : finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
+          batch.setColorAt(i, tint.set(finish === "step" ? (palette ? 0xd9b28e : 0x926650) : finish === "bay" ? limewash[palette ?? 0] : finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
         for (const b of walls) if (b.finish === "core") {
           tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});

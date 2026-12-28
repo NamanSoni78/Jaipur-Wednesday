@@ -11,7 +11,7 @@ export interface Backing {
   h: number;
   d: number;
   stone: boolean;
-  finish?: "core" | "ledge" | "bay";
+  finish?: "core" | "ledge" | "bay" | "step";
   palette?: number;
 }
 interface Panel {
