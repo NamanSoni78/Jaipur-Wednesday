@@ -85,3 +85,19 @@ test("a painted boundary panel under a verified slab becomes solid plaster with 
   assert.equal(view.totalPlacements,1);
   assert.equal(chunk.totalPlacements,3);
 });
+
+test("a fitted corner retains full vertical support and freestanding striped posts remain intact",()=>{
+  const {chunk,panel}=fixture();
+  panel.recipeId="walls_gates.pillar.painted_stripes.corner_220";
+  panel.sources[0]=2;
+  const catalog=new Map([[panel.recipeId,{bbox:[.54,2.2,.54]}]]);
+  chunk.terraces=new Map([[1,[{finish:"core"}]]]);
+  const walls=[];
+  const view=upperStoreys(chunk,catalog,walls);
+  assert.deepEqual(walls.map(b=>b.finish),["ledge","pier","ledge"]);
+  assert.equal(walls[0].y-walls[0].h/2,0);
+  assert.ok(Math.abs(walls[2].y+walls[2].h/2-2.2)<1e-6);
+  assert.ok(walls.every(b=>b.x===2 && b.z===0 && b.stone));
+  assert.deepEqual([...view.layers[0].groups[0].sources],[2]);
+  assert.equal(panel.count,2);
+});

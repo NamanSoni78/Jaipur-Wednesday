@@ -210,12 +210,29 @@ export class TerrainSystem {
         pane*=mix(.28,1.18,floorGlow)*(.82+.28*room)*(1.-.7*uNight.x);
         pane+=vec3(.09,.115,.14)*pow(1.-clamp(dot(eye,facing),0.,1.),3.)*(1.-uNight.x);
         diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
-        float closed=1.-smoothstep(.18,.22,room);
+        // Patterned lower shutters and projecting lintel shadows.
+        // Leave the crown open to reflect the sky above each screen.
+        float shutterTop=mix(-.22,.117,step(.49,room));
+        float closed=1.-smoothstep(shutterTop-aa,shutterTop+aa,glass.y);
+        if(room<.18) closed=1.;
         float slats=1.-smoothstep(.045,.13+aa*8.,abs(fract(glass.y*12.)-.5));
         vec3 wood=mix(vec3(.037,.105,.092),vec3(.18,.064,.029),terrace.z);
-        wood*=1.-.42*slats*(1.-smoothstep(.018,.06,aa));
+        float join=min(abs(glass.x),abs(abs(glass.x)-.19));
+        float rail=min(abs(glass.y+.233),abs(glass.y-shutterTop+.016));
+        float trimEdge=1.-smoothstep(.008,.012+aa,min(join,rail));
+        wood*=1.-.51*slats*(1.-smoothstep(.018,.06,aa));
+        wood=mix(wood,vec3(.20,.112,.05),trimEdge*.85);
+        float knob=length(vec2(abs(glass.x)-.029,glass.y+.128));
+        wood=mix(wood,vec3(.98,.61,.19),1.-smoothstep(.005,.009+aa,knob));
         diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
-        grille=inside*lattice;
+        grille=inside*lattice*(1.-closed);
+        }
+        if(!solidPanel && upright>.5 && wallLocal.z>.5){
+          float lip=fract(bay.y)-.202;
+          float below=(1.-smoothstep(.0,.069,-lip))*step(lip,0.);
+          float span=1.-smoothstep(.229,.274,q.x);
+          float cornice=1.-smoothstep(.0,.102,abs(fract(bay.y)-.913));
+          diffuseColor.rgb*=1.-.32*below*span-.29*cornice;
         }
         diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);
         float occupied=room;`,
@@ -399,7 +416,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
             batch.setColorAt(i, tint.setRGB(tint.b, tint.g, tint.r));
             return;
           }
-          batch.setColorAt(i, tint.set(finish === "step" ? (palette ? 0xd9b28e : 0x926650) : finish === "bay" ? limewash[palette ?? 0] : finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
+          batch.setColorAt(i, tint.set(finish === "pier" ? 0xc17f5f : finish === "step" ? (palette ? 0xd9b28e : 0x926650) : finish === "bay" ? limewash[palette ?? 0] : finish === "ledge" ? 0xe2b783 : finish === "core" ? 0xb46c50 : stone ? 0x85533d : 0xc58269));
         });
         for (const b of walls) if (b.finish === "core") {
           tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});

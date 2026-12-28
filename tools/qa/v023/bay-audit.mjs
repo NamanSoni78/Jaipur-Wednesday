@@ -55,7 +55,7 @@ function checkSteps(chunk) {
     });
   }
 }
-const report={panels:0,doors:0,eligible:0,thresholds:0,before:[],after:[]};
+const report={piers:0,panels:0,doors:0,eligible:0,thresholds:0,before:[],after:[]};
 function scan(chunk,rows){
   for(const layer of chunk.layers)for(const g of layer.groups){
     if(!g.recipeId.startsWith("doors."))continue;
@@ -106,15 +106,28 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
     const panels=walls.filter(b=>b.finish==="dado");
     report.panels+=panels.length;
     for(const panel of panels)assert.ok(panel.w>=2 && panel.h>=2.2 && panel.d>0);
-    const upper=walls.filter(b=>b.finish!=="dado");
-    assert.equal(upper.length,(bays-panels.length)*2);
+    const upper=[];
+    let piers=0;
+    for(let i=0;i<walls.length;i++){
+      const foot=walls[i];
+      if(foot.finish==="dado")continue;
+      if(walls[i+1]?.finish!=="pier"){upper.push(foot);continue;}
+      const shaft=walls[++i], cap=walls[++i];
+      assert.ok(foot.finish==="ledge" && cap.finish==="ledge");
+      assert.ok(shaft.w<foot.w && shaft.d<foot.d && shaft.h>0);
+      assert.ok(Math.abs(foot.y+foot.h/2-shaft.y+shaft.h/2)<1e-5);
+      assert.ok(Math.abs(shaft.y+shaft.h/2-cap.y+cap.h/2)<1e-5);
+      piers++;
+    }
+    report.piers+=piers;
+    assert.equal(upper.length,(bays-panels.length-piers)*2);
     for (let i=0; i<upper.length; i+=2) {
       const bay=upper[i], shade=upper[i+1];
       assert.equal(bay.finish,"bay");
       assert.equal(shade.finish,"ledge");
       assert.ok(Math.hypot(bay.x-shade.x,bay.z-shade.z) < (bay.d+shade.d)/2);
     }
-    stats.bays += bays-panels.length;
+    stats.bays += bays-panels.length-piers;
   }
   for (const k of Object.keys(totals)) totals[k] += stats[k];
 }

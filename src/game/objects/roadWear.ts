@@ -69,10 +69,10 @@ uniform sampler2D uRoadWear;
 vec3 asphaltAt(float wet, float polish, float detail, vec4 wear, float fleck) {
   float binder = wear.g-.5;
   float repair = wear.a;
-  vec3 base = vec3(.061,.065,.072)*(1.+.38*binder+.49*fleck);
-  return base*(1.-.15*polish-.34*repair-.65*wear.b*detail)*(1.-.34*wet);
+  vec3 base = vec3(.061,.065,.072)*(1.+.53*binder+.58*fleck);
+  return base*(1.-.235*polish-.40*repair-.65*wear.b*detail)*(1.-.34*wet);
 }
 float asphaltRoughness(float wet, float polish, float binder) {
-  float dry = .61 + .13*(binder-.5) - .205*polish;
-  return clamp(mix(dry,.255-.09*polish,wet),.16,.78);
+  float dry = .575 + .18*(binder-.5) - .235*polish;
+  return clamp(mix(max(.30,dry),.255-.09*polish,wet),.16,.78);
 }`;

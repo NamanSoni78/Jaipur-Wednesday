@@ -20,11 +20,14 @@ export function upperStoreys(
     let removed = 0;
     const groups: BakedRecipeGroup[] = [];
     for (const g of layer.groups) {
+      const striped = g.recipeId.startsWith(
+        "walls_gates.pillar.painted_stripes.",
+      );
       const size = recipes.get(g.recipeId)?.bbox;
       if (
         !g.sources ||
         !size ||
-        !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId)
+        (!striped && !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId))
       ) {
         groups.push(g);
         continue;
@@ -40,6 +43,40 @@ export function upperStoreys(
         // slopes. Exclude the cap and parapet, and leave doors untouched.
         if (!blocks) {
           keep.push(i);
+          continue;
+        }
+        if (striped) {
+          // Traffic stripes belong on freestanding boundary markers.
+          // Keep full support at fitted corners, with a recessed shaft
+          // and solid plinth and capital meeting adjacent storeys.
+          const sx = Math.hypot(m[k], m[k + 2]);
+          const w = sx * size[0],
+            h = m[k + 5] * size[1];
+          const d = Math.hypot(m[k + 8], m[k + 10]) * size[2];
+          if (blocks[0]?.finish !== "core" || w < 0.28 || d < 0.28 || h < 1.7) {
+            keep.push(i);
+            continue;
+          }
+          const pier = {
+            x: m[k + 12],
+            z: m[k + 14],
+            c: m[k] / sx,
+            s: -m[k + 2] / sx,
+            stone: true,
+          };
+          const cap = 0.14;
+          walls.push(
+            { ...pier, w, d, h: cap, y: base + cap / 2, finish: "ledge" },
+            {
+              ...pier,
+              w: w - 0.06,
+              d: d - 0.06,
+              h: h - 2 * cap,
+              y: base + h / 2,
+              finish: "pier",
+            },
+            { ...pier, w, d, h: cap, y: base + h - cap / 2, finish: "ledge" },
+          );
           continue;
         }
         const upper = blocks.some(

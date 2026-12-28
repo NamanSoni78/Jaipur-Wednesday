@@ -17,18 +17,26 @@ export function sittingRoom() {
     shader.uniforms.layoutId = layout;
     shader.uniforms.roomSun = sun;
     shader.vertexShader =
-      "varying vec3 roomPos; varying float rugFace;\n" +
+      "varying vec3 roomPos; flat varying float decor; varying vec2 motif;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
         `
       #include <begin_vertex>
-      rugFace=normal.y>.99 && abs(instanceMatrix[0].x-3.21)<.001 && abs(instanceMatrix[2].z-4.26)<.001?1.:0.;
+      // Instance dimensions are measured before rotation so the
+      // embroidery follows the tilted cushion, including when seated.
+      vec3 size=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+      decor=0.;
+      motif=position.zy;
+      if(normal.y>.99 && abs(size.x-3.21)<.001 && abs(size.z-4.26)<.001) decor=1.;
+      if(normal.y>.99 && abs(size.x-6.4)<.001 && abs(size.z-7.2)<.001) decor=2.;
+      if(abs(normal.x)>.99 && abs(size.y-1.19)<.001 && abs(size.z-1.54)<.001) decor=3.;
+      if(abs(size.x-.24)<.001 && abs(size.y-.54)<.001 && abs(size.z-.51)<.001) decor=4.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
     shader.fragmentShader =
       `
-      varying vec3 roomPos; varying float rugFace;
+      varying vec3 roomPos; flat varying float decor; varying vec2 motif;
       uniform vec3 rugBlue;
       uniform float roomSun,layoutId;
       float fibre(vec2 p){
@@ -47,7 +55,7 @@ export function sittingRoom() {
       vec3 p=roomPos;
       // Block print on the continuous inner rug. Marker is per instance,
       // so adjacent floor slabs and furniture never receive the pattern.
-      if(rugFace>.5){
+      if(decor==1.){
         vec2 cell=p.xz/vec2(.44,.45);
         vec2 index=floor(cell+.5);
         vec2 uv=abs(cell-index);
@@ -61,6 +69,47 @@ export function sittingRoom() {
         float outline=1.-smoothstep(.008,.008+aa,abs(diamond-.447));
         vec3 field=mix(diffuseColor.rgb,dye,.64*outline);
         diffuseColor.rgb=mix(field,thread,1.-smoothstep(.376-aa,.376+aa,diamond));
+      }
+      if(decor==2.){
+        // One floor slab. Keep the original 80 cm grid, using filtered
+        // joints instead of drawing the hidden sides of 72 tiles.
+        vec2 uv=(p.xz+vec2(3.2,3.6))/.8;
+        vec2 edge=abs(fract(uv)-.5);
+        vec2 aa=clamp(fwidth(uv)*.5,.0005,.1);
+        vec2 joint=smoothstep(.494-aa,.496+aa,edge);
+        diffuseColor.rgb*=.84+.25*fibre(floor(uv));
+        diffuseColor.rgb*=1.-.57*max(joint.x,joint.y);
+      }
+      if(decor==3.){
+        // Miniature landscape with two ridges and domed pavilions.
+        vec2 uv=motif*vec2(sign(p.x),1.);
+        float aa=clamp(length(fwidth(uv)),.002,.028);
+        float sunDisk=length(uv-vec2(.18,.14));
+        vec3 sky=mix(vec3(.89,.34,.13),diffuseColor.rgb,smoothstep(-.17,.43,uv.y));
+        sky=mix(sky,vec3(1.,.77,.29),1.-smoothstep(.118-aa,.118+aa,sunDisk));
+        float farHill=.08*sin(uv.x*8.)-.05+.032*cos(uv.x*21.);
+        sky=mix(sky,vec3(.37,.128,.084),smoothstep(-aa,aa,farHill-uv.y));
+        float nearHill=.051*cos(uv.x*9.)-.174+.04*sin(uv.x*14.);
+        sky=mix(sky,vec3(.096,.042,.034),smoothstep(-aa,aa,nearHill-uv.y));
+        float tower=abs(fract(uv.x*5.+.5)-.5)*.2;
+        float height=.04-.27*abs(uv.x);
+        float dome=length(vec2(tower,max(uv.y-height,0.)))-.069;
+        float hall=max(dome,max(abs(uv.x)-.47,-.37-uv.y));
+        float arch=length(vec2(tower,max(uv.y-height+.083,0.)));
+        float shadow=1.-smoothstep(.032-aa,.032+aa,arch);
+        vec3 paint=mix(vec3(.84,.39,.16),vec3(.16,.045,.026),shadow);
+        paint=mix(paint,vec3(1.,.78,.37),1.-smoothstep(.005,.009+aa,abs(uv.y-height+.014)));
+        sky=mix(sky,paint,1.-smoothstep(-aa,aa,hall));
+        diffuseColor.rgb=mix(sky,vec3(.055,.14,.17),1.-smoothstep(-.4,-.34,uv.y));
+      }
+      if(decor==4.){
+        vec2 uv=abs(motif);
+        float aa=clamp(length(fwidth(uv)),.002,.04);
+        float hem=abs(max(uv.x,uv.y)-.399);
+        float petal=length(vec2(max(uv.x,uv.y)-.16,min(uv.x,uv.y)*1.55));
+        float ink=min(hem,min(abs(petal-.103),abs(length(uv)-.312)));
+        diffuseColor.rgb*=.68+.32*smoothstep(.0,.13,.5-max(uv.x,uv.y));
+        diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.78*(1.-smoothstep(.007,.011+aa,ink)));
       }
       vec2 st=vec2(p.x+p.z,p.y+p.z*.73);
       float grain=fibre(floor(st*285.));
@@ -137,18 +186,7 @@ export function sittingRoom() {
     rose = 0xc6654c,
     blue = 0x124954;
   // Sandstone floor, lime plaster and hand-painted dados.
-  part(0x765540, 0, -0.06, 0, 6.4, 0.1, 7.2);
-  for (let i = 0; i < 8; i++)
-    for (let j = 0; j < 9; j++)
-      part(
-        [0xceb28d, 0xdabb93, 0xd6b48b][(i * 7 + j * 13 + i * j) % 3],
-        i * 0.8 - 2.8,
-        -0.012,
-        j * 0.8 - 3.2,
-        0.792,
-        0.024,
-        0.792,
-      );
+  part(0xd6b48b, 0, -0.05, 0, 6.4, 0.1, 7.2);
   part(0xffe8c5, 0, 3.46, 0, 6.6, 0.12, 7.4);
   for (const side of [-1, 1]) {
     for (const [y, h, depth, color] of [
@@ -367,7 +405,7 @@ export function sittingRoom() {
     for (const end of [-1, 1]) {
       part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12, "soft");
     }
-    // Side wall paintings with gilt borders and geometric sun motifs.
+    // Side wall paintings with gilt borders and printed landscapes.
     for (const [i, col] of [walnut, brass, cream, blue].entries())
       part(
         col,
@@ -377,17 +415,6 @@ export function sittingRoom() {
         0.05,
         1.46 - i * 0.09,
         1.81 - i * 0.09,
-      );
-    part(brass, sign * 3.045, 2.12, -0.45, 0.06, 0.69, 0.69, "pot");
-    for (let j = -4; j <= 4; j++)
-      part(
-        rose,
-        sign * 3.015,
-        1.62,
-        j * 0.15 - 0.45,
-        0.048,
-        0.2 + 0.23 * Math.cos(j * 1.8),
-        0.135,
       );
   }
   only = "salon";

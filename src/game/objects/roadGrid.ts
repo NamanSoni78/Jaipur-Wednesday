@@ -108,7 +108,16 @@ vHalfWidth=surface(3).a;
   float useRoad = surface(2).a;
   if (useRoad > .5) {
     vec3 pivot = batchingMatrix[3].xyz;
-    vec2 at = (batchingMatrix*vec4(position,1.)).xz;
+    // Generated split-road connectors are the only sheared 7 m
+    // carriageways. Ease their transverse displacement at both cuts,
+    // including kerbs and paint. Keep authored orthogonal spans exact.
+    vec2 across=batchingMatrix[0].xz;
+    float shift=dot(across,batchingMatrix[2].xz);
+    if(abs(vHalfWidth-3.5)<.001 && abs(shift)>.01){
+      float t=clamp(position.z*.1+.5,0.,1.);
+      transformed.x+=10.*shift*(smoothstep(0.,1.,t)-t);
+    }
+    vec2 at = (batchingMatrix*vec4(transformed,1.)).xz;
     if (abs(pivot.y - gradeAt(pivot.xz)) < 1.25) {
       float centre=gradeAt(at);
       // Sample at the carriageway edge, including the outer side of a
@@ -159,9 +168,16 @@ if(vRoad.w>.5) {
     float pitch=width/max(1.,floor(width/3.35+.5));
     float lateral=mod(vHalfWidth-abs(vRoad.z),pitch)-pitch*.5;
     float wheel=abs(abs(lateral+.11*binder)-.78);
-    trackPolish=(1.-smoothstep(.08,.47,wheel))*(.78+.42*binder);
+    float path=1.-smoothstep(.065,.53,wheel);
+    trackPolish=clamp(path*(.86+.57*binder)*(1.-.52*wear.a),0.,1.);
+    // Traffic burnishes the binder while loose fines collect at the
+    // shoulder. Break up long highlights without another texture fetch.
+    aggregateSlope*=1.-.45*trackPolish;
+    roadVariation=clamp(roadVariation+.23*sand-.16*trackPolish,0.,1.);
     vec3 tar=asphaltAt(uRoadWet,trackPolish,detail,wear,fleck);
     tar=mix(tar,vec3(.28,.195,.123)*(.91+fleck),sand*.58*(1.-vCrossing));
+    float drain=1.-smoothstep(.025,.14,abs(gutter-.21-.064*binder));
+    tar*=1.-.29*drain*(1.-vCrossing)*detail;
     tar*=mix(.62+.38*smoothstep(0.,.095,gutter),1.,vCrossing);
     diffuseColor.rgb=tar*(vRoad.w>2.5?.87:1.);
   } else if(abs(vRoad.w-4.)<.5) {
