@@ -290,6 +290,12 @@ def verify():
     assert len(step)==2 and {r["phase"] for r in step}=={"pre27","iter27"}
     assert step[0]["camera"]==step[1]["camera"] and step[0]["camera"][-1]==-34
     comparisons = {
+        ("iter33","divided","driver"): ("pre33","divided"),
+        ("iter33","brahmapuri","shopfront"): ("pre33","brahmapuri"),
+        ("iter33","home","outside"): ("pre33","home"),
+        ("iter33","home","inside"): ("pre33","home"),
+        ("iter34","home","outside"): ("pre33","home"),
+        ("iter34","home","inside"): ("pre33","home"),
         ("iter32","bank_north","north"): ("pre31","bank_north"),
         ("iter32","bank_ridge","ridge"): ("pre31","bank_ridge"),
         ("iter32","banks","south"): ("pre30","banks"),
@@ -319,6 +325,17 @@ def verify():
     trial=frame("iter31","bank_north","north")
     assert trial["verdict"]=="FAIL" and trial["camera"]==frame("iter32","bank_north","north")["camera"]
     assert trial["tris"]>frame("pre31","bank_north","north")["tris"]*1.05
+    home={p:frame("iter34","home",p) for p in ("outside","inside","shut","dark","return","again","walk")}
+    still=home["inside"]
+    prior=frame("iter33","home","inside")
+    assert still["sha256"]==prior["sha256"] and still["tris"]==prior["tris"]
+    assert still["house"]["skipped"]>0 and still["house"]["frames"]<prior["house"]["frames"]
+    assert still["tris"]<.85*frame("pre33","home","inside")["tris"]
+    assert len({home[p]["sha256"] for p in ("inside","shut","dark","walk")})==4
+    assert home["again"]["sha256"]==home["dark"]["sha256"]
+    assert home["return"]["house"]["frames"]==home["dark"]["house"]["frames"]
+    assert home["walk"]["house"]["frames"]>home["again"]["house"]["frames"]
+    assert home["walk"]["house"]["position"][0]>.2
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
