@@ -6,11 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Streets and rooms
+## Study, terraces and Tonk Road
 
-[Matched views, timing, controls and replay](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/streets-rooms.md) · [Hillside doors](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/banks.md) · [Steps and interiors](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/steps.md)
+[Measurements and replay](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/reading.md) · [Previous review](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/streets-rooms.md)
 
-Tonk lane transitions now ease around the metro pier. Fitted houses use 1,231 stone pier sections and variable shutters. All 1,564 fitted doors pass the 16 cm edge test. Salon triangles fell from 8,784 to 7,256. The idle room skipped four redraws with identical pixels. Entry took 49.5 ms here, up from 36.3 ms. Storefront software timing also worsened. No hardware FPS claim. Build and types passed, v021 15/15 and v023 78/78. Verified 993 PNGs with 458 FAIL and 24 historical calibration images.
+4,091 fitted panels across 400 chunks. All 1,564 measured doors pass the 16 cm test. T toggles study lighting. Study triangles fell from 7,200 to 6,660. Entry rose from 31.6 to 77.6 ms. Five of six software timings worsened. Smoother Tonk bends cost 1.8% more triangles overhead. The cramped junction and shop seam remain open. Build and types passed, v021 15/15 and v023 80/80. 1,007 images include 467 FAIL and 24 historical calibration views.
 
 ## Home layouts and hillside fixes
 

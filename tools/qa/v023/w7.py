@@ -298,6 +298,12 @@ def verify():
         ("iter34","home","inside"): ("pre33","home"),
         ("iter32","bank_north","north"): ("pre31","bank_north"),
         ("iter32","bank_ridge","ridge"): ("pre31","bank_ridge"),
+        ("iter36","study","outside"): ("pre35","study"),
+        ("iter36","study","inside"): ("pre35","study"),
+        ("iter36","brahmapuri","upper"): ("pre35","brahmapuri"),
+        ("iter36","brahmapuri","junction"): ("pre35","brahmapuri"),
+        ("iter36","divided","overhead"): ("pre35","divided"),
+        ("check36","brahmapuri","shopfront"): ("iter33","brahmapuri"),
         ("iter32","banks","south"): ("pre30","banks"),
         ("iter32","slope","east"): ("iter29","slope"),
         ("iter28","home","outside"): ("iter25","salon"),
@@ -336,6 +342,16 @@ def verify():
     assert home["return"]["house"]["frames"]==home["dark"]["house"]["frames"]
     assert home["walk"]["house"]["frames"]>home["again"]["house"]["frames"]
     assert home["walk"]["house"]["position"][0]>.2
+    approach=frame("iter36","study","outside")["house"]
+    assert approach["warm"] and approach["frames"]==0
+    off,on,back=[frame("iter36","study",p) for p in ("inside","reading","unlit")]
+    assert off["sha256"]==back["sha256"]!=on["sha256"]
+    assert off["tris"]<frame("pre35","study","inside")["tris"]
+    for i,r in enumerate((off,on,back),1):
+        h=r["house"]
+        assert h["active"]=="c10_10/73" and h["frames"]==i
+        assert h["state"]["desk"]==(i==2) and h["position"]==off["house"]["position"]
+        assert r["draws"]==off["draws"] and r["tris"]==off["tris"]
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
