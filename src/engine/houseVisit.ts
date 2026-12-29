@@ -28,7 +28,9 @@ export function houseVisit(
   let plan: Plan = "salon",
     seated = false,
     startedAt = 0,
-    firstSubmitMs = 0;
+    firstSubmitMs = 0,
+    frameWaitMs = 0,
+    firstDrawMs = 0;
   const standing = new T.Vector3(),
     looking = new T.Euler();
   function updateHint() {
@@ -65,6 +67,7 @@ export function houseVisit(
         refresh.invalidate();
         active = door.key;
         startedAt = performance.now();
+        frameWaitMs = firstDrawMs = firstSubmitMs = 0;
         plan = room.furnish(active);
         if (!states.has(active))
           states.set(active, { lamp: true, closed: false, desk: false });
@@ -135,6 +138,8 @@ export function houseVisit(
         plan: active ? plan : undefined,
         seated,
         firstSubmitMs,
+        frameWaitMs,
+        firstDrawMs,
         door: door?.key,
         warm: !!room,
         position: active ? camera.position.toArray() : undefined,
@@ -154,7 +159,7 @@ export function houseVisit(
         room = sittingRoom();
         room.furnish(next.key);
         // Prepare programs once on approach. Never submit a room draw outdoors.
-        renderer.compile(room.scene, camera);
+        void renderer.compileAsync(room.scene, camera);
       } else if (room && target) {
         room.furnish(target.key);
       }
@@ -163,6 +168,7 @@ export function houseVisit(
     exit,
     render(dt: number, aspect: number, night: number) {
       if (!active || !room) return;
+      if (startedAt) frameWaitMs = performance.now() - startedAt;
       const { lamp, closed, desk } = states.get(active)!;
 
       if (camera.aspect !== aspect) {
@@ -194,9 +200,13 @@ export function houseVisit(
       room.light(lamp, closed, night, desk);
       renderer.info.reset();
       renderer.setRenderTarget(null);
+      const drawStart = startedAt ? performance.now() : 0;
       renderer.render(room.scene, camera);
       if (startedAt) {
-        firstSubmitMs = performance.now() - startedAt;
+        // Submission is a CPU measurement, not a GPU fence or display time.
+        const submitted = performance.now();
+        firstDrawMs = submitted - drawStart;
+        firstSubmitMs = submitted - startedAt;
         startedAt = 0;
       }
       frames++;
