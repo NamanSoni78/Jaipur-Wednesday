@@ -401,6 +401,25 @@ def verify():
                     assert all(old["house"][k]==new["house"][k] for k in ("active","position","state"))
                     assert new["tris"]<=old["tris"]-600
     assert len({frame("iter47","home",p)["sha256"] for p in ("inside","shut","dark")})==3
+    for location,poses in (("tonk_road",("highway","median","pier")),
+                           ("home",("inside","outside")),("brahmapuri",("upper","shopfront"))):
+        for pose in poses:
+            old=frame("pre48",location,pose)
+            phases=["iter49"]
+            if location=="tonk_road":
+                phases.append("iter50")
+            if pose=="median":
+                phases.append("again50")
+            for phase in phases:
+                r=frame(phase,location,pose)
+                assert all(r[k]==old[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
+                if r["draws"]>old["draws"]*1.05 or r["tris"]>old["tris"]*1.05:
+                    assert r["verdict"]=="FAIL"
+                if pose=="inside":
+                    assert r["house"]["position"]==old["house"]["position"]
+                    assert r["tris"]<=old["tris"]-192 and r["draws"]==old["draws"]
+                if pose=="outside":
+                    assert r["house"]["frames"]==0
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10

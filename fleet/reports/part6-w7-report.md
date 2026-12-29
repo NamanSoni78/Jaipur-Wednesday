@@ -6,11 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Western highway, shopfront and salon
+## Tonk Road and Orange Line
 
-[Eight pairs and timing table](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/highways.md) · [Earlier bedroom pass](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/shop-bedroom.md)
+[18 frames and timings](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/metro.md) · [Western highway](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/highways.md)
 
-Aligned 21 feeder modules in one corridor, shaded dividers and recessed the obstructing corner lamp. Salon geometry fell by 600 triangles. Wide highway timing worsened and the elevated Tonk segment remains disconnected. Types and build passed, v021 15/15 and v023 95/95. 1,084 images include 513 FAIL and 24 historical calibration frames.
+Seven spans now join eight metro supports. Added cast concrete detail and brass shop trim. The salon saves another 192 triangles. Median exceeded the geometry gate at 314,728 versus 164,510 triangles. Repeat 164,398, variance unresolved. Types and build passed, v021 15/15 and v023 97/97. 1,102 frames include 520 FAIL and 24 historical calibration images.
 
 ## Home layouts and hillside fixes
 
