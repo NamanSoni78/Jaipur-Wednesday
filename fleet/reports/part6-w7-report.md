@@ -6,11 +6,15 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
+## Map clearances and Waterworks
+
+[Matched frames and checks](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/map-seams.md) · 400 chunks checked. Building overlaps fell from 39 to 36, cross-chunk conflicts from two to zero and kiosk road conflicts from 33 to 25. Waterworks gained continuous asphalt with 624 fewer triangles. Timing remains noisy. Types and build passed, v021 15/15 and v023 107/107. 1,130 verified frames include 531 FAIL and 24 historical calibration frames.
+
 ## House entrances and the salon
 
 [Entrance audit and captures](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/house-entrances.md) · [Shadow diagnostics](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/shadow-work.md)
 
-Same-house pillar overlaps fell from 27 to zero across 1,564 fitted doors. One door narrowed to 1.125 m. Some sills still look steep. The salon saves 112 triangles. Types and build passed, v021 15/15 and v023 103/103. 1,122 native images include 526 FAIL and 24 historical calibration frames.
+Same-house pillar overlaps fell from 27 to zero across 1,564 fitted doors. One door narrowed to 1.125 m. Some sills still look steep. The salon saves 112 triangles.
 
 ## Home layouts and hillside fixes
 

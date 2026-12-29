@@ -447,6 +447,14 @@ def verify():
             if pose=="outside":
                 assert new["house"]["warm"] and new["house"]["frames"]==0
     assert not frame("iter54","home","return")["house"].get("active")
+    for location,pose,phases in (("waterworks","compound",("iter56","iter57")),
+                                 ("market_edge","arcade",("iter56",)),
+                                 ("east_corner","plaza",("iter56","iter58"))):
+        old=frame("pre56",location,pose)
+        for phase in phases:
+            new=frame(phase,location,pose)
+            assert all(old[k]==new[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
+            assert new["tris"]<=old["tris"]*1.05 and new["draws"]<=old["draws"]*1.05
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
