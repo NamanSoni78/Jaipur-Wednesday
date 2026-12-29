@@ -1,3 +1,4 @@
+import { casterChanged } from "./shadowWork";
 /**
  * chunkStreamer.ts — 3-ring chunk streaming + worker pool (SPEC-ENGINE §3).
  *
@@ -412,7 +413,7 @@ export class ChunkStreamer {
         if (group) this.scene.add(group);
         rec.status = "ready";
         if (!group?.userData.handmade) this.noteInitialProgress(rec.key);
-        if (data.ring === 1) this.ring1Dirty = true;
+        if (group && casterChanged(data.ring, !!group.parent, group.visible)) this.ring1Dirty = true;
         uploaded++;
       }
     }
@@ -421,8 +422,8 @@ export class ChunkStreamer {
     const spent = performance.now() - start;
     const p2Budget = Math.max(0, budget - spent);
     if (p2Budget > 0.3) {
-      const p2Attached = this.part2.processUploads(p2Budget, this.prevCamPos.x, this.prevCamPos.z);
-      if (p2Attached > 0) this.ring1Dirty = true;
+      this.part2.processUploads(p2Budget, this.prevCamPos.x, this.prevCamPos.z);
+      // Only the completion callback knows which ring just became visible.
     }
     this.dispatch();
     return uploaded;
@@ -936,6 +937,7 @@ export class ChunkStreamer {
     const group = new THREE.Group();
     group.name = `c${d.i}_${d.j}_r${d.ring}`;
     group.userData.chunk = true;
+    group.userData.casterRing = d.ring;
 
     const ground = this.makeMesh(d.ground, this.materials.ground, "ground", false, true);
     if (ground) {
@@ -1113,6 +1115,7 @@ export class ChunkStreamer {
           this.disposeGroup(previous);
           group.visible = true;
         }
+        if (casterChanged(d.ring, !!group.parent, group.visible)) this.ring1Dirty = true;
         this.noteInitialProgress(key);
       };
       const minimum = this.innerLimit(d.ring);
@@ -1144,6 +1147,7 @@ export class ChunkStreamer {
       this.predecessors.delete(group);
       this.disposeGroup(previous);
     }
+    if (casterChanged(group.userData.casterRing, !!group.parent, group.visible)) this.ring1Dirty = true;
     this.scene.remove(group);
     this.terrain.unregister(group);
     this.part2.onGroupDisposed(group);

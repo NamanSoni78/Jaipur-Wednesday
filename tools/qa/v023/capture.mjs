@@ -314,6 +314,24 @@ async function runJob(job) {
           await page.keyboard.up("d");
         }
       }
+      // Optional paired diagnostic, before the regular steady-frame sample.
+      // Reapply the same time to force a complete shadow refresh.
+      let refresh;
+      if (env.SHADOW_PAIR && job.location !== "home" && !planVisit) {
+        // The engine queues its successor before rendering. Sample in
+        // the same RAF turn, before another queued frame can overwrite it.
+        refresh = await page.evaluate(t => new Promise(resolve => {
+          window.__qaResume();
+          window.__qaOrigRAF(() => {
+            window.__jwSky.setTime(t);
+            window.__qaOrigRAF(() => {
+              window.__qaPause();
+              resolve(window.__jwSky.getState().submission);
+            });
+          });
+        }), shot.t);
+        if (!(refresh?.shadowDraws > 0)) throw Error("Expected a day shadow refresh");
+      }
       // Bench mode separates the shadow/PMREM refresh from steady frames.
       if (env.BENCH) await tick(page, 2);
       const probeBefore = env.BENCH
@@ -381,6 +399,9 @@ async function runJob(job) {
         ticks: TICKS,
         drawCalls: submission?.draws ?? tele.stats?.drawCalls ?? null,
         triangles: submission?.triangles ?? tele.stats?.triangles ?? null,
+        shadowDraws: submission?.shadowDraws,
+        shadowTriangles: submission?.shadowTriangles,
+        refresh,
         visibility: tele.part2 ? {
           backend: tele.part2.backend,
           candidates: submission?.candidates ?? tele.part2.totalInstances,

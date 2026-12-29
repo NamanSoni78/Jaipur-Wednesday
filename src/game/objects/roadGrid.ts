@@ -141,7 +141,7 @@ vHalfWidth=surface(3).a;
       bias -= surface(3).g * batchingMatrix[1].y;
       transformed.y += (centre - pivot.y + bias) / max(.01,batchingMatrix[1].y);
     }
-    if(useRoad>4.5){
+    if(useRoad>4.5 || vHalfWidth>=3.45){
       // Use a common longitudinal origin across slabs, including scaled
       // and reversed instances. Symmetric joints are invariant to sign.
       vec2 axis=batchingMatrix[2].xz;
@@ -195,6 +195,20 @@ if(vRoad.w>.5) {
     tar*=1.+(.23*lip-.46*drain)*(1.-vCrossing)*detail;
     roadVariation+=.17*drain*(1.-vCrossing)*detail;
     tar*=mix(.62+.38*smoothstep(0.,.095,gutter),1.,vCrossing);
+    // Channel grates every 8 m on wide road shoulders. Use the same
+    // longitudinal origin as the kerbs so a slab seam never restarts them.
+    if(vHalfWidth>=3.45){
+      float along=abs(fract(vKerbMetres*.125+.5)-.5)*8.;
+      float lateralGap=abs(gutter-.245);
+      float edge=max(along-.405,lateralGap-.148);
+      float aa=clamp(fwidth(edge),.003,.07);
+      float frame=(1.-smoothstep(-aa,aa,edge))*detail*(1.-vCrossing);
+      float slot=abs(fract(vKerbMetres*12.5)-.5);
+      float hole=(1.-smoothstep(.13,.24,slot))*(1.-smoothstep(-.04,-.022,edge));
+      hole=mix(hole,.32,smoothstep(.01,.045,aa));
+      tar=mix(tar,vec3(.078,.073,.064)*(.84+.45*fleck)*(1.-.92*hole),frame);
+      roadVariation=mix(roadVariation,.12,frame);
+    }
     diffuseColor.rgb=tar*(vRoad.w>2.5?.87:1.);
   } else if(abs(vRoad.w-4.)<.5) {
     // Faded lime paint exposes the dark substrate at scuffed spots.

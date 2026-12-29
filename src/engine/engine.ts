@@ -1,3 +1,4 @@
+import { trackShadowWork } from "./shadowWork";
 import { houseVisit } from "./houseVisit";
 /**
  * engine.ts — orchestrator (SPEC-ENGINE §1/§3/§4).
@@ -302,6 +303,7 @@ export async function createEngine(
   renderer.shadowMap.autoUpdate = false; // W13: throttle shadow redraws to camera/sun/R1 changes
   renderer.shadowMap.needsUpdate = true;
   renderer.info.autoReset = false;
+  const shadowWork = trackShadowWork(renderer);
 
   /* ---------------- GPU adapter string (W16/PERF-A, T2) ----------------
      Surface which adapter the browser actually picked for this context.
@@ -955,6 +957,7 @@ export async function createEngine(
     if (visit.inside && !settings.layers.buildings) visit.exit();
     if (visit.inside) {
       freeCam.syncFromCamera(camera);
+      shadowWork.draws = shadowWork.triangles = 0;
       visit.render(dt, camera.aspect, sky.state.nightFactor);
       frameCount++;
       if (now - lastStatsT >= 250) {
@@ -1082,6 +1085,7 @@ export async function createEngine(
     terrain.contact.setLight(sky.state.sunDir,sky.state.nightFactor,sky.state.overcast);
     life.update(camera, dt, sky.state.nightFactor, settings.qualityTier ?? "high", settings.layers.roads);
     renderer.info.reset();
+    shadowWork.draws = shadowWork.triangles = 0;
     if (settings.layers.water) {
       const tier = settings.qualityTier;
       water.probe.render(renderer, scene, camera, water.material, elapsed,
@@ -1216,6 +1220,7 @@ export async function createEngine(
       if (next.bloom !== prev.bloom) postfx.setBloom(next.bloom);
       if (layersChanged(next.layers, prev.layers)) {
         streamer.setLayers(next.layers);
+        shadowDirty = true;
         if (next.layers.lights !== prev.layers.lights) {
           nightLights.markDirty();
           updateObjectEmissives(timeOfDay, elapsed);
@@ -1312,6 +1317,8 @@ export async function createEngine(
         submission: {
           draws: renderer.info.render.calls,
           triangles: renderer.info.render.triangles,
+          shadowDraws: shadowWork.draws,
+          shadowTriangles: shadowWork.triangles,
           retained: visibility?.visible,
           candidates: visibility?.count,
           cullMs: visibility?.lastMs,

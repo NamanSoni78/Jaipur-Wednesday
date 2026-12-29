@@ -212,6 +212,17 @@ export class TerrainSystem {
             vec3 clay=mix(vec3(.24,.068,.033),vec3(.79,.6,.39),ink);
             fired=mix(fired,clay*(.81+.25*grain),band*.87);
             fired=mix(fired,vec3(.81,.62,.39),stripe*.88);
+            // Eight-point glazed tile medallion centred on each roof.
+            vec2 q=abs(terrace.xy);
+            float r=max(max(q.x,q.y),(q.x+q.y)*.7071);
+            float star=min(max(q.x,q.y),(q.x+q.y)*.7071);
+            float radius=min(terraceSpan.x,terraceSpan.y)*.12;
+            float field=1.-smoothstep(radius-pixel,radius+pixel,star);
+            float trim=abs(star-radius*.84);
+            float centre=1.-smoothstep(radius*.33-pixel,radius*.33+pixel,r);
+            vec3 glaze=mix(vec3(.038,.133,.13),vec3(.65,.282,.098),centre);
+            glaze=mix(glaze,vec3(.85,.67,.41),1.-smoothstep(.015,.024+pixel,trim));
+            fired=mix(fired,glaze*(.8+.3*grain),field*smoothstep(.46,.6,border));
             fired*=.84+.22*mineral.g;
           }
           fired*=.6+.4*smoothstep(.12,.55,border);

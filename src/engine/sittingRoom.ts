@@ -44,6 +44,9 @@ export function sittingRoom() {
       if(normal.y>.99 && abs(size.x-1.27)<.001 && abs(size.z-1.86)<.001) decor=12.;
       if(abs(size.x-.32)<.001 && abs(size.y-.31)<.001) decor=13.;
       if(abs(size.x-.32)<.001 && abs(size.y-.76)<.001) decor=14.;
+      if(abs(normal.z)>.99 && abs(size.x-1.15)<.001 && abs(size.y-.63)<.001){
+        decor=15.; motif=position.xy;
+      }
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -115,6 +118,14 @@ export function sittingRoom() {
         paint=mix(paint,vec3(1.,.78,.37),1.-smoothstep(.005,.009+aa,abs(uv.y-height+.014)));
         sky=mix(sky,paint,1.-smoothstep(-aa,aa,hall));
         diffuseColor.rgb=mix(sky,vec3(.055,.14,.17),1.-smoothstep(-.4,-.34,uv.y));
+      }
+      if(decor==15.){
+        vec2 uv=abs(motif);
+        float edge=min((.5-uv.x)*1.15,(.5-uv.y)*.63);
+        float aa=clamp(fwidth(edge),.001,.03);
+        float groove=abs(abs(edge-.067)-.016);
+        diffuseColor.rgb*=.66+.34*smoothstep(.005,.018+aa,groove);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.39,.094),1.-smoothstep(.003,.006+aa,abs(edge-.067)));
       }
       if(decor==14.){
         vec2 uv=abs(motif);
@@ -554,7 +565,7 @@ export function sittingRoom() {
         );
     }
     for (const end of [-1, 1]) {
-      part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12, "soft");
+      part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12);
     }
     // Side wall paintings with gilt borders and printed landscapes.
     for (const [i, col] of [walnut, brass, cream, blue].entries())
