@@ -6,11 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Study, terraces and Tonk Road
+## Brahmapuri lane and study
 
-[Measurements and replay](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/reading.md) · [Previous review](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/streets-rooms.md)
+[Images, runs and replay](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/lane-study.md) · [Previous review](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/reading.md)
 
-4,091 fitted panels across 400 chunks. All 1,564 measured doors pass the 16 cm test. T toggles study lighting. Study triangles fell from 7,200 to 6,660. Entry rose from 31.6 to 77.6 ms. Five of six software timings worsened. Smoother Tonk bends cost 1.8% more triangles overhead. The cramped junction and shop seam remain open. Build and types passed, v021 15/15 and v023 80/80. 1,007 images include 467 FAIL and 24 historical calibration views.
+One blind lane gained 1.5 m of paving. Fitted windows follow actual floors. The study dropped from 6,660 to 5,988 triangles. Median key-to-submit over three runs fell from 30.2 to 13.6 ms. The last build spent 8.8–10.5 ms looking up uniforms on approach. Entry still reached 48 ms. No hardware FPS claim. Build and types passed, v021 15/15 and v023 82/82. 1,037 images include 489 FAIL and 24 historical calibration frames.
 
 ## Home layouts and hillside fixes
 

@@ -298,6 +298,9 @@ def verify():
         ("iter34","home","inside"): ("pre33","home"),
         ("iter32","bank_north","north"): ("pre31","bank_north"),
         ("iter32","bank_ridge","ridge"): ("pre31","bank_ridge"),
+        ("iter38","brahmapuri","junction"): ("pre37","brahmapuri"),
+        **{("iter38","study",pose): ("pre37","study")
+           for pose in ("outside","inside","reading","seat")},
         ("iter36","study","outside"): ("pre35","study"),
         ("iter36","study","inside"): ("pre35","study"),
         ("iter36","brahmapuri","upper"): ("pre35","brahmapuri"),
@@ -352,6 +355,22 @@ def verify():
         assert h["active"]=="c10_10/73" and h["frames"]==i
         assert h["state"]["desk"]==(i==2) and h["position"]==off["house"]["position"]
         assert r["draws"]==off["draws"] and r["tris"]==off["tris"]
+    for phase,source in (("control38","pre37"),("control39","pre37"),
+                         ("check38","iter38"),("check39","iter38"),
+                         ("iter40","iter38"),("again40","iter38"),("third40","iter38"),
+                         ("iter41","iter38"),("again41","iter38"),("third41","iter38")):
+        for pose in ("outside","inside"):
+            r,ref=frame(phase,"study",pose),frame(source,"study",pose)
+            assert all(r[k]==ref[k] for k in ("camera","slot","preset","warmup","ticks","sha256","draws","tris"))
+            h=r["house"]
+            assert h["warm"] and h["frames"]==int(pose=="inside")
+            if phase.endswith(("40","41")) and pose=="inside":
+                assert 0 <= h["frameWaitMs"]+h["firstDrawMs"] <= h["firstSubmitMs"]+.001
+    for pose in ("inside","reading","seat"):
+        old,new=[frame(phase,"study",pose) for phase in ("pre37","iter38")]
+        assert old["house"]["position"]==new["house"]["position"]
+        assert old["house"]["state"]==new["house"]["state"]
+        assert new["tris"]<=.90*old["tris"] and new["draws"]==old["draws"]
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
