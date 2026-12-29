@@ -1,5 +1,111 @@
 import type { BakedChunkResult } from "./part2Worker";
 import type { RenderRecipe } from "./packedCity";
+import type { Backing } from "../../engine/masonry";
+
+type Post = {
+  x: number;
+  y: number;
+  z: number;
+  c: number;
+  s: number;
+  w: number;
+  d: number;
+  h: number;
+};
+
+// Work in the final, scaled lot coordinates, after terrace and layout fitting.
+export function entrancePosts(
+  chunk: BakedChunkResult,
+  recipes: ReadonlyMap<string, RenderRecipe>,
+) {
+  const posts = new Map<number, Post[]>();
+  for (const layer of chunk.layers)
+    for (const g of layer.groups) {
+      if (!g.sources || !g.recipeId.startsWith("walls_gates.pillar.")) continue;
+      const box = recipes.get(g.recipeId)?.bbox;
+      if (!box) continue;
+      const m = g.matrices;
+      for (let i = 0; i < g.count; i++) {
+        const id = g.sources[i];
+        if (!chunk.terraces?.has(id)) continue;
+        const k = i * 16,
+          sx = Math.hypot(m[k], m[k + 2]);
+        if (!sx) continue;
+        const list = posts.get(id) ?? [];
+        list.push({
+          x: m[k + 12],
+          y: m[k + 13],
+          z: m[k + 14],
+          c: m[k] / sx,
+          s: -m[k + 2] / sx,
+          w: box[0] * sx,
+          d: box[2] * Math.hypot(m[k + 8], m[k + 10]),
+          h: box[1] * m[k + 5],
+        });
+        posts.set(id, list);
+      }
+    }
+  return posts;
+}
+
+// Bound the opening by the core and the nearest post on each side.
+// Preserve the wall plane and original facing. Do not
+// jump a post or relocate a door onto a different panel.
+export function clearJambs(
+  core: Backing,
+  posts: Post[],
+  x: number,
+  y: number,
+  z: number,
+  nx: number,
+  nz: number,
+  width: number,
+  depth: number,
+  height: number,
+) {
+  if (core?.finish !== "core") return;
+  const dot = Math.abs(core.c * nz + core.s * nx);
+  if (dot < 0.999 && dot > 0.001) return;
+  const half = (dot > 0.999 ? core.w : core.d) / 2;
+  const mid = (core.x - x) * nz - (core.z - z) * nx;
+  const face = (dot > 0.999 ? core.d : core.w) / 2;
+  if (Math.abs((x - core.x) * nx + (z - core.z) * nz - face) > 0.38) return;
+  let left = mid - half,
+    right = mid + half;
+  let collision = false;
+  for (const p of posts) {
+    if (p.y >= y + height - 0.035 || p.y + p.h <= y) continue;
+    const c = Math.abs(p.c * nz + p.s * nx),
+      s = Math.abs(p.c * nx - p.s * nz);
+    const along = (p.x - x) * nz - (p.z - z) * nx;
+    const normal = (p.x - x) * nx + (p.z - z) * nz;
+    if (Math.abs(normal) > (p.d * c + p.w * s + depth) / 2 + 0.015) continue;
+    const radius = (p.w * c + p.d * s) / 2;
+    if (along < 0) left = Math.max(left, along + radius);
+    else right = Math.min(right, along - radius);
+    if (Math.abs(along) - radius < width / 2) collision = true;
+  }
+  // Preserve full width whenever possible. Only adapt a wide leaf if
+  // sliding cannot work, with 15% maximum reduction and a 1.10 m floor.
+  const original = width;
+  if (collision && right - left - width < 0.02) {
+    width = right - left - 0.03;
+    if (width < Math.max(1.1, original * 0.85)) return;
+  }
+  const room = right - left - width;
+  if (!Number.isFinite(room) || room < 0.02) return;
+  const margin = Math.min(0.08, room / 2);
+  const shift = collision
+    ? Math.max(
+        left + width / 2 + margin,
+        Math.min(right - width / 2 - margin, 0),
+      )
+    : 0;
+  if (Math.abs(shift) > Math.min(0.38, original * 0.26)) return;
+  const reveal = Math.min(shift - left - width / 2, right - shift - width / 2);
+  if (reveal < 0.009) return;
+  return { shift, reveal, scale: width / original };
+}
 
 export interface Entrance {
   key: string;
@@ -20,6 +126,7 @@ export function fitThresholds(
 ) {
   const entries: Entrance[] = [];
   if (!chunk.terraces?.size) return entries;
+  const posts = entrancePosts(chunk, recipes);
   const lifts = new Map<number, number>();
   for (const layer of chunk.layers) {
     let growth = 0;
@@ -34,15 +141,38 @@ export function fitThresholds(
           blocks = chunk.terraces.get(id);
         if (!blocks) continue;
         const k = i * 16,
-          x = m[k + 12],
           y = m[k + 13],
-          z = m[k + 14],
           h = m[k + 5] * box[1];
-        const width = Math.hypot(m[k], m[k + 2]) * box[0],
-          sz = Math.hypot(m[k + 8], m[k + 10]);
+        let width = Math.hypot(m[k], m[k + 2]) * box[0];
+        const sz = Math.hypot(m[k + 8], m[k + 10]);
         if (sz <= 0 || width < 0.65 || h < 1.74) continue;
         const nx = m[k + 8] / sz,
           nz = m[k + 10] / sz;
+        const fit = clearJambs(
+          blocks[0],
+          posts.get(id) ?? [],
+          m[k + 12],
+          y,
+          m[k + 14],
+          nx,
+          nz,
+          width,
+          box[2] * sz,
+          h,
+        );
+        if (fit && fit.scale < 1) {
+          m[k] *= fit.scale;
+          m[k + 2] *= fit.scale;
+          width *= fit.scale;
+        }
+        const shift = fit?.shift ?? 0;
+        if (shift) {
+          m[k + 12] += nz * shift;
+          m[k + 14] -= nx * shift;
+          extra = Math.max(extra, Math.abs(shift));
+        }
+        const x = m[k + 12],
+          z = m[k + 14];
         const grade = (u: number, v: number) =>
           ground(x + u * nz + v * nx, z - u * nx + v * nz);
         const centre = grade(0, 0),
@@ -58,7 +188,7 @@ export function fitThresholds(
           m[k + 13] += delta;
           m[k + 5] *= (h - delta) / h;
           sill = m[k + 13];
-          extra = Math.max(extra, Math.abs(delta));
+          extra = Math.max(extra, Math.hypot(shift, delta));
         }
         // Use the uphill jamb and lip as well as the centre. Move the
         // entire kit when its lintel leaves no room to shorten the frame.
@@ -180,6 +310,51 @@ export function fitThresholds(
               finish: "ledge",
             });
           }
+        }
+        // Recessed sandstone jambs are part of the existing masonry batch.
+        // Keep the door itself clear and stop beneath the first floor band.
+        if (
+          fit &&
+          fit.reveal >= 0.032 &&
+          !stepped &&
+          Math.abs(centre - sill) < 0.18 &&
+          g.recipeId.startsWith("doors.panel.")
+        ) {
+          const trim = Math.min(0.085, fit.reveal - 0.005);
+          const depth = box[2] * sz + 0.052;
+          const head = sill + h - delta;
+          const limit = blocks.reduce(
+            (a, b) =>
+              b.finish === "ledge" && b.y > sill + 1.6
+                ? Math.min(a, b.y - b.h / 2)
+                : a,
+            Infinity,
+          );
+          const end = Math.min(head, limit - 0.004);
+          const start = Math.min(left, right, sill) - 0.08;
+          const base = { c: nz, s: nx, stone: true, finish: "jamb" as const };
+          for (const sign of [-1, 1]) {
+            const u = (sign * (width + trim)) / 2;
+            blocks.push({
+              ...base,
+              x: x + nz * u,
+              z: z - nx * u,
+              y: (start + end) / 2,
+              h: end - start,
+              w: trim,
+              d: depth,
+            });
+          }
+          if (limit - head > 0.105)
+            blocks.push({
+              ...base,
+              x,
+              z,
+              y: head + 0.05,
+              h: 0.1,
+              w: width + 2 * trim,
+              d: depth + 0.024,
+            });
         }
         if ((stepped || Math.abs(centre - sill) < 0.24) && h - delta >= 1.74)
           entries.push({ key: chunk.key + "/" + id, x, y: sill, z, nx, nz });

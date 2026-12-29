@@ -11,7 +11,7 @@ export interface Backing {
   h: number;
   d: number;
   stone: boolean;
-  finish?: "core" | "ledge" | "bay" | "step" | "dado" | "pier";
+  finish?: "core" | "ledge" | "bay" | "step" | "dado" | "pier" | "jamb";
   palette?: number;
   levels?: number;
   rise?: number;

@@ -9,7 +9,7 @@ import { parallelLanes } from "../../../src/game/objects/parallelLanes.ts";
 import { fitServiceEnds } from "../../../src/game/objects/serviceEnds.ts";
 import { applyLayout } from "../../../src/game/objects/lotLayout.ts";
 import { seatEntrances } from "../../../src/game/objects/entrances.ts";
-import { fitThresholds } from "../../../src/game/objects/thresholds.ts";
+import { fitThresholds, entrancePosts } from "../../../src/game/objects/thresholds.ts";
 import { upperStoreys } from "../../../src/engine/upperStoreys.ts";
 
 const world = "public/world/part2/";
@@ -59,13 +59,26 @@ function checkSteps(chunk) {
 }
 const report={piers:0,panels:0,doors:0,eligible:0,thresholds:0,before:[],after:[]};
 function scan(chunk,rows){
+  const posts=entrancePosts(chunk,recipes);
   for(const layer of chunk.layers)for(const g of layer.groups){
     if(!g.recipeId.startsWith("doors."))continue;
     g.sources.forEach((id,i)=>{
       if(!chunk.terraces?.has(id))return;
       const m=g.matrices,k=i*16,box=recipes.get(g.recipeId).bbox;
       const grade=u=>ground(m[k+12]+u*m[k],m[k+14]+u*m[k+2])-m[k+13];
-      rows.push({centre:grade(0),edge:Math.max(grade(-box[0]/2),grade(box[0]/2)),height:box[1]*m[k+5]});
+      const scale=Math.hypot(m[k],m[k+2]), c=m[k]/scale, s=-m[k+2]/scale;
+      const x=m[k+12], y=m[k+13], z=m[k+14];
+      const width=box[0]*scale, depth=box[2]*Math.hypot(m[k+8],m[k+10]);
+      const overlap=(posts.get(id)??[]).some(p=>{
+        if(p.y>=y+box[1]*m[k+5]-.035 || p.y+p.h<=y)return false;
+        // Separating axis test on both oriented boxes. Ignore tangency.
+        return [[c,-s],[s,c],[p.c,-p.s],[p.s,p.c]].every(([a,b])=>{
+          const extent=width*Math.abs(a*c-b*s)+depth*Math.abs(a*s+b*c)
+            +p.w*Math.abs(a*p.c-b*p.s)+p.d*Math.abs(a*p.s+b*p.c);
+          return 2*Math.abs((p.x-x)*a+(p.z-z)*b)<extent-.002;
+        });
+      });
+      rows.push({x,z,width,overlap,centre:grade(0),edge:Math.max(grade(-box[0]/2),grade(box[0]/2)),height:box[1]*m[k+5]});
     });
   }
 }
@@ -142,9 +155,18 @@ assert.ok(totals.bays && totals.doors);
 if(process.argv.includes("--thresholds")){
   report.doors=report.before.length;
   assert.equal(report.after.length,report.doors);
+  const shifts=report.after.map((door,i)=>Math.hypot(door.x-report.before[i].x,door.z-report.before[i].z));
+  report.clearance={
+    narrowedWidths:report.after.filter((d,i)=>d.width<report.before[i].width-.001).map(d=>d.width),
+    shifted:shifts.filter(d=>d>.001).length,
+    maximumShift:Math.max(...shifts),
+    newOverlaps:report.after.filter((d,i)=>d.overlap&&!report.before[i].overlap).length,
+    resolved:report.after.filter((d,i)=>!d.overlap&&report.before[i].overlap).length,
+  };
   for (const phase of ["before","after"]){
     const doors=report[phase];
     report[phase]={
+      postOverlaps:doors.filter(d=>d.overlap).length,
       centreBuriedOver16cm:doors.filter(d=>d.centre>.16).length,
       centreRaisedOver15cm:doors.filter(d=>d.centre<-.15).length,
       edgeBuriedOver16cm:doors.filter(d=>d.edge>.16).length,
@@ -152,6 +174,10 @@ if(process.argv.includes("--thresholds")){
       minHeightMetres:Math.min(...doors.map(d=>d.height))
     };
   }
+  assert.equal(report.after.postOverlaps,0);
+  assert.equal(report.clearance.newOverlaps,0);
+  assert.ok(report.clearance.maximumShift<=.381);
+  assert.ok(report.clearance.narrowedWidths.every(w=>w>=1.1));
   assert.equal(report.after.edgeBuriedOver16cm,0);
   assert.ok(report.panels>0);
   assert.ok(report.after.minHeightMetres>1.749);

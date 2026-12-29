@@ -47,6 +47,10 @@ export function sittingRoom() {
       if(abs(normal.z)>.99 && abs(size.x-1.15)<.001 && abs(size.y-.63)<.001){
         decor=15.; motif=position.xy;
       }
+      if(abs(size.x-.118)<.001 && abs(size.y-.12)<.001){
+        decor=normal.y>.99 ? 16. : 17.;
+        motif=normal.y>.99 ? position.xz : position.xy;
+      }
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -118,6 +122,17 @@ export function sittingRoom() {
         paint=mix(paint,vec3(1.,.78,.37),1.-smoothstep(.005,.009+aa,abs(uv.y-height+.014)));
         sky=mix(sky,paint,1.-smoothstep(-aa,aa,hall));
         diffuseColor.rgb=mix(sky,vec3(.055,.14,.17),1.-smoothstep(-.4,-.34,uv.y));
+      }
+      if(decor==16.){
+        // Shade the tea on the cup cap, without a second closed cylinder.
+        float r=length(motif);
+        float aa=clamp(fwidth(r),.002,.09);
+        vec3 tea=mix(vec3(.125,.036,.012),vec3(.044,.009,.003),smoothstep(.33,.43,r));
+        diffuseColor.rgb=mix(tea,diffuseColor.rgb,smoothstep(.409-aa,.426+aa,r));
+      }
+      if(decor==17.){
+        float band=1.-smoothstep(.025,.049+fwidth(motif.y),abs(abs(motif.y)-.32));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.014,.17,.19),band);
       }
       if(decor==15.){
         vec2 uv=abs(motif);
@@ -590,7 +605,6 @@ export function sittingRoom() {
   part(brass, 0, 0.89, -0.23, 0.155, 0.07, 0.155, "round");
   for (const s of [-1, 1]) {
     part(cream, 0.213 * s, 0.64, 0.01, 0.118, 0.12, 0.118, "round");
-    part(0x522413, 0.213 * s, 0.701, 0.01, 0.1, 0.006, 0.1, "round");
   }
   only = "study";
   // Rosewood wall library, brass bookends, writing desk and open ledger.

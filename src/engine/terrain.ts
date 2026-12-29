@@ -168,6 +168,8 @@ export class TerrainSystem {
         // back to warm limewash before applying the ordinary lighting.
         // Float instance colours carry the measured storey count and
         // rise for fitted cores. Restore the plaster tint before lighting.
+        bool jamb=diffuseColor.b>2.;
+        if(jamb) diffuseColor.rgb=vec3(.74,.423,.20);
         bool insetLamp=diffuseColor.r>5.;
         float glow=0.;
         if(insetLamp) diffuseColor.rgb=vec3(.534,.212,.114);
@@ -331,6 +333,14 @@ export class TerrainSystem {
             diffuseColor.rgb*=1.-.32*below*span-.29*cornice;
           }
           occupied=room;
+        }
+        if(jamb && wallLocal.z>.5){
+          vec2 rim=min(wallLocal.xy,1.-wallLocal.xy)*wallSize;
+          float edge=min(rim.x,rim.y);
+          float aa=clamp(fwidth(edge),.001,.025);
+          float bead=1.-smoothstep(.002,.004+aa,abs(edge-.012));
+          diffuseColor.rgb*=.56+.44*smoothstep(.0,.012,edge);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.219,.061,.021),bead*.75);
         }
         if(insetLamp && wallLocal.z>.5){
           vec2 local=abs(vec2((wallLocal.x-.5)*wallSize.x,(wallLocal.y-1.)*wallSize.y+.26));
@@ -523,6 +533,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise, insetLamp }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
+          if (finish === "jamb") {
+            batch.setColorAt(i,tint.setRGB(0,0,3));
+            return;
+          }
           if (insetLamp) {
             batch.setColorAt(i,tint.setRGB(6,0,0));
             return;
