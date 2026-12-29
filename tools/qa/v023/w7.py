@@ -298,6 +298,9 @@ def verify():
         ("iter34","home","inside"): ("pre33","home"),
         ("iter32","bank_north","north"): ("pre31","bank_north"),
         ("iter32","bank_ridge","ridge"): ("pre31","bank_ridge"),
+        ("iter43","brahmapuri","shopfront"): ("pre42","brahmapuri"),
+        ("iter43","divided","driver"): ("pre42","divided"),
+        **{("iter43","bedroom",pose): ("pre42","bedroom") for pose in ("outside","inside","seat")},
         ("iter38","brahmapuri","junction"): ("pre37","brahmapuri"),
         **{("iter38","study",pose): ("pre37","study")
            for pose in ("outside","inside","reading","seat")},
@@ -371,6 +374,20 @@ def verify():
         assert old["house"]["position"]==new["house"]["position"]
         assert old["house"]["state"]==new["house"]["state"]
         assert new["tris"]<=.90*old["tris"] and new["draws"]==old["draws"]
+    for phase in ("iter42","iter43"):
+        off,on,back=[frame(phase,"bedroom",p) for p in ("seat","bedside","bedsideOff")]
+        assert off["sha256"]==back["sha256"]!=on["sha256"]
+        for index,r in enumerate((off,on,back),2):
+            h=r["house"]
+            assert h["frames"]==index and h["seated"] and h["active"]=="c10_10/77"
+            assert h["position"]==off["house"]["position"] and h["state"]["desk"]==(index==3)
+            assert r["tris"]==off["tris"] and r["draws"]==off["draws"]
+    for phase in ("iter44","again44","third44","iter45","again45","third45"):
+        for pose in ("outside","inside"):
+            r,ref=frame(phase,"bedroom",pose),frame("iter43","bedroom",pose)
+            assert all(r[k]==ref[k] for k in ("camera","slot","preset","warmup","ticks","sha256"))
+            assert r["house"]["warm"] and r["house"]["frames"]==int(pose=="inside")
+            assert r["tris"]<=ref["tris"]*1.05 and r["draws"]<=ref["draws"]*1.05
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
