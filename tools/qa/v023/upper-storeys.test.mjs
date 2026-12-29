@@ -118,3 +118,30 @@ test("lime and peeling infill keep their support, door and palette family",()=>{
     assert.equal(walls.filter(w=>w.finish==="bay").length,1);
   }
 });
+
+test("stone posts must meet an upper slab, match its rise and sit on the fitted corner", () => {
+  for (const family of ["masonry_square", "pilaster_wall", "with_lamp"]) {
+    const {chunk,panel,frame}=fixture();
+    panel.recipeId="walls_gates.pillar."+family+".test";
+    const catalog=new Map([[panel.recipeId,{bbox:[.58,2.2,.58]}]]);
+    const core={x:0,z:-2,c:0,s:1,w:4,d:4,finish:"core",rise:2.2};
+    const slab={y:2.2,finish:"ledge"};
+    chunk.terraces=new Map([[1,[core,{y:4.4,finish:"ledge"},slab]]]);
+    const walls=[];
+    const fitted=upperStoreys(chunk,catalog,walls);
+    if(family==="with_lamp"){
+      assert.equal(fitted,chunk);
+      assert.equal(walls.length,0);
+      continue;
+    }
+    assert.deepEqual(walls.map(b=>b.finish),["ledge","pier","ledge"]);
+    assert.equal(fitted.layers[0].groups[1],frame);
+    assert.equal(fitted.layers[0].groups[0].count,1);
+    assert.equal(fitted.layers[0].groups[0].matrices[13],0);
+    assert.equal(panel.count,2);
+    for(const change of [{x:2},{z:0},{rise:2.5}]){
+      chunk.terraces.get(1)[0]={...core,...change};
+      assert.equal(upperStoreys(chunk,catalog,[]),chunk);
+    }
+  }
+});

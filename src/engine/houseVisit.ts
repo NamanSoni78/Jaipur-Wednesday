@@ -36,7 +36,7 @@ export function houseVisit(
   function updateHint() {
     const message = active
       ? (seated ? "R · Stand" : "WASD · Walk  /  R · Sit") +
-        (plan === "study" ? "  /  T · Desk lamp" : "") +
+        (plan === "study" ? "  /  T · Desk lamp" : plan === "bedroom" ? "  /  T · Bedside lamp" : "") +
         "  /  L · Lamp  /  B · Shutters  /  G · Leave"
       : door
         ? "G · Enter home"
@@ -96,7 +96,7 @@ export function houseVisit(
     }
     keys.add(e.code);
     const state = states.get(active)!;
-    if (plan === "study" && e.code === "KeyT") state.desk = !state.desk;
+    if (plan !== "salon" && e.code === "KeyT") state.desk = !state.desk;
     if (e.code === "KeyL") state.lamp = !state.lamp;
     if (e.code === "KeyB") state.closed = !state.closed;
   }

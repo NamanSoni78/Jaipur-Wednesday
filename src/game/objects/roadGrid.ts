@@ -87,6 +87,7 @@ uniform highp sampler2D uInterior;
 uniform vec2 uInteriorOrigin;
 uniform float uInteriorSpan;
 varying float vCrossing;
+varying float vKerbMetres;
 varying vec4 vRoad;
 flat varying float vHalfWidth;
 float gradeAt(vec2 xz) {
@@ -105,6 +106,7 @@ float gradeAt(vec2 xz) {
 
 export const gradeVertex = `
 vCrossing=0.;
+vKerbMetres=0.;
 vRoad = vec4(0.);
 vHalfWidth=surface(3).a;
 #ifdef USE_BATCHING
@@ -138,6 +140,12 @@ vHalfWidth=surface(3).a;
       // exactly the same distance. Decks above grade bypass this branch.
       bias -= surface(3).g * batchingMatrix[1].y;
       transformed.y += (centre - pivot.y + bias) / max(.01,batchingMatrix[1].y);
+    }
+    if(useRoad>4.5){
+      // Use a common longitudinal origin across slabs, including scaled
+      // and reversed instances. Symmetric joints are invariant to sign.
+      vec2 axis=batchingMatrix[2].xz;
+      vKerbMetres=dot(at,axis)/max(.001,length(axis));
     }
     vRoad = vec4(at, position.x, useRoad);
   }
@@ -179,8 +187,13 @@ if(vRoad.w>.5) {
     roadVariation=clamp(roadVariation+.23*sand-.16*trackPolish,0.,1.);
     vec3 tar=asphaltAt(uRoadWet,trackPolish,detail,wear,fleck);
     tar=mix(tar,vec3(.28,.195,.123)*(.91+fleck),sand*.58*(1.-vCrossing));
-    float drain=1.-smoothstep(.025,.14,abs(gutter-.21-.064*binder));
-    tar*=1.-.29*drain*(1.-vCrossing)*detail;
+    // A shallow dirty channel, with a worn stone lip along the edge.
+    // Keep the shoulder treatment out of crossing interiors.
+    float bed=gutter-.245-.046*binder;
+    float drain=1.-smoothstep(.032,.16,abs(bed));
+    float lip=1.-smoothstep(.012,.048,abs(bed-.155));
+    tar*=1.+(.23*lip-.46*drain)*(1.-vCrossing)*detail;
+    roadVariation+=.17*drain*(1.-vCrossing)*detail;
     tar*=mix(.62+.38*smoothstep(0.,.095,gutter),1.,vCrossing);
     diffuseColor.rgb=tar*(vRoad.w>2.5?.87:1.);
   } else if(abs(vRoad.w-4.)<.5) {
@@ -189,8 +202,11 @@ if(vRoad.w>.5) {
     diffuseColor.rgb=mix(vec3(.073),diffuseColor.rgb*.81,.24+.72*intact);
   } else if(vRoad.w>4.5) {
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.069,.072,.075),vCrossing);
-    float cut=abs(fract(vFacade.z*1.25)-.5);
-    float joint=(1.-smoothstep(.006,.022,cut))*detail;
-    diffuseColor.rgb*= (.93+.34*binder+.3*fleck)*(1.-joint*.64);
+    float along=vKerbMetres*1.25;
+    float aa=clamp(fwidth(along)*.5,.001,.2);
+    float cut=abs(fract(along)-.5);
+    float joint=(1.-smoothstep(.009-aa,.018+aa,cut))*(1.-smoothstep(.04,.19,aa));
+    float stone=fract(abs(floor(along+.5))*.618);
+    diffuseColor.rgb*= (.81+.24*stone+.34*binder+.3*fleck)*(1.-joint*.64*detail);
   }
 }`;

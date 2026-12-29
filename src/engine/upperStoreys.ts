@@ -23,11 +23,12 @@ export function upperStoreys(
       const striped = g.recipeId.startsWith(
         "walls_gates.pillar.painted_stripes.",
       );
+      const masonryPost = /^walls_gates\.pillar\.(masonry_square|pilaster_wall)\./.test(g.recipeId);
       const size = recipes.get(g.recipeId)?.bbox;
       if (
         !g.sources ||
         !size ||
-        (!striped && !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId))
+        (!striped && !masonryPost && !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId))
       ) {
         groups.push(g);
         continue;
@@ -45,7 +46,16 @@ export function upperStoreys(
           keep.push(i);
           continue;
         }
-        if (striped) {
+        const upper = blocks.some(
+          (b, j) =>
+            j >= 2 && b.finish === "ledge" && Math.abs(b.y - base) < 0.02,
+        );
+        if (masonryPost && !upper) {
+          // Retain street-level posts, including any lantern at the base.
+          keep.push(i);
+          continue;
+        }
+        if (striped || masonryPost) {
           // Traffic stripes belong on freestanding boundary markers.
           // Keep full support at fitted corners, with a recessed shaft
           // and solid plinth and capital meeting adjacent storeys.
@@ -56,6 +66,19 @@ export function upperStoreys(
           if (blocks[0]?.finish !== "core" || w < 0.28 || d < 0.28 || h < 1.7) {
             keep.push(i);
             continue;
+          }
+          if (masonryPost) {
+            // Only unify a corner on a measured intermediate floor.
+            // Exclude detached posts and freestanding boundary masonry.
+            const core = blocks[0];
+            const dx = m[k + 12] - core.x, dz = m[k + 14] - core.z;
+            const u = Math.abs(dx * core.c - dz * core.s);
+            const v = Math.abs(dx * core.s + dz * core.c);
+            if (!(Math.abs(u - core.w / 2) < .45 && Math.abs(v - core.d / 2) < .45 &&
+                  core.rise && Math.abs(h - core.rise) < .025)) {
+              keep.push(i);
+              continue;
+            }
           }
           const pier = {
             x: m[k + 12],
@@ -79,10 +102,6 @@ export function upperStoreys(
           );
           continue;
         }
-        const upper = blocks.some(
-          (b, j) =>
-            j >= 2 && b.finish === "ledge" && Math.abs(b.y - base) < 0.02,
-        );
         // The painted brick boundary kit includes freestanding triangular
         // corbels. On fitted houses these cut across the entrance. Only
         // replace the bottom course directly below a verified floor slab.

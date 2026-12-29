@@ -316,7 +316,7 @@ flat varying float vFamily;
 flat varying vec2 vFinish;
 varying vec3 vFacade;
 ${roadStride ? asphaltGLSL : ""}
-${roadStride ? "varying float vCrossing; varying vec4 vRoad; flat varying float vHalfWidth; uniform float uRoadWet;" : ""}
+${roadStride ? "varying float vCrossing; varying float vKerbMetres; varying vec4 vRoad; flat varying float vHalfWidth; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;

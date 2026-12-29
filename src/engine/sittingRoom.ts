@@ -37,6 +37,8 @@ export function sittingRoom() {
       if(normal.x<-.99 && abs(size.x-.30)<.001 && abs(size.z-.118)<.001) decor=5.;
       if(abs(size.x-.47)<.001 && abs(size.y-.27)<.001 && abs(size.z-.47)<.001) decor=6.;
       if(normal.y>.99 && abs(size.x-.28)<.001 && abs(size.z-.38)<.001) decor=7.;
+      if(abs(size.x-1.5)<.001 && abs(size.z-2.17)<.001) decor=8.;
+      if(abs(size.x-.48)<.001 && abs(size.y-.34)<.001 && abs(size.z-.48)<.001) decor=9.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -118,6 +120,22 @@ export function sittingRoom() {
         diffuseColor.rgb*=.68+.32*smoothstep(.0,.13,.5-max(uv.x,uv.y));
         diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.78*(1.-smoothstep(.007,.011+aa,ink)));
       }
+      if(decor==8.){
+        // Diamond quilting, block-printed flowers and a woven edge.
+        vec2 sheet=p.xz-vec2(1.47,-.96);
+        vec2 stitch=vec2(sheet.x+sheet.y,sheet.x-sheet.y)*4.;
+        vec2 seam=abs(fract(stitch)-.5);
+        float aa=clamp(length(fwidth(stitch))*.42,.01,.22);
+        float channel=max(seam.x,seam.y);
+        vec2 flower=abs(fract(sheet*4.)-.5);
+        float petal=length(vec2(max(flower.x,flower.y)-.215,min(flower.x,flower.y)*1.65));
+        float ink=1.-smoothstep(.082,.105+aa,petal);
+        float hem=min(.75-abs(sheet.x),1.085-abs(sheet.y));
+        float trim=1.-smoothstep(.007,.009+aa*.19,abs(hem-.065));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.83,.55,.24),max(trim,ink*.67));
+        diffuseColor.rgb*=1.08-.38*smoothstep(.433-aa,.5+aa,channel);
+        diffuseColor.rgb*=.70+.30*smoothstep(.0,.11,hem);
+      }
       if(decor==7.){
         // Ruled ledger, red margin and broken ink strokes on each page.
         vec2 page=vec2(abs(p.x),p.z+.52);
@@ -189,7 +207,20 @@ export function sittingRoom() {
         .replace(
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
-        if(readingLamp>.5){
+        if(readingLamp>.5 && layoutId==2.){
+          // Warm fabric shade and separate pools on the cabinet and
+          // adjacent plaster. No extra light, shadow map or draw call.
+          vec3 rel=roomPos-vec3(2.7,1.4,.96);
+          if(decor==9.){
+            float ribs=cos(24.*atan(rel.x,rel.z));
+            totalEmissiveRadiance+=vec3(2.3,1.04,.29)*(.91+.09*ribs);
+          }
+          float pool=1.-smoothstep(.16,.64,length(rel.xz));
+          float wall=1.-smoothstep(.15,1.05,length(rel.yz));
+          float spill=roomPos.x>3.11 ? wall : pool*step(.76,roomPos.y)*step(roomPos.y,1.2);
+          totalEmissiveRadiance+=diffuseColor.rgb*vec3(2.6,1.24,.39)*spill;
+        }
+        if(readingLamp>.5 && layoutId==1.){
           // The shade is translucent. The cone below it stops at the
           // desk surface, keeping light off the rug under the table.
           if(decor==6.){
@@ -573,7 +604,9 @@ export function sittingRoom() {
   part(teak, 2.72, 0.39, 0.96, 0.66, 0.78, 0.68);
   for (const y of [0.24, 0.56]) {
     part(walnut, 2.378, y, 0.96, 0.04, 0.27, 0.6);
-    part(brass, 2.339, y, 0.96, 0.07, 0.065, 0.065, "pot");
+    // Shallow escutcheon and handle instead of a full sphere per knob.
+    part(walnut, 2.35, y, 0.96, 0.025, 0.09, 0.21);
+    part(brass, 2.323, y, 0.96, 0.052, 0.042, 0.16);
   }
   part(blue, 2.7, 0.986, 0.96, 0.29, 0.42, 0.29, "pot");
   part(brass, 2.7, 1.19, 0.96, 0.12, 0.15, 0.12, "round");
@@ -648,7 +681,7 @@ export function sittingRoom() {
       return style.plan;
     },
     light(on: boolean, closed: boolean, night: number, desk: boolean) {
-      reading.value = layout.value === 1 && desk ? 1 : 0;
+      reading.value = layout.value !== 0 && desk ? 1 : 0;
       sun.value = closed ? 0 : 1 - night;
       panes.visible = !closed;
       shutters.visible = closed;

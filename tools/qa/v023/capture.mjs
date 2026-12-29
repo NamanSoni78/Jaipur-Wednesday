@@ -297,7 +297,7 @@ async function runJob(job) {
           await page.waitForFunction(()=>!!document.pointerLockElement,null,{polling:100,timeout:5000});
         }
         if(["inside","return"].includes(shot.pose))await page.keyboard.press("g");
-        if(["reading","unlit"].includes(shot.pose))await page.keyboard.press("t");
+        if(["reading","unlit","bedside","bedsideOff"].includes(shot.pose))await page.keyboard.press("t");
         if(["seat","stand"].includes(shot.pose))await page.keyboard.press("r");
       }
       if (job.location === "home") {
@@ -349,11 +349,12 @@ async function runJob(job) {
       writeFileSync(join(OUT, shot.name + ".png"), png);
       if(planVisit){
         const h=tele.sky?.house;
-        const interior=["inside","reading","unlit","seat","stand"].includes(shot.pose);
+        const interior=["inside","reading","unlit","seat","bedside","bedsideOff","stand"].includes(shot.pose);
         if(["reading","unlit"].includes(shot.pose) && h?.state?.desk!==(shot.pose==="reading")) throw Error("Desk lamp did not switch");
+        if(["bedside","bedsideOff"].includes(shot.pose) && h?.state?.desk!==(shot.pose==="bedside")) throw Error("Bedside lamp did not switch");
         console.log("room",shot.pose,JSON.stringify(h));
         if(!h?.warm || !!h.active!==interior || !!h.door!==(shot.pose!=="approach") ||
-          (interior && (h.plan!==job.location || h.seated!==(shot.pose==="seat")))) throw Error("Unexpected room or camera state");
+          (interior && (h.plan!==job.location || h.seated!==["seat","bedside","bedsideOff"].includes(shot.pose)))) throw Error("Unexpected room or camera state");
       }
       if (job.location==="home") {
         const h=tele.sky?.house;
