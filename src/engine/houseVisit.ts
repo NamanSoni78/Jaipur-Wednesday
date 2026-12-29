@@ -24,7 +24,7 @@ export function houseVisit(
     door: Entrance | undefined,
     active: string | undefined;
   const refresh = new RoomRefresh();
-  let frames = 0;
+  let frames = 0, reflectionMs = 0;
   let plan: Plan = "salon",
     seated = false,
     startedAt = 0,
@@ -140,6 +140,7 @@ export function houseVisit(
         firstSubmitMs,
         frameWaitMs,
         firstDrawMs,
+        reflectionMs,
         door: door?.key,
         warm: !!room,
         position: active ? camera.position.toArray() : undefined,
@@ -159,7 +160,21 @@ export function houseVisit(
         room = sittingRoom();
         room.furnish(next.key);
         // Prepare programs once on approach. Never submit a room draw outdoors.
-        void renderer.compileAsync(room.scene, camera);
+        void renderer.compileAsync(room.scene, camera).then((scene) => {
+          if (room?.scene !== scene || active || renderer.getContext().isContextLost()) return;
+          // Three links during compileAsync, then looks up uniform and
+          // attribute locations lazily. Resolve those caches once after
+          // link completion. Unknown backends retain lazy first use.
+          const start = performance.now();
+          scene.traverse((node) => {
+            if (!(node instanceof T.Mesh)) return;
+            const props = renderer.properties.get(node.material) as {
+              currentProgram?: { getUniforms?: () => unknown };
+            };
+            props.currentProgram?.getUniforms?.();
+          });
+          reflectionMs = performance.now() - start;
+        });
       } else if (room && target) {
         room.furnish(target.key);
       }
@@ -221,6 +236,7 @@ export function houseVisit(
       document.removeEventListener("pointerlockchange", lock);
       hint.remove();
       room?.dispose();
+      room = undefined;
       states.clear();
     },
   };
