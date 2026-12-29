@@ -1,3 +1,4 @@
+import { tonkMetro } from "./metro";
 import { approach, blocksEntry, entranceHeading, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
 import { RoadInterior } from "./roadInterior";
@@ -69,6 +70,7 @@ function maskTexture() {
  * radius. Tiles only own their distance map and a view of shared materials. */
 export class TerrainSystem {
   private readonly stoneBox = new THREE.BoxGeometry();
+  private readonly concrete = new THREE.MeshStandardMaterial({ roughness: .86 });
   private readonly plaster = new THREE.MeshStandardMaterial({ roughness: 0.91 });
   readonly heights: THREE.DataTexture;
   readonly aggregate = roadWear();
@@ -91,6 +93,46 @@ export class TerrainSystem {
     private readonly multiDraw = false,
   ) {
     this.overlay = new GradeOverlay(field, host);
+    // Local metre coordinates keep form joints stable across the whole
+    // alignment, including columns of unequal height on rolling ground.
+    this.concrete.onBeforeCompile = (shader) => {
+      shader.uniforms.uAggregate = { value: this.aggregate };
+      const varyings = "varying vec3 form; varying vec2 faceSize;\n";
+      shader.vertexShader = varyings + shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        vec3 extent=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+        vec3 metres=position*extent;
+        bool endFace=abs(normal.z)>.9;
+        faceSize=vec2(endFace?extent.x:extent.z,extent.y);
+        form=vec3(endFace?metres.x:metres.z,metres.y+.5*extent.y,abs(normal.y));
+        if(form.z>.5) form.xy=metres.xz;`,
+      );
+      shader.fragmentShader = varyings+"uniform sampler2D uAggregate;\n"+shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        vec2 grit=texture2D(uAggregate,form.xy*vec2(.49,.17)).rg;
+        diffuseColor.rgb*=.70+.28*grit.r+.31*grit.g;
+        if(form.z<.5){
+          bool shaft=faceSize.y>4.;
+          float axis=shaft?form.y:form.x;
+          float pitch=shaft?1.5:3.;
+          float gap=abs(fract(axis/pitch+.5)-.5)*pitch;
+          float blur=clamp(fwidth(axis),.002,.24);
+          float joint=(1.-smoothstep(.006,.016+blur,gap))*.016/(.016+blur);
+          diffuseColor.rgb*=1.-.51*joint;
+          float edge=faceSize.x*.5-abs(form.x);
+          float base=min(form.y,faceSize.y-form.y);
+          diffuseColor.rgb*=.62+.38*smoothstep(0.,shaft?.69:.15,base);
+          if(shaft){
+            float groove=abs(edge-.145);
+            diffuseColor.rgb*=1.-.42*(1.-smoothstep(.018,.033+blur,groove));
+            float bolt=length(vec2(edge-.29,gap-.24));
+            diffuseColor.rgb*=1.-.58*(1.-smoothstep(.019,.028+blur,bolt));
+          }
+        }`,
+      );
+    };
     this.plaster.onBeforeCompile = (shader) => {
       shader.uniforms.uPlasterGrain = { value: this.aggregate };
       shader.uniforms.uNight = { value: this.night.phase };
@@ -283,9 +325,14 @@ export class TerrainSystem {
           vec2 local=abs(vec2((wallLocal.x-.5)*wallSize.x,(wallLocal.y-1.)*wallSize.y+.26));
           float box=max(local.x-.128,local.y-.154);
           float blur=clamp(fwidth(box),.002,.034);
+          // Project the surround and a short sill shadow into the pier.
           float rim=1.-smoothstep(.02,.033+blur,box);
+          float recess=1.-smoothstep(.033,.066+blur,box);
+          diffuseColor.rgb*=1.-.42*recess;
+          float brass=1.-smoothstep(.003,.006+blur,abs(box-.019));
           glow=(1.-smoothstep(-blur,blur,box))*smoothstep(.006,.016+blur,min(local.x,local.y));
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.106,.049,.019),rim);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.345,.087),brass);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.52,.21),glow);
         }
         diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);`,
@@ -554,6 +601,23 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.streetRevision++;
     this.tiles.set(key(tile.i, tile.j), tile);
     this.invalidate(tile);
+    const metro = tonkMetro(visual, (x,z)=>this.field.groundMeshHeightAt(x,z));
+    if (metro) {
+      const mesh = new THREE.InstancedMesh(this.stoneBox, this.concrete, metro.blocks.length);
+      const matrix = new THREE.Matrix4(), tint = new THREE.Color();
+      metro.blocks.forEach(({x,y,z,w,h,d,s,c,color},i)=>{
+        matrix.set(c*w,0,s*d,x, 0,h,0,y, -s*w,0,c*d,z, 0,0,0,1);
+        mesh.setMatrixAt(i,matrix);
+        mesh.setColorAt(i,tint.set(color));
+      });
+      mesh.name = "Tonk Road metro";
+      mesh.userData.layer = "buildings";
+      mesh.visible = buildings;
+      mesh.receiveShadow = true;
+      mesh.castShadow = tile.edge === 768;
+      group.add(mesh);
+      return metro.visual;
+    }
     return visual;
   }
 
@@ -676,6 +740,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.ranges.geometry.dispose();
     this.ranges.material.dispose();
     this.stoneBox.dispose();
+    this.concrete.dispose();
     this.plaster.dispose();
     this.heights.dispose();
     this.overlay.dispose();

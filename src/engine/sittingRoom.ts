@@ -43,6 +43,7 @@ export function sittingRoom() {
       if(abs(size.x-.53)<.001 && abs(size.z-.94)<.001) decor=11.;
       if(normal.y>.99 && abs(size.x-1.27)<.001 && abs(size.z-1.86)<.001) decor=12.;
       if(abs(size.x-.32)<.001 && abs(size.y-.31)<.001) decor=13.;
+      if(abs(size.x-.32)<.001 && abs(size.y-.76)<.001) decor=14.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -114,6 +115,15 @@ export function sittingRoom() {
         paint=mix(paint,vec3(1.,.78,.37),1.-smoothstep(.005,.009+aa,abs(uv.y-height+.014)));
         sky=mix(sky,paint,1.-smoothstep(-aa,aa,hall));
         diffuseColor.rgb=mix(sky,vec3(.055,.14,.17),1.-smoothstep(-.4,-.34,uv.y));
+      }
+      if(decor==14.){
+        vec2 uv=abs(motif);
+        float aa=clamp(length(fwidth(uv)),.002,.045);
+        float edge=max(uv.x,uv.y);
+        float welt=1.-smoothstep(.005,.008+aa,abs(edge-.399));
+        float tuft=length(uv-vec2(.205,.19));
+        diffuseColor.rgb*=.65+.35*smoothstep(.0,.10,min(.5-edge,tuft));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.47,.15),.64*welt);
       }
       if(decor==4.){
         vec2 uv=abs(motif);
@@ -516,7 +526,7 @@ export function sittingRoom() {
       3.66,
       "soft",
     );
-    part(walnut, sign * 2.97, 0.8, -0.46, 0.17, 1.23, 3.68, "soft");
+    part(walnut, sign * 2.97, 0.8, -0.46, 0.17, 1.23, 3.68);
     for (let j = -2; j <= 2; j++) {
       part(
         j % 2 ? 0xeebb72 : 0x22636b,
