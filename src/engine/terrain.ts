@@ -126,6 +126,9 @@ export class TerrainSystem {
         // back to warm limewash before applying the ordinary lighting.
         // Float instance colours carry the measured storey count and
         // rise for fitted cores. Restore the plaster tint before lighting.
+        bool insetLamp=diffuseColor.r>5.;
+        float glow=0.;
+        if(insetLamp) diffuseColor.rgb=vec3(.534,.212,.114);
         bool fitted=diffuseColor.g>2.;
         vec2 floors=diffuseColor.rg;
         if(fitted) diffuseColor.rgb=vec3(.4564,.15,.0802);
@@ -276,11 +279,21 @@ export class TerrainSystem {
           }
           occupied=room;
         }
+        if(insetLamp && wallLocal.z>.5){
+          vec2 local=abs(vec2((wallLocal.x-.5)*wallSize.x,(wallLocal.y-1.)*wallSize.y+.26));
+          float box=max(local.x-.128,local.y-.154);
+          float blur=clamp(fwidth(box),.002,.034);
+          float rim=1.-smoothstep(.02,.033+blur,box);
+          glow=(1.-smoothstep(-blur,blur,box))*smoothstep(.006,.016+blur,min(local.x,local.y));
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.106,.049,.019),rim);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.52,.21),glow);
+        }
         diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);`,
           )
           .replace(
             "#include <emissivemap_fragment>",
             `#include <emissivemap_fragment>
+        totalEmissiveRadiance+=glow*uNight.x*vec3(2.2,.94,.23);
         totalEmissiveRadiance+=vec3(.65,.37,.16)*opening*grille*uNight.x*uNight.w*smoothstep(.52,.7,occupied);`,
           );
     };
@@ -449,9 +462,13 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
         const limewash = [0xd59972, 0xcb8368, 0xe4b386, 0xc87e59, 0xe3c7a0, 0xeacba4];
-        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise }, i) => {
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise, insetLamp }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
+          if (insetLamp) {
+            batch.setColorAt(i,tint.setRGB(6,0,0));
+            return;
+          }
           if (finish === "core" && levels && rise) {
             batch.setColorAt(i, tint.setRGB(levels, rise, 0));
             return;

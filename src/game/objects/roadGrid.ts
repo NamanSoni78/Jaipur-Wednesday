@@ -208,5 +208,18 @@ if(vRoad.w>.5) {
     float joint=(1.-smoothstep(.009-aa,.018+aa,cut))*(1.-smoothstep(.04,.19,aa));
     float stone=fract(abs(floor(along+.5))*.618);
     diffuseColor.rgb*= (.81+.24*stone+.34*binder+.3*fleck)*(1.-joint*.64*detail);
+    // Dividers have a separate wear pattern from ordinary footpath
+    // kerbs. Alternating mineral paint follows the same indexed joints.
+    if(vHalfWidth>7.4 && abs(vRoad.z)<.55){
+      float stripe=abs(fract(along*.5+.25)-.5);
+      float yellow=1.-smoothstep(.245-aa*.5,.255+aa*.5,stripe);
+      yellow=mix(yellow,.5,smoothstep(.08,.19,aa));
+      vec3 enamel=mix(vec3(.022,.021,.02),vec3(.76,.455,.055),yellow);
+      float chip=smoothstep(.31,.56,.78*binder+.53*fleck);
+      float trim=smoothstep(.1,.25,vFacade.y);
+      diffuseColor.rgb=enamel*(.72+.22*trim+.22*binder+.21*fleck);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.18,.15,.116),chip);
+      diffuseColor.rgb*=1.-.54*joint*detail;
+    }
   }
 }`;

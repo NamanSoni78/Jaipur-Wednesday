@@ -41,6 +41,8 @@ export function sittingRoom() {
       if(abs(size.x-.48)<.001 && abs(size.y-.34)<.001 && abs(size.z-.48)<.001) decor=9.;
       if(normal.x<-.96 && abs(size.x-.17)<.001 && abs(size.y-1.63)<.001) decor=10.;
       if(abs(size.x-.53)<.001 && abs(size.z-.94)<.001) decor=11.;
+      if(normal.y>.99 && abs(size.x-1.27)<.001 && abs(size.z-1.86)<.001) decor=12.;
+      if(abs(size.x-.32)<.001 && abs(size.y-.31)<.001) decor=13.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -121,6 +123,23 @@ export function sittingRoom() {
         float ink=min(hem,min(abs(petal-.103),abs(length(uv)-.312)));
         diffuseColor.rgb*=.68+.32*smoothstep(.0,.13,.5-max(uv.x,uv.y));
         diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.78*(1.-smoothstep(.007,.011+aa,ink)));
+      }
+      if(decor==12.){
+        // Rosewood grain, brass stringing and rosettes on the tea table.
+        vec2 top=abs(p.xz);
+        float grain=sin(p.x*136.+sin(p.z*12.+p.x*8.)*.85);
+        float rim=min(.635-top.x,.93-top.y);
+        float line=abs(abs(rim-.078)-.017);
+        vec2 corner=top-vec2(.482,.777);
+        float flower=abs(length(corner)-.058-.012*cos(8.*atan(corner.y,corner.x)));
+        float edge=min(line,flower);
+        float ink=1.-smoothstep(.003,.005+clamp(fwidth(edge),.001,.022),edge);
+        diffuseColor.rgb=mix(diffuseColor.rgb*(.94+.09*grain),vec3(.77,.44,.12),ink);
+      }
+      if(decor==13.){
+        float stripe=abs(abs(p.y-.728)-.069);
+        float border=1.-smoothstep(.006,.009+fwidth(p.y),stripe);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.91,.74,.36),border);
       }
       if(decor==10.){
         // Recessed rosewood panels and brass arch inlays, aligned to the
@@ -542,7 +561,7 @@ export function sittingRoom() {
   only = "salon";
   for (const sign of [-1, 1])
     for (const end of [-1, 1])
-      part(walnut, 0.53 * sign, 0.24, end * 0.73, 0.095, 0.41, 0.095, "round");
+      part(walnut, 0.53 * sign, 0.24, end * 0.73, 0.095, 0.41, 0.095);
   part(teak, 0, 0.46, 0, 1.36, 0.13, 1.95, "soft");
   part(walnut, 0, 0.518, 0, 1.27, 0.035, 1.86);
   part(brass, 0, 0.56, -0.16, 0.78, 0.049, 0.78, "round");
@@ -640,7 +659,7 @@ export function sittingRoom() {
     part(teak, 0.36 * s, 1.16, 3.4, 0.69, 2.32, 0.1);
     for (let j = 0; j < 3; j++)
       part(walnut, 0.36 * s, 0.46 + 0.71 * j, 3.325, 0.52, 0.55, 0.06);
-    part(brass, 0.12 * s, 1.13, 3.25, 0.1, 0.11, 0.15, "pot");
+    part(brass, 0.12 * s, 1.13, 3.25, 0.074, 0.228, 0.105);
   }
   part(brass, 0, 3.13, 0, 0.04, 0.55, 0.04, "round");
   part(brass, 0, 2.79, 0, 0.63, 0.32, 0.63, "cone");

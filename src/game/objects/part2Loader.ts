@@ -31,6 +31,7 @@ import { applyLayout } from "./lotLayout";
 import lotFit from "./lotFit.json";
 import { fitTerraces } from "./terraces";
 import { alignFrontages } from "./frontage";
+import { parallelLanes } from "./parallelLanes";
 import { fitServiceEnds } from "./serviceEnds";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
@@ -1605,6 +1606,7 @@ export class Part2Loader {
     for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
     this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
     const field = this.terrain?.field;
+    if (field) parallelLanes(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
     if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
     if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);

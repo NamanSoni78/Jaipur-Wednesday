@@ -162,3 +162,24 @@ test("close both sides of rotated infill without enlarging the outer footprint",
     assert.deepEqual(row,old);
   }
 });
+
+test("a recessed light needs a fitted corner directly below a slab", () => {
+  const {chunk,panel}=fixture();
+  panel.recipeId="walls_gates.pillar.with_lamp.sandstone_lantern_250";
+  const catalog=new Map([[panel.recipeId,{bbox:[.62,2.2,.62]}]]);
+  const core={x:0,z:-2,c:0,s:1,w:4,d:4,finish:"core",rise:2.2};
+  const blocks=[core,{y:4.4,finish:"ledge"}];
+  chunk.terraces=new Map([[1,blocks]]);
+  assert.equal(upperStoreys(chunk,catalog,[]),chunk);
+  blocks.push({y:2.2,finish:"ledge"});
+  const walls=[];
+  const view=upperStoreys(chunk,catalog,walls);
+  assert.equal(view.totalPlacements,2);
+  assert.equal(walls.length,3);
+  assert.equal(walls[1].insetLamp,true);
+  assert.equal(walls[1].finish,"pier");
+  assert.equal(walls[1].y,1.1);
+  assert.equal(panel.count,2);
+  core.x=2;
+  assert.equal(upperStoreys(chunk,catalog,[]),chunk);
+});

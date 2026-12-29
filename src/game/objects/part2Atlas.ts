@@ -361,7 +361,7 @@ if (vPane.x < 0.5) {
           "#include <map_fragment>",
           `#include <map_fragment>
 float p2TexLuma = -1.0;
-if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5))" : ""}) {
+if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5)) && !(vRoad.w>4.5 && vHalfWidth>7.4 && abs(vRoad.z)<.55)" : ""}) {
   vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
   vec4 p2Sample;
   ${roadStride ? "" : `if (vFamily == 1. || vFamily == 2.) {

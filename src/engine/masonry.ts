@@ -15,6 +15,7 @@ export interface Backing {
   palette?: number;
   levels?: number;
   rise?: number;
+  insetLamp?: boolean;
 }
 interface Panel {
   x: number;

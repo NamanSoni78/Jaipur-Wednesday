@@ -5,6 +5,7 @@ import { hf, recipes, bake } from "./map-input.mjs";
 import { alignFrontages } from "../../../src/game/objects/frontage.ts";
 import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
 import { fitTerraces } from "../../../src/game/objects/terraces.ts";
+import { parallelLanes } from "../../../src/game/objects/parallelLanes.ts";
 import { fitServiceEnds } from "../../../src/game/objects/serviceEnds.ts";
 import { applyLayout } from "../../../src/game/objects/lotLayout.ts";
 import { seatEntrances } from "../../../src/game/objects/entrances.ts";
@@ -83,6 +84,8 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
       }
       chunk.totalPlacements += layer.totalInstances;
     }
+    const feeders=parallelLanes(chunk, recipes, ground);
+    if (feeders && process.argv.includes("--service")) (report.parallelLanes ??= {})[chunk.key]=feeders;
     alignFrontages(chunk, recipes, ground, carriagewayLinks);
     fitTerraces(chunk, recipes, ground);
     applyLayout(chunk, recipes, ground, layout);

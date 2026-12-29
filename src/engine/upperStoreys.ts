@@ -67,6 +67,8 @@ export function upperStoreys(
       const striped = g.recipeId.startsWith(
         "walls_gates.pillar.painted_stripes.",
       );
+      const lantern =
+        g.recipeId === "walls_gates.pillar.with_lamp.sandstone_lantern_250";
       const masonryPost =
         /^walls_gates\.pillar\.(masonry_square|pilaster_wall)\./.test(
           g.recipeId,
@@ -77,6 +79,7 @@ export function upperStoreys(
         !size ||
         (!striped &&
           !masonryPost &&
+          !lantern &&
           !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId))
       ) {
         groups.push(g);
@@ -104,7 +107,21 @@ export function upperStoreys(
           keep.push(i);
           continue;
         }
-        if (striped || masonryPost) {
+        // Recess the light into the shaft only below a measured slab.
+        // The source anchor still supplies the night light at this corner.
+        if (
+          lantern &&
+          !blocks.some(
+            (b, j) =>
+              j >= 2 &&
+              b.finish === "ledge" &&
+              Math.abs(b.y - base - m[k + 5] * size[1]) < 0.02,
+          )
+        ) {
+          keep.push(i);
+          continue;
+        }
+        if (striped || masonryPost || lantern) {
           // Traffic stripes belong on freestanding boundary markers.
           // Keep full support at fitted corners, with a recessed shaft
           // and solid plinth and capital meeting adjacent storeys.
@@ -116,7 +133,7 @@ export function upperStoreys(
             keep.push(i);
             continue;
           }
-          if (masonryPost) {
+          if (masonryPost || lantern) {
             // Only unify a corner on a measured intermediate floor.
             // Exclude detached posts and freestanding boundary masonry.
             const core = blocks[0];
@@ -153,6 +170,7 @@ export function upperStoreys(
               h: h - 2 * cap,
               y: base + h / 2,
               finish: "pier",
+              ...(lantern ? { insetLamp: true } : {}),
             },
             { ...pier, w, d, h: cap, y: base + h - cap / 2, finish: "ledge" },
           );
