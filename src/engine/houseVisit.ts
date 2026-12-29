@@ -24,7 +24,8 @@ export function houseVisit(
     door: Entrance | undefined,
     active: string | undefined;
   const refresh = new RoomRefresh();
-  let frames = 0, reflectionMs = 0;
+  let frames = 0,
+    reflectionMs = 0;
   let plan: Plan = "salon",
     seated = false,
     startedAt = 0,
@@ -36,7 +37,11 @@ export function houseVisit(
   function updateHint() {
     const message = active
       ? (seated ? "R · Stand" : "WASD · Walk  /  R · Sit") +
-        (plan === "study" ? "  /  T · Desk lamp" : plan === "bedroom" ? "  /  T · Bedside lamp" : "") +
+        (plan === "study"
+          ? "  /  T · Desk lamp"
+          : plan === "bedroom"
+            ? "  /  T · Bedside lamp"
+            : "") +
         "  /  L · Lamp  /  B · Shutters  /  G · Leave"
       : door
         ? "G · Enter home"
@@ -161,7 +166,12 @@ export function houseVisit(
         room.furnish(next.key);
         // Prepare programs once on approach. Never submit a room draw outdoors.
         void renderer.compileAsync(room.scene, camera).then((scene) => {
-          if (room?.scene !== scene || active || renderer.getContext().isContextLost()) return;
+          if (
+            room?.scene !== scene ||
+            active ||
+            renderer.getContext().isContextLost()
+          )
+            return;
           // Three links during compileAsync, then looks up uniform and
           // attribute locations lazily. Resolve those caches once after
           // link completion. Unknown backends retain lazy first use.

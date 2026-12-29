@@ -106,3 +106,19 @@ test("split easing preserves the end cuts, road width and clearance around the i
     }
   }
 });
+
+test("only a complete split can retire its own parallel at-grade island filler", () => {
+  const id = "roads.seg.1l_5m_plain";
+  const filler = slab(id, 0, -7);
+  assert.equal(layout([...sample, filler])(id), undefined);
+  for (const input of [
+    [...sample.slice(0,3),filler],
+    [...sample,{...filler,rotY:90}],
+    [...sample,{...filler,src:"rd5"}],
+    [...sample,slab(id,0,-7,"rd0",.8)],
+  ]) assert.equal(layout(input)(id).count, 1);
+  const retained = layout([...sample,filler,slab(id,18,70,"rd5")])(id);
+  assert.equal(retained.count,1);
+  assert.equal(retained.matrices[14],70);
+  assert.equal(retained.sources[0],0x80000006);
+});

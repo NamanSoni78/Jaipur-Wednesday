@@ -5,6 +5,49 @@ import type {
 } from "../game/objects/part2Worker";
 import type { RenderRecipe } from "../game/objects/packedCity";
 
+// Close narrow joints only between coplanar infill panels in a single
+// fitted house. Measure all ends first, so collection order cannot change
+// which faces meet. Never bridge an entrance or extend an unpaired end.
+export function closePanelJoints(panels: Backing[]) {
+  if (panels.length < 2) return 0;
+  const ends = new Float64Array(panels.length * 2);
+  let joined = 0;
+  for (let i = 0; i < panels.length; i++) {
+    const a = panels[i];
+    for (let j = i + 1; j < panels.length; j++) {
+      const b = panels[j];
+      const facing = a.c * b.c + a.s * b.s;
+      if (
+        Math.abs(facing) < 0.99999 ||
+        Math.abs(a.y - b.y) > 0.012 ||
+        Math.abs(a.h - b.h) > 0.02 ||
+        a.finish !== b.finish
+      )
+        continue;
+      const dx = b.x - a.x,
+        dz = b.z - a.z;
+      if (Math.abs(dx * a.s + dz * a.c) > 0.025) continue;
+      const along = dx * a.c - dz * a.s;
+      const gap = Math.abs(along) - (a.w + b.w) * 0.5;
+      if (gap <= 0.001 || gap > 0.31) continue;
+      const near = 2 * i + Number(along > 0);
+      const far = 2 * j + Number(along * facing < 0);
+      ends[near] = Math.min(ends[near] || Infinity, gap / 2);
+      ends[far] = Math.min(ends[far] || Infinity, gap / 2);
+      joined++;
+    }
+  }
+  panels.forEach((b, i) => {
+    const left = ends[2 * i],
+      right = ends[2 * i + 1];
+    const shift = (right - left) * 0.5;
+    b.x += b.c * shift;
+    b.z -= b.s * shift;
+    b.w += left + right;
+  });
+  return joined;
+}
+
 // Garden-wall modules on an upper storey hide the recessed facade behind
 // them. Replace their exact volume with a plaster bay in the masonry batch.
 // Keep the decoded groups intact for contacts, streaming and far-ring reuse.
@@ -15,6 +58,7 @@ export function upperStoreys(
 ): BakedChunkResult {
   const terraces = chunk.terraces;
   if (!terraces?.size) return chunk;
+  const panels = new Map<number, Backing[]>();
   let replaced = 0;
   const layers = chunk.layers.map((layer) => {
     let removed = 0;
@@ -23,12 +67,17 @@ export function upperStoreys(
       const striped = g.recipeId.startsWith(
         "walls_gates.pillar.painted_stripes.",
       );
-      const masonryPost = /^walls_gates\.pillar\.(masonry_square|pilaster_wall)\./.test(g.recipeId);
+      const masonryPost =
+        /^walls_gates\.pillar\.(masonry_square|pilaster_wall)\./.test(
+          g.recipeId,
+        );
       const size = recipes.get(g.recipeId)?.bbox;
       if (
         !g.sources ||
         !size ||
-        (!striped && !masonryPost && !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId))
+        (!striped &&
+          !masonryPost &&
+          !/^walls_gates\.wall\.[^.]+\.h\d+_w3$/.test(g.recipeId))
       ) {
         groups.push(g);
         continue;
@@ -71,11 +120,18 @@ export function upperStoreys(
             // Only unify a corner on a measured intermediate floor.
             // Exclude detached posts and freestanding boundary masonry.
             const core = blocks[0];
-            const dx = m[k + 12] - core.x, dz = m[k + 14] - core.z;
+            const dx = m[k + 12] - core.x,
+              dz = m[k + 14] - core.z;
             const u = Math.abs(dx * core.c - dz * core.s);
             const v = Math.abs(dx * core.s + dz * core.c);
-            if (!(Math.abs(u - core.w / 2) < .45 && Math.abs(v - core.d / 2) < .45 &&
-                  core.rise && Math.abs(h - core.rise) < .025)) {
+            if (
+              !(
+                Math.abs(u - core.w / 2) < 0.45 &&
+                Math.abs(v - core.d / 2) < 0.45 &&
+                core.rise &&
+                Math.abs(h - core.rise) < 0.025
+              )
+            ) {
               keep.push(i);
               continue;
             }
@@ -145,8 +201,14 @@ export function upperStoreys(
           d,
           stone: false,
           finish: lower ? "dado" : "bay",
-          palette: lower && g.recipeId.includes(".lime_white.") ? 4 + id % 2 : id % 4,
+          palette:
+            lower && g.recipeId.includes(".lime_white.")
+              ? 4 + (id % 2)
+              : id % 4,
         });
+        let row = panels.get(id);
+        if (!row) panels.set(id, (row = []));
+        row.push(walls[walls.length - 1]);
         // The shallow ground-floor band is shaded on the face. Keep
         // the original depth and avoid a second box behind each door.
         if (lower) continue;
@@ -187,6 +249,7 @@ export function upperStoreys(
       ? { ...layer, groups, totalInstances: layer.totalInstances - removed }
       : layer;
   });
+  for (const row of panels.values()) closePanelJoints(row);
   return replaced
     ? {
         ...chunk,

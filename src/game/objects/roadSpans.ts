@@ -126,16 +126,32 @@ export function joinRoadSpans(
       bucket.push(span);
       cells.set(key, bucket);
     }
-  const extras = connectDividedRoads(roads, cells, cell, copies, height);
+  const islands = new Map<BakedRecipeGroup, Set<number>>();
+  const extras = connectDividedRoads(
+    roads,
+    cells,
+    cell,
+    copies,
+    height,
+    islands,
+  );
   const filtered = new Map<BakedRecipeGroup, BakedRecipeGroup>();
   for (const layer of chunk.layers) {
     if (layer.layer !== "roads") continue;
     for (const group of layer.groups) {
-      if (!group.sources || !group.recipeId.startsWith("roads.footpath."))
+      const buried = islands.get(group);
+      if (
+        !group.sources ||
+        (!buried && !group.recipeId.startsWith("roads.footpath."))
+      )
         continue;
-      const m = group.matrices;
+      const m = copies.get(group) ?? group.matrices;
       const keep: number[] = [];
       for (let i = 0; i < group.count; i++) {
+        if (buried) {
+          if (!buried.has(i)) keep.push(i);
+          continue;
+        }
         const k = i * 16,
           x = m[k + 12],
           z = m[k + 14],
@@ -256,6 +272,7 @@ function connectDividedRoads(
   cell: (x: number, z: number) => number,
   copies: Map<BakedRecipeGroup, Float32Array>,
   height: (x: number, z: number) => number,
+  islands: Map<BakedRecipeGroup, Set<number>>,
 ) {
   const extras = new Map<
     BakedRecipeGroup,
@@ -279,6 +296,7 @@ function connectDividedRoads(
         )
           continue;
         const key = cell((a.x + b.x) / 2, (a.z + b.z) / 2);
+        const fillers: Span[] = [];
         const sides: Span[] = [];
         let blocked = false;
         for (let u = -1; u <= 1; u++)
@@ -300,8 +318,15 @@ function connectDividedRoads(
                 t.length < 6 &&
                 t.group.sources![t.offset / 16] ===
                   a.group.sources![a.offset / 16]
-              )
+              ) {
+                if (
+                  t.group.recipeId === "roads.seg.1l_5m_plain" &&
+                  Math.abs(t.s * a.s + t.c * a.c) > 0.999 &&
+                  Math.abs(t.y - height(t.x, t.z)) < 0.45
+                )
+                  fillers.push(t);
                 continue;
+              }
               if (
                 t.group.recipeId !== "roads.seg.2l_7m_10m_dashed" ||
                 Math.abs(x) < 6.4 ||
@@ -379,6 +404,14 @@ function connectDividedRoads(
           }
         }
         if (pieces.length !== 4) continue;
+        // The pre-split stub is already covered by the terrain asphalt.
+        // Its conflicting kerbs and tyre highlights run into the island.
+        // Keep the authored mask and omit only that redundant visual slab.
+        for (const t of fillers) {
+          let indices = islands.get(t.group);
+          if (!indices) islands.set(t.group, (indices = new Set()));
+          indices.add(t.offset / 16);
+        }
         for (const t of sides) {
           claimed.add(t);
           const m = copies.get(t.group) ?? t.group.matrices.slice();

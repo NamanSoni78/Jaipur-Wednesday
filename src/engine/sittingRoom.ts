@@ -39,6 +39,8 @@ export function sittingRoom() {
       if(normal.y>.99 && abs(size.x-.28)<.001 && abs(size.z-.38)<.001) decor=7.;
       if(abs(size.x-1.5)<.001 && abs(size.z-2.17)<.001) decor=8.;
       if(abs(size.x-.48)<.001 && abs(size.y-.34)<.001 && abs(size.z-.48)<.001) decor=9.;
+      if(normal.x<-.96 && abs(size.x-.17)<.001 && abs(size.y-1.63)<.001) decor=10.;
+      if(abs(size.x-.53)<.001 && abs(size.z-.94)<.001) decor=11.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -119,6 +121,27 @@ export function sittingRoom() {
         float ink=min(hem,min(abs(petal-.103),abs(length(uv)-.312)));
         diffuseColor.rgb*=.68+.32*smoothstep(.0,.13,.5-max(uv.x,uv.y));
         diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.78*(1.-smoothstep(.007,.011+aa,ink)));
+      }
+      if(decor==10.){
+        // Recessed rosewood panels and brass arch inlays, aligned to the
+        // long axis of the bed. Keep the lower rail behind the pillows.
+        vec2 wood=vec2(p.z+.96,p.y-1.14);
+        vec2 inset=vec2(fract(wood.x/.37+.5)-.5,wood.y);
+        float arch=max(-inset.y-.24,length(vec2(inset.x*.37,max(0.,inset.y-.135)))-.143);
+        float aa=clamp(fwidth(arch),.001,.016);
+        float bead=1.-smoothstep(.003,.006+aa,abs(arch-.011));
+        float groove=1.-smoothstep(.002,.009+aa,abs(arch+.009));
+        float edge=1.-smoothstep(.005,.01+aa,abs(abs(wood.y-.04)-.37));
+        float cut=1.-smoothstep(.89,.93,abs(wood.x));
+        float grain=sin(wood.x*208.+sin(wood.y*12.+wood.x*10.)*1.8);
+        diffuseColor.rgb*=1.+.11*grain-.33*cut*(1.-smoothstep(-.02,.01,arch))-.28*cut*groove;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.4,.089),max(cut*bead,edge)*.91);
+      }
+      if(decor==11.){
+        float hem=abs(abs(motif.x)-.398);
+        float piping=1.-smoothstep(.006,.01+fwidth(hem),hem);
+        diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,piping*.78);
+        diffuseColor.rgb*=.65+.35*smoothstep(-.5,.05,motif.y);
       }
       if(decor==8.){
         // Diamond quilting, block-printed flowers and a woven edge.
@@ -585,8 +608,7 @@ export function sittingRoom() {
   // Carved headboard, stitched quilt, bolsters and bedside cabinet.
   part(walnut, 1.91, 0.24, -0.96, 2.35, 0.4, 2.18);
   part(teak, 2.98, 0.87, -0.96, 0.17, 1.63, 2.26, "soft");
-  for (let i = -4; i <= 4; i++)
-    part(brass, 2.876, 1.16, -0.96 + i * 0.229, 0.06, 0.51, 0.036);
+  part(teak, 2.976, 1.68, -0.96, 0.21, 0.078, 2.31);
   part(cream, 1.87, 0.58, -0.96, 2.26, 0.32, 2.12, "soft");
   part(blue, 1.47, 0.754, -0.96, 1.5, 0.145, 2.17, "soft");
   for (let k = 0; k < 3; k++)

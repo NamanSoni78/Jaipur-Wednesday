@@ -6,6 +6,7 @@ import { joinRoadSpans } from "../../../src/game/objects/roadSpans.ts";
 const root = "public/world/part2";
 let chunks = 0,
   added = 0;
+const omissions = [];
 const sites = [],
   shifts = [];
 for (const zone of readdirSync(root)
@@ -26,9 +27,24 @@ for (const zone of readdirSync(root)
     const result = joinRoadSpans(tile, recipes, (x, z) => hf.heightAt(x, z));
     chunks++;
     for (const g of result.layers[0].groups) {
-      const before = tile.layers[0].groups.find(
+      let before = tile.layers[0].groups.find(
         (t) => t.recipeId === g.recipeId,
       );
+      // Match the one known redundant island plate separately. Keep
+      // the original addition and shift checks on every surviving span.
+      if (tile.key === "c12_19" && g.recipeId === "roads.seg.1l_5m_plain" && g.count < before.count) {
+        const original = before.matrices;
+        const index = before.sources.findIndex((id,i) =>
+          id === 0x80000001 && Math.abs(original[16*i+12]-990.6)<.001 &&
+          Math.abs(original[16*i+14]-3755.36)<.001);
+        assert.ok(index >= 0);
+        assert.equal(g.count, before.count - 1);
+        const keep = (_,i) => i !== index;
+        assert.deepEqual(g.sources, before.sources.filter(keep));
+        omissions.push([tile.key,g.recipeId,990.6,3755.36]);
+        before = {...before, count:before.count-1,
+          matrices:original.filter((_,i) => Math.floor(i/16)!==index)};
+      }
       for (let i = 0; i < before.count; i++) {
         const k = i * 16,
           m = before.matrices,
@@ -63,4 +79,5 @@ for (const zone of readdirSync(root)
   }
 }
 assert.equal(chunks, 400);
-console.log(JSON.stringify({ chunks, added, sites, shifts }, null, 2));
+assert.equal(omissions.length, 1);
+console.log(JSON.stringify({ chunks, added, sites, shifts, omissions }, null, 2));

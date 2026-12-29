@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { upperStoreys } from "../../../src/engine/upperStoreys.ts";
+import { upperStoreys, closePanelJoints } from "../../../src/engine/upperStoreys.ts";
 import { seatEntrances } from "../../../src/game/objects/entrances.ts";
 
 const wall = "walls_gates.wall.brick_red.h220_w3";
@@ -143,5 +143,22 @@ test("stone posts must meet an upper slab, match its rise and sit on the fitted 
       chunk.terraces.get(1)[0]={...core,...change};
       assert.equal(upperStoreys(chunk,catalog,[]),chunk);
     }
+  }
+});
+
+test("close both sides of rotated infill without enlarging the outer footprint", () => {
+  const make=(z,s=1)=>({x:4,y:6,z,c:0,s,h:2.42,w:3,finish:"bay"});
+  const a=make(0), b=make(3.24,-1), c=make(6.48);
+  assert.equal(closePanelJoints([c,a,b]),2);
+  assert.ok(Math.abs(a.z-a.w/2+1.5)<1e-6);
+  assert.ok(Math.abs(a.z+a.w/2-b.z+b.w/2)<1e-6);
+  assert.ok(Math.abs(c.z-c.w/2-b.z-b.w/2)<1e-6);
+  assert.ok(Math.abs(c.z+c.w/2-7.98)<1e-6);
+  assert.equal(closePanelJoints([a,b,c]),0);
+  for (const delta of [{x:4.3},{y:3.58},{z:4},{s:0,c:1},{finish:"dado"}]){
+    const row=[make(0),{...make(3.24),...delta}];
+    const old=structuredClone(row);
+    assert.equal(closePanelJoints(row),0);
+    assert.deepEqual(row,old);
   }
 });
