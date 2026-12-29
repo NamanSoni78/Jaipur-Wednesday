@@ -193,6 +193,10 @@ export function fitTerraces(
       boxes.push({ ...centre, c, s, y, w: width, h: height, d: depth, stone: false, finish });
     };
     push((low + top) / 2, w - 0.11, top - low, d - 0.11, "core");
+    // The buried skirt can grow when fitting to a slope. Storeys stay
+    // anchored to the roof, independent of that extra foundation depth.
+    boxes[0].levels = levels;
+    boxes[0].rise = rise;
     push(top + 0.015, w + 0.48, 0.2, d + 0.48, "ledge");
     // Keep a small upstand on the rear edge. The front remains open
     // for the authored parapet or rooftop equipment.

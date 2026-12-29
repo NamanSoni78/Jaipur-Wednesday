@@ -13,6 +13,8 @@ export interface Backing {
   stone: boolean;
   finish?: "core" | "ledge" | "bay" | "step" | "dado" | "pier";
   palette?: number;
+  levels?: number;
+  rise?: number;
 }
 interface Panel {
   x: number;

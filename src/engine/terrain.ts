@@ -124,6 +124,11 @@ export class TerrainSystem {
             `#include <color_fragment>
         // Blue is reserved for solid entrance panels. Swap channels
         // back to warm limewash before applying the ordinary lighting.
+        // Float instance colours carry the measured storey count and
+        // rise for fitted cores. Restore the plaster tint before lighting.
+        bool fitted=diffuseColor.g>2.;
+        vec2 floors=diffuseColor.rg;
+        if(fitted) diffuseColor.rgb=vec3(.4564,.15,.0802);
         bool solidPanel=diffuseColor.b>diffuseColor.r;
         if(solidPanel) diffuseColor.rgb=diffuseColor.bgr;
         bool chuna=solidPanel && diffuseColor.g>.49;
@@ -168,6 +173,13 @@ export class TerrainSystem {
           diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
         } else if(wallLocal.z>.5 && wallSize.y>=1.4 && wallSize.x>=.7){
           vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
+          if(fitted) {
+            float level=floors.x-(1.-wallLocal.y)*wallSize.y/floors.y;
+            // Clamp below the ground floor so the plinth never repeats
+            // the window of a fictitious basement on a steep bank.
+            bay.y=max(0.,level);
+            diffuseColor.rgb*=.59+.41*smoothstep(-.02,.18,level);
+          }
           vec2 q=abs(fract(bay)-.5);
           float aa=clamp(length(fwidth(bay)),.003,.14);
           // Stable house-wide lintel profile. Adjacent windows share joinery,
@@ -437,9 +449,13 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
         const limewash = [0xd59972, 0xcb8368, 0xe4b386, 0xc87e59, 0xe3c7a0, 0xeacba4];
-        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette }, i) => {
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
+          if (finish === "core" && levels && rise) {
+            batch.setColorAt(i, tint.setRGB(levels, rise, 0));
+            return;
+          }
           if (finish === "dado") {
             tint.set(limewash[palette ?? 0]);
             batch.setColorAt(i, tint.setRGB(tint.b, tint.g, tint.r));

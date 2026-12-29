@@ -31,6 +31,7 @@ import { applyLayout } from "./lotLayout";
 import lotFit from "./lotFit.json";
 import { fitTerraces } from "./terraces";
 import { alignFrontages } from "./frontage";
+import { fitServiceEnds } from "./serviceEnds";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
 import { roadGrid } from "./roadGrid";
@@ -1607,6 +1608,7 @@ export class Part2Loader {
     if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
     if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
     if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);
+    if (field) fitServiceEnds(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     if (field) seatEntrances(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     if (field) baked.entries = fitThresholds(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     const emitters = this.extractChunkLights(baked, recipes);

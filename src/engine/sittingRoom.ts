@@ -36,6 +36,7 @@ export function sittingRoom() {
       // Exposed binding faces only. Side covers keep the base dye.
       if(normal.x<-.99 && abs(size.x-.30)<.001 && abs(size.z-.118)<.001) decor=5.;
       if(abs(size.x-.47)<.001 && abs(size.y-.27)<.001 && abs(size.z-.47)<.001) decor=6.;
+      if(normal.y>.99 && abs(size.x-.28)<.001 && abs(size.z-.38)<.001) decor=7.;
       roomPos=(instanceMatrix*vec4(position,1.)).xyz;
     `,
       );
@@ -116,6 +117,19 @@ export function sittingRoom() {
         float ink=min(hem,min(abs(petal-.103),abs(length(uv)-.312)));
         diffuseColor.rgb*=.68+.32*smoothstep(.0,.13,.5-max(uv.x,uv.y));
         diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.78*(1.-smoothstep(.007,.011+aa,ink)));
+      }
+      if(decor==7.){
+        // Ruled ledger, red margin and broken ink strokes on each page.
+        vec2 page=vec2(abs(p.x),p.z+.52);
+        vec2 pen=page*vec2(80.,29.);
+        vec2 aa=clamp(fwidth(pen),.01,1.);
+        float margin=1.-smoothstep(.06,.1+aa.x,abs(pen.x-4.));
+        float field=step(.068,page.x)*step(page.x,.25)*step(abs(page.y),.148);
+        float stroke=abs(fract(pen.y)-.5);
+        float ink=step(.27,fibre(floor(pen)))*(1.-smoothstep(.055,.11+aa.y,stroke));
+        diffuseColor.rgb*=.52+.48*smoothstep(0.,.036,page.x);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.05,.018),margin*.74);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.042,.026,.021),ink*field*(1.-aa.y));
       }
       if(decor==5.){
         vec2 uv=abs(motif);
@@ -303,7 +317,19 @@ export function sittingRoom() {
       vec3 facade=mix(plaster,vec3(.10,.054,.059),skyNight);
       facade=mix(facade,mix(vec3(.18,.135,.128),vec3(1.6,.65,.18),skyNight*step(.44,roofSeed(cell+floor(u*4.)*7.))),glass);
       viewTint=mix(viewTint,facade,smoothstep(-aa,aa,below));
-      diffuseColor.rgb=viewTint+vec3(.075,.055,.04)*(1.-skyNight);
+      // Intersect the sightline with the two faces of the timber
+      // grille. The nearest window stays readable at oblique angles.
+      vec2 pitch=vec2(.158,.185);
+      vec2 centre=vec2(1.7*floor(panePos.x/1.7+.5),1.64);
+      vec2 grid=panePos.xy-centre-.017*slope;
+      vec2 width=max(fwidth(grid)*.5,vec2(.0004));
+      vec2 dist=abs(mod(grid+pitch*.5,pitch)-pitch*.5);
+      vec2 edge=dist-.013-min(abs(slope)*.021,vec2(.045));
+      vec2 bar=1.-smoothstep(-width,width,edge);
+      float timber=max(bar.x,bar.y);
+      vec3 wood=vec3(.24,.064,.024)*(.58+.42*max(bar.x,bar.y));
+      wood+=vec3(.24,.13,.065)*(1.-smoothstep(.001,.004+width.y,abs(dist.y-.011)));
+      diffuseColor.rgb=mix(viewTint+vec3(.075,.055,.04)*(1.-skyNight),wood,timber);
     `,
       );
   };
@@ -365,10 +391,6 @@ export function sittingRoom() {
     pane.position.set(x, 1.65, -3.435);
     pane.updateMatrix();
     panes.setMatrixAt(arch++, pane.matrix);
-    for (let j = -3; j <= 3; j++)
-      part(teak, x + j * 0.158, 1.65, -3.406, 0.026, 1.74, 0.045);
-    for (let j = -4; j <= 4; j++)
-      part(teak, x, 1.64 + j * 0.185, -3.405, 1.2, 0.026, 0.04);
     for (const sign of [-1, 1]) {
       part(cream, x + sign * 0.67, 1.47, -3.39, 0.145, 1.6, 0.3);
       part(brass, x + sign * 0.67, 2.21, -3.36, 0.23, 0.095, 0.34);
@@ -511,16 +533,6 @@ export function sittingRoom() {
       part(teak, 0.86 * sign, 0.3, -0.67 + end * 0.32, 0.095, 0.6, 0.095);
     part(brass, 0.46 * sign, 0.655, -0.24, 0.12, 0.04, 0.06);
     part(cream, 0.143 * sign, 0.859, -0.52, 0.28, 0.05, 0.38);
-    for (let i = 0; i < 4; i++)
-      part(
-        0x845539,
-        0.145 * sign,
-        0.885,
-        -0.62 + i * 0.049,
-        0.19,
-        0.002,
-        0.007,
-      );
   }
   for (let i = 0; i < 4; i++)
     part(

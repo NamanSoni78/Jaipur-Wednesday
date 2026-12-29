@@ -420,7 +420,7 @@ async function worker() {
         break;
       } catch (err) {
         console.warn(
-          `  [retry ${attempt}/3] ${jobs[idx].location} (${jobs[idx].preset}): ${String(err).slice(0, 140)}`,
+          `  [retry ${attempt}/3] ${jobs[idx].location} (${jobs[idx].preset}): ${String(err).slice(0, 580)}`,
         );
         if (attempt === 3) throw err;
         await new Promise((r) => setTimeout(r, 2500));

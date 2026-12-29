@@ -5,6 +5,7 @@ import { hf, recipes, bake } from "./map-input.mjs";
 import { alignFrontages } from "../../../src/game/objects/frontage.ts";
 import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
 import { fitTerraces } from "../../../src/game/objects/terraces.ts";
+import { fitServiceEnds } from "../../../src/game/objects/serviceEnds.ts";
 import { applyLayout } from "../../../src/game/objects/lotLayout.ts";
 import { seatEntrances } from "../../../src/game/objects/entrances.ts";
 import { fitThresholds } from "../../../src/game/objects/thresholds.ts";
@@ -85,6 +86,8 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
     alignFrontages(chunk, recipes, ground, carriagewayLinks);
     fitTerraces(chunk, recipes, ground);
     applyLayout(chunk, recipes, ground, layout);
+    const ends = fitServiceEnds(chunk, recipes, ground);
+    if (process.argv.includes("--service")) report.serviceEnds = (report.serviceEnds ?? 0) + ends;
     stats.doors += seatEntrances(chunk, recipes, ground);
     if(process.argv.includes("--thresholds")){
       scan(chunk,report.before);

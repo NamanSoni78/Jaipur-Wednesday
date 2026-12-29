@@ -56,6 +56,9 @@ test("stacked panels share a supported roof, cornice, sill and hanging sign", ()
   const [core, cap] = boxes;
   assert.ok(core.y - core.h / 2 < -0.32);
   assert.equal(core.finish, "core");
+  assert.equal(core.levels, 2);
+  assert.ok(core.h > core.levels * core.rise + 0.31);
+  assert.ok(Math.abs(core.y + core.h / 2 - core.rise - g[1].matrices[13]) < 1e-5);
   assert.equal(cap.finish, "ledge");
   assert.ok(Math.abs(g[1].matrices[13] - g[5].matrices[13]) < 1e-5);
   assert.ok(Math.abs(g[1].matrices[13] + 2 * g[1].matrices[5] - cap.y) < 0.02);
