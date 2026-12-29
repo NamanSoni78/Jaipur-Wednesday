@@ -1,3 +1,4 @@
+import { afterCityCommands } from "./roomWarmup";
 import { canStand, type Plan } from "./roomPlan";
 import * as T from "three";
 import type { Entrance } from "../game/objects/thresholds";
@@ -24,6 +25,8 @@ export function houseVisit(
     door: Entrance | undefined,
     active: string | undefined;
   const refresh = new RoomRefresh();
+  let cityRevision = 0;
+  let cancelWarmup: (() => void) | undefined;
   let frames = 0,
     reflectionMs = 0;
   let plan: Plan = "salon",
@@ -70,6 +73,7 @@ export function houseVisit(
       if (active) exit();
       else if (door && room) {
         refresh.invalidate();
+        cancelWarmup?.();
         active = door.key;
         startedAt = performance.now();
         frameWaitMs = firstDrawMs = firstSubmitMs = 0;
@@ -155,6 +159,7 @@ export function houseVisit(
       };
     },
     approach(next: Entrance | undefined, eye: T.Vector3) {
+      cityRevision++;
       const target =
         next && (eye.x - next.x) ** 2 + (eye.z - next.z) ** 2 <= 16
           ? next
@@ -175,15 +180,22 @@ export function houseVisit(
           // Three links during compileAsync, then looks up uniform and
           // attribute locations lazily. Resolve those caches once after
           // link completion. Unknown backends retain lazy first use.
-          const start = performance.now();
-          scene.traverse((node) => {
-            if (!(node instanceof T.Mesh)) return;
-            const props = renderer.properties.get(node.material) as {
-              currentProgram?: { getUniforms?: () => unknown };
-            };
-            props.currentProgram?.getUniforms?.();
-          });
-          reflectionMs = performance.now() - start;
+          const gl = renderer.getContext() as WebGL2RenderingContext;
+          cancelWarmup = afterCityCommands(
+            gl,
+            () => {
+              const start = performance.now();
+              scene.traverse((node) => {
+                if (!(node instanceof T.Mesh)) return;
+                const props = renderer.properties.get(node.material) as {
+                  currentProgram?: { getUniforms?: () => unknown };
+                };
+                props.currentProgram?.getUniforms?.();
+              });
+              reflectionMs = performance.now() - start;
+            },
+            () => cityRevision,
+          );
         });
       } else if (room && target) {
         room.furnish(target.key);
@@ -245,6 +257,7 @@ export function houseVisit(
       document.removeEventListener("mousemove", move);
       document.removeEventListener("pointerlockchange", lock);
       hint.remove();
+      cancelWarmup?.();
       room?.dispose();
       room = undefined;
       states.clear();
