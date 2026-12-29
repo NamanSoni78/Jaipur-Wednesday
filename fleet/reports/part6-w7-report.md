@@ -6,11 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Shopfronts, Tonk Road and bedroom
+## Western highway, shopfront and salon
 
-[Images and measurements](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/shop-bedroom.md) · [Previous review](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/lane-study.md)
+[Eight pairs and timing table](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/highways.md) · [Earlier bedroom pass](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/shop-bedroom.md)
 
-Closed the visible infill slot and removed one redundant island plate. The bedroom has a working bedside lamp and uses 496 fewer triangles. Final runs deferred uniform lookup to entry, which took 25.2–30.5 ms. Shopfront and driver software timings worsened. The lantern still crowds the portal. Types and build passed, v021 15/15 and v023 91/91. 1,068 images include 508 FAIL and 24 historical calibration frames.
+Aligned 21 feeder modules in one corridor, shaded dividers and recessed the obstructing corner lamp. Salon geometry fell by 600 triangles. Wide highway timing worsened and the elevated Tonk segment remains disconnected. Types and build passed, v021 15/15 and v023 95/95. 1,084 images include 513 FAIL and 24 historical calibration frames.
 
 ## Home layouts and hillside fixes
 

@@ -388,6 +388,19 @@ def verify():
             assert all(r[k]==ref[k] for k in ("camera","slot","preset","warmup","ticks","sha256"))
             assert r["house"]["warm"] and r["house"]["frames"]==int(pose=="inside")
             assert r["tris"]<=ref["tris"]*1.05 and r["draws"]<=ref["draws"]*1.05
+    for location,poses in (("west_highway",("crossing","seam")),("tonk_road",("highway",)),
+                           ("brahmapuri",("shopfront",)),("home",("outside","inside","shut","dark"))):
+        for pose in poses:
+            old,new=[frame(phase,location,pose) for phase in ("pre46","iter47")]
+            assert all(old[k]==new[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
+            assert new["draws"]<=old["draws"]*1.05 and new["tris"]<=old["tris"]*1.05
+            if location=="home":
+                if pose=="outside":
+                    assert old["house"]["frames"]==new["house"]["frames"]==0
+                else:
+                    assert all(old["house"][k]==new["house"][k] for k in ("active","position","state"))
+                    assert new["tris"]<=old["tris"]-600
+    assert len({frame("iter47","home",p)["sha256"] for p in ("inside","shut","dark")})==3
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
