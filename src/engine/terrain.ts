@@ -1,3 +1,4 @@
+import { markedRoads } from "./markedRoads";
 import { tonkMetro } from "./metro";
 import { approach, blocksEntry, entranceHeading, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
@@ -619,6 +620,15 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
             fringe.push(x, z, c, s, width, depth);
         }
       }
+    const marked = markedRoads(visual,(x,z)=>this.field.groundMeshHeightAt(x,z));
+    if (marked) {
+      visual = marked.visual;
+      for (const {axis:{x,z,c,s},length} of marked.spans) {
+        spans.push(x,z,c,s,7.5,length);
+        const dx=x-tile.origin.x, dz=z-tile.origin.y;
+        if (Math.min(dx,dz,SIDE-dx,SIDE-dz)<75) fringe.push(x,z,c,s,7.5,length);
+      }
+    }
     this.overlay.add(group, { roads: Float64Array.from(roads), roots: Float64Array.from(roots) });
     tile.spans = Float64Array.from(spans);
     tile.fringe = Float64Array.from(fringe);

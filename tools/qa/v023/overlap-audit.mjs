@@ -117,6 +117,7 @@ function load(layout) {
             w: roads[i + 4] / 2,
             d: roads[i + 5] / 2,
             obstacle: true,
+            road: true,
           });
       });
       fitTerraces(chunk, recipes, ground);
@@ -332,6 +333,49 @@ function solve({ houses, obstacles }) {
       move.b.z = move.q.z;
     }
   }
+  // A commercial "plaza" can be a repeated building kit, separate from
+  // a public square. Try a translation only for single-building kits
+  // after ordinary houses have settled. Do not move multi-part sites.
+  const settled = index([...houses, ...obstacles]);
+  for (const a of houses) {
+    if (a.count !== 1 || a.source <= 0) continue;
+    const kiosk = !a.fixed && /\.kiosk_shop_1f\./.test(a.name);
+    const plaza = a.fixed && /\.(bldg|comm)\.(market|highway|corner)_plaza_\d+f\./.test(a.name);
+    if (!kiosk && !plaza) continue;
+    const tags = recipes.get(a.name)?.tags ?? [];
+    if (!tags.includes("building") || tags.some(t => /landmark|heritage|religious/.test(t))) continue;
+    const nearby = settled(a, 13);
+    // A kiosk can sit on a bus bay from the adjacent chunk even when
+    // the in-chunk road fit was clean. Require a clear landing on all sides.
+    if (!nearby.some(b => (kiosk ? b.road : !b.obstacle) && penetration(a,b,0))) continue;
+    const limits = nearby.map(b => ({
+      b, allowed: b.obstacle && !kiosk ? (penetration(a,b,.25)?.depth ?? 0) : 0
+    }));
+    const origin = a.start ?? a;
+    const floor = ground(a.x,a.z);
+    let best = Infinity, move;
+    for (let i=-60;i<=60;i++) for (let j=-60;j<=60;j++) {
+      const distance = Math.hypot(i,j)*.1;
+      if(distance>(kiosk ? 3 : 6) || distance>=best) continue;
+      const x=a.x+i*.1, z=a.z+j*.1;
+      const dy = ground(x,z)-floor;
+      if(Math.abs(dy)>.58 || Math.hypot(x-origin.x,z-origin.z)>6 ||
+         Math.abs(ground(x,z)-ground(origin.x,origin.z))>.58) continue;
+      const candidate={...a,x,z};
+      if(limits.some(({b,allowed})=>(penetration(candidate,b,b.obstacle ? .25 : .12)?.depth??0)>allowed))continue;
+      const cost=distance + Math.abs(dy);
+      if(cost>=best) continue;
+      best=cost;
+      move={x,z};
+    }
+    if(move){
+      if(!a.start) {
+        a.start={...a};
+        active.push(a);
+      }
+      Object.assign(a,move);
+    }
+  }
   const plan = {};
   for (const a of active) {
     const { origin: o, start } = a,
@@ -360,6 +404,8 @@ const locked = new Set(baseline.houses.filter((a) => a.fixed).map((a) => a.key))
 const stats = (pairs) => {
   const rr = [...pairs.values()].filter((r) => !r.b.obstacle && r.depth > 0.001);
   return {
+    kioskRoadSites: new Set([...pairs.values()].filter(r => r.b.road &&
+      r.a.name.includes(".kiosk_shop_1f.") && r.depth>.001).map(r=>r.a.key)).size,
     overlaps: rr.length,
     deep: rr.filter((r) => r.depth > 0.32).length,
     seams: rr.filter((r) => r.a.chunk !== r.b.chunk).length,
