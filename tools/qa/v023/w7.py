@@ -420,6 +420,21 @@ def verify():
                     assert r["tris"]<=old["tris"]-192 and r["draws"]==old["draws"]
                 if pose=="outside":
                     assert r["house"]["frames"]==0
+    for pose in ("median","highway"):
+        old=frame("again50" if pose=="median" else "iter50","tonk_road",pose)
+        for phase in ("again51","iter52"):
+            r=frame(phase,"tonk_road",pose)
+            assert all(r[k]==old[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
+            refresh=r["refresh"]
+            assert 0<refresh["shadowTriangles"]<=refresh["triangles"]
+            assert 0<refresh["shadowDraws"]<=refresh["draws"]
+            assert r["tris"]<=old["tris"]*1.05 and r["draws"]<=old["draws"]*1.05
+    spike=frame("iter50","tonk_road","median")
+    measured=frame("again51","tonk_road","median")
+    assert measured["refresh"]["triangles"]==spike["tris"]
+    assert measured["tris"]+measured["refresh"]["shadowTriangles"]==spike["tris"]
+    assert frame("iter51","home","outside")["house"]["frames"]==0
+    assert frame("iter51","home","inside")["tris"]<=frame("iter49","home","inside")["tris"]-384
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10

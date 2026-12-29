@@ -199,14 +199,16 @@ if(vRoad.w>.5) {
     // longitudinal origin as the kerbs so a slab seam never restarts them.
     if(vHalfWidth>=3.45){
       float along=abs(fract(vKerbMetres*.125+.5)-.5)*8.;
-      float lateralGap=abs(gutter-.245);
-      float edge=max(along-.405,lateralGap-.148);
+      // Outer paint is 12 cm wide at 22 cm from the kerb.
+      // Fit a 14 cm slot drain entirely inside the 16 cm shoulder.
+      float lateralGap=abs(gutter-.08);
+      float edge=max(along-.405,lateralGap-.07);
       float aa=clamp(fwidth(edge),.003,.07);
-      float frame=(1.-smoothstep(-aa,aa,edge))*detail*(1.-vCrossing);
+      float frame=(1.-smoothstep(-aa,aa,edge))*detail*(1.-vCrossing)*(1.-smoothstep(.023,.055,aa));
       float slot=abs(fract(vKerbMetres*12.5)-.5);
-      float hole=(1.-smoothstep(.13,.24,slot))*(1.-smoothstep(-.04,-.022,edge));
+      float hole=(1.-smoothstep(.13,.24,slot))*(1.-smoothstep(-.025,-.012,edge));
       hole=mix(hole,.32,smoothstep(.01,.045,aa));
-      tar=mix(tar,vec3(.078,.073,.064)*(.84+.45*fleck)*(1.-.92*hole),frame);
+      tar=mix(tar,vec3(.143,.134,.116)*(.84+.45*fleck)*(1.-.96*hole),frame);
       roadVariation=mix(roadVariation,.12,frame);
     }
     diffuseColor.rgb=tar*(vRoad.w>2.5?.87:1.);
