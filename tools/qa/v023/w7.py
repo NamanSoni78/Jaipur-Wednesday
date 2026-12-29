@@ -435,6 +435,18 @@ def verify():
     assert measured["tris"]+measured["refresh"]["shadowTriangles"]==spike["tris"]
     assert frame("iter51","home","outside")["house"]["frames"]==0
     assert frame("iter51","home","inside")["tris"]<=frame("iter49","home","inside")["tris"]-384
+    for location,poses,source in (("portals",("narrow","carved"),"pre55"),
+                                  ("home",("outside","inside"),"iter51")):
+        for pose in poses:
+            old,new=[frame(ph,location,pose) for ph in (source,"iter55")]
+            assert all(new[k]==old[k] for k in ("camera","slot","preset","warmup","ticks","pr","rd"))
+            assert new["draws"]<=old["draws"]*1.05 and new["tris"]<=old["tris"]*1.05
+            if pose=="inside":
+                assert old["house"]["active"]==new["house"]["active"]=="c10_10/75"
+                assert new["tris"]<=old["tris"]-112
+            if pose=="outside":
+                assert new["house"]["warm"] and new["house"]["frames"]==0
+    assert not frame("iter54","home","return")["house"].get("active")
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10

@@ -6,11 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Shadow refreshes, highway edges and homes
+## House entrances and the salon
 
-[Frame comparisons and timing table](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/shadow-work.md) · [Metro](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/metro.md)
+[Entrance audit and captures](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/house-entrances.md) · [Shadow diagnostics](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/shadow-work.md)
 
-Reproduced the 314,728 median total twice, including 150,330 shadow triangles. Distant uploads no longer request unnecessary shadow updates. Added shoulder drains and glazed terrace tiles. Salon saves 384 triangles. Types and build passed, v021 15/15 and v023 99/99. 1,111 images include 524 FAIL and 24 historical calibration frames.
+Same-house pillar overlaps fell from 27 to zero across 1,564 fitted doors. One door narrowed to 1.125 m. Some sills still look steep. The salon saves 112 triangles. Types and build passed, v021 15/15 and v023 103/103. 1,122 native images include 526 FAIL and 24 historical calibration frames.
 
 ## Home layouts and hillside fixes
 
