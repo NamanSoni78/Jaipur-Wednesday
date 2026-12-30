@@ -191,6 +191,17 @@ function corridors(options) {
     north_lots: { bend: [157,325,21,305,-40], pair: [370,255,19,325,-39], facades: [153,315,5,280,-9], ridge: [345,227,10,125,-20] },
     east_seam: { boundary: [2711,2012,19,308,-40], roofs: [2684,1982,11,151,-21] },
     ward15: { roofscape: [157,281,23,254,-32], row: [156,284,3,262,-3], courtyard: [216,394,18,324,-34], stack: [88,405,11,303,-26] },
+    // One independent streaming anchor per measured carriageway conflict.
+    ...(process.env.SETBACKS ? {
+      science_park: { apartments: [-2984,1536,26,35,-38], approach: [-2978,1535,4,27,-6] },
+      civil_lines: { corner: [-1942,1582,23,119,-38] },
+      sanganer: { compact: [-1909,2802,22,74,-41] },
+      malviya: { sidestreet: [1587,2042,25,41,-39], shops: [1591,2054,20,143,-31] },
+      gopalpura: { kiosk: [2652,2064,23,47,-39] },
+      chandpole: { haveli: [104,1854,20,135,-36] },
+      bani_park: { homes: [2372,14,26,295,-43] },
+      west_yards: { lane: [-3764,418,19,314,-38] },
+    } : {}),
     ...(process.env.LOTSEAMS ? { waterworks: { compound: [-2937,1777,26,319,-37] }, market_edge: { arcade: [-1971,770,28,316,-42] }, east_corner: { plaza: [1582,2178,22,44,-37] } } : {}),
     ...(process.env.JAMBS ? { portals: { narrow: [314.33,244.56,1.48,87,-10], carved: [124.16,375.18,1.53,101.3,-8] } } : {}),
     tonk_road: { median: [985,3750,4,172,-7], highway: [1015,3800,22,325,-24], pier: [968,3644,3,166,-5] },

@@ -8,6 +8,9 @@ import { alignFrontages, penetration } from "../../../src/game/objects/frontage.
 import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
 import { fitTerraces } from "../../../src/game/objects/terraces.ts";
 import { centre, applyLayout } from "../../../src/game/objects/lotLayout.ts";
+import { parallelLanes } from "../../../src/game/objects/parallelLanes.ts";
+import { markedRoads } from "../../../src/engine/markedRoads.ts";
+import { ordinaryBuilding, setback, yieldSpace } from "./setbacks.mjs";
 const world = "public/world/part2/";
 const target = "src/game/objects/lotFit.json";
 const ground = (x, z) => hf.groundMeshHeightAt(x, z);
@@ -105,6 +108,18 @@ function load(layout) {
       .sort()) {
       chunks++;
       const chunk = bake(JSON.parse(readFileSync(dir + f)));
+      // Match the loader's feeder-road alignment before measuring lots.
+      for (const layer of chunk.layers) {
+        layer.totalInstances = 0;
+        for (const g of layer.groups) {
+          g.colors = new Float32Array(g.count * 3);
+          layer.totalInstances += g.count;
+        }
+      }
+      parallelLanes(chunk, recipes, ground);
+      const marked = markedRoads(chunk, ground);
+      for (const { axis, length } of marked?.spans ?? [])
+        obstacles.push({ ...axis, w: 3.75, d: length / 2, road: true, obstacle: true });
       let sites;
       alignFrontages(chunk, recipes, ground, carriagewayLinks, (all, roads) => {
         sites = all;
@@ -376,6 +391,53 @@ function solve({ houses, obstacles }) {
       Object.assign(a,move);
     }
   }
+  // Resolve road-only conflicts the original house-to-house pass never
+  // considered. Rebuild the grid after the plaza moves. The query margin
+  // covers the entire possible displacement of both footprints.
+  const ordinary = a => !a.obstacle && ordinaryBuilding(a, recipes.get(a.name));
+  const relocate = (a, move) => {
+    if (!a.start) {
+      a.start = { ...a };
+      active.push(a);
+    }
+    Object.assign(a, move);
+  };
+  // Prefer a full 32 cm verge. At tight corners accept a narrower but
+  // positive 16 cm gap rather than rescale the architecture.
+  for (const [tandem, margin] of [[false, .32], [true, .32], [true, .16]]) {
+    const streets = index([...houses, ...obstacles]);
+    for (const a of houses) {
+      if (!ordinary(a)) continue;
+      if (!streets(a, 0).some(b => b.road && penetration(a, b, 0))) continue;
+      const move = setback(a, streets(a, 13), ground, 6, true, margin);
+      if (move) relocate(a, move);
+      else if (tandem) {
+        const pair = yieldSpace(a, streets, ordinary, ground, margin);
+        if (!pair) continue;
+        relocate(a, pair.target);
+        relocate(pair.b, pair.second);
+      }
+    }
+  }
+  // Last resort for oversized detached kiosks pinched between two
+  // streets. Keep both axes proportional, the structure at least three
+  // metres wide, the original storey height and the same street side.
+  const tight = index([...houses, ...obstacles]);
+  for (const a of houses) {
+    if (!ordinary(a) || !/kiosk/.test(a.name) || (a.scale ?? 1) < 1) continue;
+    if (!tight(a, 0).some(b => b.road && penetration(a, b, 0))) continue;
+    const others = tight(a, 13);
+    for (const scale of [.96, .92]) {
+      const w = a.w * scale, d = a.d * scale;
+      if (Math.min(w, d) < 1.5) break;
+      const box = { ...a, w, d };
+      const clear = others.every(b => !penetration(box, b, b.road ? .16 : b.obstacle ? .25 : .10));
+      const move = clear ? { x: a.x, z: a.z } : setback(box, others, ground, 6, true, .16);
+      if (!move) continue;
+      relocate(a, { ...move, w, d, scale });
+      break;
+    }
+  }
   const plan = {};
   for (const a of active) {
     const { origin: o, start } = a,
@@ -397,13 +459,15 @@ const encoded =
     .map(([key, v]) => "  " + JSON.stringify(key) + ": " + JSON.stringify(v))
     .join(",\n") +
   "\n}\n";
-const after = measure(load(plan));
+const fitted = load(plan);
+const after = measure(fitted);
 // Keep the input eligibility for both columns. A narrowed lot may cross
 // the width threshold after fitting, but it was movable during the solve.
 const locked = new Set(baseline.houses.filter((a) => a.fixed).map((a) => a.key));
 const stats = (pairs) => {
   const rr = [...pairs.values()].filter((r) => !r.b.obstacle && r.depth > 0.001);
   return {
+    roadSites: new Set([...pairs.values()].filter(r => r.b.road && r.depth > .001).map(r => r.a.key)).size,
     kioskRoadSites: new Set([...pairs.values()].filter(r => r.b.road &&
       r.a.name.includes(".kiosk_shop_1f.") && r.depth>.001).map(r=>r.a.key)).size,
     overlaps: rr.length,
@@ -427,6 +491,26 @@ const overview = {
 console.log(overview);
 if (worse.length) console.log(worse.slice(0, 5).map(([k, r]) => [k, r.depth, before.get(k)?.depth]));
 assert.equal(worse.length, 0);
+// Compare an earlier guarded layout using exactly the same street
+// inventory. This is separate from the original no-layout regression.
+const reference = process.argv.find(v => v.startsWith("--against="))?.slice(10);
+if (reference) {
+  const previous = load(JSON.parse(readFileSync(reference)));
+  const old = measure(previous);
+  const moved = {}, previousByKey = new Map(previous.houses.map(a => [a.key, a]));
+  let longest = 0;
+  for (const a of fitted.houses) {
+    const p = previousByKey.get(a.key);
+    const distance = Math.hypot(p.x - a.x, p.z - a.z);
+    if (distance <= .001 && Math.abs(p.w - a.w) <= .001) continue;
+    moved[a.zone] = (moved[a.zone] ?? 0) + 1;
+    longest = Math.max(longest, distance);
+  }
+  const regressions = [...after].filter(([key, r]) => r.depth > (old.get(key)?.depth ?? 0) + .002);
+  console.log({ reference, previous: stats(old), current: stats(after),
+    regressions: regressions.length, moved, longest: round(longest) });
+  assert.equal(regressions.length, 0);
+}
 const audit = ["zoneA,chunkA,sourceA,exampleA,zoneB,chunkB,sourceB,exampleB,beforeM,afterM,fixedA,fixedB"];
 function describe(b) {
   return [b.zone, b.chunk, b.source > 0 ? "b" + (b.source - 1) : "anonymous" + b.source, b.name];
