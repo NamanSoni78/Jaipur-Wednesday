@@ -1,5 +1,5 @@
-// Rooms have no animated props or post-processing history. The compositor
-// retains the last presented canvas while input and game ticks continue.
+// The compositor retains the last presented canvas between inputs. Moving
+// curtains invalidate each frame only until their target is reached.
 export class RoomRefresh {
   private dirty = true;
   private last = -Infinity;

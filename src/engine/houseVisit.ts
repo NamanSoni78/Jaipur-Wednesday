@@ -14,7 +14,7 @@ export function houseVisit(
   const keys = new Set<string>();
   const states = new Map<
     string,
-    { lamp: boolean; closed: boolean; desk: boolean }
+    { lamp: boolean; closed: boolean; desk: boolean; curtains: boolean }
   >();
   const hint = document.createElement("div");
   hint.style.cssText =
@@ -25,7 +25,7 @@ export function houseVisit(
     door: Entrance | undefined,
     active: string | undefined;
   const refresh = new RoomRefresh();
-  let cityRevision = 0;
+  let cityRevision = 0, drape = 0;
   let cancelWarmup: (() => void) | undefined;
   let frames = 0,
     reflectionMs = 0;
@@ -45,7 +45,7 @@ export function houseVisit(
           : plan === "bedroom"
             ? "  /  T · Bedside lamp"
             : "") +
-        "  /  L · Lamp  /  B · Shutters  /  G · Leave"
+        "  /  L · Lamp  /  B · Shutters  /  C · Curtains  /  G · Leave"
       : door
         ? "G · Enter home"
         : "";
@@ -79,7 +79,8 @@ export function houseVisit(
         frameWaitMs = firstDrawMs = firstSubmitMs = 0;
         plan = room.furnish(active);
         if (!states.has(active))
-          states.set(active, { lamp: true, closed: false, desk: false });
+          states.set(active, { lamp: true, closed: false, desk: false, curtains: false });
+        drape = Number(states.get(active)!.curtains);
         camera.position.set(0, 1.57, 2.82);
         camera.rotation.set(-0.13, 0, 0);
         updateHint();
@@ -107,6 +108,7 @@ export function houseVisit(
     const state = states.get(active)!;
     if (plan !== "salon" && e.code === "KeyT") state.desk = !state.desk;
     if (e.code === "KeyL") state.lamp = !state.lamp;
+    if (e.code === "KeyC") state.curtains = !state.curtains;
     if (e.code === "KeyB") state.closed = !state.closed;
   }
   function up(e: KeyboardEvent) {
@@ -146,6 +148,7 @@ export function houseVisit(
         active,
         plan: active ? plan : undefined,
         seated,
+        drape: active ? drape : undefined,
         firstSubmitMs,
         frameWaitMs,
         firstDrawMs,
@@ -206,7 +209,13 @@ export function houseVisit(
     render(dt: number, aspect: number, night: number) {
       if (!active || !room) return;
       if (startedAt) frameWaitMs = performance.now() - startedAt;
-      const { lamp, closed, desk } = states.get(active)!;
+      const { lamp, closed, desk, curtains } = states.get(active)!;
+      const target = Number(curtains);
+      if (drape !== target) {
+        const step = Math.max(0,dt)*2.75;
+        drape = Math.abs(target-drape) <= step ? target : drape + Math.sign(target-drape)*step;
+        refresh.invalidate();
+      }
 
       if (camera.aspect !== aspect) {
         refresh.invalidate();
@@ -234,7 +243,7 @@ export function houseVisit(
         )
       )
         return;
-      room.light(lamp, closed, night, desk);
+      room.light(lamp, closed, night, desk, drape*drape*(3-2*drape));
       renderer.info.reset();
       renderer.setRenderTarget(null);
       const drawStart = startedAt ? performance.now() : 0;

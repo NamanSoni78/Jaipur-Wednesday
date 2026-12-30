@@ -185,6 +185,7 @@ function corridors(options) {
     }).map(([name,pose])=>[name,{
       ...(name==="salon"?{approach:[157.63,345.8,1.56,358,-7]}:{}),
       outside:pose,inside:pose,
+      ...(process.env.DRAPES ? {drawn:pose,opened:pose} : {}),
       ...(process.env.READING && name==="study" ? {reading:pose,unlit:pose} : {}),
       seat:pose,
       ...(process.env.BEDSIDE && name==="bedroom" ? {bedside:pose,bedsideOff:pose} : {}),

@@ -1,12 +1,17 @@
+import { blockPrint } from "./roomFinish";
+import { archedPane, bakeRoom, bedCover, curtain, pillow, type Furnishing } from "./roomMesh";
 import { plans, houseStyle, type Plan } from "./roomPlan";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-// One reusable room in local metres. Static pieces share geometry and one
-// instanced draw per shape, independent of the number of entrances streamed.
+// One reusable scene in local metres. The shell and fixed furnishings
+// share one draw. Moving fabric, textile dyes and lighting use uniforms.
 export function sittingRoom() {
   const scene = new T.Scene();
-  const material = new T.MeshLambertMaterial();
+  const material = new T.MeshLambertMaterial({ vertexColors: true });
+  const roomDyes = { value: [new T.Color(), new T.Color(), new T.Color()] };
+  const drawn = { value: 0 };
+  const art = { value: 0 };
   const rugBlue = { value: new T.Color() };
   const layout = { value: 0 };
   const reading = { value: 0 };
@@ -18,47 +23,51 @@ export function sittingRoom() {
     shader.uniforms.layoutId = layout;
     shader.uniforms.readingLamp = reading;
     shader.uniforms.roomSun = sun;
+    shader.uniforms.roomDyes = roomDyes;
+    shader.uniforms.draped = drawn;
+    shader.uniforms.roomArt = art;
     shader.vertexShader =
-      "varying vec3 roomPos; flat varying float decor; varying vec2 motif;\n" +
-      shader.vertexShader.replace(
+      `attribute vec4 roomPattern;
+      varying vec3 roomPos;
+      flat varying float decor;
+      varying vec2 motif;
+      uniform vec3 roomDyes[3];
+      uniform float draped;
+      ` + shader.vertexShader.replace(
+        "#include <beginnormal_vertex>",
+        `#include <beginnormal_vertex>
+        if (roomPattern.z==18.) objectNormal.x*=mix(1.,.28,draped);`,
+      ).replace(
         "#include <begin_vertex>",
-        `
-      #include <begin_vertex>
-      // Instance dimensions are measured before rotation so the
-      // embroidery follows the tilted cushion, including when seated.
-      vec3 size=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-      decor=0.;
-      motif=position.zy;
-      if(normal.y>.99 && abs(size.x-3.21)<.001 && abs(size.z-4.26)<.001) decor=1.;
-      if(normal.y>.99 && abs(size.x-6.4)<.001 && abs(size.z-7.2)<.001) decor=2.;
-      if(abs(normal.x)>.99 && abs(size.y-1.19)<.001 && abs(size.z-1.54)<.001) decor=3.;
-      if(abs(size.x-.24)<.001 && abs(size.y-.54)<.001 && abs(size.z-.51)<.001) decor=4.;
-      // Exposed binding faces only. Side covers keep the base dye.
-      if(normal.x<-.99 && abs(size.x-.30)<.001 && abs(size.z-.118)<.001) decor=5.;
-      if(abs(size.x-.47)<.001 && abs(size.y-.27)<.001 && abs(size.z-.47)<.001) decor=6.;
-      if(normal.y>.99 && abs(size.x-.28)<.001 && abs(size.z-.38)<.001) decor=7.;
-      if(abs(size.x-1.5)<.001 && abs(size.z-2.17)<.001) decor=8.;
-      if(abs(size.x-.48)<.001 && abs(size.y-.34)<.001 && abs(size.z-.48)<.001) decor=9.;
-      if(normal.x<-.96 && abs(size.x-.17)<.001 && abs(size.y-1.63)<.001) decor=10.;
-      if(abs(size.x-.53)<.001 && abs(size.z-.94)<.001) decor=11.;
-      if(normal.y>.99 && abs(size.x-1.27)<.001 && abs(size.z-1.86)<.001) decor=12.;
-      if(abs(size.x-.32)<.001 && abs(size.y-.31)<.001) decor=13.;
-      if(abs(size.x-.32)<.001 && abs(size.y-.76)<.001) decor=14.;
-      if(abs(normal.z)>.99 && abs(size.x-1.15)<.001 && abs(size.y-.63)<.001){
-        decor=15.; motif=position.xy;
-      }
-      if(abs(size.x-.118)<.001 && abs(size.y-.12)<.001){
-        decor=normal.y>.99 ? 16. : 17.;
-        motif=normal.y>.99 ? position.xz : position.xy;
-      }
-      roomPos=(instanceMatrix*vec4(position,1.)).xyz;
-    `,
+        `#include <begin_vertex>
+        decor=roomPattern.z;
+        motif=roomPattern.xy;
+        if (roomPattern.w>=0.) vColor.xyz=roomDyes[int(roomPattern.w)];
+        if (decor==18.) {
+          // Preserve the two fixed rod ends. The leading hems overlap
+          // slightly in depth when meeting at the middle of the window.
+          float wing=sign(position.x);
+          transformed.x=mix(position.x,wing*1.493+motif.x*3.018,draped);
+          transformed.z+=.008*wing*draped;
+        }
+        roomPos=transformed;`,
       );
     shader.fragmentShader =
       `
       varying vec3 roomPos; flat varying float decor; varying vec2 motif;
       uniform vec3 rugBlue;
-      uniform float roomSun,layoutId,readingLamp;
+      uniform float roomSun,layoutId,readingLamp,draped,roomArt;
+      ${blockPrint}
+      // Project the view point back toward the physical window. The
+      // interval between slab intersections estimates soft penumbra.
+      float sunBlock(vec3 p,vec3 invRay,vec3 centre,vec3 halfBox){
+        vec3 span=(centre-p)*invRay;
+        vec3 width=halfBox*abs(invRay);
+        vec3 a=span-width,b=span+width;
+        float nearT=max(max(a.x,a.y),max(.012,a.z));
+        float farT=min(min(b.x,b.y),b.z);
+        return 1.-smoothstep(-.038,.012,farT-nearT);
+      }
       float fibre(vec2 p){
         vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
         q+=dot(q,q.yzx+33.33);
@@ -74,22 +83,27 @@ export function sittingRoom() {
           `
       #include <color_fragment>
       vec3 p=roomPos;
-      // Block print on the continuous inner rug. Marker is per instance,
-      // so adjacent floor slabs and furniture never receive the pattern.
-      if(decor==1.){
-        vec2 cell=p.xz/vec2(.44,.45);
-        vec2 index=floor(cell+.5);
-        vec2 uv=abs(cell-index);
-        float diamond=uv.x+uv.y;
-        float aa=clamp(fwidth(diamond)*.52,.004,.09);
-        vec3 dye=mix(vec3(.89,.47,.14),vec3(.78,.25,.069),mod(index.x+index.y,2.));
-        vec3 thread=mix(dye,rugBlue,1.-smoothstep(.26-aa,.26+aa,diamond));
-        float petal=length(uv-vec2(.076,.076));
-        float stitch=min(diamond-.081,petal-.043);
-        thread=mix(thread,vec3(1.,.76,.47),1.-smoothstep(-aa,aa,stitch));
-        float outline=1.-smoothstep(.008,.008+aa,abs(diamond-.447));
-        vec3 field=mix(diffuseColor.rgb,dye,.64*outline);
-        diffuseColor.rgb=mix(field,thread,1.-smoothstep(.376-aa,.376+aa,diamond));
+      if(decor==1.) diffuseColor.rgb=wovenRug(p.xz,rugBlue,diffuseColor.rgb,roomArt);
+      if(decor==20.){
+        vec2 edge=vec2(1.765,2.29)-abs(p.xz);
+        float outset=min(edge.x,edge.y);
+        float seam=borderLine(outset-.028,.006,min(.009,length(fwidth(p.xz))));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.73,.38,.13),seam);
+      }
+      if(decor==18.){
+        diffuseColor.rgb=palaceCloth(motif,diffuseColor.rgb,draped);
+        diffuseColor.rgb*=.56+.44*smoothstep(.01,.42,p.y);
+      }
+      if(decor==19.){
+        float seed=fract(roomArt+.62*floor((p.z+.96)/.73+.5));
+        vec2 edge=abs(motif);
+        vec3 parchment=mix(vec3(.74,.541,.321),vec3(.89,.732,.566),seed);
+        float line=borderLine(max(edge.x,edge.y)-.442,.008,.007);
+        float arc=length(vec2(motif.x,max(motif.y-.136,0.)*1.53));
+        vec3 printInk=sprig(motif,parchment,seed);
+        printInk=mix(printInk,vec3(.047,.153,.113),line*.91);
+        printInk=mix(printInk,vec3(.46,.186,.053),borderLine(arc-.388,.006,.008)*.8);
+        diffuseColor.rgb=printInk;
       }
       if(decor==2.){
         // One floor slab. Keep the original 80 cm grid, using filtered
@@ -101,11 +115,13 @@ export function sittingRoom() {
         diffuseColor.rgb*=.84+.25*fibre(floor(uv));
         diffuseColor.rgb*=1.-.57*max(joint.x,joint.y);
       }
-      if(decor==3.){
+      if(decor==3. && p.x>0.){
+        diffuseColor.rgb=lakeMiniature(motif,roomArt);
+      } else if(decor==3.){
         // Miniature landscape with two ridges and domed pavilions.
         vec2 uv=motif*vec2(sign(p.x),1.);
         float aa=clamp(length(fwidth(uv)),.002,.028);
-        float sunDisk=length(uv-vec2(.18,.14));
+        float sunDisk=length(uv-vec2(.077+.25*roomArt,.105+.088*roomArt));
         vec3 sky=mix(vec3(.89,.34,.13),diffuseColor.rgb,smoothstep(-.17,.43,uv.y));
         sky=mix(sky,vec3(1.,.77,.29),1.-smoothstep(.118-aa,.118+aa,sunDisk));
         float farHill=.08*sin(uv.x*8.)-.05+.032*cos(uv.x*21.);
@@ -193,14 +209,16 @@ export function sittingRoom() {
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.4,.089),max(cut*bead,edge)*.91);
       }
       if(decor==11.){
-        float hem=abs(abs(motif.x)-.398);
-        float piping=1.-smoothstep(.006,.01+fwidth(hem),hem);
+        float hem=abs(motif.y-.025*cos(5.*motif.x));
+        float piping=borderLine(hem,.025,min(.045,fwidth(hem)));
         diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,piping*.78);
         diffuseColor.rgb*=.65+.35*smoothstep(-.5,.05,motif.y);
       }
       if(decor==8.){
         // Diamond quilting, block-printed flowers and a woven edge.
-        vec2 sheet=p.xz-vec2(1.47,-.96);
+        vec2 sheet=motif*vec2(1.87,2.69);
+        float plaid=abs(motif.x+.154);
+
         vec2 stitch=vec2(sheet.x+sheet.y,sheet.x-sheet.y)*4.;
         vec2 seam=abs(fract(stitch)-.5);
         float aa=clamp(length(fwidth(stitch))*.42,.01,.22);
@@ -208,11 +226,17 @@ export function sittingRoom() {
         vec2 flower=abs(fract(sheet*4.)-.5);
         float petal=length(vec2(max(flower.x,flower.y)-.215,min(flower.x,flower.y)*1.65));
         float ink=1.-smoothstep(.082,.105+aa,petal);
-        float hem=min(.75-abs(sheet.x),1.085-abs(sheet.y));
+        float hem=min(.935-abs(sheet.x),1.345-abs(sheet.y));
         float trim=1.-smoothstep(.007,.009+aa*.19,abs(hem-.065));
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.83,.55,.24),max(trim,ink*.67));
         diffuseColor.rgb*=1.08-.38*smoothstep(.433-aa,.5+aa,channel);
-        diffuseColor.rgb*=.70+.30*smoothstep(.0,.11,hem);
+        float band=borderLine(plaid,.063,aa*.15);
+        float piping=borderLine(plaid-.049,.009,aa*.16);
+        vec3 thread=mix(vec3(.46,.079,.037),vec3(.76,.414,.129),piping);
+        thread*=.75+.25*marigold(vec2(motif.x+.154,fract(motif.y*31.)-.5),aa);
+        diffuseColor.rgb=mix(diffuseColor.rgb,thread,band);
+        diffuseColor.rgb*=.66+.34*smoothstep(.0,.11,hem);
+        diffuseColor.rgb*=.74+.26*smoothstep(.44,.81,p.y);
       }
       if(decor==7.){
         // Ruled ledger, red margin and broken ink strokes on each page.
@@ -249,10 +273,12 @@ export function sittingRoom() {
         diffuseColor.rgb*=(.94+.075*grain)*(.36+.64*foot);
       }
       vec2 st=vec2(p.x+p.z,p.y+p.z*.73);
-      float grain=fibre(floor(st*285.));
-      float fleck=fibre(floor(st*89.));
-      float weave=sin(st.y*310.)*sin(st.x*230.);
-      diffuseColor.rgb*=.81+.24*grain+.13*fleck+.055*weave;
+      float footprint=length(fwidth(st));
+      float grain=fibre(floor(st*176.))-.5;
+      float fleck=fibre(floor(st*49.))-.5;
+      float weave=sin(st.y*234.)*sin(st.x*181.);
+      diffuseColor.rgb*=.992+.089*fleck*(1.-smoothstep(.013,.06,footprint))+
+        (.121*grain+.035*weave)*(1.-smoothstep(.004,.024,footprint));
       vec2 wall=vec2(3.2,3.6)-abs(p.xz);
       float corner=min(max(wall.x,wall.y),min(max(wall.x,min(p.y,3.4-p.y)),max(wall.y,min(p.y,3.4-p.y))));
       diffuseColor.rgb*=.58+.42*smoothstep(.02,.5,corner);
@@ -272,11 +298,46 @@ export function sittingRoom() {
           }
         }
         float shade=(1.-.66*table)*(1.-.84*feet)*(1.-.82*seat);
-        vec2 light=vec2(p.x-.29*(p.z+3.43),(p.z+3.43)*.52);
-        light.x-=1.7*clamp(floor(light.x/1.7+.5),-1.,1.);
-        vec2 grid=abs(fract((light-vec2(0.,1.64))/vec2(.158,.185)+.5)-.5);
-        float beam=shadeBox(light-vec2(0.,1.65),vec2(.54,.79),.09)*smoothstep(.03,.22,min(grid.x,grid.y));
-        diffuseColor.rgb*=shade*(1.+roomSun*beam*vec3(1.5,1.26,.84));
+        diffuseColor.rgb*=shade;
+      }
+      // Reverse-project from the rug, seat and table to the grille using
+      // the same pitch as the glazing. A raised surface catches a higher
+      // portion of the beam. Shutters and both cloth edges cut off the sun.
+      if(p.z>-3.32 && p.y<2.85 && roomSun>0. && decor!=18.){
+        float span=p.z+3.435;
+        vec2 ray=vec2(p.x-(.42+.17*roomArt)*span,p.y+.49*span);
+        float aperture=(1.-draped)*(1.-smoothstep(2.02*(1.-draped),2.33*(1.-draped)+.04,abs(ray.x)));
+        vec2 face=ray-vec2(1.7*clamp(floor(ray.x/1.7+.5),-1.,1.),1.64);
+        float head=length(vec2(face.x,max(face.y-.59,0.)*1.05));
+        float arch=(1.-smoothstep(.504,.62,head))*smoothstep(-.91,-.77,face.y);
+        vec2 grid=abs(fract(face/vec2(.158,.185)+.5)-.5);
+        float soft=.036+.019*span;
+        float bars=smoothstep(.071-soft,.084+soft,min(grid.x,grid.y));
+        vec3 toward=vec3(-.42-.17*roomArt,.49,-1.);
+        vec3 invRay=1./toward;
+        // Room space normals are shared with the opaque Lambert shading.
+        vec3 facing=normalize(vNormal*mat3(viewMatrix));
+        float sunlit=smoothstep(-.02,.63,dot(facing,normalize(toward)));
+        if(layoutId<.5 && p.y<.525){
+          sunlit*=sunBlock(p,invRay,vec3(0.,.476,0.),vec3(.67,.05,.962));
+        } else if(layoutId>.5 && layoutId<1.5 && p.y<.83){
+          sunlit*=sunBlock(p,invRay,vec3(0.,.707,-.67),vec3(.979,.124,.444));
+        } else if(layoutId>1.5 && p.y<.82){
+          sunlit*=sunBlock(p,invRay,vec3(1.89,.41,-.96),vec3(1.15,.39,1.08));
+        }
+        diffuseColor.rgb*=1.+roomSun*aperture*arch*(.19+.81*bars)*sunlit*vec3(1.74,1.57,1.03);
+      }
+      if(layoutId==2. && p.y<.747 && p.y>.45 && p.x>1.95 && p.z<.13){
+        vec2 pad=vec2(p.x-2.53,abs(p.z+.96)-.51);
+        diffuseColor.rgb*=.39+.61*smoothstep(.14,.34,length(pad*vec2(1.,.65)));
+      }
+      if(layoutId==2. && p.x>.6 && p.z>.49 && p.z<1.41 && p.y>.76 && p.y<.83){
+        diffuseColor.rgb*=.38+.62*smoothstep(.07,.23,length(p.xz-vec2(2.7,.96)));
+      }
+      if(p.x>3.176 && layoutId==2.){
+        float frame=shadeBox(vec2(p.y-2.321,p.z+.938),vec2(.45,1.064),.11);
+        float head=shadeBox(vec2(p.y-.87,p.z+.96),vec2(.84,1.19),.22);
+        diffuseColor.rgb*=1.-.46*max(frame,head);
       }
       if(layoutId<.5&&p.y>.53&&p.y<.57)
         diffuseColor.rgb*=.35+.65*smoothstep(.36,.48,length(p.xz-vec2(0.,-.16)));
@@ -285,6 +346,10 @@ export function sittingRoom() {
         .replace(
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
+        if(decor==18.){
+          float transmit=1.-smoothstep(2.03,2.7,abs(roomPos.x));
+          totalEmissiveRadiance+=diffuseColor.rgb*vec3(.81,.66,.49)*transmit*roomSun;
+        }
         if(readingLamp>.5 && layoutId==2.){
           // Warm fabric shade and separate pools on the cabinet and
           // adjacent plaster. No extra light, shadow map or draw call.
@@ -317,16 +382,18 @@ export function sittingRoom() {
   };
   const shapes = {
     block: new T.BoxGeometry(),
+    arch: archedPane(),
+    left: curtain(-1),
+    right: curtain(1),
+    pillow: pillow(),
+    cover: bedCover(),
     soft: new RoundedBoxGeometry(1, 1, 1, 1, 0.13),
     round: new T.CylinderGeometry(0.5, 0.5, 1, 14),
     pot: new T.SphereGeometry(0.5, 14, 9),
     cone: new T.CylinderGeometry(0.27, 0.5, 1, 20),
   };
   let only: Plan | undefined;
-  const batches = new Map<
-    T.BufferGeometry,
-    { matrix: T.Matrix4; color: number; only?: Plan }[]
-  >();
+  const fittings: Furnishing[] = [];
   const o = new T.Object3D();
   function part(
     color: number,
@@ -341,12 +408,13 @@ export function sittingRoom() {
     ry = 0,
   ) {
     const shape = shapes[type];
-    if (!batches.has(shape)) batches.set(shape, []);
     o.position.set(x, y, z);
     o.scale.set(w, h, d);
     o.rotation.set(0, ry, rz);
     o.updateMatrix();
-    batches.get(shape)!.push({ color, only, matrix: o.matrix.clone() });
+    const item: Furnishing = { shape, color, only, matrix: o.matrix.clone(), pattern: "plain" };
+    fittings.push(item);
+    return item;
   }
   const walnut = 0x50281e,
     teak = 0x884627,
@@ -355,11 +423,11 @@ export function sittingRoom() {
     rose = 0xc6654c,
     blue = 0x124954;
   // Sandstone floor, lime plaster and hand-painted dados.
-  part(0xd6b48b, 0, -0.05, 0, 6.4, 0.1, 7.2);
+  part(0xd6b48b, 0, -0.05, 0, 6.4, 0.1, 7.2).pattern = "floor";
   part(0xffe8c5, 0, 3.46, 0, 6.6, 0.12, 7.4);
   for (const side of [-1, 1]) {
     for (const [y, h, depth, color] of [
-      [1.7, 3.4, 0, 0xe9af87],
+      [1.7, 3.4, 0, 0xe6bf98],
       [0.43, 0.86, 0.02, rose],
       [0.1, 0.2, 0.06, walnut],
       [0.84, 0.06, 0.05, cream],
@@ -454,7 +522,7 @@ export function sittingRoom() {
         "#include <begin_vertex>",
         `
       #include <begin_vertex>
-      leafUV=position.xy+.5;
+      leafUV=vec2((position.x+.5)*2.,(position.y+.5)*.873);
     `,
       );
     shader.fragmentShader =
@@ -464,7 +532,7 @@ export function sittingRoom() {
           "#include <color_fragment>",
           `
       #include <color_fragment>
-      vec2 a=abs(leafUV-.5);
+      vec2 a=abs(vec2(fract(leafUV.x),leafUV.y)-.5);
       vec2 panel=vec2(a.x,abs(a.y-.25));
       float lip=min((.402-panel.x)*.586,(.205-panel.y)*1.73);
       float grain=sin(leafUV.x*173.+sin(leafUV.y*17.)*.61+sin(leafUV.x*71.));
@@ -487,27 +555,24 @@ export function sittingRoom() {
         );
   };
 
-  const shutters = new T.InstancedMesh(shapes.block, timber, 6);
-  const panes = new T.InstancedMesh(shapes.block, windowMat, 3);
+  const shutters = new T.InstancedMesh(shapes.arch, timber, 3);
+  const panes = new T.InstancedMesh(shapes.arch, windowMat, 3);
   scene.add(panes);
-  let arch = 0,
-    leaf = 0;
+  let arch = 0;
   scene.add(shutters);
   for (const x of [-1.7, 0, 1.7]) {
-    part(walnut, x, 1.59, -3.51, 1.32, 1.94, 0.13);
+    part(walnut, x, 1.486, -3.51, 1.32, 1.56, 0.13);
     const pane = new T.Object3D();
     pane.scale.set(1.18, 1.72, 0.025);
     pane.position.set(x, 1.65, -3.435);
     pane.updateMatrix();
-    panes.setMatrixAt(arch++, pane.matrix);
+    panes.setMatrixAt(arch, pane.matrix);
+    pane.position.z = -3.32;
+    pane.updateMatrix();
+    shutters.setMatrixAt(arch++, pane.matrix);
     for (const sign of [-1, 1]) {
-      part(cream, x + sign * 0.67, 1.47, -3.39, 0.145, 1.6, 0.3);
-      part(brass, x + sign * 0.67, 2.21, -3.36, 0.23, 0.095, 0.34);
-      const panel = new T.Object3D();
-      panel.scale.set(0.586, 1.73, 0.05);
-      panel.position.set(x + sign * 0.3, 1.65, -3.345);
-      panel.updateMatrix();
-      shutters.setMatrixAt(leaf++, panel.matrix);
+      part(cream, x + sign * 0.67, 1.47, -3.39, 0.145, 1.6, .285);
+      part(brass, x + sign * 0.67, 2.21, -3.399, 0.23, 0.095, 0.344);
     }
     for (let i = 0; i <= 20; i++) {
       const a = (i * Math.PI) / 20;
@@ -523,7 +588,13 @@ export function sittingRoom() {
         a,
       );
     }
-    part(teak, x, 0.735, -3.37, 1.53, 0.095, 0.44);
+    part(teak, x, .72, -3.399, 1.53, .117, .365);
+  }
+  // A continuous rod above the bays, with two independently pleated leaves.
+  part(brass, 0, 2.956, -3.151, 5.96, .043, .056);
+  for (const side of [-1,1]) {
+    part(brass, side*2.935, 2.956, -3.151, .105, .102, .106, "round");
+    part(blue,side*2.464,1.545,-3.144,.83,2.837,.112,side<0 ? "left" : "right").pattern = "cloth";
   }
   // Framed block-print rug with diamond medallions.
   for (const [i, color] of [walnut, cream, blue, brass, 0x9a3027].entries())
@@ -535,7 +606,7 @@ export function sittingRoom() {
       3.85 - i * 0.16,
       0.016,
       4.9 - i * 0.16,
-    );
+    ).pattern = i === 4 ? "rug" : i === 2 ? "border" : "plain";
   // Carved divan, bolster cushions, reading bench and low tea table.
   for (const sign of [-1, 1]) {
     only = sign === 1 ? "salon" : undefined;
@@ -564,7 +635,7 @@ export function sittingRoom() {
         0.69,
         "soft",
         -sign * 0.19,
-      );
+      ).pattern = "bolster";
       if (j % 2 === 0)
         part(
           j ? rose : cream,
@@ -577,10 +648,10 @@ export function sittingRoom() {
           "soft",
           -sign * 0.31,
           0.13 * j,
-        );
+        ).pattern = "cushion";
     }
     for (const end of [-1, 1]) {
-      part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12);
+      part(teak, x, 0.55, -0.46 + end * 1.82, 1.15, 0.63, 0.12).pattern = "arm";
     }
     // Side wall paintings with gilt borders and printed landscapes.
     for (const [i, col] of [walnut, brass, cream, blue].entries())
@@ -592,19 +663,19 @@ export function sittingRoom() {
         0.05,
         1.46 - i * 0.09,
         1.81 - i * 0.09,
-      );
+      ).pattern = i === 3 ? "painting" : "plain";
   }
   only = "salon";
   for (const sign of [-1, 1])
     for (const end of [-1, 1])
       part(walnut, 0.53 * sign, 0.24, end * 0.73, 0.095, 0.41, 0.095);
   part(teak, 0, 0.46, 0, 1.36, 0.13, 1.95, "soft");
-  part(walnut, 0, 0.518, 0, 1.27, 0.035, 1.86);
+  part(walnut, 0, 0.518, 0, 1.27, 0.035, 1.86).pattern = "teaTable";
   part(brass, 0, 0.56, -0.16, 0.78, 0.049, 0.78, "round");
-  part(0x217683, 0, 0.728, -0.23, 0.32, 0.31, 0.32, "pot");
+  part(0x217683, 0, 0.728, -0.23, 0.32, 0.31, 0.32, "pot").pattern = "vase";
   part(brass, 0, 0.89, -0.23, 0.155, 0.07, 0.155, "round");
   for (const s of [-1, 1]) {
-    part(cream, 0.213 * s, 0.64, 0.01, 0.118, 0.12, 0.118, "round");
+    part(cream, 0.213 * s, 0.64, 0.01, 0.118, 0.12, 0.118, "round").pattern = "tea";
   }
   only = "study";
   // Rosewood wall library, brass bookends, writing desk and open ledger.
@@ -630,7 +701,7 @@ export function sittingRoom() {
           0.3,
           h,
           0.118,
-        );
+        ).pattern = "spine";
       }
     }
   }
@@ -640,7 +711,7 @@ export function sittingRoom() {
     for (const end of [-1, 1])
       part(teak, 0.86 * sign, 0.3, -0.67 + end * 0.32, 0.095, 0.6, 0.095);
     part(brass, 0.46 * sign, 0.655, -0.24, 0.12, 0.04, 0.06);
-    part(cream, 0.143 * sign, 0.859, -0.52, 0.28, 0.05, 0.38);
+    part(cream, 0.143 * sign, 0.859, -0.52, 0.28, 0.05, 0.38).pattern = "page";
   }
   for (let i = 0; i < 4; i++)
     part(
@@ -657,26 +728,23 @@ export function sittingRoom() {
     );
   part(brass, -0.72, 0.87, -0.84, 0.28, 0.075, 0.28, "round");
   part(brass, -0.72, 1.09, -0.84, 0.04, 0.4, 0.04, "round");
-  part(blue, -0.72, 1.36, -0.84, 0.47, 0.27, 0.47, "cone");
+  part(blue, -0.72, 1.36, -0.84, 0.47, 0.27, 0.47, "cone").pattern = "reading";
   only = "bedroom";
+  // A three-panel botanical print above the headboard.
+  for (let j=-1; j<=1; j++) {
+    const z=-.96+j*.73;
+    part(walnut,3.154,2.357,z,.084,.91,.645);
+    part(brass,3.105,2.357,z,.022,.843,.574);
+    part(cream,3.088,2.357,z,.021,.806,.535).pattern = "print";
+  }
   // Carved headboard, stitched quilt, bolsters and bedside cabinet.
   part(walnut, 1.91, 0.24, -0.96, 2.35, 0.4, 2.18);
-  part(teak, 2.98, 0.87, -0.96, 0.17, 1.63, 2.26, "soft");
+  part(teak, 2.98, 0.87, -0.96, 0.17, 1.63, 2.26, "soft").pattern = "headboard";
   part(teak, 2.976, 1.68, -0.96, 0.21, 0.078, 2.31);
   part(cream, 1.87, 0.58, -0.96, 2.26, 0.32, 2.12, "soft");
-  part(blue, 1.47, 0.754, -0.96, 1.5, 0.145, 2.17, "soft");
-  for (let k = 0; k < 3; k++)
-    part(
-      k === 1 ? rose : brass,
-      1.06 + 0.13 * k,
-      0.829,
-      -0.96,
-      0.094,
-      0.018,
-      2.09,
-    );
+  part(blue, 1.47, .754, -.96, 1, 1, 1, "cover").pattern = "quilt";
   for (const end of [-1, 1])
-    part(cream, 2.53, 0.87, -0.96 + end * 0.51, 0.53, 0.3, 0.94, "soft", 0.18);
+    part(cream, 2.53, 0.842, -0.96 + end * 0.51, .565, .312, .94, "pillow", .087).pattern = "pillow";
   part(teak, 2.72, 0.39, 0.96, 0.66, 0.78, 0.68);
   for (const y of [0.24, 0.56]) {
     part(walnut, 2.378, y, 0.96, 0.04, 0.27, 0.6);
@@ -686,7 +754,7 @@ export function sittingRoom() {
   }
   part(blue, 2.7, 0.986, 0.96, 0.29, 0.42, 0.29, "pot");
   part(brass, 2.7, 1.19, 0.96, 0.12, 0.15, 0.12, "round");
-  part(cream, 2.7, 1.4, 0.96, 0.48, 0.34, 0.48, "cone");
+  part(cream, 2.7, 1.4, 0.96, 0.48, 0.34, 0.48, "cone").pattern = "bedside";
   only = undefined;
   // Door surround and brass pendant.
   part(walnut, 0, 1.26, 3.5, 1.67, 2.52, 0.16);
@@ -702,21 +770,16 @@ export function sittingRoom() {
   bulb.scale.set(0.36, 0.32, 0.36);
   bulb.position.y = 2.625;
   scene.add(bulb);
-  const lamp = new T.PointLight(0xffbb70, 21, 6);
+  const lamp = new T.PointLight(0xffcf97, 21, 6);
   lamp.position.set(0, 2.41, 0);
-  const daylight = new T.PointLight(0xffecd1, 19, 8);
-  daylight.position.set(0, 2, -2.7);
-  const fill = new T.HemisphereLight(0xffefdf, 0xd1967a, 1.25);
+  const daylight = new T.PointLight(0xddedff, 19, 11);
+  daylight.position.set(.72, 2.34, -5.42);
+  const fill = new T.HemisphereLight(0xfff7ee, 0xc4a597, 1.25);
   scene.add(lamp, daylight, fill);
-  const meshes: T.InstancedMesh[] = [];
-  for (const [shape, items] of batches) {
-    const batch = new T.InstancedMesh(shape, material, items.length);
-    batch.count = 0;
-    // Allocate the instance color attribute before warming shader programs.
-    batch.setColorAt(0, new T.Color());
-    scene.add(batch);
-    meshes.push(batch);
-  }
+  const layouts = new Map<Plan, T.BufferGeometry>();
+  const fixed = new T.Mesh(new T.BufferGeometry(), material);
+  fixed.name = "Shared furnished interior";
+  scene.add(fixed);
 
   const textiles = [
     [blue, rose, 0x9a3027],
@@ -724,11 +787,13 @@ export function sittingRoom() {
     [0x4b5937, 0xb84928, 0x703044],
   ];
   let current = "";
-  const tint = new T.Color();
   return {
     scene,
     furnish(key: string) {
       const style = houseStyle(key);
+      let artSeed = 0;
+      for (const ch of key) artSeed = (Math.imul(artSeed, 37) + ch.charCodeAt(0)) >>> 0;
+      art.value = (Math.imul(artSeed, 2654435761) >>> 0) / 4294967296;
       const variant = style.plan + style.palette;
       if (current === variant) return style.plan;
       current = variant;
@@ -737,40 +802,31 @@ export function sittingRoom() {
         style.plan === "salon" ? 0 : style.plan === "study" ? 1 : 2;
       const palette = textiles[style.palette];
       rugBlue.value.set(palette[0]);
-      let index = 0;
-      for (const items of batches.values()) {
-        const mesh = meshes[index++];
-        mesh.count = 0;
-        for (const { matrix, color, only } of items) {
-          if (only && only !== style.plan) continue;
-          const slot = textiles[0].indexOf(color);
-          mesh.setMatrixAt(mesh.count, matrix);
-          mesh.setColorAt(
-            mesh.count++,
-            tint.set(slot < 0 ? color : palette[slot]),
-          );
-        }
-        mesh.instanceMatrix.needsUpdate = true;
-        mesh.instanceColor!.needsUpdate = true;
-        mesh.boundingSphere = null;
+      for (const [i, color] of palette.entries()) roomDyes.value[i].set(color);
+      let geo = layouts.get(style.plan);
+      if (!geo) {
+        geo = bakeRoom(fittings, style.plan, textiles[0]);
+        layouts.set(style.plan, geo);
       }
+      fixed.geometry = geo;
       return style.plan;
     },
-    light(on: boolean, closed: boolean, night: number, desk: boolean) {
+    light(on: boolean, closed: boolean, night: number, desk: boolean, curtains = 0) {
+      drawn.value = curtains;
       reading.value = layout.value !== 0 && desk ? 1 : 0;
       sun.value = closed ? 0 : 1 - night;
       panes.visible = !closed;
       shutters.visible = closed;
       bulb.material.color.set(on ? 0xffeed2 : 0x6e5548);
-      lamp.intensity = on ? 12 : 0;
-      daylight.intensity = (closed ? 1.7 : 10) * (1 - night);
+      lamp.intensity = on ? 9.5 + 2.5 * night : 0;
+      daylight.intensity = (closed ? .65 : 28 - 24*curtains) * (1 - night);
       fill.intensity =
-        0.68 + (closed ? 0.32 : 0.72) * (1 - night) + (on ? 0.48 : 0);
+        .56 + (closed ? .27 : .75-.37*curtains) * (1 - night) + (on ? .47 : 0);
       skyNight.value = night;
       shutterLight.value = 1 - night;
     },
     dispose() {
-      for (const mesh of meshes) mesh.dispose();
+      for (const geo of layouts.values()) geo.dispose();
       for (const geo of Object.values(shapes)) geo.dispose();
       material.dispose();
       windowMat.dispose();
