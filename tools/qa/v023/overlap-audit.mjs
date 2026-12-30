@@ -10,6 +10,7 @@ import { fitTerraces } from "../../../src/game/objects/terraces.ts";
 import { centre, applyLayout } from "../../../src/game/objects/lotLayout.ts";
 import { parallelLanes } from "../../../src/game/objects/parallelLanes.ts";
 import { markedRoads } from "../../../src/engine/markedRoads.ts";
+import { compileProfiles } from "./street-profiles.mjs";
 import { ordinaryBuilding, setback, yieldSpace } from "./setbacks.mjs";
 const world = "public/world/part2/";
 const target = "src/game/objects/lotFit.json";
@@ -491,6 +492,7 @@ const overview = {
 console.log(overview);
 if (worse.length) console.log(worse.slice(0, 5).map(([k, r]) => [k, r.depth, before.get(k)?.depth]));
 assert.equal(worse.length, 0);
+compileProfiles(fitted, index, ground, process.argv.includes("--write"));
 // Compare an earlier guarded layout using exactly the same street
 // inventory. This is separate from the original no-layout regression.
 const reference = process.argv.find(v => v.startsWith("--against="))?.slice(10);

@@ -1,3 +1,4 @@
+import { approachBins, entryBins, nearbyDoors, nearbyObstacles } from "../game/objects/streetDoors";
 import { markedRoads } from "./markedRoads";
 import { tonkMetro } from "./metro";
 import { approach, blocksEntry, entranceHeading, type Entrance } from "../game/objects/thresholds";
@@ -29,7 +30,9 @@ interface Tile {
   surface: THREE.Material;
   edge: number;
   entries?: Entrance[];
+  doors?: ReturnType<typeof entryBins>;
   coreCount?: number;
+  walls?: ReturnType<typeof approachBins>;
   feet: Foot[];
   blockers: Foot[];
   streets: Street[];
@@ -468,10 +471,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       for (let j = Math.floor((p.z+3984)/SIDE); j <= Math.floor((p.z+4016)/SIDE); j++) {
         const tile = this.tiles.get(key(i,j));
         if (!tile) continue;
-        for (let k=0; k<(tile.coreCount ?? 0); k++)
-          if (blocksEntry(tile.feet[k],p.x,p.z,e)) return true;
-        for (const f of tile.blockers)
-          if (blocksEntry(f,p.x,p.z,e)) return true;
+        if (!tile.initialized) continue;
+        tile.walls ??= approachBins(tile.feet, tile.coreCount ?? 0, tile.blockers);
+        const walls = nearbyObstacles(tile.walls, p.x, p.z);
+        if (walls) for (const f of walls) if (blocksEntry(f,p.x,p.z,e)) return true;
       }
     return false;
   }
@@ -492,14 +495,19 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
 
   doorway(p: THREE.Vector3, direction: THREE.Vector3, range=4) {
     let best = Infinity, door: Entrance | undefined;
-    for (let i = Math.floor((p.x+3994-range)/SIDE); i <= Math.floor((p.x+4006+range)/SIDE); i++)
-      for (let j = Math.floor((p.z+3994-range)/SIDE); j <= Math.floor((p.z+4006+range)/SIDE); j++) {
-        const entries = this.tiles.get(key(i,j))?.entries;
-        if (!entries) continue;
-        for (const e of entries) {
-          const distance = approach(e,p.x,p.y,p.z,direction.x,direction.z,range);
-          if (distance < best && (distance > 16 || !this.obstructed(p,e))) { best = distance; door = e; }
-        }
+    const check = (e: Entrance) => {
+      const distance = approach(e,p.x,p.y,p.z,direction.x,direction.z,range);
+      if (distance < best && (distance > 16 || !this.obstructed(p,e))) {
+        best = distance;
+        door = e;
+      }
+    };
+    // A fitted source can move six metres, and the entry can be up to
+    // another half building depth from its tile-local pivot.
+    for (let i = Math.floor((p.x+3976-range)/SIDE); i <= Math.floor((p.x+4024+range)/SIDE); i++)
+      for (let j = Math.floor((p.z+3976-range)/SIDE); j <= Math.floor((p.z+4024+range)/SIDE); j++) {
+        const bins = this.tiles.get(key(i,j))?.doors;
+        if (bins) nearbyDoors(bins, p.x, p.z, range, check);
       }
     return door;
   }
@@ -513,6 +521,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     const tile = this.byGroup.get(group);
     if (!tile || tile.initialized) return;
     tile.entries = baked.entries;
+    tile.doors = tile.entries?.length ? entryBins(tile.entries) : undefined;
     let visual = baked;
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));

@@ -1,3 +1,5 @@
+import profiles from "../game/objects/streetProfiles.json" with { type: "json" };
+import type { StreetProfiles } from "../game/objects/streetDoors";
 import * as T from "three";
 import type { RenderRecipe } from "../game/objects/packedCity";
 
@@ -13,12 +15,18 @@ export interface Foot {
 
 // Sample the bottom course, not the roof overhang or a lamp's arm.
 export function footprint(r: RenderRecipe, m: Float32Array, i: number): Foot | undefined {
-  if (!/\.bldg\.|\.building\.|\.wall\.|^lights\.post\.|\.landmark\.|viaduct_pier/.test(r.id)) return;
+  const base = (profiles as StreetProfiles)[r.id]?.base;
+  if (!base && !/\.bldg\.|\.building\.|\.wall\.|^lights\.post\.|\.landmark\.|viaduct_pier/.test(r.id)) return;
   const sx = Math.hypot(m[i], m[i + 2]),
     sz = Math.hypot(m[i + 8], m[i + 10]);
   if (!sx || !sz) return;
   const f = { x: m[i + 12], z: m[i + 14], w: 0, d: 0, c: m[i] / sx, s: -m[i + 2] / sx, sides: 0 };
-  if ("parts" in r) {
+  if (base) {
+    f.x += m[i] * base[0] + m[i + 8] * base[1];
+    f.z += m[i + 2] * base[0] + m[i + 10] * base[1];
+    f.w = sx * base[2] / 2;
+    f.d = sz * base[3] / 2;
+  } else if ("parts" in r) {
     const p = r.parts[0];
     if (!p?.size || p.rot || !p.pos || !["box", "cyl"].includes(p.op)) return;
     const cylinder = p.op === "cyl";

@@ -1,3 +1,8 @@
+import { streetLod } from "./streetLod";
+import { addStreetPorch, markStreetPanel } from "./streetPorch";
+import { streetDoors, type StreetProfiles, type StreetTurn } from "./streetDoors";
+import profiles from "./streetProfiles.json";
+import turns from "./streetTurns.json";
 import { fitThresholds } from "./thresholds";
 /**
  * part2Loader.ts — Part-2 handmade-world runtime (PART2-WORLD-SPEC §9, W31 v3 Scale Architecture).
@@ -1105,8 +1110,14 @@ export class Part2Loader {
                 // Every LOD shares the BatchedMesh vertex layout.
                 for (const level of geo.lower) if (level) {
                   for (const g of Object.values(level)) if (g && !g.hasAttribute("aPane")) {
-                    if (g === level.opaque) finishElevations(g, recipe, this.atlas.styles.register(recipe));
+                    const profile = (profiles as StreetProfiles)[recipe.id];
+                    if (g === level.opaque) {
+                      const address = this.atlas.styles.register(recipe);
+                      finishElevations(g, recipe, address);
+                      addStreetPorch(g, address, profile);
+                    }
                     this.atlas.styles.preparePanes(g);
+                    if (g === level.opaque) markStreetPanel(g, profile);
                   }
                 }
               }
@@ -1612,7 +1623,11 @@ export class Part2Loader {
     if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);
     if (field) fitServiceEnds(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     if (field) seatEntrances(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
-    if (field) baked.entries = fitThresholds(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
+    if (field) {
+      const grade = (x: number, z: number) => field.groundMeshHeightAt(x, z);
+      baked.entries = fitThresholds(baked, recipes, grade);
+      streetDoors(baked, profiles as StreetProfiles, (turns as unknown as Record<string, StreetTurn[]>)[baked.key], grade, baked.entries);
+    }
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);
@@ -1653,17 +1668,30 @@ export class Part2Loader {
       /\.(building|bldg|house|shophouse|apartment|bazaar|residential)\./.test(recipe.id);
     const stripped = !packed && shell && buckets.opaque && "parts" in recipe &&
       stripBuriedFaces(buckets.opaque, lodParts(recipe, lod));
-    if (buckets.opaque) finishElevations(buckets.opaque, recipe, base);
+    const profile = (profiles as StreetProfiles)[recipe.id];
+    let rails: Set<number> | undefined;
+    if (buckets.opaque) {
+      finishElevations(buckets.opaque, recipe, base);
+      rails = addStreetPorch(buckets.opaque, base, profile);
+    }
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
+    if (buckets.opaque) markStreetPanel(buckets.opaque, profile);
     if (stripped && buckets.opaque) compactShell(buckets.opaque);
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
       ? []
       : [...new Set(recipe.materials.flatMap((m) => (m.tex ? [m.tex] : [])))];
     const entry: CachedRecipeGeo = { key, recipeId: recipe.id, lod, buckets, texIds, bbox: recipe.bbox ?? [1, 1, 1] };
+    if (!packed && this.visibility && lod === 0 && profile?.base && "parts" in recipe && buckets.opaque) {
+      const mid = streetLod(buckets.opaque, recipe, base, rails);
+      if (mid) {
+        compactShell(mid);
+        entry.lower = [{ opaque: mid }, undefined];
+      }
+    }
     // Source delivery used to pin every object in a 400 m tile to the
     // nearest ring's detail. Reuse authored steps in the same batch.
-    if (!packed && !shell && this.visibility && "parts" in recipe && lod < 2 &&
+    if (!packed && !entry.lower && !shell && this.visibility && "parts" in recipe && lod < 2 &&
         recipe.category !== "roads" && !pavilion.test(recipe.id) && !palaceBay.test(recipe.id) &&
         !recipe.tags?.includes("landmark") && !/^handmade_z18\.rail\./.test(recipe.id) &&
         BUCKETS.some(b => (buckets[b]?.index?.count ?? 0) > 126)) {

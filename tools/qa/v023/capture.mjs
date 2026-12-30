@@ -152,7 +152,7 @@ let errorsTotal = 0;
 const summaryRows = [];
 
 async function runJob(job) {
-  const planVisit=["salon","study","bedroom"].includes(job.location);
+  const planVisit=!!job.homePlan || ["salon","study","bedroom"].includes(job.location);
   const pending = FORCE || planVisit || job.location === "home"
     ? job.shots
     : job.shots.filter(
@@ -371,8 +371,10 @@ async function runJob(job) {
         if(["reading","unlit"].includes(shot.pose) && h?.state?.desk!==(shot.pose==="reading")) throw Error("Desk lamp did not switch");
         if(["bedside","bedsideOff"].includes(shot.pose) && h?.state?.desk!==(shot.pose==="bedside")) throw Error("Bedside lamp did not switch");
         console.log("room",shot.pose,JSON.stringify(h));
-        if(!h?.warm || !!h.active!==interior || !!h.door!==(shot.pose!=="approach") ||
-          (interior && (h.plan!==job.location || h.seated!==["seat","bedside","bedsideOff"].includes(shot.pose)))) throw Error("Unexpected room or camera state");
+        if (job.homeKey && shot.pose!=="frontage" && (h?.door!==job.homeKey ||
+            (interior && h.active!==job.homeKey))) throw Error("Wrong street door");
+        if(shot.pose!=="frontage" && (!h?.warm || !!h.active!==interior || !!h.door!==(shot.pose!=="approach") ||
+          (interior && (h.plan!==(job.homePlan ?? job.location) || h.seated!==["seat","bedside","bedsideOff"].includes(shot.pose))))) throw Error("Unexpected room or camera state");
       }
       if (job.location==="home") {
         const h=tele.sky?.house;

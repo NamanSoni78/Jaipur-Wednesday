@@ -34,7 +34,7 @@ export class SurfaceTable {
     const variants = "hasVariants" in recipe ? recipe.hasVariants : !!recipe.variants?.length;
     const data = this.data;
     const palace = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./.test(recipe.id);
-    const building = recipe.tags?.includes("building") || /\.bldg\.|\.building\.|hawamahal|hawa_mahal/.test(recipe.id);
+    const building = recipe.tags?.includes("building") || /\.(bldg|building|house|residential|shophouse|apartment)\.|hawamahal|hawa_mahal/.test(recipe.id);
     const retail = /showroom|highway_plaza/.test(recipe.id);
     const shop =
       retail ||

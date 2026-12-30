@@ -46,7 +46,40 @@ if(vFinish.x>.5){
   // Derivatives of continuous metres, before fract/mod or a distance branch.
   float dh=fwidth(h);
   float ds=fwidth(lateral);
-  if(vFinish.x>2.5){
+  if(vFinish.x>3.5){
+    // Panel space, with a continuous pixel footprint measured before
+    // repetition. The brass studs and hardware disappear before aliasing.
+    vec2 panel=clamp(vAtlasUv,vec2(0.),vec2(1.));
+    vec2 grid=panel*vec2(2.,3.);
+    vec2 fw=max(fwidth(grid),vec2(.0001));
+    float aa=max(fw.x,fw.y)*.55;
+    float relief=1.-smoothstep(.035,.23,aa);
+    vec2 q=fract(grid)-.5;
+    float rail=max(abs(q.x),abs(q.y));
+    float inset=1.-smoothstep(.346-aa,.364+aa,rail);
+    float bevel=(1.-smoothstep(.014,.055+aa,abs(rail-.355)))*
+      (abs(q.y)>abs(q.x)?-sign(q.y):sign(q.x)) * relief;
+    float bead=1.-smoothstep(.004,.016+aa,abs(rail-.301));
+    float groove=1.-smoothstep(.006,.026+aa,abs(rail-.403));
+    float fibre=mix(panel.x,panel.y,step(.36,abs(q.y)));
+    float grain=sin(fibre*382.+1.52*sin(fibre*54.+panel.y*6.)+seed*47.);
+    float seam=1.-smoothstep(.002,.006+.5*aa,abs(panel.x-.5));
+    vec3 wood=mix(vec3(.142,.040,.012),vec3(.34,.116,.033),fract(seed*7.3));
+    if(seed<.28)wood=mix(vec3(.014,.061,.083),vec3(.035,.18,.19),seed*3.);
+    diffuseColor.rgb=wood*(1.+.055*grain*(1.-smoothstep(.009,.03,aa))
+      -.19*inset+.33*bevel+relief*(.24*bead-.51*groove-.73*seam));
+    float stud=1.-smoothstep(.018-aa,.024+aa,length(abs(q)-vec2(.444)));
+    float rosette=length((panel-vec2(.57,.47))*vec2(1.,1.65));
+    float baseplate=length((panel-vec2(.57,.493))*vec2(1.,1.65));
+    float pull=1.-smoothstep(.005,.010+aa*.2,abs(rosette-.028));
+    float plate=1.-smoothstep(.012,.019+aa*.24,baseplate);
+    float brass=max(stud*relief,max(plate,pull))*(1.-smoothstep(.018,.072,aa));
+    float glint=.81+.32*sin(panel.y*233.+panel.x*49.);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.404,.086)*glint,brass);
+    float recess=min(min(panel.x,1.-panel.x),1.-panel.y);
+    diffuseColor.rgb*=.43+.57*smoothstep(0.,.074,recess);
+    diffuseColor.rgb*=.64+.36*smoothstep(.0,.06,panel.y);
+  }else if(vFinish.x>2.5){
     float slat=fract(h*11.5);
     vec3 enamel=mix(vec3(.41,.61,.58),vec3(.95,.62,.38),seed);
     // Blend to the integrated groove coverage once a pixel spans a rib.
@@ -219,7 +252,7 @@ export class Part2TextureArray {
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
     const enableMicroNormal = bucket !== "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v6-${roadStride}`;
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v8-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
       this.terrain?.contact.bind(shader.uniforms);
@@ -260,12 +293,28 @@ ${roadStride ? "" : cornice}
 vFamily=surface(3).b;
 vFinish=vec2(surface(3).a,0.);
 vPane=vec3(surface(3).r,aPane,surface(3).g);
+${roadStride ? "" : `if (vPane.x<.5 && aPane>.994) {
+  if (aPane>.999) {
+    vFinish.x=4.;
+    vSurfaceColor=vec3(1.);
+    vPbr.z=0.;
+  } else {
+    vPane.x=1.;
+  }
+}`}
 vFacade=position;
 #ifdef USE_BATCHING
   vec3 address=fract(batchingMatrix[3].xyz*vec3(.1031,.11369,.13787));
   address+=dot(address,address.yzx+19.19);
   vFinish.y=fract((address.x+address.y)*address.z);
   vPane.y=fract(vFinish.y+aPane);
+  ${roadStride ? "" : `// Box UVs span a whole face, including multi-storey facades. Keep
+  // the mineral grain at a consistent scale on the tall and short axes.
+  if(vFinish.x>.5 && vFinish.x<2.5 && (vFamily==1. || vFamily==2.)){
+    vec3 metres=position*vec3(length(batchingMatrix[0].xyz),length(batchingMatrix[1].xyz),length(batchingMatrix[2].xyz));
+    vec2 planar=abs(normal.y)>.7 ? metres.xz : vec2(abs(normal.z)>.7 ? metres.x : metres.z,metres.y);
+    vAtlasUv=planar*(vFamily==1.?.53:.36);
+  }`}
 #endif
 ${roadStride ? gradeVertex : ""}`,
         )
@@ -361,14 +410,20 @@ if (vPane.x < 0.5) {
           "#include <map_fragment>",
           `#include <map_fragment>
 float p2TexLuma = -1.0;
-if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5)) && !(vRoad.w>4.5 && vHalfWidth>7.4 && abs(vRoad.z)<.55)" : ""}) {
+if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5)) && !(vRoad.w>4.5 && vHalfWidth>7.4 && abs(vRoad.z)<.55)" : "&& vFinish.x<3.5"}) {
   vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
   vec4 p2Sample;
   ${roadStride ? "" : `if (vFamily == 1. || vFamily == 2.) {
     vec2 shift = fract(vFinish.y*vec2(17.13,39.71));
     vec2 uvA = atlasCoord + shift;
     float patchMix = smoothstep(-.8,.8,sin(dot(vFacade,vec3(.73,.52,.86))+shift.x*6.28));
-    p2Sample = mix(sampleLayer(vPbr.z,uvA),sampleLayer(vPbr.z,uvA*1.21+.43),patchMix);
+    vec2 uvB=vFinish.x>.5 ? mat2(.88,.51,-.51,.88)*uvA*1.47 : uvA*1.21;
+    p2Sample = mix(sampleLayer(vPbr.z,uvA),sampleLayer(vPbr.z,uvB+.43),patchMix);
+    if (vFinish.x>.5) {
+      float luma=dot(p2Sample.rgb,vec3(.24,.65,.11));
+      p2Sample.rgb=mix(p2Sample.rgb,vec3(luma),vFamily==1.?.26:.16);
+      p2Sample.rgb=mix(p2Sample.rgb,vec3(.56,.49,.42),vFamily==1.?.14:.19);
+    }
     p2Sample.rgb *= mix(vec3(.71,.65,.61),vec3(1.23,1.15,1.06),vFinish.y);
   } else`}
   p2Sample = sampleLayer(vPbr.z, atlasCoord);
@@ -404,6 +459,7 @@ float p2Met = clamp(vPbr.y, 0.0, 1.0);
 float p2Polish = p2Wear - .5;
 if (vPane.x > .5) {
   roughnessFactor = clamp(.55*p2BaseRough, .065, .16);
+${roadStride ? "" : "} else if (vFinish.x > 3.5) { roughnessFactor=.47+.1*p2Polish;"}
 } else if (p2Met > .35) {
   roughnessFactor = clamp(.56*p2BaseRough + .12*p2Polish, .13, .45);
 } else if (vFamily == 3. || vFamily == 4.) {

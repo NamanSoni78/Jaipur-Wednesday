@@ -155,7 +155,29 @@ export function visitorGrid(jobs) {
 
 // Follow-up road inspection. Absolute world positions, heights above the DEM.
 function corridors(options) {
+  // Street entries measured after lot fitting. Capture just "outside"
+  // against older engines. KITS=1 also exercises G, R and the return view.
+  const colonies = process.env.COLONIES ? {
+    micro_gali: [-1974.834,1741.903,75.99,"bedroom","c5_14/36"],
+    park_flats: [-2972.061,1516.947,76.07,"salon","c2_13/50"],
+    shastri: [985.779,-886.11,-87.55,"study","c12_7/22"],
+    subhash: [1133.613,539.764,-98.61,"bedroom","c12_11/60"],
+    railway: [-3119.197,416.487,174.05,"bedroom","c2_11/81"],
+    waterworks_west: [-3958.811,2503.605,167.6,"study","c0_16/4"],
+    bani_villa: [-1675.697,1677.089,3.21,"bedroom","c5_14/215"],
+    artisan_row: [-1884.494,2869.303,148.3,"salon","c5_17/70"],
+    sindhi: [-849.025,1153.739,-2.34,"salon","c7_12/217"],
+  } : {};
   const routes = {
+    ...Object.fromEntries(Object.entries(colonies).map(([location,[x,z,h]])=>{
+      const angle=h*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
+      const close = [x,z,1.55,h,-6];
+      return [location,{
+        frontage:[x-7*s+2*c,z+7*c+2*s,3.05,h-12,4],
+        outside:close,
+        ...(process.env.KITS ? {inside:close,seat:close,stand:close,return:close}:{}),
+      }];
+    })),
     ...(process.env.PLANS ? Object.fromEntries(Object.entries({
       salon:[157.75,342.1,1.56,358,-7],
       study:[148.48,336.18,1.55,317.6,-7],
@@ -221,7 +243,9 @@ function corridors(options) {
           name:[location,pose,preset,slot].join("__"),t:SLOTS[slot]});
       }
     }
-    if (shots.length) jobs.push({location,preset,anchor:shots[0],shots});
+    const visit = process.env.KITS && colonies[location]
+      ? { homePlan: colonies[location][3], homeKey: colonies[location][4] } : {};
+    if (shots.length) jobs.push({location,preset,anchor:shots[0],shots,...visit});
   }
   return jobs;
 }
