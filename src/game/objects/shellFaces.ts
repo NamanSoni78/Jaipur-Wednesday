@@ -58,3 +58,72 @@ export function compactShell(g: T.BufferGeometry) {
   g.setIndex(new T.BufferAttribute(index.array.map(i => map[i] - 1), 1));
   return count - size;
 }
+
+// A water tank, dome or angled awning makes the source parts list unsuitable
+// for stripBuriedFaces. Recognise only the actual six closed, axis-aligned
+// quads produced by the box op inside the mixed opaque buffer. The same
+// check works for packed city chunks which omit the parts list entirely.
+export function stripMixedShell(g: T.BufferGeometry, moving: number[][] = []) {
+  const ids=g.index?.array;
+  const {position:p,normal:n}=g.attributes;
+  if (!ids || ids.length<72 || ids.length>36*512 || !p || !n) return 0;
+  const solids: {start:number; bounds:T.Box3; canCover:boolean}[]=[];
+  const axes=["x","y","z"] as const;
+  const vertex=new T.Vector3(), normal=new T.Vector3();
+  scan: for (let i=0;i+35<ids.length;i+=3) {
+    if (n.getX(ids[i])!==1 || n.getX(ids[i+6])!==-1 ||
+        n.getY(ids[i+12])!==1 || n.getY(ids[i+18])!==-1 ||
+        n.getZ(ids[i+24])!==1 || n.getZ(ids[i+30])!==-1) continue;
+    const min=new T.Vector3(p.getX(ids[i+6]),p.getY(ids[i+18]),p.getZ(ids[i+30]));
+    const max=new T.Vector3(p.getX(ids[i]),p.getY(ids[i+12]),p.getZ(ids[i+24]));
+    if (!(max.x>min.x && max.y>min.y && max.z>min.z)) continue;
+    for(let f=0;f<6;f++){
+      const axis=axes[f>>1], sign=f%2 ? -1:1;
+      const u=axes[((f>>1)+1)%3], v=axes[((f>>1)+2)%3];
+      let first=0,second=0;
+      for(let j=0;j<6;j++) {
+        const k=ids[i+f*6+j];
+        vertex.fromBufferAttribute(p,k);
+        normal.fromBufferAttribute(n,k);
+        if (normal[axis]!==sign || normal[u] || normal[v] ||
+            vertex[axis] !== (sign===1?max:min)[axis] ||
+            (vertex[u]!==min[u] && vertex[u]!==max[u]) ||
+            (vertex[v]!==min[v] && vertex[v]!==max[v])) continue scan;
+        const bit=1<<((vertex[u]===max[u]?1:0)+(vertex[v]===max[v]?2:0));
+        if (j<3) first|=bit;
+        else second|=bit;
+      }
+      // Require two non-degenerate triangles sharing a diagonal, never
+      // just two overlapping triangles whose bounds happen to coincide.
+      const diagonal=first&second;
+      if ((first|second)!==15 || (diagonal!==6 && diagonal!==9) ||
+          first===diagonal || second===diagonal) continue scan;
+    }
+    const bounds=new T.Box3(min,max);
+    const canCover=!moving.some(b =>
+      Math.abs(min.x+max.x-2*b[0])<.005 && Math.abs(min.y+max.y-2*b[1])<.005 &&
+      Math.abs(min.z+max.z-2*b[2])<.005);
+    solids.push({start:i,bounds,canCover});
+    i+=33;
+  }
+  if (solids.length<2) return 0;
+  const face=new T.Box3(), keep:number[]=[];
+  let copied=0;
+  for (const solid of solids) for (let f=0;f<6;f++) {
+    if (!solid.canCover) break;
+    const axis=axes[f>>1], positive=f%2===0;
+    face.copy(solid.bounds);
+    if (positive) face.min[axis]=face.max[axis];
+    else face.max[axis]=face.min[axis];
+    if (!solids.some(other=>other!==solid && other.canCover && other.bounds.containsBox(face) &&
+        (positive ? other.bounds.max[axis]>face.max[axis] : other.bounds.min[axis]<face.min[axis]))) continue;
+    const end=solid.start+f*6;
+    for(let i=copied;i<end;i++)keep.push(ids[i]);
+    copied=end+6;
+  }
+  if (!copied) return 0;
+  for(let i=copied;i<ids.length;i++)keep.push(ids[i]);
+  if (!keep.length) return 0;
+  g.setIndex(new T.BufferAttribute(new Uint32Array(keep),1));
+  return (ids.length-keep.length)/3;
+}

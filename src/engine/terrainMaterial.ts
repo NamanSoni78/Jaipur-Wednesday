@@ -79,7 +79,8 @@ vec3 loam=terrainTile(vec2(1.,0.),turn*world*.087);
 vec3 grass=terrainTile(vec2(3.,0.),world*.132);
 vec3 leaves=terrainTile(vec2(1.,1.),turn*world*.24);
 
-float roadMetres=(texture2D(uRoadDistance,(world-uTerrainOrigin)/400.).r*255.-128.)*.03125;
+vec4 laneTex=texture2D(uRoadDistance,(world-uTerrainOrigin)/400.);
+float roadMetres=(laneTex.r*255.-128.)*.03125;
 float asphalt=smoothstep(-.60+.42*grit,.08,roadMetres)*uRoadsEnabled;
 float shoulder=smoothstep(-3.5+.85*medium,-.52,roadMetres)*uRoadsEnabled;
 float outcrop=smoothstep(83.,164.,vTerrain.y);
@@ -119,7 +120,52 @@ terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 vec4 roadSample=texture2D(uRoadWear,world/12.);
 float stoneGrain=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*world/3.7).r;
 float fleck=.6*(roadSample.r-.5)+.4*(stoneGrain-.5);
-vec3 tar=asphaltAt(uRain,0.,1.-smoothstep(14.,65.,viewM),roadSample,fleck);
+// Reliable lanes store offsets in the unused distance channels. Tiles
+// without a marked road use a native red texture (blue always zero).
+// RGBA8 hardware can quantise a filtered value to the next whole
+// byte. Interpolate the two-part offset explicitly for close paint.
+if(laneTex.b>.01 && viewM<126.) {
+  ivec2 size=textureSize(uRoadDistance,0);
+  vec2 coord=clamp((world-uTerrainOrigin)*vec2(size)/400.-.5,vec2(0.),vec2(size-1));
+  ivec2 a=ivec2(coord), b=min(a+1,size-1);
+  vec2 f=fract(coord);
+  laneTex=mix(mix(texelFetch(uRoadDistance,a,0),texelFetch(uRoadDistance,ivec2(b.x,a.y),0),f.x),
+    mix(texelFetch(uRoadDistance,ivec2(a.x,b.y),0),texelFetch(uRoadDistance,b,0),f.x),f.y);
+}
+float median=(laneTex.g*255.-128.+(laneTex.b*255.-223.)/56.)*.1;
+float signedLane=3.75-abs(median);
+float alongDash=laneTex.a*(255./48.);
+float certainty=smoothstep(.706,.765,laneTex.b)*uRoadsEnabled;
+float markAA=clamp(.53*fwidth(median),.01,.41);
+float dashAA=clamp(.57*fwidth(alongDash),.03,.69);
+float lateral=abs(signedLane);
+float polish=0., markings=0.;
+vec3 ink=vec3(0.);
+if(certainty>.001){
+  // Two wheel paths per traffic lane. The binder is more reflective
+  // towards the middle of a worn track, even in dry weather.
+  float path=abs(abs(lateral-1.875)-.805+.045*(roadSample.g-.5));
+  polish=(1.-smoothstep(.08,.43,path))*certainty*(.81+.25*roadSample.g);
+  float dash=1.-smoothstep(1.25-dashAA,1.25+dashAA,alongDash);
+  float line=min(abs(lateral-3.43),lateral+1.-dash);
+  float outside=smoothstep(3.,3.25,lateral);
+  float coverage=(1.-smoothstep(.067-markAA,.067+markAA,line))*min(1.,.113/markAA);
+  // Do not paint the outside gutter through a through-lane.
+  float gate=1.-outside*smoothstep(.63,1.31,roadMetres)*step(signedLane,0.);
+  float scuff=clamp(.83+(fleck-.31*roadSample.b)*.57,.32,.94);
+  markings=coverage*certainty*scuff*gate*(1.-smoothstep(86.,158.,viewM));
+  ink=mix(vec3(.65,.638,.54),vec3(.79,.454,.059),step(3.,signedLane));
+  float edge=1.-smoothstep(.01,.094+markAA,abs(roadMetres-.136));
+  float kerb=(1.-smoothstep(.061,.19+markAA,abs(roadMetres+.208)))*certainty;
+  terrain=mix(terrain,paved*(1.12-.39*edge),kerb);
+  float walk=(1.-smoothstep(3.7,6.48,-roadMetres))*certainty;
+  terrain=mix(terrain,paved*(.905+.18*grit),walk*.72);
+  float red=(1.-smoothstep(.06,.134+markAA,abs(roadMetres+1.67)))*walk;
+  terrain=mix(terrain,paved*vec3(1.06,.476,.324),red*.75);
+}
+vec3 tar=asphaltAt(uRain,polish,1.-smoothstep(14.,65.,viewM),roadSample,fleck);
+tar*=1.-certainty*.58*(1.-smoothstep(.04,.26+markAA,abs(roadMetres-.14)));
+tar=mix(tar,ink*(1.-.22*uRain),markings);
 float damp=clamp(uRain*(.48+medium*.72),0.,1.);
 diffuseColor.rgb*=mix(terrain*(1.-.28*damp),tar,asphalt);
 `;
@@ -137,7 +183,7 @@ export function terrainMaterial(
 ) {
   const material = prototype.clone();
   if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
-  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v1" : "jw-ground-splat-v1");
+  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v2" : "jw-ground-splat-v2");
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uRoadWear = { value: aggregate };
     night.bind(shader.uniforms);
@@ -189,7 +235,7 @@ totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(v
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = mix(mix(.93+.05*(broad-.5),.42,damp),asphaltRoughness(uRain,0.,roadSample.g),asphalt);`,
+roughnessFactor = mix(mix(.93+.05*(broad-.5),.42,damp),mix(asphaltRoughness(uRain,polish,roadSample.g),.72,markings),asphalt);`,
       )
       .replace(
         "#include <normal_fragment_maps>",

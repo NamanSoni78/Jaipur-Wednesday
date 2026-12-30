@@ -4,6 +4,13 @@ import type {
 } from "../game/objects/part2Worker";
 
 type Axis = { x: number; z: number; c: number; s: number };
+export type LanePaint = {
+  axis: Axis;
+  // The authored dash is not always the centre of a fitted span.
+  origin: Axis;
+  length: number;
+  inward: number;
+};
 const mark = "roads.mark.center_white_dash_5m";
 const sidewalk = "handmade_p5w21.paving.sidewalk_paver_10m.";
 const asphalt = "handmade_p5w21.paving.asphalt_short_7m.";
@@ -14,6 +21,7 @@ const asphalt = "handmade_p5w21.paving.asphalt_short_7m.";
 export function markedRoads(
   chunk: BakedChunkResult,
   ground: (x: number, z: number) => number,
+  integrated = false,
 ) {
   if (
     !chunk.layers.some((l) =>
@@ -27,7 +35,8 @@ export function markedRoads(
   for (const layer of chunk.layers)
     for (const g of layer.groups) {
       const walk = g.recipeId.startsWith(sidewalk);
-      if (!walk && g.recipeId !== mark && !g.recipeId.startsWith(asphalt))
+      const patch = integrated && g.recipeId.startsWith("handmade_p5w21.paving.asphalt_short_5m.");
+      if (!walk && !patch && g.recipeId !== mark && !g.recipeId.startsWith(asphalt))
         continue;
       const m = g.matrices;
       for (let i = 0; i < g.count; i++) {
@@ -37,7 +46,10 @@ export function markedRoads(
           scale = Math.hypot(m[k], m[k + 2]);
         if (!scale || Math.abs(m[k + 13] - ground(x, z)) > 0.75) continue;
         const axis = { x, z, c: m[k] / scale, s: -m[k + 2] / scale };
-        if (g.recipeId === mark) marks.push(axis);
+        if (g.recipeId === mark) {
+          marks.push(axis);
+          if (integrated) surfaces.push({g,i,axis});
+        }
         else {
           if (walk) paths.push(axis);
           surfaces.push({ g, i, axis });
@@ -48,7 +60,7 @@ export function markedRoads(
   const cross = (a: Axis, b: Axis) => (b.x - a.x) * a.c - (b.z - a.z) * a.s;
   const along = (a: Axis, b: Axis) => (b.x - a.x) * a.s + (b.z - a.z) * a.c;
   const parallel = (a: Axis, b: Axis) => Math.abs(a.c * b.c + a.s * b.s);
-  const spans: { axis: Axis; length: number }[] = [];
+  const spans: LanePaint[] = [];
   const paired = (a: Axis, offset: number, tolerance: number) =>
     marks.some(
       (p) =>
@@ -93,22 +105,35 @@ export function markedRoads(
     const back = lo === Infinity ? 2.5 : lo / 2 + 0.32,
       front = hi === Infinity ? 2.5 : hi / 2 + 0.32;
     const mid = (front - back) / 2;
+    // Match paint across the divider, even if the two lanes have
+    // opposite headings. Mirror the lateral coordinate on the far side
+    // so that interpolation never invents a stripe on the median.
+    const other=marks.find(p=>a.c*p.c+a.s*p.s<-.99 &&
+      Math.abs(Math.abs(cross(a,p))-7.5)<.8 && Math.abs(along(a,p))<12);
     spans.push({
+      origin: a, inward: other ? Math.sign(cross(a, other)) : -1,
       axis: { ...a, x: a.x + mid * a.s, z: a.z + mid * a.c },
       length: front + back,
     });
   }
   if (!spans.length) return;
   const remove = new Map<BakedRecipeGroup, Set<number>>();
+  const supported = new Set(spans.map(s => s.origin));
   for (const { g, i, axis: p } of surfaces) {
-    if (
-      !spans.some(
-        ({ axis: a, length }) =>
-          parallel(a, p) > 0.98 &&
-          Math.abs(cross(a, p)) < 1.8 &&
-          Math.abs(along(a, p)) < length / 2,
-      )
-    )
+    const paint = g.recipeId === mark;
+    const path = g.recipeId.startsWith(sidewalk);
+    // Replace only the paint for which a verified strip exists. Legacy
+    // walks are often ten metres long and placed every four metres,
+    // with random yaw. Require aligned support along the entire walk.
+    const onRoad = (t: number, verge: boolean) => spans.some(({axis:a,length}) => {
+      if (parallel(a,p)<.98) return false;
+      const q = t ? { ...p, x:p.x+t*p.s, z:p.z+t*p.c } : p;
+      const d = Math.abs(cross(a,q));
+      return (d<1.8 || (verge && Math.abs(d-8.45)<1.3)) &&
+        Math.abs(along(a,q))<length/2;
+    });
+    if (paint ? !supported.has(p) :
+      !onRoad(0,false) && !(integrated && path && onRoad(0,true) && onRoad(-4,true) && onRoad(4,true)))
       continue;
     const indices = remove.get(g) ?? new Set<number>();
     indices.add(i);

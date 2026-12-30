@@ -86,3 +86,77 @@ test("Waterworks alignment and surrounding z26 tiles yield finite at-grade strip
   }
   assert.deepEqual([tiles, runs, removed], [7, 349, 185]);
 });
+
+import { paintLanes } from "../../../src/engine/lanePaint.ts";
+
+test("the road mask stays single-channel away from painted ground", () => {
+  const m = new Uint8Array(256*256);
+  const axis = {x:-50, z:200, c:1, s:0};
+  const strip = {axis,origin:axis,length:10,inward:-1};
+  assert.equal(paintLanes(m,0,0,256,[]),m);
+  assert.equal(paintLanes(m,0,0,256,[strip]),m);
+});
+
+test("sub-texel lane distances survive a mirrored divider and a tile seam", () => {
+  const low = {x:396.25,z:200,c:1,s:0}, high = {x:403.75,z:200,c:-1,s:0};
+  const pair = [low,high].map(axis=>({axis,origin:axis,length:18,inward:1}));
+  for (const n of [256,768]) {
+    const step = 400/n;
+    const original = Uint8Array.from({length:n*n},(_,i)=>i%256);
+    const tiles = [0,400].map(x=>paintLanes(original,x,0,n,pair));
+    for (const data of tiles) {
+      assert.equal(data.length,original.length*4);
+      assert.ok(original.every((r,i)=>data[i*4]===r));
+    }
+    function median(i) {
+      const data = tiles[i>=n?1:0];
+      const k = (n*(n/2)+i%n)*4;
+      assert.ok(data[k+2]>0);
+      return (data[k+1]-128+(data[k+2]-223)/56)/10;
+    }
+    for(let x=-7.2;x<=7.2;x+=.013) {
+      const i=n+x/step-.5, f=i-Math.floor(i);
+      const value=median(Math.floor(i))*(1-f)+median(Math.floor(i)+1)*f;
+      assert.ok(Math.abs(value-x)<=.001);
+    }
+  }
+});
+
+test("keep isolated paint, unsupported footpaths, flyovers and source references", () => {
+  const patch="handmade_p5w21.paving.asphalt_short_5m.a";
+  const raw=build({chunk:"fixture", placements:[
+    point(dash,0,0),point(dash,0,9),point(dash,62,9),point(path,8.45,4),
+    point(path,8.45,10),point(patch,0,4),point(patch,0,4,0,5),point(patch,17,9),
+  ]});
+  for(const g of raw.layers[0].groups) g.sources=Uint32Array.from({length:g.count},(_,i)=>300+i);
+  const old=structuredClone(raw);
+  const {visual}=markedRoads(raw,()=>0,true);
+  assert.deepEqual(raw,old);
+  assert.equal(visual.totalPlacements,4);
+  const sources=id=>Array.from(visual.layers[0].groups.find(g=>g.recipeId===id).sources);
+  assert.deepEqual(sources(dash),[302]);
+  assert.deepEqual(sources(path),[301]);
+  assert.deepEqual(sources(patch),[301,302]);
+});
+
+test("the integrated road surface replaces exactly the certified z26 instances", () => {
+  const dir="public/world/part2/z26/chunks/";
+  const removed={tiles:0,spans:0,marks:0,walks:0,asphalt:0};
+  for (const file of readdirSync(dir).filter(f=>/^c\d+_\d+\.json$/.test(f))) {
+    const raw=build(JSON.parse(readFileSync(dir+file)));
+    const r=markedRoads(raw,(x,z)=>hf.groundMeshHeightAt(x,z),true);
+    if(!r)continue;
+    removed.tiles++;
+    removed.spans+=r.spans.length;
+    const kept=new Map(r.visual.layers[0].groups.map(g=>[g.recipeId,g]));
+    for(const g of raw.layers[0].groups) {
+      const loss=g.count-(kept.get(g.recipeId)?.count??0);
+      if(!loss)continue;
+      if(g.recipeId===dash)removed.marks+=loss;
+      else if(g.recipeId.includes("sidewalk_paver"))removed.walks+=loss;
+      else if(g.recipeId.includes("asphalt_short_"))removed.asphalt+=loss;
+      else assert.fail(g.recipeId);
+    }
+  }
+  assert.deepEqual(removed,{tiles:7,spans:349,marks:349,walks:453,asphalt:99});
+});

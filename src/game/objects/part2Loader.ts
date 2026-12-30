@@ -25,7 +25,7 @@ import { fitThresholds } from "./thresholds";
 import * as THREE from "three";
 import { objectLibrary } from "./library";
 import { lodParts, type Lod } from "./interpreter";
-import { compactShell, stripBuriedFaces } from "./shellFaces";
+import { compactShell, stripBuriedFaces, stripMixedShell } from "./shellFaces";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
@@ -1666,9 +1666,14 @@ export class Part2Loader {
     // sealed faces, before the elevation pass adds free-standing shades.
     const shell = recipe.tags?.includes("building") ||
       /\.(building|bldg|house|shophouse|apartment|bazaar|residential)\./.test(recipe.id);
-    const stripped = !packed && shell && buckets.opaque && "parts" in recipe &&
-      stripBuriedFaces(buckets.opaque, lodParts(recipe, lod));
     const profile = (profiles as StreetProfiles)[recipe.id];
+    const movable = profile?.pier || profile?.rails;
+    const stripped = shell && buckets.opaque && (
+      (!packed && !movable && "parts" in recipe && stripBuriedFaces(buckets.opaque, lodParts(recipe, lod))) ||
+      (profile?.base && stripMixedShell(buckets.opaque, [
+        ...(profile.rails ?? []), ...(profile.pier ? [profile.pier] : []),
+      ]))
+    );
     let rails: Set<number> | undefined;
     if (buckets.opaque) {
       finishElevations(buckets.opaque, recipe, base);

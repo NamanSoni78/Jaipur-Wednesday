@@ -94,7 +94,7 @@ export function addStreetPorch(g: T.BufferGeometry, base: number, profile?: Stre
     // Keep the original cap and replace the opaque sheet below with
     // uprights. Both sides and shadows see real space between posts.
     for (const i of vertices) if (p.getY(i)<cy) p.setY(i,cap);
-    const spans = Math.min(13,Math.max(3, Math.ceil(width/.5)));
+    const spans = Math.min(13,Math.max(3, Math.round(width/.534)));
     for (let j=0;j<=spans;j++) {
       const mid = cx+(j/spans-.5)*(width-.076);
       const size = j===0 || j===spans ? .076 : .047;

@@ -58,3 +58,38 @@ test("packing keeps every drawn vertex and normalized style value in triangle or
   assert.deepEqual(stream(), before);
   assert.equal(compactShell(g), 0);
 });
+
+import { stripMixedShell } from "../../../src/game/objects/shellFaces.ts";
+
+test("opaque box culling works on either side of an unrelated curved water tank", () => {
+  const tank = new T.CylinderGeometry(.3,.3,.8,12).translate(0,1.1,0);
+  for (const slot of [0,1,2]) {
+    const parts = [new T.BoxGeometry(), new T.BoxGeometry().translate(1,0,0)];
+    parts.splice(slot,0,tank);
+    const g = mergeGeometries(parts);
+    const old = g.index.count;
+    assert.equal(stripMixedShell(g),4);
+    assert.equal(g.index.count,old-12);
+    const start = slot*24;
+    const ids = Array.from(g.index.array).filter(i=>i>=start && i<start+tank.attributes.position.count);
+    assert.deepEqual(ids, Array.from(tank.index.array,i=>i+start));
+  }
+});
+
+test("a movable pier can neither hide another face nor lose a face of its own", () => {
+  const g = boxes([cube(0),cube(1),cube(2)]);
+  const old = g.index;
+  assert.equal(stripMixedShell(g,[[1,0,0]]),0);
+  assert.equal(g.index,old);
+  assert.equal(stripMixedShell(g,[[0,0,0]]),4);
+  assert.equal(g.index.count,96);
+});
+
+test("incomplete quads and rotated or separated boxes do not seal a wall", () => {
+  const g = boxes([cube(0),cube(1)]);
+  // Two triangles that share an edge but leave a gap in the +Y face.
+  g.index.array.set([8,10,9,8,10,11],12);
+  assert.equal(stripMixedShell(g),0);
+  assert.equal(stripMixedShell(boxes([cube(0),cube(1.00001)])),0);
+  assert.equal(stripMixedShell(boxes([cube(0),cube(1)]).rotateY(.001)),0);
+});

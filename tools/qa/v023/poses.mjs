@@ -225,6 +225,14 @@ function corridors(options) {
       bani_park: { homes: [2372,14,26,295,-43] },
       west_yards: { lane: [-3764,418,19,314,-38] },
     } : {}),
+    ...(process.env.AVENUES ? {
+      waterworks_lane: {
+        south:[-2932.57,1771.55,1.62,166.6,-7],
+        north:[-2922.03,1768.21,1.85,346.6,-8],
+        shoulder:[-2941.19,1761.47,2.15,126,-10],
+        ribbon:[-2939.3,1722.94,24,162,-33],
+      },
+    } : {}),
     ...(process.env.LOTSEAMS ? { waterworks: { compound: [-2937,1777,26,319,-37] }, market_edge: { arcade: [-1971,770,28,316,-42] }, east_corner: { plaza: [1582,2178,22,44,-37] } } : {}),
     ...(process.env.JAMBS ? { portals: { narrow: [314.33,244.56,1.48,87,-10], carved: [124.16,375.18,1.53,101.3,-8] } } : {}),
     tonk_road: { median: [985,3750,4,172,-7], highway: [1015,3800,22,325,-24], pier: [968,3644,3,166,-5] },

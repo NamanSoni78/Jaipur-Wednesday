@@ -1,5 +1,6 @@
+import { paintLanes } from "./lanePaint";
 import { approachBins, entryBins, nearbyDoors, nearbyObstacles } from "../game/objects/streetDoors";
-import { markedRoads } from "./markedRoads";
+import { markedRoads, type LanePaint } from "./markedRoads";
 import { tonkMetro } from "./metro";
 import { approach, blocksEntry, entranceHeading, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
@@ -36,6 +37,7 @@ interface Tile {
   feet: Foot[];
   blockers: Foot[];
   streets: Street[];
+  lanes?: LanePaint[];
   spans: Float64Array;
   pavement: Float64Array;
   fringe: Float64Array;
@@ -629,9 +631,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
             fringe.push(x, z, c, s, width, depth);
         }
       }
-    const marked = markedRoads(visual,(x,z)=>this.field.groundMeshHeightAt(x,z));
+    const marked = markedRoads(visual,(x,z)=>this.field.groundMeshHeightAt(x,z),tile.edge >= 256);
     if (marked) {
       visual = marked.visual;
+      tile.lanes = marked.spans;
       for (const {axis:{x,z,c,s},length} of marked.spans) {
         spans.push(x,z,c,s,7.5,length);
         const dx=x-tile.origin.x, dz=z-tile.origin.y;
@@ -707,11 +710,13 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (!tile) return;
     this.dirty.delete(tile);
     const lists = [tile.spans];
+    const lanes = tile.lanes?.slice() ?? [];
     let length = tile.spans.length;
     for (let i = tile.i - 1; i <= tile.i + 1; i++)
       for (let j = tile.j - 1; j <= tile.j + 1; j++) {
         const t = this.tiles.get(key(i, j));
         if (t && t !== tile && t.fringe.length) {
+          if (t.lanes) lanes.push(...t.lanes);
           lists.push(t.fringe);
           length += t.fringe.length;
         }
@@ -745,8 +750,11 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       tile.pavement = pavement;
       this.pavementRevision++;
     }
-    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, pavement);
-    if (tile.mask.image.width !== n) tile.mask.dispose();
+    const distance = this.field.roadMask(tile.origin.x, tile.origin.y, n, pavement);
+    const data = n>=256 && lanes.length ? paintLanes(distance,tile.origin.x,tile.origin.y,n,lanes) : distance;
+    const format = data === distance ? THREE.RedFormat : THREE.RGBAFormat;
+    if (tile.mask.image.width !== n || tile.mask.format !== format) tile.mask.dispose();
+    tile.mask.format = format;
     tile.mask.image = { width: n, height: n, data };
     tile.mask.needsUpdate = true;
   }
