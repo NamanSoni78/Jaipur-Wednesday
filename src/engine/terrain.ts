@@ -2,6 +2,10 @@ import { gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from ".
 import avenuePlan from "./avenuePlan.json";
 import { roadInfill, completePavement, type PavedStreets } from "./pavement";
 import streetInfill from "./streetInfill.json";
+import deckPlans from "./deckPlans.json";
+import { dividedLanes } from "./divided";
+import type { DeckPlan } from "../game/objects/sharedDeck";
+import { appendMedian } from "./median";
 import { laneFinish } from "./laneFinish";
 import { paintLanes } from "./lanePaint";
 import { approachBins, entryBins, nearbyDoors, nearbyObstacles } from "../game/objects/streetDoors";
@@ -46,6 +50,7 @@ interface Tile {
   blockers: Foot[];
   streets: Street[];
   lanes?: LanePaint[];
+  divided?: LanePaint[];
   avenues: THREE.IUniform<boolean>;
   spans: Float64Array;
   pavement: Float64Array;
@@ -452,6 +457,12 @@ vHill=smoothstep(max(130.,uFarStart-470.),uFarStart+1150.,dist);
 vSlope=clamp(dot(normal,normalize(vec3(-.45,1.,-.3))),0.,1.);
 transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.),dist));`,
         );
+      // Keep the 64 metre backdrop behind the actual 8/16 metre DEM.
+      // A coarse chord can otherwise pass straight through a depression
+      // on the near hill. Change depth only, preserving perspective, haze
+      // and the occlusion order of the background ranges themselves.
+      shader.vertexShader=shader.vertexShader.replace("#include <project_vertex>",
+        "#include <project_vertex>\ngl_Position.z = mix(gl_Position.z,gl_Position.w,.71);");
       shader.fragmentShader = shader.fragmentShader
         .replace(
           "#include <common>",
@@ -732,6 +743,21 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         if (Math.min(dx,dz,SIDE-dx,SIDE-dz)<75) fringe.push(x,z,c,s,breadth,length);
       }
     }
+    const deck = baked.divided && (deckPlans as Record<string,DeckPlan>)[baked.key];
+    if (deck) {
+      const {paint,pavement}=dividedLanes(deck.sections);
+      tile.divided=paint;
+      // The survey includes neighbour fringes already. Do not let the
+      // terminal strips seed another round of guessed junctions.
+      tile.recovered=completePavement(pavement,[],tile.recovered);
+      if(tile.edge===768){
+        const grade=(x:number,z:number)=>this.field.groundMeshHeightAt(x,z);
+        appendMedian(tile.ground.geometry,deck.sections,grade);
+        if(tile.groundSwap)appendMedian(tile.groundSwap.stored,deck.sections,grade);
+      }
+      if(tile.edge>=256) for(const {axis,length,width,owner} of paint)if(owner&&width)
+        tile.streets.push({...axis,width:width[0]+width[1],length,lift:0,shoulder:true});
+    }
     this.overlay.add(group, { roads: Float64Array.from(roads), roots: Float64Array.from(roots) });
     tile.spans = Float64Array.from(spans);
     tile.fringe = Float64Array.from(fringe);
@@ -802,6 +828,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.dirty.delete(tile);
     const lists = [tile.spans];
     const lanes = tile.lanes?.slice() ?? [];
+    if(tile.divided)lanes.push(...tile.divided);
     let length = tile.spans.length;
     for (let i = tile.i - 1; i <= tile.i + 1; i++)
       for (let j = tile.j - 1; j <= tile.j + 1; j++) {
@@ -841,8 +868,8 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     const paint = n>=256 && lanes.length ? paintLanes(distance,tile.origin.x,tile.origin.y,n,lanes) : distance;
     const avenues = paint!==distance;
     const reuse = tile.mask.format === THREE.RGFormat ? tile.mask.image.data as Uint8Array : undefined;
-    const data = n===768 && !avenues
-      ? laneFinish(distance,tile.origin.x,tile.origin.y,n,pavement,reuse)
+    const data = n===768
+      ? laneFinish(distance,tile.origin.x,tile.origin.y,n,pavement,avenues?paint:reuse)
       : paint;
     const format = avenues ? THREE.RGBAFormat : data === distance ? THREE.RedFormat : THREE.RGFormat;
     if (tile.mask.image.width !== n || tile.mask.format !== format) tile.mask.dispose();

@@ -258,6 +258,18 @@ function corridors(options) {
         turn:[-2772.6,2355.95,14,157.1,-30],
       },
     } : {}),
+    ...(process.env.CARRIAGEWAYS ? {
+      jamwa_pass: { switchback:[3659,-2854,30,201,-35], driver:[3663.2,-2855.6,1.86,201,-5] },
+      jamwa_south: { water:[2732,-199,32,168,-33], median:[2736,-198,1.86,168,-5] },
+      jamwa_east: { cutting:[3795,2108,26,170,-32], curve:[3799,2109,2,170,-6] },
+      meera_marg: { crossing:[-1804,1594,28,274,-36], kerb:[-1804,1598,1.8,274,-5] },
+      mirza_ismail: { west:[-1244,3016,24,89,-32] },
+      mirza_ismail_east: { east:[1117,2519,26,82,-34] },
+      ajmer_road: { highway:[-1075,3441,31,230,-36], driver:[-1072,3444,2.1,230,-5] },
+      agra_road: { gates:[2582,2378,27,114,-33], sweep:[2139,2359,24,264,-37] },
+      station_road: { bridges:[-1260,2749,31,48,-39] },
+      ram_mandir_road: { avenue:[-2513,2950,31,157,-33] },
+    } : {}),
     ...(process.env.PATCHES ? {
       gap_civil: { diagonal:[-1977,1556,30,125,-43], approach:[-1973,1572,2.3,101,-6] },
       gap_north: { ribbon:[595,349,31,254,-30], ground:[570,332,2.16,269,-7] },

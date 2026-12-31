@@ -11,6 +11,8 @@ import { fitServiceEnds } from "../../../src/game/objects/serviceEnds.ts";
 import { seatEntrances } from "../../../src/game/objects/entrances.ts";
 import { fitThresholds } from "../../../src/game/objects/thresholds.ts";
 import { streetDoors } from "../../../src/game/objects/streetDoors.ts";
+import { sharedDeck } from "../../../src/game/objects/sharedDeck.ts";
+import { dividedLanes } from "../../../src/engine/divided.ts";
 import { markedRoads, setbackFixtures } from "../../../src/engine/markedRoads.ts";
 import { footprint } from "../../../src/engine/contact.ts";
 import { coverRoadJoints, junctionAprons, carriagewayLinks } from "../../../src/engine/roadJoints.ts";
@@ -83,7 +85,8 @@ function widths(chunk, { i, j, rd }) {
     }
   return rows;
 }
-export function survey(original = false) {
+export function survey(original = false, { inspect, paired = true } = {}) {
+  const decks = paired && !original ? read("src/engine/deckPlans.json") : {};
   const tiles = new Map(),
     plan = {},
     extra = [],
@@ -121,6 +124,9 @@ export function survey(original = false) {
     if (count) plan[key] = edits;
     changed += count;
     rejected += edits.length - count;
+    inspect?.(chunk, doors, source);
+    const deck = decks[key];
+    if (deck) assert.ok(sharedDeck(chunk, deck, grade), key + " deck stale");
     const clues = [],
       protectedPads = new Set();
     // A few older tiles use 2 m pavers or a line of paint as the only
@@ -137,9 +143,7 @@ export function survey(original = false) {
         s = Math.sin(theta);
       const why = p.why ?? "";
       if (
-        /walking path|jogging path|trek|trailhead|palace walkway|lakefront promenade|garden walkway/i.test(
-          why,
-        )
+        /walking path|jogging path|trek|trailhead|palace walkway|lakefront promenade|garden walkway/i.test(why)
       ) {
         protectedPads.add(surfaceKey(x, z, surfaceKind(p.ref)));
         const [w, , d] = recipes.get(p.ref).bbox;
@@ -160,6 +164,7 @@ export function survey(original = false) {
         clues.push({ x, z, c, s, ordinal: ordinal ? +ordinal[1] : undefined });
     }
     const tile = { i, j, key, zone, x0, z0, rd, spans: [], fringe: [], blockers: [], overlays: [], clues };
+    if (deck) tile.divided = dividedLanes(deck.sections).pavement;
     tiles.set(key, tile);
     tracks += rd.length;
     function add(x, z, c, s, w, d) {
@@ -245,9 +250,10 @@ export function survey(original = false) {
     const boxes = Float64Array.from(spans);
     const original = junctionAprons(coverRoadJoints(boxes));
     const links = carriagewayLinks(boxes, blocked);
-    tile.pavement = new Float64Array(original.length + links.length);
+    tile.pavement = new Float64Array(original.length + links.length + (tile.divided?.length ?? 0));
     tile.pavement.set(original);
     tile.pavement.set(links, original.length);
+    if (tile.divided) tile.pavement.set(tile.divided, original.length + links.length);
   }
   return {
     tiles,

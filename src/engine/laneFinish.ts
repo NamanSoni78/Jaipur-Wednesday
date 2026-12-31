@@ -13,11 +13,15 @@ export function laneFinish(
 ) {
   if (!boxes.length) return distance;
   const size = n * n;
-  const dst = reuse?.length === size * 2 ? reuse : new Uint8Array(size * 2);
-  for (let i = 0; i < size; i++) {
-    dst[2 * i] = distance[i];
-    dst[2 * i + 1] = 0;
-  }
+  // A painted tile can still contain minor streets. Keep their wheel
+  // polish in the spare green channel wherever blue has no lane record.
+  const stride = reuse?.length === size * 4 ? 4 : 2;
+  const dst = reuse?.length === size * stride ? reuse : new Uint8Array(size * stride);
+  if (stride === 2)
+    for (let i = 0; i < size; i++) {
+      dst[2 * i] = distance[i];
+      dst[2 * i + 1] = 0;
+    }
   const step = 400 / n;
   for (let k = 0; k < boxes.length; k += 6) {
     const x = boxes[k] - x0,
@@ -40,7 +44,7 @@ export function laneFinish(
       const dz = (row + 0.5) * step - z;
       for (let col = left; col < right; col++) {
         const i = row * n + col;
-        if (distance[i] < 108) continue;
+        if (distance[i] < 108 || (stride === 4 && dst[4 * i + 2])) continue;
         const dx = (col + 0.5) * step - x;
         const gutter = w - Math.abs(dx * c - dz * s),
           end = h - Math.abs(dx * s + dz * c);
@@ -49,7 +53,8 @@ export function laneFinish(
         if (Math.min(gutter, end) * 32 + 128.51 < distance[i]) continue;
         const u = Math.abs(gutter - pitch * (Math.floor(gutter / pitch) + 0.5));
         const code = 1 + Math.round(100 * u);
-        if (dst[2 * i + 1] === 0 || code < dst[2 * i + 1]) dst[2 * i + 1] = code;
+        const idx = stride * i + 1;
+        if (dst[idx] === 0 || code < dst[idx]) dst[idx] = code;
       }
     }
   }

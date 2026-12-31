@@ -132,6 +132,7 @@ varying float vKerbMetres;
 flat varying float vDeckEnd;
 varying vec4 vRoad;
 flat varying float vHalfWidth;
+varying vec3 vPavedSlope;
 float gradeAt(vec2 xz) {
   float scale=float(uGroundStride);
   vec2 p=clamp((xz + 4000.) / (8.*scale),vec2(0.),vec2(1000./scale));
@@ -144,12 +145,33 @@ float gradeAt(vec2 xz) {
   float d=texelFetch(uGroundGrid,i+ivec2(uGroundStride),0).r;
   if(f.x+f.y<=1.)return a+(b-a)*f.x+(c-a)*f.y;
   return d+(c-d)*(1.-f.x)+(b-d)*(1.-f.y);
+}
+
+// Same centred differences as the ground generator. Interpolate three
+// normals from the same DEM triangle instead of one flat face normal.
+// Fetch per visible top vertex using the existing terrain heights.
+float dem(ivec2 p){
+  return texelFetch(uGroundGrid,clamp(p,ivec2(0),ivec2(1000)),0).r;
+}
+vec2 gradeSlope(vec2 xz) {
+  vec2 t=clamp((xz+4000.)*.125,vec2(0.),vec2(999.999));
+  ivec2 i=ivec2(t);
+  vec2 f=fract(t);
+  int signStep=1;
+  if(f.x+f.y>1.) { i+=ivec2(1); f=1.-f; signStep=-1; }
+  ivec2 x=ivec2(signStep,0), y=ivec2(0,signStep);
+  float a=dem(i), d=dem(i+x+y);
+  vec2 s=vec2(dem(i-x)-dem(i+x),dem(i-y)-dem(i+y));
+  vec2 u=vec2(a-dem(i+2*x),dem(i+x-y)-d);
+  vec2 v=vec2(dem(i+y-x)-d,a-dem(i+2*y));
+  return (s+f.x*(u-s)+f.y*(v-s))*(float(signStep)/16.);
 }`;
 
 export const gradeVertex = `
 vCrossing=0.;
 vKerbMetres=0.;
 vDeckEnd=0.;
+vPavedSlope=vec3(0.);
 vRoad = vec4(0.);
 vHalfWidth=surface(3).a;
 #ifdef USE_BATCHING
@@ -168,6 +190,10 @@ vHalfWidth=surface(3).a;
     vec2 at = (batchingMatrix*vec4(transformed,1.)).xz;
     if (abs(pivot.y - gradeAt(pivot.xz)) < 1.25) {
       float centre=gradeAt(at);
+      if((useRoad<1.5||abs(useRoad-3.)<.5)&&normal.y> .85) {
+        float range=distance(at,cameraPosition.xz);
+        if(range<195.)vPavedSlope=vec3(gradeSlope(at),1.-smoothstep(142.,195.,range));
+      }
       // A five-centimetre return on a short module used to catch a
       // different sky and sun at each butt joint, like a black slit.
       // Keep the solid skirt and the vertical normals on raised decks.

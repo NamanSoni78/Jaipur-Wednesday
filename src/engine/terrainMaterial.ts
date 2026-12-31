@@ -128,7 +128,7 @@ float fleck=.6*(roadSample.r-.5)+.4*(stoneGrain-.5);
 float polish=0., markings=0., drain=0.;
 vec3 ink=vec3(0.);
 float trackFade=1.-smoothstep(65.,123.,viewM);
-if (!uAvenues && laneTex.g>.001 && asphalt>.001) {
+if (laneTex.b<.001 && laneTex.g>.001 && asphalt>.001) {
   float transverse=max(0.,laneTex.g*2.55-.01);
   polish=lanePolish(transverse,roadSample)*trackFade;
 }
@@ -153,8 +153,7 @@ float lateral=abs(signedLane);
 if(certainty>.001){
   // Two wheel paths per traffic lane. The binder is more reflective
   // towards the middle of a worn track, even in dry weather.
-  float path=abs(abs(lateral-1.875)-.805+.045*(roadSample.g-.5));
-  polish=(1.-smoothstep(.08,.43,path))*certainty*(.81+.25*roadSample.g);
+  polish=lanePolish(abs(lateral-1.875),roadSample)*certainty*trackFade;
   float dash=1.-smoothstep(1.25-dashAA,1.25+dashAA,alongDash);
   float line=min(abs(lateral-3.43),lateral+1.-dash);
   float outside=smoothstep(3.,3.25,lateral);
@@ -162,6 +161,7 @@ if(certainty>.001){
   // Do not paint the outside gutter through a through-lane.
   float gate=1.-outside*smoothstep(.63,1.31,roadMetres)*step(signedLane,0.);
   float scuff=clamp(.83+(fleck-.31*roadSample.b)*.57,.32,.94);
+  gate*=1.-step(3.,signedLane)*smoothstep(3.65,4.82,alongDash);
   markings=coverage*certainty*scuff*gate*(1.-smoothstep(86.,158.,viewM));
   ink=mix(vec3(.65,.638,.54),vec3(.79,.454,.059),step(3.,signedLane));
   float edge=1.-smoothstep(.01,.094+markAA,abs(roadMetres-.136));
@@ -172,17 +172,37 @@ if(certainty>.001){
   float red=(1.-smoothstep(.06,.134+markAA,abs(roadMetres+1.67)))*walk;
   terrain=mix(terrain,paved*vec3(1.06,.476,.324),red*.75);
   drain=certainty*.58*(1.-smoothstep(.04,.26+markAA,abs(roadMetres-.14)));
+  drain+=certainty*.53*(1.-smoothstep(.27,.66,abs(median)))*(1.-smoothstep(3.65,4.82,alongDash));
 }
 }
 vec3 tar=asphaltAt(uRain,polish,1.-smoothstep(14.,65.,viewM),roadSample,fleck);
 // Carry the dusty gutter around a turn. Use lateral distance from
 // the union instead of outlining each square end of an inset road.
 float shoulderWear=(1.-smoothstep(.01,.69,roadMetres+.46*(roadSample.g-.5)+.11*fleck))*trackFade;
-if(!uAvenues)tar=mix(tar,vec3(.28,.195,.123)*(.91+fleck),.52*shoulderWear);
+if(laneTex.b<.001)tar=mix(tar,vec3(.28,.195,.123)*(.91+fleck),.52*shoulderWear);
 tar*=1.-drain;
 tar=mix(tar,ink*(1.-.22*uRain),markings);
 float damp=clamp(uRain*(.48+medium*.72),0.,1.);
 diffuseColor.rgb*=mix(terrain*(1.-.28*damp),tar,asphalt);
+if(vLandUse.x<-.5) {
+  if(uRoadsEnabled<.5) discard;
+  // Worn traffic-yellow and charcoal on opposing bevels of a stone
+  // island. Coordinates follow the shared longitudinal station through
+  // corners, so the pattern never restarts at a tile or panel end.
+  float station=vLandUse.z;
+  float edge=abs(vLandUse.y);
+  float stepM=clamp(fwidth(station),.003,1.);
+  float bay=fract(station*.4);
+  float mark=smoothstep(-stepM*.21,stepM*.21,.25-abs(bay-.25));
+  mark=mix(mark,.5,smoothstep(.36,1.,stepM));
+  float joint=1.-smoothstep(.0,.012+stepM*.23,abs(fract(station*.8+.5)-.5));
+  vec3 pigment=mix(vec3(.024,.026,.028),vec3(.72,.414,.039),mark);
+  vec3 centre=vec3(.302,.218,.144)*(.74+.42*roadSample.g);
+  vec3 finish=mix(centre,pigment,smoothstep(.15,.18,edge));
+  float chips=smoothstep(.57,.87,roadSample.r*.58+roadSample.g*.42);
+  diffuseColor.rgb=mix(finish,vec3(.29,.252,.198),.65*chips)*(.97+.45*fleck-.34*joint)*(1.-.3*damp);
+  markings=1.; asphalt=1.; polish=0.;
+}
 `;
 
 export function terrainMaterial(
@@ -232,7 +252,7 @@ float shore=float(tile.x==1. && tile.y==0.);
   city=mix(city,smoothstep(.745,.938,blueRatio)*smoothstep(.85,1.01,redRatio),.73);
   forest=mix(forest,1.-smoothstep(.66,.95,redRatio),.79);
 #endif
-vLandUse=vec3(city,forest,shore);`,
+vLandUse=uv.x < -30.?vec3(-1.,uv.x+32.,uv.y):vec3(city,forest,shore);`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -274,7 +294,11 @@ vec3 deck=cross(dFdx(vViewPosition),dFdy(vViewPosition));
 if(asphalt>.0 && dot(deck,deck)>1e-14){
   vec2 slopeNoise=(vec2(roadSample.r,stoneGrain)-.5)*(.068-.04*uRain)*(1.-.45*polish)*(1.-smoothstep(14.,65.,viewM));
   vec3 gritNormal=mat3(viewMatrix)*vec3(slopeNoise.x,0.,slopeNoise.y);
-  normal=normalize(mix(normal,normalize(deck)+gritNormal,asphalt));
+  // The DEM already carries eight-metre centred normals. Reflecting
+  // against flat triangle normals draws diagonal patches in the sun.
+  // A narrow stone median keeps its actual bevel and vertical sides.
+  vec3 surfaceN=vLandUse.x<-.5 ? normalize(deck) : normal;
+  normal=normalize(mix(normal,surfaceN+gritNormal,asphalt));
 }`,
       );
   };

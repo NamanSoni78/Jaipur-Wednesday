@@ -43,6 +43,10 @@ import { alignFrontages } from "./frontage";
 import { parallelLanes } from "./parallelLanes";
 import { fitRoadWidths, type RoadWidthPlan } from "./roadWidths";
 import roadWidthPlan from "./streetWidths.json";
+import vergePlan from "./streetVerge.json";
+import { fitVerges, type VergeFit } from "./vergeFit";
+import deckPlans from "../../engine/deckPlans.json";
+import { sharedDeck, type DeckPlan } from "./sharedDeck";
 import { clearRoadSurface } from "./streetSurface";
 import overlays from "./streetOverlays.json";
 import { fitServiceEnds } from "./serviceEnds";
@@ -1644,7 +1648,10 @@ export class Part2Loader {
     if (field) {
       const grade = (x: number, z: number) => field.groundMeshHeightAt(x,z);
       fitRoadWidths(baked, recipes, (roadWidthPlan as RoadWidthPlan)[baked.key], grade);
+      const deck=(deckPlans as Record<string,DeckPlan>)[baked.key];
+      if(deck)baked.divided=sharedDeck(baked,deck,grade);
       clearRoadSurface(baked, (overlays as Record<string, number[]>)[baked.key], grade);
+      fitVerges(baked,(vergePlan as Record<string,VergeFit>)[baked.key],grade);
     }
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.visibility ? coalesceLayers(baked) : baked, recipes, emitters };

@@ -9,7 +9,7 @@ import type { LanePaint } from "./markedRoads";
 export function paintLanes(pavement: Uint8Array, x0: number, z0: number, n: number, spans: LanePaint[]) {
   const step = 400 / n;
   let data: Uint8Array | undefined;
-  for (const { axis: a, origin, length, inward, width } of spans) {
+  for (const { axis: a, origin, length, inward, width, phase, divider } of spans) {
     const w = width ? Math.max(...width) + 4.8 : 7.8,
       h = length / 2;
     const rx = Math.abs(a.c) * w + Math.abs(a.s) * h + step;
@@ -28,7 +28,7 @@ export function paintLanes(pavement: Uint8Array, x0: number, z0: number, n: numb
     // Use the same perpendicular in both directions of travel. Folding
     // the coordinate *after* interpolation keeps the twin lines at the
     // median separate, even if they occupy the same texture cell.
-    const sign = Math.sign(Math.abs(a.c) > Math.abs(a.s) ? a.c : a.s) * inward;
+    const sign = phase !== undefined ? 1 : Math.sign(Math.abs(a.c) > Math.abs(a.s) ? a.c : a.s) * inward;
     const bias = (a.x - origin.x) * a.s + (a.z - origin.z) * a.c;
     for (let j = row0; j < row1; j++) {
       const dz = (j + 0.5) * step - z;
@@ -44,8 +44,10 @@ export function paintLanes(pavement: Uint8Array, x0: number, z0: number, n: numb
         const median = (width ? (u * 7.5) / half : u - 3.75) * sign * 10;
         if (Math.abs(median) > 119) continue;
         const lateral = Math.round(median);
-        const distance = Math.abs(v + bias);
-        const dash = Math.min(255, Math.round(48 * distance));
+        const distance =
+          phase === undefined ? Math.abs(v + bias) : Math.abs(v + phase - Math.round((v + phase) / 5) * 5);
+        // Reserve the upper range for a physical median opening.
+        const dash = divider === false ? 255 : Math.min(255, Math.round(48 * distance));
         const prior = Math.abs(Math.abs(data[k + 1] - 128) - 37.5);
         const next = Math.abs(Math.abs(lateral) - 37.5);
         if (data[k + 2] && (prior < next || (prior === next && data[k + 3] <= dash))) continue;

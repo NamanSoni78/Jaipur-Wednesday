@@ -89,6 +89,6 @@ float lanePolish(float transverse, vec4 wear) {
 float asphaltRoughness(float wet, float polish, float binder) {
   // Keep broad dry highlights at a high sun angle. Wet asphalt
   // retains the tighter reflection and wheel-track contrast.
-  float dry = .625 + .12*(binder-.5) - .14*polish;
+  float dry = .633 + .129*(binder-.5) - .108*polish;
   return clamp(mix(max(.30,dry),.255-.09*polish,wet),.16,.78);
 }`;

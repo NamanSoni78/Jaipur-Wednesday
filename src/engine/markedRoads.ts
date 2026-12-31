@@ -9,6 +9,9 @@ export type LanePaint = {
   inward: number;
   // Tapered half widths at the start and end of a two-way section.
   width?: [number, number];
+  phase?: number;
+  divider?: boolean;
+  owner?: boolean;
 };
 const mark = "roads.mark.center_white_dash_5m";
 const sidewalk = "handmade_p5w21.paving.sidewalk_paver_10m.";
