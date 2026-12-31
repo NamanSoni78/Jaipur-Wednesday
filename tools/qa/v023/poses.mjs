@@ -189,7 +189,13 @@ function corridors(options) {
       ...(process.env.READING && name==="study" ? {reading:pose,unlit:pose} : {}),
       seat:pose,
       ...(process.env.BEDSIDE && name==="bedroom" ? {bedside:pose,bedsideOff:pose} : {}),
-      stand:pose,return:pose
+      stand:pose,
+      ...(process.env.KITCHEN ? {
+        kitchen:pose,worktop:pose,cupboard:pose,breakfast:pose,rise:pose,
+        basin:pose,tap:pose,dry:pose,restore:pose,passage:pose,latched:pose,
+        reveal:pose,walkKitchen:pose,backKitchen:pose
+      } : {}),
+      return:pose
     }])) : {}),
     ...(process.env.STEP ? { doorstep: { west: [128.82,216.62,1.55,121,-34] } } : {}),
     // Independent streaming anchors for sites up to 870 m apart.

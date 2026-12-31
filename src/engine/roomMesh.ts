@@ -7,7 +7,9 @@ export const stamp = {
   plain: 0, rug: 1, floor: 2, painting: 3, cushion: 4, spine: 5, reading: 6,
   page: 7, quilt: 8, bedside: 9, headboard: 10, pillow: 11, teaTable: 12,
   vase: 13, bolster: 14, arm: 15, tea: 16, cup: 17, cloth: 18, print: 19,
-  border: 20,
+  border: 20, pocket: 21, oak: 22, granite: 23, ceramic: 24, copper: 25,
+  kFloor: 26, window: 27, light: 28, rack: 29, work: 30, stream: 31, bowl: 32,
+  clothRunner: 33, glass: 34, iron: 35, dinner: 36, trim: 37,
 } as const;
 export type Pattern = keyof typeof stamp;
 export type Furnishing = {
@@ -36,16 +38,16 @@ function marking(kind: Pattern, nx: number, ny: number, nz: number) {
 // For each outward triangle test the furthest point along its normal.
 // A negative distance means the whole room sees only its back face.
 export const eyeBox = new T.Box3(new T.Vector3(-2.24, 1.18, -3.1), new T.Vector3(2.95, 1.73, 3.10));
-function facesRoom(a: T.Vector3, b: T.Vector3, c: T.Vector3, n: T.Vector3, t: T.Vector3) {
+function facesRoom(a: T.Vector3, b: T.Vector3, c: T.Vector3, n: T.Vector3, t: T.Vector3, sight:T.Box3) {
   n.subVectors(b,a).cross(t.subVectors(c,a));
-  const {min,max} = eyeBox;
+  const {min,max} = sight;
   return (n.x >= 0 ? max.x : min.x)*n.x + (n.y >= 0 ? max.y : min.y)*n.y +
     (n.z >= 0 ? max.z : min.z)*n.z >= a.dot(n) - 1e-7;
 }
 
 // Bake a plan once on its first approach. The three textile colours remain
 // uniforms. Re-entering a different house never duplicates its furniture.
-export function bakeRoom(parts: Furnishing[], plan: Plan, dyes: number[]) {
+export function bakeRoom(parts: Furnishing[], plan: Plan, dyes: number[], sight = eyeBox) {
   const p: number[] = [], normals: number[] = [], colors: number[] = [];
   const pattern: number[] = [], indices: number[] = [];
   const normalMatrix = new T.Matrix3(), tint = new T.Color();
@@ -67,7 +69,7 @@ export function bakeRoom(parts: Furnishing[], plan: Plan, dyes: number[]) {
     }
     for (let i=0; i<count; i+=3) {
       const a=index?.[i] ?? i, b=index?.[i+1] ?? i+1, c=index?.[i+2] ?? i+2;
-      if (item.pattern !== "cloth" && !facesRoom(points[a],points[b],points[c],n,t)) continue;
+      if (item.pattern !== "cloth" && item.pattern !== "pocket" && !facesRoom(points[a],points[b],points[c],n,t,sight)) continue;
       for (let j=i; j<i+3; j++) {
         const v=index?.[j] ?? j;
         if (map[v] < 0) {

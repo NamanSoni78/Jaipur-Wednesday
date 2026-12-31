@@ -1,3 +1,5 @@
+import { diningKitchen, doorFinish } from "./kitchen";
+import { portal, roomVisibility, type KitchenState } from "./kitchenPlan";
 import { blockPrint } from "./roomFinish";
 import { archedPane, bakeRoom, bedCover, curtain, pillow, type Furnishing } from "./roomMesh";
 import { plans, houseStyle, type Plan } from "./roomPlan";
@@ -11,6 +13,11 @@ export function sittingRoom() {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
   const roomDyes = { value: [new T.Color(), new T.Color(), new T.Color()] };
   const drawn = { value: 0 };
+  const pass = { value: 0 };
+  const visibleRooms = roomVisibility();
+  let annex: ReturnType<typeof diningKitchen> | undefined;
+  let kitchenDrawn = false;
+  let primaryDrawn = true;
   const art = { value: 0 };
   const rugBlue = { value: new T.Color() };
   const layout = { value: 0 };
@@ -26,13 +33,14 @@ export function sittingRoom() {
     shader.uniforms.roomDyes = roomDyes;
     shader.uniforms.draped = drawn;
     shader.uniforms.roomArt = art;
+    shader.uniforms.pocketOpen = pass;
     shader.vertexShader =
       `attribute vec4 roomPattern;
       varying vec3 roomPos;
       flat varying float decor;
       varying vec2 motif;
       uniform vec3 roomDyes[3];
-      uniform float draped;
+      uniform float draped, pocketOpen;
       ` + shader.vertexShader.replace(
         "#include <beginnormal_vertex>",
         `#include <beginnormal_vertex>
@@ -50,13 +58,15 @@ export function sittingRoom() {
           transformed.x=mix(position.x,wing*1.493+motif.x*3.018,draped);
           transformed.z+=.008*wing*draped;
         }
+        if (decor==21.) transformed.z-=pocketOpen*${portal.slide};
         roomPos=transformed;`,
       );
     shader.fragmentShader =
       `
       varying vec3 roomPos; flat varying float decor; varying vec2 motif;
       uniform vec3 rugBlue;
-      uniform float roomSun,layoutId,readingLamp,draped,roomArt;
+      uniform float roomSun,layoutId,readingLamp,draped,roomArt,pocketOpen;
+      ${doorFinish}
       ${blockPrint}
       // Project the view point back toward the physical window. The
       // interval between slab intersections estimates soft penumbra.
@@ -83,6 +93,7 @@ export function sittingRoom() {
           `
       #include <color_fragment>
       vec3 p=roomPos;
+      if(decor==21.)diffuseColor.rgb=pocketFront(vec2(p.z-${portal.z}+pocketOpen*${portal.slide}+.676,p.y-1.18),diffuseColor.rgb);
       if(decor==1.) diffuseColor.rgb=wovenRug(p.xz,rugBlue,diffuseColor.rgb,roomArt);
       if(decor==20.){
         vec2 edge=vec2(1.765,2.29)-abs(p.xz);
@@ -390,6 +401,8 @@ export function sittingRoom() {
     soft: new RoundedBoxGeometry(1, 1, 1, 1, 0.13),
     round: new T.CylinderGeometry(0.5, 0.5, 1, 14),
     pot: new T.SphereGeometry(0.5, 14, 9),
+    // The upper half lies entirely inside the pendant shell.
+    shadeDiffuser: new T.SphereGeometry(.5,16,5,0,Math.PI*2,Math.PI*.49,Math.PI*.51),
     cone: new T.CylinderGeometry(0.27, 0.5, 1, 20),
   };
   let only: Plan | undefined;
@@ -437,9 +450,16 @@ export function sittingRoom() {
       [3.01, 0.03, 0.04, rose],
     ]) {
       part(color, 0, y, side * (3.65 - depth), 6.55, h, 0.1);
-      part(color, side * (3.25 - depth), y, 0, 0.1, h, 7.22);
+      if (side===1 && y-h/2 < portal.head) {
+        const lo=portal.z-portal.half, hi=portal.z+portal.half;
+        part(color,3.25-depth,y,(lo-3.61)/2,.10,h,lo+3.61);
+        part(color,3.25-depth,y,(hi+3.61)/2,.10,h,3.61-hi);
+        if(y+h/2>portal.head)
+          part(color,3.25-depth,(portal.head+y+h/2)/2,portal.z,.10,y+h/2-portal.head,hi-lo);
+      } else part(color, side * (3.25 - depth), y, 0, 0.1, h, 7.22);
     }
     for (let j = -5; j <= 5; j++) {
+      if(side===1 && j>=3)continue;
       part(cream, side * 3.165, 0.49, j * 0.6, 0.025, 0.43, 0.48);
       part(rose, side * 3.15, 0.49, j * 0.6, 0.025, 0.36, 0.41);
     }
@@ -756,6 +776,12 @@ export function sittingRoom() {
   part(brass, 2.7, 1.19, 0.96, 0.12, 0.15, 0.12, "round");
   part(cream, 2.7, 1.4, 0.96, 0.48, 0.34, 0.48, "cone").pattern = "bedside";
   only = undefined;
+  // Right wall pocket door. The leaf slides in the thickness of the
+  // plaster and has a matching reverse face in the second room.
+  for(const z of [portal.z-portal.half-.05,portal.z+portal.half+.05])
+    part(teak,3.176,1.19,z,.142,2.38,.114);
+  part(walnut,3.172,portal.head+.064,portal.z,.172,.134,1.62);
+  part(teak,3.233,1.18,portal.z,.037,2.36,1.352).pattern="pocket";
   // Door surround and brass pendant.
   part(walnut, 0, 1.26, 3.5, 1.67, 2.52, 0.16);
   for (const s of [-1, 1]) {
@@ -766,7 +792,7 @@ export function sittingRoom() {
   }
   part(brass, 0, 3.13, 0, 0.04, 0.55, 0.04, "round");
   part(brass, 0, 2.79, 0, 0.63, 0.32, 0.63, "cone");
-  const bulb = new T.Mesh(shapes.pot, new T.MeshBasicMaterial());
+  const bulb = new T.Mesh(shapes.shadeDiffuser, new T.MeshBasicMaterial());
   bulb.scale.set(0.36, 0.32, 0.36);
   bulb.position.y = 2.625;
   scene.add(bulb);
@@ -805,11 +831,36 @@ export function sittingRoom() {
       for (const [i, color] of palette.entries()) roomDyes.value[i].set(color);
       let geo = layouts.get(style.plan);
       if (!geo) {
-        geo = bakeRoom(fittings, style.plan, textiles[0]);
+        // Rays from the annex see the first room through the opening.
+        // Include the door plane in the conservative eye bounds.
+        const sight=new T.Box3(new T.Vector3(-2.24,1.18,-3.1),new T.Vector3(3.205,1.73,3.10));
+        geo = bakeRoom(fittings, style.plan, textiles[0], sight);
         layouts.set(style.plan, geo);
       }
       fixed.geometry = geo;
       return style.plan;
+    },
+    rooms(camera:T.PerspectiveCamera, slide:number, cabinet:number, state:KitchenState, night:number,time:number) {
+      // Floor continuity is modelled, never a full second city render.
+      // Allocate CPU/GPU data only on the first actual view through the door.
+      const show=visibleRooms(camera,slide);
+      pass.value=slide;
+      primaryDrawn=show.primary;
+      fixed.visible=bulb.visible=show.primary;
+      panes.visible &&=show.primary;
+      shutters.visible &&=show.primary;
+      if(show.kitchen && !annex){
+        annex=diningKitchen();
+        scene.add(annex.mesh);
+      }
+      kitchenDrawn=show.kitchen;
+      if(annex){
+        annex.mesh.visible=show.kitchen;
+        if(show.kitchen)annex.light(state,night,slide,cabinet,art.value,time);
+      }
+    },
+    views() {
+      return { primaryDrawn, kitchenDrawn, kitchenBuilt: !!annex };
     },
     light(on: boolean, closed: boolean, night: number, desk: boolean, curtains = 0) {
       drawn.value = curtains;
@@ -826,6 +877,7 @@ export function sittingRoom() {
       shutterLight.value = 1 - night;
     },
     dispose() {
+      annex?.dispose();
       for (const geo of layouts.values()) geo.dispose();
       for (const geo of Object.values(shapes)) geo.dispose();
       material.dispose();

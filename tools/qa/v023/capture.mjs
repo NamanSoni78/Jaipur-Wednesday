@@ -151,6 +151,10 @@ let skipped = 0;
 let errorsTotal = 0;
 const summaryRows = [];
 
+// Optional visit sequence. All input passes through ordinary controller
+// bindings. Stop the walk on the far side of the sliding door.
+const kitchenKeys={kitchen:"k", worktop:"t",cupboard:"b",breakfast:"r",rise:"r",
+  basin:"u",tap:"c",dry:"c",restore:"bt",passage:"k",latched:"e",reveal:"e",walkKitchen:"",backKitchen:"k"};
 async function runJob(job) {
   const planVisit=!!job.homePlan || ["salon","study","bedroom"].includes(job.location);
   const pending = FORCE || planVisit || job.location === "home"
@@ -296,6 +300,19 @@ async function runJob(job) {
           await page.mouse.click(640,400);
           await page.waitForFunction(()=>!!document.pointerLockElement,null,{polling:100,timeout:5000});
         }
+        if(env.KITCHEN && Object.hasOwn(kitchenKeys,shot.pose)) {
+          for (const key of kitchenKeys[shot.pose])await page.keyboard.press(key);
+          if(["cupboard","restore","latched","reveal"].includes(shot.pose))await tick(page,40);
+          if(shot.pose==="walkKitchen"){
+            await page.keyboard.down("w");
+            try {
+              for(let i=0;i<18;i++) {
+                await tick(page,6);
+                if(await page.evaluate(()=>window.__jwSky.getState().house.position[0]>4.02))break;
+              }
+            } finally { await page.keyboard.up("w"); }
+          }
+        }
         if(["inside","return"].includes(shot.pose))await page.keyboard.press("g");
         if(["reading","unlit","bedside","bedsideOff"].includes(shot.pose))await page.keyboard.press("t");
         if(["seat","stand"].includes(shot.pose))await page.keyboard.press("r");
@@ -371,7 +388,20 @@ async function runJob(job) {
       writeFileSync(join(OUT, shot.name + ".png"), png);
       if(planVisit){
         const h=tele.sky?.house;
-        const interior=["inside","drawn","opened","reading","unlit","seat","bedside","bedsideOff","stand"].includes(shot.pose);
+        const kitchenShot=!!env.KITCHEN && Object.hasOwn(kitchenKeys,shot.pose);
+        const interior=kitchenShot || ["inside","drawn","opened","reading","unlit","seat","bedside","bedsideOff","stand"].includes(shot.pose);
+        if(kitchenShot){
+          const primary=["passage","latched","reveal","backKitchen"].includes(shot.pose);
+          const k=h?.state?.kitchen;
+          if(h?.room!==(primary?"primary":"kitchen") || !k) throw Error("Wrong side of the pocket door");
+          if(h.slide!==Number(shot.pose!=="latched") ||
+            (primary && (!h.views.primaryDrawn || h.views.kitchenDrawn!==!!h.slide)) ||
+            (!primary && !h.views.kitchenDrawn))throw Error("Room visibility disagrees with doorway");
+          if(k.tap!==(shot.pose==="tap") || k.cabinet!==["cupboard","breakfast","rise","basin","tap","dry"].includes(shot.pose) ||
+            h.cabinet!==Number(k.cabinet) || k.work!==["worktop","cupboard","breakfast","rise","basin","tap","dry"].includes(shot.pose))
+            throw Error("Kitchen fixture did not settle");
+          if(shot.pose==="walkKitchen" && h.position[0]<3.8)throw Error("Did not walk through entrance");
+        }
         if (["drawn","opened"].includes(shot.pose) &&
             (h?.state?.curtains!==(shot.pose==="drawn") || h.drape!==Number(h.state.curtains)))
           throw Error("Curtain motion did not settle");
@@ -381,7 +411,7 @@ async function runJob(job) {
         if (job.homeKey && shot.pose!=="frontage" && (h?.door!==job.homeKey ||
             (interior && h.active!==job.homeKey))) throw Error("Wrong street door");
         if(shot.pose!=="frontage" && (!h?.warm || !!h.active!==interior || !!h.door!==(shot.pose!=="approach") ||
-          (interior && (h.plan!==(job.homePlan ?? job.location) || h.seated!==["seat","bedside","bedsideOff"].includes(shot.pose))))) throw Error("Unexpected room or camera state");
+          (interior && (h.plan!==(job.homePlan ?? job.location) || h.seated!==["seat","bedside","bedsideOff","breakfast"].includes(shot.pose))))) throw Error("Unexpected room or camera state");
       }
       if (job.location==="home") {
         const h=tele.sky?.house;
