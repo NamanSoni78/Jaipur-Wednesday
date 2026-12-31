@@ -494,6 +494,7 @@ export class ChunkStreamer {
   setLayers(layers: LayerToggles): void {
     this.layers = { ...layers };
     this.terrain.roads.value = Number(layers.roads);
+    this.terrain.setBuildings(layers.buildings);
     for (const rec of this.chunks.values()) {
       if (rec.group) this.applyLayerVisibility(rec.group);
     }

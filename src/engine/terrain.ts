@@ -1,3 +1,4 @@
+import { gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
 import avenuePlan from "./avenuePlan.json";
 import { paintLanes } from "./lanePaint";
 import { approachBins, entryBins, nearbyDoors, nearbyObstacles } from "../game/objects/streetDoors";
@@ -30,6 +31,9 @@ interface Tile {
   origin: THREE.Vector2;
   mask: THREE.DataTexture;
   surface: THREE.Material;
+  ground: THREE.Mesh;
+  aprons?: Apron[];
+  groundSwap?: { visible:boolean; stored: THREE.BufferGeometry };
   edge: number;
   entries?: Entrance[];
   doors?: ReturnType<typeof entryBins>;
@@ -176,6 +180,8 @@ export class TerrainSystem {
         // back to warm limewash before applying the ordinary lighting.
         // Float instance colours carry the measured storey count and
         // rise for fitted cores. Restore the plaster tint before lighting.
+        bool retaining=diffuseColor.b>4.;
+        if(retaining)diffuseColor.rgb=vec3(.39,.19,.10);
         bool jamb=diffuseColor.b>2.;
         if(jamb) diffuseColor.rgb=vec3(.74,.423,.20);
         bool insetLamp=diffuseColor.r>5.;
@@ -237,7 +243,7 @@ export class TerrainSystem {
           }
           fired*=.6+.4*smoothstep(.12,.55,border);
           diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
-        } else if(wallLocal.z>.5 && wallSize.y>=1.4 && wallSize.x>=.7){
+        } else if(!retaining && wallLocal.z>.5 && wallSize.y>=1.4 && wallSize.x>=.7){
           vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
           if(fitted) {
             float level=floors.x-(1.-wallLocal.y)*wallSize.y/floors.y;
@@ -364,6 +370,32 @@ export class TerrainSystem {
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.345,.087),brass);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.52,.21),glow);
         }
+        if((fitted || retaining) && wallLocal.z>.5) {
+          // Continue the real foundation down to the bank. A fitted core
+          // may extend several metres below its floor without another room.
+          float below=(1.-wallLocal.y)*wallSize.y-(retaining?0.:floors.x*floors.y);
+          float pitch=.302;
+          vec2 stone=vec2(wallLocal.x*wallSize.x,below);
+          vec2 pixel=clamp(fwidth(stone),vec2(.001),vec2(.37));
+          if(below>-.06) {
+            float course=floor(below/pitch);
+            float width=.62+.21*fract(terrace.z*9.53+course*.173);
+            float u=stone.x/width+.49*mod(course,2.)+.31*terrace.z;
+            float salt=fract(sin(dot(vec2(floor(u),course),vec2(15.87,47.12))+terrace.z*27.)*283.7);
+            vec2 dist=(.5-abs(fract(vec2(u,below/pitch))-.5))*vec2(width,pitch);
+            vec2 joint=1.-smoothstep(vec2(.006)-pixel*.46,vec2(.011)+pixel*.47,dist);
+            joint*=min(vec2(1.),.023/pixel);
+            float mortar=max(joint.x,joint.y);
+            vec3 rock=mix(vec3(.206,.094,.051),vec3(.419,.228,.13),.31*salt+.56*grain+.13*terrace.z);
+            rock*=.83+.17*smoothstep(0.,.034,dist.y);
+            rock=mix(rock,vec3(.104,.057,.035),mortar*.82);
+            float cap=1.-smoothstep(.082,.098+pixel.y,below);
+            rock=mix(rock,vec3(.45,.272,.175)*(.76+.36*grain),cap);
+            rock*=.70+.30*smoothstep(.09,.20+pixel.y,below);
+            rock*=.81+.19*smoothstep(0.,.32,wallLocal.y*wallSize.y);
+            diffuseColor.rgb=mix(diffuseColor.rgb,rock,smoothstep(-.035,.012+pixel.y,below));
+          }
+        }
         diffuseColor.rgb*=laneShade(wallPos.xz,facing,wallLocal.y*wallSize.y);`,
           )
           .replace(
@@ -462,6 +494,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       mask,
       avenues,
       surface,
+      ground:mesh,
       edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
       feet: [],
       blockers: [],
@@ -471,6 +504,31 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       fringe: EMPTY,
       initialized: false,
     });
+  }
+
+  // The inspection UI can hide buildings independently of the ground.
+  // Only the six affected tiles need an alternative index and surface.
+  setBuildings(enabled:boolean) {
+    for(const tile of this.byGroup.values()){
+      const swap=tile.groundSwap;
+      if(!swap || swap.visible===enabled)continue;
+      const active=tile.ground.geometry;
+      tile.ground.geometry=swap.stored;
+      active.dispose();
+      swap.stored=active;
+      swap.visible=enabled;
+    }
+  }
+
+  // Use the stone surface at the stair edge as well as its centre.
+  cameraFloor(x:number,z:number) {
+    const tile=this.tiles.get(key(Math.floor((x+4000)/SIDE),Math.floor((z+4000)/SIDE)));
+    if(tile?.aprons && tile.groundSwap?.visible) for(const a of tile.aprons){
+      if(x<a.minX||x>a.maxX||z<a.minZ||z>a.maxZ)continue;
+      const h=stepFloor(a,x,z);
+      if(h!==undefined)return h;
+    }
+    return this.field.heightAt(x,z);
   }
 
   private obstructed(p: THREE.Vector3, e: Entrance) {
@@ -535,6 +593,23 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
       visual = upperStoreys(visual, recipes, walls);
+      if (tile.edge===768 && baked.terraces?.size) {
+        const grade=(x:number,z:number)=>this.field.groundMeshHeightAt(x,z);
+        const aprons=stepAprons(baked.terraces.values());
+        if(aprons.length) {
+          const mesh=tile.ground;
+          const result=gradeSteps(mesh.geometry,aprons,{x:tile.origin.x,z:tile.origin.y,size:SIDE});
+          if(result) {
+            tile.groundSwap={visible:buildings,stored:buildings?mesh.geometry:result};
+            if(buildings){
+              mesh.geometry.dispose();
+              mesh.geometry=result;
+            }
+          }
+          retainingEdges(aprons,grade,walls);
+          tile.aprons=aprons;
+        }
+      }
       if (walls.length) {
         // The fallback still submits one draw on drivers without multi-draw.
         const batch = this.multiDraw && walls.length >= 64
@@ -552,6 +627,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
         walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise, insetLamp }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
+          if ((finish==="step" && h>.24) || (finish==="pier" && palette===2)) {
+            batch.setColorAt(i,tint.setRGB(0,0,5));
+            return;
+          }
           if (finish === "jamb") {
             batch.setColorAt(i,tint.setRGB(0,0,3));
             return;

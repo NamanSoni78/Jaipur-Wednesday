@@ -202,12 +202,17 @@ export function fitThresholds(
         const crossSlope = Math.abs(left - right) > 0.12;
         const steep = high - sill > 0.145 && crossSlope;
         const originalLift = centre - sill - 0.04;
-        const lift = steep
+        let lift = steep
           ? Math.min(0.74, centre + 0.6 - sill, high + 0.016 - sill)
           : originalLift > 0.12 && originalLift <= 0.25
             ? originalLift
             : 0;
         const fitted = blocks.some((b) => b.finish === "core");
+        // A mild crossfall can still cover the lowest door panel even
+        // when a full stair is unnecessary. Carry the kit, including the
+        // lintel, up to the high jamb. Keep a single walkable sill.
+        const shallow=fitted && !steep && high-(sill+lift)>.065 && centre-sill<.26;
+        if(shallow)lift=Math.max(lift,Math.min(centre+.145,high+.012)-sill);
         if (lift > 0.005 && fitted) {
           lifts.set(id, lift);
           sill += lift;
@@ -291,9 +296,9 @@ export function fitThresholds(
             grade(-width / 2, depth / 2),
             grade(width / 2, depth / 2),
           );
-          if (sill - low > 0.065) {
+          if (shallow || sill - low > 0.065) {
             const bottom = low - 0.12;
-            const top = Math.max(
+            const top = shallow ? sill+.003 : Math.max(
               sill + 0.01,
               Math.min(sill + 0.13, Math.max(left, right, centre) + 0.035),
             );

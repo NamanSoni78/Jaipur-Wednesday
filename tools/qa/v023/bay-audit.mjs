@@ -18,6 +18,8 @@ const ground = (x,z) => hf.groundMeshHeightAt(x,z);
 const zones = {};
 const totals = {chunks:0, bays:0, doors:0};
 const keys=new Set();
+import { inspectSteps, stairReport } from "./apron-audit.mjs";
+const aprons=process.argv.includes("--aprons") ? stairReport() : undefined;
 const steps={entrances:0,treads:0,raisedSupported:0,unsupported:0,maxDrop:0,over20cm:0,buriedLast:0};
 function checkSteps(chunk) {
   for (const layer of chunk.layers) for (const g of layer.groups) {
@@ -118,6 +120,7 @@ for (const zone of readdirSync(world).filter(z=>/^z\d\d$/.test(z)).sort()) {
       report.thresholds+=count()-start;
       scan(chunk,report.after);
       checkSteps(chunk);
+      if(aprons)inspectSteps(chunk,ground,aprons);
     }
     const walls = [];
     const view = upperStoreys(chunk, recipes, walls);
@@ -187,5 +190,16 @@ if(process.argv.includes("--thresholds")){
   assert.equal(steps.buriedLast,0);
   assert.ok(steps.maxDrop<=.171);
   assert.equal(steps.raisedSupported,report.after.centreRaisedOver15cm);
-  console.log(JSON.stringify({chunks:totals.chunks,steps,...report},null,2));
+  if(aprons) {
+    assert.equal(aprons.entrances,steps.entrances);
+    assert.equal(aprons.treads,steps.treads);
+    assert.equal(aprons.samples,steps.treads*55);
+    assert.ok(aprons.soilThroughBefore>0);
+    assert.equal(aprons.soilThroughAfter,0);
+    assert.equal(aprons.flips+aprons.flat,0);
+    assert.ok(aprons.maxAreaError<.002);
+    assert.ok(aprons.edgeError<.0001);
+    assert.ok(aprons.worstDrop<=.171);
+  }
+  console.log(JSON.stringify({chunks:totals.chunks,steps,aprons,...report},null,2));
 }else console.log(JSON.stringify({totals,zones},null,2));

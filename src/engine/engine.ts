@@ -543,6 +543,7 @@ export async function createEngine(
 
   /* ---------------- camera systems ---------------- */
   const visit = houseVisit(canvas, renderer);
+  const cameraFloor = (x: number, z: number) => terrain.cameraFloor(x,z);
   const freeCam: FreeCamSystem = createFreeCam(canvas, camera, {
     suspended: () => visit.inside,
     onLockChange: (locked) => bus.emit("lock", locked),
@@ -983,7 +984,7 @@ export async function createEngine(
     } else if (intro.active) {
       updateIntro(dt);
     } else {
-      freeCam.update(dt, heightAt);
+      freeCam.update(dt, cameraFloor);
     }
 
     // day cycle: 1 game hour per real minute. W16 (PERF-A): applyTime() is a
