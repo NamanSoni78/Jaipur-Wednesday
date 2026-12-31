@@ -1,3 +1,4 @@
+import { galleryGlass, galleryUV, paintGallery } from "./retailGallery";
 import { printSigns, signFragment, signVertex } from "./citySigns";
 import { asphaltGLSL } from "./roadWear";
 import { contactGLSL } from "@/engine/contact";
@@ -162,7 +163,7 @@ export class Part2TextureArray {
 
   private readonly signs: THREE.IUniform<THREE.DataTexture|null>={value:null};
   ensureStreetSigns() {
-    this.signs.value ??= printSigns();
+    this.signs.value ??= printSigns(paintGallery);
   }
 
   private readonly streets = new Map<number, THREE.MeshStandardMaterial>();
@@ -315,6 +316,12 @@ vFacade=position;
   address+=dot(address,address.yzx+19.19);
   vFinish.y=fract((address.x+address.y)*address.z);
   vPane.y=fract(vFinish.y+aPane);
+  if (vPane.x>4.5) {
+    float code=floor(aPane*255.+.5);
+    vPane.x=code>=128.?5.:6.;
+    vPane.z=-mod(code,128.)*.125;
+    vPbr.z=0.;
+  }
   ${roadStride ? "" : `// Box UVs span a whole face, including multi-storey facades. Keep
   // the mineral grain at a consistent scale on the tall and short axes.
   if(vFinish.x>.5 && vFinish.x<2.5 && (vFamily==1. || vFamily==2.)){
@@ -366,7 +373,7 @@ vAtlasUv = uv;`,
           "#include <common>",
           `#include <common>
 ${sampleArray}
-${!roadStride && bucket==="opaque" ? "uniform highp sampler2D uSignInk;" : ""}
+${!roadStride && bucket==="opaque" ? "uniform highp sampler2D uSignInk;"+galleryUV : ""}
 ${lightFieldGLSL}
 ${contactGLSL}
 flat varying vec3 vPane;
@@ -419,7 +426,7 @@ if (vPane.x < 0.5) {
           "#include <map_fragment>",
           `#include <map_fragment>
 float p2TexLuma = -1.0;
-if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5)) && !(vRoad.w>4.5 && vHalfWidth>7.4 && abs(vRoad.z)<.55)" : "&& vFinish.x<3.5"}) {
+if (abs(vPbr.z) > 0.5 ${roadStride ? "&& !(vRoad.w>.5 && (vRoad.w<1.5 || abs(vRoad.w-3.)<.5)) && !(vRoad.w>4.5 && vHalfWidth>7.4 && abs(vRoad.z)<.55)" : "&& vFinish.x<3.5 && (vPane.x<.5 || vPane.x==3.)"}) {
   vec2 atlasCoord = vFamily >= 4. ? vFacade.xz * (vFamily == 4. ? 1.11 : .64) : vAtlasUv;
   vec4 p2Sample;
   ${roadStride ? "" : `if (vFamily == 1. || vFamily == 2.) {
@@ -516,7 +523,7 @@ radiance += (radiance - beforeIBL) * (familyGain - 1.) * (1. + grazing);`,
 vec3 worldN=normal*mat3(viewMatrix);
 vec3 worldP=cameraPosition-vViewPosition*mat3(viewMatrix);
 float power=uNight.x*uNight.w;
-if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
+${!roadStride && bucket==="opaque" ? galleryGlass : ""}if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
   bool broad = vPane.x > 3.5;
   vec2 panel = vAtlasUv;
   if (broad) {

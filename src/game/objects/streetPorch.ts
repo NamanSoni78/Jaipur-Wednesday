@@ -1,11 +1,24 @@
 import * as T from "three";
 import type { StreetProfile } from "./streetDoors";
 
+// Window centre x/y/z, width/height/depth and material. The same
+// dimensions are checked against the resident buffer. Simplified shells
+// without the original shop window must never acquire floating posts.
+const storefront: Record<string, number[]> = {
+  "handmade_z26.bldg.showroom_compact_2f.a": [0,1.95,3.72,7.2,2.8,.16,4],
+  "handmade_z26.bldg.highway_plaza_4f.a": [0,2.15,5.22,13.2,3,.16,4],
+  "handmade_z26.bldg.highway_showroom_3f.a": [0,2,4.96,10.8,2.6,.12,4],
+  "handmade_z26.bldg.bazaar_shophouse_2f.a": [0,1.65,3.12,3.4,2.45,.14,5],
+  "handmade_z26.bldg.bazaar_shophouse_3f.a": [1.85,1.75,3.68,3,2.55,.14,5],
+  "handmade_z26.bldg.kiosk_shop_1f.a": [0,1.55,1.66,2.2,1.8,.12,5],
+};
+
 // Resident Z18 apartment kits have no door in the ground-floor stair
 // bay. Insert the stonework into their shared opaque geometry rather
 // than allocating a scene object or a new material for each apartment.
-export function addStreetPorch(g: T.BufferGeometry, base: number, profile?: StreetProfile) {
-  if (!profile || (!profile.door && !profile.rails) || !g.index || g.userData.streetPorch) return;
+export function addStreetPorch(g: T.BufferGeometry, base: number, profile?: StreetProfile, id = "") {
+  const shop = storefront[id];
+  if (!profile || (!profile.door && !profile.rails && !shop) || !g.index || g.userData.streetPorch) return;
   const coarse = new Set<number>();
   const originalSize = g.index.count;
   const [x, y, z, w, h] = profile.door ?? [];
@@ -54,6 +67,53 @@ export function addStreetPorch(g: T.BufferGeometry, base: number, profile?: Stre
       result.push(i);
     }
     return mask===255 ? result : [];
+  }
+  if (shop && boxVertices(shop).length) {
+    const [cx,cy,cz,span,height,depth] = shop;
+    const sill = cy-height/2, pane = cz+depth/2;
+    const start = originalSize + indices.length;
+    const top = cy+height/2;
+    const kiosk = span<2.5, wide = span>4;
+    const clear = wide ? 1.74 : 1.08;
+    const lip = pane + (wide ? .15 : .11);
+    if (kiosk) {
+      // Short service hatch with a stone counter below the awning.
+      block(cx,sill-.04,sill+.14,pane+.41,span+.28,.58,1,true,true);
+    } else {
+      // Rise in at most 18 cm increments. Bed both treads and the
+      // full-width landing inside the existing plinth, never on air.
+      const count = Math.ceil(sill/.18);
+      for (let j=0;j<count;j++) {
+        const v = lip+.245+.281*j;
+        block(cx,-.32,sill*(1-j/count),v,clear+.96+j*.12,.562,0,true,false);
+      }
+      const head = Math.min(top-.08,sill+2.26);
+      // Glazed leaves between a pair of solid metal returns. The narrow
+      // centre stile matches the centreline of the clear display.
+      for (const sign of [-1,1]) {
+        block(cx+sign*(clear/2+.042),sill,head,lip,.084,.19,7,false,false);
+        if (wide) {
+          const handle = cx+sign*.124;
+          block(handle,sill+.76,sill+1.43,lip+.05,.033,.053,3,true,true);
+          face(handle,sill+1.095,lip-.003,2,-1,.033,.67,3);
+          for(const h of [.835,1.355])
+            face(handle,sill+h,lip-.058,1,1,.116,.033,3);
+        }
+      }
+      block(cx,head,head+.096,lip+.016,clear+.204,.26,7,true,true);
+      block(cx+(wide ? 0 : clear*.38),sill,head,pane+.046,wide?.049:.031,.065,7,false,false);
+      if (span===7.2 || span===13.2) {
+        // Glass canopy in dark metal trim, supported by the returns.
+        const eave=top-.064, front=lip+.92;
+        block(cx,eave,eave+.105,front,clear+1.74,1.23,7,true,true);
+        face(cx,eave+.053,front+.006,2,1,clear+1.7,.045,3);
+        for(const sign of [-1,1])
+          block(cx+sign*(clear/2+.042),head+.096,eave,lip,.084,.19,7,false,false);
+      }
+    }
+    // Keep the close detail out of a distant street's index buffer.
+    // The underlying ribbon glass still has its shader frame at LOD1.
+    for (let i=start;i<originalSize+indices.length;i+=6) coarse.add(i);
   }
   if (profile.porch) {
     face(x, y+h/2, z, 2, 1, w, h, 1);

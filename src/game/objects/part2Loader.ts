@@ -1119,7 +1119,7 @@ export class Part2Loader {
                       seatArchFaces(g, recipe.id);
                       const address = this.atlas.styles.register(recipe);
                       finishElevations(g, recipe, address);
-                      addStreetPorch(g, address, profile);
+                      addStreetPorch(g, address, profile, recipe.id);
                     }
                     this.atlas.styles.preparePanes(g);
                     if (g === level.opaque) markStreetPanel(g, profile);
@@ -1687,7 +1687,7 @@ export class Part2Loader {
     let rails: Set<number> | undefined;
     if (buckets.opaque) {
       finishElevations(buckets.opaque, recipe, base);
-      rails = addStreetPorch(buckets.opaque, base, profile);
+      rails = addStreetPorch(buckets.opaque, base, profile, recipe.id);
     }
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
     if (buckets.opaque) markStreetPanel(buckets.opaque, profile);

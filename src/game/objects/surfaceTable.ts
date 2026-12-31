@@ -3,6 +3,7 @@ import type { PackedCity, RenderRecipe } from "./packedCity";
 
 const half = THREE.DataUtils.toHalfFloat;
 const color = new THREE.Color();
+const galleryPane = half(5);
 
 /** Four RGBA16F texels per material. The two-byte style address in the
  * geometry never changes when the fallback PNG LRU reuses a texture layer. */
@@ -14,7 +15,9 @@ export class SurfaceTable {
   private readonly dirty = new Set<number>();
   private next = 1;
 
-  constructor(private readonly packed?: PackedCity) {
+  private readonly packed?: PackedCity;
+  constructor(packed?: PackedCity) {
+    this.packed = packed;
     this.texture.needsUpdate = true;
     this.texture.name = "Jaipur surface parameters";
     if (packed)
@@ -35,6 +38,7 @@ export class SurfaceTable {
     const data = this.data;
     const palace = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./.test(recipe.id);
     const building = recipe.tags?.includes("building") || /\.(bldg|building|house|residential|shophouse|apartment)\.|hawamahal|hawa_mahal/.test(recipe.id);
+    const gallery = /^handmade_z26\.bldg\.(showroom_compact_2f|highway_(plaza_4f|showroom_3f)|bazaar_shophouse_[23]f|kiosk_shop_1f)\./.test(recipe.id);
     const retail = /showroom|highway_plaza/.test(recipe.id);
     const shop =
       retail ||
@@ -96,7 +100,7 @@ export class SurfaceTable {
           !!m.emissive &&
           (building || /residential|craft|villa|house/.test(recipe.id)));
       // Fourth lane is render-only. Keep the authored palette in lanes 0-2.
-      data[idx + 12] = half(pane ? (retail ? 4 : shop ? 2 : 1) : glass ? 3 : 0);
+      data[idx + 12] = half(pane ? (gallery ? 5 : retail ? 4 : shop ? 2 : 1) : glass ? 3 : 0);
       data[idx + 13] = half(palace ? (/^#2(81b16|b1d18)$/i.test(m.color ?? "") ? 2 : 1) : 0);
       if (recipe.id.startsWith("roads.seg.")) {
         const slab = "slab" in recipe ? recipe.slab : recipe.parts[0]?.size;
@@ -110,7 +114,7 @@ export class SurfaceTable {
       const paving = recipe.tags?.includes("walkway");
       let family = 0;
       if (/sandstone/.test(texture)) family = paving ? 5 : 1;
-      else if (/plaster|limewash/.test(texture)) family = 2;
+      else if (/plaster|limewash/.test(texture) || (gallery && /concrete_precast/.test(texture))) family = 2;
       else if (/glaz|ceramic/.test(texture)) family = paving ? 4 : 3;
       if (building && !recipe.id.startsWith("roads.") && !pane && !glass) {
         // Only walls and shutters receive local paint variation. Address
@@ -163,6 +167,17 @@ export class SurfaceTable {
           hiY = Math.max(hiY, y);
           loZ = Math.min(loZ, z);
           hiZ = Math.max(hiZ, z);
+        }
+        // Encode width at 1/8 m precision in the existing pane byte.
+        // The top bit selects a public display. Small faces of the glass
+        // box are tinted edges. Upstairs and rear rooms are offices.
+        if (this.data[style.getX(a)*16+12]===galleryPane) {
+          const width=Math.max(hiX-loX,hiZ-loZ);
+          const entry=loY<1.05 && hiY<4 && loZ>0 && hiX-loX>2 && g.attributes.normal.getZ(a)>.99;
+          const measured=width<.46 || hiY-loY<.6 ? 0 :
+            Math.min(127,Math.round(width*8))+(entry ? 128 : 0);
+          for(let j=i;j<i+6;j++)ids[indices[j]]=measured;
+          continue;
         }
         const seed =
           ((Math.round((hiX + loX) * 2) * 31) ^

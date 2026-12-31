@@ -61,7 +61,7 @@ const shops = [
 
 // One mipmapped coverage channel, allocated on first use. The same
 // texture serves opposing traffic and all storefronts, including night.
-export function printSigns() {
+export function printSigns(paintGallery: (ctx: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1024;
   const ctx = canvas.getContext("2d");
@@ -115,10 +115,11 @@ export function printSigns() {
     ctx.restore();
   }
   const pixels = ctx.getImageData(0, 0, 1024, 1024).data;
-  const alpha = new Uint8Array(1024 * 1024);
-  for (let i = 0; i < alpha.length; i++) alpha[i] = pixels[4 * i + 3];
-  const atlas = new T.DataTexture(alpha, 1024, 1024, T.RedFormat);
-  atlas.name = "Jaipur street lettering";
+  paintGallery(ctx);
+  const gallery = ctx.getImageData(0, 0, 1024, 1024).data;
+  for (let i = 3; i < gallery.length; i += 4) gallery[i] = pixels[i];
+  const atlas = new T.DataTexture(new Uint8Array(gallery.buffer), 1024, 1024, T.RGBAFormat);
+  atlas.name = "Jaipur street lettering & rooms";
   atlas.minFilter = T.LinearMipmapLinearFilter;
   atlas.magFilter = T.LinearFilter;
   atlas.generateMipmaps = true;
@@ -146,7 +147,7 @@ if(vFamily<-.5){
 
 export const signFragment = `
 if(vFamily<-.5){
-  float lettering=texture2D(uSignInk,vAtlasUv).r;
+  float lettering=texture2D(uSignInk,vAtlasUv).a;
   bool shop=vFamily==-2.;
   vec3 ground=shop ? (vFinish.y<.31?vec3(.34,.035,.012):
     vFinish.y<.72?vec3(.014,.057,.154):vec3(.02,.115,.086)) : vec3(.009,.119,.057);
