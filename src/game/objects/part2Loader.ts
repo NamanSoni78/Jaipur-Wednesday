@@ -1,3 +1,4 @@
+import { seatArchFaces } from "./archFaces";
 import { faceGantry, fascia, gantry } from "./citySigns";
 import avenuePlan from "../../engine/avenuePlan.json";
 import { setbackFixtures, type AvenuePlan } from "../../engine/markedRoads";
@@ -1115,6 +1116,7 @@ export class Part2Loader {
                   for (const g of Object.values(level)) if (g && !g.hasAttribute("aPane")) {
                     const profile = (profiles as StreetProfiles)[recipe.id];
                     if (g === level.opaque) {
+                      seatArchFaces(g, recipe.id);
                       const address = this.atlas.styles.register(recipe);
                       finishElevations(g, recipe, address);
                       addStreetPorch(g, address, profile);
@@ -1663,6 +1665,7 @@ export class Part2Loader {
     const base = this.atlas.styles.register(recipe);
     if (!packed && !("parts" in recipe)) throw Error("Missing geometry " + recipe.id);
     const buckets = packed ?? sourceGeometry(recipe as PlaceableRecipe, lod, base);
+    if (buckets.opaque) seatArchFaces(buckets.opaque, recipe.id);
     if(recipe.id===gantry || fascia.test(recipe.id)) this.atlas.ensureStreetSigns();
     const sign=recipe.id===gantry && buckets.opaque && faceGantry(buckets.opaque,base);
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
@@ -1710,6 +1713,7 @@ export class Part2Loader {
       const lower = (level: Lod) => {
         const result = sourceGeometry(recipe, level, base);
         if (result.opaque) {
+          seatArchFaces(result.opaque, recipe.id);
           if(recipe.id===gantry && faceGantry(result.opaque,base))compactShell(result.opaque);
           finishElevations(result.opaque, recipe, base);
         }
