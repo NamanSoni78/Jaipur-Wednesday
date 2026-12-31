@@ -3,6 +3,7 @@
 // committed offsets against the decoded geometry and every adjacent chunk.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { hf, recipes, bake } from "./map-input.mjs";
 import { alignFrontages, penetration } from "../../../src/game/objects/frontage.ts";
 import { carriagewayLinks } from "../../../src/engine/roadJoints.ts";
@@ -450,6 +451,14 @@ function solve({ houses, obstacles }) {
   }
   return plan;
 }
+// Other map surveys must use the fitted, post-turn geometry here as well.
+export function fittedLots() {
+  const {houses, obstacles} = load(JSON.parse(readFileSync(target)));
+  return index([...houses, ...obstacles.filter(b => !b.road)]);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) runAudit();
+function runAudit() {
 const baseline = load();
 const before = measure(baseline);
 const plan = solve(baseline);
@@ -536,4 +545,5 @@ if (process.argv.includes("--write")) {
   assert.equal(readFileSync(target, "utf8"), encoded);
   assert.equal(readFileSync("fleet/part6/w7/overlap.csv", "utf8"), csv);
   assert.equal(readFileSync("fleet/part6/w7/overlap.json", "utf8"), report);
+}
 }

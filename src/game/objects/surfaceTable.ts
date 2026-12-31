@@ -120,6 +120,12 @@ export class SurfaceTable {
       }
       if (/statue_circle_plaza|kota_promenade|plaza_kota|water\.apron|water\.ghat\.steps/.test(recipe.id))
         data[idx + 15] = half(-1);
+      // Keep the gantry panel and dedicated blue shop boards separate
+      // from the glazing and mineral families, including lower LODs.
+      if (recipe.id==="handmade_z26.infra.highway_gantry_4l.a" && i===2) family=-1;
+      else if (recipe.id.startsWith("handmade_z26.bldg.") &&
+        (m.emissive==="#3378cc" || m.emissive==="#3b7ec4")) family=-2;
+      if(family<0) data[idx+15]=0;
       data[idx + 14] = half(family);
       if (pane || glass) {
         data[idx + 4] = half(backing ? 0.36 : 0.15);

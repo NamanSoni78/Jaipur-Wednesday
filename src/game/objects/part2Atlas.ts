@@ -1,3 +1,4 @@
+import { printSigns, signFragment, signVertex } from "./citySigns";
 import { asphaltGLSL } from "./roadWear";
 import { contactGLSL } from "@/engine/contact";
 import { lightFieldGLSL } from "@/engine/nightField";
@@ -159,6 +160,11 @@ export class Part2TextureArray {
   private canvas: HTMLCanvasElement | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
 
+  private readonly signs: THREE.IUniform<THREE.DataTexture|null>={value:null};
+  ensureStreetSigns() {
+    this.signs.value ??= printSigns();
+  }
+
   private readonly streets = new Map<number, THREE.MeshStandardMaterial>();
   readonly materials: Record<Part2Bucket, THREE.MeshStandardMaterial>;
   /** Alpha-tested depth material so cutout jalis/foliage cast accurate shadows */
@@ -252,7 +258,7 @@ export class Part2TextureArray {
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
     const enableMicroNormal = bucket !== "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v8-${roadStride}`;
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v9-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
       this.terrain?.contact.bind(shader.uniforms);
@@ -267,6 +273,7 @@ export class Part2TextureArray {
         shader.uniforms.uRoadWet = this.terrain.rain;
       }
       shader.uniforms.uTexArray = { value: texArray };
+      if (!roadStride && bucket==="opaque") shader.uniforms.uSignInk=this.signs;
       shader.uniforms.uLarge = { value: this.packed?.arrays?.large ?? texArray };
       shader.uniforms.uStyle = { value: this.styles.texture };
 
@@ -315,6 +322,7 @@ vFacade=position;
     vec2 planar=abs(normal.y)>.7 ? metres.xz : vec2(abs(normal.z)>.7 ? metres.x : metres.z,metres.y);
     vAtlasUv=planar*(vFamily==1.?.53:.36);
   }`}
+${!roadStride && bucket==="opaque" ? signVertex : ""}
 #endif
 ${roadStride ? gradeVertex : ""}`,
         )
@@ -358,6 +366,7 @@ vAtlasUv = uv;`,
           "#include <common>",
           `#include <common>
 ${sampleArray}
+${!roadStride && bucket==="opaque" ? "uniform highp sampler2D uSignInk;" : ""}
 ${lightFieldGLSL}
 ${contactGLSL}
 flat varying vec3 vPane;
@@ -600,6 +609,7 @@ if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
 } else {
   totalEmissiveRadiance+=power*vEmissive/(1.+.48*max(vEmissive.r,max(vEmissive.g,vEmissive.b)));
 }
+${!roadStride && bucket==="opaque" ? signFragment : ""}
 if(vPane.z>.5) {
   // Small lighting coves on actual palace piers. Evaluate in recipe space
   // so the warm response and dark opening reflect in the same water pass.
@@ -838,6 +848,7 @@ varying vec2 vAtlasUv;`,
     this.pending.length = 0;
     if (!this.packed?.arrays) this.texture.dispose();
 
+    this.signs.value?.dispose();
     this.styles.texture.dispose();
     for (const road of this.streets.values()) road.dispose();
     this.streets.clear();

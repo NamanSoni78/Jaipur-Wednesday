@@ -160,3 +160,80 @@ test("the integrated road surface replaces exactly the certified z26 instances",
   }
   assert.deepEqual(removed,{tiles:7,spans:349,marks:349,walks:453,asphalt:99});
 });
+
+import { setbackFixtures } from "../../../src/engine/markedRoads.ts";
+const plan=JSON.parse(readFileSync("src/engine/avenuePlan.json","utf8"));
+test("a stale or elevated fixture cannot be moved on the strength of a ground survey", () => {
+  const pole="lights.post.twin.highway.led.a";
+  const raw=build({chunk:"fixture",placements:[point(pole,0,4),point(pole,0,5,0,7)]});
+  const saved=structuredClone(raw);
+  assert.equal(setbackFixtures(raw,{move:[[pole,.01,4,2,4],[pole,0,5,2,5]]},()=>0),0);
+  assert.deepEqual(raw,saved);
+  assert.equal(setbackFixtures(raw,{move:[[pole,0,4,2,4]]},x=>x*.1),1);
+  const m=raw.layers[0].groups[0].matrices;
+  assert.equal(m[12],2);
+  assert.ok(Math.abs(m[13]-.2)<1e-6);
+  assert.ok(raw.layers[0].sphere[3]>=302);
+  assert.equal(setbackFixtures(raw,{move:[[pole,0,4,2,4]]},x=>x*.1),0);
+});
+
+test("the surveyed avenues share their median and taper across chunk boundaries",()=>{
+  const grade=(x,z)=>hf.groundMeshHeightAt(x,z);
+  let applied=0, metres=0, omitted=0, moves=0, seams=0;
+  const ends=new Map();
+  for(const [key,actions] of Object.entries(plan)) {
+    const raw=build(JSON.parse(readFileSync("public/world/part2/z26/chunks/"+key+".json","utf8")));
+    moves+=setbackFixtures(raw,actions,grade);
+    const old=structuredClone(raw);
+    const {spans,visual}=markedRoads(raw,grade,true,actions);
+    assert.deepEqual(raw,old);
+    const filled=spans.filter(t=>t.width);
+    assert.equal(filled.length,actions.sections?.length??0);
+    for(const [i,[x,z,tx,tz,w0,w1]] of (actions.sections??[]).entries()){
+      const t=filled[i];
+      applied++;
+      const dist=Math.hypot(tx-x,tz-z);
+      metres+=dist;
+      assert.ok(dist>8&&dist<11);
+      assert.ok(Math.min(w0,w1)>=6.25);
+      assert.ok(Math.abs(w0-w1)<=.331);
+      const a=t.axis;
+      for(const [px,pz,w] of [[x,z,w0],[tx,tz,w1]]) {
+        assert.ok(Math.abs((px-a.x)*a.c-(pz-a.z)*a.s)<.001);
+        assert.ok(Math.abs((px-a.x)*a.s+(pz-a.z)*a.c)<=t.length/2);
+        const id=px+","+pz;
+        const neighbour=ends.get(id);
+        if(neighbour) {
+          assert.equal(w,neighbour.w);
+          assert.ok(a.c*neighbour.a.c+a.s*neighbour.a.s>.99);
+          if (neighbour.key!==key) seams++;
+          ends.delete(id);
+        } else ends.set(id,{w,a,key});
+      }
+    }
+    for(const [id,x,z] of actions.omit??[]){
+      const group=visual.layers[0].groups.find(g=>g.recipeId===id);
+      if(group) for(let j=0;j<group.count;j++)
+        assert.ok(Math.hypot(group.matrices[16*j+12]-x,group.matrices[16*j+14]-z)>.01);
+      omitted++;
+    }
+    for(const [,,x,y,z,c,s,scale] of actions.gantry??[]){
+      const g=visual.layers[0].groups.find(g=>g.recipeId.endsWith(".highway_gantry_4l.a"));
+      let i=0;
+      for(;i<g.count;i++)if(Math.hypot(g.matrices[16*i+12]-x,g.matrices[16*i+14]-z)<.01)break;
+      assert.ok(i<g.count);
+      for(const h of [-7.55,7.55]){
+        const rise=grade(x+c*h*scale,z-s*h*scale)-y;
+        assert.ok(rise>=0 && rise<.68);
+      }
+    }
+  }
+  assert.deepEqual([applied,Math.round(metres),moves,omitted,ends.size],[200,1880,52,785,10]);
+  assert.ok(seams>=4);
+});
+test("a survey cannot replace the road in a different tile",()=>{
+  const raw=build({chunk:"fixture", placements:[
+    point(dash,0,0),point(dash,0,9),point(path,8.45,4)]});
+  const local=markedRoads(raw,()=>0,true);
+  assert.deepEqual(markedRoads(raw,()=>0,true,plan.c2_14),local);
+});

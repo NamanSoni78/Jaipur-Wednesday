@@ -1,6 +1,7 @@
+import avenuePlan from "./avenuePlan.json";
 import { paintLanes } from "./lanePaint";
 import { approachBins, entryBins, nearbyDoors, nearbyObstacles } from "../game/objects/streetDoors";
-import { markedRoads, type LanePaint } from "./markedRoads";
+import { markedRoads, type AvenuePlan, type LanePaint } from "./markedRoads";
 import { tonkMetro } from "./metro";
 import { approach, blocksEntry, entranceHeading, type Entrance } from "../game/objects/thresholds";
 import { refineCityBatch } from "../game/objects/cityBatch";
@@ -38,6 +39,7 @@ interface Tile {
   blockers: Foot[];
   streets: Street[];
   lanes?: LanePaint[];
+  avenues: THREE.IUniform<boolean>;
   spans: Float64Array;
   pavement: Float64Array;
   fringe: Float64Array;
@@ -439,10 +441,12 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   register(group: THREE.Group, mesh: THREE.Mesh, i: number, j: number, ring: number) {
     const origin = new THREE.Vector2(i * SIDE - 4000, j * SIDE - 4000);
     const mask = maskTexture();
+    const avenues={value:false};
     const surface = terrainMaterial(
       this.prototype,
       origin,
       mask,
+      avenues,
       this.rain,
       this.roads,
       this.night,
@@ -456,6 +460,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       j,
       origin,
       mask,
+      avenues,
       surface,
       edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
       feet: [],
@@ -524,10 +529,12 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (!tile || tile.initialized) return;
     tile.entries = baked.entries;
     tile.doors = tile.entries?.length ? entryBins(tile.entries) : undefined;
-    let visual = baked;
+    const plan = (avenuePlan as unknown as Record<string,AvenuePlan>)[baked.key];
+    const marked = markedRoads(baked,(x,z)=>this.field.groundMeshHeightAt(x,z),tile.edge >= 256,plan);
+    let visual = marked?.visual ?? baked;
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
-      visual = upperStoreys(baked, recipes, walls);
+      visual = upperStoreys(visual, recipes, walls);
       if (walls.length) {
         // The fallback still submits one draw on drivers without multi-draw.
         const batch = this.multiDraw && walls.length >= 64
@@ -580,7 +587,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       fringe: number[] = [],
       roads: number[] = [],
       roots: number[] = [];
-    for (const layer of baked.layers)
+    for (const layer of (marked?.visual ?? baked).layers)
       for (const entry of layer.groups) {
         const recipe = recipes.get(entry.recipeId);
         if (!recipe) continue;
@@ -631,14 +638,13 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
             fringe.push(x, z, c, s, width, depth);
         }
       }
-    const marked = markedRoads(visual,(x,z)=>this.field.groundMeshHeightAt(x,z),tile.edge >= 256);
     if (marked) {
-      visual = marked.visual;
       tile.lanes = marked.spans;
-      for (const {axis:{x,z,c,s},length} of marked.spans) {
-        spans.push(x,z,c,s,7.5,length);
+      for (const {axis:{x,z,c,s},length,width} of marked.spans) {
+        const breadth=width?width[0]+width[1]:7.5;
+        spans.push(x,z,c,s,breadth,length);
         const dx=x-tile.origin.x, dz=z-tile.origin.y;
-        if (Math.min(dx,dz,SIDE-dx,SIDE-dz)<75) fringe.push(x,z,c,s,7.5,length);
+        if (Math.min(dx,dz,SIDE-dx,SIDE-dz)<75) fringe.push(x,z,c,s,breadth,length);
       }
     }
     this.overlay.add(group, { roads: Float64Array.from(roads), roots: Float64Array.from(roots) });
@@ -754,6 +760,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     const data = n>=256 && lanes.length ? paintLanes(distance,tile.origin.x,tile.origin.y,n,lanes) : distance;
     const format = data === distance ? THREE.RedFormat : THREE.RGBAFormat;
     if (tile.mask.image.width !== n || tile.mask.format !== format) tile.mask.dispose();
+    tile.avenues.value = data!==distance;
     tile.mask.format = format;
     tile.mask.image = { width: n, height: n, data };
     tile.mask.needsUpdate = true;

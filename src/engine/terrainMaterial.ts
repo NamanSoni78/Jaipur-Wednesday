@@ -11,6 +11,7 @@ ${asphaltGLSL}
 varying vec4 vTerrain;
 varying vec3 vLandUse;
 uniform highp sampler2D uRoadDistance;
+uniform bool uAvenues;
 uniform vec2 uTerrainOrigin;
 uniform float uRoadsEnabled;
 uniform float uRain;
@@ -124,11 +125,16 @@ float fleck=.6*(roadSample.r-.5)+.4*(stoneGrain-.5);
 // without a marked road use a native red texture (blue always zero).
 // RGBA8 hardware can quantise a filtered value to the next whole
 // byte. Interpolate the two-part offset explicitly for close paint.
+float polish=0., markings=0., drain=0.;
+vec3 ink=vec3(0.);
+if (uAvenues) {
 if(laneTex.b>.01 && viewM<126.) {
   ivec2 size=textureSize(uRoadDistance,0);
-  vec2 coord=clamp((world-uTerrainOrigin)*vec2(size)/400.-.5,vec2(0.),vec2(size-1));
-  ivec2 a=ivec2(coord), b=min(a+1,size-1);
-  vec2 f=fract(coord);
+  // Extend the local linear paint coordinate by half a sample at
+  // tile edges. Clamping the offset itself kinks an oblique stripe.
+  vec2 coord=(world-uTerrainOrigin)*vec2(size)/400.-.5;
+  ivec2 a=clamp(ivec2(floor(coord)),ivec2(0),size-2), b=a+1;
+  vec2 f=coord-vec2(a);
   laneTex=mix(mix(texelFetch(uRoadDistance,a,0),texelFetch(uRoadDistance,ivec2(b.x,a.y),0),f.x),
     mix(texelFetch(uRoadDistance,ivec2(a.x,b.y),0),texelFetch(uRoadDistance,b,0),f.x),f.y);
 }
@@ -139,8 +145,6 @@ float certainty=smoothstep(.706,.765,laneTex.b)*uRoadsEnabled;
 float markAA=clamp(.53*fwidth(median),.01,.41);
 float dashAA=clamp(.57*fwidth(alongDash),.03,.69);
 float lateral=abs(signedLane);
-float polish=0., markings=0.;
-vec3 ink=vec3(0.);
 if(certainty>.001){
   // Two wheel paths per traffic lane. The binder is more reflective
   // towards the middle of a worn track, even in dry weather.
@@ -162,9 +166,11 @@ if(certainty>.001){
   terrain=mix(terrain,paved*(.905+.18*grit),walk*.72);
   float red=(1.-smoothstep(.06,.134+markAA,abs(roadMetres+1.67)))*walk;
   terrain=mix(terrain,paved*vec3(1.06,.476,.324),red*.75);
+  drain=certainty*.58*(1.-smoothstep(.04,.26+markAA,abs(roadMetres-.14)));
+}
 }
 vec3 tar=asphaltAt(uRain,polish,1.-smoothstep(14.,65.,viewM),roadSample,fleck);
-tar*=1.-certainty*.58*(1.-smoothstep(.04,.26+markAA,abs(roadMetres-.14)));
+tar*=1.-drain;
 tar=mix(tar,ink*(1.-.22*uRain),markings);
 float damp=clamp(uRain*(.48+medium*.72),0.,1.);
 diffuseColor.rgb*=mix(terrain*(1.-.28*damp),tar,asphalt);
@@ -174,6 +180,7 @@ export function terrainMaterial(
   prototype: THREE.MeshStandardMaterial,
   origin: THREE.Vector2,
   distance: THREE.DataTexture,
+  avenues: THREE.IUniform<boolean>,
   rain: THREE.IUniform<number>,
   roads: THREE.IUniform<number>,
   night: NightField,
@@ -183,7 +190,7 @@ export function terrainMaterial(
 ) {
   const material = prototype.clone();
   if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
-  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v2" : "jw-ground-splat-v2");
+  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v3" : "jw-ground-splat-v3");
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uRoadWear = { value: aggregate };
     night.bind(shader.uniforms);
@@ -191,6 +198,7 @@ export function terrainMaterial(
     if (groundLayers) shader.uniforms.uGroundLayers = { value: groundLayers };
     shader.uniforms.uTerrainOrigin = { value: origin };
     shader.uniforms.uRoadDistance = { value: distance };
+    shader.uniforms.uAvenues=avenues;
     shader.uniforms.uRain = rain;
     shader.uniforms.uRoadsEnabled = roads;
     shader.vertexShader = shader.vertexShader

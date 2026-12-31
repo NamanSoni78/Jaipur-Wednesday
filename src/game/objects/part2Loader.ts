@@ -1,3 +1,6 @@
+import { faceGantry, fascia, gantry } from "./citySigns";
+import avenuePlan from "../../engine/avenuePlan.json";
+import { setbackFixtures, type AvenuePlan } from "../../engine/markedRoads";
 import { streetLod } from "./streetLod";
 import { addStreetPorch, markStreetPanel } from "./streetPorch";
 import { streetDoors, type StreetProfiles, type StreetTurn } from "./streetDoors";
@@ -1625,6 +1628,8 @@ export class Part2Loader {
     if (field) seatEntrances(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
     if (field) {
       const grade = (x: number, z: number) => field.groundMeshHeightAt(x, z);
+      const avenue = (avenuePlan as unknown as Record<string,AvenuePlan>)[baked.key];
+      if (avenue) setbackFixtures(baked,avenue,grade);
       baked.entries = fitThresholds(baked, recipes, grade);
       streetDoors(baked, profiles as StreetProfiles, (turns as unknown as Record<string, StreetTurn[]>)[baked.key], grade, baked.entries);
     }
@@ -1658,6 +1663,8 @@ export class Part2Loader {
     const base = this.atlas.styles.register(recipe);
     if (!packed && !("parts" in recipe)) throw Error("Missing geometry " + recipe.id);
     const buckets = packed ?? sourceGeometry(recipe as PlaceableRecipe, lod, base);
+    if(recipe.id===gantry || fascia.test(recipe.id)) this.atlas.ensureStreetSigns();
+    const sign=recipe.id===gantry && buckets.opaque && faceGantry(buckets.opaque,base);
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
       roadGrid(buckets.opaque, lod, recipe.id === "roads.seg.2l_7m_10m_dashed");
     }
@@ -1681,7 +1688,7 @@ export class Part2Loader {
     }
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
     if (buckets.opaque) markStreetPanel(buckets.opaque, profile);
-    if (stripped && buckets.opaque) compactShell(buckets.opaque);
+    if ((sign || stripped) && buckets.opaque) compactShell(buckets.opaque);
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
       ? []
@@ -1702,7 +1709,10 @@ export class Part2Loader {
         BUCKETS.some(b => (buckets[b]?.index?.count ?? 0) > 126)) {
       const lower = (level: Lod) => {
         const result = sourceGeometry(recipe, level, base);
-        if (result.opaque) finishElevations(result.opaque, recipe, base);
+        if (result.opaque) {
+          if(recipe.id===gantry && faceGantry(result.opaque,base))compactShell(result.opaque);
+          finishElevations(result.opaque, recipe, base);
+        }
         for (const geo of Object.values(result)) if (geo) this.atlas.styles.preparePanes(geo);
         return result;
       };
