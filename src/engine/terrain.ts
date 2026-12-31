@@ -1,5 +1,8 @@
 import { gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
 import avenuePlan from "./avenuePlan.json";
+import { roadInfill, completePavement, type PavedStreets } from "./pavement";
+import streetInfill from "./streetInfill.json";
+import { laneFinish } from "./laneFinish";
 import { paintLanes } from "./lanePaint";
 import { approachBins, entryBins, nearbyDoors, nearbyObstacles } from "../game/objects/streetDoors";
 import { markedRoads, type AvenuePlan, type LanePaint } from "./markedRoads";
@@ -46,6 +49,7 @@ interface Tile {
   avenues: THREE.IUniform<boolean>;
   spans: Float64Array;
   pavement: Float64Array;
+  recovered: Float64Array;
   fringe: Float64Array;
   initialized: boolean;
 }
@@ -473,6 +477,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   register(group: THREE.Group, mesh: THREE.Mesh, i: number, j: number, ring: number) {
     const origin = new THREE.Vector2(i * SIDE - 4000, j * SIDE - 4000);
     const mask = maskTexture();
+    const rows = (streetInfill as PavedStreets)["c"+i+"_"+j];
     const avenues={value:false};
     const surface = terrainMaterial(
       this.prototype,
@@ -501,6 +506,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       streets: [],
       spans: EMPTY,
       pavement: EMPTY,
+      recovered: rows ? roadInfill(origin.x,origin.y,rows) : EMPTY,
       fringe: EMPTY,
       initialized: false,
     });
@@ -815,7 +821,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       }
     }
     const n = tile.edge;
-    if (length === 0 && tile.mask.image.width === 1) return;
+    if (length === 0 && tile.recovered.length === 0 && tile.mask.image.width === 1) return;
     const original = junctionAprons(coverRoadJoints(boxes));
     const links = carriagewayLinks(boxes, (x, z, r) => {
       const owner = this.tiles.get(key(Math.floor((x + 4000) / SIDE), Math.floor((z + 4000) / SIDE)));
@@ -826,20 +832,21 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       }
       return false;
     });
-    const pavement = links.length ? new Float64Array(original.length + links.length) : original;
-    if (links.length) {
-      pavement.set(original);
-      pavement.set(links, original.length);
-    }
+    const pavement = completePavement(original, links, tile.recovered);
     if (tile.edge === 768) {
       tile.pavement = pavement;
       this.pavementRevision++;
     }
     const distance = this.field.roadMask(tile.origin.x, tile.origin.y, n, pavement);
-    const data = n>=256 && lanes.length ? paintLanes(distance,tile.origin.x,tile.origin.y,n,lanes) : distance;
-    const format = data === distance ? THREE.RedFormat : THREE.RGBAFormat;
+    const paint = n>=256 && lanes.length ? paintLanes(distance,tile.origin.x,tile.origin.y,n,lanes) : distance;
+    const avenues = paint!==distance;
+    const reuse = tile.mask.format === THREE.RGFormat ? tile.mask.image.data as Uint8Array : undefined;
+    const data = n===768 && !avenues
+      ? laneFinish(distance,tile.origin.x,tile.origin.y,n,pavement,reuse)
+      : paint;
+    const format = avenues ? THREE.RGBAFormat : data === distance ? THREE.RedFormat : THREE.RGFormat;
     if (tile.mask.image.width !== n || tile.mask.format !== format) tile.mask.dispose();
-    tile.avenues.value = data!==distance;
+    tile.avenues.value = avenues;
     tile.mask.format = format;
     tile.mask.image = { width: n, height: n, data };
     tile.mask.needsUpdate = true;

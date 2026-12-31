@@ -41,6 +41,10 @@ import lotFit from "./lotFit.json";
 import { fitTerraces } from "./terraces";
 import { alignFrontages } from "./frontage";
 import { parallelLanes } from "./parallelLanes";
+import { fitRoadWidths, type RoadWidthPlan } from "./roadWidths";
+import roadWidthPlan from "./streetWidths.json";
+import { clearRoadSurface } from "./streetSurface";
+import overlays from "./streetOverlays.json";
 import { fitServiceEnds } from "./serviceEnds";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
@@ -1634,6 +1638,13 @@ export class Part2Loader {
       if (avenue) setbackFixtures(baked,avenue,grade);
       baked.entries = fitThresholds(baked, recipes, grade);
       streetDoors(baked, profiles as StreetProfiles, (turns as unknown as Record<string, StreetTurn[]>)[baked.key], grade, baked.entries);
+    }
+    // Survey after the lot and doorway solvers. This pass only narrows
+    // an existing footprint and never moves a neighbouring building.
+    if (field) {
+      const grade = (x: number, z: number) => field.groundMeshHeightAt(x,z);
+      fitRoadWidths(baked, recipes, (roadWidthPlan as RoadWidthPlan)[baked.key], grade);
+      clearRoadSurface(baked, (overlays as Record<string, number[]>)[baked.key], grade);
     }
     const emitters = this.extractChunkLights(baked, recipes);
     const entry = { baked: this.visibility ? coalesceLayers(baked) : baked, recipes, emitters };

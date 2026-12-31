@@ -122,11 +122,16 @@ vec4 roadSample=texture2D(uRoadWear,world/12.);
 float stoneGrain=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*world/3.7).r;
 float fleck=.6*(roadSample.r-.5)+.4*(stoneGrain-.5);
 // Reliable lanes store offsets in the unused distance channels. Tiles
-// without a marked road use a native red texture (blue always zero).
+// without a marked road use R8 or RG8 (blue always zero).
 // RGBA8 hardware can quantise a filtered value to the next whole
 // byte. Interpolate the two-part offset explicitly for close paint.
 float polish=0., markings=0., drain=0.;
 vec3 ink=vec3(0.);
+float trackFade=1.-smoothstep(65.,123.,viewM);
+if (!uAvenues && laneTex.g>.001 && asphalt>.001) {
+  float transverse=max(0.,laneTex.g*2.55-.01);
+  polish=lanePolish(transverse,roadSample)*trackFade;
+}
 if (uAvenues) {
 if(laneTex.b>.01 && viewM<126.) {
   ivec2 size=textureSize(uRoadDistance,0);
@@ -170,6 +175,10 @@ if(certainty>.001){
 }
 }
 vec3 tar=asphaltAt(uRain,polish,1.-smoothstep(14.,65.,viewM),roadSample,fleck);
+// Carry the dusty gutter around a turn. Use lateral distance from
+// the union instead of outlining each square end of an inset road.
+float shoulderWear=(1.-smoothstep(.01,.69,roadMetres+.46*(roadSample.g-.5)+.11*fleck))*trackFade;
+if(!uAvenues)tar=mix(tar,vec3(.28,.195,.123)*(.91+fleck),.52*shoulderWear);
 tar*=1.-drain;
 tar=mix(tar,ink*(1.-.22*uRain),markings);
 float damp=clamp(uRain*(.48+medium*.72),0.,1.);
@@ -243,7 +252,7 @@ totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(v
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = mix(mix(.93+.05*(broad-.5),.42,damp),mix(asphaltRoughness(uRain,polish,roadSample.g),.72,markings),asphalt);`,
+roughnessFactor = mix(mix(.93+.05*(broad-.5),.42,damp),mix(asphaltRoughness(uRain,polish,roadSample.g-.16*polish+.2*shoulderWear),.72,markings),asphalt);`,
       )
       .replace(
         "#include <normal_fragment_maps>",
@@ -260,7 +269,13 @@ roughnessFactor = mix(mix(.93+.05*(broad-.5),.42,damp),mix(asphaltRoughness(uRai
 #endif
   vec3 delta = mat3(viewMatrix)*vec3(micro.x,0.,-micro.y);
   normal = normalize(normal+delta*(.11+.18*scree+.08*grit)*nearField*(1.-.85*asphalt));
-#endif`,
+#endif
+vec3 deck=cross(dFdx(vViewPosition),dFdy(vViewPosition));
+if(asphalt>.0 && dot(deck,deck)>1e-14){
+  vec2 slopeNoise=(vec2(roadSample.r,stoneGrain)-.5)*(.068-.04*uRain)*(1.-.45*polish)*(1.-smoothstep(14.,65.,viewM));
+  vec3 gritNormal=mat3(viewMatrix)*vec3(slopeNoise.x,0.,slopeNoise.y);
+  normal=normalize(mix(normal,normalize(deck)+gritNormal,asphalt));
+}`,
       );
   };
   return material;

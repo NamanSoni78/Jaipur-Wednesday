@@ -81,6 +81,11 @@ vec3 asphaltAt(float wet, float polish, float detail, vec4 wear, float fleck) {
   vec3 base = vec3(.061,.065,.072)*(1.+.42*binder+.58*fleck);
   return base*(1.-.20*polish-(.125*repair+.50*wear.b)*detail)*(1.-.34*wet);
 }
+float lanePolish(float transverse, vec4 wear) {
+  float binder=wear.g-.5;
+  float wheel=abs(transverse+.11*binder-.78);
+  return clamp((1.-smoothstep(.065,.53,wheel))*(.86+.57*binder)*(1.-.52*wear.a),0.,1.);
+}
 float asphaltRoughness(float wet, float polish, float binder) {
   // Keep broad dry highlights at a high sun angle. Wet asphalt
   // retains the tighter reflection and wheel-track contrast.

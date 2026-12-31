@@ -96,7 +96,7 @@ function lot(chunk, a, zone) {
     key: chunk.key + ":" + a.source,
   };
 }
-function load(layout) {
+function load(layout, visit) {
   const houses = [],
     obstacles = [];
   let chunks = 0,
@@ -109,7 +109,8 @@ function load(layout) {
       .filter((f) => /^c\d+_\d+\.json$/.test(f))
       .sort()) {
       chunks++;
-      const chunk = bake(JSON.parse(readFileSync(dir + f)));
+      const source = JSON.parse(readFileSync(dir + f));
+      const chunk = bake(source);
       // Match the loader's feeder-road alignment before measuring lots.
       for (const layer of chunk.layers) {
         layer.totalInstances = 0;
@@ -143,12 +144,14 @@ function load(layout) {
         const b = lot(chunk, site, zone);
         if (b) (b.obstacle ? obstacles : houses).push(b);
       }
+      visit?.(chunk, zone, source);
     }
   }
   assert.equal(chunks, 400);
   if (layout) assert.equal(applied, Object.values(layout).flat().length);
   return { houses, obstacles };
 }
+export { index as lotIndex };
 function index(items) {
   const grid = new Map();
   function bins(a, margin, visit) {
@@ -452,8 +455,8 @@ function solve({ houses, obstacles }) {
   return plan;
 }
 // Other map surveys must use the fitted, post-turn geometry here as well.
-export function fittedLots() {
-  const {houses, obstacles} = load(JSON.parse(readFileSync(target)));
+export function fittedLots(visit) {
+  const {houses, obstacles} = load(JSON.parse(readFileSync(target)), visit);
   return index([...houses, ...obstacles.filter(b => !b.road)]);
 }
 

@@ -194,7 +194,9 @@ vHalfWidth=surface(3).a;
       vec2 axis=batchingMatrix[2].xz;
       vKerbMetres=dot(at,axis)/max(.001,length(axis));
     }
-    vRoad = vec4(at, position.x, useRoad);
+    float acrossScale=length(across);
+    vHalfWidth*=acrossScale;
+    vRoad = vec4(at, position.x*acrossScale, useRoad);
   }
 #endif`;
 
@@ -225,9 +227,7 @@ if(vRoad.w>.5) {
     float width=abs(vHalfWidth-7.5)<.01 ? 7. : max(2.,vHalfWidth*2.);
     float pitch=width/max(1.,floor(width/3.35+.5));
     float lateral=mod(vHalfWidth-abs(vRoad.z),pitch)-pitch*.5;
-    float wheel=abs(abs(lateral+.11*binder)-.78);
-    float path=1.-smoothstep(.065,.53,wheel);
-    trackPolish=clamp(path*(.86+.57*binder)*(1.-.52*wear.a),0.,1.);
+    trackPolish=lanePolish(abs(lateral),wear);
     // Traffic burnishes the binder while loose fines collect at the
     // shoulder. Break up long highlights without another texture fetch.
     aggregateSlope*=1.-.45*trackPolish;
