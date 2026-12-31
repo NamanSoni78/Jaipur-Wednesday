@@ -1,4 +1,45 @@
 import * as THREE from "three";
+import type { Buckets, RenderRecipe } from "./packedCity";
+
+// Five road kits carry two rectangular overlays and a separate cutout
+// crack mesh. Their silhouettes and cracks restart on every repetition.
+// The shared world-space aggregate replaces only those small flat decals.
+// Test actual material slots and dimensions for both packing paths. Never
+// remove the base, line paint, a median or an unrelated cutout.
+export function retireTarDecals(recipe: RenderRecipe, base: number, buckets: Buckets) {
+  if (!recipe.id.startsWith("roads.seg.") || !recipe.id.endsWith("_patched")) return;
+  for (const key of ["opaque", "cutout"] as const) {
+    const g = buckets[key];
+    if (!g?.index || g.index.count % 6) continue;
+    const { position, aStyle } = g.attributes;
+    const indices = g.index.array;
+    const keep: number[] = [];
+    for (let i = 0; i < indices.length; i += 6) {
+      const first = indices[i],
+        style = aStyle.getX(first),
+        tex = recipe.materials[style - base]?.tex;
+      let decal = style > base && (tex === "roads/asphalt_fresh_a" || tex === "roads/crack_net_cutout");
+      if (decal) {
+        const x = position.getX(first), z = position.getZ(first), y = position.getY(first);
+        for (let j = i; j < i + 6; j++) {
+          const k = indices[j];
+          if (aStyle.getX(k) !== style || Math.abs(position.getY(k) - y) > 0.0001 ||
+              Math.abs(position.getX(k) - x) > 1.65 || Math.abs(position.getZ(k) - z) > 1.65) {
+            decal = false;
+            break;
+          }
+        }
+      }
+      if (!decal) for (let j = i; j < i + 6; j++) keep.push(indices[j]);
+    }
+    if (keep.length === indices.length) continue;
+    if (keep.length) g.setIndex(keep);
+    else if (key === "cutout") {
+      g.dispose();
+      delete buckets[key];
+    }
+  }
+}
 
 /**
  * Refine rectangular faces of authored carriageways for terrain sampling.
@@ -88,6 +129,7 @@ uniform vec2 uInteriorOrigin;
 uniform float uInteriorSpan;
 varying float vCrossing;
 varying float vKerbMetres;
+flat varying float vDeckEnd;
 varying vec4 vRoad;
 flat varying float vHalfWidth;
 float gradeAt(vec2 xz) {
@@ -107,6 +149,7 @@ float gradeAt(vec2 xz) {
 export const gradeVertex = `
 vCrossing=0.;
 vKerbMetres=0.;
+vDeckEnd=0.;
 vRoad = vec4(0.);
 vHalfWidth=surface(3).a;
 #ifdef USE_BATCHING
@@ -125,6 +168,10 @@ vHalfWidth=surface(3).a;
     vec2 at = (batchingMatrix*vec4(transformed,1.)).xz;
     if (abs(pivot.y - gradeAt(pivot.xz)) < 1.25) {
       float centre=gradeAt(at);
+      // A five-centimetre return on a short module used to catch a
+      // different sky and sun at each butt joint, like a black slit.
+      // Keep the solid skirt and the vertical normals on raised decks.
+      if(useRoad<1.5 && abs(normal.z)>.99) vDeckEnd=1.;
       // Sample at the carriageway edge, including the outer side of a
       // mirrored kerb. Fade the relief out before the mask boundary.
       if (abs(position.x) >= vHalfWidth-.01 && vHalfWidth>0.) {
@@ -211,7 +258,7 @@ if(vRoad.w>.5) {
       tar=mix(tar,vec3(.143,.134,.116)*(.84+.45*fleck)*(1.-.96*hole),frame);
       roadVariation=mix(roadVariation,.12,frame);
     }
-    diffuseColor.rgb=tar*(vRoad.w>2.5?.87:1.);
+    diffuseColor.rgb=tar;
   } else if(abs(vRoad.w-4.)<.5) {
     // Faded lime paint exposes the dark substrate at scuffed spots.
     float intact=smoothstep(-.32,.06,binder+.72*fleck);

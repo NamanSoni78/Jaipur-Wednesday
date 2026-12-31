@@ -44,7 +44,7 @@ import { parallelLanes } from "./parallelLanes";
 import { fitServiceEnds } from "./serviceEnds";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
-import { roadGrid } from "./roadGrid";
+import { retireTarDecals, roadGrid } from "./roadGrid";
 import { sourceGeometry, SourceCatalog } from "./sourceCity";
 import { Part2TextureArray, type Part2Bucket } from "./part2Atlas";
 import {
@@ -1669,6 +1669,7 @@ export class Part2Loader {
     if(recipe.id===gantry || fascia.test(recipe.id)) this.atlas.ensureStreetSigns();
     const sign=recipe.id===gantry && buckets.opaque && faceGantry(buckets.opaque,base);
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
+      retireTarDecals(recipe, base, buckets);
       roadGrid(buckets.opaque, lod, recipe.id === "roads.seg.2l_7m_10m_dashed");
     }
     // Some catalog LODs replace a complete shophouse with a single blank

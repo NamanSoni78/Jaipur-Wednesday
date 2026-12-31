@@ -381,7 +381,7 @@ flat varying float vFamily;
 flat varying vec2 vFinish;
 varying vec3 vFacade;
 ${roadStride ? asphaltGLSL : ""}
-${roadStride ? "varying float vCrossing; varying float vKerbMetres; varying vec4 vRoad; flat varying float vHalfWidth; uniform float uRoadWet;" : ""}
+${roadStride ? "varying float vCrossing; varying float vKerbMetres; flat varying float vDeckEnd; varying vec4 vRoad; flat varying float vHalfWidth; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
@@ -502,7 +502,9 @@ ${roadStride ? `if(isAsphalt) {
   // The vertex shader grades the deck after the source normals were baked.
   // Recover the actual face slope, retaining the solid slab side normals.
   vec3 deck=cross(dFdx(vViewPosition),dFdy(vViewPosition));
-  if(dot(deck,deck)>1e-14 && abs((normal*mat3(viewMatrix)).y)>.85) {
+  if(vDeckEnd>.5) {
+    normal=normalize(mat3(viewMatrix)*vec3(aggregateSlope.x,1.,aggregateSlope.y));
+  } else if(dot(deck,deck)>1e-14 && abs((normal*mat3(viewMatrix)).y)>.85) {
     vec3 grit=mat3(viewMatrix)*vec3(aggregateSlope.x,0.,aggregateSlope.y);
     normal=normalize(normalize(deck)+grit);
   }

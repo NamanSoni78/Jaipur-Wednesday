@@ -41,16 +41,25 @@ export function roadWear() {
   }
   for (let i = 0; i < 11; i++)
     fracture(random() * n, random() * n, random() * 6.28, 50 + random() * 140, false);
-  for (let i = 0; i < 4; i++) {
-    const x = random() * n,
-      y = random() * n,
-      w = 16 + random() * 28,
-      h = 12 + random() * 37;
+  // Worn binder follows the stones. Feather the edge over about 15 cm.
+  // A perfectly straight edge in this channel used to repeat as a dark
+  // rectangular sticker every 12 metres, including through junctions.
+  for (let i = 0; i < 8; i++) {
+    const x = Math.floor(random() * n),
+      y = Math.floor(random() * n),
+      length = 17 + random() * 31,
+      width = 9 + random() * 14,
+      angle = random() * Math.PI,
+      c = Math.cos(angle),
+      s = Math.sin(angle);
     for (let j = -60; j <= 60; j++)
       for (let k = -60; k <= 60; k++) {
         const idx = at(x + k, y + j);
-        const edge = Math.max(Math.abs(k) - w, Math.abs(j) - h) + field[idx / 4] * 3 + random();
-        if (edge < 0) pixels[idx + 3] = edge > -1.6 ? 255 : 148;
+        const u = (k * c - j * s) / length,
+          v = (k * s + j * c) / width;
+        const rim = u * u + v * v + field[idx / 4] * 0.68 + pixels[idx] / 1150;
+        const amount = Math.min(1, Math.max(0, (1.05 - rim) * 1.3));
+        pixels[idx + 3] = Math.max(pixels[idx + 3], 218 * amount * amount * (3 - 2 * amount));
       }
   }
   const texture = new THREE.DataTexture(pixels, n, n);
@@ -69,8 +78,8 @@ uniform sampler2D uRoadWear;
 vec3 asphaltAt(float wet, float polish, float detail, vec4 wear, float fleck) {
   float binder = wear.g-.5;
   float repair = wear.a;
-  vec3 base = vec3(.061,.065,.072)*(1.+.53*binder+.58*fleck);
-  return base*(1.-.235*polish-.40*repair-.65*wear.b*detail)*(1.-.34*wet);
+  vec3 base = vec3(.061,.065,.072)*(1.+.42*binder+.58*fleck);
+  return base*(1.-.20*polish-(.125*repair+.50*wear.b)*detail)*(1.-.34*wet);
 }
 float asphaltRoughness(float wet, float polish, float binder) {
   // Keep broad dry highlights at a high sun angle. Wet asphalt
