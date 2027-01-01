@@ -112,7 +112,8 @@ export function survey(original = false, { inspect, paired = true } = {}) {
         z = Math.min(...zz),
         w = (Math.max(...xx) - x) / 2,
         d = (Math.max(...zz) - z) / 2;
-      if (w > 0 && d > 0) water.push({ x: x + w, z: z + d, c: 1, s: 0, w, d });
+      if (w > 0 && d > 0)
+        water.push({ x: x + w, z: z + d, c: 1, s: 0, w, d, shoreline: xx.map((x, i) => ({ x, z: zz[i] })) });
     }
     fitServiceEnds(chunk, recipes, grade);
     seatEntrances(chunk, recipes, grade);

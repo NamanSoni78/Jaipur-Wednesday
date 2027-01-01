@@ -1,8 +1,8 @@
 import { diningKitchen, doorFinish } from "./kitchen";
 import { portal, roomVisibility, type KitchenState } from "./kitchenPlan";
-import { blockPrint } from "./roomFinish";
+import { blockPrint, limePlaster } from "./roomFinish";
 import { archedPane, bakeRoom, bedCover, curtain, pillow, type Furnishing } from "./roomMesh";
-import { plans, houseStyle, type Plan } from "./roomPlan";
+import { houseStyle, roomFinish, type Plan } from "./roomPlan";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -93,6 +93,7 @@ export function sittingRoom() {
           `
       #include <color_fragment>
       vec3 p=roomPos;
+      ${limePlaster}
       if(decor==21.)diffuseColor.rgb=pocketFront(vec2(p.z-${portal.z}+pocketOpen*${portal.slide}+.676,p.y-1.18),diffuseColor.rgb);
       if(decor==1.) diffuseColor.rgb=wovenRug(p.xz,rugBlue,diffuseColor.rgb,roomArt);
       if(decor==20.){
@@ -437,7 +438,7 @@ export function sittingRoom() {
     blue = 0x124954;
   // Sandstone floor, lime plaster and hand-painted dados.
   part(0xd6b48b, 0, -0.05, 0, 6.4, 0.1, 7.2).pattern = "floor";
-  part(0xffe8c5, 0, 3.46, 0, 6.6, 0.12, 7.4);
+  part(0xffe8c5, 0, 3.46, 0, 6.6, 0.12, 7.4).pattern="ceiling";
   for (const side of [-1, 1]) {
     for (const [y, h, depth, color] of [
       [1.7, 3.4, 0, 0xe6bf98],
@@ -449,14 +450,15 @@ export function sittingRoom() {
       [3.08, 0.065, 0.06, cream],
       [3.01, 0.03, 0.04, rose],
     ]) {
-      part(color, 0, y, side * (3.65 - depth), 6.55, h, 0.1);
+      const pattern=y===1.7?"plaster":"plain";
+      part(color, 0, y, side * (3.65 - depth), 6.55, h, 0.1).pattern=pattern;
       if (side===1 && y-h/2 < portal.head) {
         const lo=portal.z-portal.half, hi=portal.z+portal.half;
-        part(color,3.25-depth,y,(lo-3.61)/2,.10,h,lo+3.61);
-        part(color,3.25-depth,y,(hi+3.61)/2,.10,h,3.61-hi);
+        part(color,3.25-depth,y,(lo-3.61)/2,.10,h,lo+3.61).pattern=pattern;
+        part(color,3.25-depth,y,(hi+3.61)/2,.10,h,3.61-hi).pattern=pattern;
         if(y+h/2>portal.head)
-          part(color,3.25-depth,(portal.head+y+h/2)/2,portal.z,.10,y+h/2-portal.head,hi-lo);
-      } else part(color, side * (3.25 - depth), y, 0, 0.1, h, 7.22);
+          part(color,3.25-depth,(portal.head+y+h/2)/2,portal.z,.10,y+h/2-portal.head,hi-lo).pattern=pattern;
+      } else part(color, side * (3.25 - depth), y, 0, 0.1, h, 7.22).pattern=pattern;
     }
     for (let j = -5; j <= 5; j++) {
       if(side===1 && j>=3)continue;
@@ -811,22 +813,31 @@ export function sittingRoom() {
     [blue, rose, 0x9a3027],
     [0x493660, 0xc99455, 0x144350],
     [0x4b5937, 0xb84928, 0x703044],
+    [0x304463, 0xb38756, 0x49606a],
+    [0x735036, 0x396455, 0xad5129],
+    [0x722f35, 0xc69452, 0x285766],
+    [0x325347, 0xca8270, 0x993630],
+    [0x653255, 0x528076, 0x893e41],
+    [0x134e68, 0xbfa270, 0x356154],
+    [0x623140, 0x9a653c, 0x20455d],
+    [0x6b381e, 0x497178, 0x893d32],
+    [0x3a394f, 0xb04b32, 0x5d693c],
   ];
   let current = "";
   return {
     scene,
     furnish(key: string) {
       const style = houseStyle(key);
-      let artSeed = 0;
-      for (const ch of key) artSeed = (Math.imul(artSeed, 37) + ch.charCodeAt(0)) >>> 0;
-      art.value = (Math.imul(artSeed, 2654435761) >>> 0) / 4294967296;
-      const variant = style.plan + style.palette;
-      if (current === variant) return style.plan;
-      current = variant;
-      district.value = style.palette * 4 + plans.indexOf(style.plan);
+      const finish=roomFinish(key);
+      art.value=finish.art;
+      district.value=finish.street;
+      const dyes=style.palette+3*finish.range;
+      const variant=style.plan+dyes;
+      if(current===variant)return style.plan;
+      current=variant;
       layout.value =
         style.plan === "salon" ? 0 : style.plan === "study" ? 1 : 2;
-      const palette = textiles[style.palette];
+      const palette = textiles[dyes];
       rugBlue.value.set(palette[0]);
       for (const [i, color] of palette.entries()) roomDyes.value[i].set(color);
       let geo = layouts.get(style.plan);

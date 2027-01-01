@@ -30,7 +30,7 @@ export function lotFrame(coords, x0, z0) {
     b = Math.min(...v) + depth;
   return { x: c * a + s * b, z: c * b - s * a, w: width, d: depth, c, s, poly };
 }
-export function contains(poly, r, margin) {
+export function contains(poly, r, margin, insideRequired = true) {
   // The centre must be inside and the whole perimeter clear. Reject a
   // concavity intersecting any edge of the proposed oriented rectangle.
   let inside = false;
@@ -56,7 +56,7 @@ export function contains(poly, r, margin) {
     )
       return false;
   }
-  return inside;
+  return inside === insideRequired;
 }
 export function doorwayAxis(site, roads, preferred) {
   let score = Infinity,

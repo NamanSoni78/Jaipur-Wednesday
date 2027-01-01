@@ -49,3 +49,17 @@ test("input, re-entry, exposure and sky changes bypass the idle timer",()=>{
   }
   assert.equal(refresh.needsDraw(21,.51,.98),false);
 });
+
+test("two visits reuse the same pigment, with four ranges independent of the furniture layout",async()=>{
+ const {roomFinish}=await import("../../../src/engine/roomPlan.ts");
+ const ranges=new Set(),streets=new Set();
+ for(let i=0;i<1200;i++){
+   const k="c10_10/"+i;
+   const x=roomFinish(k),style=houseStyle(k);
+   assert.deepEqual(x,roomFinish(k));
+   assert.ok(x.art>=0&&x.art<1&&x.range>=0&&x.range<4);
+   ranges.add([x.range,style.palette,style.plan].join(":"));streets.add(x.street);
+ }
+ assert.equal(ranges.size,36);
+ assert.ok(streets.size>100);
+});

@@ -9,7 +9,7 @@ export const stamp = {
   vase: 13, bolster: 14, arm: 15, tea: 16, cup: 17, cloth: 18, print: 19,
   border: 20, pocket: 21, oak: 22, granite: 23, ceramic: 24, copper: 25,
   kFloor: 26, window: 27, light: 28, rack: 29, work: 30, stream: 31, bowl: 32,
-  clothRunner: 33, glass: 34, iron: 35, dinner: 36, trim: 37,
+  clothRunner: 33, glass: 34, iron: 35, dinner: 36, trim: 37, plaster: 38, ceiling: 39,
 } as const;
 export type Pattern = keyof typeof stamp;
 export type Furnishing = {

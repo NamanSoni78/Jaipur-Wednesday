@@ -39,6 +39,9 @@ if(home && streetSide>.5){
   oak=mix(oak,vec3(.76,.41,.103),1.-smoothstep(.032,.047+pixel,knob));
   vec3 sandstone=vec3(.58,.338,.203)*(.8+.29*grain-.44*seam);
   sandstone*=.74+.28*smoothstep(-.06,.05,lintel+ray-.087);
+  // Keep authored panels and locks visible without a larger, second
+  // handle or shutter behind them. A partial grille needs a dark reveal.
+  if(hasLeaf) oak=mix(vec3(.034,.017,.012),sandstone,.35*border);
   diffuseColor.rgb=mix(diffuseColor.rgb,mix(sandstone,oak,door),frame);
   opening*=1.-frame;
   // Painted dado and twin bands which meet at the corner piers.

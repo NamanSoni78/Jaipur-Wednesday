@@ -96,3 +96,36 @@ vec3 lakeMiniature(vec2 uv, float seed) {
   return mix(sky,sky*.57+vec3(.009,.065,.086)*(.81+.38*ripple),water);
 }
 `;
+
+// Shallow floral frieze painted onto the plaster. Work in local metres
+// so the split in the wall above the pocket door never shifts the print.
+export const limePlaster = `
+if(decor==38.) {
+  vec2 uv=vec2(abs(p.x)>3.194 && abs(p.z)<3.594 ? p.z : p.x,p.y);
+  float aa=clamp(length(fwidth(uv))*.57,.001,.05);
+  vec3 tint=mix(vec3(.56,.75,.73),vec3(.97,.765,.52),smoothstep(.32,.66,roomArt));
+  vec3 plaster=mix(diffuseColor.rgb,tint,.47+.28*abs(2.*roomArt-1.));
+  vec3 pigment=mix(rugBlue,vec3(.104,.033,.012),.18);
+  // Fold round the corners with a twin fillet and a stencilled repeat.
+  float h=uv.y-2.862;
+  float line=borderLine(abs(h)-.113,.008,aa);
+  vec2 q=vec2(fract(uv.x*3.+.5)-.5,h*3.38);
+  float petal=marigold(q,aa*3.3);
+  float diamond=borderLine(abs(q.x)+abs(q.y)-.358,.021,aa*3.3);
+  float garden=mix(petal,diamond+.5*petal,step(.46,fract(roomArt*13.)));
+  float printMask=clamp(line+garden*(1.-smoothstep(.09,.115,abs(h))),0.,1.);
+  plaster=mix(plaster,pigment,.69*printMask);
+  plaster*=.72+.28*smoothstep(.0,.28,3.094-p.y);
+  diffuseColor.rgb=plaster;
+}
+if(decor==39.){
+  // Inlaid ceiling panels between the timber joists.
+  vec2 span=vec2(3.2-abs(p.x),.675-abs(fract(p.z/1.35)*1.35-.675));
+  float edge=min(span.x,span.y);
+  float aa=clamp(length(fwidth(p.xz))*.57,.001,.055);
+  float border=borderLine(edge-.185,.014,aa)+borderLine(edge-.226,.006,aa);
+  float stud=marigold(vec2(fract(p.x*2.5+.5)-.5,(span.y-.30)*2.5),aa*2.5);
+  diffuseColor.rgb=mix(diffuseColor.rgb,rugBlue,.46*border+.29*stud);
+  diffuseColor.rgb*=.69+.31*smoothstep(.035,.34,edge);
+}
+`;

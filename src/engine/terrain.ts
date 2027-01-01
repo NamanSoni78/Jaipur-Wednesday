@@ -205,7 +205,8 @@ export class TerrainSystem {
         bool fitted=diffuseColor.g>2.;
         vec2 floors=diffuseColor.rg;
         bool home=fitted && diffuseColor.b>.04;
-        float lime=diffuseColor.b;
+        bool hasLeaf=home && diffuseColor.b>1.;
+        float lime=fract(diffuseColor.b);
         if(fitted) diffuseColor.rgb=vec3(.4564,.15,.0802);
         if(home){
           vec3 base=mix(vec3(.424,.137,.088),vec3(.717,.425,.285),lime);

@@ -226,3 +226,13 @@ test("the terrain footway can replace only supported parallel street pads", asyn
   assert.ok(!surfaceOverlaps({...slab,z:10},near));
   assert.ok(!surfaceOverlaps({...slab,x:8},near));
 });
+
+test("a canal bend keeps its wet perimeter clear without reserving the dry side of its bounding box",async()=>{
+ const {blocked}=await import("./pavement-audit.mjs");
+ const bank={...street(5,5,5,5),shoreline:[pt(0,0),pt(10,0),pt(10,2),pt(2,2),pt(2,10),pt(0,10)]};
+ assert.equal(blocked(street(6,6,1,2),bank,.23),false);
+ assert.equal(blocked(street(1,6,.34,2),bank,.23),true);
+ assert.equal(blocked(street(3,6,1,2),bank,.23),true);
+ assert.equal(blocked(street(4,4,1,6),bank,.23),true);
+ assert.equal(blocked(street(6,6,1,2),street(5,5,5,5),.23),true);
+});

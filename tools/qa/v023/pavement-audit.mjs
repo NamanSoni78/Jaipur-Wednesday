@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 import { survey, roadWay } from "./pavement-survey.mjs";
 import { lotIndex } from "./overlap-audit.mjs";
 import { connectedApproaches, supportedEnds, vacancies } from "./missing-streets.mjs";
+import { contains } from "./house-fit.mjs";
 import { hf } from "./map-input.mjs";
 import { penetration } from "../../../src/game/objects/frontage.ts";
 import { roadInfill } from "../../../src/engine/pavement.ts";
@@ -129,6 +130,13 @@ export function surfaceOverlaps(overlay, near) {
   return covered === 9;
 }
 
+// A concave lake or narrow diagonal canal can have a large dry area in
+// its bounds. Require a clear perimeter and an exterior centre before
+// accepting pavement anywhere in the bbox.
+export function blocked(r, b, pad) {
+  if (!penetration(r, b, pad)) return false;
+  return !b.shoreline || b.shoreline.length < 3 || !contains(b.shoreline, r, pad + 0.12, false);
+}
 export function compile({ tiles, extra, water, lots, stats }) {
   const other = lotIndex([...extra, ...water]);
   const candidate = [],
@@ -139,7 +147,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
     all.push(...open);
     for (const gap of open) {
       const g = supportedEnds(gap, tile.clues);
-      if (g.length > 155 && !(g.support >= 4 && g.from && g.to)) {
+      if (g.length > 155 && g.cl > 4 && !(g.support >= 4 && g.from && g.to)) {
         rejected.long++;
         continue;
       }
@@ -157,18 +165,37 @@ export function compile({ tiles, extra, water, lots, stats }) {
         const obstacles = [...lots(q, 9), ...other(q, 9)];
         let reason = "grade";
         const minimum = Math.max(26, Math.round(width * 0.62));
-        for (let w = width; w >= minimum; w = Math.max(minimum, w - 3)) {
-          const row = [...r, w];
+        // Where just the outer lip meets a wall, try an asymmetric
+        // shoulder. Retain the surveyed centre and at least 0.8 m of
+        // pavement on either side. Check the rounded polygon at grade.
+        function tryPanel(w, offset) {
+          const dx = part.c * offset,
+            dz = -part.s * offset;
+          const span = offset
+            ? { ...part, a: { x: part.a.x + dx, z: part.a.z + dz }, b: { x: part.b.x + dx, z: part.b.z + dz } }
+            : part;
+          const row = [...coords(span, tile.x0, tile.z0), w];
+          if (row[0] === row[2] && row[1] === row[3]) return false;
           const panel = box(roadInfill(tile.x0, tile.z0, row));
           panel.d += 0.46;
-          if (gradeOK(part, w * 0.1)) {
-            reason = "barrier";
-            if (!obstacles.some((b) => penetration(panel, b, 0.23))) {
-              candidate.push({ ...part, row, panel });
-              return;
-            }
-          }
+          if (!gradeOK(span, w * 0.1)) return false;
+          reason = "barrier";
+          if (obstacles.some((b) => blocked(panel, b, 0.23))) return false;
+          candidate.push({ ...part, row, panel, offset, span });
+          return true;
+        }
+        for (let w = width; w >= minimum; w = Math.max(minimum, w - 3)) {
+          if (tryPanel(w, 0)) return;
           if (w === minimum) break;
+        }
+        const narrow = Math.max(26, Math.round(width * 0.48));
+        for (const w of new Set([minimum, narrow])) {
+          const edge = Math.min(0.82, w * 0.05 - 0.89, (width - w) * 0.05);
+          if (w < minimum && tryPanel(w, 0)) return;
+          for (const amount of [0.28, 0.54, 0.82]) {
+            if (amount > edge + 0.001) break;
+            if (tryPanel(w, amount) || tryPanel(w, -amount)) return;
+          }
         }
         if (part.length < 4) {
           rejected[reason]++;
@@ -199,7 +226,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
         if (!t || t.x0 > x + rx || t.x0 + 400 < x - rx || t.z0 > z + rz || t.z0 + 400 < z - rz) continue;
         if (t !== tile) fringe++;
         const dest = (output[t.key] ??= []);
-        dest.push(...coords(g, t.x0, t.z0), g.row[4]);
+        dest.push(...coords(g.span, t.x0, t.z0), g.row[4]);
       }
   }
   for (const r of Object.values(byZone)) r.metres = Math.round(r.metres * 10) / 10;
@@ -234,7 +261,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
     const extras = records(surface);
     for (const p of extras) {
       p.d += 0.46;
-      assert.ok(![...lots(p, 1), ...other(p, 1)].some((b) => penetration(p, b, 0.219)), t.key);
+      assert.ok(![...lots(p, 1), ...other(p, 1)].some((b) => blocked(p, b, 0.219)), t.key);
       p.d -= 0.46;
     }
     remaining.push(...gaps(t, [...records(t.pavement), ...extras]));
@@ -248,6 +275,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
     recoveredMetres: measure(keep),
     supportedByPaintOrPavers: keep.filter((g) => g.support).length,
     sections: keep.length,
+    offsetShoulders: keep.filter((g) => g.offset).length,
     fringe,
     receivers: Object.keys(output).length,
     rejected: { ...rejected, unanchored: candidate.length - keep.length },

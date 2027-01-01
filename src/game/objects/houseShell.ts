@@ -44,8 +44,8 @@ export function fitShells(
   detail: boolean,
 ) {
   if (!rows?.length) return;
-  const witness = new Map<number, { count: number; sum: number }>();
-  for (const [id] of rows) witness.set(id, { count: 0, sum: 0 });
+  const witness = new Map<number, { count: number; sum: number; hasLeaf: boolean }>();
+  for (const [id] of rows) witness.set(id, { count: 0, sum: 0, hasLeaf: false });
   for (const layer of chunk.layers)
     for (const g of layer.groups) {
       if (!g.sources) continue;
@@ -55,6 +55,11 @@ export function fitShells(
         const k = i * 16,
           m = g.matrices;
         match.count++;
+        if (
+          /^(doors\.(flush|indian|panel|special)|glass\.door)\./.test(g.recipeId) &&
+          (recipes.get(g.recipeId)?.bbox[1] ?? 0) * m[k + 5] > 1.5
+        )
+          match.hasLeaf = true;
         match.sum = (match.sum + shellWitness(g.recipeId, m[k + 12], m[k + 13], m[k + 14])) & 65535;
       }
     }
@@ -100,7 +105,7 @@ export function fitShells(
       finish: "core",
       levels,
       rise,
-      shell: color + 1,
+      shell: color + 1 + (match.hasLeaf ? 7 : 0),
     });
     // The measured roof plane also supports the cisterns and rooftop
     // parapets below. Keep it at both LODs to avoid a floating tank.
@@ -195,7 +200,7 @@ export function fitShells(
           if (id.startsWith("heritage.haveli.court.corner.")) {
             // The origin of this L-shaped arcade is in the court. Put the
             // outer return at a corner, never across the centre of the door.
-            if (w / 2 > 1.81 * sz + 1.08 && (a.flags & 1))
+            if (w / 2 > 1.81 * sz + 1.08 && a.flags & 1)
               anchor(-w / 2 + 0.85 * sz, d / 2 - 0.71 * sx, floor + 0.02, 1);
             else anchor(-w / 2 + 1.15 * sx, -d / 2 + 1.15 * sz, floor + 0.02);
             continue;

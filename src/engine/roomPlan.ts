@@ -23,3 +23,12 @@ export function canStand(plan: Plan, x: number, z: number) {
   if (x > 0.49 && z > -2.3 && z < 0.37) return false;
   return !(x > 2.18 && z > 0.36 && z < 1.56);
 }
+
+// Pigment and print vary within a layout. Keep the original layout and
+// palette identifiers stable for saved seat positions and portal actions.
+export function roomFinish(key:string){
+ let seed=0;
+ for (const ch of key) seed=(Math.imul(seed,37)+ch.charCodeAt(0))>>>0;
+ const mixed=Math.imul(seed,2654435761)>>>0;
+ return { art:mixed/4294967296, range:(mixed>>>14)%4, street:(mixed>>>6)%127 };
+}
