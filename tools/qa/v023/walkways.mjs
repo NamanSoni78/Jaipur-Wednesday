@@ -1,5 +1,5 @@
 // Consecutive road-tagged Kota pads are sparse stations of the same walk.
-// Match both bearings and the exact source. Keep ambiguous, isolated,
+// Match both bearings and the source road or continuous named sidewalk. Keep ambiguous, isolated,
 // elevated and private slabs and protect water, walls and street entrances.
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -9,18 +9,47 @@ import { lotIndex } from "./overlap-audit.mjs";
 import { blocked } from "./pavement-audit.mjs";
 import { surfaceKey } from "../../../src/game/objects/streetSurface.ts";
 const pads = [],
-  entries = [];
+  entries = [],
+  routes = new Map();
 const grade = (x, z) => hf.groundMeshHeightAt(x, z);
 const { lots, water, tiles } = survey(false, {
   inspect(chunk, doors, source) {
     for (const e of doors) entries.push({ x: e.x, z: e.z, c: e.nz, s: e.nx, w: 0.67, d: 0.22 });
     for (const p of source.placements) {
       if (!/^roads\.footpath\.(kota|paver|red_oxide)_2x5m$/.test(p.ref) || !/^rd\d+$/.test(p.src)) continue;
-      if (!/walking path|jogging path|lakefront promenade|garden walkway/i.test(p.why ?? "")) continue;
+      const park = /walking path|jogging path|lakefront promenade|garden walkway/i.test(p.why ?? "");
+      if (
+        !park &&
+        (!/continuous .*?(?:footpath|sidewalk)/i.test(p.why ?? "") ||
+          /bridge|elevated|flyover|stairs|ramp|drain|tree pit/i.test(p.why) ||
+          (p.scale ?? 1) !== 1)
+      )
+        continue;
       const [x, y, z] = p.pos.map(Math.fround);
       if (Math.abs(grade(x, z) - y) > 0.6) continue;
       const a = ((p.rotY ?? 0) * Math.PI) / 180;
-      pads.push({ key: chunk.key, src: p.src, x, z, c: Math.cos(a), s: Math.sin(a), id: surfaceKey(x, z, 1) });
+      // A named arterial may change road ordinal at every junction.
+      // Do not use a shared anonymous description as a street name.
+      const name =
+        !park &&
+        p.why.match(/^Continuous arterial pedestrian sidewalk along (.+?) \(\+0\.16m\) in c\d+_\d+$/i)?.[1];
+      const route =
+        name && !/unnamed|unknown|^rd\d+|^road$/i.test(name)
+          ? "sidewalk/" + name
+          : chunk.key + "/" + p.src + "/" + park;
+      if (!routes.has(route)) routes.set(route, []);
+      const station = {
+        key: chunk.key,
+        route,
+        park,
+        x,
+        z,
+        c: Math.cos(a),
+        s: Math.sin(a),
+        id: surfaceKey(x, z, 1),
+      };
+      pads.push(station);
+      routes.get(route).push(station);
     }
   },
 });
@@ -34,13 +63,20 @@ const cm = (x) => Math.round(100 * x);
 const ensure = (k) => (out[k] ??= { pads: [], path: [] });
 for (const a of pads) {
   const candidates = [];
-  for (const b of pads) {
-    if (a === b || b.key !== a.key || a.src !== b.src) continue;
+  for (const b of routes.get(a.route)) {
+    if (a === b) continue;
     const x = b.x - a.x,
       z = b.z - a.z,
       d = Math.hypot(x, z);
-    if (d < 3.6 || d > 21.5 || x * a.s + z * a.c <= 0) continue;
+    if (d < 3.6 || d > (a.park || a.route.startsWith("sidewalk/") ? 21.5 : 12.5) || x * a.s + z * a.c <= 0)
+      continue;
     if (direction(a, a, b) < 0.975 * d || direction(b, a, b) < 0.975 * d) continue;
+    // Dual footways can share an ordinal. Reject diagonal shortcuts.
+    if (
+      !a.park &&
+      (a.s * b.s + a.c * b.c < 0.97 || Math.abs(x * a.c - z * a.s) > 0.95 || Math.abs(x * b.c - z * b.s) > 0.95)
+    )
+      continue;
     candidates.push({ b, d, x, z });
   }
   candidates.sort((u, v) => u.d - v.d);
@@ -87,6 +123,7 @@ else assert.ok(readFileSync(file, "utf8") === data, "stale walkways");
 console.log({
   candidates: pads.length,
   pads: used.size,
+  sidewalks: [...used].filter((p) => !p.park).length,
   links: links.length,
   tiles: Object.keys(out).length,
   metres: Math.round(links.reduce((n, l) => n + l.d, 0)),
