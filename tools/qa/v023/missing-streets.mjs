@@ -150,8 +150,15 @@ export function connectedApproaches(gaps) {
   const graph = new Map(),
     queue = [],
     visited = new Set();
+  // Narrow access lanes can have several survey vertices between
+  // the last paved panel and the houses. Continue through those vertices
+  // only within the same tile-local way that has a real paved endpoint.
+  // The traversal below must still reach each edge without a break.
+  const source = g => g.key + "/" + g.ordinal;
+  const access = new Set(gaps.filter(g => g.cl === 7 && g.metres >= 3.4 &&
+    g.key && Number.isInteger(g.ordinal) && (g.from || g.to)).map(source));
   for (const g of gaps) {
-    if (!keep.has(g) && !(g.cl <= 6 || g.from || g.to)) continue;
+    if (!keep.has(g) && !(g.cl <= 6 || g.from || g.to || (g.cl === 7 && access.has(source(g))))) continue;
     const a = point(g.a),
       b = point(g.b);
     for (const [u, v] of [

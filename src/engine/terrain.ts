@@ -518,7 +518,8 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     const mask = maskTexture();
     const rows = (streetInfill as PavedStreets)["c"+i+"_"+j];
     const avenues={value:false};
-    const walk=(walkways as Record<string,Walkway>)["c"+i+"_"+j]?.path;
+    const pathPlan=(walkways as Record<string,Walkway>)["c"+i+"_"+j];
+    const walk=pathPlan?.path;
     const surface = terrainMaterial(
       this.prototype,
       origin,
@@ -530,7 +531,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.contact,
       this.aggregate,
       this.groundLayers,
-      !!walk && ring<=2,
+      walk && ring<=2 ? (pathPlan.oxide ? 2 : 1) : 0,
     );
     mesh.material = surface;
     this.byGroup.set(group, {

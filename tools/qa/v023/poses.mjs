@@ -1,3 +1,4 @@
+import { intervalViews } from "./intervals.mjs";
 import { readFileSync } from "node:fs";
 import { triads } from "./triads.mjs";
 import { buildGrid as legacy, elev, SLOTS } from "../v022/poses.mjs";
@@ -175,6 +176,11 @@ function corridors(options) {
     sindhi: [-849.025,1153.739,-2.34,"salon","c7_12/217"],
   } : {};
   const routes = {
+    ...(process.env.INTERVALS ? intervalViews(JSON.parse(readFileSync("fleet/part6/w7/city-check.json"))) : {}),
+    ...(process.env.RECHECK ? {
+      check_c12_13_10: { interval:[828.59,1340.17,110,171.5,-60.75] },
+      check_c2_14_3: { interval:[-3086.89,1635.45,72.01,159.54,-60.75] },
+    } : {}),
     ...Object.fromEntries(Object.entries(colonies).map(([location,[x,z,h]])=>{
       const angle=h*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
       const close = [x,z,1.55,h,-6];

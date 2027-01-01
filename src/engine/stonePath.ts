@@ -1,7 +1,7 @@
 // Green holds wheel position only inside the road. Outside the shoulder
 // it is free for the signed distance to a Kota stone walk. Never change R
 // (the road mask) or overwrite an avenue or a wheel record.
-export type Walkway = { pads: number[]; path: number[] };
+export type Walkway = { pads: number[]; path: number[]; oxide?: boolean };
 export function stonePath(data: Uint8Array, x0: number, z0: number, n: number, paths: readonly number[]) {
   if (!paths.length) return data;
   const count = n * n,

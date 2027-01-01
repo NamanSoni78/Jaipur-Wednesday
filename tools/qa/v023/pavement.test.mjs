@@ -236,3 +236,12 @@ test("a canal bend keeps its wet perimeter clear without reserving the dry side 
  assert.equal(blocked(street(4,4,1,6),bank,.23),true);
  assert.equal(blocked(street(6,6,1,2),street(5,5,5,5),.23),true);
 });
+
+test("an access lane needs a paved contact on the same source and a continuous chain", async () => {
+  const { connectedApproaches } = await import("./missing-streets.mjs");
+  const span = (a,b,ordinal=1,key="c2_14") => ({a:pt(0,a), b:pt(0,b), cl:7, metres:3.5, key, ordinal});
+  const start={...span(0,6),from:{width:3.5}}, mid=span(6,23), end=span(23,31);
+  const other=span(31,45,2), nextTile=span(31,48,1,"c2_15"), isolated=span(32,40);
+  const found=connectedApproaches([other,nextTile,isolated,end,mid,start]);
+  assert.deepEqual(new Set(found),new Set([start,mid,end]));
+});

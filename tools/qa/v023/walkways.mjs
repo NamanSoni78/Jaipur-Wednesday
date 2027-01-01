@@ -16,7 +16,12 @@ const { lots, water, tiles } = survey(false, {
   inspect(chunk, doors, source) {
     for (const e of doors) entries.push({ x: e.x, z: e.z, c: e.nz, s: e.nx, w: 0.67, d: 0.22 });
     for (const p of source.placements) {
-      if (!/^roads\.footpath\.(kota|paver|red_oxide)_2x5m$/.test(p.ref) || !/^rd\d+$/.test(p.src)) continue;
+      const palace =
+        p.src === "new" &&
+        /^G4 flush red-oxide palace walkway in c\d+_\d+$/.test(p.why ?? "") &&
+        /^roads\.footpath\.(red_oxide|kota)_2x5m$/.test(p.ref);
+      if (!palace && (!/^roads\.footpath\.(kota|paver|red_oxide)_2x5m$/.test(p.ref) || !/^rd\d+$/.test(p.src)))
+        continue;
       // Some full-height arterial pads are uniformly trimmed in plan
       // at intersections. Reject risers and nonuniform or tiny inserts.
       const scale = p.scale ?? 1;
@@ -26,6 +31,7 @@ const { lots, water, tiles } = survey(false, {
       const park = /walking path|jogging path|lakefront promenade|garden walkway/i.test(p.why ?? "");
       if (
         !park &&
+        !palace &&
         (!/continuous .*?(?:footpath|sidewalk)/i.test(p.why ?? "") ||
           /bridge|elevated|flyover|stairs|ramp|drain|tree pit/i.test(p.why) ||
           !flat)
@@ -48,6 +54,7 @@ const { lots, water, tiles } = survey(false, {
         key: chunk.key,
         route,
         park,
+        palace,
         x,
         z,
         c: Math.cos(a),
@@ -117,7 +124,7 @@ for (const a of pads) {
   used.add(a);
   used.add(b);
 }
-function stamp(x, z, x1, z1) {
+function stamp(x, z, x1, z1, oxide) {
   for (const t of tiles.values()) {
     if (
       t.x0 > Math.max(x, x1) + 3 ||
@@ -126,14 +133,18 @@ function stamp(x, z, x1, z1) {
       t.z0 + 403 < Math.min(z, z1)
     )
       continue;
-    ensure(t.key).path.push(cm(x), cm(z), cm(x1), cm(z1));
+    const tile = ensure(t.key);
+    // A single finish uniform covers this tile, including any border.
+    if (tile.path.length) assert.equal(!!tile.oxide, !!oxide, t.key + " mixed footway materials");
+    if (oxide) tile.oxide = true;
+    tile.path.push(cm(x), cm(z), cm(x1), cm(z1));
   }
 }
-for (const { a, b } of links) stamp(a.x, a.z, b.x, b.z);
+for (const { a, b } of links) stamp(a.x, a.z, b.x, b.z, a.palace);
 for (const p of used) {
   ensure(p.key).pads.push(p.id);
   // Maintain the two end caps even on a short, single-link walk.
-  stamp(p.x - 1.6 * p.s, p.z - 1.6 * p.c, p.x + 1.6 * p.s, p.z + 1.6 * p.c);
+  stamp(p.x - 1.6 * p.s, p.z - 1.6 * p.c, p.x + 1.6 * p.s, p.z + 1.6 * p.c, p.palace);
 }
 const file = "src/engine/walkways.json";
 const data =
@@ -147,7 +158,8 @@ else assert.ok(readFileSync(file, "utf8") === data, "stale walkways");
 console.log({
   candidates: pads.length,
   pads: used.size,
-  sidewalks: [...used].filter((p) => !p.park).length,
+  sidewalks: [...used].filter((p) => !p.park && !p.palace).length,
+  palace: [...used].filter((p) => p.palace).length,
   links: links.length,
   extended: links.filter((p) => p.d > 21.5).length,
   tiles: Object.keys(out).length,
