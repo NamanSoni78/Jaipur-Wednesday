@@ -6,9 +6,11 @@
 
 Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration images predate the depth allocation change.
 
-## Map clearances and Waterworks
+## City roads, houses and interiors
 
-[Matched frames and checks](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/map-seams.md) · 400 chunks checked. Building overlaps fell from 39 to 36, cross-chunk conflicts from two to zero and kiosk road conflicts from 33 to 25. Waterworks gained continuous asphalt with 624 fewer triangles. Timing remains noisy. Types and build passed, v021 15/15 and v023 107/107. 1,130 verified frames include 531 FAIL and 24 historical calibration frames.
+[Results, captures and gates](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/city-pass.md) · [Earlier survey](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/map-seams.md)
+
+400 tiles checked. Uncovered centreline fell from 136.59 to 8.85 km in the infill test. 1,091 intervals and 36 building overlaps remain. 13,115 fitted house shells. Verified 1,168 native frames, 546 FAIL, 24 historical calibration. Build and types passed, v021 15/15, v023 187/187. BUG-0072 remains. Timing varies on software rendering.
 
 ## House entrances and the salon
 
