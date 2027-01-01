@@ -124,9 +124,10 @@ export function survey(original = false, { inspect, paired = true } = {}) {
     if (count) plan[key] = edits;
     changed += count;
     rejected += edits.length - count;
-    inspect?.(chunk, doors, source);
+    inspect?.(chunk, doors, source, zone);
     const deck = decks[key];
     if (deck) assert.ok(sharedDeck(chunk, deck, grade), key + " deck stale");
+    const walks = new Set();
     const clues = [],
       protectedPads = new Set();
     // A few older tiles use 2 m pavers or a line of paint as the only
@@ -151,6 +152,15 @@ export function survey(original = false, { inspect, paired = true } = {}) {
         extra.push({ x, z, c, s, w: (w * scale[0]) / 2, d: (d * scale[2]) / 2 });
         continue;
       }
+      if (
+        (/^rd\d+$/.test(p.src) || p.src === "new") &&
+        /^roads\.footpath\.(kota|paver|red_oxide)_2x[25]m$/.test(p.ref) &&
+        /^(Continuous .*?(pedestrian|sidewalk|footpath)|.*footpath slab bordering carriageway)|sidewalk (?:flanking|along)|footpath (?:flanking|along)/i.test(
+          why,
+        ) &&
+        !/promenade|plaza|pilgrim|ramp|garden|trail|railway|temple|park |metro|tactile/i.test(why)
+      )
+        walks.add(surfaceKey(x, z, 1));
       const ordinal = /^rd(\d+)$/.exec(p.src);
       if (
         !mark &&
@@ -212,6 +222,7 @@ export function survey(original = false, { inspect, paired = true } = {}) {
               d: (r.bbox[2] * sz) / 2,
               kind,
               id: surfaceKey(x, z, kind),
+              streetWalk: kind === 1 && walks.has(surfaceKey(x, z, 1)),
             });
           const f = footprint(r, m, k);
           if (f && f.w >= 1 && f.d >= 1 && !r.id.includes("viaduct_pier")) tile.blockers.push(f);

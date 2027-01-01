@@ -209,3 +209,16 @@ test("in a mixed tile, surveyed stripes retain their bytes and side streets keep
   assert.ok(unchanged > 20);
   assert.ok(result[4 * (3 * n + 46) + 1] > 0);
 });
+
+test("a four-lane single alignment ends before the paired fan or a nearby parallel arm", async () => {
+  const {singleAxes,roadAxes}=await import("./carriageways.mjs");
+  const road=(x)=>({w:1600,cl:1,nm:"Jamwa Ramgarh Road",pts:[x,0,x,24000]});
+  const runs=rd=>roadAxes([{key:"c0_0",x0:0,z0:0,rd}]).runs;
+  const one=runs([road(0)]);
+  assert.equal(singleAxes(one,[]).length,1);
+  const part=one[0].parts[0];
+  assert.equal(singleAxes(one,[{path:[{from:part,to:part}]}]).length,0);
+  assert.equal(singleAxes(runs([road(0),road(780)]),[]).length,0);
+  assert.equal(singleAxes(runs([road(0),road(2350)]),[]).length,2);
+  assert.equal(singleAxes(runs([{...road(0),nm:"Road flyover"}]),[]).length,0);
+});

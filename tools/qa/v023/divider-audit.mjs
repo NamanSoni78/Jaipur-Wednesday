@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { survey } from "./pavement-survey.mjs";
 import { recipes, hf } from "./map-input.mjs";
 import { lotIndex } from "./overlap-audit.mjs";
-import { roadAxes, pairedAxes } from "./carriageways.mjs";
+import { roadAxes, pairedAxes, singleAxes } from "./carriageways.mjs";
 import { penetration } from "../../../src/game/objects/frontage.ts";
 import { slabKey } from "../../../src/game/objects/sharedDeck.ts";
 import { dividedLanes } from "../../../src/engine/divided.ts";
@@ -65,7 +65,9 @@ export function compileDividers({ tiles, lots, extra, water, slabs }) {
   const reasons = { grade: 0, protected: 0, noSlab: 0 };
   const tileFor = (key) => (plans[key] ??= { sections: [] });
   const good = (s) => Math.abs(s.y - grade(s.x, s.z)) < 0.7;
-  for (const { name, path } of pairedAxes(runs)) {
+  const pairs = pairedAxes(runs);
+  let singleMetres = 0;
+  for (const { name, path, single } of [...pairs, ...singleAxes(runs, pairs)]) {
     const axes = new Set();
     for (const p of path) for (const a of [p.from, p.to]) axes.add(a.key + ":" + a.ordinal);
     const heading = (k) => angle(path[Math.max(k - 1, 0)], path[Math.min(k + 1, path.length - 1)]);
@@ -86,7 +88,7 @@ export function compileDividers({ tiles, lots, extra, water, slabs }) {
       const support = nearby(r, 9).filter(
         (s) =>
           parallel(s, r) > 0.944 &&
-          Math.abs(across(r, s)) <= r.w + 0.62 &&
+          Math.abs(across(r, s)) <= (single ? 0.65 : r.w + 0.62) &&
           Math.abs(along(r, s)) < r.d + s.d + 5 &&
           good(s) &&
           axes.has(s.key + ":" + (s.src - 0x80000001)),
@@ -129,7 +131,8 @@ export function compileDividers({ tiles, lots, extra, water, slabs }) {
       // substantial surviving four-lane geometry along this same pair.
       if (
         corridor.length < 12 ||
-        corridor.filter((q) => q.support.some((s) => s.w > 6.5)).length < 0.16 * corridor.length
+        corridor.filter((q) => q.support.some((s) => s.w > 6.5)).length <
+          (single ? 0.62 : 0.16) * corridor.length
       )
         return;
       const spans = corridor.map((q) => q.r);
@@ -183,6 +186,7 @@ export function compileDividers({ tiles, lots, extra, water, slabs }) {
       let at = 0;
       for (const [j, { a, b, r, len, heading0, heading1, crossing }] of corridor.entries()) {
         covered += len;
+        if (single) singleMetres += len;
         byName[name] = (byName[name] ?? 0) + len;
         const divider = crossing
           ? 0
@@ -256,6 +260,7 @@ export function compileDividers({ tiles, lots, extra, water, slabs }) {
     fringe,
     replacedSlabs: removed,
     carriagewayMetres: metres(covered),
+    singleAxisMetres: metres(singleMetres),
     medianMetres: metres(raised),
     excludedPanels: reasons,
     byName,

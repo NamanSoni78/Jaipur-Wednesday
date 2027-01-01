@@ -156,3 +156,52 @@ export function pairedAxes(runs) {
   }
   return sections;
 }
+
+// Many four-lane stretches are a single surveyed axis carrying mixed
+// 4/7/14 m strips. Omit branches of paired highways, including the fans
+// at their ends. The caller additionally requires surviving four-lane
+// slabs, an at-grade profile and a clear footprint on both sides.
+export function singleAxes(runs, pairs) {
+  const result = [];
+  const used = new Set(pairs.flatMap(({ path }) => path.flatMap((p) => [p.from, p.to])));
+  for (const run of runs) {
+    let path = [];
+    function emit() {
+      if (path.length >= 13) result.push({ name: run.name, path, single: true });
+      path = [];
+    }
+    for (const p of sample(run, 5)) {
+      const part = p.road;
+      if (
+        used.has(part) ||
+        runs.some(
+          (b) =>
+            b !== run &&
+            b.name === run.name &&
+            b.parts.some((q) => {
+              const x = p.x - q.x,
+                z = p.z - q.z;
+              return (
+                Math.abs(part.c * q.c + part.s * q.s) > 0.93 &&
+                Math.abs(x * q.c - z * q.s) < 16.5 &&
+                Math.abs(x * q.s + z * q.c) < q.d + 8
+              );
+            }),
+        )
+      ) {
+        emit();
+        continue;
+      }
+      path.push({
+        x: Math.round(p.x * 100) / 100,
+        z: Math.round(p.z * 100) / 100,
+        from: part,
+        to: part,
+        width: 0,
+        half: 7.3,
+      });
+    }
+    emit();
+  }
+  return result;
+}

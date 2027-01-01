@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { survey, roadWay } from "./pavement-survey.mjs";
 import { lotIndex } from "./overlap-audit.mjs";
-import { anchored, supportedEnds, vacancies } from "./missing-streets.mjs";
+import { connectedApproaches, supportedEnds, vacancies } from "./missing-streets.mjs";
 import { hf } from "./map-input.mjs";
 import { penetration } from "../../../src/game/objects/frontage.ts";
 import { roadInfill } from "../../../src/engine/pavement.ts";
@@ -83,7 +83,7 @@ const coords = ({ a, b }, x, z) => [
 ];
 export function surfaceOverlaps(overlay, near) {
   const { x, z, c, s, w, d, kind } = overlay;
-  const candidates = near(overlay, 0.5);
+  const candidates = near(overlay, overlay.streetWalk ? 2.6 : 0.5);
   let centre = -Infinity,
     hit = 0,
     deep = 0,
@@ -106,6 +106,21 @@ export function surfaceOverlaps(overlay, near) {
       if (depth > 0.74) deep++;
       if (depth > -0.08) covered++;
     }
+  // Raised 2 x 5 m sidewalk pieces placed at 10 m intervals flicker
+  // against the graded shoulder. Only use the continuous terrain footway
+  // when all three samples follow a parallel, at-grade road edge.
+  if (
+    overlay.streetWalk &&
+    [-0.85, 0, 0.85].every((t) =>
+      candidates.some((r) => {
+        if (Math.abs(r.c * c + r.s * s) < 0.95) return false;
+        const dx = x + t * d * s - r.x,
+          dz = z + t * d * c - r.z;
+        return Math.abs(dx * r.s + dz * r.c) < r.d + 0.54 && Math.abs(dx * r.c - dz * r.s) < r.w + 2.15;
+      }),
+    )
+  )
+    return true;
   if (kind === 1) return centre > 0.1 || (hit >= 2 && deep > 0);
   if (kind === 3) return centre > 0.24 && hit >= 3;
   return covered === 9;
@@ -125,37 +140,45 @@ export function compile({ tiles, extra, water, lots, stats }) {
         rejected.long++;
         continue;
       }
-      const width = widthFor(g);
-      if (!gradeOK(g, width * 0.1)) {
-        rejected.grade++;
-        continue;
-      }
-      const r = coords(g, tile.x0, tile.z0);
-      if (r[0] === r[2] && r[1] === r[3]) {
-        rejected.short++;
-        continue;
-      }
-      const q = area(g.a, g.b),
-        obstacles = [...lots(q, 9), ...other(q, 9)];
-      // Check the entire swept area after decimetre rounding, including
-      // both extra receiver caps and a clearance to the nearest solid.
-      let ok = false;
-      const minimum = Math.max(26, Math.round(width * 0.62));
-      for (let w = width; w >= minimum; w = Math.max(minimum, w - 3)) {
-        const row = [...r, w];
-        const panel = box(roadInfill(tile.x0, tile.z0, row));
-        panel.d += 0.46;
-        if (!obstacles.some((b) => penetration(panel, b, 0.23))) {
-          candidate.push({ ...g, row, panel });
-          ok = true;
-          break;
+      // Previously one crossing, lamp or short bank vetoed an entire
+      // street. Split the rejected interval and re-test each swept box,
+      // retaining only fragments connected to the actual road network.
+      function fit(part) {
+        const width = widthFor(g);
+        const r = coords(part, tile.x0, tile.z0);
+        if (r[0] === r[2] && r[1] === r[3]) {
+          rejected.short++;
+          return;
         }
-        if (w === minimum) break;
+        const q = area(part.a, part.b);
+        const obstacles = [...lots(q, 9), ...other(q, 9)];
+        let reason = "grade";
+        const minimum = Math.max(26, Math.round(width * 0.62));
+        for (let w = width; w >= minimum; w = Math.max(minimum, w - 3)) {
+          const row = [...r, w];
+          const panel = box(roadInfill(tile.x0, tile.z0, row));
+          panel.d += 0.46;
+          if (gradeOK(part, w * 0.1)) {
+            reason = "barrier";
+            if (!obstacles.some((b) => penetration(panel, b, 0.23))) {
+              candidate.push({ ...part, row, panel });
+              return;
+            }
+          }
+          if (w === minimum) break;
+        }
+        if (part.length < 4) {
+          rejected[reason]++;
+          return;
+        }
+        const mid = { x: (part.a.x + part.b.x) / 2, z: (part.a.z + part.b.z) / 2 };
+        fit({ ...part, b: mid, to: undefined, length: part.length / 2 });
+        fit({ ...part, a: mid, from: undefined, length: part.length / 2 });
       }
-      if (!ok) rejected.barrier++;
+      fit(g);
     }
   }
-  const keep = anchored(candidate);
+  const keep = connectedApproaches(candidate);
   const output = {},
     byZone = {};
   let fringe = 0;
@@ -194,8 +217,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
       retired[overlay.kind - 1]++;
       hidden.add(overlay.id);
     }
-    for (const overlay of tile.overlays)
-      if (hidden.has(overlay.id)) assert.ok(surfaceOverlaps(overlay, near));
+    for (const overlay of tile.overlays) if (hidden.has(overlay.id)) assert.ok(surfaceOverlaps(overlay, near));
     if (hidden.size) clear[tile.key] = [...hidden].sort((a, b) => a - b);
   }
   for (const t of tiles.values()) {

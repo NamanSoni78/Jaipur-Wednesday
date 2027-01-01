@@ -138,3 +138,40 @@ export function supportedEnds(g, clues) {
   if (g.from === from && g.to === to && g.length <= 155) return g;
   return { ...g, from, to, support };
 }
+
+// An access lane can legitimately end at the last house. Trace only
+// surveyed vehicle ways back to a real paved contact on the same network.
+// Foot tracks, isolated components and merely nearby parallel lanes do not
+// qualify. Clipped fragments never supply anchors to one another across
+// the barrier that split them.
+export function connectedApproaches(gaps) {
+  const keep = new Set(anchored(gaps));
+  const point = (p) => Math.round(100 * p.x) + "," + Math.round(100 * p.z);
+  const graph = new Map(),
+    queue = [],
+    visited = new Set();
+  for (const g of gaps) {
+    if (!keep.has(g) && !(g.cl <= 6 || g.from || g.to)) continue;
+    const a = point(g.a),
+      b = point(g.b);
+    for (const [u, v] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const list = graph.get(u) ?? [];
+      list.push({ g, next: v });
+      graph.set(u, list);
+    }
+    if (g.from) queue.push(a);
+    if (g.to) queue.push(b);
+  }
+  for (const id of queue) {
+    if (visited.has(id)) continue;
+    visited.add(id);
+    for (const { g, next } of graph.get(id)) {
+      keep.add(g);
+      if (!visited.has(next)) queue.push(next);
+    }
+  }
+  return [...keep];
+}

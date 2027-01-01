@@ -206,3 +206,23 @@ test("tyre paths retain depth and phase through a tile cut, reverse and crossing
   for (let i = 0; i < n * n; i++) assert.equal(reused[i * 2], asphalt[i]);
   assert.equal(laneFinish(bytes, 0, 0, n, new Float64Array()), bytes);
 });
+
+test("a surveyed cul-de-sac must trace to paving without jumping a clipped obstruction", async () => {
+  const { connectedApproaches } = await import("./missing-streets.mjs");
+  const branch = (a,b,from,cl=5)=>({a:pt(0,a),b:pt(0,b),from,cl});
+  const start=branch(0,9,true),end=branch(9,13);
+  const after=branch(13.25,21),trail=branch(13,27,false,8);
+  const closed=branch(32,37),back=branch(37,32);
+  const found=connectedApproaches([end,after,trail,start,closed,back]);
+  assert.deepEqual(new Set(found),new Set([start,end]));
+});
+
+test("the terrain footway can replace only supported parallel street pads", async () => {
+  const {surfaceOverlaps}=await import("./pavement-audit.mjs");
+  const near=()=>[street(0,0,3.5,10)];
+  const slab={...street(5,0,1,2.5),kind:1,streetWalk:true};
+  assert.ok(surfaceOverlaps(slab,near));
+  assert.ok(!surfaceOverlaps({...slab,streetWalk:false},near));
+  assert.ok(!surfaceOverlaps({...slab,z:10},near));
+  assert.ok(!surfaceOverlaps({...slab,x:8},near));
+});
