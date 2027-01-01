@@ -1,7 +1,9 @@
 import housePlans from "../game/objects/housePlans.json";
 import { fitShells, type ShellPlans } from "../game/objects/houseShell";
 import { houseEntryGLSL } from "./houseFinish";
-import { gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
+import { seatRoadside } from "../game/objects/roadsideGrade";
+import roadBenches from "./roadBenches.json";
+import { gradeAccess, type BenchPlan, gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
 import avenuePlan from "./avenuePlan.json";
 import { roadInfill, completePavement, type PavedStreets } from "./pavement";
 import {stonePath,type Walkway} from "./stonePath";
@@ -45,6 +47,7 @@ interface Tile extends WallGroup {
   mask: THREE.DataTexture;
   surface: THREE.Material;
   ground: THREE.Mesh;
+  roadFloor?: (x:number,z:number)=>number|undefined;
   aprons?: Apron[];
   groundSwap?: { visible:boolean; stored: THREE.BufferGeometry };
   edge: number;
@@ -533,6 +536,13 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.groundLayers,
       walk && ring<=2 ? (pathPlan.oxide ? 2 : 1) : 0,
     );
+    const bench=(roadBenches as Record<string,BenchPlan>)["c"+i+"_"+j];
+    const cut=bench && ring===1 ? gradeAccess(mesh.geometry,bench.rows,{x:origin.x,z:origin.y,size:SIDE},
+      (x,z)=>this.field.groundMeshHeightAt(x,z),bench.guards) : undefined;
+    if(cut) {
+      mesh.geometry.dispose();
+      mesh.geometry=cut.geometry;
+    }
     mesh.material = surface;
     this.byGroup.set(group, {
       i,
@@ -542,6 +552,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       avenues,
       surface,
       ground:mesh,
+      roadFloor:cut?.floor,
       edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
       feet: [],
       blockers: [],
@@ -577,7 +588,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       const h=stepFloor(a,x,z);
       if(h!==undefined)return h;
     }
-    return this.field.heightAt(x,z);
+    return tile?.roadFloor?.(x,z) ?? this.field.heightAt(x,z);
   }
 
   private obstructed(p: THREE.Vector3, e: Entrance) {
@@ -803,6 +814,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.streetRevision++;
     this.tiles.set(key(tile.i, tile.j), tile);
     this.invalidate(tile);
+    if(tile.roadFloor)visual=seatRoadside(visual,tile.roadFloor,(x,z)=>this.field.groundMeshHeightAt(x,z));
     const metro = tonkMetro(visual, (x,z)=>this.field.groundMeshHeightAt(x,z));
     if (metro) {
       const mesh = new THREE.InstancedMesh(this.stoneBox, this.concrete, metro.blocks.length);

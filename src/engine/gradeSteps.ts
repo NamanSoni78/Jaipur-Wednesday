@@ -245,6 +245,14 @@ function carve(face: Polygon, a: Apron, bounds: Bounds) {
 // Keep all untouched triangles and interpolate the worker's normal,
 // land-use colour and UVs exactly for vertices on the new cuts.
 export function gradeSteps(g: T.BufferGeometry, aprons: Apron[], bounds: Bounds) {
+  return patchGround(g, aprons, bounds, carve);
+}
+function patchGround<A extends Pick<Apron, "minX" | "maxX" | "minZ" | "maxZ">>(
+  g: T.BufferGeometry,
+  aprons: A[],
+  bounds: Bounds,
+  shape: (face: Polygon, a: A, bounds: Bounds) => Polygon[],
+) {
   if (!aprons.length || !g.index) return;
   const pos = g.attributes.position,
     ids = g.index.array;
@@ -256,7 +264,7 @@ export function gradeSteps(g: T.BufferGeometry, aprons: Apron[], bounds: Bounds)
     )
   )
     return;
-  const cuts = new Map<number, Apron[]>();
+  const cuts = new Map<number, A[]>();
   // Only visit grid cells touched by the cut. The slower path handles
   // arbitrary indexed meshes, including the small fixtures in the tests.
   if (ids.length === 15000 && pos.count === 10000 && bounds.size === 400) {
@@ -293,7 +301,7 @@ export function gradeSteps(g: T.BufferGeometry, aprons: Apron[], bounds: Bounds)
   for (const i of [...cuts.keys()].sort((a, b) => a - b)) {
     const face = [read(ids[i]), read(ids[i + 1]), read(ids[i + 2])];
     let pieces = [face];
-    for (const a of cuts.get(i)!) pieces = pieces.flatMap((poly) => carve(poly, a, bounds));
+    for (const a of cuts.get(i)!) pieces = pieces.flatMap((poly) => shape(poly, a, bounds));
     if (pieces.length === 1 && pieces[0] === face) continue;
     for (; copied < i; copied++) index.push(ids[copied]);
     copied = i + 3;
@@ -324,4 +332,181 @@ export function gradeSteps(g: T.BufferGeometry, aprons: Apron[], bounds: Bounds)
   result.setIndex(index);
   result.computeBoundingSphere();
   return result;
+}
+
+// Only for the surveyed narrow access lanes. At a bend use the closest
+// station on either leg. A wide lip seats the adjoining parking and street
+// furniture before the cut or fill joins the hillside.
+type Course = {
+  x: number;
+  z: number;
+  dx: number;
+  dz: number;
+  inv: number;
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
+};
+function station(courses: Course[], x: number, z: number) {
+  let near = Infinity,
+    cx = x,
+    cz = z;
+  for (const p of courses) {
+    const t = Math.max(0, Math.min(1, ((x - p.x) * p.dx + (z - p.z) * p.dz) * p.inv));
+    const px = p.x + t * p.dx,
+      pz = p.z + t * p.dz;
+    const d = (x - px) ** 2 + (z - pz) ** 2;
+    if (d < near) {
+      near = d;
+      cx = px;
+      cz = pz;
+    }
+  }
+  return { cx, cz, d: Math.sqrt(near) };
+}
+export type BenchPlan = { rows: number[]; guards: number[][] };
+export function gradeAccess(
+  g: T.BufferGeometry,
+  rows: readonly number[],
+  bounds: Bounds,
+  grade: Grade,
+  guards: readonly number[][] = [],
+) {
+  const courses: Course[] = [];
+  for (let i = 0; i < rows.length; i += 5) {
+    const x = bounds.x + rows[i] * 0.1,
+      z = bounds.z + rows[i + 1] * 0.1;
+    const endX = bounds.x + rows[i + 2] * 0.1,
+      endZ = bounds.z + rows[i + 3] * 0.1;
+    const dx = endX - x,
+      dz = endZ - z;
+    if (dx * dx + dz * dz < 1 || rows[i + 4] !== 35) continue;
+    courses.push({
+      x,
+      z,
+      dx,
+      dz,
+      inv: 1 / (dx * dx + dz * dz),
+      minX: Math.min(x, endX) - 8.7,
+      minZ: Math.min(z, endZ) - 8.7,
+      maxX: Math.max(x, endX) + 8.7,
+      maxZ: Math.max(z, endZ) + 8.7,
+    });
+  }
+  if (!courses.length) return;
+  // Split by edge, never by face centre. Neighbours make the same
+  // decision at a shared edge even across two independently stored cells.
+  const refine = (a: Vertex, b: Vertex, c: Vertex, out: Polygon[]) => {
+    const points = [a, b, c];
+    let longest = 0,
+      edge = -1;
+    for (let k = 0; k < 3; k++) {
+      const u = points[k],
+        v = points[(k + 1) % 3];
+      const d2 = (u.x - v.x) ** 2 + (u.z - v.z) ** 2;
+      if (d2 <= Math.max(longest, 4.01)) continue;
+      const m = station(courses, (u.x + v.x) * 0.5, (u.z + v.z) * 0.5);
+      if (m.d > 8.6 + 0.5 * Math.sqrt(d2)) continue;
+      if (d2 < 8.01 && m.d < 3.6) continue;
+      longest = d2;
+      edge = k;
+    }
+    if (edge < 0) {
+      out.push(points);
+      return;
+    }
+    const u = points[edge],
+      v = points[(edge + 1) % 3],
+      w = points[(edge + 2) % 3];
+    const mid = mix(u, v, 0.5);
+    refine(u, mid, w, out);
+    refine(mid, v, w, out);
+  };
+  let normalOffset = 0;
+  for (const [name, attribute] of Object.entries(g.attributes)) {
+    if (name === "normal") break;
+    if (name !== "position") normalOffset += attribute.itemSize;
+  }
+  const cut = (face: Polygon) => {
+    const out: Polygon[] = [];
+    refine(face[0], face[1], face[2], out);
+    const points = new Set(out.flat());
+    let changed = false;
+    for (const v of points) {
+      const { cx, cz, d } = station(courses, v.x, v.z);
+      if (d >= 8.6) continue;
+      const x = v.x - bounds.x,
+        z = v.z - bounds.z;
+      let u = Math.min(1, (8.6 - d) / 2, Math.min(x, z, bounds.size - x, bounds.size - z) / 3);
+      // A foundation can be beside the curb without cutting the lane.
+      // Preserve a whole mesh edge around it, then grade the verge.
+      for (const [ox, oz, c, s, w, h] of guards) {
+        const dx = v.x - ox,
+          dz = v.z - oz;
+        const edge = Math.max(Math.abs(dx * c - dz * s) - w, Math.abs(dx * s + dz * c) - h);
+        u = Math.min(u, (edge - 2) / 2);
+      }
+      if (u <= 0) continue;
+      const fade = u * u * (3 - 2 * u);
+      v.y += (grade(cx, cz) - 0.018 * d - v.y) * fade;
+      v.id = undefined;
+      if (g.attributes.normal) {
+        const j = normalOffset;
+        v.data[j] *= 1 - fade;
+        v.data[j + 1] += (1 - v.data[j + 1]) * fade;
+        v.data[j + 2] *= 1 - fade;
+      }
+      changed = true;
+    }
+    return changed ? out : [face];
+  };
+  // Refine the union only once per original triangle.
+  const region = {
+    minX: Math.min(...courses.map((r) => r.minX)),
+    maxX: Math.max(...courses.map((r) => r.maxX)),
+    minZ: Math.min(...courses.map((r) => r.minZ)),
+    maxZ: Math.max(...courses.map((r) => r.maxZ)),
+  };
+  const geometry = patchGround(g, [region], bounds, cut);
+  if (!geometry) return;
+  // Use the actual triangulated surface for the free camera at the shoulder,
+  // including interpolation around bends. Retain only affected cell indices.
+  const cells = new Map<number, number[]>(),
+    pos = geometry.attributes.position,
+    index = geometry.index!.array;
+  const cell = (x: number, z: number) => Math.floor((x - bounds.x) / 8) + 50 * Math.floor((z - bounds.z) / 8);
+  for (let k = 0; k < index.length; k += 3) {
+    const i = index[k],
+      j = index[k + 1],
+      l = index[k + 2];
+    if (Math.max(i, j, l) < g.attributes.position.count) continue;
+    const x = (pos.getX(i) + pos.getX(j) + pos.getX(l)) / 3,
+      z = (pos.getZ(i) + pos.getZ(j) + pos.getZ(l)) / 3;
+    const id = cell(x, z),
+      list = cells.get(id) ?? [];
+    list.push(k);
+    cells.set(id, list);
+  }
+  function floor(x: number, z: number) {
+    const list = cells.get(cell(x, z));
+    if (!list) return;
+    for (const k of list) {
+      const a = index[k],
+        b = index[k + 1],
+        c = index[k + 2];
+      const ax = pos.getX(a),
+        az = pos.getZ(a),
+        bx = pos.getX(b) - ax,
+        bz = pos.getZ(b) - az,
+        cx = pos.getX(c) - ax,
+        cz = pos.getZ(c) - az;
+      const det = bx * cz - bz * cx;
+      const u = ((x - ax) * cz - (z - az) * cx) / det,
+        v = ((z - az) * bx - (x - ax) * bz) / det;
+      if (Math.min(u, v, 1 - u - v) >= -1e-6)
+        return pos.getY(a) * (1 - u - v) + pos.getY(b) * u + pos.getY(c) * v;
+    }
+  }
+  return { geometry, floor };
 }

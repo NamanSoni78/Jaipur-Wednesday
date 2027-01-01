@@ -180,6 +180,7 @@ function corridors(options) {
     ...(process.env.RECHECK ? {
       check_c12_13_10: { interval:[828.59,1340.17,110,171.5,-60.75] },
       check_c2_14_3: { interval:[-3086.89,1635.45,72.01,159.54,-60.75] },
+      hill_access: { climb:[-3085,1640,2.6,160,-7], descent:[-3062.6,1700,2.7,340,-7] },
     } : {}),
     ...Object.fromEntries(Object.entries(colonies).map(([location,[x,z,h]])=>{
       const angle=h*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);

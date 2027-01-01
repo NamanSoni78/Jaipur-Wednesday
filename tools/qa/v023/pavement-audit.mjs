@@ -70,6 +70,36 @@ function gradeOK(g, width) {
   }
   return true;
 }
+// A contour road can have a gentle longitudinal profile but sit on an
+// unusable cross-slope. Only cut an unoccupied corridor on the narrow
+// access network. End ramps and the shoulder must fit inside the tile.
+function benchOK(g, tile, obstacles) {
+  if (g.cl !== 7 || g.metres !== 3.5 || g.length < 6 || g.length > 120) return false;
+  const n = Math.ceil(g.length / 1.5);
+  let previous;
+  for (let i = 0; i <= n; i++) {
+    const x = g.a.x + ((g.b.x - g.a.x) * i) / n,
+      z = g.a.z + ((g.b.z - g.a.z) * i) / n;
+    if (Math.min(x - tile.x0, z - tile.z0, tile.x0 + 400 - x, tile.z0 + 400 - z) < 4.5) return false;
+    const h = grade(x, z);
+    if (i && Math.abs(previous - h) > (0.16 * g.length) / n + 0.005) return false;
+    for (const u of [-2.5, 2.5]) {
+      if (Math.abs(grade(x + g.c * u, z - g.s * u) - h) > 1.08) return false;
+    }
+    previous = h;
+  }
+  const sweep = {
+    x: (g.a.x + g.b.x) / 2,
+    z: (g.a.z + g.b.z) / 2,
+    c: g.c,
+    s: g.s,
+    w: 4.55,
+    // The lateral bank extends beyond the tyre surface. At a dead end,
+    // use the shorter end ramp and feather into protected footings.
+    d: g.length / 2 + 2.75,
+  };
+  return !obstacles.some((b) => blocked(sweep, b, 0.23));
+}
 function widthFor(g) {
   const nominal = g.metres >= 14 ? 14 : g.metres >= 8 ? 7 : g.metres >= 5 ? 5 : 3.5;
   let w = Math.min(nominal, g.from?.width || 100, g.to?.width || 100);
@@ -197,6 +227,13 @@ export function compile({ tiles, extra, water, lots, stats }) {
             if (tryPanel(w, amount) || tryPanel(w, -amount)) return;
           }
         }
+        if (part === g && reason === "grade" && benchOK(part, tile, obstacles)) {
+          const row = [...r, 35];
+          const panel = box(roadInfill(tile.x0, tile.z0, row));
+          panel.d += 0.46;
+          candidate.push({ ...part, row, panel, offset: 0, span: part, bench: true });
+          return;
+        }
         if (part.length < 4) {
           rejected[reason]++;
           return;
@@ -209,11 +246,24 @@ export function compile({ tiles, extra, water, lots, stats }) {
     }
   }
   const keep = connectedApproaches(candidate);
+  const benches = {};
   const output = {},
     byZone = {};
   let fringe = 0;
   for (const g of keep) {
     const tile = tiles.get(g.key);
+    if (g.bench) {
+      const item = (benches[g.key] ??= { rows: [], guards: [] });
+      item.rows.push(...g.row);
+      // Keep the level verge only on stretches clear of nearby buildings
+      // and protected features. Freestanding lamp posts follow the cut.
+      const wide = { ...g.panel, w: 9, d: g.panel.d + 9 };
+      const near = [...lots(wide, 1), ...other(wide, 1)];
+      for (const b of near) {
+        if ((b.w > 0.5 || b.d > 0.5 || b.shoreline) && blocked(wide, b, 0.23))
+          item.guards.push([b.x, b.z, b.c, b.s, b.w, b.d]);
+      }
+    }
     byZone[tile.zone] ??= { pieces: 0, metres: 0 };
     byZone[tile.zone].pieces++;
     byZone[tile.zone].metres += g.length;
@@ -275,13 +325,14 @@ export function compile({ tiles, extra, water, lots, stats }) {
     recoveredMetres: measure(keep),
     supportedByPaintOrPavers: keep.filter((g) => g.support).length,
     sections: keep.length,
+    benches: keep.filter((g) => g.bench).length,
     offsetShoulders: keep.filter((g) => g.offset).length,
     fringe,
     receivers: Object.keys(output).length,
     rejected: { ...rejected, unanchored: candidate.length - keep.length },
     byZone,
   };
-  return { output, report, keep, remaining, clear };
+  return { output, report, keep, remaining, clear, benches };
 }
 function save(path, data) {
   const text =
@@ -295,7 +346,8 @@ function save(path, data) {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const world = survey();
-  const { output, report, clear } = compile(world);
+  const { output, report, clear, benches } = compile(world);
+  save("src/engine/roadBenches.json", benches);
   save("src/game/objects/streetOverlays.json", clear);
   save("src/game/objects/streetWidths.json", world.plan);
   save("src/engine/streetInfill.json", output);
