@@ -282,6 +282,10 @@ function corridors(options) {
       station_road: { bridges:[-1260,2749,31,48,-39] },
       ram_mandir_road: { avenue:[-2513,2950,31,157,-33] },
     } : {}),
+    ...(process.env.PROMENADES ? {
+      man_sagar_south:{walk:[1495.1,-1781,2.2,-3,-8],line:[1497,-1782,21,-5,-36]},
+      man_sagar_east:{walk:[1656,-1905,1.8,84,-8],loop:[1650,-1900,34,92,-34]},
+    } : {}),
     ...(process.env.PATCHES ? {
       gap_civil: { diagonal:[-1977,1556,30,125,-43], approach:[-1973,1572,2.3,101,-6] },
       gap_north: { ribbon:[595,349,31,254,-30], ground:[570,332,2.16,269,-7] },

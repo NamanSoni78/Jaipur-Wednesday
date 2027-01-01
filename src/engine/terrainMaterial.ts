@@ -11,7 +11,7 @@ ${asphaltGLSL}
 varying vec4 vTerrain;
 varying vec3 vLandUse;
 uniform highp sampler2D uRoadDistance;
-uniform bool uAvenues;
+uniform bool uAvenues, uStonePath;
 uniform vec2 uTerrainOrigin;
 uniform float uRoadsEnabled;
 uniform float uRain;
@@ -118,6 +118,14 @@ terrain*=1.-.29*shoulder*(1.-smoothstep(.13,.42,margin))*(1.-asphalt);
 terrain*=.70 + .32*broad + .19*grit*nearField;
 terrain*=1.-.38*shoulder*smoothstep(-.75,-.05,roadMetres);
 // Continue the street aggregate in world space through joints and bends.
+if(uStonePath && roadMetres<-.66 && laneTex.b<.001){
+  float edge=laneTex.g-.5;
+  float mask=smoothstep(-.044,.044,edge)*uRoadsEnabled;
+  vec3 kota=paved*vec3(.42,.67,.69)*(.79+.34*medium);
+  float rim=1.-smoothstep(.037,.067,abs(edge-.081));
+  kota=mix(kota,vec3(.34,.224,.145)*(.8+.35*grit),rim*.71);
+  terrain=mix(terrain,kota,mask);
+}
 vec4 roadSample=texture2D(uRoadWear,world/12.);
 float stoneGrain=texture2D(uRoadWear,mat2(.8,.6,-.6,.8)*world/3.7).r;
 float fleck=.6*(roadSample.r-.5)+.4*(stoneGrain-.5);
@@ -216,6 +224,7 @@ export function terrainMaterial(
   contact: Contact,
   aggregate: THREE.DataTexture,
   groundLayers?: THREE.CompressedArrayTexture,
+  stonePath=false,
 ) {
   const material = prototype.clone();
   if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
@@ -228,6 +237,7 @@ export function terrainMaterial(
     shader.uniforms.uTerrainOrigin = { value: origin };
     shader.uniforms.uRoadDistance = { value: distance };
     shader.uniforms.uAvenues=avenues;
+    shader.uniforms.uStonePath={value:stonePath};
     shader.uniforms.uRain = rain;
     shader.uniforms.uRoadsEnabled = roads;
     shader.vertexShader = shader.vertexShader

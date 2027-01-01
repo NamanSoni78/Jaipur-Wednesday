@@ -4,6 +4,8 @@ import { houseEntryGLSL } from "./houseFinish";
 import { gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
 import avenuePlan from "./avenuePlan.json";
 import { roadInfill, completePavement, type PavedStreets } from "./pavement";
+import {stonePath,type Walkway} from "./stonePath";
+import walkways from "./walkways.json";
 import streetInfill from "./streetInfill.json";
 import deckPlans from "./deckPlans.json";
 import { dividedLanes } from "./divided";
@@ -59,6 +61,7 @@ interface Tile extends WallGroup {
   spans: Float64Array;
   pavement: Float64Array;
   recovered: Float64Array;
+  walk?: number[];
   fringe: Float64Array;
   initialized: boolean;
 }
@@ -515,6 +518,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     const mask = maskTexture();
     const rows = (streetInfill as PavedStreets)["c"+i+"_"+j];
     const avenues={value:false};
+    const walk=(walkways as Record<string,Walkway>)["c"+i+"_"+j]?.path;
     const surface = terrainMaterial(
       this.prototype,
       origin,
@@ -526,6 +530,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.contact,
       this.aggregate,
       this.groundLayers,
+      !!walk && ring<=2,
     );
     mesh.material = surface;
     this.byGroup.set(group, {
@@ -542,6 +547,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       streets: [],
       spans: EMPTY,
       pavement: EMPTY,
+      walk,
       recovered: rows ? roadInfill(origin.x,origin.y,rows) : EMPTY,
       fringe: EMPTY,
       initialized: false,
@@ -882,7 +888,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       }
     }
     const n = tile.edge;
-    if (length === 0 && tile.recovered.length === 0 && tile.mask.image.width === 1) return;
+    if (length === 0 && tile.recovered.length === 0 && !tile.walk && tile.mask.image.width === 1) return;
     const original = junctionAprons(coverRoadJoints(boxes));
     const links = carriagewayLinks(boxes, (x, z, r) => {
       const owner = this.tiles.get(key(Math.floor((x + 4000) / SIDE), Math.floor((z + 4000) / SIDE)));
@@ -902,9 +908,10 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     const paint = n>=256 && lanes.length ? paintLanes(distance,tile.origin.x,tile.origin.y,n,lanes) : distance;
     const avenues = paint!==distance;
     const reuse = tile.mask.format === THREE.RGFormat ? tile.mask.image.data as Uint8Array : undefined;
-    const data = n===768
+    const roadData = n===768
       ? laneFinish(distance,tile.origin.x,tile.origin.y,n,pavement,avenues?paint:reuse)
       : paint;
+    const data=tile.walk && n>=256 ? stonePath(roadData,tile.origin.x,tile.origin.y,n,tile.walk) : roadData;
     const format = avenues ? THREE.RGBAFormat : data === distance ? THREE.RedFormat : THREE.RGFormat;
     if (tile.mask.image.width !== n || tile.mask.format !== format) tile.mask.dispose();
     tile.avenues.value = avenues;
