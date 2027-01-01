@@ -463,6 +463,9 @@ def verify():
         ("pre90","iter94","johari_shop","north"),
         ("pre90","iter98","jamwa_east","cutting"),
         ("pre95","iter95","man_sagar_south","walk"),
+        ("before101","iter104","hill_access","climb"),
+        ("before101","iter104","check_c2_14_3","interval"),
+        ("review98","review100","check_c12_13_10","interval"),
     ):
         before,after=(frame(series,location,pose) for series in (begin,end))
         assert all(before[k]==after[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
@@ -473,6 +476,14 @@ def verify():
     assert outside["warm"] and outside["frames"]==0
     assert outside["door"]==inside["active"]=="c13_15/176"
     assert inside["views"]["primaryDrawn"] and not inside["views"]["kitchenBuilt"]
+    closed,opened=(frame("kitchen95","salon",pose) for pose in ("latched","reveal"))
+    for r in (closed,opened):
+        assert r["house"]["active"]=="c10_10/75"
+        assert r["house"]["views"]["primaryDrawn"]
+        assert r["house"]["views"]["kitchenBuilt"]
+    assert closed["house"]["position"]==opened["house"]["position"]
+    assert not closed["house"]["views"]["kitchenDrawn"] and opened["house"]["views"]["kitchenDrawn"]
+    assert (closed["draws"],opened["draws"])==(1,2)
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
