@@ -177,6 +177,18 @@ function corridors(options) {
   } : {};
   const routes = {
     ...(process.env.INTERVALS ? intervalViews(JSON.parse(readFileSync("fleet/part6/w7/city-check.json"))) : {}),
+    ...(process.env.CONTOURS ? {
+      check_c10_8_0: { interval:[395.72,-535.85,28,323.02,-60.75] },
+      check_c1_13_7: { interval:[-3356.4,1361.12,28,222.21,-60.75] },
+      check_c3_11_2: { interval:[-2707.41,560.78,61.06,254.63,-60.75] },
+      check_c1_14_0: { interval:[-3573.56,1767.53,28,238.55,-60.75] },
+      check_c3_15_2: { interval:[-2458.95,2000.82,29.24,171.71,-60.76] },
+      check_c4_15_4: { interval:[-2132.34,2268.79,28,292.89,-60.75] },
+      check_c4_16_0: { interval:[-2240.36,2601.49,40.22,193.68,-60.75] },
+      check_c11_19_0: { interval:[470.8,3994.52,80.09,93.42,-60.75] },
+      contour_lane: { uphill:[396.09,-535.36,2.05,323,-8], reverse:[378.52,-559.97,2.45,144,-10] },
+      west_bend: { approach:[-3570.39,1765.67,2.15,238.6,-7] },
+    } : {}),
     ...(process.env.RECHECK ? {
       check_c12_13_10: { interval:[828.59,1340.17,110,171.5,-60.75] },
       check_c2_14_3: { interval:[-3086.89,1635.45,72.01,159.54,-60.75] },

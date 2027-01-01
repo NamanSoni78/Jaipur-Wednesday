@@ -2,6 +2,7 @@ import housePlans from "../game/objects/housePlans.json";
 import { fitShells, type ShellPlans } from "../game/objects/houseShell";
 import { houseEntryGLSL } from "./houseFinish";
 import { seatRoadside } from "../game/objects/roadsideGrade";
+import streetContours from "./streetContours.json";
 import roadBenches from "./roadBenches.json";
 import { gradeAccess, type BenchPlan, gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
 import avenuePlan from "./avenuePlan.json";
@@ -536,9 +537,11 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
       this.groundLayers,
       walk && ring<=2 ? (pathPlan.oxide ? 2 : 1) : 0,
     );
-    const bench=(roadBenches as Record<string,BenchPlan>)["c"+i+"_"+j];
+    const key = "c"+i+"_"+j;
+    const bench = (roadBenches as Record<string,BenchPlan>)[key] ??
+      (streetContours as Record<string,BenchPlan>)[key];
     const cut=bench && ring===1 ? gradeAccess(mesh.geometry,bench.rows,{x:origin.x,z:origin.y,size:SIDE},
-      (x,z)=>this.field.groundMeshHeightAt(x,z),bench.guards) : undefined;
+      (x,z)=>this.field.groundMeshHeightAt(x,z),bench.guards,bench.levels) : undefined;
     if(cut) {
       mesh.geometry.dispose();
       mesh.geometry=cut.geometry;

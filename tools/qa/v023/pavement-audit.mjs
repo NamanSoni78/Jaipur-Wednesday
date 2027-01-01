@@ -100,6 +100,36 @@ function benchOK(g, tile, obstacles) {
   };
   return !obstacles.some((b) => blocked(sweep, b, 0.23));
 }
+// Re-evaluate the actual union after the main pass. A new junction may
+// now anchor a previously isolated road. Only use that evidence once.
+// Where the ground rolls sharply across a residential road we also need
+// a constrained grade line. Store the two heights with the terrain plan,
+// not the pavement mask, so these cannot seed any further connections.
+export function gradeLine(box, tile, grade) {
+  const { x, z, c, s, w, d } = box;
+  const reach = d - 0.46 - 0.2 * w;
+  if (reach < 2 || reach > 45 || w > 2.5) return;
+  const h = (v, u = 0) => grade(x + s * v + c * u, z + c * v - s * u);
+  const low = Math.round(h(-reach) * 100),
+    high = Math.round(h(reach) * 100);
+  if (Math.abs(high - low) > 30 * reach) return;
+  // A parabolic vertical curve through the measured mid-station. Bound
+  // its steepest tangent (at either end) to a 15 percent grade.
+  const allowance = Math.max(0, Math.floor((30 * reach - Math.abs(high - low)) / 4));
+  const crown = Math.max(-allowance, Math.min(allowance, Math.round(h(0) * 100 - (low + high) / 2)));
+  const steps = Math.ceil(2 * reach);
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps,
+      v = (2 * t - 1) * reach;
+    const a = x + s * v - tile.x0,
+      b = z + c * v - tile.z0;
+    if (Math.min(a, b, 400 - a, 400 - b) < 1.25) return;
+    const y = (low + (high - low) * t + 4 * crown * t * (1 - t)) * 0.01;
+    if (Math.abs(h(v) - y) > 1.32) return;
+    for (const u of [-w, w]) if (Math.abs(h(v, u) - y) > 1.58) return;
+  }
+  return [low, high, crown];
+}
 function widthFor(g) {
   const nominal = g.metres >= 14 ? 14 : g.metres >= 8 ? 7 : g.metres >= 5 ? 5 : 3.5;
   let w = Math.min(nominal, g.from?.width || 100, g.to?.width || 100);
@@ -246,7 +276,8 @@ export function compile({ tiles, extra, water, lots, stats }) {
     }
   }
   const keep = connectedApproaches(candidate);
-  const benches = {};
+  const benches = {},
+    contours = {};
   const output = {},
     byZone = {};
   let fringe = 0;
@@ -264,6 +295,9 @@ export function compile({ tiles, extra, water, lots, stats }) {
           item.guards.push([b.x, b.z, b.c, b.s, b.w, b.d]);
       }
     }
+    append(g, tile);
+  }
+  function append(g, tile) {
     byZone[tile.zone] ??= { pieces: 0, metres: 0 };
     byZone[tile.zone].pieces++;
     byZone[tile.zone].metres += g.length;
@@ -278,6 +312,56 @@ export function compile({ tiles, extra, water, lots, stats }) {
         const dest = (output[t.key] ??= []);
         dest.push(...coords(g.span, t.x0, t.z0), g.row[4]);
       }
+  }
+  const secondary = [];
+  for (const t of tiles.values()) {
+    const original = records(t.pavement);
+    const surface = [...original, ...records(roadInfill(t.x0, t.z0, output[t.key] ?? []))];
+    const decks = lotIndex(original);
+    for (const g of gaps(t, surface)) {
+      if (g.cl > 6 || g.length > 92 || (!g.from && !g.to)) continue;
+      const r = coords(g, t.x0, t.z0);
+      if (r[0] === r[2] && r[1] === r[3]) continue;
+      const q = area(g.a, g.b);
+      const obstacles = [...lots(q, 12), ...other(q, 12)];
+      const width = widthFor(g);
+      const min = Math.max(26, Math.round(0.56 * width));
+      for (const w of new Set([width, 50, 42, 35, 31, min])) {
+        if (w > width || w < min) continue;
+        const row = [...r, w];
+        const panel = box(roadInfill(t.x0, t.z0, row));
+        panel.d += 0.46;
+        if (obstacles.some((o) => blocked(panel, o, 0.23))) continue;
+        const flat = gradeOK(g, w * 0.1);
+        let profile;
+        if (!flat) {
+          if (g.cl < 5 || g.metres > 6 || w < 31 || benches[g.key]) continue;
+          profile = gradeLine(panel, t, grade);
+          if (!profile) continue;
+          // Keep the transition away from other rigid decks. End caps
+          // share the original height at the surveyed contact.
+          const inner = { ...panel, d: panel.d - 1.22 };
+          if (decks(inner, 1).some((o) => penetration(inner, o, 0.08))) continue;
+        }
+        secondary.push({ ...g, row, span: g, offset: 0, panel, profile });
+        break;
+      }
+    }
+  }
+  for (const g of secondary) {
+    const t = tiles.get(g.key);
+    if (g.profile) {
+      const item = (contours[g.key] ??= { rows: [], guards: [], levels: [] });
+      const wide = { ...g.panel, w: 11, d: g.panel.d + 11 };
+      for (const b of [...lots(wide, 1), ...other(wide, 1)]) {
+        if ((b.w > 0.5 || b.d > 0.5 || b.shoreline) && blocked(wide, b, 0.23))
+          item.guards.push([b.x, b.z, b.c, b.s, b.w, b.d]);
+      }
+      item.rows.push(...g.row);
+      item.levels.push(...g.profile);
+    }
+    keep.push(g);
+    append(g, t);
   }
   for (const r of Object.values(byZone)) r.metres = Math.round(r.metres * 10) / 10;
   const remaining = [],
@@ -325,14 +409,16 @@ export function compile({ tiles, extra, water, lots, stats }) {
     recoveredMetres: measure(keep),
     supportedByPaintOrPavers: keep.filter((g) => g.support).length,
     sections: keep.length,
+    reconnected: secondary.length,
+    contoured: secondary.filter((g) => g.profile).length,
     benches: keep.filter((g) => g.bench).length,
     offsetShoulders: keep.filter((g) => g.offset).length,
     fringe,
     receivers: Object.keys(output).length,
-    rejected: { ...rejected, unanchored: candidate.length - keep.length },
+    rejected: { ...rejected, unanchored: candidate.length - keep.length + secondary.length },
     byZone,
   };
-  return { output, report, keep, remaining, clear, benches };
+  return { output, report, keep, remaining, clear, benches, contours };
 }
 function save(path, data) {
   const text =
@@ -346,7 +432,8 @@ function save(path, data) {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const world = survey();
-  const { output, report, clear, benches } = compile(world);
+  const { output, report, clear, benches, contours } = compile(world);
+  save("src/engine/streetContours.json", contours);
   save("src/engine/roadBenches.json", benches);
   save("src/game/objects/streetOverlays.json", clear);
   save("src/game/objects/streetWidths.json", world.plan);

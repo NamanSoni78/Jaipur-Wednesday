@@ -338,6 +338,7 @@ function patchGround<A extends Pick<Apron, "minX" | "maxX" | "minZ" | "maxZ">>(
 // station on either leg. A wide lip seats the adjoining parking and street
 // furniture before the cut or fill joins the hillside.
 type Course = {
+  levels?: [number, number, number];
   x: number;
   z: number;
   dx: number;
@@ -349,6 +350,7 @@ type Course = {
   maxZ: number;
 };
 function station(courses: Course[], x: number, z: number) {
+  let surface: number | undefined;
   let near = Infinity,
     cx = x,
     cz = z;
@@ -359,19 +361,22 @@ function station(courses: Course[], x: number, z: number) {
     const d = (x - px) ** 2 + (z - pz) ** 2;
     if (d < near) {
       near = d;
+      surface =
+        p.levels && (p.levels[0] + (p.levels[1] - p.levels[0]) * t + 4 * p.levels[2] * t * (1 - t)) * 0.01;
       cx = px;
       cz = pz;
     }
   }
-  return { cx, cz, d: Math.sqrt(near) };
+  return { cx, cz, d: Math.sqrt(near), surface };
 }
-export type BenchPlan = { rows: number[]; guards: number[][] };
+export type BenchPlan = { rows: number[]; guards: number[][]; levels?: number[] };
 export function gradeAccess(
   g: T.BufferGeometry,
   rows: readonly number[],
   bounds: Bounds,
   grade: Grade,
   guards: readonly number[][] = [],
+  levels?: readonly number[],
 ) {
   const courses: Course[] = [];
   for (let i = 0; i < rows.length; i += 5) {
@@ -381,8 +386,14 @@ export function gradeAccess(
       endZ = bounds.z + rows[i + 3] * 0.1;
     const dx = endX - x,
       dz = endZ - z;
-    if (dx * dx + dz * dz < 1 || rows[i + 4] !== 35) continue;
+    if (dx * dx + dz * dz < 1) continue;
+    const k = (i / 5) * 3;
+    const width = rows[i + 4];
+    if (levels) {
+      if (width < 31 || width > 50 || !Number.isFinite(levels[k] + levels[k + 1] + levels[k + 2])) continue;
+    } else if (width !== 35) continue;
     courses.push({
+      levels: levels && [levels[k], levels[k + 1], levels[k + 2]],
       x,
       z,
       dx,
@@ -405,10 +416,24 @@ export function gradeAccess(
       const u = points[k],
         v = points[(k + 1) % 3];
       const d2 = (u.x - v.x) ** 2 + (u.z - v.z) ** 2;
-      if (d2 <= Math.max(longest, 4.01)) continue;
-      const m = station(courses, (u.x + v.x) * 0.5, (u.z + v.z) * 0.5);
+      if (d2 <= Math.max(longest, levels ? 0.26 : 4.01)) continue;
+      const mx = (u.x + v.x) * 0.5,
+        mz = (u.z + v.z) * 0.5;
+      const m = station(courses, mx, mz);
+      // Near a protected foundation use a finer transition strip.
+      // Keep the rest of the road on the two-metre grid.
+      const fine =
+        levels &&
+        m.d < 4.6 &&
+        d2 <= 8.01 &&
+        guards.some(([x, z, c, s, w, h]) => {
+          const dx = mx - x,
+            dz = mz - z;
+          return Math.abs(dx * c - dz * s) < w + 3.35 && Math.abs(dx * s + dz * c) < h + 3.35;
+        });
+      if (!fine && d2 <= 4.01) continue;
       if (m.d > 8.6 + 0.5 * Math.sqrt(d2)) continue;
-      if (d2 < 8.01 && m.d < 3.6) continue;
+      if (!fine && d2 < 8.01 && m.d < 3.6) continue;
       longest = d2;
       edge = k;
     }
@@ -434,7 +459,7 @@ export function gradeAccess(
     const points = new Set(out.flat());
     let changed = false;
     for (const v of points) {
-      const { cx, cz, d } = station(courses, v.x, v.z);
+      const { cx, cz, d, surface } = station(courses, v.x, v.z);
       if (d >= 8.6) continue;
       const x = v.x - bounds.x,
         z = v.z - bounds.z;
@@ -445,11 +470,13 @@ export function gradeAccess(
         const dx = v.x - ox,
           dz = v.z - oz;
         const edge = Math.max(Math.abs(dx * c - dz * s) - w, Math.abs(dx * s + dz * c) - h);
-        u = Math.min(u, (edge - 2) / 2);
+        u = Math.min(u, levels && d < 3.5 ? (edge - 0.72) / 1.18 : (edge - 2) / 2);
       }
       if (u <= 0) continue;
       const fade = u * u * (3 - 2 * u);
-      v.y += (grade(cx, cz) - 0.018 * d - v.y) * fade;
+      // Clamped endpoint elevations avoid cutting a new crest at
+      // every mesh triangle on a rolling street.
+      v.y += ((surface ?? grade(cx, cz)) - 0.018 * d - v.y) * fade;
       v.id = undefined;
       if (g.attributes.normal) {
         const j = normalOffset;
