@@ -455,6 +455,24 @@ def verify():
             new=frame(phase,location,pose)
             assert all(old[k]==new[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
             assert new["tris"]<=old["tris"]*1.05 and new["draws"]<=old["draws"]*1.05
+    # Keep the latest street pairs in their actual source series. The
+    # lake comparison starts after the carriageway changes.
+    for begin,end,location,pose in (
+        ("pre90","iter94","gap_fort","bridge"),
+        ("pre90","iter94","gap_north","ribbon"),
+        ("pre90","iter94","johari_shop","north"),
+        ("pre90","iter98","jamwa_east","cutting"),
+        ("pre95","iter95","man_sagar_south","walk"),
+    ):
+        before,after=(frame(series,location,pose) for series in (begin,end))
+        assert all(before[k]==after[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
+        assert before["verdict"]=="FAIL" and before["sha256"]!=after["sha256"]
+        assert all(after[k]<=1.05*before[k] for k in ("draws","tris"))
+    outside=frame("entry94","storefront","outside")["house"]
+    inside=frame("entry94","storefront","inside")["house"]
+    assert outside["warm"] and outside["frames"]==0
+    assert outside["door"]==inside["active"]=="c13_15/176"
+    assert inside["views"]["primaryDrawn"] and not inside["views"]["kitchenBuilt"]
     assert paths == set(root.rglob("*.png"))
     fails = sum(r["verdict"]=="FAIL" for r in rows)
     assert fails>=10
