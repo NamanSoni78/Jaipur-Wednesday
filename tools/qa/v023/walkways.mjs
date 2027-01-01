@@ -17,12 +17,18 @@ const { lots, water, tiles } = survey(false, {
     for (const e of doors) entries.push({ x: e.x, z: e.z, c: e.nz, s: e.nx, w: 0.67, d: 0.22 });
     for (const p of source.placements) {
       if (!/^roads\.footpath\.(kota|paver|red_oxide)_2x5m$/.test(p.ref) || !/^rd\d+$/.test(p.src)) continue;
+      // Some full-height arterial pads are uniformly trimmed in plan
+      // at intersections. Reject risers and nonuniform or tiny inserts.
+      const scale = p.scale ?? 1;
+      const flat =
+        scale === 1 ||
+        (Array.isArray(scale) && scale[1] === 1 && scale[0] === scale[2] && scale[0] >= 0.85 && scale[0] <= 1);
       const park = /walking path|jogging path|lakefront promenade|garden walkway/i.test(p.why ?? "");
       if (
         !park &&
         (!/continuous .*?(?:footpath|sidewalk)/i.test(p.why ?? "") ||
           /bridge|elevated|flyover|stairs|ramp|drain|tree pit/i.test(p.why) ||
-          (p.scale ?? 1) !== 1)
+          !flat)
       )
         continue;
       const [x, y, z] = p.pos.map(Math.fround);
@@ -68,7 +74,7 @@ for (const a of pads) {
     const x = b.x - a.x,
       z = b.z - a.z,
       d = Math.hypot(x, z);
-    if (d < 3.6 || d > (a.park || a.route.startsWith("sidewalk/") ? 21.5 : 12.5) || x * a.s + z * a.c <= 0)
+    if (d < 3.6 || d > (a.park ? 21.5 : a.route.startsWith("sidewalk/") ? 36 : 12.5) || x * a.s + z * a.c <= 0)
       continue;
     if (direction(a, a, b) < 0.975 * d || direction(b, a, b) < 0.975 * d) continue;
     // Dual footways can share an ordinal. Reject diagonal shortcuts.
@@ -77,6 +83,24 @@ for (const a of pads) {
       (a.s * b.s + a.c * b.c < 0.97 || Math.abs(x * a.c - z * a.s) > 0.95 || Math.abs(x * b.c - z * b.s) > 0.95)
     )
       continue;
+    // At wide junctions the sidewalk can lose several stations.
+    // Above two normal pitches require near-collinearity and check
+    // every four metres, including both sides of the junction.
+    if (d > 21.5) {
+      if (Math.abs(x * a.c - z * a.s) > 0.38 || Math.abs(x * b.c - z * b.s) > 0.38) continue;
+      let prev = a,
+        ok = true;
+      const n = Math.ceil(d / 4);
+      for (let j = 1; j <= n; j++) {
+        const point = { x: a.x + (x * j) / n, z: a.z + (z * j) / n };
+        if (!smooth(prev, point)) {
+          ok = false;
+          break;
+        }
+        prev = point;
+      }
+      if (!ok) continue;
+    }
     candidates.push({ b, d, x, z });
   }
   candidates.sort((u, v) => u.d - v.d);
@@ -125,6 +149,7 @@ console.log({
   pads: used.size,
   sidewalks: [...used].filter((p) => !p.park).length,
   links: links.length,
+  extended: links.filter((p) => p.d > 21.5).length,
   tiles: Object.keys(out).length,
   metres: Math.round(links.reduce((n, l) => n + l.d, 0)),
 });

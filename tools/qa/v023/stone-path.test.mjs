@@ -46,8 +46,21 @@ test("Kota paths have finite coordinates and a single replacement per supported 
     assert.ok(path.length > 0 && path.every(Number.isInteger));
     for (let k = 0; k < path.length; k += 4) {
       const d = Math.hypot(path[k + 2] - path[k], path[k + 3] - path[k + 1]);
-      assert.ok(d >= 318 && d < 2152);
+      assert.ok(d >= 318 && d < 3602);
     }
   }
-  assert.ok(count >= 200);
+  assert.ok(count >= 2900);
+  // The two sides of Jamwa Ramgarh Road are independent routes.
+  // A side street interrupts one sidewalk for more than 30 metres.
+  const path = plans.c19_15.path;
+  assert.ok(
+    path.some(
+      (x, k) =>
+        k % 4 === 0 &&
+        x === 377518 &&
+        path[k + 1] === 209339 &&
+        path[k + 2] === 376915 &&
+        path[k + 3] === 206032,
+    ),
+  );
 });
