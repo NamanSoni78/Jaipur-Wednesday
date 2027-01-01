@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import * as T from "three";
 import { refineCityBatch } from "../../../src/game/objects/cityBatch.ts";
 
-function fixture() {
+import { SolidWalls } from "../../../src/engine/solidWalls.ts";
+
+function fixture(walls) {
   const batch = new T.BatchedMesh(2, 48, 72, new T.MeshBasicMaterial());
   batch.sortObjects = false;
-  refineCityBatch(batch);
+  refineCityBatch(batch, .39, walls);
   const box = batch.addGeometry(new T.BoxGeometry());
   const small = batch.addGeometry(new T.BoxGeometry(.2, .2, .2));
   const front = batch.addInstance(box);
@@ -92,4 +94,85 @@ test("unpacked instance data uses the existing kernel for detail and layer visib
   } finally {
     state.dispose();
   }
+});
+
+function street(wall = {}) {
+  const walls = new SolidWalls();
+  const { batch, camera, front, rear, render } = fixture(walls);
+  const group = new T.Group(), mesh = new T.Group();
+  const boxes = [{ x: 0, z: -4, y: 0, c: 1, s: 0, w: 4, h: 4, d: 1, ...wall }];
+  const groups = new Map([[group, { solids: { mesh, boxes } }]]);
+  const update = (enabled = true) => {
+    camera.updateMatrixWorld();
+    walls.update(camera, groups, enabled);
+  };
+  update();
+  const hidden = (x, y, z, r = .1) => walls.hides(new T.Sphere(new T.Vector3(x, y, z), r));
+  return { update, hidden, group, mesh, walls, boxes, camera, batch, front, rear, render };
+}
+
+test("only a whole sphere strictly behind the visible face is hidden", () => {
+  const { hidden, update, group, mesh, camera, walls } = street();
+  assert.ok(hidden(0, 0, -9));
+  assert.ok(!hidden(0, 0, -3.94, .4)); // crosses the wall itself
+  for (const s of [-1, 1]) {
+    assert.ok(!hidden(4.7 * s, 0, -9, .55)); // side of sphere peeks past jamb
+    assert.ok(!hidden(0, 4.7 * s, -9, .55)); // above or below wall
+  }
+  const rev = walls.revision;
+  update();
+  assert.equal(walls.revision, rev);
+  group.visible = false;
+  update();
+  assert.ok(!hidden(0, 0, -9));
+  group.visible = true;
+  mesh.visible = false;
+  update();
+  assert.ok(!walls.ready);
+  mesh.visible = true;
+  update(false);
+  assert.ok(!walls.ready);
+  camera.near = 3.2;
+  camera.updateProjectionMatrix();
+  update();
+  assert.ok(!walls.ready);
+  assert.ok(!street({ z: -1.5 }).walls.ready);
+  assert.ok(!street({ z: 4 }).hidden(0, 0, -9));
+});
+
+test("rotated sides and off-axis cameras cast skew cones with clear silhouettes", () => {
+  const { hidden, camera, update } = street({ c: 0, s: 1, w: 1, d: 4 });
+  camera.position.set(1.5, .7, 0);
+  update();
+  assert.ok(hidden(-4.3, -2.8, -8));
+  assert.ok(!hidden(3.2, 0, -8));
+  assert.ok(!hidden(0, 4.3, -8));
+  const a = Math.SQRT1_2;
+  const oblique = street({ c: a, s: a, x: -4 });
+  assert.ok(oblique.hidden(-8, 0, -8));
+  assert.ok(!oblique.hidden(1, 0, -8));
+});
+
+test("main list excludes hidden props, without leaking into casters or reflection passes", () => {
+  const { camera, batch, front, render, update, group } = street();
+  assert.equal(render(), 0);
+  assert.equal(render(), 0);
+  assert.equal(batch.perObjectFrustumCulled, false);
+  assert.equal(batch.getVisibleAt(front), true);
+  const reflection = camera.clone();
+  batch.onBeforeRender({}, null, reflection, batch.geometry, batch.material);
+  assert.equal(batch._multiDrawCount, 1);
+  assert.equal(render(), 0);
+  batch.onBeforeShadow({}, batch, camera, camera, batch.geometry, batch.material);
+  assert.equal(batch._multiDrawCount, 1);
+  assert.equal(render(), 0);
+  group.visible = false;
+  update();
+  assert.equal(render(), 1);
+  group.visible = true;
+  update();
+  assert.equal(render(), 0);
+  camera.rotation.y = Math.PI;
+  update();
+  assert.equal(render(), 1);
 });

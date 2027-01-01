@@ -158,6 +158,12 @@ function corridors(options) {
   // Street entries measured after lot fitting. Capture just "outside"
   // against older engines. KITS=1 also exercises G, R and the return view.
   const colonies = process.env.COLONIES ? {
+    ...(process.env.COURTYARDS ? {
+      storefront:[1224.609,2054.105,-8.245,"salon","c13_15/176"],
+      jamwa_study:[3825.759,2179.616,75.59,"study","c19_15/52"],
+      ridge_salon:[3757.743,-2803.611,66.60,"salon","c19_2/1"],
+      fort_study:[3463.976,-2562.469,49.389,"study","c18_3/173"],
+    } : {}),
     micro_gali: [-1974.834,1741.903,75.99,"bedroom","c5_14/36"],
     park_flats: [-2972.061,1516.947,76.07,"salon","c2_13/50"],
     shastri: [985.779,-886.11,-87.55,"study","c12_7/22"],
@@ -257,6 +263,12 @@ function corridors(options) {
         eastbound:[-2349.72,2309.7,26.5,287,-30],
         turn:[-2772.6,2355.95,14,157.1,-30],
       },
+    } : {}),
+    ...(process.env.FRONTAGES ? {
+      johari_shop: { north:[1222,2060,2.12,9,-3], roofs:[1215,2061,16,28,-41], bay:[1221.8,2057,1.82,15,7] },
+      jamwa_lots: { shops:[3814,2161,3.3,139,-5], corner:[3822,2166,15,147,-36] },
+      east_houses: { near:[3754,-2797,2.25,42,-4], block:[3756,-2794,14,40,-32] },
+      fort_road: { flank:[3463,-2553,2.1,20,-3], climb:[3474,-2550,19,333,-34] },
     } : {}),
     ...(process.env.CARRIAGEWAYS ? {
       jamwa_pass: { switchback:[3659,-2854,30,201,-35], driver:[3663.2,-2855.6,1.86,201,-5] },

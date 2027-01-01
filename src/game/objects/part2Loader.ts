@@ -1347,7 +1347,7 @@ export class Part2Loader {
     const refine = this.visibility && layerData.layer !== "roads";
     bm.perObjectFrustumCulled = !this.packed?.visibility;
     // Road vertices bend onto the heightfield beyond the source bounds.
-    if (refine) refineCityBatch(bm);
+    if (refine) refineCityBatch(bm, .39, this.terrain?.hidden);
     bm.sortObjects = false;
     bm.frustumCulled = true;
 

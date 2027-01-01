@@ -83,7 +83,7 @@ const coords = ({ a, b }, x, z) => [
 ];
 export function surfaceOverlaps(overlay, near) {
   const { x, z, c, s, w, d, kind } = overlay;
-  const candidates = near(overlay, overlay.streetWalk ? 2.6 : 0.5);
+  const candidates = near(overlay, overlay.streetWalk ? 6.2 : 0.5);
   let centre = -Infinity,
     hit = 0,
     deep = 0,
@@ -116,7 +116,10 @@ export function surfaceOverlaps(overlay, near) {
         if (Math.abs(r.c * c + r.s * s) < 0.95) return false;
         const dx = x + t * d * s - r.x,
           dz = z + t * d * c - r.z;
-        return Math.abs(dx * r.s + dz * r.c) < r.d + 0.54 && Math.abs(dx * r.c - dz * r.s) < r.w + 2.15;
+        return (
+          Math.abs(dx * r.s + dz * r.c) < r.d + 0.54 &&
+          Math.abs(dx * r.c - dz * r.s) < r.w + (r.w >= 7 && d > 2 ? 6.1 : 2.15)
+        );
       }),
     )
   )

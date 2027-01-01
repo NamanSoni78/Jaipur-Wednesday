@@ -182,6 +182,27 @@ async function runJob(job) {
   });
 
   try {
+    if (env.DRAW_PROFILE) await page.addInitScript(() => {
+      // Opt-in diagnostics only. Keep the normal measured path untouched.
+      // Three publishes renderers through the same hook as its devtools.
+      window.__qaCalls = [];
+      window.__THREE_DEVTOOLS__ = new EventTarget();
+      window.__THREE_DEVTOOLS__.addEventListener("observe", ({detail:renderer}) => {
+        if(!renderer.isWebGLRenderer)return;
+        const submit=renderer.renderBufferDirect;
+        renderer.renderBufferDirect=function(...args){
+          const {render}=this.info;
+          const before=render.calls,tri=render.triangles;
+          const result=submit.apply(this,args);
+          const mesh=args[4];
+          if(render.calls>before)window.__qaCalls.push([
+            mesh.parent?.name,mesh.name,mesh.userData.layer,mesh.material?.name,
+            render.calls-before,render.triangles-tri,mesh.id
+          ]);
+          return result;
+        };
+      });
+    });
     await page.addInitScript(() => {
       let seed = 0x4a575022;
       Math.random = () => {
@@ -224,6 +245,7 @@ async function runJob(job) {
       doy: "46",
       lunar: "0.41",
     });
+    if (process.env.NO_OCCLUSION) qs.set("occlusion","0");
     console.log(`[group] ${job.location} (${job.preset}) -> ${pending.length} shots`);
     await page.goto(`${BASE}/?${qs.toString()}`, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.addStyleTag({
@@ -358,6 +380,7 @@ async function runJob(job) {
       const probeBefore = env.BENCH
         ? await page.evaluate(() => window.__jwSky.getState().planar?.renders)
         : undefined;
+      if (env.DRAW_PROFILE) await page.evaluate(() => { window.__qaCalls = []; });
       const t0 = Date.now();
       const nTicks = TICKS;
       await tick(page, nTicks);
@@ -379,6 +402,7 @@ async function runJob(job) {
         part2: window.__PART2_STATS ?? window.__PART2_DEBUG ?? null,
       }));
       if (pageErrors.length) throw Error(pageErrors.join("\n"));
+      if(env.DRAW_PROFILE)console.log("SUBMISSIONS",shot.name,JSON.stringify(await page.evaluate(()=>window.__qaCalls)));
       if (tele.stats.renderScale !== 1) throw Error("Dynamic resolution");
       const canvas = await page.evaluate(() =>
         Array.from(document.querySelectorAll("canvas")).some((c) => c.width === 1280 && c.height === 800),

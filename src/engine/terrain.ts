@@ -1,3 +1,6 @@
+import housePlans from "../game/objects/housePlans.json";
+import { fitShells, type ShellPlans } from "../game/objects/houseShell";
+import { houseEntryGLSL } from "./houseFinish";
 import { gradeSteps, stepAprons, retainingEdges, stepFloor, type Apron } from "./gradeSteps";
 import avenuePlan from "./avenuePlan.json";
 import { roadInfill, completePavement, type PavedStreets } from "./pavement";
@@ -21,6 +24,7 @@ import * as THREE from "three";
 import { roadWear } from "../game/objects/roadWear";
 import { carriagewayLinks, coverRoadJoints, junctionAprons } from "./roadJoints";
 import { upperStoreys } from "./upperStoreys";
+import { SolidWalls, type WallGroup } from "./solidWalls";
 import { masonry } from "./masonry";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
@@ -32,7 +36,7 @@ const SIDE = 400;
 const key = (i: number, j: number) => i * 32 + j;
 const EMPTY = new Float64Array(0);
 
-interface Tile {
+interface Tile extends WallGroup {
   i: number;
   j: number;
   origin: THREE.Vector2;
@@ -93,6 +97,7 @@ export class TerrainSystem {
   private readonly stoneBox = new THREE.BoxGeometry();
   private readonly concrete = new THREE.MeshStandardMaterial({ roughness: .86 });
   private readonly plaster = new THREE.MeshStandardMaterial({ roughness: 0.91 });
+  readonly hidden = new SolidWalls();
   readonly heights: THREE.DataTexture;
   readonly aggregate = roadWear();
   readonly rain = { value: 0 };
@@ -159,7 +164,7 @@ export class TerrainSystem {
       shader.uniforms.uNight = { value: this.night.phase };
       this.contact.bind(shader.uniforms);
       shader.vertexShader =
-        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
+        "varying vec3 wallPos; varying float streetSide; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.vertexShader.replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
@@ -169,6 +174,7 @@ export class TerrainSystem {
           mat4 wallTransform = instanceMatrix;
         #endif
         wallPos=(wallTransform*vec4(position,1.)).xyz;
+        streetSide=normal.z;
         wallSize=vec2(length(wallTransform[0].xyz),length(wallTransform[1].xyz));
         bool side=abs(normal.x)>.9;
         wallLocal=vec3((side?position.z:position.x)+.5,position.y+.5,1.-abs(normal.y));
@@ -180,7 +186,7 @@ export class TerrainSystem {
           fract(dot(wallTransform[3].xz,vec2(.1231,.3237))));`,
         );
       shader.fragmentShader =
-        contactGLSL + "\n" + "uniform sampler2D uPlasterGrain; uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
+        contactGLSL + "\n" + "uniform sampler2D uPlasterGrain; uniform vec4 uNight; varying vec3 wallPos; varying float streetSide; varying vec3 wallLocal; varying vec2 wallSize; varying vec3 terrace; varying vec2 terraceSpan;\n" +
         shader.fragmentShader
           .replace(
             "#include <color_fragment>",
@@ -198,7 +204,14 @@ export class TerrainSystem {
         if(insetLamp) diffuseColor.rgb=vec3(.534,.212,.114);
         bool fitted=diffuseColor.g>2.;
         vec2 floors=diffuseColor.rg;
+        bool home=fitted && diffuseColor.b>.04;
+        float lime=diffuseColor.b;
         if(fitted) diffuseColor.rgb=vec3(.4564,.15,.0802);
+        if(home){
+          vec3 base=mix(vec3(.424,.137,.088),vec3(.717,.425,.285),lime);
+          if(lime>.71)base=mix(vec3(.59,.326,.185),vec3(.692,.56,.421),terrace.z);
+          diffuseColor.rgb=base;
+        }
         bool solidPanel=diffuseColor.b>diffuseColor.r;
         if(solidPanel) diffuseColor.rgb=diffuseColor.bgr;
         bool chuna=solidPanel && diffuseColor.g>.49;
@@ -254,6 +267,10 @@ export class TerrainSystem {
           diffuseColor.rgb=mix(diffuseColor.rgb*.82,fired,smoothstep(.13,.18,border));
         } else if(!retaining && wallLocal.z>.5 && wallSize.y>=1.4 && wallSize.x>=.7){
           vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
+          if(home && streetSide>.5){
+            // Leave a single central bay for the entrance at street level.
+            bay.x=wallLocal.x*(2.*floor(wallSize.x/4.3)+1.);
+          }
           if(fitted) {
             float level=floors.x-(1.-wallLocal.y)*wallSize.y/floors.y;
             // Clamp below the ground floor so the plinth never repeats
@@ -268,6 +285,10 @@ export class TerrainSystem {
           float spring=mix(.07,.165,smoothstep(.58,.76,terrace.z));
           float rise=fract(bay.y)-.5;
           float arch=max(-rise-.26,length(vec2(q.x,max(rise-spring,0.)))-.21);
+          bool squareHead=home && lime>.55 && terrace.z<.65;
+          if(squareHead) arch=max(q.x-.211,abs(rise-.014)-.267);
+          bool entryBay=home && streetSide>.5 && bay.y<1. && abs(terrace.x)<wallSize.x*.5/(2.*floor(wallSize.x/4.3)+1.);
+          if(entryBay) arch=1.;
           float room=fract(dot(floor(bay),vec2(.371,.613))+terrace.z+wallSize.x*.719);
           opening=solidPanel ? 0. : (1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r);
           float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
@@ -281,6 +302,7 @@ export class TerrainSystem {
             float shade=1.-smoothstep(.0,.09+aa,.96-min(course,.96));
             float sill=(1.-smoothstep(.014,.018+aa,abs(course-.202)))*
                        (1.-smoothstep(.24,.26+aa,q.x));
+            if(entryBay) sill=0.;
             vec3 wash=mix(vec3(.87,.69,.57),vec3(1.12,1.09,1.04),terrace.z);
             diffuseColor.rgb*=wash*(1.-.33*shade);
             if(solidPanel) {
@@ -322,6 +344,7 @@ export class TerrainSystem {
           vec2 ray=vec2(dot(eye,tangent),eye.y)/max(.3,dot(eye,facing));
           vec2 glass=fract(bay)-.5-ray*.046;
           float reveal=max(abs(glass.x)-.21,max(-glass.y-.26,length(vec2(glass.x,max(glass.y-spring,0.)))-.21));
+          if(squareHead) reveal=max(abs(glass.x)-.211,abs(glass.y-.014)-.267);
           float inside=1.-smoothstep(-aa,aa,reveal);
           float bars=min(abs(glass.x),abs(glass.y-.075));
           if(room>.38) bars=min(bars,min(abs(abs(glass.x)-.11),abs(glass.y+.095)));
@@ -348,13 +371,14 @@ export class TerrainSystem {
           diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
           grille=inside*lattice*(1.-closed);
           }
-          if(!solidPanel){
+          if(!solidPanel && !entryBay){
             float lip=fract(bay.y)-.202;
             float below=(1.-smoothstep(.0,.069,-lip))*step(lip,0.);
             float span=1.-smoothstep(.229,.274,q.x);
             float cornice=1.-smoothstep(.0,.102,abs(fract(bay.y)-.913));
             diffuseColor.rgb*=1.-.32*below*span-.29*cornice;
           }
+          ${houseEntryGLSL}
           occupied=room;
         }
         if(jamb && wallLocal.z>.5){
@@ -602,7 +626,9 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   ) {
     const tile = this.byGroup.get(group);
     if (!tile || tile.initialized) return;
-    tile.entries = baked.entries;
+    const shell = tile.edge>=256 ? fitShells(baked, recipes, (housePlans as ShellPlans)[baked.key],tile.origin.x,tile.origin.y,tile.edge===768) : undefined;
+    if(shell)baked=shell.visual;
+    tile.entries = shell?.entries.length ? [...(baked.entries??[]),...shell.entries] : baked.entries;
     tile.doors = tile.entries?.length ? entryBins(tile.entries) : undefined;
     const plan = (avenuePlan as unknown as Record<string,AvenuePlan>)[baked.key];
     const marked = markedRoads(baked,(x,z)=>this.field.groundMeshHeightAt(x,z),tile.edge >= 256,plan);
@@ -610,6 +636,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     if (tile.edge >= 256) {
       const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
       visual = upperStoreys(visual, recipes, walls);
+      if(shell)walls.push(...shell.walls);
       if (tile.edge===768 && baked.terraces?.size) {
         const grade=(x:number,z:number)=>this.field.groundMeshHeightAt(x,z);
         const aprons=stepAprons(baked.terraces.values());
@@ -636,12 +663,12 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           const box = batch.addGeometry(this.stoneBox);
           for (let i = 0; i < walls.length; i++) batch.addInstance(box);
           batch.sortObjects = false;
-          refineCityBatch(batch, 0);
+          refineCityBatch(batch, 0, this.hidden);
         }
         const matrix = new THREE.Matrix4(),
           tint = new THREE.Color();
         const limewash = [0xd59972, 0xcb8368, 0xe4b386, 0xc87e59, 0xe3c7a0, 0xeacba4];
-        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise, insetLamp }, i) => {
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone, finish, palette, levels, rise, insetLamp, shell }, i) => {
           matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
           batch.setMatrixAt(i, matrix);
           if ((finish==="step" && h>.24) || (finish==="pier" && palette===2)) {
@@ -657,7 +684,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
             return;
           }
           if (finish === "core" && levels && rise) {
-            batch.setColorAt(i, tint.setRGB(levels, rise, 0));
+            batch.setColorAt(i, tint.setRGB(levels, rise, shell ? shell/7 : 0));
             return;
           }
           if (finish === "dado") {
@@ -671,6 +698,9 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
           tile.feet.push({x:b.x,z:b.z,c:b.c,s:b.s,w:b.w/2,d:b.d/2,sides:0});
         }
         tile.coreCount = tile.feet.length;
+        if(tile.coreCount && tile.edge===768) {
+          tile.solids={mesh:batch,boxes:walls.filter(w=>w.finish==="core")};
+        }
         batch.name = "Recessed masonry";
         batch.visible = buildings;
         batch.userData.layer = "buildings";
@@ -788,6 +818,9 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   private pavementRevision = 0;
   readonly interior = new RoadInterior();
   readonly contact=new Contact(512);
+  prepareWalls(camera:THREE.PerspectiveCamera, enabled:boolean){
+    this.hidden.update(camera,this.byGroup,enabled);
+  }
   updateContact(x:number,z:number){
     this.interior.update(x,z,this.pavementRevision,this.tiles.values());
     this.contact.begin(x,z,this.streetRevision,this.tiles.values());

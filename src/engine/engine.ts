@@ -424,8 +424,10 @@ export async function createEngine(
 
   // W33 celestial/atmosphere URL overrides (read directly so GameShell stays untouched)
   let labPitchDeg: number | undefined;
+  let wallCulling = true;
   if (typeof window !== "undefined" && window.location.search) {
     const wq = new URLSearchParams(window.location.search);
+    wallCulling = wq.get("occlusion") !== "0";
     if (wq.has("drs") || labPixelRatio !== undefined) settings.dynamicResolution = wq.get("drs") === "1";
     const wMode = wq.get("weather");
     if (wMode === "clear" || wMode === "monsoon" || wMode === "kite_festival") {
@@ -1082,6 +1084,7 @@ export async function createEngine(
     water.update(elapsed);
 
     // post + render
+    terrain.prepareWalls(camera,wallCulling && settings.layers.buildings);
     terrain.updateContact(camera.position.x,camera.position.z);
     terrain.contact.setLight(sky.state.sunDir,sky.state.nightFactor,sky.state.overcast);
     life.update(camera, dt, sky.state.nightFactor, settings.qualityTier ?? "high", settings.layers.roads);
