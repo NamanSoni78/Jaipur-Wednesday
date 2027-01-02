@@ -464,6 +464,7 @@ def verify():
         ("pre90","iter98","jamwa_east","cutting"),
         ("pre95","iter95","man_sagar_south","walk"),
         ("pre106","iter107","check_c1_14_0","interval"),
+        ("pre106","land109","contour_lane","uphill"),
         ("pre106","iter107","contour_lane","uphill"),
         ("pre106","iter107","check_c4_16_0","interval"),
         ("prelots","lots107","valley_row","frontage"),
