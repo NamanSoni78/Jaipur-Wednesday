@@ -8,9 +8,9 @@ Main sync a46ac1ec includes #142 and passed 72 tests. The earlier calibration im
 
 ## City roads, houses and interiors
 
-[Results, captures and gates](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/city-pass.md) · [Earlier survey](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/map-seams.md)
+[New measurements, captures and gates](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/contours.md) · [Previous city pass](https://github.com/NamanSoni78/Jaipur-Wednesday/blob/plan6/w7/fleet/part6/w7/city-pass.md)
 
-400 tiles checked. Uncovered centreline fell from 136.59 to 8.85 km in the infill test. 1,091 intervals and 36 building overlaps remain. 13,115 fitted house shells. Verified 1,168 native frames, 546 FAIL, 24 historical calibration. Build and types passed, v021 15/15, v023 187/187. BUG-0072 remains. Timing varies on software rendering.
+400 tiles checked. 34 connections recovered 339.8 m. 8,512.9 m across 1,056 intervals and 36 building overlaps remain. 13,927 fitted shells (+812). Four visits passed. Builds and types passed, v021 15/15, v023 196/196. 1,182 verified PNGs, 551 FAIL, 24 historical calibration. One draw comparison and some potato timings exceeded budget. BUG-0072 remains.
 
 ## House entrances and the salon
 
