@@ -107,7 +107,10 @@ float vacant=smoothstep(.36,.83,cover+.09*(grit-.5))*(1.-shoulder);
 urbanGround=mix(urbanGround,worn*vec3(.76,.69,.58),.56*vacant);
 terrain=mix(terrain,urbanGround,urban);
 terrain*=.82+.32*medium+.14*(broad-.5);
-terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder);
+// Expose the cut rock where a walk meets a steep bank. Restrict
+// plan-view paving to the flat shoulder, preserving the asphalt mask.
+float cutRock=smoothstep(.088,.234,slope);
+terrain=mix(terrain,mix(gritColor*vec3(.74,.70,.65),paved,urban*.85),shoulder*(1.-cutRock));
 // The distance field follows the approach through bends. Dress the
 // footway with a sandstone border and a darker run-off band at its lip.
 float margin = -roadMetres + .06*(grit-.5);
@@ -230,7 +233,7 @@ export function terrainMaterial(
 ) {
   const material = prototype.clone();
   if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
-  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v3" : "jw-ground-splat-v3");
+  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v4" : "jw-ground-splat-v4");
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uRoadWear = { value: aggregate };
     night.bind(shader.uniforms);

@@ -515,6 +515,56 @@ export function gradeAccess(
     list.push(k);
     cells.set(id, list);
   }
+  if (levels && geometry.attributes.normal) {
+    // The DEM normals predate the cut. Each cell has private UVs, so
+    // accumulate the new face slopes by position across shared edges
+    // without welding any attributes. Only touch the inserted vertices.
+    const normal = geometry.attributes.normal;
+    const first = g.attributes.position.count;
+    const sums = new Map<number, T.Vector3>();
+    const a = new T.Vector3(),
+      b = new T.Vector3(),
+      c = new T.Vector3();
+    // All split points lie on the half-metre lattice of an 8 m cell.
+    const key = (id: number) => (pos.getX(id) - bounds.x) * 2048 + pos.getZ(id) - bounds.z;
+    for (const list of cells.values())
+      for (const k of list) {
+        a.fromBufferAttribute(pos, index[k]);
+        b.fromBufferAttribute(pos, index[k + 1]).sub(a);
+        c.fromBufferAttribute(pos, index[k + 2]).sub(a);
+        b.cross(c);
+        if (b.y < 0) b.negate();
+        for (let j = k; j < k + 3; j++) {
+          const id = index[j];
+          if (id < first) continue;
+          const point = key(id);
+          const n = sums.get(point);
+          if (n) n.add(b);
+          else sums.set(point, b.clone());
+        }
+      }
+    for (let id = first; id < pos.count; id++) {
+      const n = sums.get(key(id));
+      if (!n || n.y <= 0) continue;
+      const x = pos.getX(id),
+        z = pos.getZ(id);
+      const d = station(courses, x, z).d;
+      // Preserve the uncut tile border and taper at the outer edge.
+      const fade = Math.min(
+        1,
+        (8.6 - d) / 2,
+        (x - bounds.x) / 3,
+        (z - bounds.z) / 3,
+        (bounds.x + bounds.size - x) / 3,
+        (bounds.z + bounds.size - z) / 3,
+      );
+      if (fade <= 0) continue;
+      a.fromBufferAttribute(normal, id)
+        .lerp(b.copy(n).normalize(), fade * fade * (3 - 2 * fade))
+        .normalize();
+      normal.setXYZ(id, a.x, a.y, a.z);
+    }
+  }
   function floor(x: number, z: number) {
     const list = cells.get(cell(x, z));
     if (!list) return;

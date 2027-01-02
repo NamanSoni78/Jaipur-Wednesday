@@ -93,3 +93,40 @@ test("every profiled street has a matching pavement and a continuous camera floo
   }
   assert.ok(count > 300);
 });
+
+test("bank lighting follows the new face slopes across private UV seams", () => {
+  const grade = (x, z) => (x - 200) * 0.32 + (z - 200) * 0.1;
+  const tile = nearGround(0, 0, grade);
+  const result = gradeAccess(
+    tile,
+    [2000, 1800, 2000, 2200, 42],
+    { x: 0, z: 0, size: 400 },
+    grade,
+    [],
+    [-200, 200, 0],
+  );
+  const { position, normal } = result.geometry.attributes;
+  const shared = new Map();
+  let repeated = 0,
+    steep = 0,
+    centre = 0;
+  for (let i = tile.attributes.position.count; i < position.count; i++) {
+    const x = position.getX(i),
+      z = position.getZ(i);
+    const n = [normal.getX(i), normal.getY(i), normal.getZ(i)];
+    assert.ok(Math.abs(Math.hypot(...n) - 1) < 0.00001 && n[1] > 0);
+    if (z < 186 || z > 214 || Math.abs(x - 200) > 7.5) continue;
+    const id = x + "/" + z;
+    if (shared.has(id)) {
+      assert.deepEqual(n, shared.get(id));
+      repeated++;
+    }
+    shared.set(id, n);
+    if (x === 200) {
+      assert.ok(Math.abs(n[2] / n[1] + 0.1) < 0.001);
+      centre++;
+    }
+    if (Math.abs(n[0]) > 0.4) steep++;
+  }
+  assert.ok(steep > 0 && centre > 0 && repeated > 0);
+});
