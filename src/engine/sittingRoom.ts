@@ -351,6 +351,14 @@ export function sittingRoom() {
         float head=shadeBox(vec2(p.y-.87,p.z+.96),vec2(.84,1.19),.22);
         diffuseColor.rgb*=1.-.46*max(frame,head);
       }
+      // Ground each cup and the glazed pot on the brass tray. Their
+      // contact fades out before the tray lip, including in shade.
+      if(layoutId<.5 && p.y>.583 && p.y<.586){
+        vec2 cups=vec2(abs(p.x)-.213,p.z-.01);
+        float pot=length(p.xz-vec2(0.,-.23));
+        float shade=min(smoothstep(.045,.114,length(cups)),smoothstep(.031,.187,pot));
+        diffuseColor.rgb*=.26+.74*shade;
+      }
       if(layoutId<.5&&p.y>.53&&p.y<.57)
         diffuseColor.rgb*=.35+.65*smoothstep(.36,.48,length(p.xz-vec2(0.,-.16)));
     `,
@@ -358,6 +366,36 @@ export function sittingRoom() {
         .replace(
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
+        // Trace a single reflected ray to the three window arches on
+        // polished surfaces. Keep the cloth, frame and light in room
+        // coordinates so reflections move with the seat and disappear
+        // behind a shutter. No reflection camera or second room pass.
+        if((decor==12. || decor==2.) && roomSun>0. && draped<.999){
+          vec3 incident=normalize(roomPos-cameraPosition);
+          vec3 bounce=vec3(incident.x,-incident.y,incident.z);
+          float run=(roomPos.z+3.435)/max(.05,-bounce.z);
+          vec2 hit=roomPos.xy+run*bounce.xy;
+          float blur=decor==12. ? .054 : .18;
+          float clear=2.27*(1.-draped);
+          float lit=(1.-smoothstep(clear-blur,clear+blur,abs(hit.x)))*
+            smoothstep(.08,.29,-bounce.z)*smoothstep(.0,.11,bounce.y);
+          hit-=vec2(1.7*clamp(floor(hit.x/1.7+.5),-1.,1.),1.64);
+          float rim=max(-hit.y-.88,length(vec2(hit.x,max(0.,hit.y-.59)*1.06))-.585);
+          vec2 lattice=abs(fract(hit/vec2(.158,.185)+.5)-.5);
+          float rails=decor==12. ? smoothstep(.03,.21,min(lattice.x,lattice.y)) : .51;
+          float reflection=lit*(1.-smoothstep(-blur,blur,rim))*(.57+.43*rails);
+          float gloss=decor==12. ? .104 : .034;
+          float fresnel=pow(1.-clamp(bounce.y,0.,1.),4.);
+          float occlusion=1.;
+          if(decor==12.){
+            vec2 tray=roomPos.xz+vec2(0.,.16);
+            occlusion=smoothstep(.36,.49,length(tray));
+            vec2 cups=vec2(abs(roomPos.x)-.213,roomPos.z-.01);
+            float vase=length((tray+vec2(0.,.07))*vec2(1.,.68));
+            occlusion*=smoothstep(.12,.185,vase)*smoothstep(.05,.094,length(cups));
+          }
+          totalEmissiveRadiance+=vec3(1.,.83,.62)*roomSun*gloss*(.41+fresnel)*reflection*occlusion;
+        }
         if(decor==18.){
           float transmit=1.-smoothstep(2.03,2.7,abs(roomPos.x));
           totalEmissiveRadiance+=diffuseColor.rgb*vec3(.81,.66,.49)*transmit*roomSun;

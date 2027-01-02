@@ -130,6 +130,45 @@ export function gradeLine(box, tile, grade) {
   }
   return [low, high, crown];
 }
+// Short, already marked hillside lanes can follow a steep longitudinal
+// grade. Require continuous evidence and check crossfall separately.
+// A plausible nearby centreline on its own is insufficient.
+export function paintedApproach(g, clues) {
+  if (g.cl < 5 || g.cl > 6 || g.metres > 6 || g.length > 64) return false;
+  const stations = [];
+  for (const p of clues) {
+    if (!p.mark || Math.abs(p.c * g.c + p.s * g.s) < 0.99) continue;
+    const x = p.x - g.a.x,
+      z = p.z - g.a.z;
+    if (Math.abs(x * g.c - z * g.s) > 0.36) continue;
+    const t = x * g.s + z * g.c;
+    if (t >= -1 && t <= g.length + 1) stations.push(t);
+  }
+  stations.sort((a, b) => a - b);
+  return (
+    stations.length >= 2 &&
+    stations.at(-1) - stations[0] >= 3.5 &&
+    stations[0] < 6 &&
+    g.length - stations.at(-1) < 6 &&
+    stations.every((v, i) => !i || v - stations[i - 1] < 6.5)
+  );
+}
+function steepApproach(g, w) {
+  const n = Math.ceil(g.length);
+  let previous = grade(g.a.x, g.a.z);
+  for (let i = 0; i <= n; i++) {
+    const x = g.a.x + (g.s * i * g.length) / n,
+      z = g.a.z + (g.c * i * g.length) / n;
+    const y = grade(x, z);
+    if (Math.abs(previous - y) > (0.275 * g.length) / n + 0.001) return false;
+    for (const sign of [-1, 1]) {
+      const u = w * 0.5 * sign;
+      if (Math.abs(grade(x + g.c * u, z - g.s * u) - y) > 0.16 * Math.abs(u) + 0.02) return false;
+    }
+    previous = y;
+  }
+  return true;
+}
 function widthFor(g) {
   const nominal = g.metres >= 14 ? 14 : g.metres >= 8 ? 7 : g.metres >= 5 ? 5 : 3.5;
   let w = Math.min(nominal, g.from?.width || 100, g.to?.width || 100);
@@ -179,12 +218,13 @@ export function surfaceOverlaps(overlay, near) {
           dz = z + t * d * c - r.z;
         return (
           Math.abs(dx * r.s + dz * r.c) < r.d + 0.54 &&
-          Math.abs(dx * r.c - dz * r.s) < r.w + (r.w >= 7 && d > 2 ? 6.1 : 2.15)
+          Math.abs(dx * r.c - dz * r.s) < r.w + (kind === 5 ? 3.1 : r.w >= 7 && d > 2 ? 6.1 : 2.15)
         );
       }),
     )
   )
     return true;
+  if (kind === 5) return false;
   if (kind === 1) return centre > 0.1 || (hit >= 2 && deep > 0);
   if (kind === 3) return centre > 0.24 && hit >= 3;
   return covered === 9;
@@ -319,12 +359,14 @@ export function compile({ tiles, extra, water, lots, stats }) {
     const surface = [...original, ...records(roadInfill(t.x0, t.z0, output[t.key] ?? []))];
     const decks = lotIndex(original);
     for (const g of gaps(t, surface)) {
-      if (g.cl > 6 || g.length > 92 || (!g.from && !g.to)) continue;
+      if (g.cl > 6 || g.length > 92) continue;
+      const paint = paintedApproach(g, t.clues);
+      if (!g.from && !g.to && !paint) continue;
       const r = coords(g, t.x0, t.z0);
       if (r[0] === r[2] && r[1] === r[3]) continue;
       const q = area(g.a, g.b);
       const obstacles = [...lots(q, 12), ...other(q, 12)];
-      const width = widthFor(g);
+      const width = paint ? 50 : widthFor(g);
       const min = Math.max(26, Math.round(0.56 * width));
       for (const w of new Set([width, 50, 42, 35, 31, min])) {
         if (w > width || w < min) continue;
@@ -334,7 +376,8 @@ export function compile({ tiles, extra, water, lots, stats }) {
         if (obstacles.some((o) => blocked(panel, o, 0.23))) continue;
         const flat = gradeOK(g, w * 0.1);
         let profile;
-        if (!flat) {
+        const steep = !flat && paint && steepApproach(g, w * 0.1);
+        if (!flat && !steep) {
           if (g.cl < 5 || g.metres > 6 || w < 31 || benches[g.key]) continue;
           profile = gradeLine(panel, t, grade);
           if (!profile) continue;
@@ -343,7 +386,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
           const inner = { ...panel, d: panel.d - 1.22 };
           if (decks(inner, 1).some((o) => penetration(inner, o, 0.08))) continue;
         }
-        secondary.push({ ...g, row, span: g, offset: 0, panel, profile });
+        secondary.push({ ...g, row, span: g, offset: 0, panel, profile, steep });
         break;
       }
     }
@@ -366,7 +409,7 @@ export function compile({ tiles, extra, water, lots, stats }) {
   for (const r of Object.values(byZone)) r.metres = Math.round(r.metres * 10) / 10;
   const remaining = [],
     clear = {},
-    retired = [0, 0, 0, 0];
+    retired = [0, 0, 0, 0, 0];
   let checked = 0;
   for (const tile of tiles.values()) {
     if (!tile.overlays.length) continue;
@@ -403,13 +446,20 @@ export function compile({ tiles, extra, water, lots, stats }) {
   const report = {
     ...stats,
     overlaysChecked: checked,
-    retired: { paving: retired[0], tar: retired[1], kerb: retired[2], asphalt: retired[3] },
+    retired: {
+      paving: retired[0],
+      tar: retired[1],
+      kerb: retired[2],
+      asphalt: retired[3],
+      sidewalk: retired[4],
+    },
     uncoveredBeforeMetres: measure(all),
     uncoveredAfterMetres: measure(remaining),
     recoveredMetres: measure(keep),
     supportedByPaintOrPavers: keep.filter((g) => g.support).length,
     sections: keep.length,
     reconnected: secondary.length,
+    steep: secondary.filter((g) => g.steep).length,
     contoured: secondary.filter((g) => g.profile).length,
     benches: keep.filter((g) => g.bench).length,
     offsetShoulders: keep.filter((g) => g.offset).length,

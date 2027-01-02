@@ -133,3 +133,51 @@ export function inscribe(site, anchor, obstacles, accepts = () => true) {
     }
   }
 }
+
+// A shifted street or concave lot can leave an island between the original
+// centre and all four extremes. Search that interior at the minimum viable
+// footprint first. Grow in both directions, keeping the same facade line,
+// measured height tests and source anchor. Only run for rejected houses.
+export function insetHome(site, anchor, obstacles, accepts = () => true) {
+  const yaw = Math.round(Math.atan2(site.s, site.c) * 10000);
+  const c = Math.cos(yaw * 0.0001),
+    s = Math.sin(yaw * 0.0001);
+  const cm = (x) => Math.round(x * 100) * 0.01;
+  const fits = (r) =>
+    contains(site.poly, r, 0.123) && !obstacles.some((o) => penetration(r, o, 0.168)) && accepts(r);
+  if (Math.min(site.d, site.w) < 1.405) return;
+  const offsets = [0, 0.39, -0.39, 0.78, -0.78, 1.17, -1.17, 1.54, -1.54];
+  let best;
+  for (const u of offsets)
+    for (const v of offsets) {
+      const r = {
+        x: cm(anchor.x + u * c + v * s),
+        z: cm(anchor.z + v * c - u * s),
+        w: 1.28,
+        d: 1.28,
+        c,
+        s,
+        yaw,
+      };
+      if (!fits(r)) continue;
+      for (const order of [
+        ["w", "d"],
+        ["d", "w"],
+      ]) {
+        const box = { ...r };
+        for (const axis of order) {
+          const limit = axis === "w" ? 5.65 : 5.85;
+          for (const step of [1, 0.5, 0.25, 0.125, 0.05]) {
+            while (box[axis] + step <= limit) {
+              const next = { ...box, [axis]: cm(box[axis] + step) };
+              if (!fits(next)) break;
+              Object.assign(box, next);
+            }
+          }
+        }
+        if (!best || best.w * best.d < box.w * box.d) best = box;
+      }
+    }
+  // The callback also records the final foundation and doorway elevations.
+  if (best && fits(best)) return best;
+}

@@ -9,6 +9,7 @@ export function surfaceKind(id: string) {
   if (/^roads\.surf\.patch_tar_fresh_(small|large)$/.test(id)) return 2;
   if (/^roads\.kerb\.straight_(bw|pink)_5m$/.test(id)) return 3;
   if (/^handmade_p5w21\.paving\.asphalt_short_[57]m\./.test(id)) return 4;
+  if (/^handmade_p5w21\.paving\.sidewalk_paver_10m\./.test(id)) return 5;
   return 0;
 }
 

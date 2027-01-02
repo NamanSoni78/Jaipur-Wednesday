@@ -159,6 +159,12 @@ function corridors(options) {
   // Street entries measured after lot fitting. Capture just "outside"
   // against older engines. KITS=1 also exercises G, R and the return view.
   const colonies = process.env.COLONIES ? {
+    ...(process.env.INSETS ? {
+      indrapuri_north:[1350.04,-2012.65,82.3,"salon","c13_4/5"],
+      valley_row:[1296.62,-2724.65,-4.1,"bedroom","c13_3/187"],
+      corner_study:[1586.69,2375.5,171.5,"study","c13_15/609"],
+      east_study:[3002.55,-135.09,66.9,"study","c17_9/297"],
+    } : {}),
     ...(process.env.COURTYARDS ? {
       storefront:[1224.609,2054.105,-8.245,"salon","c13_15/176"],
       jamwa_study:[3825.759,2179.616,75.59,"study","c19_15/52"],

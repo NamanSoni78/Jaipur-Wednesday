@@ -172,7 +172,7 @@ export function survey(original = false, { inspect, paired = true } = {}) {
       )
         continue;
       if (Math.abs(y - grade(x, z)) <= 0.55)
-        clues.push({ x, z, c, s, ordinal: ordinal ? +ordinal[1] : undefined });
+        clues.push({ x, z, c, s, mark, ordinal: ordinal ? +ordinal[1] : undefined });
     }
     const tile = { i, j, key, zone, x0, z0, rd, spans: [], fringe: [], blockers: [], overlays: [], clues };
     if (deck) tile.divided = dividedLanes(deck.sections).pavement;
@@ -183,6 +183,18 @@ export function survey(original = false, { inspect, paired = true } = {}) {
       if (Math.min(x - x0, z - z0, 400 + x0 - x, 400 + z0 - z) < 0.5 * (w + d) + 65)
         tile.fringe.push(x, z, c, s, w, d);
     }
+    // A sidewalk can be the sole lateral witness for a highway mark.
+    // Retain it even when a different lane runs underneath the sidewalk.
+    const anchors = [];
+    for (const { groups } of chunk.layers)
+      for (const group of groups) {
+        if (group.recipeId !== "roads.mark.center_white_dash_5m") continue;
+        const m = group.matrices;
+        for (let k = 0; k < m.length; k += 16) {
+          const len = Math.hypot(m[k], m[k + 2]);
+          if (len > 0) anchors.push({ x: m[k + 12], z: m[k + 14], c: m[k] / len, s: -m[k + 2] / len });
+        }
+      }
     const marker = markedRoads(chunk, grade, true, avenues[key]);
     for (const layer of (marker?.visual ?? chunk).layers)
       for (const g of layer.groups) {
@@ -209,6 +221,16 @@ export function survey(original = false, { inspect, paired = true } = {}) {
           const kind = surfaceKind(r.id);
           const src = g.sources?.[k / 16] ?? 0;
           if (
+            kind === 5 &&
+            anchors.some(
+              (a) =>
+                Math.abs(a.c * c + a.s * s) > 0.979 &&
+                Math.abs((x - a.x) * a.s + (z - a.z) * a.c) < 11.1 &&
+                Math.abs(Math.abs((x - a.x) * a.c - (z - a.z) * a.s) - 8.45) < 0.7,
+            )
+          )
+            continue;
+          if (
             kind &&
             (!src || src > 0x80000000) &&
             !protectedPads.has(surfaceKey(x, z, kind)) &&
@@ -223,7 +245,7 @@ export function survey(original = false, { inspect, paired = true } = {}) {
               d: (r.bbox[2] * sz) / 2,
               kind,
               id: surfaceKey(x, z, kind),
-              streetWalk: kind === 1 && walks.has(surfaceKey(x, z, 1)),
+              streetWalk: kind === 5 || (kind === 1 && walks.has(surfaceKey(x, z, 1))),
             });
           const f = footprint(r, m, k);
           if (f && f.w >= 1 && f.d >= 1 && !r.id.includes("viaduct_pier")) tile.blockers.push(f);

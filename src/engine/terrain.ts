@@ -361,6 +361,24 @@ export class TerrainSystem {
           float floorGlow=smoothstep(-.12,.24,glass.y);
           pane*=mix(.28,1.18,floorGlow)*(.82+.28*room)*(1.-.7*uNight.x);
           pane+=vec3(.09,.115,.14)*pow(1.-clamp(dot(eye,facing),0.,1.),3.)*(1.-uNight.x);
+          // Project the window onto a recessed wall behind the sash.
+          // Keep all three planes on the facade. No interior meshes are
+          // submitted to the outdoor renderer, even at street distance.
+          if(home && aa<.075){
+            vec2 back=glass-ray*(.28+.16*room);
+            float bevel=max(abs(back.x)-.29,abs(back.y)-.32);
+            float recess=1.-smoothstep(-.025,.025,bevel);
+            float jambShade=.4+.6*smoothstep(-.04,.19,.34-abs(back.x));
+            float hem=.13+.046*room+.021*back.y;
+            float curtain=smoothstep(hem-aa,hem+aa,abs(back.x));
+            float folds=.68+.29*cos(83.*back.x+room*11.)*(1.-smoothstep(.009,.039,aa));
+            vec3 fabric=mix(vec3(.181,.101,.07),vec3(.175,.211,.185),lime);
+            vec3 wall=mix(vec3(.084,.049,.034),vec3(.025,.029,.038),recess);
+            wall=mix(wall,fabric*folds,curtain*recess)*jambShade;
+            float clear=smoothstep(.12,.94,dot(eye,facing))*(1.-smoothstep(.034,.075,aa));
+            pane=mix(pane,wall*(1.-.8*uNight.x)+pane*.22,clear*.83);
+            grille=1.-.67*curtain*recess;
+          }else grille=1.;
           diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.026,.013),pane,inside*lattice),opening);
           // Patterned lower shutters and projecting lintel shadows.
           // Leave the crown open to reflect the sky above each screen.
@@ -377,7 +395,7 @@ export class TerrainSystem {
           float knob=length(vec2(abs(glass.x)-.029,glass.y+.128));
           wood=mix(wood,vec3(.98,.61,.19),1.-smoothstep(.005,.009+aa,knob));
           diffuseColor.rgb=mix(diffuseColor.rgb,wood,opening*inside*closed);
-          grille=inside*lattice*(1.-closed);
+          grille*=inside*lattice*(1.-closed);
           }
           if(!solidPanel && !entryBay){
             float lip=fract(bay.y)-.202;

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { lotFrame, contains, doorwayAxis, inscribe } from "./house-fit.mjs";
+import { lotFrame, contains, doorwayAxis, inscribe, insetHome } from "./house-fit.mjs";
 import { survey } from "./pavement-survey.mjs";
 import { recipes, hf } from "./map-input.mjs";
 import { lotIndex } from "./overlap-audit.mjs";
@@ -21,7 +21,21 @@ const protectedId =
 function kits(chunk, zone, candidates, placements) {
   if (!supported.test(zone)) return;
   const { i, j, b } = JSON.parse(gunzipSync(readFileSync("public/world/chunks/" + chunk.key + ".json.gz")));
-  const homes = new Set();
+  const homes = new Set(),
+    frontages = new Set();
+  for (const p of placements) {
+    if (!/^b\d+$/.test(p.src) || !wallPanel.test(p.ref)) continue;
+    const reason = p.why ?? "";
+    if (
+      /facade rebuilding plot|storey .*primary ground|masonry wall of 4-wall enclosed|footprint b\d+.*matching local facade rhythm|floor .*perimeter wall .*4-wall/i.test(
+        reason,
+      ) &&
+      !/compound|gatehouse|boundary|garden|school|temple|mosque|fort |retaining|palace|hospital|commercial|shop|workshop|kiosk|hotel/i.test(
+        reason,
+      )
+    )
+      frontages.add(Number(p.src.slice(1)));
+  }
   if (zone === "z05" || zone === "z07" || zone === "z09" || zone === "z15")
     for (const p of placements) {
       if (!/^b\d+$/.test(p.src) || !wallPanel.test(p.ref)) continue;
@@ -68,6 +82,7 @@ function kits(chunk, zone, candidates, placements) {
     if (!parts.some((p) => wallPanel.test(p.id))) continue;
     if ((zone === "z09" || zone === "z15") && !homes.has(id)) continue;
     candidates.push({
+      frontage: frontages.has(id) && b[id].h >= 340 && b[id].f >= 2,
       single: homes.has(id) && b[id].h >= 340,
       zone,
       key: chunk.key,
@@ -120,8 +135,18 @@ export function compileHouses({ tiles, candidates, props, lots, water, entrances
     ({ zone, parts }) => supported.test(zone) && parts.some((p) => wallPanel.test(p.id)),
   );
   eligible.sort((a, b) => a.key.localeCompare(b.key, "en") || a.id - b.id);
-  for (const { key, id, parts, b, x0, z0, zone, single } of eligible) {
+  const queue = [...eligible];
+  let inset = 0,
+    facades = 0;
+  // Reserve all previously accepted shells, projections and approaches
+  // before testing any secondary candidate, including across tile seams.
+  for (const candidate of queue) {
+    const { key, id, parts, b, x0, z0, zone, single, frontage, second } = candidate;
     const walls = parts.filter((p) => wallPanel.test(p.id));
+    if (!second && walls.length === 1 && frontage && !single) {
+      queue.push({ ...candidate, single: true, second: true });
+      continue;
+    }
     if (
       (walls.length < 2 && !single) ||
       parts.some(
@@ -162,7 +187,7 @@ export function compileHouses({ tiles, candidates, props, lots, water, entrances
       fz,
       attempts = 0;
     const roof = parts.filter((p) => p.id.startsWith("rooftop."));
-    const r = inscribe(facing, anchor, obstacles, (box) => {
+    const accept = (box) => {
       attempts++;
       const { x, z, c, s, w, d } = box;
       fx = x + s * d;
@@ -179,7 +204,14 @@ export function compileHouses({ tiles, candidates, props, lots, water, entrances
           if (max - min > 1.45 || max - floor > 0.54) return false;
         }
       return true;
-    });
+    };
+    const r =
+      (!second || (frontage && walls.length === 1) ? inscribe(facing, anchor, obstacles, accept) : undefined) ??
+      (second ? insetHome(facing, anchor, obstacles, accept) : undefined);
+    if (!r && !second) {
+      queue.push({ ...candidate, second: true });
+      continue;
+    }
     if (!r) {
       refused(attempts ? "slope" : "noClearance");
       continue;
@@ -228,6 +260,10 @@ export function compileHouses({ tiles, candidates, props, lots, water, entrances
       flags,
     ];
     const record = { ...r, row, zone, key, source, poly: site.poly, parts, front, ledge };
+    if (second) {
+      inset++;
+      if (frontage && walls.length === 1) facades++;
+    }
     chosen.push(record);
     const list = blocks.get(local(r.x, r.z)) ?? [];
     list.push(r);
@@ -256,6 +292,8 @@ export function compileHouses({ tiles, candidates, props, lots, water, entrances
   const sum = (k) => Object.values(counts).reduce((n, v) => n + v[k], 0);
   const report = {
     surveyed: eligible.length,
+    inset,
+    facades,
     tiles: Object.keys(output).length,
     fitted: chosen.length,
     panels: sum("panels"),
