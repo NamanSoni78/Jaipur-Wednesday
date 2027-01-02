@@ -11,6 +11,7 @@ import * as THREE from "three";
 
 export interface FreeCamOptions {
   onLockChange?: (locked: boolean) => void;
+  suspended?: () => boolean;
   onSpeedChange?: (speed: number) => void;
 }
 
@@ -65,6 +66,7 @@ export function createFreeCam(
     // never swallow keys while an overlay input could have focus
     const target = ev.target as HTMLElement | null;
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+    if (opts.suspended?.()) return;
     keys.add(ev.code);
     if (locked && (ev.code === "Space" || ev.code.startsWith("Arrow"))) ev.preventDefault();
   };
@@ -73,7 +75,7 @@ export function createFreeCam(
   };
 
   const onMouseMove = (ev: MouseEvent) => {
-    if (!locked) return;
+    if (!locked || opts.suspended?.()) return;
     yaw -= ev.movementX * SENSITIVITY;
     pitch -= ev.movementY * SENSITIVITY;
     if (pitch > PITCH_LIMIT) pitch = PITCH_LIMIT;
@@ -94,7 +96,7 @@ export function createFreeCam(
   };
 
   const onWheel = (ev: WheelEvent) => {
-    if (!locked) return;
+    if (!locked || opts.suspended?.()) return;
     baseSpeed = THREE.MathUtils.clamp(
       baseSpeed * Math.exp(-ev.deltaY * 0.0011),
       MIN_SPEED,

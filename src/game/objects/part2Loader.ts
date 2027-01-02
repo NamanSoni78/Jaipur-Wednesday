@@ -1,3 +1,13 @@
+import { seatArchFaces } from "./archFaces";
+import { faceGantry, fascia, gantry } from "./citySigns";
+import avenuePlan from "../../engine/avenuePlan.json";
+import { setbackFixtures, type AvenuePlan } from "../../engine/markedRoads";
+import { streetLod } from "./streetLod";
+import { addStreetPorch, markStreetPanel } from "./streetPorch";
+import { streetDoors, type StreetProfiles, type StreetTurn } from "./streetDoors";
+import profiles from "./streetProfiles.json";
+import turns from "./streetTurns.json";
+import { fitThresholds } from "./thresholds";
 /**
  * part2Loader.ts — Part-2 handmade-world runtime (PART2-WORLD-SPEC §9, W31 v3 Scale Architecture).
  *
@@ -18,12 +28,33 @@
 
 import * as THREE from "three";
 import { objectLibrary } from "./library";
-import type { Lod } from "./interpreter";
+import { lodParts, type Lod } from "./interpreter";
+import { compactShell, stripBuriedFaces, stripMixedShell } from "./shellFaces";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
+import { carriagewayLinks } from "../../engine/roadJoints";
+import { finishElevations } from "./elevations";
+import { roadMargin } from "./roadBounds";
+import { refineCityBatch } from "./cityBatch";
+import { seatEntrances } from "./entrances";
+import { applyLayout } from "./lotLayout";
+import lotFit from "./lotFit.json";
+import { fitTerraces } from "./terraces";
+import { alignFrontages } from "./frontage";
+import { parallelLanes } from "./parallelLanes";
+import { fitRoadWidths, type RoadWidthPlan } from "./roadWidths";
+import roadWidthPlan from "./streetWidths.json";
+import vergePlan from "./streetVerge.json";
+import { fitVerges, type VergeFit } from "./vergeFit";
+import deckPlans from "../../engine/deckPlans.json";
+import { sharedDeck, type DeckPlan } from "./sharedDeck";
+import { clearRoadSurface } from "./streetSurface";
+import walkways from "../../engine/walkways.json";
+import overlays from "./streetOverlays.json";
+import { fitServiceEnds } from "./serviceEnds";
 import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
-import { roadGrid } from "./roadGrid";
+import { retireTarDecals, roadGrid } from "./roadGrid";
 import { sourceGeometry, SourceCatalog } from "./sourceCity";
 import { Part2TextureArray, type Part2Bucket } from "./part2Atlas";
 import {
@@ -140,6 +171,8 @@ export type Part2LightStratum = "street" | "shop_interior" | "bazaar_festive" | 
 
 /** World-space light emitter extracted from Ring-1 Part-2 placements. */
 export interface Part2LightEmitter {
+  armX?: number;
+  armZ?: number;
   x: number;
   y: number;
   z: number;
@@ -560,6 +593,8 @@ interface ActiveBucketGroup {
 
 /** Stateful incremental BatchedMesh builder so dense layers never exceed 5 ms */
 interface ActiveBucketBuild {
+  roadMargins?: number[];
+  roadRadius?: number;
   layer: Part2LayerKey;
   quadrant: number;
   bucket: Part2Bucket;
@@ -716,6 +751,7 @@ export class Part2Loader {
     initialQuality?: Partial<Part2QualityConfig>,
     private readonly packed?: PackedCity,
     private readonly terrain?: TerrainSystem,
+    private readonly visibility = packed?.visibility,
   ) {
     this.layerVisible = layerVisible;
     if (initialQuality) {
@@ -868,12 +904,12 @@ export class Part2Loader {
       if (!entry || entry.baked.layers.length === 0) return false;
       if (this.disposed || !parent.parent) return false;
 
-      this.terrain?.populate(parent, entry.baked, entry.recipes, this.layerVisible("buildings"));
+      const city = this.terrain?.populate(parent, entry.baked, entry.recipes, this.layerVisible("buildings")) ?? entry.baked;
       const terrain = this.terrain;
       const visual = terrain && ring === 1
-        ? joinRoadSpans(entry.baked, entry.recipes, (x,z) => terrain.field.heightAt(x,z))
-        : entry.baked;
-      const baked = this.packed?.visibility ? residentGroups(visual, minimum) : visual;
+        ? joinRoadSpans(city, entry.recipes, (x,z) => terrain.field.heightAt(x,z))
+        : city;
+      const baked = this.visibility ? residentGroups(visual, minimum) : visual;
       const lod = this.lodForRing(ring);
       let recipes = entry.recipes;
       let delivered = new Map<string, Buckets>();
@@ -1090,7 +1126,15 @@ export class Part2Loader {
                 // Every LOD shares the BatchedMesh vertex layout.
                 for (const level of geo.lower) if (level) {
                   for (const g of Object.values(level)) if (g && !g.hasAttribute("aPane")) {
+                    const profile = (profiles as StreetProfiles)[recipe.id];
+                    if (g === level.opaque) {
+                      seatArchFaces(g, recipe.id);
+                      const address = this.atlas.styles.register(recipe);
+                      finishElevations(g, recipe, address);
+                      addStreetPorch(g, address, profile, recipe.id);
+                    }
                     this.atlas.styles.preparePanes(g);
+                    if (g === level.opaque) markStreetPanel(g, profile);
                   }
                 }
               }
@@ -1304,7 +1348,13 @@ export class Part2Loader {
     const bm = new THREE.BatchedMesh(maxInstances, maxVerts, maxIndices, mat);
     const qTag = layerData.quadrant >= 0 ? `:q${layerData.quadrant}` : "";
     bm.name = `p2:${job.key}:${layerData.layer}${qTag}:${bucket}:r${job.ring}`;
+    const refine = !!this.visibility;
+    const roadMargins: number[] | undefined =
+      refine && this.terrain && layerData.layer === "roads" && bucket === "opaque" ? [] : undefined;
     bm.perObjectFrustumCulled = !this.packed?.visibility;
+    // Grade displacement is baked into a separate radius per recipe.
+    // Only the opaque street material bends onto the terrain.
+    if (refine) refineCityBatch(bm, roadMargins ?? .39, this.terrain?.hidden);
     bm.sortObjects = false;
     bm.frustumCulled = true;
 
@@ -1316,7 +1366,11 @@ export class Part2Loader {
       groups,
       groupIdx: 0,
       instIdx: 0,
-      spheres: this.packed?.visibility ? new Float32Array(maxInstances * 5) : undefined,
+      roadMargins,
+      spheres:
+        (refine && layerData.layer !== "roads") || this.packed?.visibility
+          ? new Float32Array(maxInstances * 5)
+          : undefined,
       lodIds: groups.some((g) => g.mid || g.far) ? new Uint16Array(maxInstances * 3) : undefined,
       retainedTexIds: [],
       sphere: layerData.sphere,
@@ -1362,6 +1416,23 @@ export class Part2Loader {
           ab.lodIds[k + 1] = ag.midId;
           ab.lodIds[k + 2] = ag.farId;
         }
+        let displacement = 0;
+        if (ab.roadMargins && this.terrain && ag.geoEntry.recipeId.startsWith("roads.seg.")) {
+          const pad = roadMargin(
+            this.terrain.heights.image.data, _job.ring === 1 ? 1 : 2, _tmpMat4.elements, ag.geoEntry.bbox,
+          );
+          const m = _tmpMat4.elements;
+          if (Number.isFinite(pad)) displacement = pad * Math.max(Math.hypot(m[0], m[2]), Math.abs(m[5]), Math.hypot(m[8], m[10]));
+          if (!ab.spheres) {
+            // Keep the outer layer test conservative too. Source layer
+            // spheres already enclose each ungraded slab.
+            ab.roadRadius = Math.max(ab.roadRadius ?? 0, displacement);
+          }
+          const margins = ab.roadMargins;
+          margins[ag.geoId] = Math.max(pad, margins[ag.geoId] ?? 0);
+          if (ag.mid) margins[ag.midId] = Math.max(pad, margins[ag.midId] ?? 0);
+          if (ag.far) margins[ag.farId] = Math.max(pad, margins[ag.farId] ?? 0);
+        }
         if (ab.spheres) {
           const m = _tmpMat4.elements;
           const box = ag.geoEntry.bbox;
@@ -1373,7 +1444,7 @@ export class Part2Loader {
           ab.spheres[k] = m[12];
           ab.spheres[k + 1] = m[13] + h * 0.5;
           ab.spheres[k + 2] = m[14];
-          ab.spheres[k + 3] = r + 1;
+          ab.spheres[k + 3] = r + Math.max(1, displacement);
           ab.spheres[k + 4] = Math.max(95, r * 190);
         }
         const ci = srcIdx * 3;
@@ -1397,7 +1468,7 @@ export class Part2Loader {
   private finalizeBucketBuild(job: PendingUpload, ab: ActiveBucketBuild): THREE.BatchedMesh {
     const bm = ab.bm;
     const [sx, sy, sz, sr] = ab.sphere;
-    const sphere = new THREE.Sphere(new THREE.Vector3(sx, sy, sz), sr);
+    const sphere = new THREE.Sphere(new THREE.Vector3(sx, sy, sz), sr + (ab.roadRadius ?? 0));
     if (ab.spheres) {
       const v = ab.spheres;
       let x0 = Infinity,
@@ -1423,7 +1494,7 @@ export class Part2Loader {
 
     bm.userData.layer = ab.layer;
     bm.userData.part2 = true;
-    if (ab.spheres) this.packed?.visibility?.add(bm, ab.spheres, ab.lodIds);
+    if (ab.spheres) this.visibility?.add(bm, ab.spheres, ab.lodIds);
     bm.userData.part2TexIds = ab.retainedTexIds;
 
     if (ab.bucket === "cutout") {
@@ -1444,7 +1515,7 @@ export class Part2Loader {
     for (const child of group.children) {
       if (!child.userData?.part2) continue;
       this.debug.activeBatchedMeshes = Math.max(0, this.debug.activeBatchedMeshes - 1);
-      this.packed?.visibility?.remove(child as THREE.BatchedMesh);
+      this.visibility?.remove(child as THREE.BatchedMesh);
       const texIds = child.userData.part2TexIds as string[] | undefined;
       if (texIds) {
         for (const tid of texIds) this.atlas.releaseLayer(tid);
@@ -1586,8 +1657,34 @@ export class Part2Loader {
     let sum = 0;
     for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
     this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
+    const field = this.terrain?.field;
+    if (field) parallelLanes(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
+    if (field) alignFrontages(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z), carriagewayLinks);
+    if (field) fitTerraces(baked, recipes, (x, z) => field.groundMeshHeightAt(x, z));
+    if (field) applyLayout(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z), lotFit);
+    if (field) fitServiceEnds(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
+    if (field) seatEntrances(baked, recipes, (x,z)=>field.groundMeshHeightAt(x,z));
+    if (field) {
+      const grade = (x: number, z: number) => field.groundMeshHeightAt(x, z);
+      const avenue = (avenuePlan as unknown as Record<string,AvenuePlan>)[baked.key];
+      if (avenue) setbackFixtures(baked,avenue,grade);
+      baked.entries = fitThresholds(baked, recipes, grade);
+      streetDoors(baked, profiles as StreetProfiles, (turns as unknown as Record<string, StreetTurn[]>)[baked.key], grade, baked.entries);
+    }
+    // Survey after the lot and doorway solvers. This pass only narrows
+    // an existing footprint and never moves a neighbouring building.
+    if (field) {
+      const grade = (x: number, z: number) => field.groundMeshHeightAt(x,z);
+      fitRoadWidths(baked, recipes, (roadWidthPlan as RoadWidthPlan)[baked.key], grade);
+      const deck=(deckPlans as Record<string,DeckPlan>)[baked.key];
+      if(deck)baked.divided=sharedDeck(baked,deck,grade);
+      const cuts=(overlays as Record<string, number[]>)[baked.key];
+      const walks=(walkways as Record<string,{pads:number[]}>)[baked.key];
+      clearRoadSurface(baked, walks ? [...(cuts??[]),...walks.pads] : cuts, grade);
+      fitVerges(baked,(vergePlan as Record<string,VergeFit>)[baked.key],grade);
+    }
     const emitters = this.extractChunkLights(baked, recipes);
-    const entry = { baked: this.packed?.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
+    const entry = { baked: this.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);
     if (this.bakedCache.size > PLACEMENT_CACHE_MAX) {
       const oldest = this.bakedCache.keys().next().value;
@@ -1616,15 +1713,66 @@ export class Part2Loader {
     const base = this.atlas.styles.register(recipe);
     if (!packed && !("parts" in recipe)) throw Error("Missing geometry " + recipe.id);
     const buckets = packed ?? sourceGeometry(recipe as PlaceableRecipe, lod, base);
+    if (buckets.opaque) seatArchFaces(buckets.opaque, recipe.id);
+    if(recipe.id===gantry || fascia.test(recipe.id)) this.atlas.ensureStreetSigns();
+    const sign=recipe.id===gantry && buckets.opaque && faceGantry(buckets.opaque,base);
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
-      roadGrid(buckets.opaque, lod);
+      retireTarDecals(recipe, base, buckets);
+      roadGrid(buckets.opaque, lod, recipe.id === "roads.seg.2l_7m_10m_dashed");
+    }
+    // Some catalog LODs replace a complete shophouse with a single blank
+    // box. Keep the ring-selected shell and every opening. Reduce only
+    // sealed faces, before the elevation pass adds free-standing shades.
+    const shell = recipe.tags?.includes("building") ||
+      /\.(building|bldg|house|shophouse|apartment|bazaar|residential)\./.test(recipe.id);
+    const profile = (profiles as StreetProfiles)[recipe.id];
+    const movable = profile?.pier || profile?.rails;
+    const stripped = shell && buckets.opaque && (
+      (!packed && !movable && "parts" in recipe && stripBuriedFaces(buckets.opaque, lodParts(recipe, lod))) ||
+      (profile?.base && stripMixedShell(buckets.opaque, [
+        ...(profile.rails ?? []), ...(profile.pier ? [profile.pier] : []),
+      ]))
+    );
+    let rails: Set<number> | undefined;
+    if (buckets.opaque) {
+      finishElevations(buckets.opaque, recipe, base);
+      rails = addStreetPorch(buckets.opaque, base, profile, recipe.id);
     }
     for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
+    if (buckets.opaque) markStreetPanel(buckets.opaque, profile);
+    if ((sign || stripped) && buckets.opaque) compactShell(buckets.opaque);
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
       ? []
       : [...new Set(recipe.materials.flatMap((m) => (m.tex ? [m.tex] : [])))];
-    const entry = { key, recipeId: recipe.id, lod, buckets, texIds, bbox: recipe.bbox ?? [1, 1, 1] };
+    const entry: CachedRecipeGeo = { key, recipeId: recipe.id, lod, buckets, texIds, bbox: recipe.bbox ?? [1, 1, 1] };
+    if (!packed && this.visibility && lod === 0 && profile?.base && "parts" in recipe && buckets.opaque) {
+      const mid = streetLod(buckets.opaque, recipe, base, rails);
+      if (mid) {
+        compactShell(mid);
+        entry.lower = [{ opaque: mid }, undefined];
+      }
+    }
+    // Source delivery used to pin every object in a 400 m tile to the
+    // nearest ring's detail. Reuse authored steps in the same batch.
+    if (!packed && !entry.lower && !shell && this.visibility && "parts" in recipe && lod < 2 &&
+        recipe.category !== "roads" && !pavilion.test(recipe.id) && !palaceBay.test(recipe.id) &&
+        !recipe.tags?.includes("landmark") && !/^handmade_z18\.rail\./.test(recipe.id) &&
+        BUCKETS.some(b => (buckets[b]?.index?.count ?? 0) > 126)) {
+      const lower = (level: Lod) => {
+        const result = sourceGeometry(recipe, level, base);
+        if (result.opaque) {
+          seatArchFaces(result.opaque, recipe.id);
+          if(recipe.id===gantry && faceGantry(result.opaque,base))compactShell(result.opaque);
+          finishElevations(result.opaque, recipe, base);
+        }
+        for (const geo of Object.values(result)) if (geo) this.atlas.styles.preparePanes(geo);
+        return result;
+      };
+      const mid = lod === 0 && recipe.lod1?.length && !columnDome.test(recipe.id) ? lower(1) : undefined;
+      const far = recipe.lod2?.length ? lower(2) : undefined;
+      entry.lower = columnDome.test(recipe.id) ? [far, undefined] : [mid, far];
+    }
     this.geoCache.set(key, entry);
     this.evictGeoCacheIfNeeded();
     return entry;
@@ -1653,10 +1801,10 @@ export class Part2Loader {
       this.debug.wasmTotalMs = packed.totalWasmMs;
       this.debug.workerPagesMb = packed.pageBytes / 1048576;
       this.debug.workerQueue = packed.queueDepth;
-      this.debug.cullMs = packed.visibility?.lastMs ?? 0;
-      this.debug.visibleInstances = packed.visibility?.visible ?? 0;
-      this.debug.totalInstances = packed.visibility?.count ?? 0;
     }
+    this.debug.cullMs = this.visibility?.lastMs ?? 0;
+    this.debug.visibleInstances = this.visibility?.visible ?? 0;
+    this.debug.totalInstances = this.visibility?.count ?? 0;
     const st = this.atlas.stats();
     this.debug.texAtlasLayers = st.usedLayers;
     this.debug.texAtlasLoaded = st.loadedLayers;
@@ -1681,6 +1829,8 @@ export class Part2Loader {
           const wy = m[j + 13] + oy * m[j + 5];
           const wz = m[j + 14] + ox * m[j + 2] + oz * m[j + 10];
           raw.push({
+            armX: wx - m[j + 12],
+            armZ: wz - m[j + 14],
             x: wx,
             y: wy,
             z: wz,
@@ -1717,6 +1867,7 @@ export class Part2Loader {
     this.atlas.dispose();
     this.bakePool?.dispose();
     this.source.dispose();
+    if (this.visibility !== this.packed?.visibility) this.visibility?.dispose();
     this.packed?.dispose();
   }
 }

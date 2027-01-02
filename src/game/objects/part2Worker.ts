@@ -51,6 +51,9 @@ export interface BakedLayerChunk {
 }
 
 export interface BakedChunkResult {
+  divided?: boolean;
+  entries?: import("./thresholds").Entrance[];
+  terraces?: Map<number, import("../../engine/masonry").Backing[]>;
   key: string;
   totalPlacements: number;
   bakeMs: number;

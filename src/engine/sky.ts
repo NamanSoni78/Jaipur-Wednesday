@@ -2197,8 +2197,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
   function setKeyRadiance(totalIntensity: number) {
     sunNear.color.copy(sun.color);
     if (sunNear.castShadow && sun.castShadow) {
-      sun.intensity = totalIntensity * 0.54;
-      sunNear.intensity = totalIntensity * 0.46;
+      sun.intensity = totalIntensity * 0.78;
+      sunNear.intensity = totalIntensity * 0.22;
     } else {
       sun.intensity = totalIntensity;
       sunNear.intensity = 0;
@@ -2216,7 +2216,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
     sun.shadow.camera.bottom = -currentBoxHalfM;
     sun.shadow.bias = size <= 1024 ? -0.00038 : size >= 4096 ? -0.00014 : -0.00024;
     sun.shadow.normalBias = size <= 1024 ? 0.052 : size >= 4096 ? 0.018 : 0.032;
-    sun.shadow.radius = size <= 1024 ? 1.5 : size >= 4096 ? 2.2 : 1.9;
+    sun.shadow.radius = size <= 1024 ? 1.25 : size >= 4096 ? 1.8 : 1.35;
     sun.shadow.camera.updateProjectionMatrix();
     if (sun.shadow.mapSize.x !== farSize || sun.shadow.mapSize.y !== farSize) {
       sun.shadow.mapSize.set(farSize, farSize);

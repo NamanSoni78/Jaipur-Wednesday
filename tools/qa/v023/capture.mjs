@@ -151,8 +151,13 @@ let skipped = 0;
 let errorsTotal = 0;
 const summaryRows = [];
 
+// Optional visit sequence. All input passes through ordinary controller
+// bindings. Stop the walk on the far side of the sliding door.
+const kitchenKeys={kitchen:"k", worktop:"t",cupboard:"b",breakfast:"r",rise:"r",
+  basin:"u",tap:"c",dry:"c",restore:"bt",passage:"k",latched:"e",reveal:"e",walkKitchen:"",backKitchen:"k"};
 async function runJob(job) {
-  const pending = FORCE
+  const planVisit=!!job.homePlan || ["salon","study","bedroom"].includes(job.location);
+  const pending = FORCE || planVisit || job.location === "home"
     ? job.shots
     : job.shots.filter(
         (s) => !existsSync(join(OUT, s.name + ".png")) || !existsSync(join(OUT, s.name + ".json")),
@@ -177,6 +182,27 @@ async function runJob(job) {
   });
 
   try {
+    if (env.DRAW_PROFILE) await page.addInitScript(() => {
+      // Opt-in diagnostics only. Keep the normal measured path untouched.
+      // Three publishes renderers through the same hook as its devtools.
+      window.__qaCalls = [];
+      window.__THREE_DEVTOOLS__ = new EventTarget();
+      window.__THREE_DEVTOOLS__.addEventListener("observe", ({detail:renderer}) => {
+        if(!renderer.isWebGLRenderer)return;
+        const submit=renderer.renderBufferDirect;
+        renderer.renderBufferDirect=function(...args){
+          const {render}=this.info;
+          const before=render.calls,tri=render.triangles;
+          const result=submit.apply(this,args);
+          const mesh=args[4];
+          if(render.calls>before)window.__qaCalls.push([
+            mesh.parent?.name,mesh.name,mesh.userData.layer,mesh.material?.name,
+            render.calls-before,render.triangles-tri,mesh.id
+          ]);
+          return result;
+        };
+      });
+    });
     await page.addInitScript(() => {
       let seed = 0x4a575022;
       Math.random = () => {
@@ -219,6 +245,7 @@ async function runJob(job) {
       doy: "46",
       lunar: "0.41",
     });
+    if (process.env.NO_OCCLUSION) qs.set("occlusion","0");
     console.log(`[group] ${job.location} (${job.preset}) -> ${pending.length} shots`);
     await page.goto(`${BASE}/?${qs.toString()}`, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.addStyleTag({
@@ -268,6 +295,7 @@ async function runJob(job) {
       throw Error("Streaming timeout " + lastSig);
     }
 
+    if (env.PROBE_HOMES) console.log("HOUSES",JSON.stringify(await page.evaluate(()=>window.__jwSky.houseProbes())));
     let lastSlot = null;
     for (const shot of pending) {
       const slotChanged = shot.slot !== lastSlot;
@@ -289,8 +317,70 @@ async function runJob(job) {
         if (!hasInstantEnv) await page.waitForTimeout(2200);
         lastSlot = shot.slot;
       }
+      if(planVisit){
+        if(shot===pending[0]){
+          await page.mouse.click(640,400);
+          await page.waitForFunction(()=>!!document.pointerLockElement,null,{polling:100,timeout:5000});
+        }
+        if(env.KITCHEN && Object.hasOwn(kitchenKeys,shot.pose)) {
+          for (const key of kitchenKeys[shot.pose])await page.keyboard.press(key);
+          if(["cupboard","restore","latched","reveal"].includes(shot.pose))await tick(page,40);
+          if(shot.pose==="walkKitchen"){
+            await page.keyboard.down("w");
+            try {
+              for(let i=0;i<18;i++) {
+                await tick(page,6);
+                if(await page.evaluate(()=>window.__jwSky.getState().house.position[0]>4.02))break;
+              }
+            } finally { await page.keyboard.up("w"); }
+          }
+        }
+        if(["inside","return"].includes(shot.pose))await page.keyboard.press("g");
+        if(["reading","unlit","bedside","bedsideOff"].includes(shot.pose))await page.keyboard.press("t");
+        if(["seat","stand"].includes(shot.pose))await page.keyboard.press("r");
+        if (["drawn","opened"].includes(shot.pose)) {
+          await page.keyboard.press("c");
+          await tick(page,30);
+        }
+      }
+      if (job.location === "home") {
+        if (shot.pose === "outside") {
+          await page.mouse.click(640,400);
+          await page.waitForFunction(()=>!!document.pointerLockElement,null,{polling:100,timeout:5000});
+        }
+        const key = {inside:"g",shut:"b",dark:"l",return:"g",again:"g"}[shot.pose];
+        if (key) await page.keyboard.press(key);
+        if (shot.pose==="walk") {
+          await page.keyboard.press("b");
+          await page.keyboard.down("d");
+          await tick(page,10);
+          await page.keyboard.up("d");
+        }
+      }
+      // Optional paired diagnostic, before the regular steady-frame sample.
+      // Reapply the same time to force a complete shadow refresh.
+      let refresh;
+      if (env.SHADOW_PAIR && job.location !== "home" && !planVisit) {
+        // The engine queues its successor before rendering. Sample in
+        // the same RAF turn, before another queued frame can overwrite it.
+        refresh = await page.evaluate(t => new Promise(resolve => {
+          window.__qaResume();
+          window.__qaOrigRAF(() => {
+            window.__jwSky.setTime(t);
+            window.__qaOrigRAF(() => {
+              window.__qaPause();
+              resolve(window.__jwSky.getState().submission);
+            });
+          });
+        }), shot.t);
+        if (!(refresh?.shadowDraws > 0)) throw Error("Expected a day shadow refresh");
+      }
       // Bench mode separates the shadow/PMREM refresh from steady frames.
       if (env.BENCH) await tick(page, 2);
+      const probeBefore = env.BENCH
+        ? await page.evaluate(() => window.__jwSky.getState().planar?.renders)
+        : undefined;
+      if (env.DRAW_PROFILE) await page.evaluate(() => { window.__qaCalls = []; });
       const t0 = Date.now();
       const nTicks = TICKS;
       await tick(page, nTicks);
@@ -309,9 +399,10 @@ async function runJob(job) {
       const tele = await page.evaluate(() => ({
         stats: window.__ENGINE_STATS ?? null,
         sky: window.__jwSky?.getState?.() ?? null,
-        part2: window.__PART2_STATS ?? null,
+        part2: window.__PART2_STATS ?? window.__PART2_DEBUG ?? null,
       }));
       if (pageErrors.length) throw Error(pageErrors.join("\n"));
+      if(env.DRAW_PROFILE)console.log("SUBMISSIONS",shot.name,JSON.stringify(await page.evaluate(()=>window.__qaCalls)));
       if (tele.stats.renderScale !== 1) throw Error("Dynamic resolution");
       const canvas = await page.evaluate(() =>
         Array.from(document.querySelectorAll("canvas")).some((c) => c.width === 1280 && c.height === 800),
@@ -319,20 +410,68 @@ async function runJob(job) {
       if (!canvas) throw Error("Wrong canvas resolution");
 
       writeFileSync(join(OUT, shot.name + ".png"), png);
+      if(planVisit){
+        const h=tele.sky?.house;
+        const kitchenShot=!!env.KITCHEN && Object.hasOwn(kitchenKeys,shot.pose);
+        const interior=kitchenShot || ["inside","drawn","opened","reading","unlit","seat","bedside","bedsideOff","stand"].includes(shot.pose);
+        if(kitchenShot){
+          const primary=["passage","latched","reveal","backKitchen"].includes(shot.pose);
+          const k=h?.state?.kitchen;
+          if(h?.room!==(primary?"primary":"kitchen") || !k) throw Error("Wrong side of the pocket door");
+          if(h.slide!==Number(shot.pose!=="latched") ||
+            (primary && (!h.views.primaryDrawn || h.views.kitchenDrawn!==!!h.slide)) ||
+            (!primary && !h.views.kitchenDrawn))throw Error("Room visibility disagrees with doorway");
+          if(k.tap!==(shot.pose==="tap") || k.cabinet!==["cupboard","breakfast","rise","basin","tap","dry"].includes(shot.pose) ||
+            h.cabinet!==Number(k.cabinet) || k.work!==["worktop","cupboard","breakfast","rise","basin","tap","dry"].includes(shot.pose))
+            throw Error("Kitchen fixture did not settle");
+          if(shot.pose==="walkKitchen" && h.position[0]<3.8)throw Error("Did not walk through entrance");
+        }
+        if (["drawn","opened"].includes(shot.pose) &&
+            (h?.state?.curtains!==(shot.pose==="drawn") || h.drape!==Number(h.state.curtains)))
+          throw Error("Curtain motion did not settle");
+        if(["reading","unlit"].includes(shot.pose) && h?.state?.desk!==(shot.pose==="reading")) throw Error("Desk lamp did not switch");
+        if(["bedside","bedsideOff"].includes(shot.pose) && h?.state?.desk!==(shot.pose==="bedside")) throw Error("Bedside lamp did not switch");
+        console.log("room",shot.pose,JSON.stringify(h));
+        if (job.homeKey && shot.pose!=="frontage" && (h?.door!==job.homeKey ||
+            (interior && h.active!==job.homeKey))) throw Error("Wrong street door");
+        if(shot.pose!=="frontage" && (!h?.warm || !!h.active!==interior || !!h.door!==(shot.pose!=="approach") ||
+          (interior && (h.plan!==(job.homePlan ?? job.location) || h.seated!==["seat","bedside","bedsideOff","breakfast"].includes(shot.pose))))) throw Error("Unexpected room or camera state");
+      }
+      if (job.location==="home") {
+        const h=tele.sky?.house;
+        console.log("visit", shot.pose,h);
+        const inside=!["outside","return"].includes(shot.pose);
+        if(!h?.warm || !!h.active!==inside || !h.door ||
+           (inside && (h.state.closed!==["shut","dark","again"].includes(shot.pose) ||
+            h.state.lamp!==["inside","shut"].includes(shot.pose)))) throw Error("Wrong visit state");
+      }
+      const submission = tele.sky?.submission;
       const meta = {
         ...shot,
         rd: RD,
         pr: 1,
         life: tele.sky?.life,
+        house: tele.sky?.house,
         phase: MODE,
         size: [w, h],
         sha256,
         metrics,
         renderMsPerFrame: renderMs,
         warmup: env.BENCH ? 2 : 0,
+        probeRenders: probeBefore === undefined ? undefined : tele.sky.planar.renders - probeBefore,
         ticks: TICKS,
-        drawCalls: tele.stats?.drawCalls ?? null,
-        triangles: tele.stats?.triangles ?? null,
+        drawCalls: submission?.draws ?? tele.stats?.drawCalls ?? null,
+        triangles: submission?.triangles ?? tele.stats?.triangles ?? null,
+        shadowDraws: submission?.shadowDraws,
+        shadowTriangles: submission?.shadowTriangles,
+        refresh,
+        visibility: tele.part2 ? {
+          backend: tele.part2.backend,
+          candidates: submission?.candidates ?? tele.part2.totalInstances,
+          retained: submission?.retained ?? tele.part2.visibleInstances,
+          cullMs: submission?.cullMs ?? tele.part2.cullMs,
+          pending: tele.part2.pendingBuilds,
+        } : null,
         fps: tele.stats?.fps ?? null,
         calibration: tele.sky?.calibration ?? null,
         sunElevationDeg: tele.sky?.sunElevationDeg ?? null,
@@ -366,7 +505,7 @@ async function worker() {
         break;
       } catch (err) {
         console.warn(
-          `  [retry ${attempt}/3] ${jobs[idx].location} (${jobs[idx].preset}): ${String(err).slice(0, 140)}`,
+          `  [retry ${attempt}/3] ${jobs[idx].location} (${jobs[idx].preset}): ${String(err).slice(0, 580)}`,
         );
         if (attempt === 3) throw err;
         await new Promise((r) => setTimeout(r, 2500));

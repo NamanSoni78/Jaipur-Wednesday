@@ -1,3 +1,5 @@
+import { trackShadowWork } from "./shadowWork";
+import { houseVisit } from "./houseVisit";
 /**
  * engine.ts — orchestrator (SPEC-ENGINE §1/§3/§4).
  *
@@ -29,6 +31,7 @@ import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
 import { createFrameMeter } from "./performance";
 import { ResolutionGovernor } from "./resolution";
 import { getDelivery, loadKernel } from "@/wasm/runtime";
+import { BatchVisibility } from "../game/objects/batchVisibility";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
 import { TerrainSystem } from "./terrain";
@@ -300,6 +303,7 @@ export async function createEngine(
   renderer.shadowMap.autoUpdate = false; // W13: throttle shadow redraws to camera/sun/R1 changes
   renderer.shadowMap.needsUpdate = true;
   renderer.info.autoReset = false;
+  const shadowWork = trackShadowWork(renderer);
 
   /* ---------------- GPU adapter string (W16/PERF-A, T2) ----------------
      Surface which adapter the browser actually picked for this context.
@@ -420,8 +424,10 @@ export async function createEngine(
 
   // W33 celestial/atmosphere URL overrides (read directly so GameShell stays untouched)
   let labPitchDeg: number | undefined;
+  let wallCulling = true;
   if (typeof window !== "undefined" && window.location.search) {
     const wq = new URLSearchParams(window.location.search);
+    wallCulling = wq.get("occlusion") !== "0";
     if (wq.has("drs") || labPixelRatio !== undefined) settings.dynamicResolution = wq.get("drs") === "1";
     const wMode = wq.get("weather");
     if (wMode === "clear" || wMode === "monsoon" || wMode === "kite_festival") {
@@ -456,12 +462,17 @@ export async function createEngine(
   const packed = part2Settings.enabled
     ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
     : undefined;
+  // The visibility kernel works on world-space bounds, independently of
+  // whether the recipe catalog came from a delivery pack or JSON.
+  const visibility = packed?.visibility ?? (part2Settings.enabled && delivery.wasm
+    ? await loadKernel().then(k => new BatchVisibility(new k.Visibility())).catch(() => undefined)
+    : undefined);
   // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
   // when public/world/heroes/ has no manifest — chunk-data heroes are the
   // baseline system (scripts/pipeline/06_heroes.py).
   const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes, nightLights.field.phase);
 
-  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers);
+  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers, renderer.extensions.has("WEBGL_multi_draw"));
   const life = new AmbientLife(scene, terrain);
   const streamer = new ChunkStreamer(
     scene,
@@ -491,6 +502,7 @@ export async function createEngine(
         }
       : undefined,
     packed,
+    visibility,
   );
   if (activeTierCfg) {
     streamer.setRingConfig(
@@ -532,7 +544,10 @@ export async function createEngine(
   }
 
   /* ---------------- camera systems ---------------- */
+  const visit = houseVisit(canvas, renderer);
+  const cameraFloor = (x: number, z: number) => terrain.cameraFloor(x,z);
   const freeCam: FreeCamSystem = createFreeCam(canvas, camera, {
+    suspended: () => visit.inside,
     onLockChange: (locked) => bus.emit("lock", locked),
   });
   const teleport: TeleportSystem = createTeleport(camera, heightAt, () => {
@@ -780,6 +795,7 @@ export async function createEngine(
     intro.active = false;
     intro.done = true;
     freeCam.exitLock();
+    visit.exit();
     const ok = teleport.start(x, z, hoverM);
     if (!ok) return;
     if (label) console.info(`[engine] fast travel: ${label}`);
@@ -941,6 +957,20 @@ export async function createEngine(
     elapsed += dt;
     fps = fps * 0.92 + (1000 / rawFrameMs) * 0.08;
 
+    if (visit.inside && !settings.layers.buildings) visit.exit();
+    if (visit.inside) {
+      freeCam.syncFromCamera(camera);
+      shadowWork.draws = shadowWork.triangles = 0;
+      visit.render(dt, camera.aspect, sky.state.nightFactor);
+      frameCount++;
+      if (now - lastStatsT >= 250) {
+        fps = frameCount * 1000 / Math.max(1,now-lastStatsT);
+        frameCount=0;
+        lastStatsT=now;
+        emitStats();
+      }
+      return;
+    }
     // camera control: bench > teleport > intro > freecam
     if (bench.active && readyFired) {
       bench.elapsedS += rawFrameMs / 1000;
@@ -956,7 +986,7 @@ export async function createEngine(
     } else if (intro.active) {
       updateIntro(dt);
     } else {
-      freeCam.update(dt, heightAt);
+      freeCam.update(dt, cameraFloor);
     }
 
     // day cycle: 1 game hour per real minute. W16 (PERF-A): applyTime() is a
@@ -973,6 +1003,8 @@ export async function createEngine(
 
     // streaming + adaptive frame-time-aware geometry upload
     camera.getWorldDirection(tmpDir);
+    visit.approach(freeCam.locked && readyFired && settings.layers.buildings && !intro.active && !bench.active && !teleport.active
+      ? terrain.doorway(camera.position,tmpDir,visit.warm?4:10) : undefined, camera.position);
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads(rawFrameMs);
     // The DOM loading art covers the entire canvas. Spend the initial
@@ -988,7 +1020,7 @@ export async function createEngine(
         !document.hidden && resolution.sample(rawFrameMs)) {
       postfx.setPixelRatio(pixelRatio * resolution.scale);
     }
-    packed?.visibility?.update(camera, settings.lodBias ?? 0);
+    visibility?.update(camera, settings.lodBias ?? 0);
     const heroChanged = heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings);
     if (heroChanged) shadowR1Pending = true;
 
@@ -1052,10 +1084,12 @@ export async function createEngine(
     water.update(elapsed);
 
     // post + render
+    terrain.prepareWalls(camera,wallCulling && settings.layers.buildings);
     terrain.updateContact(camera.position.x,camera.position.z);
     terrain.contact.setLight(sky.state.sunDir,sky.state.nightFactor,sky.state.overcast);
     life.update(camera, dt, sky.state.nightFactor, settings.qualityTier ?? "high", settings.layers.roads);
     renderer.info.reset();
+    shadowWork.draws = shadowWork.triangles = 0;
     if (settings.layers.water) {
       const tier = settings.qualityTier;
       water.probe.render(renderer, scene, camera, water.material, elapsed,
@@ -1190,6 +1224,7 @@ export async function createEngine(
       if (next.bloom !== prev.bloom) postfx.setBloom(next.bloom);
       if (layersChanged(next.layers, prev.layers)) {
         streamer.setLayers(next.layers);
+        shadowDirty = true;
         if (next.layers.lights !== prev.layers.lights) {
           nightLights.markDirty();
           updateObjectEmissives(timeOfDay, elapsed);
@@ -1253,6 +1288,7 @@ export async function createEngine(
       terrain.dispose();
       minimap.dispose();
       teleport.dispose();
+      visit.dispose();
       freeCam.dispose();
       postfx.dispose();
       sky.dispose();
@@ -1275,9 +1311,22 @@ export async function createEngine(
 
   if (typeof window !== "undefined") {
     (window as unknown as Record<string, unknown>).__jwSky = {
+      houseProbes: () => terrain.houseProbes(camera.position),
       setLifeTime: (seconds?: number) => { life.fixedTime = seconds; },
       getState: () => ({
+        house: visit.stats(),
         life: life.stats,
+        // QA can pause between the throttled HUD and atlas statistics updates.
+        // Read the completed submission and visibility kernel together.
+        submission: {
+          draws: renderer.info.render.calls,
+          triangles: renderer.info.render.triangles,
+          shadowDraws: shadowWork.draws,
+          shadowTriangles: shadowWork.triangles,
+          retained: visibility?.visible,
+          candidates: visibility?.count,
+          cullMs: visibility?.lastMs,
+        },
         timeOfDay,
         dayOfYear: sky.state.dayOfYear,
         atmosphereMode: sky.state.atmosphereMode,

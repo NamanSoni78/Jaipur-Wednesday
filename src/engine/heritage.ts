@@ -103,7 +103,10 @@ float lightZ=abs(fract(vStone.z/6.66+.5)-.5)*6.66;
 float wash=exp(-pow(lightZ/(.67+h*.125),2.))/(1.+.085*h);
 float trim=step(.91,diffuseColor.r);
 if (isFloor>.5) {
-  diffuseColor.rgb=courtyard(vStone.xz);
+  // Local east face of the screen is x=7.5, including the setback
+  // of the courtyard underneath its projecting bays.
+  float foot = max(vStone.x-7.5,abs(vStone.z)-22.6);
+  diffuseColor.rgb=courtyard(vStone.xz)*mix(.32,1.,smoothstep(.06,1.04,foot));
   localNight=.12*wash*(1.-smoothstep(7.,13.,vStone.x));
 } else {
   // A calcite lime border with two thin bands around each setback.
@@ -114,13 +117,25 @@ if (isFloor>.5) {
   float grit=stoneHash(floor(stoneUV*17.))-.5;
   vec3 pink=pow(max(diffuseColor.rgb,vec3(.01)),vec3(1.56,1.87,1.84));
   diffuseColor.rgb=mix(pink,vec3(.89,.765,.56),clamp(trim+.72*lime,0.,1.));
-  diffuseColor.rgb*=1.+grit*.105-.16*(1.-smoothstep(.25,1.72,h));
+  vec2 block = stoneUV / vec2(1.26,.48);
+  block.x += .5*mod(floor(block.y),2.);
+  float mineral = stoneHash(floor(block));
+  float underEave = smoothstep(2.66,3.18,mod(h,3.2));
+  diffuseColor.rgb *= mix(vec3(.80,.74,.71),vec3(1.17,1.12,1.09),mineral);
+  diffuseColor.rgb *= (1.+grit*.105-.26*underEave)*mix(.38,1.,smoothstep(.02,.72,h));
   localNight=(.15+.86*wash)*(.91+.09*max(-normalWorld.y,0.));
   if (vCarving.z>1.) {
     // An arched, pierced red sandstone screen over each opening. The
     // perforations converge to their coverage when smaller than a pixel.
     vec2 s = vCarving.xy;
+    float bay = fract(vCarving.z);
     float u = s.x*floor(vCarving.z);
+    float arch = stoneHash(vec2(floor(u),floor(bay*256.+.5)));
+    // Recess each screen under its own projecting cap. Keep the shadow
+    // in panel space so grazing views retain the side reveals.
+    float reveal = min(s.x,1.-s.x);
+    diffuseColor.rgb *= (.71+.48*bay)*(.64+.36*smoothstep(0.,.12,reveal))
+      *(1.-.47*smoothstep(.68,1.,s.y));
     float w = clamp(fwidth(u)*.42,.006,.20);
     vec2 p = vec2(fract(u)-.5,max(s.y-.64,0.)*1.46);
     float r = min(.33-length(p), (s.y-.113)*1.5);
@@ -131,18 +146,19 @@ if (isFloor>.5) {
     vec2 diamond = fract(vec2(lattice.x+lattice.y,lattice.y-lattice.x))-.5;
     float hole = 1.-smoothstep(.17,.28,length(diamond));
     float density=mix(hole,.41,smoothstep(.02,.10,w));
-    vec3 carving=mix(vec3(.26,.064,.037),vec3(.013,.012,.022),density);
+    vec3 lining=mix(vec3(.012,.009,.016),vec3(.13,.045,.018),arch*arch);
+    vec3 carving=mix(vec3(.26,.064,.037)*(.68+.58*bay),lining,density);
     diffuseColor.rgb=mix(diffuseColor.rgb,carving,opening);
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.94,.77,.55),min(1.,frame+sill));
     // Use one seed per actual arch, independent of viewing direction.
-    float lit=smoothstep(.19,.58,stoneHash(vec2(floor(u),floor(fract(vCarving.z)*256.+.5))));
-    stoneGlow=opening*density*(.04+lit*.76)*vec3(1.,.44,.13);
+    float lit=smoothstep(.37,.78,arch);
+    stoneGlow=opening*density*(.014+lit*1.46)*mix(vec3(1.,.36,.09),vec3(1.,.72,.36),bay);
   }
 }
 `;
 
 export function finishPalace(material: THREE.MeshStandardMaterial, phase: THREE.Vector4) {
-  material.customProgramCacheKey = () => "jw-palace-screen-v1";
+  material.customProgramCacheKey = () => "jw-palace-screen-v2";
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uHeritageTime = { value: phase };
     shader.vertexShader = shader.vertexShader

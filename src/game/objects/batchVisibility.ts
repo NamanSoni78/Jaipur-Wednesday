@@ -18,7 +18,11 @@ export class BatchVisibility {
   visible = 0;
   count = 0;
 
-  constructor(private readonly state: Visibility) {}
+  private readonly state: Visibility;
+
+  constructor(state: Visibility) {
+    this.state = state;
+  }
 
   add(batch: THREE.BatchedMesh, spheres: Float32Array, ids?: Uint16Array) {
     const id = this.vacant.pop() ?? this.slots.length;
