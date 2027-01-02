@@ -463,6 +463,11 @@ def verify():
         ("pre90","iter94","johari_shop","north"),
         ("pre90","iter98","jamwa_east","cutting"),
         ("pre95","iter95","man_sagar_south","walk"),
+        ("pre106","iter107","check_c1_14_0","interval"),
+        ("pre106","iter107","contour_lane","uphill"),
+        ("pre106","iter107","check_c4_16_0","interval"),
+        ("prelots","lots107","valley_row","frontage"),
+        ("prelots","lots107","indrapuri_north","frontage"),
         ("before101","iter104","hill_access","climb"),
         ("before101","iter104","check_c2_14_3","interval"),
         ("review98","review100","check_c12_13_10","interval"),
@@ -471,6 +476,9 @@ def verify():
         assert all(before[k]==after[k] for k in ("camera","slot","preset","warmup","ticks","rd","pr"))
         assert before["verdict"]=="FAIL" and before["sha256"]!=after["sha256"]
         assert all(after[k]<=1.05*before[k] for k in ("draws","tris"))
+    door,room=(frame("iterlots","valley_row",pose)["house"] for pose in ("outside","inside"))
+    assert door["warm"] and door["frames"]==0 and door["door"]==room["active"]=="c13_3/187"
+    assert room["plan"]=="bedroom" and room["views"]["primaryDrawn"] and not room["views"]["kitchenBuilt"]
     outside=frame("entry94","storefront","outside")["house"]
     inside=frame("entry94","storefront","inside")["house"]
     assert outside["warm"] and outside["frames"]==0
