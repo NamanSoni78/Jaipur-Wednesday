@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
+import { roadMargin } from "../../../src/game/objects/roadBounds.ts";
 import { refineCityBatch } from "../../../src/game/objects/cityBatch.ts";
 
 import { SolidWalls } from "../../../src/engine/solidWalls.ts";
@@ -175,4 +176,40 @@ test("main list excludes hidden props, without leaking into casters or reflectio
   camera.rotation.y = Math.PI;
   update();
   assert.equal(render(), 1);
+});
+
+test("road bounds follow the active terrain lattice across a tile boundary", () => {
+  const grid = new Float32Array(1001 * 1001).fill(10);
+  const m = new T.Matrix4().makeTranslation(-1, 10, -1).elements;
+  const slab = [7, .16, 10];
+  const small = roadMargin(grid, 1, m, slab);
+  assert.ok(small > .16 && small < 1);
+  grid[501 * 1001 + 501] = 17;
+  assert.ok(roadMargin(grid, 1, m, slab) >= 7);
+  assert.equal(roadMargin(grid, 2, m, slab), small);
+  grid[502 * 1001 + 502] = -3;
+  assert.ok(roadMargin(grid, 2, m, slab) >= 13);
+  assert.equal(roadMargin(null, 2, m, slab), Infinity);
+  m[12] = m[14] = 4015;
+  grid[grid.length - 1] = 14;
+  assert.ok(roadMargin(grid, 2, m, slab) >= 4);
+});
+
+test("a split connector retains its eased bends without inflating other recipes", () => {
+  const grid = new Float32Array(1001 * 1001);
+  const m = new T.Matrix4().elements;
+  m[8] = .44;
+  const pad = roadMargin(grid, 1, m, [7, .16, 10]);
+  assert.ok(pad > .44);
+  const batch = new T.BatchedMesh(2, 48, 72, new T.MeshBasicMaterial());
+  const margins = [];
+  refineCityBatch(batch, margins);
+  const a = batch.addGeometry(new T.BoxGeometry());
+  const b = batch.addGeometry(new T.BoxGeometry());
+  margins[a] = pad;
+  margins[b] = .54;
+  for (const id of [a, b, a]) {
+    const sphere = batch.getBoundingSphereAt(id, new T.Sphere());
+    assert.ok(Math.abs(sphere.radius - Math.sqrt(.75) - margins[id]) < 1e-5);
+  }
 });

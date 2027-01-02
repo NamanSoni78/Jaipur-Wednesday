@@ -34,6 +34,7 @@ import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { carriagewayLinks } from "../../engine/roadJoints";
 import { finishElevations } from "./elevations";
+import { roadMargin } from "./roadBounds";
 import { refineCityBatch } from "./cityBatch";
 import { seatEntrances } from "./entrances";
 import { applyLayout } from "./lotLayout";
@@ -592,6 +593,8 @@ interface ActiveBucketGroup {
 
 /** Stateful incremental BatchedMesh builder so dense layers never exceed 5 ms */
 interface ActiveBucketBuild {
+  roadMargins?: number[];
+  roadRadius?: number;
   layer: Part2LayerKey;
   quadrant: number;
   bucket: Part2Bucket;
@@ -1345,10 +1348,13 @@ export class Part2Loader {
     const bm = new THREE.BatchedMesh(maxInstances, maxVerts, maxIndices, mat);
     const qTag = layerData.quadrant >= 0 ? `:q${layerData.quadrant}` : "";
     bm.name = `p2:${job.key}:${layerData.layer}${qTag}:${bucket}:r${job.ring}`;
-    const refine = this.visibility && layerData.layer !== "roads";
+    const refine = !!this.visibility;
+    const roadMargins: number[] | undefined =
+      refine && this.terrain && layerData.layer === "roads" && bucket === "opaque" ? [] : undefined;
     bm.perObjectFrustumCulled = !this.packed?.visibility;
-    // Road vertices bend onto the heightfield beyond the source bounds.
-    if (refine) refineCityBatch(bm, .39, this.terrain?.hidden);
+    // Grade displacement is baked into a separate radius per recipe.
+    // Only the opaque street material bends onto the terrain.
+    if (refine) refineCityBatch(bm, roadMargins ?? .39, this.terrain?.hidden);
     bm.sortObjects = false;
     bm.frustumCulled = true;
 
@@ -1360,7 +1366,11 @@ export class Part2Loader {
       groups,
       groupIdx: 0,
       instIdx: 0,
-      spheres: refine || this.packed?.visibility ? new Float32Array(maxInstances * 5) : undefined,
+      roadMargins,
+      spheres:
+        (refine && layerData.layer !== "roads") || this.packed?.visibility
+          ? new Float32Array(maxInstances * 5)
+          : undefined,
       lodIds: groups.some((g) => g.mid || g.far) ? new Uint16Array(maxInstances * 3) : undefined,
       retainedTexIds: [],
       sphere: layerData.sphere,
@@ -1406,6 +1416,23 @@ export class Part2Loader {
           ab.lodIds[k + 1] = ag.midId;
           ab.lodIds[k + 2] = ag.farId;
         }
+        let displacement = 0;
+        if (ab.roadMargins && this.terrain && ag.geoEntry.recipeId.startsWith("roads.seg.")) {
+          const pad = roadMargin(
+            this.terrain.heights.image.data, _job.ring === 1 ? 1 : 2, _tmpMat4.elements, ag.geoEntry.bbox,
+          );
+          const m = _tmpMat4.elements;
+          if (Number.isFinite(pad)) displacement = pad * Math.max(Math.hypot(m[0], m[2]), Math.abs(m[5]), Math.hypot(m[8], m[10]));
+          if (!ab.spheres) {
+            // Keep the outer layer test conservative too. Source layer
+            // spheres already enclose each ungraded slab.
+            ab.roadRadius = Math.max(ab.roadRadius ?? 0, displacement);
+          }
+          const margins = ab.roadMargins;
+          margins[ag.geoId] = Math.max(pad, margins[ag.geoId] ?? 0);
+          if (ag.mid) margins[ag.midId] = Math.max(pad, margins[ag.midId] ?? 0);
+          if (ag.far) margins[ag.farId] = Math.max(pad, margins[ag.farId] ?? 0);
+        }
         if (ab.spheres) {
           const m = _tmpMat4.elements;
           const box = ag.geoEntry.bbox;
@@ -1417,7 +1444,7 @@ export class Part2Loader {
           ab.spheres[k] = m[12];
           ab.spheres[k + 1] = m[13] + h * 0.5;
           ab.spheres[k + 2] = m[14];
-          ab.spheres[k + 3] = r + 1;
+          ab.spheres[k + 3] = r + Math.max(1, displacement);
           ab.spheres[k + 4] = Math.max(95, r * 190);
         }
         const ci = srcIdx * 3;
@@ -1441,7 +1468,7 @@ export class Part2Loader {
   private finalizeBucketBuild(job: PendingUpload, ab: ActiveBucketBuild): THREE.BatchedMesh {
     const bm = ab.bm;
     const [sx, sy, sz, sr] = ab.sphere;
-    const sphere = new THREE.Sphere(new THREE.Vector3(sx, sy, sz), sr);
+    const sphere = new THREE.Sphere(new THREE.Vector3(sx, sy, sz), sr + (ab.roadRadius ?? 0));
     if (ab.spheres) {
       const v = ab.spheres;
       let x0 = Infinity,
